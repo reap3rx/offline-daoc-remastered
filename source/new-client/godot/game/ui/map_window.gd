@@ -26,6 +26,10 @@ var _tex := {}
 var wide := false                          # the modern style's big map (owner 2026-11-02: "think WoW"): the log beside it
 var _log: LogPanel
 const LOG_W := 300.0
+## the calendar under the log (owner 2026-11-29: "a monthly calendar in the bottom right")
+const CalendarPanel := preload("res://game/ui/calendar_panel.gd")
+var _cal: Control
+const CAL_H := 250.0
 
 
 func build() -> void:
@@ -52,6 +56,9 @@ func build() -> void:
 	_log.window = self
 	_log.visible = false
 	add_child(_log)
+	_cal = CalendarPanel.new()
+	_cal.visible = false
+	add_child(_cal)
 	_fill_dropdown()
 	_layout()
 	resized.connect(_layout)
@@ -65,9 +72,13 @@ func _layout() -> void:
 	var h := size.y - TOP - 8.0 - 33.0 + 21.0
 	var side := maxf(64.0, minf(w, h))
 	_log.visible = wide
+	_cal.visible = wide
 	if wide:
+		var ch := minf(CAL_H, h * 0.5)
 		_log.position = Vector2(size.x - 15.0 - LOG_W, TOP)
-		_log.size = Vector2(LOG_W, h)
+		_log.size = Vector2(LOG_W, h - ch - 6.0)
+		_cal.position = Vector2(size.x - 15.0 - LOG_W, TOP + h - ch)
+		_cal.size = Vector2(LOG_W, ch)
 	_title.position = Vector2(12, 3)                       # in the frame's top band (was a gap above it)
 	_title.size = Vector2(size.x - 24.0, 16)
 	_pick.position = Vector2(12, 21)
@@ -358,6 +369,7 @@ func _dropdown() -> OptionButton:
 ## world zones in alphabetical order. No dungeons, no other realms. Inside a dungeon: that dungeon's maps only.
 const REALM_REGIONS := {1: [1, 51], 2: [100, 151], 3: [200, 181]}
 const CAPITALS := {1: 26, 2: 120, 3: 209}
+const HOUSING_REGIONS := [2, 102, 202]
 
 
 func _fill_dropdown() -> void:
@@ -374,9 +386,13 @@ func _fill_dropdown() -> void:
 		_pick.add_separator("")
 		_entries.append({})
 	var open: Array = []
+	# in the housing lands (owner 2026-11-30: "Housing/graveyard zone needs maps"): that region's zones too
+	var regions: Array = (REALM_REGIONS.get(realm, []) as Array).duplicate()
+	if int(here.get("region", -1)) in HOUSING_REGIONS:
+		regions.append(int(here.get("region", -1)))
 	for k in (_maps.get("zones", {}) as Dictionary).keys():
 		var z := _zone(int(k))
-		if int(z.get("type", 0)) == 0 and int(z.get("region", -1)) in REALM_REGIONS.get(realm, []) and String(z.get("map", "")) != "":
+		if int(z.get("type", 0)) == 0 and int(z.get("region", -1)) in regions and String(z.get("map", "")) != "":
 			open.append(int(k))
 	open.sort_custom(func(a, b): return String(_zone(a).name) < String(_zone(b).name))
 	for z in open:
@@ -845,6 +861,8 @@ class MapView extends Control:
 						preload("res://game/ui/group_marks.gd").draw_mark(self, mf * size)
 		if String(w.shown.get("kind", "")) != "region":
 			_draw_events(int(w.shown.get("id", -1)))
+			# a grave marked from its stone (the Hardcore graveyards, hc_ui.gd)
+			preload("res://game/ui/hc_ui.gd").draw_grave_mark(self, int(w.shown.get("id", -1)), _mark_frac, size)
 		# the roadside inns are shelved (owner 2026-10-11: 0.36c is the Claude version's world 1:1 - no inns on Avalon
 		# Marsh / Myrkwood / Shannon Estuary); the drawing stays for if they come back ("INNS AND CUSTOM SYSTEMS (SHELVED).md")
 		if SHOW_INNS and String(w.shown.get("kind", "")) == "zone":

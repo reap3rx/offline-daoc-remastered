@@ -206,6 +206,7 @@ internal sealed partial class MainForm : Form
         _startButton.Click += (_, _) => StartServer();
         _stopButton.Click += async (_, _) => await StopServerAsync();
         _playButton.Click += (_, _) => LaunchClient();
+        SetUpWorldButton();                              // (the Standard / Hardcore world - MainForm.Worlds.cs)
         InitRemastered();
 
         rootLayout.Controls.Add(BuildHeader(), 0, 0);
@@ -386,10 +387,10 @@ internal sealed partial class MainForm : Form
             ForeColor = DaocTheme.GoldLight,
             Location = new Point(94, 5),
         });
-        titlePanel.Controls.Add(new Label
+        titlePanel.Controls.Add(_subtitleLabel = new Label
         {
             AutoSize = true,
-            Text = "DARK AGE OF CAMELOT, REBUILT  •  CLASSIC + SHROUDED ISLES  •  A WORLD OF LIVING PLAYER BOTS",
+            Text = StandardSubtitle,
             Font = new Font("Georgia", 9f),
             ForeColor = Color.FromArgb(196, 145, 70),
             Location = new Point(97, 57),
@@ -427,7 +428,7 @@ internal sealed partial class MainForm : Form
         foreach (float width in new[] { 16f, 13f, 19f, 19f, 19f, 14f })
             cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, width));
         cards.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        cards.Controls.Add(Card("SERVER", _serverState, DaocTheme.Iron), 0, 0);
+        cards.Controls.Add(Card("SERVER", _serverState, DaocTheme.Iron, _worldButton), 0, 0);
         _serverState.Font = new Font("Georgia", 12f, FontStyle.Bold);
         cards.Controls.Add(Card("ONLINE BOTS", _onlineValue, DaocTheme.Gold), 1, 0);
         cards.Controls.Add(Card("ALBION", _albionValue, DaocTheme.Albion, RealmGenerateButton(1, "ALBION", DaocTheme.Albion)), 2, 0);
@@ -1066,11 +1067,12 @@ internal sealed partial class MainForm : Form
         panel.Controls.Add(_footer, 0, 0);
         panel.Controls.Add(_autoRefreshCountdownCaption, 1, 0);
         panel.Controls.Add(_autoRefreshCountdownValue, 2, 0);
-        _deleteAllBotsButton = ActionButton("DELETE ALL BOTS…", Color.FromArgb(151, 45, 40));
+        // (owner 2026-11-30: DELETE ALL BOTS became RESET SERVER - a completely fresh copy of the world: MainForm.Worlds.cs)
+        _deleteAllBotsButton = ActionButton("RESET SERVER…", Color.FromArgb(151, 45, 40));
         _deleteAllBotsButton.Dock = DockStyle.Fill;
         _deleteAllBotsButton.Margin = new Padding(0);
         _deleteAllBotsButton.Enabled = false;
-        _deleteAllBotsButton.Click += async (_, _) => await DeleteAllBotsAsync();
+        _deleteAllBotsButton.Click += async (_, _) => await ResetServerAsync();
         panel.Controls.Add(_deleteAllBotsButton, 3, 0);
         return panel;
     }
@@ -1338,7 +1340,7 @@ internal sealed partial class MainForm : Form
             _helpTip.SetToolTip(_performanceValue, snapshot.BotAiDelay is { } aiPeak
                 ? $"{PerformanceHelp}{Environment.NewLine}Last minute: average {aiPeak.AverageMs:0.0} ms, slowest {aiPeak.PeakMs:N0} ms over {aiPeak.Samples:N0} ticks."
                 : $"{PerformanceHelp}{Environment.NewLine}Shown about a minute after the server starts.");
-            _startButton.Enabled = !_resettingKeepsRelics && !_savingXpRates && !_stoppingServer && !_cloudBusy && !_cloudBlocked && snapshot.ServerState == "Stopped" && File.Exists(_serverExecutable);
+            _startButton.Enabled = !_switchingWorld && !_resettingKeepsRelics && !_savingXpRates && !_stoppingServer && !_cloudBusy && !_cloudBlocked && snapshot.ServerState == "Stopped" && File.Exists(_serverExecutable);
             _resetKeepsRelics.Enabled = !_resettingKeepsRelics && !_savingXpRates && snapshot.ServerState == "Stopped" && BotGoalsServerStopped();
             _stopButton.Enabled = !_stoppingServer && snapshot.ServerState is "Running" or "Starting";
             _playButton.Enabled = !_stoppingServer && !_cloudBusy && snapshot.ServerState == "Running" && File.Exists(_clientConnector);
@@ -2658,8 +2660,7 @@ internal sealed partial class MainForm : Form
             _deleteBotButton.Enabled = SelectedBot() is { CanDelete: true } selected &&
                                        (!selected.DeletionQueued || !serverRunning);
         if (_deleteAllBotsButton != null)
-            _deleteAllBotsButton.Enabled = _bots.Any(bot => bot.BotId.HasValue &&
-                                                            (!bot.DeletionQueued || !serverRunning));
+            _deleteAllBotsButton.Enabled = !serverRunning && !_switchingWorld && File.Exists(_database);
     }
 
     private void SelectBot(string name)
@@ -2690,7 +2691,7 @@ internal sealed partial class MainForm : Form
         // and the TCP listener coming online.  Without it, a second click can
         // start another CoreServer while the first one is still loading the
         // world, and both processes then contend for the same SQLite database.
-        if (_resettingKeepsRelics || _savingXpRates || _cloudBusy || _cloudBlocked || _serverProcess is { HasExited: false } || IsServerRunning() || FindExactServerProcess() is not null) return;
+        if (_switchingWorld || _resettingKeepsRelics || _savingXpRates || _cloudBusy || _cloudBlocked || _serverProcess is { HasExited: false } || IsServerRunning() || FindExactServerProcess() is not null) return;
         if (_botGoalsSettings?.HasUnsavedChanges == true)
         {
             MessageBox.Show(this, "Save or undo your edits in Bot Goals Setting before starting the server.", "Unsaved bot goals");

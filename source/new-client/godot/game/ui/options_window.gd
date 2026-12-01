@@ -511,7 +511,16 @@ func _quality() -> void:
 
 	_heading("GRASS")
 	_gfx_slider("GRASS DISTANCE", "grass_distance", 30.0, 200.0, 5.0, func(v: float): return "%d M" % int(v))
-	_gfx_slider("GRASS DENSITY", "grass_density", 0.0, 1.0, 0.05, func(v: float): return "%d%%" % roundi(v * 100.0))
+	_gfx_slider("GRASS DENSITY", "grass_density", 0.0, 3.0, 0.05, func(v: float): return "%d%%" % roundi(v * 100.0))
+	_hint("100% IS THE ORIGINAL GAME'S GRASS. UP TO 300% FOR THICK, LUSH FIELDS, FOR MORE GRAPHICS CARD AND PROCESSOR TIME - LOWER THE GRASS DISTANCE WITH IT IF FRAMES DROP.")
+
+	_heading("WEATHER AND SKY")
+	_gfx_toggle("SEASONS", "seasons")
+	_hint("A SEASON A WEEK: FRESH GREEN IN SPRING, RED AND GOLD LEAVES FALLING IN AUTUMN, BARE BRANCHES IN WINTER, AND SNOW THAT BUILDS UP ON THE GROUND WHERE IT SNOWS AND MELTS AFTER. OFF: AN ENDLESS SUMMER, NO SNOW ON THE GROUND. WITH REMASTERED LIGHTING.")
+	_gfx_toggle("CLOUD SHADOWS", "cloud_shadows")
+	_hint("THE CLOUDS' SHADOWS SLIDE OVER THE LAND WITH THE WIND: PATCHES OF SUN AND SHADE, AND THE LIGHT ON YOU CHANGING AS ONE PASSES. OFF: THE SUN DIMS EVENLY UNDER THE CLOUDS. WITH REMASTERED LIGHTING.")
+	_gfx_toggle("REAL NIGHT SKY", "night_sky")
+	_hint("OUR OWN STARS AND A BRIGHT MILKY WAY, TURNING THROUGH THE NIGHT AND WITH THE SEASONS, AND NOW AND THEN A SHOOTING STAR. OFF: THE CLASSIC STARS. WITH REMASTERED LIGHTING.")
 
 
 ## The preset buttons: the one the settings are now in gold (none: custom).

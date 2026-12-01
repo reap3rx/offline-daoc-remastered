@@ -98,6 +98,7 @@ namespace DOL.GS
         {
             try
             {
+                CharacterStyle.ApplyCompanionFlags(p, bot);        // (the Style page: its helm, cloak, hood - before it dresses)
                 var kept = Kept(p).Where(k => k.Template != null).ToList();
                 bool hasKit = kept.Any(k => k.Creator == KitBy);
                 foreach (var (slot, _) in GearSlots)
@@ -150,7 +151,43 @@ namespace DOL.GS
             c.Durability = kept.Durability;
             c.Color = kept.Color;
             c.Emblem = kept.Emblem;
+            CharacterStyle.CopyLook(kept, c);                  // (its look on the Style page goes with it)
             return c;
+        }
+
+        // ---------------------------------------------------------------- the Hero panel's companion pages (2026-11-30)
+
+        /// <summary>The slots your companion wears things in, with their names.</summary>
+        public static (eInventorySlot Slot, string Label)[] CompanionSlots => GearSlots;
+
+        /// <summary>The kept piece a slot shows (what you gave, else what it found, else its kit) - the one a look or a dye
+        /// goes on.</summary>
+        public static DbInventoryItem ShownKept(GamePlayer p, eInventorySlot slot) =>
+            Kept(p).Where(k => k.Template != null && k.SlotPosition == (int) slot).OrderBy(Rank).FirstOrDefault();
+
+        /// <summary>Whether what shows in a slot is something you gave it (so you can take it back).</summary>
+        public static bool IsGiven(DbInventoryItem kept) => kept != null && Given(kept);
+
+        /// <summary>Why your companion couldn't use an item, or null.</summary>
+        public static string CompanionCantUse(GameBot bot, DbInventoryItem item) => bot == null ? null : CantUse(bot, item);
+
+        public static bool CompanionFits(DbInventoryItem item, eInventorySlot slot) => Fits(item, slot);
+
+        /// <summary>Dressed again where it stands (a look, a dye or a toggle changed).</summary>
+        public static void Redress(GamePlayer p)
+        {
+            if (Of(p) is GameBot bot && bot.IsAlive)
+                Dress(p, bot, true);
+        }
+
+        /// <summary>The companion's name, race and sex (for the Hero panel's figure of it), or null.</summary>
+        public static (string Name, int Race, int Gender, int Realm)? Who(GamePlayer p)
+        {
+            Record r = Load(p);
+            if (r == null)
+                return null;
+            GameBot bot = Of(p);
+            return (r.Name, bot?.RaceId ?? 0, bot != null ? (int) bot.Gender : 0, (int) p.Realm);
         }
 
         static void Menu(GamePlayer p, string title, List<(string Label, string Action)> entries)
@@ -211,7 +248,9 @@ namespace DOL.GS
         }
 
         /// <summary>Hand your companion something from your bags for a slot (what you gave there before comes back).</summary>
-        public static string Give(GamePlayer p, string slotArg, string bagArg)
+        public static string Give(GamePlayer p, string slotArg, string bagArg) => Give(p, slotArg, bagArg, true);
+
+        public static string Give(GamePlayer p, string slotArg, string bagArg, bool menu)
         {
             Record r = Load(p);
             if (r == null)
@@ -253,7 +292,8 @@ namespace DOL.GS
                 bot.Say(Pick(GivenLines, p, bot).Replace("{item}", item.Name));
             }
             p.Out.SendMessage($"You give {item.Name} to {r.Name}.", eChatType.CT_System, eChatLoc.CL_SystemWindow);
-            GearMenu(p, "");
+            if (menu)
+                GearMenu(p, "");
             return null;
         }
 

@@ -29,7 +29,11 @@ var _radial_pick := -1
 ## Wait, follow, rest, camp, spread out, buff ... /grind to be one of the radial options"): PlayerPartyOrders on the server.
 const ORDERS := [["FOLLOW", "/order follow"], ["COLUMN", "/order formation column"], ["LINE", "/order formation line"],
 		["SPREAD OUT", "/order formation spread"], ["WAIT", "/order wait"], ["REST", "/order rest"],
-		["CAMP", "/order camp"], ["BUFF", "/order buff"], ["GRIND", "/order grind"]]
+		["CAMP", "/order camp"], ["BUFF", "/order buff"], ["GRIND", "/order grind"], ["RUN!", "/order run"]]
+# (owner 2026-11-30: "a 'Run!' option, that causes everyone in the group to try to do what they can to escape" -
+# PlayerPartyOrders.Run on the server)
+var _mouse_mode := false                 # opened from the keyboard (Keybinds "orders_wheel"): the mouse points
+var _mouse_v := Vector2.ZERO
 var _wheel: Array = []
 var _wheel_title := "MENU"
 const WHEEL := [["HERO", "hero"], ["BAGS", "bags"], ["ABILITIES", "skills"], ["STYLES", "ac_styles"], ["MAP", "map"],
@@ -95,7 +99,9 @@ func _process(_delta: float) -> void:
 		left.queue_redraw()
 		right.queue_redraw()
 	visible = true
-	if _radial:
+	if _radial and _mouse_mode and not Keybinds.held("orders_wheel"):
+		radial_close()                                     # (its key let go: the order pointed at is given)
+	elif _radial and not _mouse_mode:
 		_radial_tick()
 	queue_redraw()
 
@@ -325,6 +331,33 @@ func radial_open(items: Array = WHEEL, title := "MENU") -> void:
 	_wheel_title = title
 	_radial = true
 	_radial_pick = -1
+	_mouse_mode = false
+
+
+## The wheel from the keyboard and mouse (owner 2026-11-30: "a way to have this radial menu available on keyboard/
+## mouse"): held open with its key, the mouse moved toward an order, let go (or click) to give it.
+func radial_open_mouse(items: Array, title: String) -> void:
+	radial_open(items, title)
+	_mouse_mode = true
+	_mouse_v = Vector2.ZERO
+
+
+func _input(event: InputEvent) -> void:
+	if not _radial or not _mouse_mode:
+		return
+	if event is InputEventMouseMotion:
+		_mouse_v = (_mouse_v + (event as InputEventMouseMotion).relative).limit_length(160.0)
+		if _mouse_v.length() > 30.0:
+			var ang := fposmod(atan2(_mouse_v.x, -_mouse_v.y), TAU)
+			_radial_pick = int(round(ang / TAU * _wheel.size())) % maxi(1, _wheel.size())
+		get_viewport().set_input_as_handled()            # (the camera stays put while you pick)
+	elif event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
+		if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			radial_close()
+		elif (event as InputEventMouseButton).button_index == MOUSE_BUTTON_RIGHT:
+			_radial_pick = -1                             # (right click: never mind)
+			radial_close()
+		get_viewport().set_input_as_handled()
 
 
 ## Let go: opens the window picked (true), or nothing when the sticks were left in the middle.
@@ -332,6 +365,7 @@ func radial_close() -> bool:
 	if not _radial:
 		return false
 	_radial = false
+	_mouse_mode = false
 	queue_redraw()
 	if _radial_pick < 0 or _radial_pick >= _wheel.size():
 		return false
@@ -368,6 +402,10 @@ func _draw() -> void:
 	draw_circle(c, 46.0, Color(0.12, 0.1, 0.08, 0.95))
 	draw_arc(c, 46.0, 0.0, TAU, 48, Color(0.5, 0.42, 0.25), 1.5)
 	var hint := _wheel_title if _radial_pick < 0 or _radial_pick >= _wheel.size() else String(_wheel[_radial_pick][0])
+	if _mouse_mode and (_radial_pick < 0 or _radial_pick >= _wheel.size()):
+		var tip := "MOVE THE MOUSE, LET GO"
+		var tw := font.get_string_size(tip, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
+		draw_string(font, c + Vector2(-tw * 0.5, 200.0), tip, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, UiArt.CREAM)
 	var hw := font.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	draw_string(font, c + Vector2(-hw * 0.5, 4), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiArt.GOLD_HI)
 	for i in _wheel.size():

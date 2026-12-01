@@ -40,6 +40,9 @@ const DEFAULTS := {
 	"extra_foliage": true,         # bushes over the open ground and thickets along the world's edge (Foliage, owner 2026-11-17)
 	"foliage_distance": 150.0,     # metres out to which the bushes are drawn (Foliage)
 	"character_detail": 50.0,      # metres out to which characters are full detail (AnimLod.detail_m; 300 = all of them)
+	"seasons": true,               # the seasons and the snow on the ground (SkySystem, owner 2026-11-29)
+	"night_sky": true,             # the real stars and the Milky Way (SkySystem); off: the classic stars
+	"cloud_shadows": true,         # the clouds' shadows sliding over the land (SkySystem, owner 2026-11-30)
 }
 const PRESET_NAMES := ["low", "medium", "high", "ultra", "extreme"]
 ## AMD FidelityFX Super Resolution, built into the engine (DLSS is not - owner 2026-11-08, after the benchmark: at
@@ -106,7 +109,10 @@ func load_from(path: String) -> void:
 func _statics() -> void:
 	ZoneLoader.view_mult = view()
 	GroundClutter.radius_m = clampf(float(value("grass_distance")), 20.0, 250.0)
-	GroundClutter.density_mult = clampf(float(value("grass_density")), 0.0, 1.0)
+	GroundClutter.density_mult = clampf(float(value("grass_density")), 0.0, 3.0)
+	SkySystem.opts["seasons"] = 1.0 if bool(value("seasons")) else 0.0
+	SkySystem.opts["star_map"] = 1.0 if bool(value("night_sky")) else 0.0
+	SkySystem.opts["cloud_shadows"] = 1.0 if bool(value("cloud_shadows")) else 0.0
 	NifMaterials.compress = bool(value("compressed_textures"))
 	TreeSwap.enabled = bool(value("remastered_trees"))
 	TreeSwap.set_detail(float(value("tree_detail")))

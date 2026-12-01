@@ -126,6 +126,10 @@ public static class PlayerPartyOrders
                     (b.Brain as BotBrain)?.BuffNow();
                 Say(bots, "Buffs coming up.", "Hold still a moment.", "Let me see to that.");
                 return "Your group sees to its buffs.";
+            case "run":
+            case "flee":
+            case "retreat":
+                return Run(player, bots);
             case "grind":
                 if (PlayerCompanionGrind.IsActive(player))
                 {
@@ -134,8 +138,51 @@ public static class PlayerPartyOrders
                 }
                 return PlayerCompanionGrind.TryStart(player, out string msg) ? msg : msg;
             default:
-                return "/order formation column|line|spread|normal, wait, follow, rest, camp, buff or grind.";
+                return "/order formation column|line|spread|normal, wait, follow, rest, camp, buff, grind or run.";
         }
+    }
+
+    // ---------------------------------------------------------------- run (owner 2026-11-30)
+
+    /// <summary>Run! (owner 2026-11-30: "everyone in the group tries to do what they can to escape an encounter and help
+    /// others escape, like snare, root, etc. ... not in combat ... 'What? Run from what?' ... a fight the group is clearly
+    /// going to win ... 'No, we've got this!'"): with nothing on the group they ask what from; in a fight they are
+    /// clearly winning they stay; otherwise each bot throws whatever holds or slows a foe it has (mesmerize, stun, root,
+    /// snare - BotBrain.TryEscapeSpell), then runs a good way off, and any that join the fight late run too.</summary>
+    private static string Run(GamePlayer player, List<GameBot> bots)
+    {
+        BotGroupMorale.Odds o = BotGroupMorale.Weigh(player.Group, player);
+        if (!o.Fighting || o.Foes.Count == 0)
+        {
+            Say(bots, "What? Run from what?", "Run? From what?", "...Run from what, exactly?");
+            return "Nothing is after your group.";
+        }
+        if (BotGroupMorale.Winning(o.Ours, o.Theirs))
+        {
+            Say(bots, "No, we've got this!", "Run? We're winning!", "Hold on - they're almost finished!");
+            return "Your group won't run from a fight it's winning.";
+        }
+        BotGroupMorale.Rout(player.Group, o.FoesAt);
+        GameBot first = bots.FirstOrDefault(b => !b.IsIncapacitated);
+        first?.Yell("Run! Get out of here - I'll slow them down!");
+        int held = 0;
+        foreach (GameBot b in bots)
+        {
+            StandUp(b);
+            Holds.TryRemove(b, out _);
+            int ms = b.IsIncapacitated ? -1 : (b.Brain as BotBrain)?.TryEscapeSpell(o.Foes) ?? -1;
+            if (ms >= 0)
+                held++;
+            GameBot bot = b;
+            Vector3 from = o.FoesAt;
+            AutonomousHelpCalls.Later(bot, ms >= 0 ? ms + 400 : 50, () =>
+            {
+                if (bot.IsAlive)
+                    AutonomousWorldTalk.StartFlee(bot, from, BotGroupMorale.RunDistance, BotGroupMorale.RunMs);
+            });
+        }
+        Log.Info($"PARTY_ORDER_RUN player={player.Name} bots={bots.Count} foes={o.Foes.Count} slowing={held} ours={o.Ours:0.00} theirs={o.Theirs:0.00}");
+        return held > 0 ? "Your group breaks and runs, slowing them as they go!" : "Your group breaks and runs!";
     }
 
     // ---------------------------------------------------------------- following (BotBrain.FollowFormation)

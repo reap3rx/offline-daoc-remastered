@@ -26,6 +26,8 @@ CLEAR = [
     "offline_world_bots", "offline_world_bot_guild", "offline_bot_commands", "bot_profiles",
     "offline_auction_listings", "offline_auction_escrow", "offline_auction_ledger", "realm_exchange_sales",
     "offline_runtime_status", "offline_local_options",
+    "hardcore_lives", "hardcore_fallen", "achievement",   # the Hardcore world's graveyard; everyone's achievements
+    "FactionAggroLevel", "Quest", "TimeXLevel", "style_unlock", "offline_reputation",   # characters' quests, looks, standing
 ]
 
 
@@ -63,6 +65,14 @@ def main(src, dst):
     if "Guild" in have:
         target.execute("update Guild set RealmPoints=0, BountyPoints=0, Bank=0, MeritPoints=0, GuildLevel=0, "
                        "HaveGuildHouse=0, GuildHouseNumber=0")
+    # a brand new world: the server's first start sets the calendar to noon on the first day of Year 1 (owner 2026-11-30)
+    if "ServerProperty" in have:
+        if target.execute("update ServerProperty set Value='1' where `Key`='world_fresh'").rowcount == 0:
+            import uuid, datetime
+            target.execute("insert into ServerProperty (Category, `Key`, Description, DefaultValue, Value, LastTimeRowUpdated, "
+                           "ServerProperty_ID) values ('world', 'world_fresh', ?, '', '1', ?, ?)",
+                           ("A brand new world: its first start sets the calendar to noon on the first day of Year 1.",
+                            datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S'), str(uuid.uuid4())))
     target.commit()
     target.execute("vacuum")
     ok = target.execute("pragma integrity_check").fetchone()[0]

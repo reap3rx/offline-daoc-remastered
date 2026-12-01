@@ -12,8 +12,8 @@ using DOL.Logging;
 namespace DOL.GS
 {
     /// <summary>
-    /// The loot overhaul's things you use (owner 2026-11-18, the loot proposal): dyes (use one: what you wear that takes it
-    /// is offered; /dye), monster trophies (named after the monster, for a merchant), treasure maps (use one: a chest is
+    /// The loot overhaul's things you use (owner 2026-11-18, the loot proposal): dyes (since 2026-11-30 a dye used is a
+    /// charge of its colour on the Hero panel's Style page - CharacterStyle.UseDye; /dye still dyes from the bags), monster trophies (named after the monster, for a merchant), treasure maps (use one: a chest is
     /// marked on your map in the zone), the companion kit token (refits your companion's kit at your level), and heirloom
     /// weapons (a rare Legendary weapon that remembers its kills: +1 to its bonuses at 100, 500 and 2,000).
     /// </summary>
@@ -46,6 +46,8 @@ namespace DOL.GS
 
         static void Restore(GamePlayer p, DbInventoryItem item)
         {
+            if (Hardcore.CureSickness(p, item))           // (the Hardcore world: the draught cures resurrection sickness)
+                return;
             if (p.TotalConstitutionLostAtDeath <= 0)
             {
                 p.Out.SendMessage("You have lost no constitution to restore.", eChatType.CT_System, eChatLoc.CL_SystemWindow);
@@ -67,7 +69,7 @@ namespace DOL.GS
                 return false;
             if (LootOverhaul.IsDye(item.Template))
             {
-                DyeMenu(p, item);
+                CharacterStyle.UseDye(p, item);                // (owner 2026-11-30: a charge of its colour for the Style page)
                 return true;
             }
             if (item.Id_nb == MapId)
@@ -87,6 +89,11 @@ namespace DOL.GS
             if (item.Id_nb == RestorationId)
             {
                 Restore(p, item);
+                return true;
+            }
+            if (RespecKind(item.Id_nb) is string kind)
+            {
+                UseRespecStone(p, item, kind);
                 return true;
             }
             return EasterEggs.ZoneEggs.TryUse(p, item) || NoveltyPotions.TryUse(p, item);
@@ -241,6 +248,53 @@ namespace DOL.GS
         public static void OnServerStarted(DOLEvent e, object sender, EventArgs args)
         {
             GameEventMgr.AddHandler(GameLivingEvent.EnemyKilled, new DOLEventHandler(OnEnemyKilled));
+            GameEventMgr.AddHandler(GamePlayerEvent.GameEntered, new DOLEventHandler((_, s, _) => { if (s is GamePlayer gp) SendRespecs(gp); }));
+        }
+
+        // ---------------------------------------------------------------- respec stones
+
+        /// <summary>A respec stone's kind ("single", "full", "realm"), whoever sold it (a tower quartermaster's tw_, the
+        /// Valor merchant's valor_, a bounty's _bp); null for anything else.</summary>
+        public static string RespecKind(string idNb)
+        {
+            if (string.IsNullOrEmpty(idNb))
+                return null;
+            string id = idNb.ToLowerInvariant();
+            foreach (string pre in new[] { "tw_", "valor_" })
+                if (id.StartsWith(pre))
+                    id = id[pre.Length..];
+            if (id.EndsWith("_bp"))
+                id = id[..^3];
+            return id switch { "respec_single" => "single", "respec_full" => "full", "respec_realm" or "rarespec_stone" => "realm", _ => null };
+        }
+
+        /// <summary>A respec stone used from the bags (owner 2026-11-30, Bugs & Fixes: "Respec stones are used from inventory
+        /// and then enable a button in the specialization window"): the respec is banked, and the Hero panel's Skills page
+        /// offers it (RESPEC: all lines, or one line picked from yours; realm skills on the Realm Skills page) - anywhere,
+        /// no trainer needed for a banked respec (/respec).</summary>
+        public static void UseRespecStone(GamePlayer p, DbInventoryItem item, string kind)
+        {
+            p.Inventory.RemoveCountFromStack(item, 1);
+            InventoryLogging.LogInventoryAction(p, "(respec stone)", eInventoryActionType.Other, item.Template);
+            string what;
+            switch (kind)
+            {
+                case "single": p.RespecAmountSingleSkill++; what = "a single specialization line"; break;
+                case "full": p.RespecAmountAllSkill++; what = "all your specialization lines"; break;
+                default: p.RespecAmountRealmSkill++; what = "your realm skills"; break;
+            }
+            p.SaveIntoDatabase();
+            p.Out.SendMessage($"The {item.Name} crumbles to glowing dust in your hand. You may now respec {what}: open the Skills page of your Hero panel and press RESPEC.",
+                eChatType.CT_Important, eChatLoc.CL_SystemWindow);
+            SendRespecs(p);
+        }
+
+        /// <summary>The client's count of banked respecs ("#RESPEC|full|single|realm").</summary>
+        public static void SendRespecs(GamePlayer p)
+        {
+            if (p?.Client == null)
+                return;
+            NewClient.Send(p, $"#RESPEC|{Math.Max(0, p.RespecAmountAllSkill)}|{Math.Max(0, p.RespecAmountSingleSkill)}|{Math.Max(0, p.RespecAmountRealmSkill)}");
         }
 
         static readonly int[] HeirloomSteps = [100, 500, 2000];

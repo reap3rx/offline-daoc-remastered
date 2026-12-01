@@ -342,9 +342,7 @@ func _ready_rest(loading: LoadingScreen) -> void:
 			var until := Time.get_ticks_msec() + 1500
 			while Server.game_time_ms < 0 and Time.get_ticks_msec() < until:
 				await get_tree().process_frame
-			if Server.game_hour() >= 0.0:
-				sky.day_increment = Server.day_increment
-				sky.set_hour(Server.game_hour())
+			# (the hour is the world calendar's - the real clock, the same as the server's: no syncing it)
 		loading.finish()
 		await loading.tree_exited                        # the loading screen has faded: you are in the world
 		if not Server.active:
@@ -376,13 +374,12 @@ func _build_sky() -> void:
 		watch.name = "LightWatch"
 		watch.set("sky", sky)
 		add_child(watch)
-	sky.set_hour(float(args.get("time", "10")))
-	sky.server_driven = Server.active                      # the server's storms only (Server.weather)
-	if Server.active and Server.game_hour() >= 0.0:
-		# a new world (another region, a dungeon): the server's clock carries on - not a fresh 10:00 until its next
-		# Time packet (owner 2026-10-14: the time of day jumped from 11:00 to 19:00)
-		sky.day_increment = Server.day_increment
-		sky.set_hour(Server.game_hour())
+	# the hour and date are the world calendar's (SkySystem / world_clock.gd, from the real clock - the same as the
+	# server's); tests can move this client's: --time=<hour> --date=<day of the year, 0-364>
+	if args.has("date"):
+		sky.set_date(int(args["date"]))
+	if args.has("time"):
+		sky.set_hour(float(args["time"]))
 	# render debug switches, for comparing image-quality effects
 	if args.has("no-ssao"):
 		sky.environment.ssao_enabled = false
@@ -392,6 +389,18 @@ func _build_sky() -> void:
 	if args.has("no-shadow-blur"):
 		sky.sun.shadow_blur = 0.0
 		sky.sun.light_angular_distance = 0.0
+	# the world's weather and seasons (WeatherModel) for tests: --wx=<kind 0..10> --season=<0..3> --snow-cover=<0..1>
+	# --wx-shift=<hours> (the weather that many hours from now)
+	if args.has("wx"):
+		sky.wx_forced = int(args["wx"])
+	if args.has("season"):
+		sky.season_forced = int(args["season"])
+	if args.has("snow-cover"):
+		sky.snow_forced = float(args["snow-cover"])
+	if args.has("wx-shift"):
+		sky.wx_shift = float(args["wx-shift"])
+	if args.has("wx") and int(args["wx"]) in [4, 5, 6, 7]:
+		sky._wet = 1.0                                   # (test shots: already soaked)
 	if args.has("storm"):
 		sky.storm_forced = float(args["storm"])
 		sky.storm = sky.storm_forced
@@ -667,7 +676,7 @@ func _input(event: InputEvent) -> void:
 	if _gt_hold_at > 0 and not event.is_pressed() and Keybinds.matches(event, "ground_target"):
 		_gt_release()
 	# Ctrl+F12: the debug text, for issue screenshots - here, ahead of the interface's keybinds (which took it)
-	if event is InputEventKey and event.pressed and not event.echo and event.ctrl_pressed 			and event.physical_keycode == KEY_F12 and hud and BootSettings.dev:
+	if event is InputEventKey and event.pressed and not event.echo and event.ctrl_pressed 			and event.physical_keycode == KEY_F12 and hud and BootSettings.gm():
 		hud.visible = not hud.visible
 		var hcfg := UiArt.load_settings()
 		hcfg.set_value("debug", "hud", hud.visible)
@@ -675,7 +684,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	# Ctrl+F11: inspect the targeted bot (bot plan diagnostics) - what it's doing and its last decisions, in the chat
-	if event is InputEventKey and event.pressed and not event.echo and event.ctrl_pressed and event.physical_keycode == KEY_F11 			and BootSettings.dev:
+	if event is InputEventKey and event.pressed and not event.echo and event.ctrl_pressed and event.physical_keycode == KEY_F11 			and BootSettings.gm():
 		WorldLink.inspect_target()
 		get_viewport().set_input_as_handled()
 		return
@@ -1267,7 +1276,7 @@ func _click_door(screen_pos: Vector2) -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
-	if not event.ctrl_pressed or not BootSettings.dev:      # (developer mode only: BootSettings.dev)
+	if not event.ctrl_pressed or not BootSettings.gm():     # (GM tools only: BootSettings.gm)
 		return                                               # developer keys are Ctrl+F-keys: plain F-keys are the
 	match event.physical_keycode:                            # client's bindings (group targets, consider ...)
 		KEY_ESCAPE:
@@ -1384,9 +1393,7 @@ func _process_inner(delta: float) -> void:
 				_send_position(delta)
 				_server_attack_tick()
 				_battle_tick()
-				if sky and sky.storm_forced < 0.0:         # the server's storm where you stand (rain, dark sky)
-					var wz := int(region.current.info.id) if region and region.current else int(zone.info.id)
-					sky.storm_target = Server.storm_at(Server.to_region(wz, player.global_position).x)
+				# (the weather where you stand is WeatherModel's now - the same as the server's bots see: SkySystem)
 				if player.sitting and Vector2(player.velocity.x, player.velocity.z).length() > 0.2:
 					_server_sit(false)                     # moving stands you up (GamePlayer.OnPlayerMove)
 		else:
@@ -1847,10 +1854,8 @@ func _on_server_world(kind: String, d: Dictionary) -> void:
 	match kind:
 		"attack_mode":                                     # the server ended (or began) your attack
 			_set_server_attack(bool(d.on), false)
-		"time":                                            # the server's time of day (ms into the game day)
-			if sky:
-				sky.day_increment = Server.day_increment
-				sky.set_hour(fposmod(float(d.time) / 3600000.0, 24.0))
+		"time":                                            # (the server's time packet: the calendar keeps the hour)
+			pass
 
 
 ## Tests: put the player a few metres from a point, facing it.

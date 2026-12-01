@@ -265,7 +265,7 @@ namespace DOL.GS
 			GamePlayer player = source as GamePlayer;
 			if (player != null)
 			{
-				switch (item.Id_nb.StartsWith("tw_") ? item.Id_nb.Substring(3) : item.Id_nb)   // (tw_: a tower quartermaster's, bought for marks)
+				switch (LootUses.RespecKind(item.Id_nb) switch { "single" => "respec_single", "full" => "respec_full", "realm" => "respec_realm", _ => item.Id_nb })   // (tw_ / valor_: bought for marks)
 				{
 					case "respec_single":
 						{

@@ -68,6 +68,10 @@ func _ready() -> void:
 			"presets": {"rpg": ["Shift+G"], "fps": ["Shift+G"], "mmo": ["Shift+G"]}})
 	actions.append({"id": "show_reputation", "label": "Reputation Window", "category": "Show",
 			"presets": {"rpg": ["Shift+L"], "fps": ["Shift+L"], "mmo": ["Shift+L"]}})
+	# the bot orders wheel (owner 2026-11-30: "a way to have this radial menu available on keyboard/mouse"): hold the
+	# key, point with the mouse, let go - Caps Lock, free in every preset (the controller: hold d-pad up)
+	actions.append({"id": "orders_wheel", "label": "Group Orders Wheel (hold, point with the mouse, let go)", "category": "Combat",
+			"presets": {"rpg": ["G"], "fps": ["G"], "mmo": ["G"]}})
 	# Action Combat (owner 2026-10-26, ActionCombatMode): its toggle and buttons. Q / E share the strafe keys on
 	# purpose - in action combat A / D strafe and Q / E are free; R (Reply) is taken only while it is on.
 	for ac in [["action_toggle", "Action Combat On / Off", ["F9"]],

@@ -262,7 +262,14 @@ namespace DOL.GS
 				
 				if (weather == null)
 					return 0;
-				
+
+				// (2026-11-29) The world's weather is WeatherModel now - worked out alike by the client and the bots from
+				// the clock and the place - so no random region storms here; one a GM starts (/weather) still runs and ends.
+				if (weather.StartTime != 0)
+					StopWeather(weather);
+				return DefaultTimerInterval;
+
+#pragma warning disable CS0162
 				if (!Util.Chance(DefaultWeatherChance))
 				{
 					if (weather.StartTime != 0)
@@ -275,6 +282,7 @@ namespace DOL.GS
 				StartWeather(weather);
 				
 				return weather.Duration;
+#pragma warning restore CS0162
 			}
 			catch (Exception ex)
 			{

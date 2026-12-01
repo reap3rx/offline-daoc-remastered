@@ -228,6 +228,8 @@ namespace DOL.GS.Housing
 
 		public static void SpawnLotMarker(DbHouse house)
 		{
+			if (Graveyard.IsHolyLot(house))                  // (claude 2026-11-30: the Hardcore world's graveyards)
+				return;
 			var obj = new GameLotMarker
 			          	{
 			          		X = house.X,

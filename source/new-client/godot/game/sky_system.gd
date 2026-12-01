@@ -29,7 +29,30 @@ var time_scale := 1.0                  # test speed-up on top of the client's ra
 var storm := 0.0                       # current storm level 0..1
 var storm_target := 0.0
 var storm_forced := -1.0               # tests: -1 = let the storm system decide
-var server_driven := false             # the server's weather sets storm_target (ZoneViewer): no storms of our own
+var server_driven := false             # (no longer used: the weather is WeatherModel's, the same as the server's)
+## The world's weather (WeatherModel, owner 2026-11-29): the look where you stand, worked out from the real clock and
+## your place - the same sky the server's bots see. Tests: wx_forced a kind, season_forced a season, wx_shift hours on.
+var wx := {}
+var wx_forced := -1
+var season_forced := -1
+var snow_forced := -1.0
+var wx_shift := 0.0
+var _wx_left := 0.0
+var _snow_left := 0.0
+var snow_cover := 0.0
+var _snow_set := -1.0
+var _season_set := Vector4(-1, -1, -1, -1)
+static var _zone_index := {}
+const WeatherModel := preload("res://game/weather_model.gd")
+const Clock := preload("res://game/world_clock.gd")
+## The world's calendar (Clock, owner 2026-11-29): the hour and date come from the real clock, the same everywhere;
+## _shift_s moves this client's clock for tests (set_hour, set_date) and /weather preview of the time.
+var _shift_s := 0.0
+var sky_now := {}                      # Clock.sky_at: sun and moon, phase, sidereal time, sunrise and sunset, date
+var _steam := 0.0                      # mist rising from wet ground after a summer storm
+var _was_rain := 0.0
+var _cells_left := 0.0
+var _cells := []                       # the storm cells in view (WeatherModel.cells_near), for the sky
 var night_level := 0.0                 # 0 day .. 1 night, for lamps and glows (zone lights)
 var environment: Environment
 var sun: DirectionalLight3D
@@ -176,7 +199,8 @@ func _apply_sky_data() -> void:
 	_sky_mat.set_shader_parameter("moon_size", _f(main, "moon_scale", 15))
 	_sky_mat.set_shader_parameter("star_scale", _f(main, "star_scale", 2.5))
 	_sky_mat.set_shader_parameter("star_density", _f(main, "max_stars", 700))
-	_sky_mat.set_shader_parameter("moon_color", _rgba(main.get("moon_color", [255, 247, 191, 255])))
+	_moon_base = _rgba(main.get("moon_color", [255, 247, 191, 255]))
+	_sky_mat.set_shader_parameter("moon_color", _moon_base)
 	_sky_mat.set_shader_parameter("moonback_color", _rgba(main.get("moonback_color", [16, 51, 89, 255])))
 
 
@@ -256,19 +280,66 @@ func _setup_dungeon() -> void:
 
 
 
+## Tests (and /weather time): the clock to an hour of today, for this client only.
 func set_hour(h: float) -> void:
-	game_seconds = fposmod(h, 24.0) * 3600.0
+	var now := float(Clock.date_of(now_unix()).hour)
+	var d := fposmod(h - now + 12.0, 24.0) - 12.0
+	_shift_s += d * 3600.0 / float(Clock.clock().rate)
+	_tick_clock()
+	_wx_left = 0.0
 	if not dungeon:
 		_update(0.0)
+
+
+## Tests: the clock to a day of the year (0 = the 1st of the first month), the hour kept.
+func set_date(doy: int) -> void:
+	var now := int(Clock.date_of(now_unix()).doy)
+	_shift_s += float(doy - now) * 86400.0 / float(Clock.clock().rate)
+	_tick_clock()
+	_wx_left = 0.0
+
+
+## The real time as this client's clock reads it (unix seconds).
+func now_unix() -> float:
+	return Clock.now() + _shift_s                         # (the world's clock: the real one + resting's offset)
+
+
+## The world's clock jumped (resting at a campfire, a GM's /time - "#WCLK" / "#REST"): the sky, the weather and the
+## snow taken up at once, as they are at the new time, with no slow easing from the old.
+func clock_jumped() -> void:
+	_tick_clock()
+	_wx_left = 0.0
+	_snow_left = 0.0
+	_cells_left = 0.0
+	_steam = 0.0
+	_was_rain = 0.0
+	if zone == null or dungeon:
+		return
+	_refresh_wx()
+	storm = float(wx.get("storm", storm))
+	_update(0.0)
+
+
+func _tick_clock() -> void:
+	var lat := Clock.lat(_realm() if _realm() != "" else "other")
+	sky_now = Clock.sky_at(now_unix(), lat)
+	game_seconds = float(sky_now.date.hour) * 3600.0
 
 
 func hour() -> float:
 	return game_seconds / 3600.0
 
 
-## Night for the old server's IsNightTime: the last and first quarter of the day (18:00 - 6:00).
+## The hour as the old sky's colours read it: 6 at sunrise, 12 at noon, 18 at sunset, whatever the time of year.
+func solar_hour() -> float:
+	return float(sky_now.get("solar", hour()))
+
+
+## Night: the sun below the horizon (the realm's latitude, today) - as the server's Region.IsNightTime.
 func is_night() -> bool:
-	return hour() < 6.0 or hour() >= 18.0
+	if sky_now.is_empty():
+		return hour() < 6.0 or hour() >= 18.0
+	return hour() < float(sky_now.rise) or hour() >= float(sky_now.set)
 
 
 func clock_text() -> String:
@@ -305,22 +376,29 @@ func _process_timed(delta: float) -> void:
 	if _fog_mix < 1.0:
 		_fog_mix = minf(1.0, _fog_mix + delta / ZONE_BLEND_S)
 		apply_view()
+	if time_scale != 1.0:
+		_shift_s += delta * (time_scale - 1.0)              # (tests: the clock run faster)
+	_tick_clock()
 	if dungeon:                                              # the clock still runs (camp timers, night NPCs)
+		_cloud_shadows_off()
 		FxLight.day_scale = 1.0
-		game_seconds = fposmod(game_seconds + delta * day_increment * time_scale, 86400.0)
 		if remastered:
 			_remaster_frame()                                # (the mist follows you)
 		if _wet_set > 0.0 or _flash > 0.0:
 			_weather_off()                                   # (no rain underground: dry, no lightning)
 		return
-	var h := hour()
-	var rate := day_increment * (NIGHT_FACTOR if (h >= 18.0 or h < 6.0) else 1.0)
-	game_seconds = fposmod(game_seconds + delta * rate * time_scale, 86400.0)
 	_weather(delta * time_scale)
 	_update(delta)
 
 
 func _weather(delta: float) -> void:
+	if storm_forced < 0.0 or wx_forced >= 0:
+		_wx_left -= delta
+		if _wx_left <= 0.0 or wx.is_empty():
+			_wx_left = 0.5
+			_refresh_wx()
+		storm = move_toward(storm, float(wx.get("storm", 0.0)), delta / 20.0)
+		return
 	var ss: Dictionary = data.get("storm_system", {})
 	var period := _f(ss, "period", 5) * 60.0
 	_storm_clock += delta
@@ -332,6 +410,115 @@ func _weather(delta: float) -> void:
 			storm_target = 0.0
 	var target := storm_forced if storm_forced >= 0.0 else storm_target
 	storm = move_toward(storm, target, delta / 45.0)          # storms build and clear over ~45 s
+
+
+## The weather here now (WeatherModel), and the snow lying on the ground (every 20 s).
+func _refresh_wx() -> void:
+	if zone == null:
+		return
+	var zid := int(zone.info.get("id", -1))
+	var unix := now_unix() + wx_shift * 3600.0
+	var xy := region_xy()
+	var x := xy.x
+	var l := WeatherModel.now_look(zid, xy.x, xy.y, unix)
+	if wx_forced >= 0:                                  # (tests and /wx: one kind, held)
+		var forced := WeatherModel.look(wx_forced)
+		for k in forced:
+			l[k] = forced[k]
+		for k in ["next_cover", "prev_cover", "here_cover"]:
+			l[k] = forced.cover
+		for k in ["next_storm", "prev_storm", "here_storm"]:
+			l[k] = forced.storm
+		l.next_bolt = forced.bolt
+		l.kind = wx_forced
+		l.severe_now = float(forced.severe) > 0.5
+		l.cell = 0.0
+		l.rainbow = _t("rainbow_force", 0.0)
+		storm = float(l.storm)                           # (held: no easing in)
+	# mist rising off the wet ground after a summer downpour, as the sun comes back
+	var month := int(Clock.date_of(unix).month)
+	var rain_now := float(l.rain)
+	if _was_rain > 0.45 and rain_now < 0.1 and month >= 4 and month <= 8 and not is_night():
+		_steam = 1.0
+	_was_rain = lerpf(_was_rain, rain_now, 0.2)
+	_steam = maxf(0.0, _steam - 0.5 / 180.0)                # (three minutes to burn off)
+	l.mist = maxf(float(l.mist), 0.3 * _steam)              # (wisps, not a fog bank: 0.7 whited the land out)
+	wx = l
+	# the storm cells in view, for the sky (every two seconds)
+	_cells_left -= 0.5
+	if _cells_left <= 0.0:
+		_cells_left = 2.0
+		_cells = WeatherModel.cells_near(zid, xy.x, xy.y, unix, 260000.0) if wx_forced < 0 else []
+	_snow_left -= 0.5
+	if _snow_left <= 0.0 or snow_forced >= 0.0:
+		_snow_left = 20.0
+		snow_cover = snow_forced if snow_forced >= 0.0 else WeatherModel.snow_cover(zid, x, unix)
+		if wx_forced in [8, 9, 10] and snow_forced < 0.0:
+			snow_cover = maxf(snow_cover, 0.25 * float(wx_forced - 7))
+	_season_look(unix)
+
+
+## Where you stand in the region (game units, x east, y south): the fronts come from the west.
+func region_xy() -> Vector2:
+	if _follow == null or zone == null:
+		return Vector2.ZERO
+	if _zone_index.is_empty():
+		var ix = JSON.parse_string(FileAccess.get_file_as_string("res://content/zones/zones_index.json"))
+		_zone_index = ix if ix is Dictionary else {"_": {}}
+	var z: Dictionary = _zone_index.get(str(int(zone.info.get("id", -1))), {})
+	return Vector2(_follow.global_position.x / 0.025 + float(z.get("x", 0)) * 8192.0,
+			_follow.global_position.z / 0.025 + float(z.get("y", 0)) * 8192.0)
+
+
+func region_x() -> float:
+	return region_xy().x
+
+
+## The year's colours for the trees, grass and leaves (WeatherModel.year_look, by the day of the year): buds in April,
+## deep green in summer, turning late September, at their best mid-October, falling through November, bare to March.
+## season_forced (tests, /weather season) holds a season's middle.
+const SEASON_MID_DOY := [105, 196, 288, 15]
+
+
+func _season_look(unix: float) -> void:
+	var d := Clock.date_of(unix)
+	var doy_f := float(d.doy) + float(d.hour) / 24.0
+	if season_forced >= 0:
+		doy_f = float(SEASON_MID_DOY[season_forced])
+	var y := WeatherModel.year_look(doy_f)
+	var on := remastered and _t("seasons", 1.0) > 0.5
+	var leaf: Color = y.leaf
+	var leaf_a := float(y.leaf_a) if on else 0.0
+	var bare := float(y.bare) if on else 0.0
+	var grass: Color = y.grass
+	var grass_a := float(y.grass_a) if on else 0.0
+	var key := Vector4(leaf_a, bare, grass_a, leaf.r + grass.g)
+	if key.is_equal_approx(_season_set):
+		return
+	_season_set = key
+	RenderingServer.global_shader_parameter_set("season_leaf", Color(leaf.r, leaf.g, leaf.b, leaf_a))
+	RenderingServer.global_shader_parameter_set("season_bare", bare)
+	RenderingServer.global_shader_parameter_set("season_grass", Color(grass.r, grass.g, grass.b, grass_a))
+
+
+## The season now (0 spring .. 3 winter), for the leaves and fireflies.
+func season() -> int:
+	if season_forced >= 0:
+		return season_forced
+	return Clock.season_of(int(Clock.date_of(now_unix()).month))
+
+
+## For the calendar on the HUD: the date and time in the realm's own names, the sun and moon, the weather before, now
+## and to come.
+func calendar() -> Dictionary:
+	var realm := _realm() if _realm() != "" else "hib"
+	var d: Dictionary = sky_now.get("date", Clock.date_of(now_unix()))
+	return {"time": Clock.time_text(float(d.hour)), "date": Clock.date_text(d, realm), "feast": Clock.feast(d, realm),
+			"hour": float(d.hour), "rise": float(sky_now.get("rise", 6.0)), "set": float(sky_now.get("set", 18.0)),
+			"phase": float(sky_now.get("phase", 0.5)), "dungeon": dungeon,
+			"prev": int(wx.get("prev_kind", wx.get("kind", 0))), "now": int(wx.get("kind", 0)),
+			"next": int(wx.get("next_kind", wx.get("kind", 0))), "severe": bool(wx.get("severe_now", false)),
+			"cell": float(wx.get("cell", 0.0))}
 
 
 func _phase_weights(h: float) -> Dictionary:
@@ -380,17 +567,18 @@ func _blend_in(d: Dictionary, section: String, key: String, w: Dictionary) -> Va
 
 
 func _update(_delta: float) -> void:
-	var h := hour()
+	if sky_now.is_empty():
+		_tick_clock()
+	var h := solar_hour()
 	var w := _phase_weights(h)
 	night_level = clampf(float(w.night) + 0.5 * (float(w.dawn) + float(w.dusk)) + storm * 0.3, 0.0, 1.0)
 	FxLight.day_scale = lerpf(0.3, 1.0, night_level)          # (spell lights: a third as strong in full sun)
 	for zl in _zones():
 		(zl as ZoneLoader).set_light_level(night_level)
-	# sun path: rises in the east at 06:00, highest at noon tilted south by the ecliptic angle, sets west at 18:00
-	var tilt := deg_to_rad(_f(data.get("main", {}), "ecliptic_angle", 15))
-	var theta := (h - 6.0) / 12.0 * PI
-	var sun_dir := Vector3(cos(theta), sin(theta) * cos(tilt), sin(theta) * sin(tilt)).normalized()
-	var moon_dir := -sun_dir
+	# the sun and moon where they really are (Clock: the realm's latitude, the day of the year, the hour; the moon by
+	# its phase) - a long low winter day, a high summer one; the old sky's colours follow the solar hour above
+	var sun_dir: Vector3 = sky_now.get("sun", Vector3.UP)
+	var moon_dir: Vector3 = sky_now.get("moon", -sun_dir)
 	_sky_mat.set_shader_parameter("sun_dir", sun_dir)
 	_sky_mat.set_shader_parameter("moon_dir", moon_dir)
 
@@ -436,18 +624,32 @@ func _update(_delta: float) -> void:
 				* (_t("ambient", 1.0) if remastered else 1.0)
 	if fog != null:
 		environment.fog_light_color = fog
-	var light_dir := sun_dir if sun_dir.y > -0.05 else moon_dir     # at night the moon lights the world
+	var light_dir := sun_dir if sun_dir.y > -0.05 else (moon_dir if moon_dir.y > 0.0 else Vector3(-sun_dir.x, 0.35, -sun_dir.z).normalized())  # at night the moon lights the world (set: the sky's glow)
 	var up := light_dir if light_dir.y > 0.02 else Vector3(light_dir.x, 0.02, light_dir.z).normalized()
 	sun.look_at_from_position(Vector3.ZERO, -up, Vector3.UP if absf(up.y) < 0.99 else Vector3.FORWARD)
 	if dyn != null:
 		sun.light_color = dyn
 	var horizon_fade := clampf(absf(light_dir.y) * 5.0, 0.0, 1.0)
 	sun.light_energy = float(dyn_amount if dyn_amount != null else 0.6) * LIGHT_SCALE * horizon_fade
+	if remastered:
+		# overcast (owner 2026-11-30: "sun shafts ... in bad weather they can be blinding"): what of the sun comes
+		# through the clouds in its way (sun_open, _sun_through) - under a closed sky little direct light and soft,
+		# faint shadows; the light lost goes to the sky's even light, so the land goes flat and grey, not dark
+		var open_g := sun_sky if _cs_on else sun_open
+		var open_k := lerpf(_t("overcast_sun", 0.12), 1.0, open_g)
+		var full_e := sun.light_energy
+		sun.light_energy = full_e * open_k
+		sun.shadow_opacity = lerpf(_t("overcast_shadow", 0.3), 1.0, open_g)
+		if amb != null:
+			environment.ambient_light_energy += full_e * (1.0 - open_k) * _t("overcast_fill", 0.35)
 	if fog != null:
 		for zl in _zones():
 			(zl as ZoneLoader).set_water_light(up, sun.light_color, Color(fog).lightened(0.15))
 	if _rain:
-		_rain.amount_ratio = 0.0 if _snowing() else clampf(storm * 1.2 - 0.15, 0.0, 1.0)   # (snow zones: AmbientLife's snow)
+		if not wx.is_empty():
+			_rain.amount_ratio = clampf(float(wx.rain) * _t("rain", 1.0), 0.0, 1.0)
+		else:
+			_rain.amount_ratio = 0.0 if _snowing() else clampf(storm * 1.2 - 0.15, 0.0, 1.0)   # (snow zones: AmbientLife's snow)
 		_rain.emitting = _rain.amount_ratio > 0.01
 		if _follow:
 			# emit from the client's rain ceiling above the player (following the feet put the emitter at ground
@@ -646,7 +848,13 @@ const REALM_GRADES := {
 
 
 ## Graphics.apply_scene: on / off (and again after any graphics change - the classic settings it overrides).
+## The player's own switches (Options > VIDEO > WEATHER AND SKY, GraphicsSettings): over every zone's look.
+static var opts := {}
+
+
 static func _t(key: String, v: float) -> float:
+	if opts.has(key):
+		return float(opts[key])
 	if _look_mix < 1.0 and (_look_from.has(key) or _look_to.has(key)):
 		return lerpf(float(_look_from.get(key, v)), float(_look_to.get(key, v)), smoothstep(0.0, 1.0, _look_mix))
 	return float(tune.get(key, v))
@@ -686,6 +894,8 @@ func set_remastered(on: bool) -> void:
 			environment.fog_light_energy = 1.0
 		if sun:
 			sun.shadow_blur = 2.5
+			sun.shadow_opacity = 1.0
+		_cloud_shadows_off()
 		if _world:
 			_world.camera_attributes = null
 		if _mist:
@@ -812,18 +1022,31 @@ func _remaster_frame(w: Dictionary = {}, sun_dir := Vector3.UP) -> void:
 		mist = 0.01 + 0.03 * amount
 	else:
 		var haze := 0.0015 + 0.00012 * amount * 100.0     # the zone's own fog amount: 15 a light haze, 60 thick
-		haze *= 1.0 + 2.0 * dawn + 0.5 * night + 0.6 * dusk + 2.0 * storm
+		var wmist := float(wx.get("mist", 0.0)) * _t("wx_mist", 1.0)
+		haze *= 1.0 + 2.0 * dawn + 0.5 * night + 0.6 * dusk + 2.0 * storm + 5.0 * wmist
 		environment.volumetric_fog_density = clampf(haze * _t("fog", 1.0), 0.0005, 0.04)
 		# near-white: the light's own colour tints it (the zone fog's blue-grey made a cyan wash)
 		environment.volumetric_fog_albedo = environment.fog_light_color.lerp(Color(1, 1, 1), _t("albedo_white", 0.8)) * _t("albedo", 0.85)
 		environment.volumetric_fog_emission = environment.fog_light_color * (0.01 * night)
-		mist = 0.05 * dawn + 0.025 * night + 0.015 * dusk + 0.02 * storm
+		mist = 0.05 * dawn + 0.025 * night + 0.015 * dusk + 0.02 * storm + 0.06 * wmist
 		# sunlight lights the haze strongly (shafts); the moon only faintly, and scattered less toward you - a bright
 		# moon washed the whole night sky and the ground's colours out (owner 2026-10-28); bloom softer at night
 		var day := clampf((sun_dir.y + 0.05) * 8.0, 0.0, 1.0)
+		# the shafts are the sun's light in the haze: only as much as comes through the clouds (sun_open squared - a
+		# thin veil already softens them), fewer in falling rain; under a closed sky the haze glows evenly (less
+		# forward scattering) instead of one bright beam toward a sun no one can see (owner 2026-11-30)
+		var rain_k := (1.0 - 0.6 * clampf(float(wx.get("rain", 0.0)), 0.0, 1.0)) * (1.0 - 0.6 * clampf(float(wx.get("mist", 0.0)), 0.0, 1.0))
+		# with the cloud shadows on, the haze's light follows the whole sky's openness and the shaft volume below puts
+		# the gaps in it (stage 3b); off, the gap above you lights all of it (stage 2)
+		var so := sun_sky if _cs_on else sun_open
 		if sun:
-			sun.light_volumetric_fog_energy = lerpf(_t("moonfog", 0.15), _t("sunfog", 1.6), day)
-		environment.volumetric_fog_anisotropy = lerpf(_t("moon_aniso", 0.3), _t("aniso", 0.7), day)
+			sun.light_volumetric_fog_energy = lerpf(_t("moonfog", 0.15), _t("sunfog", 1.6), day) * so * so * rain_k
+		environment.volumetric_fog_anisotropy = lerpf(_t("overcast_aniso", 0.15),
+				lerpf(_t("moon_aniso", 0.3), _t("aniso", 0.7), day), so * (1.0 - 0.6 * clampf(float(wx.get("mist", 0.0)), 0.0, 1.0)))
+		environment.fog_sun_scatter = _t("scatter", 0.12) * sun_open
+		# the haze under a closed sky still lit, by the sky's own light (unlit, a thick mist went navy blue)
+		environment.volumetric_fog_ambient_inject = _t("inject", 0.2) + _t("overcast_inject", 0.6) * (1.0 - so)
+		_shafts_frame()
 		environment.glow_intensity = lerpf(_t("glow_night", 0.3), _t("glow", 0.5), day)
 		environment.tonemap_exposure = exposure_now(day)
 	var glow := 1.0 if dungeon else lerpf(_t("lampday", 0.1), 1.0, night_level)
@@ -912,6 +1135,37 @@ func _set_extras(on: bool) -> void:
 ## with it; lightning in heavy storms; the ground and stone getting wet in the rain and drying after. All tunable in the
 ## look panel (WEATHER); none of it in the classic look.
 var _cloud_clock := 0.0
+## How much of the sun (or the moon) comes through the clouds in its way, 0..1, eased (owner 2026-11-30: sun shafts
+## blinding in storms, "they really shouldn't exist in true overcast conditions, and if they do peak through, it
+## should come through the cloud layer"). The sky's own cloud map (sky.gdshader cloud_density, without its fine
+## detail) sampled along the light through the cloud slab: a gap drifting across the sun brings a sunny spell, shafts
+## and shadows, then it closes again. The clouds sit around you (metres from the eye), so it changes with the wind,
+## not with where you walk.
+var sun_open := 1.0
+var _open_target := 1.0
+var _open_left := 0.0
+## How open the sky is as a whole (no overcast: 1), without where its gaps are - the sun's strength everywhere while
+## the cloud shadows (below) put the gaps on the land.
+var sun_sky := 1.0
+var _sky_target := 1.0
+## Cloud shadows (owner 2026-11-30, stage 3a): the clouds are fixed to the world (_cloud_origin: the camera's place in
+## the region, metres - the sky shader's cloud_origin), and a map of how much sun gets through them round the camera
+## (CS_SIZE across, CS_RES texels, drawn on the GPU from the sky's own cloud map: CLOUD_MAP_SHADER) is handed to every
+## lit shader (cloud_shade.gdshaderinc: global cloud_shadow_map / cloud_shadow_tex). Options: CLOUD SHADOWS.
+var _cloud_origin := Vector2.ZERO
+var _cs_vp: SubViewport
+var _cs_mat: ShaderMaterial
+var _cs_left := 0.0
+var _cs_on := false
+var _cs_w := -1.0
+const CS_SIZE := 3200.0
+## The shafts (stage 3b, owner 2026-12-01): most of the haze moved into a fog volume round the camera whose fog shader
+## takes the cloud shadow map along the light - its haze scatters the sun fully under a gap and only a little in a
+## cloud's shadow, so the sun shafts drop from the gaps, slanted with the sun, and the buildings' and trees' own
+## shadows still cut them (the sun's shadows in the haze). The rest of the haze stays even (the world's fog).
+var _shaft_vol: FogVolume
+var _shaft_mat: ShaderMaterial
+const CS_RES := 256
 var _wet := 0.0
 var _wet_set := -1.0
 var _wind_set := -1.0
@@ -935,13 +1189,33 @@ func _weather_fx(delta: float, sun_dir: Vector3) -> void:
 	_sky_mat.set_shader_parameter("remaster_clouds", 1.0 if on else 0.0)
 	_sky_mat.set_shader_parameter("cloud_full", _t("cloud_full", 0.0))
 	_sky_mat.set_shader_parameter("cloud_jitter", _t("cloud_jitter", 0.4))
+	if not on:                                            # (no clouds drawn: how overcast it is, without the gaps)
+		var cv := float(wx.get("cover", storm)) if not wx.is_empty() else storm
+		sun_open = move_toward(sun_open, 1.0 - smoothstep(0.6, 0.97, cv), delta / 3.0)
+		sun_sky = sun_open
+		_cloud_shadows_off()
 	if on:
-		_sky_mat.set_shader_parameter("cloud_cover", lerpf(_t("cloud_cover", 0.5), 0.97, storm))
+		if wx.is_empty():
+			_sky_mat.set_shader_parameter("cloud_cover", lerpf(_t("cloud_cover", 0.5), 0.97, storm))
+			_sky_mat.set_shader_parameter("front_on", 0.0)
+		else:
+			# the weather systems laid out across the sky: this one overhead, the next coming in from the west (it
+			# reaches you over the last fifth of this one), the last going away east
+			_sky_mat.set_shader_parameter("cloud_cover", clampf(float(wx.cover) * _t("cover", 1.0), 0.0, 1.0))
+			_sky_mat.set_shader_parameter("front_on", 1.0)
+			_sky_mat.set_shader_parameter("front", Vector4(float(wx.here_cover), float(wx.next_cover), float(wx.prev_cover), float(wx.f)))
+			_sky_mat.set_shader_parameter("front_storm", Vector3(float(wx.here_storm), float(wx.next_storm), float(wx.prev_storm)))
 		_sky_mat.set_shader_parameter("cloud_storm", storm)
+		_feed_cells()
 		_cloud_clock += delta * (1.0 + 2.5 * storm) * _t("cloud_speed", 1.0)
 		_sky_mat.set_shader_parameter("cloud_clock", _cloud_clock)
-		var lit_dir := sun_dir if sun_dir.y > -0.05 else -sun_dir     # the moon at night (the light the sun node carries)
+		_cloud_origin = _cloud_origin_now()
+		_sky_mat.set_shader_parameter("cloud_origin", _cloud_origin)
+		var md: Vector3 = sky_now.get("moon", -sun_dir)
+		var lit_dir := sun_dir if sun_dir.y > -0.05 else (md if md.y > 0.0 else Vector3(-sun_dir.x, 0.35, -sun_dir.z).normalized())
 		_sky_mat.set_shader_parameter("cloud_light_dir", lit_dir)
+		_sun_through(lit_dir, delta)
+		_cloud_shadows(lit_dir, delta)
 		var light := Color(0, 0, 0)
 		var day := clampf((sun_dir.y + 0.05) * 6.0, 0.0, 1.0)
 		if sun:                                                   # (moonlit clouds dimmer than the moonlit ground)
@@ -953,13 +1227,18 @@ func _weather_fx(delta: float, sun_dir: Vector3) -> void:
 		_sky_mat.set_shader_parameter("cloud_amb", Vector3(amb.r, amb.g, amb.b))
 	# lightning: a heavy storm's flashes, one to three flickers each
 	var bolts := _t("lightning", 1.0)
-	if storm > 0.6 and bolts > 0.0 and not _snowing():
+	var local_bolts := (float(wx.bolt) > 0.3) if not wx.is_empty() else (storm > 0.6 and not _snowing())
+	_far_lightning(delta, sun_dir)
+	if local_bolts and bolts > 0.0:
 		_flash_next -= delta
 		if _flash_next <= 0.0:
 			_flash_pulses = _flash_rng.randi_range(1, 3)
 			_flash = _flash_rng.randf_range(0.6, 1.0)
 			lightning.emit(_flash)
 			_flash_next = _flash_rng.randf_range(5.0, 16.0) / maxf(storm, 0.6)
+			if bool(wx.get("severe_now", false)):          # (severe: close, bright and often)
+				_flash_next /= 3.0
+				_flash = minf(_flash * 1.5, 1.6)
 	if _flash > 0.0:
 		_flash = maxf(_flash - delta * 7.0, 0.0)
 		if _flash == 0.0 and _flash_pulses > 1:
@@ -970,6 +1249,8 @@ func _weather_fx(delta: float, sun_dir: Vector3) -> void:
 		environment.ambient_light_energy += _flash * bolts * 0.9
 	# the wind picks up with the storm
 	var wind := _t("wind", 1.0) * (1.0 + _t("storm_wind", 1.5) * storm)
+	if not wx.is_empty():
+		wind = _t("wind", 1.0) * float(wx.wind)
 	if absf(wind - _wind_set) > 0.01:
 		_wind_set = wind
 		RenderingServer.global_shader_parameter_set("wind_strength", wind)
@@ -984,6 +1265,43 @@ func _weather_fx(delta: float, sun_dir: Vector3) -> void:
 	if absf(wet - _wet_set) > 0.004:
 		_wet_set = wet
 		RenderingServer.global_shader_parameter_set("wetness", wet)
+	# snow lying on the ground and on everything facing up (WeatherModel.snow_cover; Options: SEASONS & SNOW)
+	var sc := snow_cover * _t("snow_cover", 1.0) if _t("seasons", 1.0) > 0.5 else 0.0
+	if absf(sc - _snow_set) > 0.004:
+		_snow_set = sc
+		RenderingServer.global_shader_parameter_set("snow_cover", sc)
+	# a rainbow: after a shower or a storm has passed, with the sun out and low behind you
+	var bow := 0.0
+	if not wx.is_empty():
+		var sun_up := rad_to_deg(asin(clampf(sun_dir.y, -1.0, 1.0)))
+		bow = float(wx.rainbow) * smoothstep(1.0, 6.0, sun_up) * (1.0 - smoothstep(34.0, 42.0, sun_up)) \
+				* (1.0 - smoothstep(0.75, 0.95, float(wx.cover))) * _t("rainbow", 1.0)
+	_sky_mat.set_shader_parameter("rainbow", bow)
+	_sev_shown = move_toward(_sev_shown, 1.0 if bool(wx.get("severe_now", false)) else 0.0, delta / 30.0)
+	_sky_mat.set_shader_parameter("severe", _sev_shown * _t("severe_sky", 1.0))
+
+
+var _sev_shown := 0.0
+
+
+## The storm cells nearest you into the sky (where they are from you, in metres; how big; how strong).
+func _feed_cells() -> void:
+	var at := region_xy()
+	var list := []
+	for c in _cells:
+		# (in the sky four times as far off and as wide as on the ground - 0.1 m a unit, not 0.025: the clouds are at
+		# real heights, 1.2 to 2.6 km, and a cell a zone across would be a thin column there; this way it stands as a
+		# tower on the horizon from afar, in the same direction, and fills the sky once it is over you)
+		var d := Vector2(float(c[0]) - at.x, float(c[1]) - at.y) * 0.1
+		list.append([d.length(), Vector4(d.x, d.y, float(c[2]) * 0.1, float(c[3]))])
+	list.sort_custom(func(a, b): return float(a[0]) < float(b[0]))
+	var arr := []
+	for i in mini(list.size(), 4):
+		arr.append(list[i][1])
+	while arr.size() < 4:
+		arr.append(Vector4(0, 0, 1, 0))
+	_sky_mat.set_shader_parameter("storm_cells", PackedVector4Array(arr))
+	_sky_mat.set_shader_parameter("cells_n", mini(list.size(), 4))
 
 
 ## Life in the air (AmbientLife): fireflies, falling leaves, snow, dungeon dust round the player.
@@ -992,7 +1310,56 @@ var _life: AmbientLife
 
 
 func _snowing() -> bool:
+	if not wx.is_empty():
+		return remastered and zone != null and not dungeon and float(wx.snow) > 0.01
 	return remastered and zone != null and not dungeon and AmbientLife.snowy(int(zone.info.get("id", -1)))
+
+
+## How hard it snows here now (0..1).
+func snow_amount() -> float:
+	if dungeon or zone == null:
+		return 0.0
+	if not wx.is_empty():
+		return clampf(float(wx.snow) * _t("snow", 1.0), 0.0, 1.0)
+	return clampf(storm * 1.3 - 0.1, 0.0, 1.0) if AmbientLife.snowy(int(zone.info.get("id", -1))) else 0.0
+
+
+## A thunderstorm coming in from the west (the next system's lightning, as its front draws near): far bolts low over
+## the western horizon now and then, the thunder long after and faint.
+var _far_next := 8.0
+var _bolt := 0.0
+var _bolt_rng := RandomNumberGenerator.new()
+
+
+func _far_lightning(delta: float, _sun_dir: Vector3) -> void:
+	var coming := 0.0
+	if not wx.is_empty():
+		coming = float(wx.next_bolt) * smoothstep(0.35, 0.8, float(wx.f))
+		if float(wx.bolt) > 0.3:
+			coming = maxf(coming, 0.6)                    # (in the storm: bolts in the distance too)
+	coming *= _t("far_lightning", 1.0)
+	if _bolt > 0.0:
+		_bolt = maxf(_bolt - delta * 5.0, 0.0)
+		_sky_mat.set_shader_parameter("bolt", Vector4(_bolt_az.x, _bolt_az.y, _bolt_seed, _bolt))
+	if coming <= 0.05:
+		return
+	_far_next -= delta
+	if _far_next > 0.0:
+		return
+	_far_next = _bolt_rng.randf_range(4.0, 14.0) / coming
+	var west := float(wx.bolt) <= 0.3                     # (coming: the west; in it: anywhere)
+	var az := _bolt_rng.randf_range(-0.9, 0.9) if west else _bolt_rng.randf_range(-PI, PI)
+	var dir := Vector2(-cos(az), sin(az)) if west else Vector2(cos(az), sin(az))
+	_bolt_az = dir
+	_bolt_seed = _bolt_rng.randf_range(0.0, 100.0)
+	_bolt = _bolt_rng.randf_range(0.6, 1.0)
+	_sky_mat.set_shader_parameter("bolt", Vector4(dir.x, dir.y, _bolt_seed, _bolt))
+	far_lightning.emit(_bolt * 0.35, _bolt_rng.randf_range(4.0, 9.0))
+
+
+var _bolt_az := Vector2(-1, 0)
+var _bolt_seed := 0.0
+signal far_lightning(strength: float, delay_s: float)   # ZoneAudio: far thunder, long after
 
 
 func _life_tick(sun_dir: Vector3) -> void:
@@ -1012,36 +1379,160 @@ func _life_tick(sun_dir: Vector3) -> void:
 	if "--life-log" in OS.get_cmdline_user_args() and Engine.get_process_frames() % 120 == 0:
 		print("[life] zone %s storm %.2f snowing %s night %.2f at %s" % [zone.info.get("id"), storm, _snowing(), night_level, at])
 	_life.tick(at, _zones(), int(zone.info.get("id", -1)), dungeon, night_level, storm,
-			_wind_set if _wind_set > 0.0 else 1.0, daylight, Callable(self, "_t"), _realm())
+			_wind_set if _wind_set > 0.0 else 1.0, daylight, Callable(self, "_t"), _realm(), snow_amount(),
+			season() if _t("seasons", 1.0) > 0.5 else 1, _firefly_doy())
 
 
-## The night sky (remastered): the moon's phases - a cycle of eight game days, its light waxing and waning with it -
+## The day of the year for the fireflies (midsummer when the seasons are off; tests: --tune=firefly_doy:N).
+func _firefly_doy() -> float:
+	if _t("firefly_doy", -1.0) >= 0.0:
+		return _t("firefly_doy", 180.0)
+	if _t("seasons", 1.0) <= 0.5:
+		return 180.0
+	var d: Dictionary = sky_now.get("date", {})
+	return float(d.get("doy", 180)) + float(d.get("hour", 0.0)) / 24.0 if not d.is_empty() else 180.0
+
+
+## The night sky (remastered): the moon's phases - 29.5 game days new to new (world_clock.gd), its light waxing and waning -
 ## and in Midgard (and Snowdonia) the northern lights on some clear nights, stronger on some than others.
 var moon_illumination := 1.0
 
 
+var _moon_base := Color(1.0, 0.97, 0.75)
+var eclipse_now := 0.0                                      # how much of the sun is covered (Clock.eclipse_at)
+var blood_now := 0.0                                        # a blood moon tonight (Clock.blood_moon)
+
+
 func _night_sky(sun_dir: Vector3) -> void:
-	var days := Time.get_unix_time_from_system() * day_increment / 86400.0
-	var ph := fposmod(days / _t("moon_cycle", 8.0) + 0.5, 1.0)
+	var ph := float(sky_now.get("phase", 0.5))          # (Clock: 29.5 game days new to new)
 	if _t("moon_phase", -1.0) >= 0.0:                         # tests: --tune=moon_phase:0.25
 		ph = _t("moon_phase", 0.5)
 	moon_illumination = (1.0 - cos(ph * TAU)) * 0.5
 	_sky_mat.set_shader_parameter("moon_phase_on", 1.0)
 	_sky_mat.set_shader_parameter("moon_phase", ph)
-	if sun and sun_dir.y <= -0.05:                            # the moon lights the night: less of it, less light
-		sun.light_energy *= lerpf(_t("newmoon_light", 0.4), 1.0, moon_illumination)
-	# the northern lights: Midgard's, or a snow zone's, clear nights; how strong is the night's own (hashed by date)
+	if sun and sun_dir.y <= -0.05:                            # the moon lights the night: less of it, less light, none once set
+		var md: Vector3 = sky_now.get("moon", -sun_dir)
+		sun.light_energy *= lerpf(_t("newmoon_light", 0.4), 1.0, moon_illumination * clampf(md.y * 5.0 + 0.3, 0.0, 1.0))
+	# the northern lights: Midgard's, or a snow zone's, clear nights - the calendar's (Clock.aurora, the same nights the
+	# server blesses and the map's calendar marks: winter's, some of them)
+	var night := Clock.night_no(now_unix())
 	var a := 0.0
 	if _realm() == "mid" or AmbientLife.snowy(int(zone.info.get("id", -1))):
-		var night_no := roundf(days - fposmod(hour() - 12.0, 24.0) / 24.0)   # (one number from noon to the next noon)
-		var h := fposmod(sin(night_no * 12.9898) * 43758.5453, 1.0)
-		var strength := smoothstep(0.3, 0.85, h)
+		var strength := Clock.aurora(night)
 		if _t("aurora_force", -1.0) >= 0.0:
 			strength = _t("aurora_force", 1.0)
 		var dark := clampf(-sun_dir.y * 6.0, 0.0, 1.0)
 		a = strength * dark * clampf(1.0 - storm * 2.5, 0.0, 1.0) * _t("aurora", 1.0)
 	_sky_mat.set_shader_parameter("aurora", a)
 	_sky_mat.set_shader_parameter("aurora_time", Time.get_ticks_msec() / 1000.0)
+	_wonders_sky(sun_dir, night)
+	_star_sky(sun_dir)
+
+
+## The calendar's wonders in the sky (RealmPhenomena.cs; world_clock.gd): a blood moon - the moon red, its light on the
+## land reddened - and an eclipse of the sun at midday on some new moons - the moon's disc across the sun, the day
+## dimming to dusk at totality with the corona round the dark disc and the brightest stars out.
+## Tests: --tune=blood_force:1, --tune=eclipse_force:0.95.
+func _wonders_sky(sun_dir: Vector3, night: int) -> void:
+	var b := 1.0 if Clock.blood_moon(night) else 0.0
+	if _t("blood_force", -1.0) >= 0.0:
+		b = _t("blood_force", 1.0)
+	blood_now = move_toward(blood_now, b, get_process_delta_time() * 0.2)
+	_sky_mat.set_shader_parameter("moon_color", _moon_base.lerp(Color(1.0, 0.3, 0.2, _moon_base.a), blood_now * 0.85))
+	if sun and sun_dir.y <= -0.05 and blood_now > 0.0:
+		sun.light_color = sun.light_color.lerp(Color(1.0, 0.42, 0.35), 0.55 * blood_now)
+	var e := Clock.eclipse_at(now_unix())
+	if _t("eclipse_force", -1.0) >= 0.0:
+		e = _t("eclipse_force", 0.95)
+	eclipse_now = e
+	_sky_mat.set_shader_parameter("eclipse", e)
+	if e > 0.0 and sun and sun_dir.y > -0.05:
+		var dark := smoothstep(0.55, 1.0, e)
+		sun.light_energy *= lerpf(1.0, 0.06, dark)
+		environment.ambient_light_energy *= lerpf(1.0, 0.3, dark)
+		_sky_mat.set_shader_parameter("star_visibility", maxf(float(_sky_mat.get_shader_parameter("star_visibility")), 0.55 * smoothstep(0.85, 1.0, e)))
+
+
+## The real night sky (owner 2026-11-29: "our real sky emphasized ... Make the milky way pop though"): the star map
+## (content/sky/starfield.png, every star to magnitude 7.5 and the Milky Way) turned as the real sky turns - for the
+## realm's latitude (Midgard's further north), the hour, and the season (one a week: the summer nights show the
+## Milky Way's bright heart low in the south, autumn's Cassiopeia and Cygnus overhead, winter's Orion) - its faint
+## parts washed out by a bright moon, and now and then a shooting star.
+const STAR_LAT := {"hib": 53.5, "alb": 52.0, "mid": 60.0}
+const SEASON_LST_H := [13.0, 19.0, 1.0, 7.0]           # the sidereal time at midnight, spring .. winter
+var _star_map: Texture2D
+var _star_set := false
+var _meteor_next := 30.0
+var _meteor_t := -1.0
+var _meteor_rng := RandomNumberGenerator.new()
+
+
+func _star_sky(sun_dir: Vector3) -> void:
+	var on := _t("star_map", 1.0) > 0.5
+	if on and _star_map == null:
+		# (read as a plain image - no import step: the star map is a fixed 4096 x 2048 picture, drawn without mipmaps)
+		var img := Image.load_from_file("res://content/sky/starfield.png") if FileAccess.file_exists("res://content/sky/starfield.png") else null
+		_star_map = ImageTexture.create_from_image(img) if img and not img.is_empty() else null
+	on = on and _star_map != null
+	_sky_mat.set_shader_parameter("star_map_on", 1.0 if on else 0.0)
+	if not on:
+		return
+	if not _star_set:
+		_star_set = true
+		_sky_mat.set_shader_parameter("star_map", _star_map)
+	_sky_mat.set_shader_parameter("star_lat", deg_to_rad(Clock.lat(_realm() if _realm() != "" else "other")))
+	var lst_h := float(sky_now.get("lst", 0.0))          # (Clock: the stars turn with the hour and the year)
+	_sky_mat.set_shader_parameter("star_lst", fposmod(lst_h, 24.0) / 24.0 * TAU)
+	_sky_mat.set_shader_parameter("star_gain", _t("star_gain", 2.2))
+	_sky_mat.set_shader_parameter("milky_gain", _t("milky_gain", 1.7))
+	_sky_mat.set_shader_parameter("star_sat", _t("star_sat", 1.35))
+	_sky_mat.set_shader_parameter("twinkle", _t("twinkle", 0.5))
+	var dark := clampf(-sun_dir.y * 6.0, 0.0, 1.0)
+	_sky_mat.set_shader_parameter("moon_wash", 0.035 * moon_illumination * dark * _t("moon_wash", 1.0))
+	# a shooting star: on a dark, clear night, one every minute or two
+	var dt := get_process_delta_time()
+	if _meteor_t >= 0.0:
+		_meteor_t += dt / 0.9
+		if _meteor_t > 1.3:
+			_meteor_t = -1.0
+		_sky_mat.set_shader_parameter("meteor_t", _meteor_t)
+	elif dark > 0.8 and storm < 0.3 and _t("meteors", 1.0) > 0.0:
+		# a meteor shower (Clock.SHOWERS) under way: far more of them, most streaking away from its radiant while it is
+		# up - the Perseids' or the Geminids' peak night one every few seconds
+		var d: Dictionary = sky_now.get("date", {})
+		var sh: Array = Clock.shower_at(float(d.get("doy", 0)) + float(d.get("hour", 0.0)) / 24.0) if not d.is_empty() else [0.0, []]
+		var act := float(sh[0]) * _t("shower_gain", 1.0)
+		var rad := Vector3.ZERO
+		if act > 0.02:
+			var lat := Clock.lat(_realm() if _realm() != "" else "other")
+			var ha := (float(sky_now.get("lst", 0.0)) - float(sh[1][4])) / 24.0 * TAU
+			rad = Clock.sky_dir(ha, deg_to_rad(float(sh[1][5])), lat)
+			if rad.y < 0.05:
+				act *= 0.15                                   # (the radiant below the horizon: hardly any)
+		_meteor_next -= dt * _t("meteors", 1.0) * (1.0 + 11.0 * act)
+		if _meteor_next <= 0.0:
+			_meteor_next = _meteor_rng.randf_range(45.0, 130.0)
+			var a: Vector3
+			var b: Vector3
+			if act > 0.02 and rad.y >= 0.05 and _meteor_rng.randf() < act / (act + 0.09):
+				# a shower meteor: starts 15 to 60 degrees from the radiant, runs straight away from it
+				var away := Vector3.UP.cross(rad).normalized() if absf(rad.y) < 0.99 else Vector3.RIGHT
+				away = away.rotated(rad, _meteor_rng.randf_range(-PI, PI))
+				a = rad.rotated(away.cross(rad).normalized(), deg_to_rad(_meteor_rng.randf_range(15.0, 60.0))).normalized()
+				if a.y < 0.25:
+					a = Vector3(a.x, 0.25 + _meteor_rng.randf() * 0.3, a.z).normalized()
+				var dir := (a - rad * a.dot(rad)).normalized()
+				b = (a + dir * _meteor_rng.randf_range(0.25, 0.45)).normalized()
+			else:
+				var az := _meteor_rng.randf_range(-PI, PI)
+				var el := deg_to_rad(_meteor_rng.randf_range(30.0, 70.0))
+				a = Vector3(cos(az) * cos(el), sin(el), sin(az) * cos(el))
+				var side := Vector3(-sin(az), 0.0, cos(az)) * _meteor_rng.randf_range(-0.6, 0.6)
+				b = (a + side * 0.4 + Vector3(0.0, -_meteor_rng.randf_range(0.18, 0.4), 0.0)).normalized()
+			_sky_mat.set_shader_parameter("meteor_a", a)
+			_sky_mat.set_shader_parameter("meteor_b", b)
+			_meteor_t = 0.0
+			_sky_mat.set_shader_parameter("meteor_t", 0.0)
 
 
 ## The remastered water (owner 2026-10-31): its sky, rain rings and light, and the murk when the camera is under it.
@@ -1109,10 +1600,330 @@ func _weather_off() -> void:
 		_sky_mat.set_shader_parameter("moon_phase_on", 0.0)
 		_sky_mat.set_shader_parameter("remaster_clouds", 0.0)
 		_sky_mat.set_shader_parameter("flash", 0.0)
+		_sky_mat.set_shader_parameter("star_map_on", 0.0)
+		_sky_mat.set_shader_parameter("rainbow", 0.0)
+		_sky_mat.set_shader_parameter("front_on", 0.0)
+		_sky_mat.set_shader_parameter("bolt", Vector4(-1, 0, 0, 0))
+		_sky_mat.set_shader_parameter("meteor_t", -1.0)
 	_flash = 0.0
+	_bolt = 0.0
+	if _snow_set != 0.0:
+		_snow_set = 0.0
+		RenderingServer.global_shader_parameter_set("snow_cover", 0.0)
 	if _under and is_instance_valid(_under):
 		_under.visible = false
 	if _wet_set != 0.0:
 		_wet_set = 0.0
 		RenderingServer.global_shader_parameter_set("wetness", 0.0)
 	_wind_set = -1.0
+
+
+## sun_open's target (every quarter second) from the clouds the sky draws, eased over a few seconds.
+func _sun_through(light_dir: Vector3, delta: float) -> void:
+	_open_left -= delta
+	if _open_left <= 0.0:
+		_open_left = 0.25
+		_open_target = _cloud_transmit(light_dir)
+	sun_open = move_toward(sun_open, _open_target, delta / _t("sun_open_s", 3.0))
+	sun_sky = move_toward(sun_sky, _sky_target, delta / _t("sun_open_s", 3.0))
+
+
+## The light's way out through the cloud slab (1.2 - 2.6 km up): exp(-density along it), as the sky's march.
+func _cloud_transmit(dir: Vector3) -> float:
+	var cover := float(_sky_mat.get_shader_parameter("cloud_cover"))
+	var cstorm := float(_sky_mat.get_shader_parameter("cloud_storm"))
+	var fr := Vector4(0.4, 0.4, 0.4, 0.5)
+	var fs := Vector3.ZERO
+	var fronts := float(_sky_mat.get_shader_parameter("front_on")) > 0.5
+	if fronts:
+		fr = _sky_mat.get_shader_parameter("front")
+		fs = _sky_mat.get_shader_parameter("front_storm")
+	var y := maxf(dir.normalized().y, 0.05)                 # (low sun: a long way through, capped as the sky's)
+	var d := dir.normalized()
+	var t0 := CLOUD_LO / y
+	var t1 := minf(CLOUD_HI / y, 45000.0)
+	if t1 <= t0:
+		return 1.0
+	var n := 10
+	var dt := (t1 - t0) / n
+	var sum := 0.0
+	for i in n:
+		var p := d * (t0 + dt * (i + 0.5))
+		var cv := cover
+		var cs := cstorm
+		if fronts:
+			var at := _front_at(p.x, fr, fs)
+			var here := _front_at(0.0, fr, fs)
+			cv = clampf(cover + at.x - here.x, 0.0, 1.0)
+			cs = clampf(cstorm + at.y - here.y, 0.0, 1.0)
+		sum += _cloud_base(p, cv, cs) * dt
+	# a true overcast or a full storm: no sun at all, whatever thin places the map has (the sky's fine detail and
+	# lit edges read as grey there, not as gaps)
+	var closed := maxf(smoothstep(0.72, 0.9, cover), smoothstep(0.55, 0.9, cstorm))
+	_sky_target = 1.0 - closed
+	return exp(-lerpf(0.010, 0.022, cstorm) * sum) * (1.0 - closed)
+
+
+const CLOUD_LO := 1200.0
+const CLOUD_HI := 2600.0
+
+
+func _cloud_base(p: Vector3, cover: float, cstorm: float) -> float:
+	var ht := (p.y - CLOUD_LO) / (CLOUD_HI - CLOUD_LO)
+	if ht < 0.0 or ht > 1.0:
+		return 0.0
+	var q := (Vector2(p.x, p.z) + _cloud_origin) * 0.00032 + Vector2(1.0, 0.35) * _cloud_clock * 0.004 + Vector2(37.37, 91.71) \
+			+ Vector2(0.11, -0.07) * ht
+	var base := _fbm2(q)
+	var thr := lerpf(0.6, 0.26, cover)
+	var shape := smoothstep(thr, thr + 0.3, base)
+	var top := lerpf(0.55, 0.95, cstorm)
+	return shape * smoothstep(0.0, 0.3, ht) * (1.0 - smoothstep(top * shape, top * shape + 0.25, ht))
+
+
+static func _front_at(x: float, fr: Vector4, fs: Vector3) -> Vector2:
+	var s := fr.w - x / 26000.0
+	var here := Vector2(fr.x, fs.x)
+	if s >= 0.8:
+		return here.lerp(Vector2(fr.y, fs.y), smoothstep(0.8, 1.0, s))
+	if s < 0.0:
+		return here.lerp(Vector2(fr.z, fs.z), smoothstep(0.0, -0.2, s))
+	return here
+
+
+## (32-bit unsigned products, as the shader's uint arithmetic, without 64-bit overflow)
+static func _mul32(a: int, b: int) -> int:
+	return (a * (b & 0xFFFF) + (((a * (b >> 16)) & 0xFFFF) << 16)) & 0xFFFFFFFF
+
+
+static func _hc2(x: int, y: int) -> float:
+	var n := _mul32(x & 0xFFFFFFFF, 1597334677) ^ _mul32(y & 0xFFFFFFFF, 3812015801)
+	n = _mul32(n ^ (n >> 16), 2246822519)
+	n ^= n >> 13
+	n = _mul32(n, 3266489917)
+	n ^= n >> 16
+	return float(n & 16777215) / 16777216.0
+
+
+static func _vn2(p: Vector2) -> float:
+	var ix := int(floorf(p.x))
+	var iy := int(floorf(p.y))
+	var fx: float = p.x - floorf(p.x)
+	var fy: float = p.y - floorf(p.y)
+	fx = fx * fx * (3.0 - 2.0 * fx)
+	fy = fy * fy * (3.0 - 2.0 * fy)
+	return lerpf(lerpf(_hc2(ix, iy), _hc2(ix + 1, iy), fx), lerpf(_hc2(ix, iy + 1), _hc2(ix + 1, iy + 1), fx), fy)
+
+
+static func _fbm2(p: Vector2) -> float:
+	var s := 0.0
+	var a := 0.5
+	for i in 5:
+		s += a * _vn2(p)
+		p = p * 2.03 + Vector2(17.1, 9.2)
+		a *= 0.5
+	return s / 0.97
+
+
+## The camera's place in the region (metres, x east, z south): the clouds' origin, so they stay put as you move.
+func _cloud_origin_now() -> Vector2:
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	var c := Vector2(cam.global_position.x, cam.global_position.z) if cam else Vector2.ZERO
+	if _follow == null or zone == null:
+		return c
+	return region_xy() * 0.025 + c - Vector2(_follow.global_position.x, _follow.global_position.z)
+
+
+## The cloud shadow map, redrawn ten times a second (the clouds drift ~13 m a second): its middle snapped to its
+## texels in the region (so the shadows don't shimmer as you move), the shaders told where it lies in the world.
+func _cloud_shadows(lit_dir: Vector3, delta: float) -> void:
+	var w := _t("cloud_shadows", 1.0) * clampf((lit_dir.y - 0.03) * 10.0, 0.0, 1.0)
+	if w <= 0.0:
+		_cloud_shadows_off()
+		return
+	_cs_on = true
+	if _cs_vp == null:
+		_cs_vp = SubViewport.new()
+		_cs_vp.name = "CloudShadowMap"
+		_cs_vp.size = Vector2i(CS_RES, CS_RES)
+		_cs_vp.disable_3d = true
+		_cs_vp.transparent_bg = false
+		_cs_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+		var r := ColorRect.new()
+		r.size = Vector2(CS_RES, CS_RES)
+		_cs_mat = ShaderMaterial.new()
+		var sh := Shader.new()
+		sh.code = CLOUD_MAP_SHADER
+		_cs_mat.shader = sh
+		r.material = _cs_mat
+		_cs_vp.add_child(r)
+		add_child(_cs_vp)
+		RenderingServer.global_shader_parameter_set("cloud_shadow_tex", _cs_vp.get_texture())
+	_cs_left -= delta
+	if _cs_left > 0.0:
+		return
+	_cs_left = 0.1
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var texel := CS_SIZE / float(CS_RES)
+	var centre_r := (_cloud_origin / texel).round() * texel
+	var centre_g := centre_r - (_cloud_origin - Vector2(cam.global_position.x, cam.global_position.z))
+	for k in ["cloud_cover", "cloud_storm", "front_on", "front", "front_storm"]:
+		var val = _sky_mat.get_shader_parameter(k)
+		if val != null:
+			_cs_mat.set_shader_parameter(k, val)
+	_cs_mat.set_shader_parameter("centre", centre_r)
+	_cs_mat.set_shader_parameter("size", CS_SIZE)
+	_cs_mat.set_shader_parameter("eye", _cloud_origin)
+	_cs_mat.set_shader_parameter("light_dir", lit_dir)
+	_cs_mat.set_shader_parameter("clock", _cloud_clock)
+	_cs_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	_cs_w = w
+	RenderingServer.global_shader_parameter_set("cloud_shadow_map", Vector4(centre_g.x, centre_g.y, CS_SIZE, w))
+
+
+func _cloud_shadows_off() -> void:
+	_cs_on = false
+	if _shaft_vol:
+		_shaft_vol.visible = false
+	if _cs_w != 0.0:
+		_cs_w = 0.0
+		RenderingServer.global_shader_parameter_set("cloud_shadow_map", Vector4(0.0, 0.0, CS_SIZE, 0.0))
+
+
+## The cloud shadow map: for each texel (a spot on the land, in the region) the light's way out through the cloud slab
+## - the sky shader's cloud map without its fine detail (keep in step with sky.gdshader cloud_density and
+## _cloud_base above): r = exp(-density along it).
+const CLOUD_MAP_SHADER := """
+shader_type canvas_item;
+uniform vec2 centre;          // the map's middle (region metres)
+uniform float size = 3200.0;
+uniform vec2 eye;             // the camera (region metres): the sky's clouds are laid out from it
+uniform vec3 light_dir = vec3(0.0, 1.0, 0.0);
+uniform float clock = 0.0;
+uniform float cloud_cover = 0.4;
+uniform float cloud_storm = 0.0;
+uniform float front_on = 0.0;
+uniform vec4 front = vec4(0.4, 0.4, 0.4, 0.5);
+uniform vec3 front_storm = vec3(0.0);
+
+float hc2(ivec2 i) {
+	uint n = uint(i.x) * 1597334677u ^ uint(i.y) * 3812015801u;
+	n = (n ^ (n >> 16u)) * 2246822519u;
+	n ^= n >> 13u;
+	n *= 3266489917u;
+	n ^= n >> 16u;
+	return float(n & 16777215u) / 16777216.0;
+}
+float vn2(vec2 p) {
+	ivec2 i = ivec2(floor(p));
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hc2(i), hc2(i + ivec2(1, 0)), f.x), mix(hc2(i + ivec2(0, 1)), hc2(i + ivec2(1, 1)), f.x), f.y);
+}
+float fbm2(vec2 p) {
+	float s = 0.0;
+	float a = 0.5;
+	for (int i = 0; i < 5; i++) {
+		s += a * vn2(p);
+		p = p * 2.03 + vec2(17.1, 9.2);
+		a *= 0.5;
+	}
+	return s / 0.97;
+}
+vec2 front_at(float x) {
+	float s = front.w - x / 26000.0;
+	vec2 here = vec2(front.x, front_storm.x);
+	if (s >= 0.8) return mix(here, vec2(front.y, front_storm.y), smoothstep(0.8, 1.0, s));
+	if (s < 0.0) return mix(here, vec2(front.z, front_storm.z), smoothstep(0.0, -0.2, s));
+	return here;
+}
+float density(vec3 p) {            // p: metres from the eye, y above it
+	float ht = (p.y - 1200.0) / 1400.0;
+	if (ht < 0.0 || ht > 1.0) return 0.0;
+	vec2 q = (p.xz + eye) * 0.00032 + vec2(1.0, 0.35) * clock * 0.004 + vec2(37.37, 91.71) + vec2(0.11, -0.07) * ht;
+	float base = fbm2(q);
+	float cover = cloud_cover;
+	float cs = cloud_storm;
+	if (front_on > 0.5) {
+		vec2 a = front_at(p.x);
+		vec2 h = front_at(0.0);
+		cover = clamp(cloud_cover + a.x - h.x, 0.0, 1.0);
+		cs = clamp(cloud_storm + a.y - h.y, 0.0, 1.0);
+	}
+	float thr = mix(0.6, 0.26, cover);
+	float shape = smoothstep(thr, thr + 0.3, base);
+	float top = mix(0.55, 0.95, cs);
+	return shape * smoothstep(0.0, 0.3, ht) * (1.0 - smoothstep(top * shape, top * shape + 0.25, ht));
+}
+void fragment() {
+	vec2 w = centre + (UV - 0.5) * size;
+	vec3 d = normalize(light_dir);
+	float y = max(d.y, 0.05);
+	float t0 = 1200.0 / y;
+	float t1 = min(2600.0 / y, 45000.0);
+	float dt = (t1 - t0) / 10.0;
+	float sum = 0.0;
+	for (int i = 0; i < 10; i++) {
+		vec3 p = vec3(w.x - eye.x, 0.0, w.y - eye.y) + d * (t0 + dt * (float(i) + 0.5));
+		sum += density(p) * dt;
+	}
+	float t = exp(-mix(0.010, 0.022, cloud_storm) * sum);
+	COLOR = vec4(t, t, t, 1.0);
+}
+"""
+
+
+## The shaft volume each frame (from _remaster_frame, after the haze's density is set): SHAFT_SHARE of the haze into
+## the volume, its sun taken from the cloud shadow map along the light. Off with the cloud shadows.
+func _shafts_frame() -> void:
+	var k := _t("shaft_share", 0.75) if _cs_on and sun != null else 0.0
+	if k <= 0.0:
+		if _shaft_vol:
+			_shaft_vol.visible = false
+		return
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	if _shaft_vol == null:
+		_shaft_vol = FogVolume.new()
+		_shaft_vol.name = "SunShafts"
+		_shaft_vol.shape = RenderingServer.FOG_VOLUME_SHAPE_BOX
+		_shaft_vol.size = Vector3(280.0, 400.0, 280.0)
+		_shaft_mat = ShaderMaterial.new()
+		var sh := Shader.new()
+		sh.code = SHAFT_SHADER
+		_shaft_mat.shader = sh
+		_shaft_vol.material = _shaft_mat
+		add_child(_shaft_vol)
+	_shaft_vol.visible = true
+	_shaft_vol.global_position = cam.global_position
+	var d := environment.volumetric_fog_density
+	environment.volumetric_fog_density = d * (1.0 - k)
+	var L := sun.global_basis.z.normalized()              # toward the light
+	var ly := maxf(L.y, 0.05)
+	_shaft_mat.set_shader_parameter("density", d * k)
+	_shaft_mat.set_shader_parameter("albedo", environment.volumetric_fog_albedo)
+	_shaft_mat.set_shader_parameter("light_slope", Vector4(-L.x / ly, -L.z / ly, cam.global_position.y, _t("shaft_shade", 0.2)))
+
+
+const SHAFT_SHADER := """
+shader_type fog;
+// The sun shafts (SkySystem._shafts_frame): this share of the haze scatters the sun where the cloud shadow map says
+// it gets through, traced back along the light to the map's level (the camera's height) - columns under the gaps.
+global uniform vec4 cloud_shadow_map;
+global uniform sampler2D cloud_shadow_tex;
+uniform float density = 0.003;
+uniform vec3 albedo = vec3(0.8);
+uniform vec4 light_slope = vec4(0.0, 0.0, 0.0, 0.2);   // xy: ground step per metre up (-L.xz / L.y), z: the map's level, w: the shade's floor
+void fog() {
+	vec2 g = WORLD_POSITION.xz + light_slope.xy * (WORLD_POSITION.y - light_slope.z);
+	vec2 uv = (g - cloud_shadow_map.xy) / cloud_shadow_map.z + 0.5;
+	float t = texture(cloud_shadow_tex, clamp(uv, vec2(0.0), vec2(1.0))).r;
+	t = mix(1.0, t, cloud_shadow_map.w);
+	DENSITY = density;
+	ALBEDO = albedo * mix(light_slope.w, 1.0, t);
+}
+"""
+

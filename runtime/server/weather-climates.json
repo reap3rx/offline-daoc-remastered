@@ -1,0 +1,670 @@
+{
+ "_about": "Offline DAoC Remastered world calendar and weather (2026-11-29): read by game/world_clock.gd, game/weather_model.gd and the server's WorldCalendar.cs / WeatherModel.cs - the same table, the same arithmetic. Built by pipeline/make_climates.py; the shares come from Irish, British and Norwegian climate records (Met Eireann, Met Office, met.no).",
+ "clock": {
+  "epoch_unix": 1796014800,
+  "epoch_game_s": 28792800,
+  "rate": 27,
+  "lat": {
+   "alb": 52.0,
+   "mid": 60.0,
+   "hib": 53.5,
+   "other": 53.0
+  },
+  "front_units_s": 60,
+  "synodic": 29.530588,
+  "new_moon_day": 320.0
+ },
+ "chain": {
+  "step_s": 600,
+  "block": 36,
+  "back": 2,
+  "stay": [
+   0.8,
+   0.7,
+   0.78,
+   0.62,
+   0.62,
+   0.78,
+   0.35,
+   0.45
+  ],
+  "next": [
+   [
+    0,
+    3,
+    1,
+    2,
+    0.5,
+    0.3,
+    0.3,
+    0.1
+   ],
+   [
+    2.5,
+    0,
+    1.5,
+    0.6,
+    1.5,
+    0.6,
+    0.6,
+    0.3
+   ],
+   [
+    0.6,
+    1.2,
+    0,
+    1.2,
+    1.0,
+    2.2,
+    0.4,
+    0.8
+   ],
+   [
+    1.5,
+    2.0,
+    1.5,
+    0,
+    0.3,
+    0.4,
+    0.1,
+    0.1
+   ],
+   [
+    0.6,
+    2.0,
+    1.2,
+    0.5,
+    0,
+    0.8,
+    0.8,
+    0.4
+   ],
+   [
+    0.2,
+    0.6,
+    1.5,
+    0.5,
+    2.2,
+    0,
+    0.6,
+    1.2
+   ],
+   [
+    0.3,
+    1.2,
+    0.8,
+    1.3,
+    1.5,
+    0.6,
+    0,
+    0.3
+   ],
+   [
+    0.2,
+    0.8,
+    1.0,
+    0.2,
+    2.0,
+    1.2,
+    0.3,
+    0
+   ]
+  ],
+  "month": [
+   [
+    26,
+    16,
+    18,
+    10,
+    8,
+    12,
+    1,
+    9
+   ],
+   [
+    27,
+    16,
+    17,
+    10,
+    9,
+    11,
+    1,
+    9
+   ],
+   [
+    28,
+    17,
+    15,
+    9,
+    12,
+    11,
+    1,
+    7
+   ],
+   [
+    30,
+    20,
+    13,
+    7,
+    14,
+    9,
+    2,
+    5
+   ],
+   [
+    34,
+    24,
+    11,
+    6,
+    11,
+    7,
+    4,
+    3
+   ],
+   [
+    36,
+    26,
+    10,
+    5,
+    10,
+    6,
+    5,
+    2
+   ],
+   [
+    35,
+    26,
+    10,
+    5,
+    10,
+    6,
+    6,
+    2
+   ],
+   [
+    33,
+    25,
+    11,
+    6,
+    10,
+    7,
+    6,
+    2
+   ],
+   [
+    30,
+    22,
+    13,
+    9,
+    10,
+    9,
+    3,
+    4
+   ],
+   [
+    27,
+    18,
+    16,
+    10,
+    9,
+    12,
+    2,
+    6
+   ],
+   [
+    26,
+    16,
+    18,
+    11,
+    8,
+    12,
+    1,
+    8
+   ],
+   [
+    26,
+    15,
+    19,
+    11,
+    7,
+    12,
+    1,
+    9
+   ]
+  ],
+  "names": [
+   "high",
+   "fair",
+   "grey",
+   "still",
+   "showery",
+   "front",
+   "stormy",
+   "gale",
+   "severe",
+   "clearing"
+  ],
+  "taper": {
+   "after_wet_steps": 2,
+   "chance": 0.6,
+   "clearing": [
+    0.5,
+    0.35,
+    0.1,
+    0.05,
+    0,
+    0,
+    0,
+    0
+   ],
+   "dry_steps": 12,
+   "dry_floor": 0.2
+  }
+ },
+ "severe": {
+  "start": 0.01,
+  "grow": [
+   0.004,
+   0.012
+  ],
+  "cycle": 3,
+  "month": [
+   0.45,
+   0.45,
+   0.35,
+   0.3,
+   0.55,
+   0.85,
+   1.0,
+   1.0,
+   0.6,
+   0.5,
+   0.5,
+   0.45
+  ]
+ },
+ "cells": {
+  "months": [
+   0,
+   0,
+   0,
+   0.05,
+   0.35,
+   0.7,
+   1.0,
+   0.9,
+   0.45,
+   0.05,
+   0,
+   0
+  ],
+  "grid": 40000,
+  "sub_s": 300,
+  "life_s": 720,
+  "speed": 150,
+  "radius": [
+   22000,
+   42000
+  ],
+  "chance": 0.012
+ },
+ "default": "temperate",
+ "climates": {
+  "mild": {
+   "snow": [
+    0.35,
+    0.3,
+    0.1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.05,
+    0.25
+   ]
+  },
+  "temperate": {
+   "snow": [
+    0.45,
+    0.4,
+    0.2,
+    0.05,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.1,
+    0.35
+   ]
+  },
+  "forest": {
+   "snow": [
+    0.45,
+    0.4,
+    0.2,
+    0.05,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.1,
+    0.35
+   ]
+  },
+  "bog": {
+   "snow": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "coast": {
+   "snow": [
+    0.1,
+    0.1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.05
+   ]
+  },
+  "highland": {
+   "snow": [
+    0.75,
+    0.75,
+    0.55,
+    0.3,
+    0.05,
+    0,
+    0,
+    0,
+    0.05,
+    0.25,
+    0.5,
+    0.7
+   ]
+  },
+  "moor": {
+   "snow": [
+    0.4,
+    0.35,
+    0.15,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.05,
+    0.3
+   ]
+  },
+  "snow": {
+   "snow": [
+    1,
+    1,
+    1,
+    0.95,
+    0.8,
+    0.55,
+    0.45,
+    0.5,
+    0.75,
+    0.95,
+    1,
+    1
+   ]
+  },
+  "dark": {
+   "snow": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "volcanic": {
+   "snow": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "mild_north": {
+   "snow": [
+    0.85,
+    0.85,
+    0.6,
+    0.25,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.1,
+    0.55,
+    0.8
+   ]
+  },
+  "temperate_north": {
+   "snow": [
+    0.9,
+    0.9,
+    0.7,
+    0.35,
+    0.05,
+    0,
+    0,
+    0,
+    0.05,
+    0.2,
+    0.65,
+    0.85
+   ]
+  },
+  "forest_north": {
+   "snow": [
+    0.9,
+    0.9,
+    0.7,
+    0.35,
+    0.05,
+    0,
+    0,
+    0,
+    0.05,
+    0.2,
+    0.65,
+    0.85
+   ]
+  },
+  "highland_north": {
+   "snow": [
+    1,
+    1,
+    0.9,
+    0.6,
+    0.2,
+    0,
+    0,
+    0,
+    0.2,
+    0.5,
+    0.85,
+    1
+   ]
+  },
+  "coast_north": {
+   "snow": [
+    0.6,
+    0.6,
+    0.35,
+    0.1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.05,
+    0.3,
+    0.5
+   ]
+  },
+  "bog_north": {
+   "snow": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "zones": {
+  "0": "mild",
+  "1": "mild",
+  "2": "highland",
+  "3": "highland",
+  "4": "moor",
+  "6": "coast",
+  "7": "forest",
+  "8": "forest",
+  "9": "bog",
+  "10": "temperate",
+  "11": "forest",
+  "12": "snow",
+  "13": "temperate",
+  "14": "highland",
+  "15": "highland",
+  "16": "mild",
+  "17": "temperate",
+  "18": "temperate",
+  "20": "temperate",
+  "26": "mild",
+  "50": "coast",
+  "51": "coast",
+  "52": "coast",
+  "53": "temperate",
+  "54": "coast",
+  "55": "coast",
+  "56": "temperate",
+  "57": "coast",
+  "64": "temperate",
+  "100": "mild_north",
+  "101": "mild_north",
+  "102": "snow",
+  "103": "temperate_north",
+  "104": "volcanic",
+  "105": "forest_north",
+  "106": "highland_north",
+  "107": "bog_north",
+  "108": "snow",
+  "111": "snow",
+  "112": "snow",
+  "113": "snow",
+  "114": "highland_north",
+  "115": "snow",
+  "116": "highland_north",
+  "117": "temperate_north",
+  "118": "temperate_north",
+  "119": "temperate_north",
+  "120": "mild_north",
+  "121": "temperate_north",
+  "122": "coast_north",
+  "151": "coast_north",
+  "152": "snow",
+  "153": "volcanic",
+  "154": "highland_north",
+  "155": "coast_north",
+  "156": "forest_north",
+  "158": "forest_north",
+  "181": "forest",
+  "182": "forest",
+  "183": "temperate",
+  "184": "highland",
+  "185": "coast",
+  "186": "coast",
+  "187": "forest",
+  "200": "mild",
+  "201": "highland",
+  "202": "coast",
+  "203": "coast",
+  "204": "forest",
+  "205": "bog",
+  "206": "temperate",
+  "207": "mild",
+  "208": "dark",
+  "209": "mild",
+  "210": "highland",
+  "211": "highland",
+  "212": "temperate",
+  "213": "temperate",
+  "214": "highland",
+  "215": "temperate",
+  "216": "highland",
+  "217": "temperate",
+  "218": "temperate",
+  "219": "temperate",
+  "225": "temperate",
+  "250": "highland",
+  "251": "temperate",
+  "252": "temperate",
+  "253": "temperate",
+  "260": "mild",
+  "261": "mild",
+  "262": "mild",
+  "266": "temperate",
+  "267": "temperate",
+  "268": "temperate",
+  "272": "mild",
+  "273": "mild",
+  "274": "mild"
+ }
+}

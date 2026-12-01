@@ -116,6 +116,7 @@ static func _load_kinds() -> bool:
 		leaves.set_shader_parameter("albedo_tex", TreeSwap._texture(String(k.leaf)))
 		leaves.set_shader_parameter("tint", Vector3(tint.r, tint.g, tint.b))
 		leaves.set_shader_parameter("height", h * 3.0)        # (sway: a bush moves less than a tree its height)
+		leaves.set_shader_parameter("deciduous", 1.0 if TreeSwap.deciduous(String(kind)) and not String(kind).contains("snow") else 0.0)
 		var bark := ShaderMaterial.new()
 		bark.shader = TreeSwap.BARK_SHADER
 		bark.set_shader_parameter("albedo_tex", TreeSwap._texture(String(k.bark)))

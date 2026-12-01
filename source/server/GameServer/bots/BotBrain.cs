@@ -364,6 +364,10 @@ namespace DOL.AI.Brain
         public virtual bool CanAggroTarget(GameLiving target)
         {
             if (!CompanionEngagementMode.Allows(Body, target)) return false;
+            // a town's door is never a foe (owner 2026-11-30, Bugs & Fixes: a companion attacked a door in Howth): only an
+            // enemy realm's keep or relic door is fought
+            if (target is GameDoor || target is DOL.GS.Keeps.GameKeepDoor { Realm: eRealm.None })
+                return false;
             if (!GameServer.ServerRules.IsAllowedToAttack(Body, target, true))
                 return false;
 
@@ -1304,6 +1308,14 @@ namespace DOL.AI.Brain
             // running from a fight it is losing (a caster or healer: AutonomousWorldTalk) - nothing else moves it
             if (AutonomousWorldTalk.KeepFleeing(BotBody, this))
                 return;
+
+            // a group that is beaten runs (owner 2026-11-30, Bugs & Fixes - BotGroupMorale)
+            if (BotBody?.Group != null && BotBody.InCombat)
+            {
+                BotGroupMorale.Check(BotBody, this);
+                if (AutonomousWorldTalk.KeepFleeing(BotBody, this))
+                    return;
+            }
 
             AutonomousBotRealmAbilities.UseActives(BotBody);
 
@@ -4162,7 +4174,7 @@ namespace DOL.AI.Brain
                         ? TemporaryCompanionBalance.HighestSpell(spellsToCast)
                         : spellsToCast[Util.Random(spellsToCast.Count - 1)];
 
-                    if (spellToCast.Uninterruptible || !Body.IsBeingInterrupted)
+                    if (spellToCast.Uninterruptible || !Body.IsCastLockedOut)
                         casted = CheckOffensiveSpells(spellToCast);
                     else if (shamanHybrid && ShamanBotCombatPolicy.HoldMeleeForCast(true,
                                  Body.IsBeingInterruptedByOther, Body.IsBeingSelfInterrupted))
@@ -4328,7 +4340,7 @@ namespace DOL.AI.Brain
                 Body.Mana < BotBody.PowerCost(spell))
                 return false;
 
-            if (spell.CastTime > 0 && Body.IsBeingInterrupted && !spell.Uninterruptible)
+            if (spell.CastTime > 0 && Body.IsCastLockedOut && !spell.Uninterruptible)
                 return false;
 
             if (Body.GetSkillDisabledDuration(spell) > 0)
@@ -4768,7 +4780,7 @@ namespace DOL.AI.Brain
                 if (spell.Level > Body.Level || Body.Mana < BotBody.PowerCost(spell) ||
                     !BotBody.CanAffordConcentration(spell) ||
                     BotSongTwistPolicy.IsReservedPulse(BotBody, spell) ||
-                    spell.NeedInstrument || (!spell.Uninterruptible && Body.IsBeingInterrupted) ||
+                    spell.NeedInstrument || (!spell.Uninterruptible && Body.IsCastLockedOut) ||
                     (spell.HasRecastDelay && Body.GetSkillDisabledDuration(spell) > 0))
                 {
                     return false;
@@ -4925,7 +4937,7 @@ namespace DOL.AI.Brain
         bool CheckHealSpell(Spell spell)
         {
             return spell != null
-                && (!BotBody.IsBeingInterruptedByOther || spell.IsInstantCast)
+                && (!BotBody.IsCastLockedOut || spell.IsInstantCast)
                 && (!spell.HasRecastDelay || BotBody.GetSkillDisabledDuration(spell) <= 0)
                 && BotBody.Mana >= BotBody.PowerCost(spell);
         }
@@ -4968,6 +4980,8 @@ namespace DOL.AI.Brain
                 return true;
             if (TryResurrectSiegeComrade())
                 return true;
+            if (TryResurrectHardcoreFallen())
+                return true;
 
             if (!Body.CanCastHealSpells) return false;
 
@@ -4975,7 +4989,7 @@ namespace DOL.AI.Brain
             bool canCastInstantHeal = CheckHealSpell(BotBody.HealInstant);
             bool canCastInstantGroupHeal = CheckHealSpell(BotBody.HealInstantGroup);
 
-            if (BotBody.IsBeingInterruptedByOther && !canCastInstantHeal && !canCastInstantGroupHeal)
+            if (BotBody.IsCastLockedOut && !canCastInstantHeal && !canCastInstantGroupHeal)
                 return false;
 
             bool isCastingHeal = BotBody.IsCasting && BotBody.castingComponent.SpellHandler.Spell.IsHealing &&
@@ -5447,6 +5461,49 @@ namespace DOL.AI.Brain
         }
 
         private long _nextSiegeRaiseScanTick;
+        private long _nextHardcoreRaiseTick;
+
+        /// <summary>
+        /// The Hardcore world (claude 2026-11-30, owner: "Bots with the ability to resurrect should want to come over and
+        /// resurrect any fallen players or bots they see if they can, if it won't endanger their lives"): out of a fight, a
+        /// healer goes to a realm-mate's corpse near it whose spirit still lingers, when nothing hostile is about it.
+        /// </summary>
+        private bool TryResurrectHardcoreFallen()
+        {
+            if (!Hardcore.On)
+                return false;
+            Spell resurrection = BotBody.ResurrectionSpell;
+            long now = GameLoop.GameLoopTime;
+            if (resurrection == null || now < _nextHardcoreRaiseTick || Body.IsCasting || Body.InCombat)
+                return false;
+            _nextHardcoreRaiseTick = now + 2_000;
+            if (!CheckHealSpell(resurrection))
+                return false;
+            GameLiving corpse = Hardcore.CorpseToRaise(BotBody);
+            if (corpse == null)
+                return false;
+            int range = BotBody.castingComponent.CalculateSpellRange(resurrection);
+            if (!BotBody.IsWithinRadius(corpse, range) || !BotGroupSupport.HasCorpseLineOfSight(BotBody, corpse))
+            {
+                Vector3 current = new(BotBody.X, BotBody.Y, BotBody.Z);
+                Vector3 desired = new(corpse.X, corpse.Y, corpse.Z);
+                AutonomousThreatAwarePathing.SafeStep step = AutonomousThreatAwarePathing.ChooseStep(BotBody, current, desired, 900);
+                BotBody.PathTo(step.Position, BotBody.MaxSpeed);
+                return true;
+            }
+            GameObject previous = BotBody.TargetObject;
+            BotBody.attackComponent.StopAttack();
+            BotBody.StopFollowing();
+            BotBody.StopMoving();
+            BotBody.TargetObject = corpse;
+            if (BotBody.CastSpell(resurrection, m_mobSpellLine, false))
+            {
+                log.Info($"HARDCORE_RESURRECTION healer=\"{BotBody.Name}\" corpse=\"{corpse.Name}\" realm={BotBody.Realm} region={BotBody.CurrentRegionID}");
+                return true;
+            }
+            BotBody.TargetObject = previous;
+            return false;
+        }
 
         /// <summary>
         /// A siege attacker's healer raises fallen realm-mates near it, not only its own party (AutonomousSiegeResurrection).

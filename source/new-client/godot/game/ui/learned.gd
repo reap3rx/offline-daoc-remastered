@@ -37,7 +37,18 @@ func _ready() -> void:
 	Server.skills_changed.connect(_on_lists)
 	if Server.has_signal("world_entered"):
 		Server.world_entered.connect(_rewarm)
+	if Server.has_signal("style_unlocked"):
+		Server.style_unlocked.connect(_on_unlock)
 	_rewarm()
+
+
+## A look unlocked (owner 2026-11-30: "Tie "new style unlocked" or new dye unlocked into the ability announcement").
+func _on_unlock(kind: String, model: int, name: String) -> void:
+	var caption: String = {"look": "NEW LOOK", "dye": "NEW DYE", "mount": "NEW MOUNT", "ach": "ACHIEVEMENT"}.get(kind, "UNLOCKED")
+	var what: String = {"look": "The look of %s is yours to use on the Style page.", "dye": "%s is yours to use on the Style page.",
+			"mount": "The %s is yours to ride.", "ach": "%s"}.get(kind, "%s")
+	_queue.append({"icon": Server.item_icon(model) if model > 0 else 0, "border": -1, "caption": caption,
+			"text": what % name, "note": "", "glyph": kind if model <= 0 else ""})
 
 
 ## Two choices in Options > Interface (owner 2026-11-16: a player may not want new spells put on the bars, but still
@@ -390,7 +401,13 @@ func _show(a: Dictionary) -> void:
 	pic.custom_minimum_size = Vector2(34, 34)
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	for t in [ItemDb.icon(int(a.icon)), ItemDb.border(int(a.border)) if int(a.border) >= 0 else null]:
+	if int(a.icon) <= 0 and String(a.get("glyph", "")) != "":
+		var gl := Glyph.new()                              # (an achievement's medal, a dye's drop: no item icon)
+		gl.kind = String(a.glyph)
+		gl.size = Vector2(34, 34)
+		pic.add_child(gl)
+	for t in [ItemDb.icon(int(a.icon)) if int(a.icon) > 0 or String(a.get("glyph", "")) == "" else null,
+			ItemDb.border(int(a.border)) if int(a.border) >= 0 else null]:
 		if t == null:
 			continue
 		var tr := TextureRect.new()
@@ -437,3 +454,37 @@ func _place() -> void:
 			top = (r.end.y - get_global_rect().position.y) / maxf(get_global_transform().get_scale().y, 0.01) + 10.0
 	_box.reset_size()
 	_box.position = Vector2((a.x - _box.size.x) * 0.5, top)
+
+
+## The announcement's picture when there is no item icon: an achievement's medal, a dye's drop.
+class Glyph extends Control:
+	var kind := ""
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var c := Vector2(17, 17)
+		draw_rect(Rect2(Vector2(1, 1), Vector2(32, 32)), Color(0.1, 0.08, 0.05, 0.9))
+		draw_rect(Rect2(Vector2(1, 1), Vector2(32, 32)), UiArt.GOLD.darkened(0.2), false, 1.0)
+		if kind == "dye":
+			var drop := PackedVector2Array()
+			drop.append(c + Vector2(0, -11))
+			for i in 13:
+				var t := PI * float(i) / 12.0
+				drop.append(c + Vector2(7.0 * cos(t), 3.0 + 7.0 * sin(t)))
+			draw_colored_polygon(drop, UiArt.GOLD_HI)
+			draw_polyline(drop + PackedVector2Array([drop[0]]), Color(0.3, 0.22, 0.1), 1.0, true)
+			return
+		# a medal: a ribbon and a star in a ring
+		draw_colored_polygon(PackedVector2Array([c + Vector2(-6, -13), c + Vector2(-1, -13), c + Vector2(-3, -3), c + Vector2(-8, -3)]), Color(0.6, 0.15, 0.12))
+		draw_colored_polygon(PackedVector2Array([c + Vector2(1, -13), c + Vector2(6, -13), c + Vector2(8, -3), c + Vector2(3, -3)]), Color(0.6, 0.15, 0.12))
+		var m := c + Vector2(0, 4)
+		draw_circle(m, 9.0, UiArt.GOLD)
+		draw_arc(m, 9.0, 0.0, TAU, 24, Color(0.3, 0.22, 0.1), 1.0, true)
+		var star := PackedVector2Array()
+		for i in 10:
+			var r := 6.0 if i % 2 == 0 else 2.6
+			var t := -PI / 2.0 + PI * float(i) / 5.0
+			star.append(m + Vector2(r * cos(t), r * sin(t)))
+		draw_colored_polygon(star, UiArt.GOLD_HI.lightened(0.3))

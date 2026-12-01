@@ -615,6 +615,8 @@ public class CampObject : GameStaticItem
                 ? $"A {Tier.Color} quality pot of stew bubbles over the fire."
                 : $"A {Tier.Color} quality campfire, built by {BuiltBy}. It will burn for about {minutes} more minute{(minutes == 1 ? "" : "s")}. Sit by it a while.",
             eChatType.CT_System, eChatLoc.CL_SystemWindow);
+        if (!IsPot)
+            WorldRest.OfferFire(player);                       // (owner 2026-11-29: rest here until dawn, noon, dusk or midnight)
         return true;
     }
 }

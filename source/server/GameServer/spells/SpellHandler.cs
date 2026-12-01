@@ -597,11 +597,12 @@ namespace DOL.GS.Spells
 			// Check interrupt timer.
 			if (!m_spell.Uninterruptible && !m_spell.IsInstantCast)
 			{
-				long interruptRemainingDuration = Caster.InterruptRemainingDuration;
+				// (owner 2026-11-30: players and bots can cast again half a second after a hit - GameLiving.IsCastLockedOut)
+				long interruptRemainingDuration = playerCaster != null || m_caster is GameBot ? Caster.CastLockoutRemaining : Caster.InterruptRemainingDuration;
 
 				if (interruptRemainingDuration > 0)
 				{
-					interruptRemainingDuration /= 1000 + 1;
+					interruptRemainingDuration = interruptRemainingDuration / 1000 + 1;
 
 					if (playerCaster != null)
 					{

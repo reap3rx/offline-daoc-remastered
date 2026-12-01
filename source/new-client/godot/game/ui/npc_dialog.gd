@@ -61,6 +61,15 @@ var _frame := -1
 
 
 func say(id: String, npc_name: String, text: String) -> void:
+	# (owner 2026-12-01: the storybook page - parchment_page.gd - instead of this window)
+	var oid := int(id.substr(3)) if id.begins_with("srv") else absi(id.hash())
+	preload("res://game/ui/parchment_page.gd").of(self).npc_words(oid, npc_name,
+			String(PlayerData.target.get("guild", "")), text, id)
+	npc_id = id
+
+
+## The old window (kept for the offline viewer's own talk, if ever wanted).
+func _say_window(id: String, npc_name: String, text: String) -> void:
 	var stack := Engine.get_process_frames() == _frame and id == npc_id and visible
 	_frame = Engine.get_process_frames()
 	npc_id = id

@@ -97,6 +97,8 @@ func setup(zone_dir: String, sky_system: SkySystem, follow: Node3D, start := tru
 	add_child(_mp3)
 	if sky and not sky.lightning.is_connected(_on_lightning):
 		sky.lightning.connect(_on_lightning)
+	if sky and not sky.far_lightning.is_connected(_on_far_lightning):
+		sky.far_lightning.connect(_on_far_lightning)
 	if start:
 		begin()
 	else:
@@ -212,7 +214,7 @@ func _process_timed(delta: float) -> void:
 		_storm_sounds(delta)
 	var p := listener.global_position / M          # zone units: x east, z south
 	var minute := fposmod(sky.hour() * 60.0, 1440.0)
-	var raining := sky.storm > RAIN_LEVEL
+	var raining := (sky.rain_amount() > 0.05) if not sky.wx.is_empty() else sky.storm > RAIN_LEVEL
 	var mp3_on := _mp3.playing
 	for st in _regions:
 		var reg: Dictionary = st["def"]
@@ -451,11 +453,26 @@ func _on_lightning(strength: float) -> void:
 					_rng.randf_range(0.9, 1.1)))
 
 
+## A far bolt over the horizon (SkySystem.far_lightning: a thunderstorm coming in from the west): its thunder long
+## after, low and quiet.
+func _on_far_lightning(strength: float, delay_s: float) -> void:
+	if not is_processing() or not sky.remastered:
+		return
+	get_tree().create_timer(delay_s).timeout.connect(func():
+		if is_instance_valid(self) and is_processing():
+			_weather_shot(THUNDER[_rng.randi() % THUNDER.size()], 0.1 * clampf(strength, 0.2, 1.0) * SkySystem._t("lightning", 1.0),
+					_rng.randf_range(0.72, 0.85)))
+
+
 func _storm_sounds(delta: float) -> void:
 	var storm := sky.storm
 	var thunder := SkySystem._t("lightning", 1.0)
-	# a storm building: now and then a far rumble (no flash: it is beyond the horizon)
-	if storm > 0.35 and storm <= 0.6 and thunder > 0.0:
+	# a storm building: now and then a far rumble (no flash: it is beyond the horizon) - with the world's weather,
+	# only while a thunderstorm is on its way (its far bolts bring their own thunder)
+	var building := storm > 0.35 and storm <= 0.6
+	if not sky.wx.is_empty():
+		building = float(sky.wx.get("next_bolt", 0.0)) > 0.3 and float(sky.wx.get("f", 0.0)) > 0.3 and float(sky.wx.get("bolt", 0.0)) < 0.3
+	if building and thunder > 0.0:
 		_rumble_at -= delta
 		if _rumble_at <= 0.0:
 			_rumble_at = _rng.randf_range(18.0, 45.0)

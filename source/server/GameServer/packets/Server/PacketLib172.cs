@@ -172,7 +172,7 @@ namespace DOL.GS.PacketHandler
 						pak.WriteByte((byte)item.Quality); // % of qua
 						pak.WriteByte((byte)item.Bonus); // % bonus
 						pak.WriteShort((ushort)item.Model);
-						pak.WriteByte((byte)item.Extension);
+						pak.WriteByte((byte)item.ShownExtension);
 						if (item.Emblem != 0)
 							pak.WriteShort((ushort)item.Emblem);
 						else
@@ -232,7 +232,7 @@ namespace DOL.GS.PacketHandler
 						pak.WriteShort(model);
 
 						if (item.SlotPosition > Slot.RANGED || item.SlotPosition < Slot.RIGHTHAND)
-							pak.WriteByte((byte)item.Extension);
+							pak.WriteByte((byte)item.ShownExtension);
 
 						if ((texture & ~0xFF) != 0)
 							pak.WriteShort((ushort)texture);
@@ -311,7 +311,7 @@ namespace DOL.GS.PacketHandler
 							pak.WriteShort((ushort)item.Model); //model
 
 							if (item.SlotPosition > Slot.RANGED || item.SlotPosition < Slot.RIGHTHAND)
-								pak.WriteByte((byte)item.Extension);
+								pak.WriteByte((byte)item.ShownExtension);
 
 							pak.WriteShort((ushort)item.Color); //color
 							pak.WriteShort((ushort)item.Effect); //weaponproc

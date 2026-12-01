@@ -68,7 +68,12 @@ namespace DOL.GS.Commands
 
             GameTrainer trainer = client.Player.TargetObject as GameTrainer;
             // Player must be speaking with trainer to respec.  (Thus have trainer targeted.) Prevents losing points out in the wild.
-            if (args[1].ToLower() != "buy" && (trainer == null || !trainer.CanTrain(client.Player)))
+            // (owner 2026-11-30: a respec banked from a stone used in the bags goes anywhere - LootUses.UseRespecStone)
+            string kind = args[1].ToLower();
+            bool banked = kind == "all" ? client.Player.RespecAmountAllSkill > 0
+                : kind == "realm" ? client.Player.RespecAmountRealmSkill > 0
+                : kind != "buy" && client.Player.RespecAmountSingleSkill > 0;
+            if (args[1].ToLower() != "buy" && !banked && (trainer == null || !trainer.CanTrain(client.Player)))
             {
                 DisplayMessage(client, "You must be speaking with your trainer to respec.");
                 return;
@@ -252,6 +257,7 @@ namespace DOL.GS.Commands
             player.Out.SendUpdatePlayer();
             player.SendTrainerWindow();
             player.SaveIntoDatabase();
+            LootUses.SendRespecs(player);
 
             ClearRelevantBuffs(player);
         }

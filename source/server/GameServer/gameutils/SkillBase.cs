@@ -708,6 +708,11 @@ namespace DOL.GS
 						else if (log.IsWarnEnabled)
 							log.Warn($"Duplicate Specialization Key {career.SpecKeyName} for Class Career : {career.ClassID}");
 					}
+
+					// (owner 2026-11-30, Bugs & Fixes: "Blademasters should start with the ability to train in Celtic Dual")
+					if (m_specsByClass.TryGetValue((int) eCharacterClass.Blademaster, out Dictionary<string, int> bm) &&
+						bm.TryGetValue(Specs.Celtic_Dual, out int cd) && cd > 1)
+						bm[Specs.Celtic_Dual] = 1;
 				}
 
 				if (log.IsInfoEnabled)

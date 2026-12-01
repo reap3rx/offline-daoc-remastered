@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using DOL.Database;
@@ -141,8 +141,8 @@ namespace DOL.GS.Scripts
                               "[Domnann] Grove in the [Shrouded Isles],\n" +
                               "[Tir na Nog] our glorious capital,\n" +
                               "[Entrance] to the areas of [Housing]\n\n" +
-                              "or one of the many [towns] throughout Hibernia.\n\n" +
-                              "Beneath the land lies the [Underground Forest] of the Catacombs.";
+                              "or one of the many [towns] throughout Hibernia.";
+                              // (the Underground Forest is closed for now - owner 2026-11-30)
                     break;
 
                 default:
@@ -152,6 +152,9 @@ namespace DOL.GS.Scripts
             
             message += "\n\n" +
                        "Perhaps you would like the challenge of the [Epic Dungeon]?";
+            // Hardcore worlds: the realm's graveyards in the housing lands (owner 2026-11-30)
+            if (Hardcore.On)
+                message += "\n\nThe fallen of the realm rest in the [Graveyards].";
             message += BattlegroundTeleportOptions.MenuLine;
 
             SayTo(player, message);
@@ -291,6 +294,36 @@ namespace DOL.GS.Scripts
                     }
 
                     break;
+            }
+
+            string low = text.ToLowerInvariant().Trim();
+            if (low == "underground forest")
+                return false;                         // closed for now (owner 2026-11-30)
+            if (Hardcore.On && (low is "graveyard" or "graveyards"))
+            {
+                SayTo(player, "The fallen lie in two grounds: the [Field of the Fallen], for those the wilds took, " +
+                              "and the [Veterans' Ground], for those who fell in the frontiers.");
+                return false;
+            }
+            if (Hardcore.On && (low is "field of the fallen" or "veterans' ground" or "veterans ground" or "veterans"))
+            {
+                int kind = low.StartsWith("vet") ? 1 : 0;
+                var gate = Graveyard.ArrivalFor(player.Realm, kind);
+                if (gate == null)
+                {
+                    SayTo(player, "That graveyard isn't open.");
+                    return false;
+                }
+                DbTeleport grave = new DbTeleport();
+                grave.TeleportID = "the " + Graveyard.GroundNames[kind];
+                grave.Realm = (int) DestinationRealm;
+                grave.RegionID = gate.Value.Region;
+                grave.X = gate.Value.X;
+                grave.Y = gate.Value.Y;
+                grave.Z = gate.Value.Z;
+                grave.Heading = gate.Value.Heading;
+                OnDestinationPicked(player, grave);
+                return true;
             }
 
             // Another special case is personal house, as there is no location

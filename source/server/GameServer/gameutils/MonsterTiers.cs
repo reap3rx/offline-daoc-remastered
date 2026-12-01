@@ -588,6 +588,8 @@ namespace DOL.GS
                 return;
             body.TierFightBase = b;
             body.SetTierFightLevel(lvl);
+            if (!hadAggro)
+                WorldDifficulty.OnEngage(body, side);           // (its difficulty, a named one's tricks, reinforcements)
         }
 
         static void Flee(GameNPC body, GameLiving from)
@@ -638,6 +640,7 @@ namespace DOL.GS
                 if (c != null && tn.TierFightBase > 0)
                     f = Out(c.Level, tn.TierFightBase) * OutFactor(Tier(tn), c.Level) / PurpleCap(tn);
                 f /= Sturdiness(tn);                                // (a named monster: twice the health of its con)
+                f /= WorldDifficulty.Toughness(tn);                 // (the world's difficulty: WorldDifficulty.cs)
                 f *= ZoneRates.TakesIn(tn.CurrentZone);             // (a harder zone's monsters take a little less)
                 if (attacker is GamePlayer or GameBot)
                     f *= 1.0 + PressStepFor(Tier(tn)) * PressCount(attacker, tn);   // (pressing the attack)
@@ -653,7 +656,8 @@ namespace DOL.GS
                 GameLiving c = Combatant(target);
                 if (c != null && an.TierFightBase > 0)
                     f = In(c.Level, an.TierFightBase) * InFactor(Tier(an), c.Level) * PurpleCap(an)
-                        * ZoneRates.HitsIn(an.CurrentZone);         // (and hit a little harder)
+                        * ZoneRates.HitsIn(an.CurrentZone)          // (and hit a little harder)
+                        * WorldDifficulty.Bite(an);                 // (the world's difficulty)
                 else if (c == null && target is GameNPC tgt && tgt.Realm != eRealm.None && an.Level > tgt.Level)
                     // an event's own people (the pedlar you're keeping alive) against a monster that took a high
                     // fighter's level: as if it fought at theirs
@@ -738,7 +742,7 @@ namespace DOL.GS
                     }
             }
             if (b.AggroLevel > 0)
-                b.AggroRange = AggroRangeFor(tier);
+                b.AggroRange = (int) (AggroRangeFor(tier) * WorldDifficulty.AggroMult);
         }
 
         public static void PushTiers(GamePlayer p)

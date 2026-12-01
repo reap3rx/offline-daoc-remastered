@@ -49,6 +49,8 @@ signal quests_changed
 signal item_used(id: String)                        # an item used (U / quickbar): quest use_item steps
 signal search_requested                             # /search
 signal said(text: String)                           # /say (and plain chat): quest words of power
+signal respecs_changed                              # banked respecs (#RESPEC: a respec stone used from the bags)
+var respecs := {"full": 0, "single": 0, "realm": 0} # (owner 2026-11-30: the Skills page's RESPEC - hero_panel.gd)
 var selected_slot := -1                  # the item picked with a right-click (the client's way: then Shift+I = delve)
 var delve_id := ""                       # a merchant's item picked with a right-click (Shift+I shows it)
 var target := {}                         # {name, con_color, health 0..1} - set by the targeting system

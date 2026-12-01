@@ -54,9 +54,39 @@ uniform vec3 cloud_light_dir = vec3(0.0, 1.0, 0.0);
 uniform vec3 cloud_amb = vec3(0.6, 0.65, 0.75);   // the sky's light on their shaded sides
 uniform vec2 cloud_wind = vec2(1.0, 0.35);
 uniform float cloud_clock = 0.0;
+uniform vec2 cloud_origin = vec2(0.0);      // the camera in the region (metres): the clouds stay put as you move (cloud shadows)
 uniform float flash = 0.0;                 // lightning
 uniform float cloud_full = 0.0;            // tests: the clouds in the full resolution pass instead
 uniform float cloud_jitter = 1.0;          // tests: 0 = no per-pixel start offset
+// the weather's fronts (WeatherModel, owner 2026-11-29): the systems drift east, so across the sky the clouds are the
+// next system's to the west and the last one's to the east - x: this system's cover, y: the next's, z: the last's,
+// w: how far through this one you are; front_storm the same for the storm
+uniform float front_on = 0.0;
+uniform vec4 front = vec4(0.4, 0.4, 0.4, 0.5);
+uniform vec3 front_storm = vec3(0.0);
+const float FRONT_SKY_M = 26000.0;         // one system's length laid across the sky
+// a rainbow (opposite the sun), a far lightning bolt (x, y: its direction across the ground, z: its shape, w: bright)
+uniform float rainbow = 0.0;
+uniform vec4 bolt = vec4(-1.0, 0.0, 0.0, 0.0);
+// the real night sky (remastered): the star map (content/sky/starfield.png - build_starfield.py), turned for where
+// and when you stand: lat the latitude, lst the sidereal time (radians)
+uniform sampler2D star_map : source_color, filter_linear, repeat_enable;
+uniform float star_map_on = 0.0;
+uniform float star_lat = 0.94;
+uniform float star_lst = 0.0;
+uniform float star_gain = 2.2;
+uniform float milky_gain = 1.6;
+uniform float star_sat = 1.35;
+uniform float twinkle = 0.5;
+uniform float moon_wash = 0.0;              // a bright moon hides the faint stars and dims the Milky Way
+uniform vec3 meteor_a = vec3(0.0, 1.0, 0.0);
+uniform vec3 meteor_b = vec3(0.0, 1.0, 0.0);
+uniform float meteor_t = -1.0;
+// storm cells (WeatherModel.cells_near, owner 2026-11-29: "isolated storms that move through"): up to four, each its
+// place from you (x east, y south, metres), its radius and how strong it is now; severe weather's darker, greener sky
+uniform vec4 storm_cells[4];
+uniform int cells_n = 0;
+uniform float severe = 0.0;
 
 // per-pixel start offset for the march (interleaved gradient noise): hides the steps' banding
 float ign(vec2 uv) {
@@ -150,6 +180,9 @@ vec3 aurora_glow(vec3 dir) {
 	return acc / 24.0 * 4.0 * smoothstep(0.02, 0.15, dir.y);
 }
 
+// an eclipse of the sun (RealmPhenomena / world_clock.gd): how much of it the moon covers, 0 .. 1
+uniform float eclipse = 0.0;
+
 uniform float moon_phase = 0.5;           // 0 new .. 0.5 full .. 1 new again
 uniform float moon_phase_on = 0.0;        // remastered: the moon waxes and wanes
 
@@ -209,6 +242,28 @@ float vn3(vec3 p) {
 	return mix(a, b, f.z);
 }
 
+// a storm cell's tower at a point (metres from you, x east, z south): 0 outside, 1 at its heart
+float cell_at(vec2 xz) {
+	float cd = 0.0;
+	for (int i = 0; i < 4; i++) {
+		if (i >= cells_n) break;
+		float d = length(xz - storm_cells[i].xy);
+		cd = max(cd, smoothstep(storm_cells[i].z, storm_cells[i].z * 0.35, d) * storm_cells[i].w);
+	}
+	return cd;
+}
+
+// the cover and storm of the weather at a point x metres east of you (x < 0: west, where the weather comes from)
+vec2 front_at(float x) {
+	float s = front.w - x / FRONT_SKY_M;
+	vec2 here = vec2(front.x, front_storm.x);
+	vec2 nxt = vec2(front.y, front_storm.y);
+	vec2 prv = vec2(front.z, front_storm.z);
+	if (s >= 0.8) return mix(here, nxt, smoothstep(0.8, 1.0, s));
+	if (s < 0.0) return mix(here, prv, smoothstep(0.0, -0.2, s));
+	return here;
+}
+
 const float CLOUD_LO = 1200.0;
 const float CLOUD_HI = 2600.0;
 
@@ -217,12 +272,22 @@ float cloud_density(vec3 p, bool detail) {
 	float ht = (p.y - CLOUD_LO) / (CLOUD_HI - CLOUD_LO);
 	if (ht < 0.0 || ht > 1.0) return 0.0;
 	// (leaning a little with height, so their sides aren't straight up and down)
-	vec2 q = p.xz * 0.00032 + cloud_wind * cloud_clock * 0.004 + vec2(37.37, 91.71) + vec2(0.11, -0.07) * ht;
+	vec2 q = (p.xz + cloud_origin) * 0.00032 + cloud_wind * cloud_clock * 0.004 + vec2(37.37, 91.71) + vec2(0.11, -0.07) * ht;
 	float base = fbm2(q);
-	float thr = mix(0.6, 0.26, cloud_cover);         // (a little lower than before the softer edges: the same cover)
+	float cover = cloud_cover;
+	float cstorm = cloud_storm;
+	if (front_on > 0.5) {
+		vec2 cs = front_at(p.x);
+		cover = clamp(cloud_cover + cs.x - front_at(0.0).x, 0.0, 1.0);
+		cstorm = clamp(cloud_storm + cs.y - front_at(0.0).y, 0.0, 1.0);
+	}
+	float cd = cell_at(p.xz);
+	cover = max(cover, cd);
+	cstorm = max(cstorm, cd * 0.95);
+	float thr = mix(0.6, 0.26, cover);         // (a little lower than before the softer edges: the same cover)
 	float shape = smoothstep(thr, thr + 0.3, base);
 	// flat bellies, rounded tops; storm clouds reach higher
-	float top = mix(0.55, 0.95, cloud_storm);
+	float top = mix(mix(0.55, 0.95, cstorm), 1.0, cd);           // (a storm cell towers to the layer's top)
 	// (a soft belly: a thin hard base, seen from below at a slant, broke into dots from step to step)
 	float profile = smoothstep(0.0, 0.3, ht) * (1.0 - smoothstep(top * shape, top * shape + 0.25, ht));
 	float d = shape * profile;
@@ -232,14 +297,15 @@ float cloud_density(vec3 p, bool detail) {
 	// clouds"). Near: 285 m and 130 m noise; far off, where the march steps are longer than those, coarser noise
 	// (830 m) in their place - fine detail sampled that sparsely broke into dotted edges.
 	vec3 drift = vec3(cloud_wind.x, 0.1, cloud_wind.y) * cloud_clock * 0.02;
+	vec3 pw = p + vec3(cloud_origin.x, 0.0, cloud_origin.y);
 	float far_k = 1.0 - smoothstep(4000.0, 12000.0, length(p));
-	float mid = vn3(p * 0.0035 + drift + vec3(13.7, 5.3, 29.1));
+	float mid = vn3(pw * 0.0035 + drift + vec3(13.7, 5.3, 29.1));
 	float det = mid;
 	if (far_k > 0.001) {
-		det = mix(det, mid * 0.65 + vn3(p * 0.0075 + vec3(71.3, 3.9, 47.7)) * 0.35, far_k);
+		det = mix(det, mid * 0.65 + vn3(pw * 0.0075 + vec3(71.3, 3.9, 47.7)) * 0.35, far_k);
 	}
 	if (far_k < 0.999) {
-		det = mix(vn3(p * 0.0012 + drift * 0.3 + vec3(5.1, 17.3, 2.9)) * 0.6 + mid * 0.4, det, far_k);
+		det = mix(vn3(pw * 0.0012 + drift * 0.3 + vec3(5.1, 17.3, 2.9)) * 0.6 + mid * 0.4, det, far_k);
 	}
 	return clamp(d - (1.0 - det) * 0.5 * (1.0 - d * 0.6), 0.0, 1.0);
 }
@@ -281,13 +347,15 @@ vec4 clouds(vec3 dir, float jitter) {
 		}
 		// light reaching this point: two samples toward the light
 		float ld = cloud_density(p + L * 180.0, false) + cloud_density(p + L * 520.0, false) * 1.4;
-		float sun_t = exp(-ld * mix(2.2, 3.5, cloud_storm));
+		// (the storm where this cloud is: a front's storm clouds dark all the way through, coming in from the west)
+		float ls = front_on > 0.5 ? clamp(cloud_storm + front_at(p.x).y - front_at(0.0).y, 0.0, 1.0) : cloud_storm;
+		float sun_t = exp(-ld * mix(2.2, 3.5, ls));
 		float ht = (p.y - CLOUD_LO) / (CLOUD_HI - CLOUD_LO);
 		// the "powder" darkening: thin wisps at a cloud's edge catch less light than their sun term says (and seen
 		// against the sun they glow anyway) - without it the rims lit up as rows of bright dots
 		float powder = mix(1.0 - exp(-d * 6.0), 1.0, smoothstep(0.4, 1.0, mu));
 		vec3 lit = cloud_sun * sun_t * phase * powder + cloud_amb * (0.45 + 0.55 * ht);
-		lit *= 1.0 - 0.55 * cloud_storm * (1.0 - ht);              // dark storm bellies
+		lit *= 1.0 - 0.55 * ls * (1.0 - ht);                       // dark storm bellies
 		lit += vec3(0.75, 0.8, 1.0) * flash * (0.4 + d);
 		float a = 1.0 - exp(-sigma * d * dt);
 		acc += tr * a * lit;
@@ -296,6 +364,98 @@ vec4 clouds(vec3 dir, float jitter) {
 	}
 	float fade = smoothstep(0.01, 0.09, dir.y);                  // into the haze at the horizon
 	return vec4(acc * fade, (1.0 - tr) * fade);
+}
+
+vec3 hsv_rgb(float h) {
+	return clamp(abs(fract(h + vec3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0) - 1.0, 0.0, 1.0);
+}
+
+// a direction in the sky -> the star map's place (right ascension, declination) for the latitude and sidereal time
+vec2 star_uv(vec3 d) {
+	vec3 P = vec3(0.0, sin(star_lat), -cos(star_lat));      // the celestial pole (north is -Z)
+	vec3 M = vec3(0.0, cos(star_lat), sin(star_lat));       // the equator's highest point, due south
+	float dec = asin(clamp(dot(d, P), -1.0, 1.0));
+	float ha = atan(-d.x, dot(d, M));                        // hour angle, westward (west is -X)
+	float ra = star_lst - ha;
+	return vec2(fract(ra / 6.2831853), (1.5707963 - dec) / 3.1415927);
+}
+
+vec3 night_stars(vec3 dir) {
+	vec2 uv = star_uv(dir);
+	vec4 s = textureLod(star_map, uv, 0.0);
+	// the Milky Way (the soft part) and the stars (alpha): each its own strength, the colours lifted
+	vec3 c = s.rgb * mix(milky_gain, star_gain, s.a);
+	float l = dot(c, vec3(0.3, 0.59, 0.11));
+	c = max(mix(vec3(l), c, star_sat), 0.0);
+	c = max(c - vec3(moon_wash), 0.0);
+	if (s.a > 0.2 && twinkle > 0.0) {
+		vec2 cell = floor(uv * vec2(4096.0, 2048.0));
+		float ph = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453) * 40.0;
+		float tw = vn1(aurora_time * 6.0 + ph) - 0.5;
+		c *= 1.0 + twinkle * tw * (1.3 - clamp(dir.y, 0.0, 1.0));    // more near the horizon
+	}
+	return c * smoothstep(-0.02, 0.2, dir.y);                         // (the thicker air low down)
+}
+
+vec3 meteor(vec3 dir) {
+	if (meteor_t < 0.0) return vec3(0.0);
+	vec3 n = normalize(cross(meteor_a, meteor_b));
+	float dist = abs(dot(dir, n));
+	vec3 bp = normalize(cross(n, meteor_a));
+	float total = atan(dot(meteor_b, bp), dot(meteor_b, meteor_a));
+	float s = atan(dot(dir, bp), dot(dir, meteor_a)) / max(total, 0.001);
+	float tail = meteor_t - s;
+	if (tail < 0.0 || tail > 0.3 || s < 0.0) return vec3(0.0);
+	float w = 1.0 - smoothstep(0.0, 0.3, tail);
+	float fade = sin(clamp(meteor_t, 0.0, 1.0) * 3.1415927);
+	return vec3(0.9, 0.95, 1.0) * smoothstep(0.0012, 0.0, dist) * w * w * fade * 2.5;
+}
+
+vec3 rainbow_col(vec3 dir) {
+	float ang = degrees(acos(clamp(dot(dir, -sun_dir), -1.0, 1.0)));
+	// the primary bow: violet inside (40.4 deg) to red outside (42.5); the faint secondary reversed, 50.5 to 53.8
+	float t1 = (ang - 40.4) / 2.1;
+	float w1 = smoothstep(0.0, 0.18, t1) * (1.0 - smoothstep(0.82, 1.0, t1));
+	float t2 = (53.8 - ang) / 3.3;
+	float w2 = smoothstep(0.0, 0.18, t2) * (1.0 - smoothstep(0.82, 1.0, t2));
+	vec3 c = hsv_rgb((1.0 - clamp(t1, 0.0, 1.0)) * 0.78) * w1 + hsv_rgb((1.0 - clamp(t2, 0.0, 1.0)) * 0.78) * w2 * 0.35;
+	c += vec3(0.06) * (1.0 - smoothstep(30.0, 40.5, ang));                // (the sky a little brighter inside the bow)
+	return c * smoothstep(-0.03, 0.04, dir.y);
+}
+
+// the grey curtains of rain under the storm cells that are not overhead
+vec3 rain_shafts(vec3 dir, vec3 col) {
+	vec2 hz = normalize(dir.xz + vec2(1e-6));
+	for (int i = 0; i < 4; i++) {
+		if (i >= cells_n) break;
+		vec2 c = storm_cells[i].xy;
+		float dist = length(c);
+		if (dist < storm_cells[i].z * 0.8 || storm_cells[i].w <= 0.05) continue;
+		float half_w = atan(storm_cells[i].z * 0.45 / dist);
+		float da = acos(clamp(dot(hz, c / dist), -1.0, 1.0));
+		float top = CLOUD_LO / dist;
+		if (da < half_w && dir.y < top && dir.y > -0.03) {
+			float k = (1.0 - da / half_w);
+			k = k * k * (3.0 - 2.0 * k) * smoothstep(top, top * 0.6, dir.y) * storm_cells[i].w;
+			float streak = 0.85 + 0.15 * sin(atan(hz.y, hz.x) * 900.0 + dir.y * 40.0);
+			col = mix(col, vec3(0.3, 0.32, 0.36) * dot(col, vec3(0.3, 0.59, 0.11)) * 2.2 * streak, k * 0.6);
+		}
+	}
+	return col;
+}
+
+vec3 far_bolt(vec3 dir) {
+	if (bolt.w <= 0.001 || dir.y > 0.42 || dir.y < -0.03) return vec3(0.0);
+	vec2 hz = normalize(dir.xz + vec2(1e-6));
+	float az = atan(hz.y, hz.x) - atan(bolt.y, bolt.x);
+	az = mod(az + 3.1415927, 6.2831853) - 3.1415927;
+	float y = dir.y;
+	float off = (vn1(y * 55.0 + bolt.z) * 2.0 - 1.0) * 0.014 + (vn1(y * 240.0 + bolt.z * 3.1) * 2.0 - 1.0) * 0.004;
+	float d = abs(az - off);
+	float core = smoothstep(0.0035, 0.0, d) * smoothstep(0.42, 0.34, y);
+	float halo = smoothstep(0.02, 0.0, d) * smoothstep(0.42, 0.3, y) * 0.5;
+	float glow = exp(-az * az / 0.03) * smoothstep(0.5, 0.05, y) * 0.6;    // (the clouds round it lit up)
+	return vec3(0.85, 0.9, 1.0) * (core * 9.0 + halo + glow) * bolt.w;
 }
 
 void sky() {
@@ -317,8 +477,14 @@ void sky() {
 		col = mix(canopy_east[3].rgb * 0.5 + canopy_west[3].rgb * 0.5, canopy_nadir.rgb, clamp(-dir.y * 3.0, 0.0, 1.0));
 	}
 
+	// an eclipse dims the day's sky toward dusk at totality
+	col *= 1.0 - 0.78 * smoothstep(0.6, 1.0, eclipse);
+
 	// stars, faded in at night under clear skies
-	if (star_visibility > 0.001 && dir.y > 0.0) {
+	if (star_map_on > 0.5 && star_visibility > 0.001 && dir.y > -0.02) {
+		col += night_stars(dir) * star_visibility;
+		col += meteor(dir) * star_visibility;
+	} else if (star_visibility > 0.001 && dir.y > 0.0) {
 		// grid sized so the expected star count matches the file's max_stars: a unit sphere through a grid of
 		// `cells` per unit crosses about 2*pi*1.5*cells^2 cells on the visible half, and half of them hold a star
 		// (the first version used sqrt(max_stars)*2 and showed ~12x too many, owner 2026-10-09)
@@ -334,6 +500,9 @@ void sky() {
 
 	if (aurora > 0.001 && dir.y > 0.0) {
 		col += aurora_glow(dir) * aurora;
+	}
+	if (rainbow > 0.001 && !AT_CUBEMAP_PASS) {
+		col += rainbow_col(dir) * rainbow * 0.6 * (0.3 + 0.7 * dot(col, vec3(0.3, 0.59, 0.11)) / (dot(col, vec3(0.3, 0.59, 0.11)) + 0.15));
 	}
 
 	// moon over its dark backing disk
@@ -351,12 +520,33 @@ void sky() {
 	col += mn.rgb * moon_color.rgb * mn.a * moon_color.a * max(star_visibility, 0.15) * mlit;
 
 	// sun glow, flare and disk (additive, alpha = strength from the file)
+	float sun_left = 1.0 - 0.92 * smoothstep(0.5, 1.0, eclipse);
 	vec4 gl = sprite(sun_glow_tex, dir, sun_dir, sizes.y);
-	col += gl.rgb * sun_glow_color.rgb * gl.a * sun_glow_color.a;
+	col += gl.rgb * sun_glow_color.rgb * gl.a * sun_glow_color.a * sun_left;
 	vec4 fl = sprite(sun_flare_tex, dir, sun_dir, sizes.z);
-	col += fl.rgb * sun_flare_color.rgb * fl.a * sun_flare_color.a;
+	col += fl.rgb * sun_flare_color.rgb * fl.a * sun_flare_color.a * sun_left;
 	vec4 sd = sprite(sun_disk_tex, dir, sun_dir, sizes.x);
 	col += sd.rgb * sun_disk_color.rgb * sd.a * sun_disk_color.a;
+	if (eclipse > 0.001) {
+		// the moon's dark disc sliding across the sun (from the west, a little low), and at totality the corona
+		vec3 c = normalize(sun_dir);
+		float dd = dot(dir, c);
+		if (dd > 0.0) {
+			vec3 upv = abs(c.y) > 0.99 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0);
+			vec3 rgt = normalize(cross(upv, c));
+			vec3 up2 = cross(c, rgt);
+			vec3 pp = dir / dd - c;
+			vec2 q = vec2(dot(pp, rgt), dot(pp, up2));
+			float R = sizes.x / 1000.0 * 0.42;
+			vec2 mc = vec2(-(1.0 - eclipse) * 2.3 * R, -(1.0 - eclipse) * 0.5 * R);
+			float disc = 1.0 - smoothstep(R * 1.0, R * 1.06, length(q - mc));
+			float tot = smoothstep(0.88, 1.0, eclipse);
+			float rs = length(q);
+			col = mix(col, vec3(0.006, 0.006, 0.01), disc * smoothstep(0.0, 0.04, eclipse));
+			float rays = 0.75 + 0.25 * sin(atan(q.y, q.x) * 9.0);
+			col += vec3(1.0, 0.96, 0.88) * tot * (1.0 - disc) * exp(-max(rs - R, 0.0) / (R * 0.55 * rays)) * 1.5;
+		}
+	}
 
 	// clouds: two layers projected on a flat ceiling, tinted and faded by the cloud colour rings (remastered: the
 	// ray-marched clouds from the half resolution pass, over everything but the reflections' cube map)
@@ -368,6 +558,13 @@ void sky() {
 		}
 		col = col * (1.0 - hc.a) + hc.rgb;
 		col += vec3(0.45, 0.5, 0.65) * flash * 0.25 * max(dir.y, 0.0);
+	}
+	if (!AT_CUBEMAP_PASS) {
+		col = rain_shafts(dir, col);
+		col += far_bolt(dir);
+		if (severe > 0.0 && dir.y > -0.05) {
+			col = mix(col, col * vec3(0.72, 0.86, 0.78), severe * 0.65);     // (severe: the sky goes dark and green)
+		}
 	}
 	if (dir.y > 0.0 && !new_clouds) {
 		vec2 base = dir.xz / (dir.y + 0.12);

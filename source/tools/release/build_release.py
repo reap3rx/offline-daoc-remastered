@@ -103,10 +103,18 @@ def gather(game, launcher, world_db, generated):
     add("server", "world/server", walk(server,
         skip_dirs={"logs", "navmesh", "win-x64", "scripts", "story-quests"},
         skip_files={"bot-ai-delay.json", "bot-goals.json", "bot-world.json", "bot-world.request", "rvr-world.json",
-                    "dynamic-events-state.json", "realm-event-records.sqlite3"},
+                    "dynamic-events-state.json", "realm-event-records.sqlite3",
+                    # (the campaigns' and sieges' running state: each world starts its own - 0.4)
+                    "lake-campaign-state.json", "lug-campaign-state.json", "moor-campaign-state.json",
+                    "muster-campaign-state.json", "winter-campaign-state.json", "wyrm-campaign-state.json",
+                    "zone-sieges-state.json"},
         skip_ext={".old-counter", ".pdb", ".log", ".bak"}))
     add("navmesh", "world/server/navmesh", walk(server / "navmesh"))
     add("world-data", "world/data/bots", walk(game / "runtime" / "data" / "bots"))
+    # the Hardcore graveyards' ground plan (grave_layout.py; Graveyard.LayoutPath looks in world/data - 0.4)
+    layout = game / "runtime" / "data" / "graveyard_layout.json"
+    if layout.is_file():
+        add("world-data", "world/data", [("graveyard_layout.json", layout)])
     # the new world: installed once, a player's own from then on
     add("world-db", "world/data", [("opendaoc.sqlite3.db", Path(world_db))])
     # what a player reads

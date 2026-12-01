@@ -1782,7 +1782,24 @@ var weapon_set := "standard"
 var active_quiver := 0                   # 1-4: the quiver slot your arrows come from (0 none)
 var poison_bag := {}                     # the server's poison bag: {set, slots: [{slot, count, name}]} (PoisonWindow)
 var ac_styles := {}                      # the Action Combat Styles picks: slot -> {picked, options: [{id, name}]}
-var gear := {}                           # hood up, cloak / helm hidden (inventory packet)
+var gear := {}                           # hood up, cloak / helm hidden (inventory packet), weapons hidden while sheathed
+## Style (owner 2026-11-30: transmog, the Hero panel's STYLE page - CharacterStyle.cs): the weapon slots hidden while
+## sheathed (bit 1 << (slot - 10)), and the state "#STYLE|..." lines bring: {helm, cloak, hood, sheath, slots: {slot:
+## {current: id, looks: [[id, model, ext, name], ...]}}}
+var sheath_mask := 0
+var style := {}
+var _style_in := {}
+## your companion's (the Hero panel's companion pages): {none, name, prefix, helm, cloak, hood, sheath, slots: {slot:
+## {current, looks, worn: {model, extension, color, name, object_type, hand, item_type, given}}}}
+var cstyle := {}
+var _cstyle_in := {}
+signal style_changed
+signal style_unlocked(kind: String, model: int, name: String)
+## Achievements (owner 2026-11-30, the Hero panel's ACHIEVEMENTS page - Achievements.cs): {points, done, total,
+## list: [{id, cat, name, desc, points, progress, goal, done, reward, title, tier}]}
+var achievements := {}
+var _ach_in := {}
+signal achievements_changed
 var quests := {}                         # journal index -> {name, text} (QuestEntry)
 var story_info := {}                     # a story quest's title (lower case) -> its lore and rewards (StoryDialog "#QLOG|")
 
@@ -1887,7 +1904,7 @@ func _on_inventory_items(d: Dictionary, mine: Array) -> void:
 			worn = true
 	# your cloak's hood (/hood) and hidden cloak / helm, as the inventory packet carries them
 	var g := {"hood": (int(d.get("hood", 0)) & 1) != 0, "cloak_hidden": (int(d.get("hidden", 0)) & 1) != 0,
-			"helm_hidden": (int(d.get("hidden", 0)) & 2) != 0}
+			"helm_hidden": (int(d.get("hidden", 0)) & 2) != 0, "sheath_hidden": sheath_mask}
 	if g != gear:
 		gear = g
 		worn = true
@@ -2134,3 +2151,110 @@ func use(id: String) -> bool:
 				id = "srv:spec:%d" % i
 				break
 	return use_entry(id, v.player, current_zone_id(), not PlayerData.target.is_empty())
+
+
+# ---------------------------------------------------------------- Style (CharacterStyle.cs)
+
+## A "#STYLE|..." line (ServerWorld): the STYLE page's state, a slot at a time, whole at "end".
+func style_line(f: PackedStringArray) -> void:
+	match String(f[1]) if f.size() > 1 else "":
+		"state":
+			_style_in = {"helm": f.size() > 2 and f[2] == "1", "cloak": f.size() > 3 and f[3] == "1",
+					"hood": f.size() > 4 and f[4] == "1", "sheath": int(f[5]) if f.size() > 5 else 0, "slots": {}}
+			set_sheath_mask(int(_style_in.sheath))
+		"slot":
+			if f.size() >= 4:
+				var looks: Array = []
+				if f.size() > 4 and String(f[4]) != "":
+					for e in String(f[4]).split(";", false):
+						var x := e.split("~")
+						if x.size() >= 4:
+							looks.append([String(x[0]), int(x[1]), int(x[2]), String(x[3])])
+				_style_in.get_or_add("slots", {})[int(f[2])] = {"current": String(f[3]), "looks": looks}
+		"dyes":
+			# every swatch: [colour, name, tier (0 Common .. 3 Legendary), charges (-1 for good, 0 none left, -2 never had)]
+			var dyes: Array = []
+			if f.size() > 2 and String(f[2]) != "":
+				for e in String(f[2]).split(";", false):
+					var x := e.split("~")
+					if x.size() >= 4:
+						dyes.append([int(x[0]), String(x[1]), int(x[2]), int(x[3]) if String(x[3]) != "" else -2])
+			_style_in["dyes"] = dyes
+		"mounts":
+			# the mount look picked (0: the horse's own) and each unlocked: [look, icon model, name]
+			var ms: Array = []
+			if f.size() > 3 and String(f[3]) != "":
+				for e in String(f[3]).split(";", false):
+					var x := e.split("~")
+					if x.size() >= 3:
+						ms.append([int(x[0]), int(x[1]), String(x[2])])
+			_style_in["mount"] = int(f[2]) if f.size() > 2 else 0
+			_style_in["mounts"] = ms
+		"end":
+			style = _style_in
+			style_changed.emit()
+
+
+func set_sheath_mask(m: int) -> void:
+	if m == sheath_mask:
+		return
+	sheath_mask = m
+	gear["sheath_hidden"] = m
+	apply_to_player()
+	gear_changed.emit()
+
+
+## A "#ACH|..." line (ServerWorld): the ACHIEVEMENTS page's state - "sum", each "a", whole at "end".
+func ach_line(f: PackedStringArray) -> void:
+	match String(f[1]) if f.size() > 1 else "":
+		"sum":
+			_ach_in = {"points": int(f[2]) if f.size() > 2 else 0, "done": int(f[3]) if f.size() > 3 else 0,
+					"total": int(f[4]) if f.size() > 4 else 0, "list": []}
+		"a":
+			if f.size() >= 13:
+				(_ach_in.get_or_add("list", []) as Array).append({"id": String(f[2]), "cat": String(f[3]), "name": String(f[4]),
+						"desc": String(f[5]), "points": int(f[6]), "progress": int(f[7]), "goal": int(f[8]), "done": f[9] == "1",
+						"reward": String(f[10]), "title": String(f[11]), "tier": int(f[12]) if String(f[12]) != "" else -1})
+		"end":
+			achievements = _ach_in
+			achievements_changed.emit()
+
+
+## A "#CSTYLE|..." line: your companion's gear and looks, a slot at a time, whole at "end" ("none": no companion).
+func cstyle_line(f: PackedStringArray) -> void:
+	match String(f[1]) if f.size() > 1 else "":
+		"none":
+			cstyle = {"none": true}
+			style_changed.emit()
+		"state":
+			var race := int(f[3]) if f.size() > 3 else 0
+			var prefix := ""
+			if RACES.has(race):
+				prefix = "%s_%s" % [RACES[race][1], "f" if (f.size() > 4 and int(f[4]) == 2) else "m"]
+			_cstyle_in = {"name": String(f[2]) if f.size() > 2 else "", "prefix": prefix,
+					"helm": f.size() > 5 and f[5] == "1", "cloak": f.size() > 6 and f[6] == "1", "hood": f.size() > 7 and f[7] == "1",
+					"sheath": int(f[8]) if f.size() > 8 else 0, "slots": {}}
+		"slot":
+			if f.size() >= 6:
+				var looks: Array = []
+				if String(f[4]) != "":
+					for e in String(f[4]).split(";", false):
+						var x := e.split("~")
+						if x.size() >= 4:
+							looks.append([String(x[0]), int(x[1]), int(x[2]), String(x[3])])
+				var worn := {}
+				var w := String(f[5]).split("~")
+				if w.size() >= 8:
+					worn = {"model": int(w[0]), "extension": int(w[1]), "color": int(w[2]), "name": String(w[3]),
+							"object_type": int(w[4]), "hand": int(w[5]), "item_type": int(w[6]), "given": w[7] == "1",
+							"icon": item_icon(int(w[0]))}
+				_cstyle_in.get_or_add("slots", {})[int(f[2])] = {"current": String(f[3]), "looks": looks, "worn": worn}
+		"end":
+			cstyle = _cstyle_in
+			style_changed.emit()
+
+
+## What your companion wears in a slot (the Hero panel's companion pages) - {} for nothing.
+func companion_item(slot: int) -> Dictionary:
+	var d: Dictionary = (cstyle.get("slots", {}) as Dictionary).get(slot, {})
+	return d.get("worn", {})

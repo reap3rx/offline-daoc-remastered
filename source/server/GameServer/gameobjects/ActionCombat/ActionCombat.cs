@@ -818,7 +818,7 @@ namespace DOL.GS
 				return;
 			}
 
-			int window = Window(player, kind);
+			int window = (int) (Window(player, kind) * WorldDifficulty.WindowMult);   // (the world's difficulty)
 			state.ParryOnly = parryOnly;
 			state.ParryPressedAt = now;
 			state.ParryAnswered = false;
@@ -854,7 +854,7 @@ namespace DOL.GS
 				return;
 			}
 
-			int window = Window(player, eActionDefense.Dodge);
+			int window = (int) (Window(player, eActionDefense.Dodge) * WorldDifficulty.WindowMult);
 			state.DodgeAt = now;
 			state.DodgeWindowMs = window;
 			state.DodgeAnswered = false;
@@ -1171,6 +1171,27 @@ namespace DOL.GS
 
 		/// <summary>After the blow is worked out: tell the defender how it went.</summary>
 		public static void OnDefended(GamePlayer player, AttackData ad)
+		{
+			OnDefendedInner(player, ad);
+			if (ad.ActionDefense is eActionDefense.Parry or eActionDefense.Block or eActionDefense.Dodge)
+				SwingRecovered(player);
+		}
+
+		/// <summary>A dodge, parry or block turned a blow aside (owner 2026-11-30, Bugs & Fixes: "Auto-attack timer:
+		/// reset to full damage and no endurance cost after a successful dodge/block/parry"): your weapon is ready - the
+		/// next swing lands for full damage and costs no endurance, and a style can go.</summary>
+		public static void SwingRecovered(GamePlayer player)
+		{
+			ActionCombatState state = Get(player);
+			long full = Math.Max(state.LastSwingFullMs, FullSwingMs(player));
+			long at = GameLoop.GameLoopTime - full - 1;
+			if (state.LastSwingAt <= at)
+				return;
+			state.LastSwingAt = at;
+			Send(player, "timer|1|0|0");
+		}
+
+		private static void OnDefendedInner(GamePlayer player, AttackData ad)
 		{
 			switch (ad.ActionDefense)
 			{

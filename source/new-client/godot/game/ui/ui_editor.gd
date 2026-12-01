@@ -292,6 +292,20 @@ func _build_panel() -> void:
 		_layout_pick.select(1 if ui.modern.pad_mode else 0)
 		_layout_pick.item_selected.connect(func(i: int): _switch_layout(i == 1))
 		box.add_child(_layout_pick)
+	if ui.modern:                                          # (owner 2026-11-29: the calendar, "togglable in the edit ui menu")
+		box.add_child(UiArt.label("HUD - SHOW", 9, UiArt.DIM))
+		var cal := CheckBox.new()
+		cal.text = "CALENDAR AND WEATHER"
+		cal.focus_mode = Control.FOCUS_NONE
+		cal.button_pressed = ui.modern.calendar.visible
+		cal.add_theme_font_override("font", UiArt.font(false))
+		cal.add_theme_font_size_override("font_size", 10)
+		cal.toggled.connect(func(v: bool):
+			ui.modern.calendar.set_shown(v)
+			ui.modern.calendar.visible = v
+			ui.modern.layout()
+			_collect())
+		box.add_child(cal)
 	var ac = _ac()
 	if ac:
 		box.add_child(UiArt.label("ACTION COMBAT - SHOW", 9, UiArt.DIM))

@@ -128,8 +128,8 @@ def scars():
 def make(folder):
     from pathlib import Path
     folder = Path(folder)
-    a = age()
-    cv2.imwrite(str(folder / 'hd_age.png'), np.clip(a * 255, 0, 255).astype(np.uint8))
+    import age4                                   # (the more detailed pass, owner 2026-11-30; age() above: the first)
+    age4.make(folder / 'hd_age.png')
     s = scars()
     cv2.imwrite(str(folder / 'hd_scars.png'), np.clip(np.dstack([np.zeros_like(s[..., 0]), s[..., 1], s[..., 0]]) * 255, 0, 255).astype(np.uint8))
 

@@ -49,6 +49,11 @@ func set_frame(frame_bitmap: String, frame_rect := Rect2()) -> void:
 	frame_name = frame_bitmap
 	if frame:
 		frame.queue_free()
+	if has_meta("parchment"):                          # (owner 2026-12-01: the storybook look - parchment_skin.gd)
+		frame = load("res://game/ui/parchment_skin.gd").paper(size if size != Vector2.ZERO else Vector2(200, 200))
+		add_child(frame)
+		move_child(frame, 0)
+		return
 	var bg := UiArt.picture(frame_bitmap, frame_rect)
 	if resizable:
 		# a nine-patch at the art's x4 resolution inside a 1/4-scale holder, so the 8 px border stays 8 layout units
@@ -79,6 +84,9 @@ func set_frame(frame_bitmap: String, frame_rect := Rect2()) -> void:
 
 
 func _fit_frame() -> void:
+	if frame is ColorRect and frame.name == "Paper":
+		load("res://game/ui/parchment_skin.gd").fit(frame, size)
+		return
 	if resizable and frame and frame.get_child_count() > 0:
 		frame.size = size * 4.0
 		(frame.get_child(0) as Control).size = size * 4.0
@@ -155,6 +163,7 @@ func _clamp_to_screen() -> void:
 
 
 func show_window() -> void:
+	load("res://game/ui/parchment_skin.gd").dress_if(self)   # (the storybook look, on first opening)
 	visible = true
 	move_to_front()
 	save_position()

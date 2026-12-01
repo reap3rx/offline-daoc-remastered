@@ -88,6 +88,8 @@ func _pick(action: Variant) -> void:
 
 ## An entry's action, as the menu (or anything else) would run it.
 static func run_action(action: String, tree: SceneTree) -> void:
+	if action.strip_edges() == "":
+		return                                            # ("Not now": the server's menus close with nothing to do)
 	if action.begins_with("@pet:"):
 		PlayerData.pet_command(action.trim_prefix("@pet:"))
 		return

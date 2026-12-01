@@ -697,28 +697,33 @@ namespace DOL.GS
 			if (!Util.Chance(100 + (attacker.EffectiveLevel - EffectiveLevel) * 3))
 				return;
 
+			bool wasAlreadyInterrupted, extended = false;
+
 			lock (_interruptTimerLock)
 			{
-				bool wasAlreadyInterrupted = IsBeingInterrupted;
+				wasAlreadyInterrupted = IsBeingInterrupted;
+				LastInterruptedAt = GameLoop.GameLoopTime;
 
 				// Don't update the interrupt time if it's shorter than the current one.
-				// If that's the case, we can assume the target is still being interrupted and isn't able to attack.
-				if (InterruptTime >= newInterruptTime)
-					return;
-
-				InterruptTime = newInterruptTime;
-				LastInterrupter = attacker;
-
-				// If the time is updated, we also check if the target was already interrupted.
-				// This should prevent multiple threads from executing the interrupt code, without expanding the lock.
-				if (wasAlreadyInterrupted)
-					return;
+				if (InterruptTime < newInterruptTime)
+				{
+					InterruptTime = newInterruptTime;
+					LastInterrupter = attacker;
+					extended = true;
+				}
 			}
 
-			// Perform the actual interrupt.
+			// Perform the actual interrupt. (owner 2026-11-30, Bugs & Fixes: a caster can cast again half a second after
+			// being hit - see IsCastLockedOut - so every hit interrupts the spell being cast, not just the first of a window)
 			if (castingComponent.SpellHandler?.CasterIsAttacked(attacker) == true)
 				return;
-			else if (ActiveWeaponSlot is eActiveWeaponSlot.Distance)
+
+			// If the time is updated, we also check if the target was already interrupted.
+			// This should prevent multiple threads from executing the interrupt code, without expanding the lock.
+			if (!extended || wasAlreadyInterrupted)
+				return;
+
+			if (ActiveWeaponSlot is eActiveWeaponSlot.Distance)
 			{
 				if (attackComponent.AttackState)
 					CheckRangedAttackInterrupt(attacker, attackType);
@@ -736,6 +741,22 @@ namespace DOL.GS
 		public long InterruptRemainingDuration => Math.Max(0, Math.Max(InterruptTime, SelfInterruptTime) - GameLoop.GameLoopTime);
 		public virtual int SelfInterruptDurationOnMeleeAttack => 3000;
 		public virtual bool IsBeingInterrupted => IsBeingInterruptedByOther || IsBeingSelfInterrupted;
+
+		/// <summary>When this living was last hit by something that interrupts (GameLoop time).</summary>
+		public long LastInterruptedAt { get; private set; }
+
+		/// <summary>How long a hit keeps a caster from starting a new spell (owner 2026-11-30, Bugs & Fixes: "remove that,
+		/// they can cast again right after being hit, maybe a 0.5 second delay - the channel is interrupted when hit, not
+		/// for seconds after"). The interrupt window itself still runs its course for archery and for the bots' "am I under
+		/// attack" reckoning.</summary>
+		public const int CastLockoutMs = 500;
+
+		/// <summary>A spell with a cast time can't be started now: hit within the last half second, or still self-interrupted
+		/// from your own melee swing.</summary>
+		public bool IsCastLockedOut => IsBeingSelfInterrupted || (IsBeingInterruptedByOther && GameLoop.GameLoopTime < LastInterruptedAt + CastLockoutMs);
+
+		public long CastLockoutRemaining => Math.Max(0, Math.Max(SelfInterruptTime,
+			IsBeingInterruptedByOther ? Math.Min(InterruptTime, LastInterruptedAt + CastLockoutMs) : 0) - GameLoop.GameLoopTime);
 		public bool IsBeingInterruptedByOther => InterruptTime > GameLoop.GameLoopTime;
 		public bool IsBeingSelfInterrupted => SelfInterruptTime > GameLoop.GameLoopTime;
 

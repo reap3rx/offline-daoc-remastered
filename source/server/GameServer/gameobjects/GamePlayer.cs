@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -1434,6 +1434,9 @@ namespace DOL.GS
             if (character == null)
                 return;
 
+            if (Hardcore.BlocksRelease(this))               // (the Hardcore world: a lingering spirit, or a ghost)
+                return;
+
             if (IsAlive)
             {
                 Out.SendMessage(LanguageMgr.GetTranslation(Client.Account.Language, "GamePlayer.Release.NotDead"), eChatType.CT_System, eChatLoc.CL_SystemWindow);
@@ -1882,6 +1885,7 @@ namespace DOL.GS
             LastDeathPvP = false;
             UpdatePlayerStatus();
             Out.SendPlayerRevive(this);
+            Hardcore.Revived(this);                         // (the Hardcore world: sickness and Death's Shadow)
         }
 
         /// <summary>
@@ -2613,6 +2617,7 @@ namespace DOL.GS
             Out.SendMessage(LanguageMgr.GetTranslation(Client.Account.Language, "PlayerPositionUpdateHandler.FallingDamage"), eChatType.CT_Damaged, eChatLoc.CL_SystemWindow);
             Out.SendMessage(LanguageMgr.GetTranslation(Client.Account.Language, "PlayerPositionUpdateHandler.FallPercent", fallDamagePercent), eChatType.CT_Damaged, eChatLoc.CL_SystemWindow);
             Out.SendMessage("You lose endurance.", eChatType.CT_Damaged, eChatLoc.CL_SystemWindow);
+            Hardcore.Harmed(this, "@fall");                 // (claude 2026-12-01: the memorial says how they fell)
             TakeDamage(null, eDamageType.Falling, (int)damage, 0);
 
             //Update the player's health to all other players around
@@ -5966,7 +5971,8 @@ namespace DOL.GS
                 m_releaseTimer.Callback = new ECSGameTimer.ECSTimerCallback(ReleaseTimerCallback);
                 m_releaseTimer.Start(1000);
 
-                Out.SendMessage(LanguageMgr.GetTranslation(Client.Account.Language, "GamePlayer.Die.ReleaseToReturn"), eChatType.CT_YouDied, eChatLoc.CL_SystemWindow);
+                if (!Hardcore.On)                           // (the Hardcore world's lingering spirit has its own words)
+                    Out.SendMessage(LanguageMgr.GetTranslation(Client.Account.Language, "GamePlayer.Die.ReleaseToReturn"), eChatType.CT_YouDied, eChatLoc.CL_SystemWindow);
 
                 // clear target object so no more actions can used on this target, spells, styles, attacks...
                 TargetObject = null;
@@ -6095,6 +6101,7 @@ namespace DOL.GS
 
             if (HCFlag)
                 HardCoreLogin.HandleDeath(this);
+            Hardcore.PlayerDied(this, killer);              // (claude 2026-11-30: the Hardcore world's lingering spirit)
         }
 
         public override void EnemyKilled(GameLiving enemy)
@@ -8459,6 +8466,7 @@ namespace DOL.GS
             Out.SendMessage(LanguageMgr.GetTranslation(Client.Account.Language, "GamePlayer.DrowningTimerCallback.CannotBreath"), eChatType.CT_Damaged, eChatLoc.CL_SystemWindow);
             Out.SendMessage(LanguageMgr.GetTranslation(Client.Account.Language, "GamePlayer.DrowningTimerCallback.Take5%Damage"), eChatType.CT_Damaged, eChatLoc.CL_SystemWindow);
 
+            Hardcore.Harmed(this, "@drown");                 // (claude 2026-12-01: the memorial says how they fell)
             if (GameLoop.GameLoopTime - m_beginDrowningTick > 15000)
             {
                 TakeDamage(null, eDamageType.Natural, MaxHealth, 0);
@@ -8595,6 +8603,7 @@ namespace DOL.GS
 
             if (Client.Account.PrivLevel == 1)
             {
+                Hardcore.Harmed(this, "@lava");                 // (claude 2026-12-01: the memorial says how they fell)
                 TakeDamage(null, eDamageType.Natural, (int)(MaxHealth * 0.34), 0);
 
                 foreach (GamePlayer player in GetPlayersInRadius(WorldMgr.VISIBILITY_DISTANCE))
@@ -8991,7 +9000,8 @@ namespace DOL.GS
             {
                 if (item.SlotPosition == Slot.HORSE)
                 {
-                    ActiveHorse.ID = (byte) (item.SPD_ABS == 0 ? 1 : item.SPD_ABS);
+                    // (the Style page's Mounts: the look you picked, else the horse's own - its speed stays the horse's)
+                    ActiveHorse.ID = (byte) CharacterStyle.MountLookFor(this, item.SPD_ABS == 0 ? 1 : item.SPD_ABS);
                     ActiveHorse.Name = item.Creator;
                 }
 
@@ -9653,6 +9663,21 @@ namespace DOL.GS
             if (floorObject is not GameBoat && !checkRange && !floorObject.IsWithinRadius(this, Properties.WORLD_PICKUP_DISTANCE, true))
             {
                 Out.SendMessage(LanguageMgr.GetTranslation(Client.Account.Language, "GamePlayer.PickupObject.ObjectTooFarAway", floorObject.Name), eChatType.CT_System, eChatLoc.CL_SystemWindow);
+                return;
+            }
+
+            // a wonder's find (a pot of gold, a wisps' cache, a star fragment) is taken with Get as well as with a use
+            // (owner 2026-11-30, Bugs & Fixes: the pot of gold said "You can't get that!")
+            if (floorObject is PhenomenonFind find)
+            {
+                find.Interact(this);
+                return;
+            }
+            // the graveyards' stones, the Wall of the Fallen and the Ossuary are read with Get as well as with a use
+            // (owner 2026-12-01: the wall said "You can't get that" on the controller)
+            if (floorObject is GraveStone || floorObject is MemorialWall)
+            {
+                floorObject.Interact(this);
                 return;
             }
 

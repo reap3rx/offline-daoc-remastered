@@ -1357,3 +1357,35 @@ func _mean_luminance(img: Image) -> float:
 			var c := small.get_pixel(x, y)
 			total += c.r * 0.299 + c.g * 0.587 + c.b * 0.114
 	return total / 256.0
+
+
+## Fixtures taken away (claude 2026-12-01, the Hardcore graveyards: the memorial plaza's ground, the lots' signposts on
+## holy ground): every placed instance within `radius` of `at` (x, z), or anywhere whose model's name has `named` in
+## it, shrunk to nothing; within the radius their collision, lights and particles go too. Returns how many went.
+func hide_fixtures(at: Vector2, radius: float, named := "") -> int:
+	var n := 0
+	var gone := Transform3D(Basis.from_scale(Vector3.ZERO), Vector3.ZERO)
+	for c in get_children():
+		if c is MultiMeshInstance3D:
+			var mmi := c as MultiMeshInstance3D
+			var mm := mmi.multimesh
+			if mm == null:
+				continue
+			var by_name := named != "" and String(mmi.name).to_lower().contains(named)
+			if not by_name and radius <= 0.0:
+				continue
+			for k in mm.instance_count:
+				var t := mm.get_instance_transform(k)
+				if t.basis.get_scale().length() < 0.0001:
+					continue
+				if by_name or (radius > 0.0 and Vector2(t.origin.x, t.origin.z).distance_to(at) < radius):
+					mm.set_instance_transform(k, Transform3D(gone.basis, t.origin))
+					n += 1
+		elif radius > 0.0 and (c is GPUParticles3D or c is OmniLight3D) and Vector2(c.position.x, c.position.z).distance_to(at) < radius:
+			c.visible = false
+		elif radius > 0.0 and c is StaticBody3D and String(c.name) in ["FixtureBodies", "FloorBodies", "SceneryBodies", "ClimbBodies"]:
+			for s in c.get_children():
+				if s is CollisionShape3D and Vector2(s.position.x, s.position.z).distance_to(at) < radius:
+					(s as CollisionShape3D).disabled = true
+	return n
+

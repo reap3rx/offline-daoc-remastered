@@ -1,6 +1,9 @@
 shader_type spatial;
 // The new trees' trunks and branches (TreeSwap): the original trees' bark, swaying with their leaves.
 render_mode specular_disabled;
+#define CLOUD_LIGHT
+#define CLOUD_NO_SPECULAR
+#include "res://game/cloud_shade.gdshaderinc"
 #include "res://game/tree_wind.gdshaderinc"
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float height = 25.0;
@@ -28,4 +31,6 @@ void fragment() {
 	ALBEDO = texture(albedo_tex, UV * uv_scale).rgb * brightness * tone;
 	ALBEDO = mix(vec3(dot(ALBEDO, vec3(0.299, 0.587, 0.114))), ALBEDO, sat);
 	ROUGHNESS = 1.0;
+	cloud_k = cloud_shade((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
+	cloud_spec = 0.0;
 }

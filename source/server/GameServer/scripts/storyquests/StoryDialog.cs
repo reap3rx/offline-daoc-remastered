@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -68,7 +68,11 @@ namespace DOL.GS.StoryQuests
                 msg["quest"] = new { id = def.Id, title = def.Title, level = def.Level, group = def.Group, summary = def.Summary,
                     goal = s?.Step_?.Goal };
             if (kind == "offer" && def != null)
+            {
                 msg["rewards"] = Rewards(p, def, null);
+                if (JournalBook.ChainInfo(p, def, false) is object chain)
+                    msg["chain"] = chain;                   // (owner 2026-12-01: what you've done in the chain so far)
+            }
             if (kind == "reward" && s != null)
                 msg["rewards"] = Rewards(p, def, ending, choiceOnly: true);
             if (kind == "end" && s != null && def != null && ending != null && def.Endings.TryGetValue(ending, out EndingDef e))
@@ -140,9 +144,13 @@ namespace DOL.GS.StoryQuests
             [22] = "Hands", [23] = "Feet", [25] = "Torso", [27] = "Legs", [28] = "Arms",
         };
 
-        static object Item(GamePlayer p, string id)
+        static object Item(GamePlayer p, string id) =>
+            StageRuntime.ItemAtLevel(id, p.Level) is DbItemTemplate t ? Card(p, t) : null;
+
+        /// <summary>An item as the quest window shows it: its name, level, slot, bonuses and lore.</summary>
+        public static object Card(GamePlayer p, DbItemTemplate t)
         {
-            if (StageRuntime.ItemAtLevel(id, p.Level) is not DbItemTemplate t)
+            if (t == null)
                 return null;
             var lines = new List<string>();
             try

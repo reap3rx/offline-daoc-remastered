@@ -417,7 +417,7 @@ namespace DOL.GS
         /// by interacting with their corpse (even if they aren't a class with a resurrection spell) ... That way the player
         /// feels some more connection with them by getting to help them back up"): beside it, alive and out of combat, it
         /// stands with half its health and power. Null when done, else why not.</summary>
-        public static string HelpUp(GamePlayer p)
+        public static string HelpUp(GamePlayer p, bool force = false)
         {
             GameBot bot = Of(p);
             if (bot == null)
@@ -426,9 +426,9 @@ namespace DOL.GS
                 return $"{bot.Name} is already on their feet.";
             if (!p.IsAlive)
                 return "You can't help anyone up while you're dead.";
-            if (bot.CurrentRegionID != p.CurrentRegionID || !p.IsWithinRadius(bot, HelpUpRange))
+            if (!force && (bot.CurrentRegionID != p.CurrentRegionID || !p.IsWithinRadius(bot, HelpUpRange)))
                 return $"You must be beside {bot.Name} to help them up.";
-            if (p.InCombat)
+            if (!force && p.InCombat)
                 return $"You can't help {bot.Name} up while you're fighting.";
             bot.Health = Math.Max(1, bot.MaxHealth / 2);
             bot.Mana = Math.Max(0, bot.MaxMana / 2);
@@ -437,6 +437,41 @@ namespace DOL.GS
             p.Out.SendMessage($"You help {bot.Name} back to their feet.", eChatType.CT_Important, eChatLoc.CL_SystemWindow);
             bot.OnResurrectedBy(p);
             return null;
+        }
+
+        /// <summary>The Hardcore world (Hardcore.cs, claude 2026-11-30): the companion's spirit has passed. It leaves, its record
+        /// goes (the line returned, kept for /bs death), and the companion quest can be done again for a new one; what it
+        /// carried stays for whoever comes next.</summary>
+        public static string Fall(GamePlayer p)
+        {
+            Record r = Load(p);
+            string line = r?.Format();
+            if (Of(p) is GameBot bot)
+            {
+                _active.TryRemove(p, out _);
+                Release(bot);
+            }
+            EndRescue(p);
+            if (Row(p) is DbCoreCharacterXCustomParam row)
+                GameServer.Database.DeleteObject(row);
+            _records.TryRemove(p.ObjectId, out _);
+            SendState(p, null);
+            if (QuestId(p.Realm) is string q)
+                StoryQuestManager.Command(p, new[] { "storyquest", "reset", q });
+            OfferQuest(p);
+            return line;
+        }
+
+        /// <summary>/bs death companion: the fallen companion back (its record as it was), at your side.</summary>
+        public static string Restore(GamePlayer p, string line)
+        {
+            Record r = Record.Parse(line);
+            if (r == null)
+                return "Your companion's memory has faded - they can't come back.";
+            Save(p, r);
+            SendState(p, r);
+            r.Home = false;
+            return Spawn(p, r, true) != null ? null : $"{r.Name} is back - call them to your side (/companion call).";
         }
 
         /// <summary>Send Companion Home: gone until called (and stays gone across log-ins).</summary>

@@ -162,6 +162,7 @@ func _add(w: ClassicWindow, pos: Vector2, visible_default: bool) -> void:
 	if w.window_id in TRANSIENT:
 		w.visible = false                                  # conversations start closed (only their place is kept)
 	windows[w.window_id] = w
+	load("res://game/ui/parchment_skin.gd").dress_if(w)   # (owner 2026-12-01: the storybook look)
 
 
 func _window(id: String, frame: String, rect: Rect2, pos: Vector2, visible_default: bool) -> ClassicWindow:

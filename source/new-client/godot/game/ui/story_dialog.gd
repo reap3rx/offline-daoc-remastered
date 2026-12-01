@@ -61,6 +61,11 @@ func build() -> void:
 
 
 func receive(json: String) -> void:
+	preload("res://game/ui/parchment_page.gd").of(self).story(json)   # (owner 2026-12-01: the storybook page)
+
+
+## The old window.
+func _receive_window(json: String) -> void:
 	var d = JSON.parse_string(json)
 	if not (d is Dictionary):
 		return

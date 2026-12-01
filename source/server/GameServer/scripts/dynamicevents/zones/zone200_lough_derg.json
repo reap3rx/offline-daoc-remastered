@@ -619,7 +619,7 @@
     "pos": [
      684,
      180,
-     130.0
+     132.3
     ],
     "greet": "The curmudgeons have stripped the north fields bare and carted the harvest off to their store. We're going to take it back. Will you come? Say when you're [ready].",
     "accept": "ready",
@@ -949,7 +949,7 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Miller Brigid, who is righting the overturned carts",
+     "objective": "Protect Miller Brigid while she rights the overturned carts",
      "announce": "Miller Brigid is righting the overturned carts. The curmudgeons are coming back!",
      "center": [
       830,
@@ -957,7 +957,31 @@
       123.9
      ],
      "radius": 70,
-     "duration_s": 120,
+     "duration_s": 420,
+     "repairs": [
+      [
+       818,
+       748
+      ],
+      [
+       844,
+       764
+      ],
+      [
+       826,
+       786
+      ]
+     ],
+     "repair_s": 22,
+     "repair_model": 32033,
+     "repaired_model": 32034,
+     "repair_name": "overturned cart",
+     "repaired_name": "righted cart",
+     "repair_says": [
+      "Keep them off me while I get this one back on its wheels!",
+      "Heave... HEAVE! Watch my back!",
+      "Hold them off - this axle's half out of the mud!"
+     ],
      "protect": {
       "name": "Miller Brigid",
       "level": 12,
@@ -966,13 +990,14 @@
        760,
        123.9
       ],
-      "health_mult": 10,
+      "health_mult": 15,
       "model": 700,
       "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "waves": {
-      "every_s": 30,
+      "every_s": 35,
       "count": 2,
+      "near_m": 35,
       "from": [
        [
         826,

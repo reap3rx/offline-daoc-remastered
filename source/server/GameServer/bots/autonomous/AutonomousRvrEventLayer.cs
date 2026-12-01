@@ -257,7 +257,7 @@ public static partial class AutonomousRvrEventLayer
         if (nowTick < _nextSiegeRoll) return false;
         _nextSiegeRoll = nowTick + 60_000;
         double idleMinutes = active == 0 ? (nowTick - _lastSiegeActiveTick) / 60_000d : 0;
-        _siegeStartReady = Random.Shared.NextDouble() < SiegeStartChancePerMinute(active, idleMinutes);
+        _siegeStartReady = Random.Shared.NextDouble() < SiegeStartChancePerMinute(active, idleMinutes) / WorldDifficulty.EventSooner;   // (claude 2026-11-30: world difficulty)
         return _siegeStartReady;
     }
 

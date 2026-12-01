@@ -1,0 +1,49 @@
+// Cloud shadows (owner 2026-11-30, stage 3a: "patches of sunlight and shadow sliding across the land with the wind").
+// SkySystem draws a map of how much of the sun gets through the clouds round the camera (the sky's own cloud map,
+// fixed to the world and moved by the wind) and hands it to every lit shader: the sun's (or moon's) light on a
+// surface is scaled by the map at the surface's place. In a shader's fragment():
+//     cloud_k = cloud_shade(<world position>); cloud_spec = SPECULAR;
+// and in its light() the directional light times CLOUD (LIGHT_IS_DIRECTIONAL ? cloud_k : 1.0). A shader without a
+// light() of its own defines CLOUD_LIGHT before the include for Godot's own lighting (Burley diffuse, GGX specular)
+// written out here with that factor - CLOUD_NO_SPECULAR for the ones drawn with specular_disabled.
+global uniform vec4 cloud_shadow_map;      // xy the map's middle (world x, z), z its size in metres, w its strength
+global uniform sampler2D cloud_shadow_tex;  // r: the share of the sun that gets through the clouds there
+varying float cloud_k;
+varying float cloud_spec;
+
+float cloud_shade(vec3 wp) {
+	if (cloud_shadow_map.w <= 0.0) {
+		return 1.0;
+	}
+	vec2 uv = (wp.xz - cloud_shadow_map.xy) / cloud_shadow_map.z + 0.5;
+	float edge = 1.0 - smoothstep(0.42, 0.5, max(abs(uv.x - 0.5), abs(uv.y - 0.5)));   // (fades out at the map's edge)
+	float t = texture(cloud_shadow_tex, clamp(uv, vec2(0.0), vec2(1.0))).r;
+	return mix(1.0, t, cloud_shadow_map.w * edge);
+}
+
+#ifdef CLOUD_LIGHT
+void light() {
+	float ndl = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
+	vec3 lc = LIGHT_COLOR * ATTENUATION * (LIGHT_IS_DIRECTIONAL ? cloud_k : 1.0);
+	float ndv = clamp(dot(NORMAL, VIEW), 1e-4, 1.0);
+	vec3 hv = normalize(VIEW + LIGHT);
+	float ldh = clamp(dot(LIGHT, hv), 0.0, 1.0);
+	float fd90m1 = 2.0 * ldh * ldh * ROUGHNESS - 0.5;
+	float fdl = 1.0 + fd90m1 * pow(1.0 - ndl, 5.0);
+	float fdv = 1.0 + fd90m1 * pow(1.0 - ndv, 5.0);
+	DIFFUSE_LIGHT += ndl * fdl * fdv * lc / PI;
+#ifndef CLOUD_NO_SPECULAR
+	if (ndl > 0.0) {
+		float a = max(ROUGHNESS * ROUGHNESS, 0.002);
+		float a2 = a * a;
+		float ndh = clamp(dot(NORMAL, hv), 0.0, 1.0);
+		float dd = ndh * ndh * (a2 - 1.0) + 1.0;
+		float d = a2 / (PI * dd * dd);
+		float vis = 0.5 / max(ndl * sqrt(ndv * ndv * (1.0 - a2) + a2) + ndv * sqrt(ndl * ndl * (1.0 - a2) + a2), 1e-5);
+		vec3 f0 = mix(vec3(0.16 * cloud_spec * cloud_spec), ALBEDO, METALLIC);
+		vec3 f = f0 + (vec3(1.0) - f0) * pow(1.0 - ldh, 5.0);
+		SPECULAR_LIGHT += ndl * d * vis * f * lc * SPECULAR_AMOUNT;
+	}
+#endif
+}
+#endif

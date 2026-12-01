@@ -385,9 +385,12 @@ func _play(clip: String, speed := 1.0) -> void:
 ## Wounded: the 1.65 client's own rule (game.dll 0x438b5c, after the run speed from the server's MaxSpeed percent): below
 ## 35% health the speed is scaled by health / 35, never under a tenth - the server slows only NPCs (MaxSpeedCalculator),
 ## so the new client ran at full speed at any health (owner 2026-10-16). Not while flying (the GM speed case).
+var ghost := false                      # the Hardcore world's ghost (hc_ui.gd): it walks at its own pace, wounds or none
+
+
 func _wounded_mult() -> float:
 	var pct := int(PlayerData.health * 100.0)
-	if flying or pct >= 35:
+	if flying or ghost or pct >= 35:
 		return 1.0
 	return maxf(pct / 35.0, 0.1)
 
@@ -1000,6 +1003,12 @@ static func dress(model: Node3D, item_at: Callable, active_weapon: String, comba
 		# isn't the active one is stowed whatever it says (a staff on the back behind a drawn sword)
 		var sheathes := int(WeaponModels.info(model_id).get("belt", 1)) == 1
 		var in_hand: bool = is_active and (combat or not sheathes)
+		# hidden while sheathed (owner 2026-11-30, the Style page: "in case the player doesn't like showing the sheathed
+		# weapons we created")
+		# (a shield carried on the arm isn't sheathed - only one slung on the back hides)
+		var shield_carried: bool = slot == 11 and is_active and (int(it.get("object_type", 0)) == ItemDb.SHIELD_TYPE or shield_model)
+		if not in_hand and not shield_carried and (int(gear.get("sheath_hidden", 0)) & (1 << (slot - 10))) != 0:
+			continue
 		var bone := ""
 		var slung := false
 		if shield:
@@ -1066,6 +1075,11 @@ static func dress(model: Node3D, item_at: Callable, active_weapon: String, comba
 	# (an instrument in the ranged slot is no bow: no quiver - owner 2026-11-16, a Minstrel with a quiver)
 	var has_bow := not bow.is_empty() and WeaponModels.stance(int(bow.get("model", 0))) not in ["xbow", "throw"] \
 			and not WeaponModels.is_instrument(int(bow.get("model", 0)))
+	# (owner 2026-11-30, Bugs & Fixes: "Hiding a bow in the looks UI should also hide the quiver" - the quiver goes with
+	# the slung bow; once the bow is drawn in hand it shows again)
+	if has_bow and (int(gear.get("sheath_hidden", 0)) & (1 << 3)) != 0 \
+			and not (13 in active_slots and (combat or int(WeaponModels.info(int(bow.get("model", 0))).get("belt", 1)) != 1)):
+		has_bow = false
 	var quiver_shown := false
 	if has_bow and QUIVER_MODELS.has(int(gear.get("realm", 0))) and not frame.is_empty():
 		var qbone := "Bip01 Spine2" if skel.find_bone("Bip01 Spine2") >= 0 else "Bip01 Spine1"
@@ -1453,6 +1467,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			autorun = not autorun
 		elif Keybinds.pressed(event, "pull") and input_enabled and not dead:
 			Server.command("/pull")                       # the party takes on your target (owner 2026-11-12)
+		elif Keybinds.pressed(event, "orders_wheel") and input_enabled and not _ui_typing() \
+				and Pad.bar and is_instance_valid(Pad.bar):
+			Pad.bar.radial_open_mouse(Pad.bar.ORDERS, "ORDERS")   # the group's orders, from the keyboard (owner 2026-11-30)
 		elif Keybinds.pressed(event, "torch") or (event is InputEventKey and event.shift_pressed
 				and Keybinds.pressed(_unshifted(event), "torch")):   # its key or Shift + its key, as the client
 			set_torch(not torch_on)
@@ -1498,7 +1515,7 @@ func _act(id: String) -> bool:
 
 func _ui_typing() -> bool:
 	var f := get_viewport().gui_get_focus_owner()       # typing in chat / a text box doesn't move the character
-	return f is LineEdit or f is TextEdit
+	return f is LineEdit or f is TextEdit or JournalWindow.reading   # (the journal open: its keys are its own)
 
 
 ## A new place (spawn, teleport, zone entry): hold still a few physics frames - the floors' collision is only there

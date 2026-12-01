@@ -35,3 +35,7 @@ The original DAoC client, art, sound, maps and other third-party assets are not
 represented as authored by this project, and no original game-client source tree
 was located alongside the customization code. Being noncommercial does not itself
 change third-party rights. The GPL server license is not a license for those assets.
+
+- Night sky star map (new-client/godot/content/sky/starfield.png): the stars' positions, brightness and colours
+  (Hipparcos) and the Milky Way's outlines come from d3-celestial's data files (github.com/ofrohn/d3-celestial,
+  BSD 3-Clause License, Copyright (c) 2015 Olaf Frohn); baked by source/new-client/pipeline/build_starfield.py.

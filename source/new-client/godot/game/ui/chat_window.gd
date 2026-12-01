@@ -227,8 +227,8 @@ func _client_command(text: String) -> bool:
 	var rest := text.substr(cmd.length() + 1).strip_edges()
 	# the developer tools (owner 2026-11-11: "Make me a GM would enable some of the dev tools ... Otherwise those are
 	# off"): the launcher starts the game with --dev when Make Me a GM is on (BootSettings.dev)
-	if cmd in ["look", "light", "lights"] and not BootSettings.dev:
-		PlayerData.message.emit("That is a GM tool: tick Make Me a GM in the launcher's Options to use it.", "system")
+	if cmd in ["look", "light", "lights"] and not BootSettings.gm():
+		PlayerData.message.emit("That is a GM tool: turn on GM MODE (Options > Tools), or tick Make Me a GM in the launcher.", "system")
 		return true
 	match cmd:
 		"follow", "stick", "face":
@@ -287,9 +287,95 @@ func _send(text: String) -> void:
 		if v and v.has_method("loc_line"):
 			PlayerData.message.emit(String(v.call("loc_line")), "system")
 		return
+	if text.to_lower() == "/weather" or text.to_lower().begins_with("/weather "):
+		_weather_command(text.substr(8).strip_edges().to_lower())
+		return
 	if Server.active:                                      # the server's game: every line and command goes to it, as the old
 		if not _client_command(text):                      # client sent them (its replies come back as server messages) -
 			Server.command(text)                           # except the client's own commands
 		return
 	add_line(text, "say")                                   # no server (test runs): the line is only shown - the
 	                                                       # old standalone game's own commands went 2026-11-15
+
+
+const WeatherModel := preload("res://game/weather_model.gd")
+const Clock := preload("res://game/world_clock.gd")
+
+
+## /weather (owner 2026-11-29): the weather where you stand, what's coming from the west, the date and season. And to
+## look at them without waiting: /weather preview <kind>, /weather season <spring|summer|autumn|winter>,
+## /weather snow <0-100>, /weather time <hour>, /weather date <day> <month 1-12>, /weather off (the real weather and
+## clock again).
+func _weather_command(arg: String) -> void:
+	var v := get_tree().current_scene
+	var sky = v.get("sky") if v else null
+	if sky == null or not sky is SkySystem:
+		PlayerData.message.emit("There is no sky here.", "system")
+		return
+	var parts := arg.split(" ", false)
+	if parts.size() >= 1 and parts[0] == "off":
+		sky.wx_forced = -1
+		sky.season_forced = -1
+		sky.snow_forced = -1.0
+		sky._snow_left = 0.0
+		sky._shift_s = 0.0
+		sky._wx_left = 0.0
+		PlayerData.message.emit("Weather: the real weather and clock again.", "system")
+		return
+	if parts.size() >= 2 and parts[0] == "preview":
+		var k := WeatherModel.KINDS.find(" ".join(parts.slice(1)))
+		if k < 0:
+			PlayerData.message.emit("Weather kinds: " + ", ".join(WeatherModel.KINDS), "system")
+			return
+		sky.wx_forced = k
+		sky._wx_left = 0.0
+		PlayerData.message.emit("Weather preview: %s (/weather off to stop)." % WeatherModel.KINDS[k], "system")
+		return
+	if parts.size() >= 2 and parts[0] == "season":
+		var sn := WeatherModel.SEASONS.find(parts[1])
+		if sn < 0:
+			PlayerData.message.emit("Seasons: spring, summer, autumn, winter.", "system")
+			return
+		sky.season_forced = sn
+		sky._wx_left = 0.0
+		PlayerData.message.emit("Season preview: %s (/weather off to stop)." % parts[1], "system")
+		return
+	if parts.size() >= 2 and parts[0] == "snow":
+		sky.snow_forced = clampf(float(parts[1]) / 100.0, 0.0, 1.0)
+		sky._wx_left = 0.0
+		PlayerData.message.emit("Snow on the ground: %d%% (/weather off to stop)." % int(sky.snow_forced * 100.0), "system")
+		return
+	if parts.size() >= 2 and parts[0] == "time":
+		sky.set_hour(clampf(float(parts[1]), 0.0, 23.99))
+		PlayerData.message.emit("Your clock: %s (/weather off for the world's)." % Clock.time_text(sky.hour()), "system")
+		return
+	if parts.size() >= 3 and parts[0] == "date":
+		var day := clampi(int(parts[1]), 1, 31)
+		var month := clampi(int(parts[2]), 1, 12)
+		var doy := day - 1
+		for m in month - 1:
+			doy += int(Clock.MONTH_DAYS[m])
+		sky.set_date(doy)
+		PlayerData.message.emit("Your date: %s (/weather off for the world's)." % sky.calendar().date, "system")
+		return
+	if sky.dungeon:
+		PlayerData.message.emit("No weather underground.", "system")
+		return
+	var zid := int(sky.zone.info.get("id", -1)) if sky.zone else -1
+	var unix: float = sky.now_unix()
+	var xy: Vector2 = sky.region_xy()
+	var w := WeatherModel.at(zid, xy.x, xy.y, unix)
+	var names := {0: "clear skies", 1: "fair, a few clouds", 2: "overcast", 3: "mist", 4: "drizzle", 5: "showers",
+			6: "rain", 7: "a thunderstorm", 8: "snow flurries", 9: "snow", 10: "a blizzard", 11: "a gale",
+			12: "a severe thunderstorm", 13: "a storm-force gale"}
+	var mins := int(round((1.0 - float(w.f)) * WeatherModel.step_s() / 60.0))
+	var cal: Dictionary = sky.calendar()
+	var here := String(names[int(w.kind)])
+	if float(w.cell) > 0.2:
+		here += " - a storm cell passing over"
+	PlayerData.message.emit("Weather here: %s. From the west: %s, in about %d minutes." % [here, names[int(w.next)],
+			maxi(mins, 1)], "system")
+	var feast := String(cal.feast)
+	PlayerData.message.emit("%s, %s%s. Sunrise %s, sunset %s. Climate here: %s." % [cal.time, cal.date,
+			(" - " + feast) if feast != "" else "", Clock.time_text(float(cal.rise)), Clock.time_text(float(cal.set)),
+			WeatherModel.climate_name(zid).replace("_north", " (north)")], "system")

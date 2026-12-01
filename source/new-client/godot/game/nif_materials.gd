@@ -282,7 +282,11 @@ func _shader(alpha: String, double_sided: bool, unlit := false, split := false, 
 			defs += "#define CUTOUT\n"                  # leaves, grass cards, fences: edges kept at a distance
 		if ambient_only and alpha in ["mask", "blend"]:
 			defs += "#define LEAVES\n"                  # the see-through part of a tree: the only part the wind moves
-	var code := "shader_type spatial;\nrender_mode %s;\n" % ", ".join(modes) + defs + SHADER_BODY
+	# cloud shadows (cloud_shade.gdshaderinc): Godot's own lighting written out with the clouds' share of the sun,
+	# unless the variant lights itself below (ambient only, split light) or is unlit
+	var own_light := not unlit and alpha != "add" and alpha != "screen" and (ambient_only or split)
+	var cloud := ("" if "unshaded" in modes or own_light else "#define CLOUD_LIGHT\n") + "#include \"res://game/cloud_shade.gdshaderinc\"\n"
+	var code := "shader_type spatial;\nrender_mode %s;\n" % ", ".join(modes) + defs + cloud + SHADER_BODY
 	if ambient_only and not unlit and alpha != "add" and alpha != "screen":
 		# the zone's nifs.csv "Ambient Only" column (trees, evergreens, bushes): the client lights these without any
 		# shading - ambient plus the whole sun / moon light, no angle falloff, no shadows (Midgard noon: ambient
@@ -298,7 +302,7 @@ void light() {
 	// brighter, the far side in its own shade, never black
 	shade = mix(1.0, 0.45 + 0.8 * clamp((dot(NORMAL, LIGHT) + 0.4) / 1.4, 0.0, 1.0), foliage_light * remaster_fx);
 #endif
-	DIFFUSE_LIGHT += (LIGHT_IS_DIRECTIONAL ? 1.0 : ATTENUATION) * LIGHT_COLOR / PI * diffuse_tint * shade;
+	DIFFUSE_LIGHT += (LIGHT_IS_DIRECTIONAL ? cloud_k : ATTENUATION) * LIGHT_COLOR / PI * diffuse_tint * shade;
 }
 """
 	elif split and not unlit and alpha != "add" and alpha != "screen":
@@ -312,7 +316,8 @@ void light() {
 		code += """
 uniform vec3 diffuse_col = vec3(1.0);
 void light() {
-	SPECULAR_LIGHT += clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * ATTENUATION * LIGHT_COLOR / PI * split_raw * diffuse_col;
+	SPECULAR_LIGHT += clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * ATTENUATION * LIGHT_COLOR / PI * split_raw * diffuse_col
+			* (LIGHT_IS_DIRECTIONAL ? cloud_k : 1.0);
 }
 """
 	if unlit:                                            # unshaded draws ALBEDO alone: the emission is its colour
@@ -371,6 +376,8 @@ global uniform float shine_strength;   // smoother, shinier light parts
 global uniform float wind_strength;    // trees and bushes sway
 global uniform float foliage_light;    // canopies shaded as rounded shapes
 global uniform float wetness;          // rain-soaked surfaces: darker, glossy (project.godot [shader_globals])
+global uniform float snow_cover;       // snow lying on everything facing up (SkySystem / WeatherModel, owner 2026-11-29)
+global uniform vec4 season_leaf;       // the season's leaf colour, how far (the classic trees' leaves, a touch of it)
 varying vec3 fol_n;
 uniform sampler2D base_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D dark_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -589,8 +596,27 @@ void fragment() {
 			SPECULAR = mix(SPECULAR, 0.45, w);
 #endif
 		}
+#ifdef LEAVES
+		if (season_leaf.a > 0.0) {
+			float green = smoothstep(1.05, 1.4, ALBEDO.g / max(max(ALBEDO.r, ALBEDO.b), 0.003));
+			float l = dot(ALBEDO, vec3(0.299, 0.587, 0.114));
+			ALBEDO = mix(ALBEDO, l * season_leaf.rgb * 2.0, season_leaf.a * green * 0.4);
+		}
+#endif
+		if (snow_cover > 0.0) {                          // snow on roofs, rocks, walls' tops and the crowns of trees
+			float upn = dot(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+			float sn = snow_cover * smoothstep(0.45, 0.85, upn);
+#ifdef FOLIAGE
+			sn *= 0.6;
+#else
+			ROUGHNESS = mix(ROUGHNESS, 0.75, sn);
+#endif
+			ALBEDO = mix(ALBEDO, vec3(0.86, 0.89, 0.94), sn);
+		}
 	}
 #endif
+	cloud_k = cloud_shade((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
+	cloud_spec = SPECULAR;
 	//UNLIT_OUT
 	//ALPHA_OUT
 }

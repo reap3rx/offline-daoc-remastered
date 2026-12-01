@@ -279,6 +279,11 @@ internal sealed partial class MainForm
     {
         if (_cloud == null)
             return;
+        if (HardcoreActive)
+        {
+            MessageBox.Show(this, "Cloud saves cover the Standard world. Switch to it (the WORLD button) to connect Google Drive.", "Cloud save");
+            return;
+        }
         string myDrive = CloudSave.FindMyDrive();
         if (myDrive.Length == 0)
         {
@@ -375,8 +380,8 @@ internal sealed partial class MainForm
     /// <summary>Before playing: the cloud's save, when it is newer (asks when both changed). Runs in the background.</summary>
     private async Task CloudSyncInAsync()
     {
-        if (_cloud == null || !_cloud.Enabled || _cloudBusy || IsServerRunning() || FindExactServerProcess() is not null)
-            return;
+        if (_cloud == null || !_cloud.Enabled || _cloudBusy || HardcoreActive || IsServerRunning() || FindExactServerProcess() is not null)
+            return;                                      // (cloud saves are the Standard world's: MainForm.Worlds.cs)
         if (!_cloud.Reachable)
         {
             _footer.Text = "Cloud save: Google Drive can't be reached - you are playing this computer's save.";
@@ -430,7 +435,7 @@ internal sealed partial class MainForm
     /// <summary>The server stopped: your progress up to the cloud, in the background (START waits for it).</summary>
     private void CloudPushAfterStop()
     {
-        if (_cloud == null || !_cloud.Enabled || _cloudBusy)
+        if (_cloud == null || !_cloud.Enabled || _cloudBusy || HardcoreActive)
             return;
         CloudSave cloud = _cloud;
         BeginCloudWork(cloud, pulling: false);
@@ -461,7 +466,7 @@ internal sealed partial class MainForm
     /// <summary>The launcher closes (the server stopped): anything not yet saved goes up, and the save is free again.</summary>
     private void CloudOnClose()
     {
-        if (_cloud == null || !_cloud.Enabled || !_cloud.Reachable || _serverProcess is { HasExited: false })
+        if (_cloud == null || !_cloud.Enabled || !_cloud.Reachable || HardcoreActive || _serverProcess is { HasExited: false })
             return;
         if (_cloudPulling)
             return;                                      // (a download was cut short: this computer's save must not go up)

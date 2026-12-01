@@ -59,7 +59,7 @@ namespace DOL.GS.PacketHandler
 						pak.WriteShort(model);
 
 						if (item.SlotPosition > Slot.RANGED || item.SlotPosition < Slot.RIGHTHAND)
-							pak.WriteByte((byte)item.Extension);
+							pak.WriteByte((byte)item.ShownExtension);
 
 						if ((texture & ~0xFF) != 0)
 							pak.WriteShort((ushort)texture);
@@ -290,7 +290,7 @@ namespace DOL.GS.PacketHandler
 			pak.WriteByte((byte)item.Quality); // % of qua
 			pak.WriteByte((byte)item.Bonus); // % bonus
 			pak.WriteShort((ushort)item.Model);
-			pak.WriteByte((byte)item.Extension);
+			pak.WriteByte((byte)item.ShownExtension);
 
 			int flag = 0;
 			if (item.Emblem != 0)

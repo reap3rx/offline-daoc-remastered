@@ -10,6 +10,7 @@ extends Node3D
 const SNOW_ZONES := [12, 102, 108, 111, 112, 113, 115, 152, 160]
 
 const FlyLights := preload("res://game/firefly_lights.gd")
+const Clock := preload("res://game/world_clock.gd")
 var fireflies: FlyLights
 var leaves: GPUParticles3D
 var snow: GPUParticles3D
@@ -17,6 +18,22 @@ var dust: GPUParticles3D
 var _leaf_at := Vector3(INF, 0, INF)        # where the leaves' trees were last gathered
 var _leaf_points := 0
 var _snow_mat: StandardMaterial3D
+
+
+var _leaf_season := -1
+
+
+## The falling leaves' colours for the season: spring and summer green, autumn red, orange and gold.
+func _season_leaves(season: int) -> void:
+	var pm := leaves.process_material as ParticleProcessMaterial
+	if season == 2:
+		pm.color_initial_ramp = _ramp([[0.0, Color(0.85, 0.25, 0.08)], [0.3, Color(0.95, 0.45, 0.1)],
+				[0.6, Color(0.95, 0.7, 0.18)], [0.85, Color(0.7, 0.32, 0.1)], [1.0, Color(0.5, 0.28, 0.12)]])
+	elif season == 3:
+		pm.color_initial_ramp = _ramp([[0.0, Color(0.45, 0.32, 0.18)], [1.0, Color(0.35, 0.25, 0.15)]])
+	else:
+		pm.color_initial_ramp = _ramp([[0.0, Color(0.35, 0.5, 0.15)], [0.45, Color(0.55, 0.6, 0.2)],
+				[0.7, Color(0.8, 0.6, 0.2)], [0.88, Color(0.7, 0.35, 0.12)], [1.0, Color(0.45, 0.3, 0.15)]])
 
 
 static func snowy(zone_id: int) -> bool:
@@ -36,14 +53,24 @@ func _ready() -> void:
 
 
 ## Every frame: where you are, the hour, the weather. tune: SkySystem._t (the /look panel and --tune keys).
+## snow_amount: how hard it snows (WeatherModel; -1: the old way, the snowy zones' storms); season 0 spring .. 3 winter
+## (owner 2026-11-29: leaves fall most in autumn, red and gold, none from the bare winter trees; fireflies in summer).
+## doy: the day of the year, for the fireflies (owner 2026-11-30: "only appear in months you'd expect them, so like the late
+## spring to summer months" - Clock.firefly_season; -1: by the season). The fairy of Hibernia's nights comes in any month
+## ("The Faeries could appear in any month still"), on a calm night outdoors, fireflies or not.
 func tick(at: Vector3, zones: Array, zone_id: int, dungeon: bool, night: float, storm: float, wind: float,
-		daylight: float, tune: Callable, realm := "") -> void:
-	var snowing := snowy(zone_id) and not dungeon
+		daylight: float, tune: Callable, realm := "", snow_amount := -1.0, season := 1, doy := -1.0) -> void:
+	var snowing := (snow_amount > 0.01 if snow_amount >= 0.0 else snowy(zone_id)) and not dungeon
+	if season != _leaf_season:
+		_leaf_season = season
+		_season_leaves(season)
 	# fireflies: clear, calm nights outdoors, not in the snow
 	var ff := 0.0
 	if not dungeon and not snowing:
 		ff = smoothstep(0.55, 0.9, night) * clampf(1.0 - storm * 3.0, 0.0, 1.0) * float(tune.call("fireflies", 1.0))
-	fireflies.tick(at, ff, realm == "hib", float(tune.call("fairy", 1.0)))
+		ff *= Clock.firefly_season(doy) if doy >= 0.0 else [0.6, 1.0, 0.35, 0.0][clampi(season, 0, 3)]
+	var fairy_ok := not dungeon and not snowing and night > 0.6 and storm < 0.3
+	fireflies.tick(at, ff, realm == "hib", float(tune.call("fairy", 1.0)), fairy_ok)
 	# leaves from the broadleaf trees within reach (gathered again every 15 m you move)
 	if not dungeon and at.distance_to(_leaf_at) > 15.0:
 		_leaf_at = at
@@ -51,11 +78,12 @@ func tick(at: Vector3, zones: Array, zone_id: int, dungeon: bool, night: float, 
 	var lv := 0.0
 	if not dungeon and not snowing and _leaf_points > 0:
 		lv = clampf(0.25 + 0.3 * wind, 0.0, 1.0) * float(tune.call("leaves", 1.0))
+		lv *= [0.25, 0.4, 1.8, 0.05][clampi(season, 0, 3)]
 	_run(leaves, lv)
 	# snow: the storm's share, as the rain would have been
 	var sn := 0.0
 	if snowing:
-		sn = clampf(storm * 1.3 - 0.1, 0.0, 1.0) * float(tune.call("snow", 1.0))
+		sn = (snow_amount if snow_amount >= 0.0 else clampf(storm * 1.3 - 0.1, 0.0, 1.0)) * float(tune.call("snow", 1.0))
 	_run(snow, sn)
 	if sn > 0.0:
 		snow.global_position = at + Vector3(0.0, 5.0, 0.0)

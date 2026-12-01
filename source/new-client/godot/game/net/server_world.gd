@@ -10,6 +10,8 @@ extends NpcManager
 const ActionCombatMode := preload("res://game/combat/action_combat.gd")
 const Housing := preload("res://game/world/housing.gd")      # player housing: houses, lot markers (no class cache needed)
 const CampObjects := preload("res://game/world/camp_objects.gd")   # campfires, cooking pots, soulbind stones (2026-11-11)
+const GraveObjects := preload("res://game/world/grave_objects.gd")   # the Hardcore world's graveyards (2026-11-30)
+const HcUi := preload("res://game/ui/hc_ui.gd")                     # the Hardcore world's windows (2026-11-30)
 const Mounts := preload("res://game/world/mounts.gd")        # personal horses (ControlledHorse)
 const RUN_UNITS := 150.0                     # a mover faster than this (units / s) runs, slower walks
 const SNAP_M := 6.0                          # an update this far from where it is drawn: jump there
@@ -157,10 +159,10 @@ func _on_world(kind: String, d: Dictionary) -> void:
 			if viewer and viewer.ui and viewer.ui.modern:      # the modern style trains in the Hero panel
 				var h = viewer.ui.hero
 				if h == null or not (h.visible and h.page == "skills") and not h.asked_trainer():
-					viewer.ui.open_hero("spec", false)
+					_train_service(func(): viewer.ui.open_hero("spec", false))
 				return
 			if viewer and viewer.ui and viewer.ui.trainer and not viewer.ui.trainer.visible:
-				viewer.ui.trainer.open()
+				_train_service(func(): viewer.ui.trainer.open())
 		"dialog": _dialog(d)
 		"sound_effect": _sound_effect(d)
 		"door_state": _door_state(d)
@@ -957,6 +959,46 @@ func clear_target() -> void:
 		Server.client.call("Target", 0, 0)
 
 
+## Resting at a campfire (owner 2026-11-29: "fade out the screen to black for about 5 seconds, and then adjust the time
+## to the time selected"): black over a second and a half, the world's clock moved on while it is dark (the sky, the
+## weather, the date), then the new hour fades in.
+const WorldClock := preload("res://game/world_clock.gd")
+var _rest_layer: CanvasLayer
+
+
+func _rest_fade(offset: float, which: String) -> void:
+	if _rest_layer and is_instance_valid(_rest_layer):
+		_rest_layer.queue_free()
+	_rest_layer = CanvasLayer.new()
+	_rest_layer.layer = 120
+	add_child(_rest_layer)
+	var black := ColorRect.new()
+	black.color = Color(0, 0, 0, 0)
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rest_layer.add_child(black)
+	var words := UiArt.label("You rest by the fire until %s..." % which if which != "" else "You rest by the fire...", 14, UiArt.CREAM)
+	words.set_anchors_preset(Control.PRESET_FULL_RECT)
+	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	words.modulate.a = 0.0
+	_rest_layer.add_child(words)
+	var layer := _rest_layer
+	var tw := create_tween()
+	tw.tween_property(black, "color:a", 1.0, 1.5)
+	tw.parallel().tween_property(words, "modulate:a", 1.0, 1.5)
+	tw.tween_callback(func():
+		WorldClock.offset_s = offset
+		if viewer and viewer.get("sky") and viewer.sky.has_method("clock_jumped"):
+			viewer.sky.clock_jumped())
+	tw.tween_interval(2.0)
+	tw.tween_property(words, "modulate:a", 0.0, 0.5)
+	tw.tween_property(black, "color:a", 0.0, 1.5)
+	tw.tween_callback(func():
+		if is_instance_valid(layer):
+			layer.queue_free())
+
+
 func interact(n: Npc) -> void:
 	if n == null or Server.client == null:
 		return
@@ -1044,7 +1086,7 @@ func _message(d: Dictionary) -> void:
 					Server.effects.erase(key)
 				else:
 					Server.effects[key] = {"icon": FX_ICONS[String(ff[0])][1], "name": String(ff[3]) if ff.size() > 3 else "",
-							"negative": 0, "until": Time.get_ticks_msec() + int(ff[2]) * 1000}
+							"negative": 1 if String(ff[0]) == "deathshadow" else 0, "until": Time.get_ticks_msec() + int(ff[2]) * 1000}
 				PlayerData.effects_changed.emit()
 		return
 	if String(d.text).begins_with("#ITAG|"):              # what kind of thing your items are (ItemTags.cs): slot:tag;...
@@ -1063,6 +1105,52 @@ func _message(d: Dictionary) -> void:
 			_beams[int(bf[0])] = int(bf[1])
 			if objects.has(int(bf[0])):
 				_add_beam(objects[int(bf[0])], int(bf[1]))
+		return
+	if String(d.text).begins_with("#STYLE|"):             # the STYLE page's state (CharacterStyle.cs)
+		Server.style_line(String(d.text).split("|"))
+		return
+	if String(d.text).begins_with("#CSTYLE|"):            # your companion's gear and looks (CharacterStyle.cs)
+		Server.cstyle_line(String(d.text).split("|"))
+		return
+	if String(d.text).begins_with("#RESPEC|"):            # banked respecs (LootUses.SendRespecs): full|single|realm
+		var rf := String(d.text).split("|")
+		if rf.size() > 3:
+			PlayerData.respecs = {"full": int(rf[1]), "single": int(rf[2]), "realm": int(rf[3])}
+			PlayerData.respecs_changed.emit()
+		return
+	if String(d.text).begins_with("#PHEN|"):              # a realm's wonder (RealmPhenomena.cs): id|x|y|z|extra..
+		if phenomena == null:
+			phenomena = PhenomenaScript.new()
+			phenomena.name = "Phenomena"
+			phenomena.set("sw", self)
+			add_child(phenomena)
+		phenomena.call("play", String(d.text).split("|"))
+		return
+	if String(d.text).begins_with("#HCDEATH|") or String(d.text).begins_with("#HCGHOST|") or String(d.text).begins_with("#HCWORLD|") \
+			or String(d.text).begins_with("#EPITAPH|") or String(d.text).begins_with("#MEMORIAL|") or String(d.text).begins_with("#MEMIDX|") or String(d.text).begins_with("#MEMLIST|"):   # the Hardcore world (Hardcore.cs)
+		HcUi.handle(self, String(d.text))
+		return
+	if String(d.text).begins_with("#DIFF|"):              # the world's difficulty (WorldDifficulty.cs): level|name
+		var df := String(d.text).split("|")
+		if df.size() >= 3:
+			Server.set_meta("world_difficulty", [int(df[1]), String(df[2])])
+		return
+	if String(d.text).begins_with("#ACH|"):               # the ACHIEVEMENTS page's state (Achievements.cs)
+		Server.ach_line(String(d.text).split("|"))
+		return
+	if String(d.text).begins_with("#UNLOCK|"):            # a look, dye, mount or achievement unlocked: kind|model|name
+		var uf := String(d.text).split("|")
+		if uf.size() >= 4:
+			Server.style_unlocked.emit(String(uf[1]), int(uf[2]), String(uf[3]))
+		return
+	if String(d.text).begins_with("#WCLK|"):              # the world's clock (WorldCalendar.cs): its offset, real seconds
+		WorldClock.offset_s = float(String(d.text).substr(6))
+		if viewer and viewer.get("sky") and viewer.sky.has_method("clock_jumped"):
+			viewer.sky.clock_jumped()
+		return
+	if String(d.text).begins_with("#REST|"):              # resting at a campfire (WorldRest.cs): offset|dawn/noon/dusk/midnight
+		var rf := String(d.text).substr(6).split("|")
+		_rest_fade(float(rf[0]), String(rf[1]) if rf.size() > 1 else "")
 		return
 	if String(d.text).begins_with("#SIT|"):               # a bot sitting at a campfire (AutonomousCampfireVisits): oid|1/0
 		var sf := String(d.text).substr(5).split("|")
@@ -1216,6 +1304,11 @@ func _message(d: Dictionary) -> void:
 		if sd:
 			sd.receive(String(d.text).substr(5))
 		return
+	if String(d.text).begins_with("#JBOOK|") or String(d.text).begins_with("#JPAGE|"):   # the journal's book (JournalBook.cs)
+		var jw = viewer.ui.get("journal") if viewer and viewer.ui else null
+		if jw:
+			jw.receive(String(d.text).substr(0, 6), String(d.text).substr(7))
+		return
 	if String(d.text).begins_with("#QLOG|"):              # a story quest's lore and rewards, for the journal
 		Server.story_line(String(d.text).substr(6))
 		return
@@ -1241,8 +1334,9 @@ func _message(d: Dictionary) -> void:
 		# don't need a dialogue box anymore ... use the floating text prompt"), and go to the chat
 		var who := String(PlayerData.target.get("name", ""))
 		var sv = by_oid.get(_target_oid())
+		var page = preload("res://game/ui/parchment_page.gd").of(self)
 		if NpcDialog.keywords_in(text).is_empty() and text.length() < 320 and sv != null and sv.view is Node3D \
-				and not viewer.ui.npc_dialog.visible:
+				and not page.wants_words(_target_oid()):
 			_speech("%d|%s|%s" % [_target_oid(), who, text.replace("\n", " ")])
 			return
 		viewer.ui.npc_dialog.say("srv%d" % _target_oid(), who, text)
@@ -1958,7 +2052,7 @@ var _obj_wait := {}                          # oid -> [its create packet, the mo
 func _add_object(d: Dictionary) -> void:
 	var t_obj := Time.get_ticks_usec()
 	var model := int(d.model) & 0x7FFF
-	if int(d.door) < 0 and not Housing.has_object(model) and not CampObjects.is_custom(model):
+	if int(d.door) < 0 and not Housing.has_object(model) and not CampObjects.is_custom(model) and not GraveObjects.is_custom(model):
 		var wp := WeaponModels.path_of(model)
 		if wp != "" and not WeaponModels._scenes.has(wp):
 			_remove(int(d.oid))
@@ -1994,10 +2088,13 @@ func _add_object_inner(d: Dictionary) -> void:
 		return
 	var model := int(d.model) & 0x7FFF
 	var p := scene_pos(float(d.x), float(d.y), float(d.z))
-	if not (model in RELIC_MODELS) and not (model in USE_MODELS) and _baked_prop_near(p):
+	if not (model in RELIC_MODELS) and not (model in USE_MODELS) and not CampObjects.is_custom(model) and not GraveObjects.is_custom(model) \
+			and _baked_prop_near(p):
 		return                                                     # the zone already has it (baked, with its fixes)
 		# (never a relic: it lies on its pad - a baked world object right under it)
 	var m: Node3D = Housing.make_object(model) if Housing.has_object(model) else null   # lot markers (housing)
+	if m == null and GraveObjects.is_custom(model):
+		m = GraveObjects.make(model)                               # a monument, tomb, mausoleum, the wall (grave_objects.gd)
 	if m == null and CampObjects.is_custom(model):
 		m = CampObjects.make(model)                               # a campfire, a pot, a soulbind stone
 	if m == null:
@@ -2025,6 +2122,14 @@ func _add_object_inner(d: Dictionary) -> void:
 	body.add_child(shape)
 	holder.add_child(body)
 	body.set_meta("server_object", oid)
+	if GraveObjects.is_custom(model) or model in GraveObjects.STOCK_STONES:
+		GraveObjects.placed(self, holder, m, model)          # (the plaza laid on the ground; collision, a whole-shape pick)
+		if m.has_meta("pick_box"):
+			var pb: Array = m.get_meta("pick_box")
+			var pick_shape := BoxShape3D.new()
+			pick_shape.size = pb[0]
+			shape.shape = pick_shape
+			shape.position = pb[1]
 	holder.set_meta("name", String(d.name))
 	holder.set_meta("model", model)
 	objects[oid] = holder
@@ -2034,7 +2139,8 @@ func _add_object_inner(d: Dictionary) -> void:
 
 ## The loot beams (owner 2026-11-18, the loot proposal): a good drop on the ground shows a light column in its tier's
 ## colour - Superior blue, Legendary gold - so it is noticed with auto loot off.
-const FX_ICONS := {"size": [-10, 8090], "shape": [-11, 8093], "stealth": [-12, 8095], "jump": [-13, 8071], "glow": [-14, 8075]}
+const FX_ICONS := {"size": [-10, 8090], "shape": [-11, 8093], "stealth": [-12, 8095], "jump": [-13, 8071], "glow": [-14, 8075],
+		"deathshadow": [-20, 4159]}                 # (the Hardcore world's Death's Shadow: Hardcore.ShowShadow)
 const BEAM_COLOURS := {3: Color(0.35, 0.6, 1.0, 0.55), 4: Color(1.0, 0.75, 0.25, 0.65)}
 var _beams := {}                              # object id -> its tier (the line may come before or after the object)
 static var _beam_shader: Shader
@@ -2078,8 +2184,14 @@ var houses := {}                             # house number -> its node (housing
 
 ## Crossing into the next zone of the region moves the scene's origin (ZoneViewer._cross): the ground objects and the
 ## houses move with it like the NPCs (they are placed once, from the server's region spots).
+const PhenomenaScript := preload("res://game/phenomena.gd")
+var phenomena: Node3D = null                 # the realms' wonders drawn (phenomena.gd)
+
+
 func rebase(d: Vector3) -> void:
 	super.rebase(d)
+	if phenomena and is_instance_valid(phenomena):
+		phenomena.call("rebase", d)
 	for oid in objects:
 		var h = objects[oid]
 		if h is Node3D and is_instance_valid(h):
@@ -2604,7 +2716,8 @@ func use_object_at(cam: Camera3D, screen_pos: Vector2) -> bool:
 	if oid == 0 or not (h is Node3D) or not is_instance_valid(h):
 		return false
 	var model := int((h as Node3D).get_meta("model", 0))
-	if not (Housing.is_lot_marker(model) or model in RELIC_MODELS or model in USE_MODELS):
+	# (the graveyards' monuments, tombs, mausoleums, walls and ossuaries - Graveyard.cs 32041-32080: read with a use)
+	if not (Housing.is_lot_marker(model) or model in RELIC_MODELS or model in USE_MODELS or (model >= 32041 and model <= 32080)):
 		return false
 	_target_ground(oid)
 	get_object()
@@ -2716,7 +2829,11 @@ func _merchant(d: Dictionary) -> void:
 		ids.append(id)
 	_merchant_pages[pg] = ids
 	var who := String(PlayerData.target.get("name", "Merchant"))
-	viewer.ui.merchant.open_server(who, _merchant_pages, int(d.window))
+	# (owner 2026-12-01: the merchant's page first, "Browse wares" opens the shop)
+	var win := int(d.window)
+	preload("res://game/ui/parchment_page.gd").of(self).npc_service(_target_oid(), who,
+			String(PlayerData.target.get("guild", "")), "shop", "Browse wares",
+			func(): viewer.ui.merchant.open_server(who, _merchant_pages, win))
 
 
 var _open_notes := {}                         # the OK boxes showing (their text): the same one isn't stacked
@@ -2777,7 +2894,8 @@ const RELIC_MODELS := [630, 631, 632, 633, 634, 635]     # objects.csv: the six 
 # ground objects that are used, not picked up (owner 2026-11-11): a treasure chest (TreasureChests - opening it), a
 # soulbind stone, a campfire and its pot (they tell you about themselves)
 const USE_MODELS := [1596, 32001, 32002, 32003, 32011, 32012, 32013, 32014, 32015, 32016, 32017, 32021, 32022, 32023,
-		32024, 32025, 32026, 32027, 32031]                       # (32031: a story quest's search spot - searched, not taken)
+		32024, 32025, 32026, 32027, 32031, 32032]                # (32031: a story quest's search spot - searched, not taken;
+		# 32032: a pot of gold - used to take it, owner 2026-11-30)
 var doors := {}                              # the client's door id -> {oid, name, health %, realm}: the server's doors
 var door_oids := {}                          # object id -> door id
 var target_door := 0                         # the targeted door's object id (its health on the target window)
@@ -3124,3 +3242,9 @@ static func _style_anim(style: int) -> int:
 		var t = JSON.parse_string(FileAccess.get_file_as_string("res://content/rules/style_anims.json")) 				if FileAccess.file_exists("res://content/rules/style_anims.json") else null
 		_style_anims = t if t is Dictionary else {"_": 0}
 	return int(_style_anims.get(str(style), 0))
+
+
+## A trainer's training: a choice on its page (owner 2026-12-01: the NPC's page first).
+func _train_service(open: Callable) -> void:
+	preload("res://game/ui/parchment_page.gd").of(self).npc_service(_target_oid(),
+			String(PlayerData.target.get("name", "Trainer")), String(PlayerData.target.get("guild", "")), "train", "Train", open)

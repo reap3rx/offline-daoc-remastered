@@ -425,7 +425,7 @@ namespace DOL.GS.PacketHandler
 			pak.WriteByte((byte)item.Bonus); // % bonus
 			pak.WriteByte((byte)item.BonusLevel); // 1.109
 			pak.WriteShort((ushort)item.Model);
-			pak.WriteByte((byte)item.Extension);
+			pak.WriteByte((byte)item.ShownExtension);
 			int flag = 0;
 			int emblem = item.Emblem;
 			int color = item.Color;

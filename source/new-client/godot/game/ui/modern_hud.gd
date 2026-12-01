@@ -37,6 +37,7 @@ var quests: QuestLog
 var loot: LootFeed
 var pet: PetPanel
 var burden: Burden
+var calendar: Calendar
 var menu: Control
 var _zone_label: Label
 var _clock: Label
@@ -115,6 +116,10 @@ func _ready() -> void:
 	burden = Burden.new()
 	burden.hud = self
 	add_child(burden)
+	calendar = Calendar.new()
+	calendar.hud = self
+	calendar.visible = Calendar.shown()
+	add_child(calendar)
 	_zone_label = UiArt.label("", 9, UiArt.GOLD_HI)
 	_zone_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_zone_label.clip_text = true
@@ -202,6 +207,10 @@ func layout() -> void:
 	_zone_label.size = Vector2(mini - 44, 12)
 	_clock.position = Vector2(minimap.position.x + mini - 44, minimap.position.y - 13)
 	_clock.size = Vector2(44, 12)
+	_clock.visible = not calendar.visible                  # (the calendar has the time)
+	# the calendar over the minimap, its right edge on the minimap's (EDIT UI can move it)
+	if not custom.has("calendar"):
+		calendar.position = Vector2(minimap.position.x + mini - Calendar.W, minimap.position.y - 16 - Calendar.H)
 	# the encumbered bag beside the minimap, wherever that is - unless EDIT UI put the bag somewhere (owner 2026-11-13)
 	if not custom.has("burden"):
 		var bx := minimap.position.x - Burden.W - 6
@@ -215,6 +224,8 @@ func movable() -> Array:
 	var out: Array = [["orb", "HEALTH ORB AND TARGET", orb], ["menu", "MENU BAR", menu], ["party", "PARTY", party],
 			["minimap", "MINIMAP", minimap], ["quests", "QUEST LOG", quests], ["loot", "LOOT FEED", loot],
 			["pet", "PET WINDOW", pet], ["burden", "ENCUMBERED BAG", burden]]
+	if calendar.visible:
+		out.append(["calendar", "CALENDAR", calendar])
 	if ui == null:
 		return out
 	if ui.event_tracker:
@@ -279,6 +290,7 @@ func _process_timed(_delta: float) -> void:
 		_minimap_at = now + MINIMAP_MS
 		minimap.queue_redraw()
 	if Engine.get_process_frames() % 10 == 0:
+		calendar.queue_redraw()
 		burden.refresh()
 		party.queue_redraw()
 		pet.queue_redraw()
@@ -307,6 +319,186 @@ class Part extends Control:
 	func plate(r: Rect2) -> void:
 		draw_rect(r, STONE)
 		draw_rect(r, RIM, false, 1.0)
+
+
+## The calendar (owner 2026-11-29: "Something above and tied to the minimap, stylized, that shows the date and time in
+## game, along with an arch that shows the sun/moon position/moon phase ... Also, some sort of weather indicator next to
+## that, that shows the previous and current weather, and if possible, the predicted next"): the arc of the sky with the
+## sun on it by day (rising at its left end, noon at the top, setting at its right) and the moon by night, in its phase;
+## the time, the date in the realm's own names (and the feast day, if it is one); the weather before, now and coming.
+## EDIT UI moves it and can hide it (settings.cfg [modern_show] calendar).
+class Calendar extends Part:
+	const W := 206.0
+	const H := 88.0
+	const BG := Color(0.035, 0.045, 0.055, 0.74)
+	const LINE := Color(0.82, 0.74, 0.52, 0.85)
+	const SUN := Color(1.0, 0.82, 0.35)
+	const MOON := Color(0.86, 0.88, 0.95)
+	const NAMES := ["CLEAR", "FAIR", "OVERCAST", "MIST", "DRIZZLE", "SHOWERS", "RAIN", "THUNDERSTORM", "FLURRIES", "SNOW",
+			"BLIZZARD", "GALE", "SEVERE STORM", "STORM GALE"]
+
+	static func shown() -> bool:
+		return bool(UiArt.load_settings().get_value("modern_show", "calendar", true))
+
+	static func set_shown(on: bool) -> void:
+		var cfg := UiArt.load_settings()
+		cfg.set_value("modern_show", "calendar", on)
+		UiArt.save_settings(cfg)
+
+	func _init() -> void:
+		size = Vector2(W, H)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var t_draw := Time.get_ticks_usec()
+		_draw_timed()
+		Perf.note("drawing: Calendar modern_hud", t_draw)
+
+	func _draw_timed() -> void:
+		var sky = hud.ui.sky if hud and hud.ui else null
+		if sky == null or not sky.has_method("calendar"):
+			return
+		var cal: Dictionary = sky.calendar()
+		var r := Rect2(Vector2.ZERO, size)
+		draw_rect(r, BG)
+		draw_rect(r, LINE * Color(1, 1, 1, 0.55), false, 1.0)
+		var f := UiArt.font(true)
+		var thin := UiArt.font(false)
+		# the arc of the sky: dotted horizon to horizon, the sun on it by day, the moon by night
+		var c := Vector2(36, 44)
+		var rad := 24.0
+		var pts := PackedVector2Array()
+		for i in 25:
+			var a := PI * float(i) / 24.0
+			pts.append(c + Vector2(-cos(a) * rad, -sin(a) * rad))
+		draw_polyline(pts, LINE * Color(1, 1, 1, 0.7), 1.2, true)
+		draw_line(Vector2(8, c.y), Vector2(64, c.y), LINE * Color(1, 1, 1, 0.5), 1.0)
+		var hour := float(cal.hour)
+		var rise := float(cal.rise)
+		var set_ := float(cal.set)
+		var day := hour >= rise and hour < set_
+		var t := (hour - rise) / maxf(set_ - rise, 0.1) if day else fposmod(hour - set_, 24.0) / maxf(24.0 - (set_ - rise), 0.1)
+		var a := PI * clampf(t, 0.0, 1.0)
+		var at := c + Vector2(-cos(a) * rad, -sin(a) * rad)
+		if day:
+			for k in 8:
+				var ra := TAU * float(k) / 8.0
+				draw_line(at + Vector2(cos(ra), sin(ra)) * 6.5, at + Vector2(cos(ra), sin(ra)) * 9.5, SUN, 1.4, true)
+			draw_circle(at, 5.2, SUN)
+			draw_circle(at, 3.0, Color(1.0, 0.95, 0.75))
+		else:
+			_moon(at, 6.0, float(cal.phase))
+		# the time and the date
+		text(f, Vector2(74, 30), String(cal.time), 20, UiArt.CREAM)
+		var date := String(cal.date)
+		text(thin, Vector2(74, 45), date, 9, UiArt.CREAM.darkened(0.08), HORIZONTAL_ALIGNMENT_LEFT, W - 78)
+		var feast := String(cal.feast)
+		# the rule and its jewel
+		var ry := 53.0
+		draw_line(Vector2(8, ry), Vector2(W - 8, ry), LINE * Color(1, 1, 1, 0.55), 1.0)
+		var dm := Vector2(W * 0.5, ry)
+		draw_colored_polygon(PackedVector2Array([dm + Vector2(0, -3), dm + Vector2(3, 0), dm + Vector2(0, 3), dm + Vector2(-3, 0)]), LINE)
+		if feast != "":
+			text(f, Vector2(8, 50), feast.to_upper(), 8, UiArt.GOLD_HI)
+		# the weather: before, now, coming
+		if bool(cal.dungeon):
+			text(thin, Vector2(0, 75), "UNDERGROUND", 9, UiArt.DIM, HORIZONTAL_ALIGNMENT_CENTER, W)
+			return
+		var night := not day
+		var row := 72.0
+		_icon(Vector2(28, row), int(cal.prev), night, 0.55, 7.0)
+		_chevron(Vector2(50, row))
+		_icon(Vector2(76, row), int(cal.now), night, 1.0, 9.5)
+		_chevron(Vector2(102, row))
+		_icon(Vector2(124, row), int(cal.next), night, 0.55, 7.0)
+		var kname := String(NAMES[clampi(int(cal.now), 0, NAMES.size() - 1)])
+		if float(cal.cell) > 0.3:
+			kname = "STORM CELL"
+		var col := Color(1.0, 0.45, 0.35) if bool(cal.severe) else UiArt.CREAM
+		text(f, Vector2(142, row + 4), kname, 8, col, HORIZONTAL_ALIGNMENT_LEFT, W - 146)
+		text(thin, Vector2(142, row - 7), "NOW", 7, UiArt.DIM)
+
+	func _chevron(p: Vector2) -> void:
+		draw_polyline(PackedVector2Array([p + Vector2(-2, -4), p + Vector2(2, 0), p + Vector2(-2, 4)]), LINE * Color(1, 1, 1, 0.6), 1.2, true)
+
+	## The moon in its phase: the lit disc, the shadow laid over it from the side it waxes from.
+	func _moon(p: Vector2, r: float, phase: float) -> void:
+		draw_circle(p, r + 1.0, Color(0, 0, 0, 0.35))
+		draw_circle(p, r, MOON)
+		var off := 0.0
+		if phase < 0.5:
+			off = -2.0 * r * (phase / 0.5)                       # waxing: the shadow slides off to the left
+		else:
+			off = 2.0 * r * (1.0 - (phase - 0.5) / 0.5)          # waning: it comes in from the right
+		if absf(off) < 2.0 * r - 0.3:
+			draw_circle(p + Vector2(off, 0), r * 1.02, Color(0.06, 0.07, 0.09, 0.96))
+
+	## A small picture of a kind of weather.
+	func _icon(p: Vector2, kind: int, night: bool, alpha: float, s: float) -> void:
+		var w := Color(1, 1, 1, alpha)
+		var cloud := Color(0.82, 0.84, 0.88) * w
+		var dark := Color(0.48, 0.5, 0.56) * w
+		var drop := Color(0.55, 0.72, 1.0) * w
+		var flake := Color(0.92, 0.95, 1.0) * w
+		var bolt := Color(1.0, 0.86, 0.3) * w
+		match kind:
+			0:
+				if night:
+					_moon(p, s * 0.6, 0.35)
+				else:
+					draw_circle(p, s * 0.55, SUN * w)
+					for k in 8:
+						var ra := TAU * float(k) / 8.0
+						draw_line(p + Vector2(cos(ra), sin(ra)) * s * 0.75, p + Vector2(cos(ra), sin(ra)) * s * 1.0, SUN * w, 1.2, true)
+			1:
+				if night:
+					_moon(p + Vector2(-s * 0.35, -s * 0.3), s * 0.45, 0.35)
+				else:
+					draw_circle(p + Vector2(-s * 0.35, -s * 0.3), s * 0.45, SUN * w)
+				_cloud(p + Vector2(s * 0.15, s * 0.15), s * 0.75, cloud)
+			2:
+				_cloud(p + Vector2(-s * 0.2, -s * 0.2), s * 0.6, dark)
+				_cloud(p + Vector2(s * 0.1, s * 0.15), s * 0.8, cloud)
+			3:
+				for k in 3:
+					var y := p.y - s * 0.45 + float(k) * s * 0.45
+					draw_line(Vector2(p.x - s + float(k % 2) * s * 0.25, y), Vector2(p.x + s - float((k + 1) % 2) * s * 0.25, y), cloud, 1.6, true)
+			4, 5, 6, 7, 11, 12, 13:
+				var heavy := kind in [6, 7, 12, 13]
+				_cloud(p + Vector2(0, -s * 0.25), s * 0.85, dark if heavy else cloud)
+				var n := 2 if kind == 4 else 3
+				for k in n:
+					var x := p.x - s * 0.45 + float(k) * s * 0.9 / float(maxi(n - 1, 1))
+					var top := Vector2(x, p.y + s * 0.35)
+					var ln := s * (0.35 if kind == 4 else 0.6)
+					var slant := Vector2(-ln * 0.45, ln) if kind in [11, 13] else Vector2(-ln * 0.2, ln)
+					draw_line(top, top + slant, drop, 1.4, true)
+				if kind in [7, 12]:
+					var b := PackedVector2Array([p + Vector2(s * 0.15, s * 0.05), p + Vector2(-s * 0.2, s * 0.6),
+							p + Vector2(s * 0.05, s * 0.55), p + Vector2(-s * 0.15, s * 1.05)])
+					draw_polyline(b, bolt if kind == 7 else Color(1.0, 0.4, 0.3) * w, 1.8, true)
+				if kind in [11, 13]:
+					for k in 2:
+						var y := p.y - s * 0.95 - float(k) * s * 0.3
+						draw_line(Vector2(p.x - s, y), Vector2(p.x + s * 0.6, y), cloud * Color(1, 1, 1, 0.8), 1.0, true)
+				if kind in [12, 13]:
+					text(UiArt.font(true), p + Vector2(s * 0.75, -s * 0.5), "!", 10, Color(1.0, 0.4, 0.3) * w)
+			8, 9, 10:
+				_cloud(p + Vector2(0, -s * 0.25), s * 0.85, cloud if kind != 10 else dark)
+				var n2 := 2 if kind == 8 else 3
+				for k in n2:
+					var cpt := Vector2(p.x - s * 0.5 + float(k) * s * 1.0 / float(maxi(n2 - 1, 1)), p.y + s * 0.65)
+					for ra in [0.0, PI / 3.0, 2.0 * PI / 3.0]:
+						var dv := Vector2(cos(ra), sin(ra)) * s * 0.22
+						draw_line(cpt - dv, cpt + dv, flake, 1.1, true)
+				if kind == 10:
+					draw_line(Vector2(p.x - s, p.y - s * 0.95), Vector2(p.x + s * 0.7, p.y - s * 0.95), cloud, 1.0, true)
+
+	func _cloud(p: Vector2, s: float, col: Color) -> void:
+		draw_circle(p + Vector2(-s * 0.45, s * 0.1), s * 0.38, col)
+		draw_circle(p + Vector2(0, -s * 0.12), s * 0.5, col)
+		draw_circle(p + Vector2(s * 0.45, s * 0.12), s * 0.36, col)
+		draw_rect(Rect2(p + Vector2(-s * 0.8, s * 0.1), Vector2(s * 1.6, s * 0.36)), col)
 
 
 ## Over your carrying capacity (owner 2026-11-12: "a red bag icon with a weight, near the map or bags, instead of the

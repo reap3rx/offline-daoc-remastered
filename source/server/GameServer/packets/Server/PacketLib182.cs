@@ -111,7 +111,7 @@ namespace DOL.GS.PacketHandler
 						pak.WriteByte((byte)item.Quality); // % of qua
 						pak.WriteByte((byte)item.Bonus); // % bonus
 						pak.WriteShort((ushort)item.Model);
-						pak.WriteByte((byte)item.Extension);
+						pak.WriteByte((byte)item.ShownExtension);
 						int flag = 0;
 						if (item.Emblem != 0)
 						{

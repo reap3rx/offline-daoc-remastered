@@ -111,13 +111,13 @@ namespace DOL.GS.PacketHandler
 							DbInventoryItem item = null;
 
 							if (charItems.TryGetValue(eInventorySlot.TorsoArmor, out item))
-								extensionTorso = item.Extension;
+								extensionTorso = item.ShownExtension;
 
 							if (charItems.TryGetValue(eInventorySlot.HandsArmor, out item))
-								extensionGloves = item.Extension;
+								extensionGloves = item.ShownExtension;
 
 							if (charItems.TryGetValue(eInventorySlot.FeetArmor, out item))
-								extensionBoots = item.Extension;
+								extensionBoots = item.ShownExtension;
 
 							pak.Fill(0x00, 4);//new heading bytes in from 1.99 relocated in 1.104
 							pak.FillString(c.Name, 24);

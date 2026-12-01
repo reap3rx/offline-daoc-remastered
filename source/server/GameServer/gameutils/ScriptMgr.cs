@@ -262,6 +262,9 @@ namespace DOL.GS
                 if (myCommand == null)
                     return false;
 
+                if (Hardcore.Refuses(client.Player, pars[0]))   // (claude 2026-11-30: a lingering spirit, a ghost)
+                    return true;
+
                 if (client.Account.PrivLevel < myCommand.m_lvl && !SinglePermission.HasPermission(client.Player, pars[0].Substring(1, pars[0].Length - 1)))
                     return false;
 

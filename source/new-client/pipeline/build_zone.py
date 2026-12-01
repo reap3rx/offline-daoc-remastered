@@ -1275,6 +1275,22 @@ def build(zone_id, upscale=True):
             'texture_sets': {'original': 'textures/original',
                              **({'x4plus': 'textures/x4plus'} if upscale or (out / 'textures/x4plus').exists() else {})},
             'terrain_detail': detail, 'ground_splat': splat, 'clutter': clutter, 'water_maps': water_maps, 'lights': lights, 'missing_textures': missing, 'warnings': warnings}
+    use_tex = sector.getint('terrain', 'use_texture', fallback=0)
+    if splat is None and use_tex and use_tex != zone_id:
+        # most housing zones ship no ground: sector.dat use_texture names the entrance zone whose ground they borrow,
+        # but its painted ground and blend weights follow the entrance zone's own land. terrain_synth builds a blend
+        # from this zone's heights and water with the entrance zone's textures instead (the entrance zone first)
+        import terrain_synth
+        (out / 'zone.json').write_text(json.dumps(zone, indent=1), encoding='utf-8')
+        src_dir = ROOT / f'godot/content/zones/zone{use_tex:03d}'
+        zone, full = terrain_synth.build(out, zone_id, use_tex, src_dir / 'textures/original')
+        zone['terrain_detail'] = json.loads((src_dir / 'zone.json').read_text(encoding='utf-8')).get('terrain_detail')
+        for name in [t for t, _ in full] + ([zone['terrain_detail']] if zone['terrain_detail'] else []):
+            for tset in ('original', 'x4plus'):
+                a, b = src_dir / 'textures' / tset / f'{name}.png', out / 'textures' / tset / f'{name}.png'
+                if a.exists() and b.parent.exists():
+                    shutil.copy2(a, b)
+        print('ground blend: synthesized from zone', use_tex, 'textures over this zone\'s heights and water')
     (out / 'zone.json').write_text(json.dumps(zone, indent=1), encoding='utf-8')
     import stitch_zone_edges                                # the far edges from the neighbour zones (seamless borders)
     stitch_zone_edges.stitch([zone_id])

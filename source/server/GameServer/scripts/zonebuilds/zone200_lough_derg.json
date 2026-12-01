@@ -2766,6 +2766,19 @@
       "names": [
         "Summoner"
       ]
+    },
+    {
+      "id": "clear_summoning_stone_beetles",
+      "note": "owner 2026-11-30, Bugs & Fixes: a lone purple water beetle collector by the summoning stone, south-east of Mag Mell",
+      "kind": "clear",
+      "at": [
+        37000,
+        12000
+      ],
+      "r": 1800,
+      "names": [
+        "water beetle collector"
+      ]
     }
   ]
 }

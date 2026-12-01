@@ -4,6 +4,7 @@ shader_type spatial;
 // like the near tree: a rounded canopy facing you, the same sun and brightness - so the switch at NEAR_M is the
 // same tree, not a different one. Atlas: a row per variant (INSTANCE_CUSTOM.x), the views across.
 render_mode cull_disabled, specular_disabled, depth_draw_opaque;
+#include "res://game/cloud_shade.gdshaderinc"
 #include "res://game/tree_wind.gdshaderinc"
 uniform sampler2D atlas : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float views = 8.0;
@@ -13,6 +14,10 @@ uniform float alpha_cut = 0.32;
 uniform float translucency = 0.3;
 uniform float tone = 1.0;
 uniform float sat = 1.0;
+global uniform vec4 season_leaf;       // the seasons (SkySystem, owner 2026-11-29) - as the near leaves
+global uniform float season_bare;
+global uniform float snow_cover;
+uniform float deciduous = 0.0;
 varying vec2 uv0;
 varying vec2 uv1;
 varying float blend;
@@ -52,8 +57,27 @@ void fragment() {
 	vec4 c = textureGrad(atlas, uv, dFdx(uv0), dFdy(uv0));     // (the two views' places differ by a constant: one mip)
 	ALBEDO = c.rgb * brightness * tone;
 	ALBEDO = mix(vec3(dot(ALBEDO, vec3(0.299, 0.587, 0.114))), ALBEDO, sat);
-	ALPHA = cutout(c.a, textureQueryLod(atlas, uv0).x, alpha_cut);
+	float a_cut = cutout(c.a, textureQueryLod(atlas, uv0).x, alpha_cut);
+	if (deciduous > 0.5) {
+		// the picture's leaves (its green parts, the bark stays): turned or fallen like the near tree's
+		float leafy = smoothstep(1.05, 1.4, c.g / max(max(c.r, c.b), 0.003)) * step(0.003, c.g);   // (a ratio: the pictures are dark)
+		vec2 cell = floor(uv * vec2(textureSize(atlas, 0)) / 6.0);
+		float clump = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
+		if (leafy > 0.5 && clump < season_bare * 0.88) {   // (a few kept: far off a bare crown still reads as a tree)
+			a_cut = 0.0;
+		}
+		if (season_leaf.a > 0.0) {
+			float l = dot(ALBEDO, vec3(0.299, 0.587, 0.114));
+			vec3 hue = season_leaf.rgb * mix(vec3(1.08, 0.72, 0.7), vec3(0.9, 1.25, 1.1), fract(clump * 7.31));
+			ALBEDO = mix(ALBEDO, l * hue * 2.1, season_leaf.a * leafy * (0.55 + 0.45 * fract(clump * 3.7)));
+		}
+	}
+	if (snow_cover > 0.0) {
+		ALBEDO = mix(ALBEDO, vec3(0.88, 0.9, 0.95), snow_cover * 0.55 * smoothstep(0.55, 0.15, UV.y) * c.a);
+	}
+	ALPHA = a_cut;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
+	cloud_k = cloud_shade((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
 	ROUGHNESS = 1.0;
 	BACKLIGHT = ALBEDO * translucency;
 	// the canopy as a ball facing you (the near leaves' normals point out from the crown's centre the same way)
@@ -63,6 +87,6 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * vec4(nw, 0.0)).xyz);
 }
 void light() {
-	float sh = LIGHT_IS_DIRECTIONAL ? mix(0.75, 1.0, ATTENUATION) : ATTENUATION;
+	float sh = LIGHT_IS_DIRECTIONAL ? mix(0.75, 1.0, ATTENUATION) * cloud_k : ATTENUATION;
 	DIFFUSE_LIGHT += sh * LIGHT_COLOR / PI * canopy_shade(NORMAL, LIGHT);
 }

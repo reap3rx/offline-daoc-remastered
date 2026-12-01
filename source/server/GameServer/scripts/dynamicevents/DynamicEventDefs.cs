@@ -126,6 +126,16 @@ namespace DOL.GS.DynamicEvents
         [JsonProperty("ward_names")] public List<string> WardNames = new();
         [JsonProperty("ward_radius")] public double WardRadius = 22;
         [JsonProperty("hold_s")] public int HoldS = 25;
+        // defend with repairs (owner 2026-11-30, the Curmudgeon Harvest's Set It Right: "Place overturned carts when the
+        // event starts; he moves to each while you defend him as he fixes them"): the one kept alive walks to each of
+        // these spots in turn and works there RepairS seconds; every one mended wins (DurationS is then only the limit)
+        public List<double[]> Repairs = new();
+        [JsonProperty("repair_s")] public int RepairS = 20;
+        [JsonProperty("repair_model")] public ushort RepairModel = 32033;      // (the client's own: camp_objects.gd - a cart on its side)
+        [JsonProperty("repaired_model")] public ushort RepairedModel = 32034;  // (and the cart back on its wheels)
+        [JsonProperty("repair_name")] public string RepairName = "overturned cart";
+        [JsonProperty("repaired_name")] public string RepairedName = "righted cart";
+        [JsonProperty("repair_says")] public List<string> RepairSays = new();
     }
 
     public class MobDef
@@ -168,6 +178,7 @@ namespace DOL.GS.DynamicEvents
         [JsonProperty("every_s")] public int EveryS = 30;
         public int Count = 3;
         public List<double[]> From = new();        // defend: where waves come from (boss adds: round the boss)
+        [JsonProperty("near_m")] public double NearM;   // defend: or this far from the one kept alive, wherever they are now
         public List<MobDef> Mobs = new();
     }
 

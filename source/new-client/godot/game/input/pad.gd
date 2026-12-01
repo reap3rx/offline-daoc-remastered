@@ -30,8 +30,8 @@ const CASTER_PATH := "user://pad_bindings_caster.cfg"
 const CASTER_CLASSES := ["Wizard", "Sorcerer", "Theurgist", "Cabalist", "Necromancer", "Mage", "Elementalist", "Disciple",
 		"Runemaster", "Spiritmaster", "Bonedancer", "Warlock", "Mystic", "Eldritch", "Enchanter", "Mentalist", "Animist",
 		"Magician", "Forester", "Cleric", "Acolyte", "Healer", "Shaman", "Seer", "Druid", "Naturalist"]
-const STYLE_KEYS := {"rb+x": "style_reactive", "rb+y": "style_position", "rb+b": "style_chain"}
-const CASTER_KEYS := {"rb+x": "qb2_5", "rb+y": "qb2_6", "rb+b": "qb2_7"}
+const STYLE_KEYS := {"rb+x": "style_reactive", "rb+y": "style_position", "rb+b": "parry_only", "rb+a": "style_chain"}
+const CASTER_KEYS := {"rb+x": "qb2_5", "rb+y": "qb2_6", "rb+b": "qb2_7", "rb+a": "qb2_8"}
 const DEADZONE := 0.18
 const TRIGGER_ON := 0.45
 const TRIGGER_OFF := 0.3
@@ -98,7 +98,7 @@ static func _defaults(for_caster := false) -> Dictionary:
 	# weapon, hold it to sheath weapon, and right will be torch"; nearest enemy LB + RB + X, you / your group LB + RB + Y)
 	var d := {"a": "jump", "b": "dodge", "b:hold": "sprint_hold", "x": "style_auto", "x:hold": "style_aoe", "y": "interact", "y:hold": "interact_menu",
 			"up": "pull", "left": "weapon_cycle", "left:hold": "sheathe", "right": "torch", "down": "sit",
-			"l3": "run_lock", "r3": "lock_on", "rt": "attack", "lt": "defend", "lt+rt": "parry_only",
+			"l3": "run_lock", "r3": "lock_on", "rt": "attack", "lt": "defend",
 			"view": "hero", "view:hold": "menu_wheel", "menu": "escape"}
 	for i in 8:
 		d["lb+" + SLOTS[i]] = "qb1_%d" % (i + 1)
@@ -111,7 +111,8 @@ static func _defaults(for_caster := false) -> Dictionary:
 		d["rb+" + SLOTS[i]] = "qb2_%d" % (i + 1)
 	d["rb+x"] = "style_reactive"                       # (owner 2026-11-10: RB + X / Y / B the specific styles)
 	d["rb+y"] = "style_position"
-	d["rb+b"] = "style_chain"
+	d["rb+b"] = "parry_only"                           # (owner 2026-11-30, Bugs & Fixes: RT + LT never fired - Parry on RB + B,
+	d["rb+a"] = "style_chain"                          # the Chain style on RB + A)
 	if for_caster:
 		for k in CASTER_KEYS:
 			d[k] = CASTER_KEYS[k]
@@ -224,6 +225,15 @@ func load_bindings() -> void:
 		# binding being LT + RT"): Parry Only on LT + RT, where it's still free
 		if version < 6 and not bindings.has("lt+rt") and inputs_of("parry_only").is_empty():
 			bindings["lt+rt"] = "parry_only"
+		# version 7 (owner 2026-11-30, Bugs & Fixes: "RT+LT never fires ... make RB+B the default for Parry and move the
+		# Chain style to RB+A"): over the old defaults only
+		if version < 7:
+			if String(bindings.get("lt+rt", "")) == "parry_only":
+				bindings.erase("lt+rt")
+			if String(bindings.get("rb+b", "")) == "style_chain" and String(bindings.get("rb+a", "qb2_8")) == "qb2_8" \
+					and inputs_of("parry_only").is_empty():
+				bindings["rb+b"] = "parry_only"
+				bindings["rb+a"] = "style_chain"
 		if from_shared:
 			for k in STYLE_KEYS:
 				if String(bindings.get(k, "")) == String(STYLE_KEYS[k]):
@@ -257,7 +267,7 @@ func save_bindings() -> void:
 	var cfg := ConfigFile.new()
 	for k in bindings:
 		cfg.set_value("bindings", k, bindings[k])
-	cfg.set_value("meta", "version", 6)
+	cfg.set_value("meta", "version", 7)
 	cfg.save(CASTER_PATH if caster else PATH)
 	bindings_changed.emit()
 

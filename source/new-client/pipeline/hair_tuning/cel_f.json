@@ -291,15 +291,19 @@
    "done": "2026-11-07",
    "fit": {
     "depth": -0.22,
+    "flare": -0.42,
     "fwd": 0.05,
-    "height": 0.05,
-    "len": 0.38,
-    "lr": 0.13,
+    "height": 0.16,
+    "len": -0.04,
+    "lr": -0.06,
     "size": 0.39,
-    "up": -0.23,
-    "width": 0.01,
-    "wrap": 1.0
-   }
+    "tilt": 0.5,
+    "up": -0.48,
+    "volume": 1.7,
+    "width": -0.2,
+    "wrap": 0.84
+   },
+   "node": "new_hair_7"
   },
   "hair:Human/Var 8.obj": {
    "copied_from": "bri_f",
@@ -313,14 +317,16 @@
    "done": "2026-11-07",
    "fit": {
     "depth": -0.28,
-    "fwd": -0.19,
-    "height": 0.42,
-    "len": -0.71,
+    "fwd": -0.08,
+    "height": 0.6,
+    "len": -1.09,
     "size": 0.86,
-    "up": -0.58,
-    "width": -1.0,
-    "wrap": -0.54
-   }
+    "up": -0.82,
+    "volume": 1.79,
+    "width": -1.07,
+    "wrap": -0.95
+   },
+   "node": "new_hair_9"
   },
   "hair:hair_1": {
    "disabled": false,

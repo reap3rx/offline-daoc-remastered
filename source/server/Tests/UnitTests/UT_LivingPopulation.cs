@@ -101,7 +101,7 @@ namespace DOL.UnitTests
             Assert.That(PopulationPicker.Pick(offline, online, 100, new int[6], DateTime.Now, full, rng), Is.Null);
             Assert.That(PopulationPicker.ArrivalRoom(online, 40, 105, 100), Is.EqualTo(5), "the arrival pace caps the room too");
             Assert.That(PopulationPicker.Pick(offline, online, 100, new int[6], DateTime.Now, 5, rng), Is.Not.Null);
-            Assert.That(PopulationArrivals.Allowed(2000, 0), Is.EqualTo(120));
+            Assert.That(PopulationArrivals.Allowed(2000, 0), Is.EqualTo(300));   // (owner 2026-11-30: 15% on day one, was 6%)
             Assert.That(PopulationArrivals.Allowed(2000, 30), Is.EqualTo(2000));
         }
 

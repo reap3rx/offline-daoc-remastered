@@ -32,7 +32,9 @@ namespace DOL.GS
         {
             lock (_lock)
             {
-                DayIncrement = Math.Max(1, dayIncrement); // Clients do odd things if we try to stop time.
+                // (2026-11-29) The hour is the world calendar's (WorldCalendar: the real clock, 27 times as fast, the same as
+                // the client's) - the property's increment no longer sets it.
+                DayIncrement = (uint) Math.Max(1, WorldCalendar.Rate);
                 _updateInterval = (int) (30000.0 / DayIncrement); // Aim for two updates per in-game minute to avoid breaking scripts expecting minute-accurate timings.
 
                 if (_updateInterval < GameLoop.TickDuration && log.IsWarnEnabled)
@@ -65,6 +67,9 @@ namespace DOL.GS
 
             void UpdateGameTime()
             {
+                CurrentGameTime = WorldCalendar.TimeOfDayMs(WorldCalendar.UnixNow);
+                return;
+#pragma warning disable CS0162
                 // Can these overflow?
                 double delta = GameLoop.GameLoopTime - _dayStartTime;
                 double newGameTime = 0;
@@ -98,6 +103,7 @@ namespace DOL.GS
                 }
 
                 CurrentGameTime = (uint) (newGameTime % DAY);
+#pragma warning restore CS0162
             }
 
             void ResyncClients()
@@ -114,6 +120,8 @@ namespace DOL.GS
 
         public void ChangeGameTime(uint newDayIncrement, double startTimePercent)
         {
+            // a GM's /time: the world's clock moved to that hour today - the clients follow (WorldCalendar.Advance)
+            WorldCalendar.SetTimeOfDay(startTimePercent);
             InitializeInternal(newDayIncrement, (uint) (startTimePercent * DAY));
         }
     }

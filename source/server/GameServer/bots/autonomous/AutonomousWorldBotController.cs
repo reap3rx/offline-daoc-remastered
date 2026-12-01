@@ -4110,10 +4110,12 @@ namespace DOL.GS
             _ => ConColor.YELLOW,
         };
 
+        // (the Hardcore world, claude 2026-11-30: a mortal bot fights one con below what it otherwise would - solo, blue)
         private ConColor MaximumTargetCon(int groupSize) =>
             (ConColor)Math.Max(
                 (int)ConColor.GREEN,
-                (int)NaturalMaximumTargetCon(groupSize) - Math.Max(_deathDifficultySteps, _groupDirective?.WipePenalty ?? 0));
+                (int)NaturalMaximumTargetCon(groupSize) - Math.Max(_deathDifficultySteps, _groupDirective?.WipePenalty ?? 0) -
+                (Hardcore.On ? 1 : 0));
 
         private bool HandleStableTravel(GameBot bot)
         {

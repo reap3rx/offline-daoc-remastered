@@ -974,7 +974,8 @@ namespace DOL.GS
             base.ProcessDeath(killer);
             if (IsAutonomousWorldBot)
                 AutonomousBotStatusPersistence.Queue(this);
-            if (IsPersonalCompanion && Owner is { ObjectState: eObjectState.Active } companionOwner)
+            Hardcore.BotDied(this, killer);                 // (claude 2026-11-30: the Hardcore world - two minutes to be raised)
+            if (IsPersonalCompanion && !Hardcore.On && Owner is { ObjectState: eObjectState.Active } companionOwner)
                 companionOwner.Out.SendMessage($"{Name} has fallen! Once the fight is over, interact with {Name} to help them up " +
                     "(or /companion raise). Left alone, they'll make their own way back in five minutes.",
                     eChatType.CT_Important, eChatLoc.CL_SystemWindow);
@@ -1001,6 +1002,17 @@ namespace DOL.GS
             {
                 _deathRecoveryTimer = null;
                 return 0;
+            }
+
+            if (Hardcore.On)                                // the Hardcore world: raised within two minutes, or gone
+            {
+                int hc = Hardcore.BotCorpse(this);
+                if (hc >= 0)
+                {
+                    if (hc == 0)
+                        _deathRecoveryTimer = null;
+                    return hc;
+                }
             }
 
             long deadFor = GameLoop.GameLoopTime - _deathTick;
@@ -1228,6 +1240,7 @@ namespace DOL.GS
 
         public void OnResurrectedBy(GameLiving caster)
         {
+            Hardcore.Revived(this, caster);                 // (the Hardcore world: Death's Shadow)
             AutonomousRealmRaid.ClearCorpseWait(this);
             _deathRecoveryTimer?.Stop();
             _deathRecoveryTimer = null;
@@ -2748,6 +2761,8 @@ namespace DOL.GS
             // The guild name under the bot: its own guild (gamebot) or its owner's (/spawn companion), set before it
             // appears so no extra update is sent (AutonomousBotGuilds).
             GuildName = AutonomousBotGuilds.GuildNameFor(this);
+            if (IsAutonomousWorldBot && !IsPersonalCompanion)
+                CharacterStyle.DressBot(this);                  // (owner 2026-11-30: bots in their own dyes, helms and cloaks hidden)
             if (!base.AddToWorld())
                 return false;
 

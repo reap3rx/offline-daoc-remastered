@@ -1760,7 +1760,7 @@ namespace DOL.GS.ServerRules
                 GameLiving payee = itemOwners.Select(o => o.Owner switch { GameLiving l => l, Group g => g.LivingLeader, _ => null })
                     .FirstOrDefault(o => o != null);
                 double zone = payee != null ? ZoneRates.KillFactor(payee) : 1.0;      // and the zone's rate (ZoneRates.cs)
-                long coin = Math.Max(1, (long) Math.Round(itemTemplate.Price * LootByCon.CoinFactor(LootByCon.Con(killedNpc)) * zone));
+                long coin = Math.Max(1, (long) Math.Round(itemTemplate.Price * LootByCon.CoinFactor(LootByCon.Con(killedNpc)) * zone * WorldDifficulty.Gold(killedNpc)));
                 GameMoney money = new(coin, killedNpc)
                 {
                     Name = itemTemplate.Name,

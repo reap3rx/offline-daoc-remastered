@@ -13,11 +13,17 @@ const MAX_PER_CELL := 70.0            # tufts in a 6.4 m cell at full density (m
 const SHADER := """
 shader_type spatial;
 render_mode cull_disabled;
+#define CLOUD_LIGHT
+#include "res://game/cloud_shade.gdshaderinc"
 uniform sampler2D atlas : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float sway = 0.06;
 uniform float fade_start = 48.0;
 uniform float fade_end = 70.0;
+global uniform float snow_cover;       // the weather and seasons (SkySystem, owner 2026-11-29)
+global uniform vec4 season_grass;
 varying float fade;
+varying float tuft_v;
+varying float top;
 void vertex() {
 	// UV2.x = 1 on the top edge of a card: only those vertices move in the wind
 	vec3 wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -25,15 +31,29 @@ void vertex() {
 	VERTEX.x += sin(t) * sway * UV2.x;
 	VERTEX.z += cos(t * 0.8) * sway * 0.6 * UV2.x;
 	fade = 1.0 - smoothstep(fade_start, fade_end, length(wp - CAMERA_POSITION_WORLD));
+	// (each tuft a shade of its own, from where it grows: fields read as living grass, not one flat colour)
+	tuft_v = fract(sin(dot(floor(wp.xz * 0.7), vec2(12.9898, 78.233))) * 43758.5453);
+	top = UV2.x;
+	// under the snow only the tips show
+	VERTEX.y -= UV2.x * 0.55 * smoothstep(0.2, 0.9, snow_cover);
 }
 void fragment() {
 	vec4 c = texture(atlas, UV);
 	ALBEDO = c.rgb * COLOR.rgb;
-	ALPHA = c.a * fade;
+	ALBEDO *= mix(0.6, 1.08, top) * mix(0.88, 1.1, tuft_v);   // (darker at the roots, each tuft its own shade)
+	if (season_grass.a > 0.0) {
+		float green = smoothstep(1.05, 1.4, ALBEDO.g / max(max(ALBEDO.r, ALBEDO.b), 0.003));
+		float l = dot(ALBEDO, vec3(0.299, 0.587, 0.114));
+		ALBEDO = mix(ALBEDO, l * season_grass.rgb * 1.5, season_grass.a * green * mix(0.7, 1.2, tuft_v));
+	}
+	ALBEDO = mix(ALBEDO, vec3(0.85, 0.88, 0.93), snow_cover * 0.5 * top);
+	ALPHA = c.a * fade * (1.0 - 0.9 * smoothstep(0.55, 1.0, snow_cover));
 	ALPHA_SCISSOR_THRESHOLD = 0.45;
 	ROUGHNESS = 0.95;
 	SPECULAR = 0.15;
 	NORMAL = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;   // lit like the ground it grows from
+	cloud_k = cloud_shade((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
+	cloud_spec = SPECULAR;
 }
 """
 

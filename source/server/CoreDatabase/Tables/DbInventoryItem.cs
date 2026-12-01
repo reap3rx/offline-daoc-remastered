@@ -598,10 +598,45 @@ namespace DOL.Database
 			get {return Template.Id_nb; }
 			set { Template.Id_nb = value;}
 		}
+		/// <summary>
+		/// A look put on this item (owner 2026-11-30, the Style page: "once you get an armor piece with a certain look in
+		/// your inventory, it becomes unlocked as a style that you can choose from"): the game server sets this to find an
+		/// item's chosen look by its id (CharacterStyle.cs) - (0, 0) when it has none. Its model and extension are what is
+		/// shown (Model, ShownExtension); the item's own stay in its template and row.
+		/// </summary>
+		public static Func<string, (int Model, int Extension)> LookOf;
+
 		public virtual int Model
 		{
-			get { return Template.Model; }
+			get
+			{
+				if (LookOf != null && ObjectId != null)
+				{
+					(int m, int _) = LookOf(ObjectId);
+					if (m > 0)
+						return m;
+				}
+				return Template.Model;
+			}
 			set { Template.Model = value;}
+		}
+
+		/// <summary>The model without any look: the item's own.</summary>
+		public int OwnModel => Template.Model;
+
+		/// <summary>The extension to show (a look's, else the item's own).</summary>
+		public byte ShownExtension
+		{
+			get
+			{
+				if (LookOf != null && ObjectId != null)
+				{
+					(int m, int e) = LookOf(ObjectId);
+					if (m > 0)
+						return (byte) e;
+				}
+				return Extension;
+			}
 		}
 		public virtual int Effect
 		{

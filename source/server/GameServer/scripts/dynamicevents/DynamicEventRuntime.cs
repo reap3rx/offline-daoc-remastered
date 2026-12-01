@@ -439,7 +439,7 @@ namespace DOL.GS.DynamicEvents
             OnEnded?.Invoke(outcome);
             LastOutcome = outcome;
             LastOutcomeUntil = now + 30_000;
-            NextStart = now + (long) (1000L * Util.Random(Def.IntervalS[0], Def.IntervalS[Math.Min(1, Def.IntervalS.Length - 1)]) * Math.Clamp(IntervalMult, 0.2, 1.0));
+            NextStart = now + (long) (1000L * Util.Random(Def.IntervalS[0], Def.IntervalS[Math.Min(1, Def.IntervalS.Length - 1)]) * Math.Clamp(IntervalMult, 0.2, 1.0) * WorldDifficulty.EventSooner);
             if (!Private)
                 DynamicEventManager.OnChainEnded(this, outcome);
             if (Def.Giver != null)
@@ -723,8 +723,20 @@ namespace DOL.GS.DynamicEvents
             if (!snap)
                 return v;
             Vector3 s = Snap(v);
+            // a spot given without its height (a story quest's encounter, [x, y]): the ground is looked for from z 0, and
+            // a high land's ground is out of the search's reach - the boss stood underground (owner 2026-11-30, Bugs &
+            // Fixes: the Changeling's Blackthorn Warden "didn't spawn (map dot shown, nothing there)"): from higher up
+            if (p.Length <= 2 && s == v)
+                foreach (float z in new[] { 4000f, 8000f, 12000f, 16000f })
+                {
+                    var hi = new Vector3(v.X, v.Y, z);
+                    Vector3 h = Snap(hi);
+                    if (h != hi)
+                        return h;
+                }
             // an upper floor the navmesh doesn't have (Mag Mell's town hall): the place's own height, not the ground under it
-            return p.Length > 2 && s.Z < v.Z - 100 ? v : s;
+            // (owner 2026-11-30, Bugs & Fixes: the hall's floor is only 2.3 m over the ground - a metre is enough to tell)
+            return p.Length > 2 && s.Z < v.Z - 40 ? v : s;
         }
 
         public Vector3 Snap(Vector3 v)
@@ -743,7 +755,10 @@ namespace DOL.GS.DynamicEvents
         public Vector3 Around(Vector3 c, double r)
         {
             double a = Util.RandomDouble() * Math.PI * 2, d = Math.Sqrt(Util.RandomDouble()) * r;
-            return Snap(new Vector3(c.X + (float) (Math.Cos(a) * d), c.Y + (float) (Math.Sin(a) * d), c.Z));
+            var p = new Vector3(c.X + (float) (Math.Cos(a) * d), c.Y + (float) (Math.Sin(a) * d), c.Z);
+            Vector3 s = Snap(p);
+            // around a spot on a floor the navmesh doesn't have (Mag Mell's town hall): on that floor too
+            return s.Z < c.Z - 40 && s.Z > c.Z - 400 ? p : s;
         }
 
         public double ZoneMetresX(float x) => (x - Zone.XOffset) / 40.0;
@@ -820,6 +835,8 @@ namespace DOL.GS.DynamicEvents
                     else
                         Protect = SpawnNpc(Def.Protect, EventRole.Protect);
                     _nextWave = _now + 8000;
+                    if (Def.Repairs.Count > 0)
+                        PlaceRepairs();
                     break;
                 case "boss":
                     Boss = SpawnNpc(Def.Boss, EventRole.Boss);
@@ -915,11 +932,17 @@ namespace DOL.GS.DynamicEvents
                             DynamicEventManager.Trace($"{h.Name}: {h.GetDistanceTo(Protect) / 40:0} m from {Protect?.Name}, moving {h.IsMoving}, " +
                                 $"{(h.Brain as StandardMobBrain)?.FSM?.GetCurrentState()?.StateType}, aggro {(h.Brain as StandardMobBrain)?.HasAggro}, target {h.TargetObject?.Name}");
                     if (Protect == null || !Protect.IsAlive) { Outcome = StageOutcome.Fail; return; }
-                    if (Elapsed >= Def.DurationS) { Outcome = StageOutcome.Success; return; }
-                    if (Def.Waves != null && now >= _nextWave && Def.DurationS - Elapsed > 10)
+                    if (_repairs.Count > 0)
+                    {
+                        if (TickRepairs()) { Outcome = StageOutcome.Success; return; }
+                        if (Elapsed >= Def.DurationS) { Outcome = StageOutcome.Fail; return; }
+                    }
+                    else if (Elapsed >= Def.DurationS) { Outcome = StageOutcome.Success; return; }
+                    if (Def.Waves != null && now >= _nextWave && (_repairs.Count > 0 || Def.DurationS - Elapsed > 10))
                     {
                         _nextWave = now + 1000L * Def.Waves.EveryS;
-                        var from = Def.Waves.From.Count > 0 ? Chain.ToWorld(Def.Waves.From[Util.Random(Def.Waves.From.Count - 1)]) : Center;
+                        var from = Def.Waves.NearM > 0 ? AroundAt(Protect, Def.Waves.NearM * 40)
+                            : Def.Waves.From.Count > 0 ? Chain.ToWorld(Def.Waves.From[Util.Random(Def.Waves.From.Count - 1)]) : Center;
                         int n = Math.Max(1, (int) Math.Round(Def.Waves.Count * Scale));
                         // a wave waits while the last two are still mostly up: they don't pile up on a group that is
                         // holding but not winning fast (owner 2026-11-02: the siege's second stage overwhelmed a full group)
@@ -1102,6 +1125,103 @@ namespace DOL.GS.DynamicEvents
             _leadNext = 0;
         }
 
+        // ---------------------------------------------------------------- defend with repairs
+
+        readonly List<GameStaticItem> _repairs = new();
+        int _repairAt;                                   // the one being walked to / worked on
+        long _repairDone;                                // working: done at this time (0 walking)
+        long _repairNextPath;
+
+        /// <summary>A spot this far from someone, on the ground (a wave comes from there).</summary>
+        Vector3 AroundAt(GameLiving who, double dist)
+        {
+            double a = Util.RandomDouble() * Math.PI * 2;
+            return Chain.Snap(new Vector3(who.X + (float) (Math.Cos(a) * dist), who.Y + (float) (Math.Sin(a) * dist), who.Z));
+        }
+
+        /// <summary>The broken things lie at their spots when the stage starts (an overturned cart).</summary>
+        void PlaceRepairs()
+        {
+            foreach (double[] p in Def.Repairs)
+            {
+                Vector3 at = Chain.ToWorld(p);
+                var thing = new GameStaticItem
+                {
+                    Model = Def.RepairModel, Name = Def.RepairName, X = (int) at.X, Y = (int) at.Y, Z = (int) at.Z,
+                    Heading = (ushort) Util.Random(0, 4095), CurrentRegion = Chain.Region,
+                };
+                if (thing.AddToWorld())
+                {
+                    _repairs.Add(thing);
+                    Chain.Lingering.Add((thing, _now + 1000L * (Def.DurationS + 120)));   // (left a while after, mended)
+                }
+            }
+            _repairAt = 0;
+            _repairDone = 0;
+            if (Protect != null && Protect.MaxSpeedBase < 150)
+                Protect.MaxSpeedBase = 190;                      // (one made without a template stands still otherwise)
+        }
+
+        double _repairLastDist = double.MaxValue;
+        long _repairStuckSince;
+
+        /// <summary>The one kept alive walks to the next broken thing and works on it; true once every one is mended.</summary>
+        bool TickRepairs()
+        {
+            if (_repairAt >= _repairs.Count)
+                return true;
+            GameStaticItem thing = _repairs[_repairAt];
+            if (_repairDone > 0)
+            {
+                if (_now < _repairDone)
+                    return false;
+                thing.Name = Def.RepairedName;
+                thing.Model = Def.RepairedModel;
+                if (thing.ObjectState == GameObject.eObjectState.Active)
+                {
+                    thing.RemoveFromWorld();                     // (put back up the right way: shown again under its new name)
+                    thing.AddToWorld();
+                }
+                _repairAt++;
+                _repairDone = 0;
+                _repairLastDist = double.MaxValue;
+                _repairStuckSince = 0;
+                int left = _repairs.Count - _repairAt;
+                NpcSpeech.Say(Protect, left > 0 ? $"That's one! {left} more to go - stay with me!" : "That's the last of them!");
+                Announce($"{Protect.Name} has set {_repairAt} of {_repairs.Count} {Def.RepairName}s right.", false);
+                return _repairAt >= _repairs.Count;
+            }
+            if (Protect.IsWithinRadius(thing, 140))
+            {
+                Protect.StopMoving();
+                Protect.TurnTo(thing);
+                _repairDone = _now + 1000L * Def.RepairS;
+                string say = Def.RepairSays.Count > 0 ? Def.RepairSays[Util.Random(Def.RepairSays.Count - 1)]
+                    : "Keep them off me while I get this one back on its wheels!";
+                NpcSpeech.Say(Protect, say);
+                return false;
+            }
+            double dist = Protect.GetDistanceTo(thing);
+            if (dist < _repairLastDist - 20)
+            {
+                _repairLastDist = dist;
+                _repairStuckSince = _now;
+            }
+            if (_now >= _repairNextPath || !Protect.IsMoving)
+            {
+                _repairNextPath = _now + 3000;
+                var to = new Vector3(thing.X, thing.Y, thing.Z);
+                // no nearer for a few seconds (a path the navmesh won't give): straight there
+                if (_repairStuckSince > 0 && _now - _repairStuckSince > 6000)
+                    Protect.WalkTo(to, EscortSpeed(Protect));
+                else
+                    Protect.PathTo(to, EscortSpeed(Protect));
+                if (_repairStuckSince == 0)
+                    _repairStuckSince = _now;
+            }
+            return false;
+        }
+
         /// <summary>The leader plants the stage's banner where they stand: it stays until the party goes home.</summary>
         void PlantFlag(EventNpc lead)
         {
@@ -1174,7 +1294,7 @@ namespace DOL.GS.DynamicEvents
         public double Progress => Def.Type switch
         {
             "cull" => Math.Min(1.0, Kills / (double) Math.Max(1, Def.Kill)),
-            "defend" => Math.Min(1.0, Elapsed / (double) Math.Max(1, Def.DurationS)),
+            "defend" => _repairs.Count > 0 ? _repairAt / (double) _repairs.Count : Math.Min(1.0, Elapsed / (double) Math.Max(1, Def.DurationS)),
             "boss" => Boss == null ? 1.0 : 1.0 - Boss.Health / (double) Math.Max(1, Boss.MaxHealth),
             "escort" => Math.Min(1.0, _pathIndex / (double) Math.Max(1, Def.Path.Count)),
             "occupy" => 1.0 - Math.Min(1.0, Spawned.Count(n => n.IsAlive && n.IsEnemy) / (double) Math.Max(1, Def.Count + (Def.Boss != null ? 1 : 0))),
@@ -1190,7 +1310,8 @@ namespace DOL.GS.DynamicEvents
         public string ProgressLine => Def.Type switch
         {
             "cull" => $"{Kills} / {Def.Kill} defeated",
-            "defend" => Protect != null ? $"{Protect.Name}: {Protect.HealthPercent}% health" : "",
+            "defend" => Protect != null ? $"{Protect.Name}: {Protect.HealthPercent}% health" +
+                (_repairs.Count > 0 ? $" - {_repairAt} / {_repairs.Count} {Def.RepairName}s set right" : "") : "",
             "boss" => Boss != null ? $"{Boss.Name}: {Boss.HealthPercent}% health" : "",
             "escort" => Chain.Leader != null ? $"{Chain.Leader.Name}: {Chain.Leader.HealthPercent}% health" : "",
             "occupy" => $"{Spawned.Count(n => n.IsAlive && n.IsEnemy)} still hold it" + (Boss != null && Boss.IsAlive ? $" - {Boss.Name} among them" : ""),
@@ -1255,9 +1376,10 @@ namespace DOL.GS.DynamicEvents
             if (npc == null)
                 return null;
             Spawned.Add(npc);
-            if (Chain.Toughness > 1.001)
+            if (Chain.Toughness > 1.001 || WorldDifficulty.EventTough > 1.001)
             {
                 npc.HealthMult *= Chain.Toughness;       // (a siege's enemy grown bolder: ZoneSiege)
+                npc.HealthMult *= WorldDifficulty.EventTough;   // (and the world's difficulty: WorldDifficulty.cs)
                 npc.Health = npc.MaxHealth;
             }
             // (an elite garrison, health_mult over 1: a con up instead - EventCons.Apply)
@@ -1618,6 +1740,8 @@ namespace DOL.GS.DynamicEvents
                 if (who is not GamePlayer p)
                     continue;
                 p.Out.SendMessage($"{Chain.Def.Title}: {Def.Name} complete - {medal} contribution.", eChatType.CT_Important, eChatLoc.CL_SystemWindow);
+                if (!Chain.Private)
+                    Achievements.EventStage(p, Chain.Def.Title, tier);   // (gameutils/Achievements.cs)
                 int marks = (int) Math.Round((r.Tokens > 0 ? r.Tokens : Math.Max(1, r.XpPct / 4)) * mult);
                 if (marks > 0 && GameServer.Database.FindObjectByKey<DbItemTemplate>(EventTokenMerchant.MarkId) is DbItemTemplate mark)
                 {

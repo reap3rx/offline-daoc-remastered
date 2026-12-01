@@ -15,6 +15,14 @@ const TEST_FLAGS := ["ui-test", "ui-shots", "shots", "probe", "live-probe", "tou
 static var dev: bool = _dev_mode()
 
 
+## The GM tools (/look, /light, the debug text, the bot inspector, the Ctrl+F test keys, the hair fit sliders): on
+## with the launcher's Make Me a GM (dev) or with GM MODE switched on in game - Options > Tools, the account's level
+## the server sends (#PRIV, DevMode.cs). Owner 2026-11-30: "I'd like all GM functions enabled when you enable this
+## mode in the options menu" (/look said to tick Make Me a GM even in GM mode).
+static func gm() -> bool:
+	return dev or Server.priv_level > 1
+
+
 static func _dev_mode() -> bool:
 	if FileAccess.file_exists("res://dev_mode.txt"):
 		return true

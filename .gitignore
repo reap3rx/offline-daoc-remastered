@@ -48,3 +48,11 @@ runtime/server/rvr-world.json
 runtime/server/dynamic-events-state.json
 runtime/server/soulbind-stones.json
 __pycache__/
+
+# Campaign and siege running state (each world starts its own)
+runtime/server/*-campaign-state.json
+runtime/server/zone-sieges-state.json
+# Build intermediates and the assistant's work folder
+source/server/build/
+claude-work/
+

@@ -445,6 +445,9 @@ class DollView extends Control:
 	var _vp: SubViewport
 	var _pivot: Node3D
 	var _turn := false
+	## your companion instead of you (the Hero panel's companion pages, 2026-11-30): its figure, the look you gave it,
+	## and what it wears (Server.cstyle)
+	var companion := false
 
 	func build() -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP
@@ -482,16 +485,38 @@ class DollView extends Control:
 		_vp.add_child(_pivot)
 		var c := PlayerData.character
 		var prefix := String(c.get("prefix", ""))
+		var look: Dictionary = c.get("look", {}) if c.get("look") is Dictionary else {}
+		if companion:
+			prefix = String(Server.cstyle.get("prefix", ""))
+			var nm := String(Server.cstyle.get("name", ""))
+			var me := String(Server.selected.get("name", "")) if Server.selected is Dictionary else ""
+			var saved: Dictionary = Npc.companion_looks().get(me, {}) if Npc.companion_looks().get(me) is Dictionary else {}
+			if prefix == "":
+				prefix = String(saved.get("prefix", ""))
+			look = saved.get("look", {}) if saved.get("look") is Dictionary and String(saved.get("name", "")) == nm else {}
+			if look.is_empty() and prefix != "":
+				var cf := "user://looks/companion_%s.json" % prefix
+				if FileAccess.file_exists(cf):
+					var face = JSON.parse_string(FileAccess.get_file_as_string(cf))
+					look = face if face is Dictionary else {}
 		if prefix != "":
 			var f := Fig3Figure.new()
 			_pivot.add_child(f)
 			if f.load_figure(prefix):
 				f.set_hd(true)                           # (the paper doll is you: the HD head)
-				f.apply(c.get("look", {}) if c.get("look") is Dictionary else {})
+				f.apply(look)
+				if companion and look.has("shape"):
+					f.set_shape(look.shape)
 				_figure = f
 				_dress()
 				PlayerData.inventory_changed.connect(_dress)
+				Server.gear_changed.connect(_dress)              # (the Style page's toggles: helm, hood, sheathed weapons)
+				Server.style_changed.connect(_dress)             # (your companion's gear and looks)
 				tree_exiting.connect(func():
+					if Server.style_changed.is_connected(_dress):
+						Server.style_changed.disconnect(_dress)
+					if Server.gear_changed.is_connected(_dress):
+						Server.gear_changed.disconnect(_dress)
 					if PlayerData.inventory_changed.is_connected(_dress):
 						PlayerData.inventory_changed.disconnect(_dress))
 		_pivot.rotation.y = deg_to_rad(15)
@@ -500,6 +525,22 @@ class DollView extends Control:
 	var _figure: Fig3Figure
 	var _gear: Array = []
 
+	## A dye shown on a slot before it's put on (the Style page's Dye: a swatch held over a slot) - slot -> colour.
+	var preview := {}
+
+	func set_preview(p: Dictionary) -> void:
+		if p == preview:
+			return
+		preview = p.duplicate()
+		_dress()
+
+	func _item_at(slot: int) -> Dictionary:
+		var it: Dictionary = Server.companion_item(slot) if companion else PlayerData.item_at(slot)
+		if preview.has(slot) and not it.is_empty():
+			it = it.duplicate()
+			it["color"] = int(preview[slot])
+		return it
+
 	## What you wear on the doll too (armour with its dyes, the weapons), as on your character in the world.
 	func _dress() -> void:
 		if _figure == null or not is_instance_valid(_figure):
@@ -507,8 +548,12 @@ class DollView extends Control:
 		for g in _gear:
 			if is_instance_valid(g):
 				g.queue_free()
-		_gear = Player.dress(_figure, PlayerData.item_at, PlayerData.active_weapon, false, true,
-				PlayerData.character.get("gear", {}) if PlayerData.character.get("gear") is Dictionary else {})
+		var gear: Dictionary = PlayerData.character.get("gear", {}) if PlayerData.character.get("gear") is Dictionary else {}
+		if companion:
+			var cs := Server.cstyle
+			gear = {"helm_hidden": bool(cs.get("helm", false)), "cloak_hidden": bool(cs.get("cloak", false)),
+					"hood": bool(cs.get("hood", false)), "sheath_hidden": int(cs.get("sheath", 0))}
+		_gear = Player.dress(_figure, _item_at, "standard" if companion else PlayerData.active_weapon, false, true, gear)
 
 	## Every race and size fills the arch the same (owner 2026-10-09: the male troll was cut off): the figure's real
 	## height (visible meshes, its race scale and Short / Average / Tall) is scaled to one height the camera frames.

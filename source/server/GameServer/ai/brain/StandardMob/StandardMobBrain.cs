@@ -847,6 +847,7 @@ namespace DOL.AI.Brain
 
             if (Body.CurrentZone.IsDungeon)
                 bafRadius = (int) (bafRadius * BAF_RADIUS_DUNGEON_MODIFIER);
+            bafRadius = (int) (bafRadius * WorldDifficulty.AssistMult);   // (the world's difficulty)
 
             List<GameNPC> brainsInRadius = GetFriendlyAndAvailableNpcsInRadiusOrderedByDistance(bafRadius, maxAdds);
             int addCount = brainsInRadius.Count;
@@ -934,7 +935,7 @@ namespace DOL.AI.Brain
                 if (attackersCount == 0)
                     attackersCount = 1;
 
-                int percentBAF = CompanionBringAFriend.ChancePercent(attackersCount, Properties.BAF_INITIAL_CHANCE, Properties.BAF_ADDITIONAL_CHANCE);
+                int percentBAF = (int) (CompanionBringAFriend.ChancePercent(attackersCount, Properties.BAF_INITIAL_CHANCE, Properties.BAF_ADDITIONAL_CHANCE) * WorldDifficulty.AssistMult);
                 int maxAdds = percentBAF / 100; // Multiple of 100 are guaranteed BAFs.
 
                 // Calculate chance of an addition add based on the remainder.

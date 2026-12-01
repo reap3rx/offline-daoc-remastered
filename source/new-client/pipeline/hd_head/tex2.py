@@ -22,6 +22,11 @@ SMOOTH = 0.05                           # the skin's smooth scale (of a head uni
 # a race whose classic face is painted with deep shading of its own (the Firbolg man's cheeks, owner 2026-11-25): its
 # tones taken wider, the shading left out (the new head shades itself)
 TONE_WIDE = {'fir_m': 3.0}
+# the neck's edge (the classic skin itself there, so the neck runs into the body): how far up it reaches and how much
+# of the classic skin's own blotches it keeps (a unit of the head). The Lurikeen faces paint a dark, mottled shadow
+# under the chin and down the neck (owner 2026-11-30: "an issue, prominent on the neck and chin"): theirs reaches less
+# far and is smoothed
+NECK = {'lur_f': (0.9, 0.35), 'lur_m': (0.9, 0.35)}
 SKINS = {'male': 'skins/young_caucasian_male/young_lightskinned_male_diffuse.png',
          'female': 'skins/young_caucasian_female/young_lightskinned_female_diffuse.png'}
 
@@ -139,12 +144,25 @@ def bake(res, folder, out_folder, log=print):
         # hd_detail's green, which the Skin Detail slider brings back
         ratio_s = cv2.GaussianBlur(ratio.astype(np.float32), (0, 0), SMOOTH * ppu)
         hf = np.clip((ratio / np.maximum(ratio_s, 0.05)).mean(-1), 0.5, 1.5)
+        race = Path(folder).resolve().name.replace('src_', '')
+        if race in NECK:
+            # the classic face's painted shadow under the chin and down the neck taken out of its tones: below the
+            # mouth its light and dark evened out to the skin's broad tone (the new head shades itself there)
+            zq = full[..., 2]
+            zm = float((L['mouthL'][2] + L['mouthR'][2]) / 2); zc = float(L['chin'][2])
+            wv = np.clip((zm - zq) / max(zm - zc, 1e-3), 0, 1)[..., None].astype(np.float32)
+            lum = C_low @ np.array([0.11, 0.59, 0.30], np.float32)
+            mw = wide.astype(np.float32)
+            broad = cv2.GaussianBlur(lum * mw, (0, 0), 2.5 * ppu) / np.maximum(cv2.GaussianBlur(mw, (0, 0), 2.5 * ppu), 1e-4)
+            k = np.clip(broad / np.maximum(lum, 1e-3), 0.8, 1.6)[..., None]
+            C_low = C_low * (1 + (k - 1) * wv)
         out = C_low * ratio_s
         # the neck's edge: the classic skin itself (the join shows no line), a little way up
-        fs = np.clip(full[..., 8] / 1.6, 0, 1); fs = fs * fs * (3 - 2 * fs)
+        reach, nblur = NECK.get(Path(folder).resolve().name.replace('src_', ''), (1.6, 0.08))
+        fs = np.clip(full[..., 8] / reach, 0, 1); fs = fs * fs * (3 - 2 * fs)
         # (softened a little way up from the edge: where the new neck stands well off the classic one - the Firbolg
         # man's - the nearest classic triangle jumps about, and its skin came out in steps)
-        Cb, _ = mblur(C, wide, 0.08 * ppu)
+        Cb, _ = mblur(C, wide, nblur * ppu)
         gs = np.clip(full[..., 8] / 0.5, 0, 1)[..., None]
         Cn = C * (1 - gs) + Cb * gs
         out = Cn * (1 - fs[..., None]) + out * fs[..., None]
@@ -154,6 +172,8 @@ def bake(res, folder, out_folder, log=print):
         hf = np.ones(M.shape[:2], np.float32)
         log('  skin: MakeHuman\'s own (no classic base face found for the tones)')
     sh = np.clip(full[..., 10], 0, 1)
+    if bf is not None and Path(folder).resolve().name.replace('src_', '') in NECK:
+        sh = sh * (1 - 0.5 * wv[..., 0])                # (under the chin: the shade softer - it doubled the paint's)
     out = out * (1 - SHADE * sh)[..., None] * (1 + 0.5 * SHADE * sh[..., None] * np.array([0.0, 0.0, 0.35]))   # (a warm shade)
     out8 = np.clip(out * 255, 0, 255).astype(np.uint8)
     cv2.imwrite(str(out_folder / 'hd_base.png'), out8)

@@ -138,7 +138,7 @@ namespace DOL.GS.DynamicEvents
         {
             Phase = SiegePhase.Held;
             HeldSinceUtc = nowUtc;
-            NextRaidUtc = nowUtc.AddHours(Math.Max(0.01, d.HoldH));
+            NextRaidUtc = nowUtc.AddHours(Math.Max(0.01, d.HoldH * WorldDifficulty.EventSooner));   // (claude 2026-11-30: harder worlds, sooner raids)
             RaidIndex = 0;
             RaidRunning = null;
             Resolve = 100;
@@ -162,7 +162,7 @@ namespace DOL.GS.DynamicEvents
             List<double> gaps = d.RaidGapH.Count > 0 ? d.RaidGapH : new List<double> { 2, 1.5, 1 };
             double gap = gaps[Math.Min(RaidIndex, gaps.Count - 1)];
             RaidIndex++;
-            NextRaidUtc = nowUtc.AddHours(Math.Max(0.01, gap));
+            NextRaidUtc = nowUtc.AddHours(Math.Max(0.01, gap * WorldDifficulty.EventSooner));
         }
 
         public void Fell()

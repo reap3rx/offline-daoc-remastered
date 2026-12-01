@@ -1,5 +1,6 @@
 class_name MerchantWindow
 extends ClassicWindow
+const Parch := preload("res://game/ui/parchment_skin.gd")   # (the storybook look: pen / fill / shade)
 ## The shop (owner 2026-11-11: "The old dialogue box and shop window needs a UI update, so it's easier to make choices
 ## (using the same system our inventory and hero panel use with being able to scroll through them with your mouse").
 ## One list of everything the merchant sells - every page of the old window at once - scrolled with the mouse wheel
@@ -363,9 +364,9 @@ class ShopRow extends Control:
 		if it.is_empty():
 			return
 		var sel := window != null and window.selected == item_id
-		draw_rect(Rect2(Vector2.ZERO, size), Color(1.0, 0.8, 0.35, 0.16) if sel else (Color(1, 1, 1, 0.05) if _hover else Color(0, 0, 0, 0.18)))
+		draw_rect(Rect2(Vector2.ZERO, size), Parch.fill(self, Color(1.0, 0.8, 0.35, 0.16) if sel else (Color(1, 1, 1, 0.05) if _hover else Color(0, 0, 0, 0.18))))
 		if sel:
-			draw_rect(Rect2(Vector2.ZERO, size), UiArt.GOLD_HI, false, 1.0)
+			draw_rect(Rect2(Vector2.ZERO, size), Parch.fill(self, UiArt.GOLD_HI), false, 1.0)
 		var tex := ItemDb.icon(int(it.get("icon", 0)))
 		if tex:
 			draw_texture_rect(tex, Rect2(3, 2, size.y - 4, size.y - 4), false)
@@ -374,9 +375,9 @@ class ShopRow extends Control:
 		var lvl := int(it.get("level", 0))
 		var col: Color = ItemTooltip.con_color(lvl, PlayerData.level) if lvl > 0 else UiArt.CREAM
 		var x := size.y + 4
-		draw_string(f, Vector2(x, 13), String(it.get("name", "")).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, size.x - x - 96, 9, col)
+		draw_string(f, Vector2(x, 13), String(it.get("name", "")).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, size.x - x - 96, 9, Parch.pen(self, col))
 		if lvl > 0:
-			draw_string(thin, Vector2(x, 25), "LEVEL %d" % lvl, HORIZONTAL_ALIGNMENT_LEFT, 80, 7, UiArt.DIM)
+			draw_string(thin, Vector2(x, 25), "LEVEL %d" % lvl, HORIZONTAL_ALIGNMENT_LEFT, 80, 7, Parch.pen(self, UiArt.DIM))
 		# the price, right: its coins in their colours
 		var price := int(it.get("price", 0))
 		var parts: Array = []
@@ -394,7 +395,7 @@ class ShopRow extends Control:
 			var s := String(parts[i][0])
 			var w := thin.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 			right -= w
-			draw_string(thin, Vector2(right, 19), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, parts[i][1])
+			draw_string(thin, Vector2(right, 19), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Parch.pen(self, parts[i][1]))
 			right -= 4
 
 	func pad_actions() -> Array:

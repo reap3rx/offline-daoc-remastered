@@ -86,7 +86,7 @@ namespace DOL.GS.PacketHandler
 
 						if (item.SlotPosition > Slot.RANGED || item.SlotPosition < Slot.RIGHTHAND)
 							pak.WriteByte(HelmetAppearanceCompatibility.VisibleExtension(
-								item.SlotPosition, item.Model, item.Extension));
+								item.SlotPosition, item.Model, item.ShownExtension));
 
 						if ((texture & ~0xFF) != 0)
 							pak.WriteShort((ushort)texture);
@@ -745,7 +745,7 @@ namespace DOL.GS.PacketHandler
 					pak.WriteByte((byte)item.Bonus); // % bonus
 					pak.WriteByte((byte)item.BonusLevel); // guessing
 					pak.WriteShort((ushort)item.Model);
-					pak.WriteByte((byte)item.Extension);
+					pak.WriteByte((byte)item.ShownExtension);
 					pak.WriteShort(0); // unknown
 					pak.WriteByte(4); // unknown flags?
 					pak.WriteShort(0); // unknown
@@ -946,7 +946,7 @@ namespace DOL.GS.PacketHandler
 			pak.WriteByte((byte)item.BonusLevel); // 1.109
 			pak.WriteShort((ushort)item.Model);
 			// A worn helmet shows the wearer's own face the same way SendLivingEquipmentUpdate shows it to others.
-			pak.WriteByte(HelmetAppearanceCompatibility.VisibleExtension(item.SlotPosition, item.Model, (byte)item.Extension));
+			pak.WriteByte(HelmetAppearanceCompatibility.VisibleExtension(item.SlotPosition, item.Model, (byte)item.ShownExtension));
 			int flag = 0;
 			int emblem = item.Emblem;
 			int color = item.Color;

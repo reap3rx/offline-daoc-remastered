@@ -2689,6 +2689,11 @@ namespace DOL.GS
 		/// <returns>false if interaction is prevented</returns>
 		public override bool Interact(GamePlayer player)
 		{
+			if (Hardcore.IsGhost(player) && this is not Gravekeeper)   // (the Hardcore world: a ghost only reads graves)
+			{
+				player.Out.SendMessage("The dead can only read the graves.", eChatType.CT_System, eChatLoc.CL_SystemWindow);
+				return false;
+			}
 			if (!base.Interact(player))
 				return false;
 
@@ -3309,7 +3314,7 @@ namespace DOL.GS
 		/// </summary>
 		public virtual void StartRespawn()
 		{
-			int interval = RespawnInterval;
+			int interval = (int) (RespawnInterval * WorldDifficulty.Respawn(this));   // (the world's difficulty)
 			if (IsAlive || interval <= 0)
 				return;
 

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using DOL.Database;
@@ -137,6 +137,7 @@ namespace DOL.GS.StoryQuests
         {
             StoryQuestManager.Reward(QuestPlayer, this, ending, chosen);
             SetCustomProperty("e", ending ?? "default");
+            SetCustomProperty("c", chosen ?? "");               // (the journal: the reward you took)
             SetCustomProperty("choose", "");
             Step = -2;
             if (QuestPlayer.QuestList.TryRemove(this, out byte index))

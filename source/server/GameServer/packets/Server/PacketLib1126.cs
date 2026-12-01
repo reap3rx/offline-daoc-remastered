@@ -136,13 +136,13 @@ namespace DOL.GS.PacketHandler
 					byte extensionBoots = 0;
 
 					if (charItems.TryGetValue(eInventorySlot.TorsoArmor, out DbInventoryItem item))
-						extensionTorso = item.Extension;
+						extensionTorso = item.ShownExtension;
 
 					if (charItems.TryGetValue(eInventorySlot.HandsArmor, out item))
-						extensionGloves = item.Extension;
+						extensionGloves = item.ShownExtension;
 
 					if (charItems.TryGetValue(eInventorySlot.FeetArmor, out item))
-						extensionBoots = item.Extension;
+						extensionBoots = item.ShownExtension;
 
 					string locationDescription = string.Empty;
 					Region region = WorldMgr.GetRegion((ushort) character.Region);

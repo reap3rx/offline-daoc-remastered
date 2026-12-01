@@ -370,7 +370,7 @@ namespace DOL.GS
                         speed *= owner.GetModified(eProperty.MeleeSpeed) * 0.01;
                 }
 
-                return (int) Math.Max(minimum, speed);
+                return (int) Math.Max(minimum, speed * WorldDifficulty.Swing(owner));   // (the world's difficulty: quicker blows)
             }
         }
 

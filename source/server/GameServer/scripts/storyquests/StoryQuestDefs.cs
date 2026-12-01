@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using DOL.GS.DynamicEvents;
 using Newtonsoft.Json;
 
@@ -48,6 +48,8 @@ namespace DOL.GS.StoryQuests
         public string Decline;                         // said for any other bracketed word in Offer that isn't a topic
         public Dictionary<string, string> Topics = new();  // other [keywords] in Offer: what they answer
         public string Summary;                         // the journal's line under the name
+        public string Recap;                           // the journal: what you did, once it's done (owner 2026-12-01)
+        public string Chain;                           // the first quest of a chain: the chain's name in the journal
         public List<StepDef> Steps = new();
         public Dictionary<string, EndingDef> Endings = new();
         public RewardsDef Rewards;                     // the default ending's rewards

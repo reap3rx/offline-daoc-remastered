@@ -259,6 +259,8 @@ public static partial class AutonomousPopulationController
             return false;
 
         var valid = new List<(StartupLocation Location, Vector3 Position)>();
+        var usable = new List<(StartupLocation Location, Vector3 Position)>();
+        var rejected = new List<string>();
         foreach (StartupLocation candidate in candidates)
         {
             Region region = WorldMgr.GetRegion((ushort)candidate.Region);
@@ -268,25 +270,40 @@ public static partial class AutonomousPopulationController
             Zone zone = region.GetZone(candidate.XPos, candidate.YPos);
             if (zone == null)
                 continue;
+            usable.Add((candidate, new Vector3(candidate.XPos, candidate.YPos, candidate.ZPos)));
 
             Vector3 snappedPosition = new(candidate.XPos, candidate.YPos, candidate.ZPos);
             if (PathfindingProvider.Instance.IsAvailable && PathfindingProvider.Instance.HasNavmesh(zone) &&
                 !PathfindingProvider.Instance.TrySnapToMesh(zone, ref snappedPosition, 768f))
             {
+                rejected.Add($"{zone.Description}:no-mesh");
                 continue;
             }
             if (Math.Abs(snappedPosition.Z - candidate.ZPos) > MaximumStartupGroundDelta)
+            {
+                rejected.Add($"{zone.Description}:ground-delta {Math.Abs(snappedPosition.Z - candidate.ZPos):0}");
                 continue;
+            }
             // A point can be on a valid polygon yet isolated on a prop/ledge.
             // Only fresh-character placement is filtered; no live bot is moved
             // and no collision filter is relaxed.
             if (PathfindingProvider.Instance.IsAvailable && PathfindingProvider.Instance.HasNavmesh(zone) &&
                 !AutonomousRendezvousNavigation.HasLocalExit(PathfindingProvider.Instance, zone, snappedPosition))
+            {
+                rejected.Add($"{zone.Description}:no-exit");
                 continue;
+            }
 
             valid.Add((candidate, snappedPosition));
         }
+        if (rejected.Count > 0)
+            Log.Info($"BOT_START_CHECK bot={record.Name} realm={(eRealm)record.Realm} valid={valid.Count} rejected={string.Join(",", rejected)}");
 
+        // (owner 2026-11-30, Bugs & Fixes: "new bots should start in all possible starting zones" - most of a fresh
+        // world's newcomers stood in the capital): the starts are the realm's own starting towns (level_bands.json), where
+        // every new player character starts too - when the checks turn every one of them down, they are used as they are
+        if (valid.Count == 0)
+            valid = usable;
         if (valid.Count == 0)
             return false;
 
@@ -303,6 +320,7 @@ public static partial class AutonomousPopulationController
         bot.Y = (int)Math.Round(chosenPosition.Y);
         bot.Z = (int)Math.Round(chosenPosition.Z);
         bot.Heading = (ushort)Math.Clamp(location.Heading, 0, ushort.MaxValue);
+        Log.Info($"BOT_START bot={record.Name} realm={(eRealm)record.Realm} region={location.Region} at={chosenPosition.X:0},{chosenPosition.Y:0} zone={WorldMgr.GetRegion((ushort)location.Region)?.GetZone((int)chosenPosition.X, (int)chosenPosition.Y)?.Description}");
         return true;
     }
 
@@ -459,6 +477,9 @@ public static partial class AutonomousPopulationController
         client.Out.SendMessage(message, eChatType.CT_System, eChatLoc.CL_SystemWindow);
         Log.Info($"Launcher teleported account {command.RequestedByAccount} to autonomous character {command.BotId} ({bot.Name}).");
     }
+
+    /// <summary>The Hardcore world: a bot whose spirit has passed leaves the world and the roster (Hardcore.BotPasses).</summary>
+    internal static void DeleteFallen(long botId) => DeleteBot(botId);
 
     private static void DeleteBot(long botId)
     {

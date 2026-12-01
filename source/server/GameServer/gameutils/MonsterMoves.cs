@@ -220,7 +220,15 @@ namespace DOL.GS
         /// <summary>The next blow's kind and its wind-up (ms), as a wind-up starts.</summary>
         public static (Blow kind, int ms) Pick(GameNPC npc)
         {
+            (Blow kind, int ms) = PickAt(npc);
+            return (kind, (int) (ms * WorldDifficulty.WindupMult));   // (the world's difficulty: quicker wind-ups)
+        }
+
+        static (Blow kind, int ms) PickAt(GameNPC npc)
+        {
             int c = Comp(npc);
+            if (c >= 0)
+                c += WorldDifficulty.MoveBonus;                 // (Heroic and up: moves as of a con higher)
             // (owner 2026-11-21: "Greens should not be doing any special moves ... The only thing they should have is that
             // auto attack speed variance") - a green only ever swings plainly
             if (c <= 0)
@@ -246,17 +254,18 @@ namespace DOL.GS
             if (s.Last != Blow.Normal)                       // otherwise never two specials in a row: room to breathe
                 return (Blow.Normal, NormalMs);
 
-            if (c >= 5 && now >= s.NextSlamAt && Util.RandomDouble() < 0.4)
+            double more = WorldDifficulty.SpecialMult;
+            if (c >= 5 && now >= s.NextSlamAt && Util.RandomDouble() < 0.4 * more)
             {
                 s.NextSlamAt = now + 12000;
                 return (Blow.Slam, SlamMs);
             }
-            if (c >= 2 && now >= s.NextConeAt && st >= Math.Max(LowStamina, ConeCost) && Util.RandomDouble() < 0.35)
+            if (c >= 2 && now >= s.NextConeAt && st >= Math.Max(LowStamina, ConeCost) && Util.RandomDouble() < 0.35 * more)
             {
                 s.NextConeAt = now + Math.Max(8000, 16000 - c * 1500);
                 return (Blow.Cone, ConeMs);
             }
-            if (Util.RandomDouble() < 0.22 + 0.04 * c && st >= Math.Max(LowStamina, hum ? StyleCost : HeavyCost))
+            if (Util.RandomDouble() < (0.22 + 0.04 * c) * more && st >= Math.Max(LowStamina, hum ? StyleCost : HeavyCost))
                 return hum ? (Blow.Style, StyleMs) : (Blow.Heavy, HeavyMs);
             return (Blow.Normal, NormalMs);
         }
@@ -337,7 +346,8 @@ namespace DOL.GS
             if (bot == null)
                 return 0.5;                                     // a player's pet: its master's training
             int rank = PersonalCompanions.RankOf(bot);
-            return rank >= 0 ? 0.35 + 0.04 * rank : Math.Min(0.65, 0.40 + bot.Level * 0.005);
+            double read = rank >= 0 ? 0.35 + 0.04 * rank : Math.Min(0.65, 0.40 + bot.Level * 0.005);
+            return Math.Min(0.9, read * WorldDifficulty.BotRead);   // (harder worlds: the bots learn to read them better)
         }
 
         /// <summary>A wind-up at a bot or a pet (not an action-mode player): roll whether it reads it.</summary>
@@ -432,6 +442,8 @@ namespace DOL.GS
                     s.ChainNext = true;
                 if (!Humanoid(an))
                     TryProc(an, ad.Target, s.Pending, c);
+                else if (s.Pending != Blow.Normal && WorldDifficulty.Level > 0)
+                    WorldDifficulty.HumanoidProc(an, ad.Target, c);   // (Veteran and up: styles snare, bleed, stun)
             }
         }
 
@@ -486,7 +498,7 @@ namespace DOL.GS
         {
             if (!target.IsAlive || c <= 0)                  // (a green's blows carry nothing)
                 return;
-            double chance = b == Blow.Heavy ? 0.3 + 0.05 * c : 0.03 + 0.015 * c;
+            double chance = (b == Blow.Heavy ? 0.3 + 0.05 * c : 0.03 + 0.015 * c) * WorldDifficulty.SpecialMult;
             if (Util.RandomDouble() >= chance)
                 return;
             int id = b == Blow.Heavy && c >= 3 && Util.RandomDouble() < 0.4 ? SnareProc : ProcFor(n, c);

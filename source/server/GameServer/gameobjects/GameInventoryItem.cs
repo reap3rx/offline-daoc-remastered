@@ -184,6 +184,7 @@ namespace DOL.GS
         public virtual void OnReceive(GamePlayer player)
         {
             m_owner = player;
+            CharacterStyle.Unlock(player, this);              // (owner 2026-11-30: its look unlocked for your Style page)
         }
 
         /// <summary>

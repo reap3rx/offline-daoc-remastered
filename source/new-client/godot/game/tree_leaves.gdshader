@@ -2,6 +2,7 @@ shader_type spatial;
 // The new trees' leaf cards (TreeSwap): the original trees' own leaf pictures, cut out, lit as a rounded canopy (the
 // cards' normals point out from the crown's centre), a little light through them, swaying with the wind.
 render_mode cull_disabled, specular_disabled, depth_draw_opaque;
+#include "res://game/cloud_shade.gdshaderinc"
 #include "res://game/tree_wind.gdshaderinc"
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform vec3 tint = vec3(1.0);
@@ -13,11 +14,19 @@ uniform float sat = 1.0;
 global uniform vec3 tree_eye;          // (the camera, set by Foliage each frame: the same in the shadow pass)
 uniform float fade_start = 0.0;
 uniform float fade_end = 0.0;
+// the seasons (SkySystem, owner 2026-11-29): a broadleaf's leaves turn red and gold in autumn and fall in winter;
+// snow settles on the top of every crown
+global uniform vec4 season_leaf;
+global uniform float season_bare;
+global uniform float snow_cover;
+uniform float deciduous = 0.0;
 varying float fade_t;
+varying vec3 leaf_w;
 void vertex() {
 	vec3 at = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 	// trees: their hand-over (TreeSwap.Driver, per instance); bushes (Foliage): by distance, dissolving out at its reach
 	fade_t = fade_end > 0.0 ? smoothstep(fade_start, fade_end, distance(at, tree_eye)) : INSTANCE_CUSTOM.y;
+	leaf_w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	VERTEX += tree_sway(VERTEX, at, height, TIME);
 	if (fade_t > 0.999) {
 		VERTEX = vec3(0.0);       // (wholly the far card: nothing to draw)
@@ -28,11 +37,27 @@ void fragment() {
 	if (tree_dither(FRAGCOORD.xy) < fade_t) {
 		discard;
 	}
+	// (clumps of the crown, half a metre or so: which leaves fall first, which turn red and which gold)
+	float clump = fract(sin(dot(floor(leaf_w * 0.9), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+	if (deciduous > 0.5 && clump < season_bare) {
+		discard;
+	}
 	vec4 c = texture(albedo_tex, UV);
 	ALBEDO = c.rgb * tint * brightness * COLOR.rgb;    // (COLOR: the crown's own shade, deep leaves darker)
 	ALBEDO = mix(vec3(dot(ALBEDO, vec3(0.299, 0.587, 0.114))), ALBEDO, sat);
+	if (deciduous > 0.5 && season_leaf.a > 0.0) {
+		float l = dot(ALBEDO, vec3(0.299, 0.587, 0.114));
+		float v = fract(clump * 7.31);
+		vec3 hue = season_leaf.rgb * mix(vec3(1.08, 0.72, 0.7), vec3(0.9, 1.25, 1.1), v);   // redder or more golden
+		ALBEDO = mix(ALBEDO, l * hue * 2.1, season_leaf.a * (0.55 + 0.45 * fract(clump * 3.7)));
+	}
+	if (snow_cover > 0.0) {
+		float up = dot(FRONT_FACING ? NORMAL : -NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+		ALBEDO = mix(ALBEDO, vec3(0.88, 0.9, 0.95), snow_cover * 0.75 * smoothstep(0.25, 0.75, up));
+	}
 	ALPHA = cutout(c.a, textureQueryLod(albedo_tex, UV).x, alpha_cut);
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
+	cloud_k = cloud_shade((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
 	ROUGHNESS = 1.0;
 	BACKLIGHT = ALBEDO * translucency;
 	if (!FRONT_FACING) {
@@ -40,6 +65,6 @@ void fragment() {
 	}
 }
 void light() {
-	float sh = LIGHT_IS_DIRECTIONAL ? mix(0.75, 1.0, ATTENUATION) : ATTENUATION;
+	float sh = LIGHT_IS_DIRECTIONAL ? mix(0.75, 1.0, ATTENUATION) * cloud_k : ATTENUATION;
 	DIFFUSE_LIGHT += sh * LIGHT_COLOR / PI * canopy_shade(NORMAL, LIGHT);
 }

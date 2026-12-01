@@ -888,7 +888,7 @@ static func tuning_dir() -> String:
 
 
 static func tuning_on() -> bool:
-	return BootSettings.dev
+	return BootSettings.gm()
 
 
 static func tuning(race_: String) -> Dictionary:
@@ -2606,16 +2606,17 @@ const HAIR_CUTOUT := """if (remaster_fx > 0.5) {
 const HAIR_LIGHT := """
 void light() {
 	float ndl = dot(NORMAL, LIGHT);
+	float ck = LIGHT_IS_DIRECTIONAL ? cloud_k : 1.0;
 	if (remaster_fx < 0.5) {
-		DIFFUSE_LIGHT += clamp(ndl, 0.0, 1.0) * ATTENUATION * LIGHT_COLOR / PI;
+		DIFFUSE_LIGHT += clamp(ndl, 0.0, 1.0) * ATTENUATION * LIGHT_COLOR / PI * ck;
 	} else {
-		DIFFUSE_LIGHT += clamp(ndl * 0.7 + 0.3, 0.0, 1.0) * ATTENUATION * LIGHT_COLOR / PI;
+		DIFFUSE_LIGHT += clamp(ndl * 0.7 + 0.3, 0.0, 1.0) * ATTENUATION * LIGHT_COLOR / PI * ck;
 		vec3 h = normalize(LIGHT + VIEW);
 		float d1 = dot(normalize(hair_t + NORMAL * 0.12), h);
 		float d2 = dot(normalize(hair_t - NORMAL * 0.12), h);
 		float s1 = pow(sqrt(max(0.0, 1.0 - d1 * d1)), 140.0);
 		float s2 = pow(sqrt(max(0.0, 1.0 - d2 * d2)), 36.0);
-		float vis = smoothstep(-0.1, 0.25, ndl) * ATTENUATION;
+		float vis = smoothstep(-0.1, 0.25, ndl) * ATTENUATION * ck;
 		SPECULAR_LIGHT += (vec3(s1) * 0.55 + ALBEDO * s2 * 0.6) * strand_spec * vis * LIGHT_COLOR / PI;
 	}
 }
@@ -2687,6 +2688,9 @@ static func _material(cutout: bool, single_sided := false, skin := false, hair :
 	if not _shaders.has(key):
 		var s := Shader.new()
 		var code := SHADER
+		# cloud shadows (cloud_shade.gdshaderinc): Godot's own lighting with the clouds' share of the sun (hair: its own)
+		code = code.replace("render_mode cull_disabled;\n", "render_mode cull_disabled;\n" + ("" if hair else "#define CLOUD_LIGHT\n")
+				+ "#include \"res://game/cloud_shade.gdshaderinc\"\n")
 		if single_sided:                                     # (cloaks: fig3parts 'Double Sided' empty - the client culls)
 			code = code.replace("cull_disabled", "cull_back")
 		if skin:
@@ -3406,6 +3410,8 @@ void fragment() {
 		}
 	}
 	//CUTOUT
+	cloud_k = cloud_shade((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
+	cloud_spec = SPECULAR;
 }
 """
 

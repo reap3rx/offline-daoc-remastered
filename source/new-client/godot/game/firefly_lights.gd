@@ -20,6 +20,7 @@ var _fairy_roll := 30.0
 var _amount := 0.0
 var _rng := RandomNumberGenerator.new()
 var _dot: Texture2D
+var _hib := false
 
 
 func _ready() -> void:
@@ -27,7 +28,10 @@ func _ready() -> void:
 	_dot = _soft_dot()
 
 
-func tick(at: Vector3, amount: float, hibernia: bool, fairy_tune: float) -> void:
+## In Hibernia some of the fireflies glow in faerie colours (owner 2026-11-30: "they could be multi-colored, indicating
+## that some of them may be related to the faeries"); the fairy comes on any calm night there (fairy_ok), fireflies or not.
+func tick(at: Vector3, amount: float, hibernia: bool, fairy_tune: float, fairy_ok := false) -> void:
+	_hib = hibernia
 	var dt := get_process_delta_time()
 	_amount = move_toward(_amount, amount, dt * 0.2)      # (they come out over a few seconds at dusk)
 	var want := int(round(COUNT * clampf(_amount, 0.0, 1.0)))
@@ -40,7 +44,7 @@ func tick(at: Vector3, amount: float, hibernia: bool, fairy_tune: float) -> void
 	for f in _flies:
 		_move_fly(f, at, dt, t)
 	# the fairy
-	if hibernia and _amount > 0.5 and fairy_tune > 0.0:
+	if hibernia and fairy_ok and fairy_tune > 0.0:
 		_fairy_roll -= dt
 		if fairy_tune >= 5.0 and _fairy.is_empty():       # (tests: --tune=fairy:10 - one at once)
 			_fairy_roll = 0.0
@@ -49,7 +53,7 @@ func tick(at: Vector3, amount: float, hibernia: bool, fairy_tune: float) -> void
 			if _fairy.is_empty() and _rng.randf() < FAIRY_CHANCE * minf(fairy_tune, 1.0 / FAIRY_CHANCE):
 				_fairy = _make_fairy(at)
 	if not _fairy.is_empty():
-		_move_fairy(at, dt, t, hibernia and _amount > 0.3)
+		_move_fairy(at, dt, t, hibernia and fairy_ok)
 
 
 # ---------------------------------------------------------------- fireflies
@@ -68,8 +72,11 @@ func _make_fly(at: Vector3) -> Dictionary:
 	q.material = m
 	node.mesh = q
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var col := FIREFLY
+	if _hib and _rng.randf() < 0.35:                      # (faerie kin: any colour, a little paler)
+		col = Color.from_hsv(_rng.randf(), 0.6, 1.0)
 	var light := OmniLight3D.new()
-	light.light_color = FIREFLY
+	light.light_color = col
 	light.omni_range = 2.6
 	light.omni_attenuation = 1.6
 	light.shadow_enabled = false
@@ -77,7 +84,7 @@ func _make_fly(at: Vector3) -> Dictionary:
 	light.light_specular = 0.2
 	node.add_child(light)
 	add_child(node)
-	var f := {"node": node, "light": light, "mat": m, "phase": _rng.randf() * 20.0, "rate": _rng.randf_range(0.35, 0.7),
+	var f := {"node": node, "light": light, "mat": m, "col": col, "phase": _rng.randf() * 20.0, "rate": _rng.randf_range(0.35, 0.7),
 			"vel": Vector3.ZERO, "ground": at.y, "ground_at": 0.0, "lift": _rng.randf_range(0.5, 2.2)}
 	_place(f, at, true)
 	return f
@@ -126,7 +133,8 @@ func _move_fly(f: Dictionary, at: Vector3, dt: float, t: float) -> void:
 	var c := sin(t * float(f.rate) * TAU * 0.5 + float(f.phase))
 	var glow := pow(maxf(c, 0.0), 3.0)
 	var m := f.mat as StandardMaterial3D
-	m.albedo_color = Color(FIREFLY.r * 2.4, FIREFLY.g * 2.4, FIREFLY.b * 2.4, glow)
+	var fc: Color = f.col
+	m.albedo_color = Color(fc.r * 2.4, fc.g * 2.4, fc.b * 2.4, glow)
 	var l := f.light as OmniLight3D
 	l.light_energy = glow * 0.55
 	l.visible = glow > 0.02

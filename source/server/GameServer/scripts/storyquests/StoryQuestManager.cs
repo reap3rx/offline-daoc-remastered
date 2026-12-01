@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
@@ -118,8 +118,12 @@ namespace DOL.GS.StoryQuests
             if (nav != null && nav.IsAvailable && nav.HasNavmesh(z))
             {
                 Vector3? floor = nav.GetClosestPoint(z, v, 96, 96, 2048, nav.DefaultFilters);
+                // (no height given and high ground out of the search's reach from z 0: from higher up - owner 2026-11-30)
+                for (int i = 1; !floor.HasValue && p.Length <= 2 && i <= 4; i++)
+                    floor = nav.GetClosestPoint(z, new Vector3(v.X, v.Y, 4000f * i), 96, 96, 2048, nav.DefaultFilters);
                 // (an upper floor the navmesh doesn't have - Mag Mell's town hall: the place's height, not the ground under it)
-                if (floor.HasValue && !(p.Length > 2 && floor.Value.Z < v.Z - 100))
+                // (owner 2026-11-30: the hall's floor is only 2.3 m over the ground - a metre is enough to tell)
+                if (floor.HasValue && !(p.Length > 2 && floor.Value.Z < v.Z - 40))
                     return floor.Value;
             }
             return v;
@@ -193,6 +197,8 @@ namespace DOL.GS.StoryQuests
 
         static eRealm RealmOf(ushort region) =>
             region >= 200 && region < 300 ? eRealm.Hibernia : region >= 100 && region < 200 ? eRealm.Midgard : eRealm.Albion;
+
+        public static StoryNpcDef NpcDef(string id) => id != null && _npcDefs.TryGetValue(id, out var d) ? d : null;
 
         public static StoryNpc Npc(string id) => id != null && _npcs.TryGetValue(id, out var n) && n.ObjectState == GameObject.eObjectState.Active ? n : null;
 

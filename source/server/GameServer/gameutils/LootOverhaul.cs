@@ -103,7 +103,7 @@ namespace DOL.GS
         /// a better model, a dye; a Legendary one its own name. Returns the tier.</summary>
         public static Tier Apply(GeneratedUniqueItem g, GamePlayer taker, int con = 0)
         {
-            Tier tier = RollTier(LootByCon.ExtraRolls(con));
+            Tier tier = RollTier(LootByCon.ExtraRolls(con) + WorldDifficulty.LootRolls);   // (the world's difficulty: better odds)
             var row = Tiers.First(x => x.Tier == tier);
             g.Quality = Util.Random(row.QLo, row.QHi);
             int level = Math.Clamp(g.Level, 1, 50);
@@ -246,7 +246,9 @@ namespace DOL.GS
         private static List<DbItemTemplate> _dyes;
         private static readonly object DyeLock = new();
 
-        /// <summary>The ordinary dyes (the dye merchants' list - never the crafted-only ones): cloth, leather, enamel.</summary>
+        /// <summary>The dyes that drop (owner 2026-11-30: "just make them colors" - one dye a colour, no cloth / leather /
+        /// enamel kinds; dye drops are Common to Rare, Legendary only from achievements): "style_dye_&lt;colour&gt;", named
+        /// "&lt;Colour&gt; Dye", priced by tier (Common 1,375, Uncommon 6,875, Rare 33,000 copper) - made once from a cloth dye.</summary>
         public static List<DbItemTemplate> Dyes()
         {
             lock (DyeLock)
@@ -256,9 +258,28 @@ namespace DOL.GS
                 _dyes = [];
                 try
                 {
-                    foreach (var mi in GameServer.Database.SelectObjects<DbMerchantItem>(DB.Column("ItemListID").IsEqualTo("housing_dye")))
-                        if (GameServer.Database.FindObjectByKey<DbItemTemplate>(mi.ItemTemplateID) is DbItemTemplate t && t.Color > 0)
+                    DbItemTemplate from = GameServer.Database.FindObjectByKey<DbItemTemplate>("teal_cloth_dye");
+                    foreach (var (color, name, tier) in CharacterStyle.DyeCatalog)
+                    {
+                        if (tier > 2)
+                            continue;
+                        string id = "style_dye_" + color;
+                        DbItemTemplate t = GameServer.Database.FindObjectByKey<DbItemTemplate>(id);
+                        if (t == null && from != null)
+                        {
+                            t = (DbItemTemplate) from.Clone();
+                            t.Id_nb = id;
+                            t.Name = name + " Dye";
+                            t.Color = color;
+                            t.Model = ClothDyeModel;
+                            t.Price = tier switch { 0 => 1_375, 1 => 6_875, _ => 33_000 };
+                            t.Description = $"A {CharacterStyle.TierNames[tier].ToLower()} dye. Use it to add a charge of {name} to your dyes on the Hero panel's Style page.";
+                            t.AllowAdd = true;
+                            GameServer.Database.AddObject(t);
+                        }
+                        if (t != null)
                             _dyes.Add(t);
+                    }
                 }
                 catch (Exception e)
                 {
@@ -296,10 +317,11 @@ namespace DOL.GS
 
         public static DbItemTemplate PickDye(int model, int level)
         {
-            long cap = level < 15 ? 1_375 : level < 30 ? 6_875 : level < 40 ? 33_000 : long.MaxValue;
-            var pool = Dyes().Where(d => (model == 0 || d.Model == model) && d.Price <= cap).ToList();
+            // (one dye a colour now: the kind no longer matters - the level sets how rich a colour can drop)
+            long cap = level < 15 ? 1_375 : level < 30 ? 6_875 : 33_000;
+            var pool = Dyes().Where(d => d.Price <= cap).ToList();
             if (pool.Count == 0)
-                pool = Dyes().Where(d => model == 0 || d.Model == model).ToList();
+                pool = Dyes();
             return pool.Count == 0 ? null : pool[Util.Random(0, pool.Count - 1)];
         }
 

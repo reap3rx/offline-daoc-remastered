@@ -1,4 +1,6 @@
 shader_type spatial;
+#define CLOUD_LIGHT
+#include "res://game/cloud_shade.gdshaderinc"
 // Zone ground, two modes:
 //  blend (use_splat): the Catacombs-era ground the current client draws. One terrain chunk = one 8192-unit patch:
 //    a base texture, then up to 8 layers laid over it in order by their weight maps (pipeline/terrain_splat.py);
@@ -27,6 +29,20 @@ uniform vec2 patch_index;              // which patch of the zone this chunk is 
 uniform float patches = 8.0;
 uniform float far_fade_m = 260.0;      // blend gives way to the baked ground beyond this distance
 global uniform float wetness;          // the remastered rain: darker, glossy ground (sky_system.gd)
+// the weather and seasons (WeatherModel, SkySystem, owner 2026-11-29): snow lying on the ground, the grass's colour
+global uniform float snow_cover;
+global uniform vec4 season_grass;
+
+float snow_noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453);
+	float b = fract(sin(dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 43758.5453);
+	float c = fract(sin(dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+	float d = fract(sin(dot(i + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
 
 varying vec3 world_pos;
 
@@ -77,10 +93,29 @@ void fragment() {
 	}
 	ROUGHNESS = 0.95;
 	SPECULAR = 0.25;
-	if (wetness > 0.0) {
+	// the season on the grass: green parts drawn toward the season's colour (autumn's straw, winter's dull brown)
+	if (season_grass.a > 0.0) {
+		float green = smoothstep(1.05, 1.4, ALBEDO.g / max(max(ALBEDO.r, ALBEDO.b), 0.003));   // (a ratio: dark greens count too)
+		float l = dot(ALBEDO, vec3(0.299, 0.587, 0.114));
+		ALBEDO = mix(ALBEDO, l * season_grass.rgb * 1.5, season_grass.a * green);
+	}
+	float snowy = 0.0;
+	if (snow_cover > 0.0) {
+		// snow on the flat and gentle ground first, in drifts, the steep slopes last
+		float up = dot(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+		float n = snow_noise(world_pos.xz * 0.35) * 0.6 + snow_noise(world_pos.xz * 1.7) * 0.4;
+		float lie = smoothstep(0.55, 0.85, up) * (0.55 + 0.45 * n);
+		snowy = smoothstep(1.0 - snow_cover, 1.0 - snow_cover + 0.3, lie * (0.5 + 0.5 * snow_cover) + snow_cover * 0.35);
+		ALBEDO = mix(ALBEDO, vec3(0.86, 0.89, 0.94) * (0.92 + 0.08 * n), snowy);
+		ROUGHNESS = mix(ROUGHNESS, 0.75, snowy);
+		SPECULAR = mix(SPECULAR, 0.35, snowy);
+	}
+	if (wetness > 0.0 && snowy < 0.99) {
 		// darker and a little glossy - not a mirror: the bright storm sky in every grazing patch read as snow
 		ALBEDO *= 1.0 - 0.35 * wetness;
 		ROUGHNESS = mix(0.95, 0.55, wetness);
 		SPECULAR = mix(0.25, 0.32, wetness);
 	}
+	cloud_k = cloud_shade(world_pos);
+	cloud_spec = SPECULAR;
 }

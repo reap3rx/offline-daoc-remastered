@@ -71,3 +71,27 @@ wetness={
 "type": "float",
 "value": 0.0
 }
+cloud_shadow_map={
+"type": "vec4",
+"value": Vector4(0, 0, 3200, 0)
+}
+cloud_shadow_tex={
+"type": "sampler2D",
+"value": ""
+}
+snow_cover={
+"type": "float",
+"value": 0.0
+}
+season_leaf={
+"type": "color",
+"value": Color(1, 1, 1, 0)
+}
+season_bare={
+"type": "float",
+"value": 0.0
+}
+season_grass={
+"type": "color",
+"value": Color(1, 1, 1, 0)
+}

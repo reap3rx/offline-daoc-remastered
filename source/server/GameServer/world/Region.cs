@@ -649,16 +649,14 @@ namespace DOL.GS
 
         private bool m_isNightTime;
         /// <summary>
-        /// Determine if current time is between 6PM and 6AM, can be used for conditional spells.
+        /// Night: the sun below the horizon where this region's realm is, today (WorldCalendar, owner 2026-11-29: real
+        /// day lengths - long summer days, long winter nights). Night-only quests, events and monsters follow it.
         /// </summary>
         public virtual bool IsNightTime
         {
             get
             {
-                uint cTime = GameTime;
-
-                uint hour = cTime / 1000 / 60 / 60;
-                bool night = hour is >= 18 or < 6;
+                bool night = WorldCalendar.IsNight(ID, WorldCalendar.UnixNow);
 
                 m_isNightTime = night;
                     

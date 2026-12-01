@@ -322,7 +322,13 @@ public static class AutonomousWorldTalk
         Runs(bot.CharacterClass.ClassType, (eCharacterClass)bot.CharacterClass.ID);
 
     /// <summary>Away from what's on it, about a hundred feet, for a few seconds.</summary>
-    private static void StartFlee(GameBot bot, Vector3 foes)
+    private static void StartFlee(GameBot bot, Vector3 foes) => StartFlee(bot, foes, FleeDistance, FleeMs);
+
+    /// <summary>Running now (KeepFleeing moves it).</summary>
+    public static bool IsFleeing(GameBot bot) => bot != null && Flights.TryGetValue(bot.DatabaseID, out Flight f) && GameLoop.GameLoopTime < f.Until;
+
+    /// <summary>Away from what's on it, so far, for so long (BotGroupMorale: a beaten group runs further).</summary>
+    public static void StartFlee(GameBot bot, Vector3 foes, int distance, int ms)
     {
         if (bot?.CurrentZone == null)
             return;
@@ -333,7 +339,7 @@ public static class AutonomousWorldTalk
             double a = Rng.NextDouble() * Math.PI * 2;
             away = new Vector2((float)Math.Cos(a), (float)Math.Sin(a));
         }
-        away = Vector2.Normalize(away) * FleeDistance;
+        away = Vector2.Normalize(away) * distance;
         var to = new Vector3(me.X + away.X, me.Y + away.Y, me.Z);
         try
         {
@@ -343,7 +349,7 @@ public static class AutonomousWorldTalk
                 to = floor.Value;
         }
         catch (Exception) { }
-        Flights[bot.DatabaseID] = new Flight { To = to, Until = GameLoop.GameLoopTime + FleeMs };
+        Flights[bot.DatabaseID] = new Flight { To = to, Until = GameLoop.GameLoopTime + ms };
         Log.Info($"BOT_FLEES bot={bot.Name} class={bot.CharacterClass?.Name} health={bot.HealthPercent} to={to.X:0},{to.Y:0}");
     }
 
@@ -455,6 +461,95 @@ public static class AutonomousWorldTalk
         ("Hear that thunder? Close one.", ["Stay off the hilltops.", "The gods are restless tonight."]),
     ];
 
+    // the weather where it stands (WeatherModel, owner 2026-11-29: "I don't want it to affect gameplay, but bot comments
+    // every now and then would be great")
+    private static readonly (string Opening, string[] Replies)[] Drizzle =
+    [
+        ("This drizzle gets into everything.", ["It's not even proper rain. Just wet air.", "My cloak's soaked through all the same."]),
+        ("Grey and damp again.", ["Good weather for frogs.", "At least it's not pouring."]),
+        ("Can't tell if it's raining or the air's just wet.", ["Both, I think.", "Ha! Welcome to {zone}."]),
+    ];
+
+    private static readonly (string Opening, string[] Replies)[] Showers =
+    [
+        ("Rain, sun, rain again. Make up your mind, sky.", ["Wait five minutes, it'll change.", "Keep your hood handy."]),
+        ("Here comes another shower.", ["Under the trees, quick!", "It'll pass. They always do."]),
+        ("Sun's back out. For now.", ["Enjoy it while it lasts.", "Look for a rainbow."]),
+    ];
+
+    private static readonly (string Opening, string[] Replies)[] Thunder =
+    [
+        ("Hear that thunder? Close one.", ["Stay off the hilltops.", "The gods are restless tonight."]),
+        ("That lightning lit up the whole sky.", ["Don't stand under the tallest tree.", "Counting the seconds... it's close."]),
+        ("I don't like the look of those clouds.", ["Nor I. Let's find cover.", "Just a bit of thunder. Probably."]),
+    ];
+
+    private static readonly (string Opening, string[] Replies)[] Fog =
+    [
+        ("Can't see ten paces in this fog.", ["Listen, then. You'll hear them first.", "Stay close."]),
+        ("This mist gives me the shivers.", ["Things hide in mist.", "It'll burn off. Eventually."]),
+        ("Fog's thick as porridge today.", ["Mind your step.", "Good weather for sneaking up on things."]),
+    ];
+
+    private static readonly (string Opening, string[] Replies)[] Snowing =
+    [
+        ("Snow! Look at it come down.", ["Pretty, until your toes go numb.", "It'll cover our tracks, at least."]),
+        ("My fingers are freezing.", ["Keep moving, it helps.", "Gloves. Thicker gloves."]),
+        ("Is it ever not snowing here?", ["Not that I've seen.", "Once. It was a short day."]),
+    ];
+
+    private static readonly (string Opening, string[] Replies)[] Blizzard =
+    [
+        ("I can barely see through this blizzard!", ["Stay together!", "Follow my voice."]),
+        ("This wind cuts right through my armour.", ["Should have stayed by the fire.", "Keep your back to it."]),
+    ];
+
+    private static readonly (string Opening, string[] Replies)[] GaleTalk =
+    [
+        ("Hold on to your hat, this wind's fierce.", ["Lean into it!", "I nearly lost my shield to that gust."]),
+        ("The trees are bent half over in this gale.", ["Stay clear of the old ones, they'll come down.", "I've seen worse. Not much worse."]),
+    ];
+
+    // severe weather (rare, and remembered: owner 2026-11-29 "I want the severe weather to really feel severe")
+    private static readonly (string Opening, string[] Replies)[] SevereTalk =
+    [
+        ("Gods above, look at that sky!", ["Find shelter, now!", "I've never seen it so dark in the day."]),
+        ("That bolt struck right beside us!", ["Get off the high ground!", "My ears are still ringing."]),
+        ("This storm could flatten a keep.", ["Then let's not be standing in the open.", "The old folk will talk about this one for years."]),
+        ("I can't hear myself think over this wind!", ["What?!", "Keep moving, we'll find cover!"]),
+    ];
+
+    private static readonly (string Opening, string[] Replies)[] CellTalk =
+    [
+        ("Look at that storm cloud coming over.", ["It'll be on us in a minute.", "Just the one. It'll pass quick."]),
+        ("Here it comes - get your cloak up!", ["Short and sharp, these summer storms.", "Sun'll be back before you're wet through."]),
+    ];
+
+    private static readonly (string Opening, string[] Replies)[] Fine =
+    [
+        ("Not a cloud in the sky.", ["A good day for it.", "Don't get used to it."]),
+        ("Lovely weather for once.", ["Enjoy it - it won't last.", "Makes the walk easier."]),
+    ];
+
+    private static readonly (string Opening, string[] Replies)[] Overcast =
+    [
+        ("Looks like rain's coming.", ["Smells like it too.", "Hope we're done before it does."]),
+        ("Grey skies all day.", ["Better than rain.", "Suits {zone}, somehow."]),
+    ];
+
+    // the season (one a real week)
+    private static readonly (string Opening, string[] Replies)[][] SeasonTalk =
+    [
+        [("Everything's turning green again.", ["Spring at last.", "And the beasts are hungry after the winter."]),
+         ("Smell that? Spring.", ["Smells like mud to me.", "The best time of year."])],
+        [("Warm one today.", ["Too warm for armour.", "Summer's here, no doubt."]),
+         ("Long days. Good for hunting.", ["And short nights. I'm not complaining.", "Aye, make the most of it."])],
+        [("Leaves are turning.", ["Autumn already? Where did the summer go?", "The trees look like they're on fire."]),
+         ("There's a chill in the air.", ["Winter's not far off.", "Time to dig out the warm cloak."])],
+        [("Cold enough to freeze the ale.", ["Don't joke about that.", "Winter's here, all right."]),
+         ("The trees look so bare.", ["They'll be back in spring.", "Winter always feels long."])],
+    ];
+
     private static readonly (string Opening, string[] Replies)[] Night =
     [
         ("Dark already? The day went fast.", ["It always does when you're hunting.", "Aye. Keep a torch handy."]),
@@ -505,8 +600,30 @@ public static class AutonomousWorldTalk
         string zone = bot?.CurrentZone?.Description ?? "these lands";
         var pool = new List<(string, string[])>();
         bool dungeon = bot?.CurrentZone?.IsDungeon == true;
-        if (!dungeon && InStorm(bot))
-            pool.AddRange(Storm);
+        if (!dungeon && WeatherModel.Here(bot) is { } wx)
+        {
+            if (wx.Cell > 0.3)
+                pool.AddRange(CellTalk);
+            if (wx.Severe)
+                pool.AddRange(SevereTalk);
+            pool.AddRange(wx.Kind switch
+            {
+                WeatherModel.Kind.Drizzle => Drizzle,
+                WeatherModel.Kind.Showers => Showers,
+                WeatherModel.Kind.Rain => Storm[..3],
+                WeatherModel.Kind.Thunder => Thunder,
+                WeatherModel.Kind.Mist => Fog,
+                WeatherModel.Kind.Flurries or WeatherModel.Kind.Snow => Snowing,
+                WeatherModel.Kind.Blizzard => Blizzard,
+                WeatherModel.Kind.Gale or WeatherModel.Kind.StormGale => GaleTalk,
+                WeatherModel.Kind.SevereStorm => Thunder,
+                WeatherModel.Kind.Overcast => Overcast,
+                WeatherModel.Kind.Clear => GameHour() is >= 8 and < 18 ? Fine : Array.Empty<(string, string[])>(),
+                _ => Array.Empty<(string, string[])>(),
+            });
+            if (Rng.NextDouble() < 0.3)
+                pool.AddRange(SeasonTalk[(int)wx.Season]);
+        }
         if (!dungeon)
         {
             int hour = GameHour();
@@ -537,8 +654,11 @@ public static class AutonomousWorldTalk
         catch (Exception) { return 12; }
     }
 
-    /// <summary>The region's storm over this spot (the server's weather - the same the client shows).</summary>
-    public static bool InStorm(GameObject o)
+    /// <summary>Rain or snow falling where this stands (WeatherModel - the same weather the client shows).</summary>
+    public static bool InStorm(GameObject o) => WeatherModel.Here(o) is { } w && (WeatherModel.IsWet(w.Kind) || WeatherModel.IsSnowy(w.Kind));
+
+    /// <summary>The old region storm band (RegionWeather), before WeatherModel.</summary>
+    public static bool InRegionStorm(GameObject o)
     {
         try
         {

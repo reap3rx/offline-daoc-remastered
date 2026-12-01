@@ -65,6 +65,15 @@ static func _load_manifest() -> Dictionary:
 	return _manifest
 
 
+## A broadleaf that turns and drops its leaves with the seasons (SkySystem, owner 2026-11-29) - not the pines, firs,
+## yews and hollies, nor the trees already bare or dead.
+static var _evergreen := RegEx.create_from_string("(?i)pin|vrgrn|spruce|yew|holly|bare|dead|moss|creepy|gorse|rhodo|laurel|thicket")
+
+
+static func deciduous(sp: String) -> bool:
+	return _evergreen.search(sp) == null
+
+
 ## The species that replaces this original model (its file name without the extension), or "".
 static func species_of(model_file: String) -> String:
 	var m: Dictionary = _load_manifest()
@@ -243,6 +252,7 @@ static func _load_species(sp: String) -> Dictionary:
 	leaves.set_shader_parameter("tint", Vector3(tint.r, tint.g, tint.b) * tone)
 	leaves.set_shader_parameter("sat", sat)
 	leaves.set_shader_parameter("height", height)
+	leaves.set_shader_parameter("deciduous", 1.0 if deciduous(sp) else 0.0)
 	var bark := ShaderMaterial.new()
 	bark.shader = BARK_SHADER
 	bark.set_shader_parameter("albedo_tex", _texture(String(d.bark)))
@@ -266,6 +276,7 @@ static func _load_species(sp: String) -> Dictionary:
 	far.set_shader_parameter("rows", float(d.far.get("rows", near.size())))
 	far.set_shader_parameter("tone", tone)
 	far.set_shader_parameter("sat", sat)
+	far.set_shader_parameter("deciduous", 1.0 if deciduous(sp) else 0.0)
 	var quad := _far_quad_mesh().duplicate() as ArrayMesh
 	quad.surface_set_material(0, far)
 	return {"near": near, "far_mesh": quad, "far_cards": d.far.cards, "sink": float(d.get("sink", 0.0)), "trunks": trunks,

@@ -238,9 +238,12 @@ namespace DOL.GS.Reputation
         public static List<(string Title, string Faction, Rank Rank)> TitlesEarned(GameLiving who)
         {
             var list = new List<(string, string, Rank)>();
+            // achievement titles (gameutils/Achievements.cs): theirs to lock on like these
+            foreach (var t in Achievements.TitlesOf(who))
+                list.Add((t.Title, "Achievement", t.Hard ? Rank.Legend : Rank.Honoured));
             Standing s = Of(who);
             if (s == null)
-                return list;
+                return list.OrderByDescending(t => t.Item3).ThenBy(t => t.Item1).ToList();
             bool female = Female(who);
             foreach (RepFactionDef f in RepDefs.AllFactions)
             {
@@ -267,6 +270,9 @@ namespace DOL.GS.Reputation
         /// title in this zone) their realm title. "" when they have none.</summary>
         public static string TitleFor(GameLiving who)
         {
+            // a world bot that wears an achievement title wears it everywhere (Achievements.BotTitle)
+            if (who is GameBot bot && Achievements.BotTitle(bot) is string botTitle)
+                return botTitle;
             Standing s = Of(who);
             if (s == null)
                 return "";

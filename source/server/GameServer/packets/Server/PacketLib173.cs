@@ -278,13 +278,13 @@ namespace DOL.GS.PacketHandler
 									switch (item.SlotPosition)
 									{
 										case 22:
-											ExtensionGloves = item.Extension;
+											ExtensionGloves = item.ShownExtension;
 											break;
 										case 23:
-											ExtensionBoots = item.Extension;
+											ExtensionBoots = item.ShownExtension;
 											break;
 										case 25:
-											ExtensionTorso = item.Extension;
+											ExtensionTorso = item.ShownExtension;
 											break;
 										default:
 											break;

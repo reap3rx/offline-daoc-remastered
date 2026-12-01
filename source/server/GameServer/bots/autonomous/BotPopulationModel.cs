@@ -312,7 +312,7 @@ public static class PopulationCurve
 /// while the 1-9 band has room for new arrivals.
 /// </summary>
 /// <summary>
-/// The arrival pace (owner 2026-11-10: "all arrive over 3-4 weeks"): a few percent of the roster on day one, then evenly
+/// The arrival pace (owner 2026-11-10: "all arrive over 3-4 weeks"): 15% of the roster on day one, then evenly
 /// until everyone has arrived by day 24 - counted from the population's launch (the server property population_launch_utc,
 /// set at the first poll after a fresh roster). The online target follows the population that has arrived or is due, so
 /// a young server is quieter and fills as its people turn up.
@@ -320,7 +320,7 @@ public static class PopulationCurve
 public static class PopulationArrivals
 {
     public const double Days = 24.0;
-    public const double Headstart = 0.06;
+    public const double Headstart = 0.15;          // (owner 2026-11-30, Bugs & Fixes: "a new server should start with more bots at first login" - was 6%)
 
     public static int Allowed(int roster, double daysSinceLaunch) =>
         (int)Math.Ceiling(roster * Math.Min(1.0, Headstart + (1.0 - Headstart) * Math.Max(0.0, daysSinceLaunch) / Days));

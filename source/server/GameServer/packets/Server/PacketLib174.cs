@@ -61,13 +61,13 @@ namespace DOL.GS.PacketHandler
 									switch (item.SlotPosition)
 									{
 										case 22:
-											ExtensionGloves = item.Extension;
+											ExtensionGloves = item.ShownExtension;
 											break;
 										case 23:
-											ExtensionBoots = item.Extension;
+											ExtensionBoots = item.ShownExtension;
 											break;
 										case 25:
-											ExtensionTorso = item.Extension;
+											ExtensionTorso = item.ShownExtension;
 											break;
 										default:
 											break;
@@ -529,7 +529,7 @@ namespace DOL.GS.PacketHandler
 						pak.WriteShort(model);
 
 						if (item.SlotPosition > Slot.RANGED || item.SlotPosition < Slot.RIGHTHAND)
-							pak.WriteByte((byte)item.Extension);
+							pak.WriteByte((byte)item.ShownExtension);
 
 						if ((texture & ~0xFF) != 0)
 							pak.WriteShort((ushort)texture);

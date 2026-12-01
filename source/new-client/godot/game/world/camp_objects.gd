@@ -5,6 +5,8 @@ extends RefCounted
 ##   32011-32017  a campfire, tiers grey .. purple: the zones' stone ring with its burning logs (Midgard's ringed fire
 ##                pit for the better tiers), a warm flickering light, the fire a little livelier tier by tier
 ##   32021-32027  a cooking pot over a fire, tiers grey .. purple
+##   32033-32034  a farm cart overturned in the road / set back on its wheels (a dynamic event's repairs)
+##   32032        a pot of gold at a rainbow's end (RealmPhenomena's "gold" find): a squat black pot heaped with coins
 ##   32031        a story quest's search spot (StoryQuestManager's clue): a small golden glint over the ground with a
 ##                faint column of light, so it is found from a distance and never mistaken for the zone's own crates
 ## Models: pipeline/build_camping.py -> content/camping (the zones' fire models with their textures); the bind stones
@@ -20,11 +22,14 @@ const DIR := "res://content/camping"
 
 
 const SEARCH_SPOT := 32031
+const POT_OF_GOLD := 32032
+const CART_OVERTURNED := 32033
+const CART_RIGHTED := 32034
 
 
 static func is_custom(model: int) -> bool:
 	return SOULBIND.has(model) or (model >= 32011 and model <= 32017) or (model >= 32021 and model <= 32027) \
-			or model == SEARCH_SPOT
+			or model == SEARCH_SPOT or model == POT_OF_GOLD or model == CART_OVERTURNED or model == CART_RIGHTED
 
 
 ## The object's model, or null when its files are missing (the caller then shows the loot bag).
@@ -40,7 +45,180 @@ static func make(model: int) -> Node3D:
 		return _pot(model - 32020)
 	if model == SEARCH_SPOT:
 		return _search_spot()
+	if model == POT_OF_GOLD:
+		return _pot_of_gold()
+	if model == CART_OVERTURNED or model == CART_RIGHTED:
+		return _cart(model == CART_OVERTURNED)
 	return null
+
+
+## A two-wheeled farm cart (owner 2026-11-30, the Curmudgeon Harvest's Set It Right): its plank bed, sides, two spoked
+## wheels on an axle and the shafts. Overturned it lies on its side with a sack burst in the road.
+static func _cart(overturned: bool) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Cart"
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.42, 0.29, 0.17)
+	wood.roughness = 0.92
+	var dark := StandardMaterial3D.new()
+	dark.albedo_color = Color(0.26, 0.18, 0.11)
+	dark.roughness = 0.95
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.14, 0.13, 0.12)
+	iron.metallic = 0.6
+	iron.roughness = 0.5
+	var cart := Node3D.new()
+	root.add_child(cart)
+	var r := 0.55                                           # the wheels' radius: the bed sits on the axle
+	var box := func(size: Vector3, at: Vector3, mat: Material) -> void:
+		var m := MeshInstance3D.new()
+		var b := BoxMesh.new()
+		b.size = size
+		b.material = mat
+		m.mesh = b
+		m.position = at
+		cart.add_child(m)
+	box.call(Vector3(1.3, 0.08, 2.0), Vector3(0, r + 0.1, 0), wood)                 # the bed
+	box.call(Vector3(0.06, 0.4, 2.0), Vector3(0.62, r + 0.34, 0), wood)             # the sides
+	box.call(Vector3(0.06, 0.4, 2.0), Vector3(-0.62, r + 0.34, 0), wood)
+	box.call(Vector3(1.3, 0.4, 0.06), Vector3(0, r + 0.34, -0.97), wood)            # the tail board
+	box.call(Vector3(0.07, 0.07, 1.9), Vector3(0.45, r + 0.04, 1.75), dark)         # the shafts
+	box.call(Vector3(0.07, 0.07, 1.9), Vector3(-0.45, r + 0.04, 1.75), dark)
+	var axle := MeshInstance3D.new()
+	var ax := CylinderMesh.new()
+	ax.top_radius = 0.04
+	ax.bottom_radius = 0.04
+	ax.height = 1.62
+	ax.material = iron
+	axle.mesh = ax
+	axle.rotation = Vector3(0, 0, PI / 2)
+	axle.position = Vector3(0, r, 0)
+	cart.add_child(axle)
+	for side in [-1.0, 1.0]:
+		var wheel := Node3D.new()
+		wheel.position = Vector3(side * 0.76, r, 0)
+		cart.add_child(wheel)
+		var rim := MeshInstance3D.new()
+		var t := TorusMesh.new()
+		t.inner_radius = r - 0.06
+		t.outer_radius = r
+		t.material = iron
+		rim.mesh = t
+		rim.rotation = Vector3(0, 0, PI / 2)
+		wheel.add_child(rim)
+		for k in 6:                                        # the spokes
+			var sp := MeshInstance3D.new()
+			var sb := BoxMesh.new()
+			sb.size = Vector3(0.04, r * 2.0 - 0.08, 0.04)
+			sb.material = wood
+			sp.mesh = sb
+			sp.rotation = Vector3(TAU * k / 6.0, 0, 0)
+			wheel.add_child(sp)
+	if overturned:
+		cart.rotation = Vector3(0, 0, deg_to_rad(82))       # over on its side
+		cart.position = Vector3(0.55, 0.62, 0)
+		var grain := StandardMaterial3D.new()
+		grain.albedo_color = Color(0.78, 0.66, 0.38)
+		grain.roughness = 1.0
+		var heap := MeshInstance3D.new()
+		var hm := SphereMesh.new()
+		hm.radius = 0.6
+		hm.height = 0.35
+		hm.is_hemisphere = true
+		hm.material = grain
+		heap.mesh = hm
+		heap.scale = Vector3(1.6, 1.0, 1.2)
+		heap.position = Vector3(-0.9, 0.0, 0.2)
+		root.add_child(heap)
+		var sack := MeshInstance3D.new()
+		var sm := CapsuleMesh.new()
+		sm.radius = 0.22
+		sm.height = 0.8
+		var cloth := StandardMaterial3D.new()
+		cloth.albedo_color = Color(0.6, 0.52, 0.38)
+		cloth.roughness = 1.0
+		sm.material = cloth
+		sack.mesh = sm
+		sack.rotation = Vector3(0, 0.6, PI / 2)
+		sack.position = Vector3(-0.5, 0.2, -0.6)
+		root.add_child(sack)
+	return root
+
+
+## A pot of gold (owner 2026-11-30, Bugs & Fixes: it showed as a loot bag): a squat black iron pot on three stubby
+## feet, heaped over the brim with gold coins that catch the light.
+static func _pot_of_gold() -> Node3D:
+	var root := Node3D.new()
+	root.name = "PotOfGold"
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.08, 0.075, 0.07)
+	iron.metallic = 0.8
+	iron.roughness = 0.4
+	var gold := StandardMaterial3D.new()
+	gold.albedo_color = Color(1.0, 0.78, 0.25)
+	gold.metallic = 1.0
+	gold.roughness = 0.25
+	gold.emission_enabled = true
+	gold.emission = Color(0.55, 0.38, 0.08)
+	gold.emission_energy_multiplier = 0.5
+	var mid := 0.3
+	var body := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = 0.32
+	sphere.height = 0.5
+	sphere.material = iron
+	body.mesh = sphere
+	body.position = Vector3(0, mid, 0)
+	root.add_child(body)
+	var rim := MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.24
+	torus.outer_radius = 0.3
+	torus.material = iron
+	rim.mesh = torus
+	rim.position = Vector3(0, mid + 0.21, 0)
+	root.add_child(rim)
+	var heap := MeshInstance3D.new()
+	var dome := SphereMesh.new()
+	dome.radius = 0.25
+	dome.height = 0.2
+	dome.is_hemisphere = true
+	dome.material = gold
+	heap.mesh = dome
+	heap.position = Vector3(0, mid + 0.17, 0)
+	root.add_child(heap)
+	for k in 3:                                             # stubby feet
+		var a := TAU * k / 3.0
+		var foot := MeshInstance3D.new()
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = 0.04
+		cyl.bottom_radius = 0.03
+		cyl.height = 0.12
+		cyl.material = iron
+		foot.mesh = cyl
+		foot.position = Vector3(cos(a) * 0.2, 0.06, sin(a) * 0.2)
+		root.add_child(foot)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 32032
+	for i in 14:                                            # coins on the heap and spilled at its foot
+		var coin := MeshInstance3D.new()
+		var c := CylinderMesh.new()
+		c.top_radius = 0.045
+		c.bottom_radius = 0.045
+		c.height = 0.012
+		c.radial_segments = 12
+		c.material = gold
+		coin.mesh = c
+		var a := rng.randf() * TAU
+		if i < 9:
+			var r := rng.randf() * 0.2
+			coin.position = Vector3(cos(a) * r, mid + 0.2 + 0.1 * (1.0 - r / 0.22) + rng.randf() * 0.02, sin(a) * r)
+		else:
+			var r := 0.38 + rng.randf() * 0.25
+			coin.position = Vector3(cos(a) * r, 0.01, sin(a) * r)
+		coin.rotation = Vector3(rng.randf_range(-0.6, 0.6), rng.randf() * TAU, rng.randf_range(-0.6, 0.6))
+		root.add_child(coin)
+	return root
 
 
 ## A search spot (owner 2026-11-23: a quest's clue drew as a crate - one hidden by the market's own crates, one on a

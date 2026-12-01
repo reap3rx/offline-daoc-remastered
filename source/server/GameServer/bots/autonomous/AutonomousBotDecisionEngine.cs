@@ -391,9 +391,13 @@ public static class AutonomousRestPolicy
         byte manaPercent,
         byte endurancePercent,
         bool usesPower) =>
-        healthPercent < HealthRestThreshold ||
-        (usesPower && manaPercent < PowerRestThreshold) ||
+        // the Hardcore world (claude 2026-11-30): a mortal bot rests before it is anywhere near spent
+        healthPercent < (Hardcore.On ? HardcoreHealthRest : HealthRestThreshold) ||
+        (usesPower && manaPercent < (Hardcore.On ? HardcorePowerRest : PowerRestThreshold)) ||
         endurancePercent < EnduranceRestThreshold;
+
+    public const byte HardcoreHealthRest = 90;
+    public const byte HardcorePowerRest = 70;
 
     public static bool IsFullyRecovered(
         byte healthPercent,

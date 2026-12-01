@@ -35,8 +35,14 @@ const FIXES := {
 }
 
 
-static func _fixed(spec: Dictionary, fix: Dictionary) -> Dictionary:
+static func _fixed(spec: Dictionary, fix: Dictionary, effect := false) -> Dictionary:
 	var s := spec.duplicate(true)
+	# an effect's cut-out cards (the vine and thorn wraps, leaves, slime): the client blended them (its alpha test near
+	# zero). As cut-outs, far off the blurred small copies of the texture passed the near-zero test almost everywhere
+	# and the whole card drew - dark squares (owner 2026-11-30, the vine wrap root). Their see-through parts carry the
+	# colour next to them (tests/fx_bleed.gd), so the blurred edges fade out instead of going black.
+	if effect and String(s.get("alpha", "")) == "mask":
+		s["alpha"] = "blend"
 	if String(s.get("alpha", "")) in ["add", "blend", "destcolor"] and (s.get("slots", {}) as Dictionary).has("dark"):
 		s["dark_plain"] = true
 	# a solid part with no material light and no glow of its own (Decree of Steel's sword: mat_light 0) drew black;
@@ -67,7 +73,8 @@ func load_scene(gltf_path: String, texture_set := "x4plus") -> bool:
 	var extras: Dictionary = state.json.get("extras", {})
 	var specs: Array = extras.get("nif_materials", [])
 	var fix: Dictionary = FIXES.get(gltf_path.get_base_dir().get_file(), {})
-	specs = specs.map(func(s): return _fixed(s, fix))
+	var effect := gltf_path.contains("/effects/")
+	specs = specs.map(func(s): return _fixed(s, fix, effect))
 	var root := doc.generate_scene(state)
 	for node in root.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D

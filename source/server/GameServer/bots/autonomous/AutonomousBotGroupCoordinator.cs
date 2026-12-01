@@ -292,7 +292,7 @@ public static partial class AutonomousBotGroupCoordinator
 
     public static int MinimumSoloRvrReserve(int rosterCount) => rosterCount < 4
         ? Math.Max(0, rosterCount - 2)
-        : Math.Max(2, (int)Math.Ceiling(rosterCount * 0.35d));
+        : Math.Max(2, (int)Math.Ceiling(rosterCount * WorldDifficulty.SoloReserve));   // (harder worlds: more of them group)
 
     public static int AvailableGroupSlotsForObjective(eAutonomousObjectiveKind objectiveKind, int realmRosterCount, int realmGroupedCount) =>
         Math.Max(0, MaximumGroupedForObjective(objectiveKind, realmRosterCount) - realmGroupedCount);
