@@ -65,6 +65,12 @@ def main(src, dst):
     if "Guild" in have:
         target.execute("update Guild set RealmPoints=0, BountyPoints=0, Bank=0, MeritPoints=0, GuildLevel=0, "
                        "HaveGuildHouse=0, GuildHouseNumber=0")
+    # a release is a Standard world at Story difficulty, whichever world the save came from (WorldSwitch.MakeFresh's rules)
+    if "ServerProperty" in have:
+        removed["Hardcore marks"] = target.execute(
+            "delete from ServerProperty where `Key`='hardcore_born' or `Key` like 'hc_ground_%'").rowcount
+        target.execute("update ServerProperty set Value='False' where `Key`='hardcore_world'")
+        target.execute("update ServerProperty set Value='0' where `Key`='world_difficulty'")
     # a brand new world: the server's first start sets the calendar to noon on the first day of Year 1 (owner 2026-11-30)
     if "ServerProperty" in have:
         if target.execute("update ServerProperty set Value='1' where `Key`='world_fresh'").rowcount == 0:
