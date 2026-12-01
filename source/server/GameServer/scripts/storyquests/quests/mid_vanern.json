@@ -244,7 +244,8 @@
               "sq107_clay_jotun_bracer",
               "sq107_shaper_s_ring"
             ]
-          }
+          },
+          "recap": "Something made of clay, with Thorgunna's drowned son Alf's face, knocked at her door and called her Mother. You followed its crumbling footprints to the clay jotuns and killed the shaper who made it from the ford-mud that remembered the boy. Thorgunna took the clay child in, for the month or two until the next big rain."
         },
         "sent": {
           "text": "Take this. I can't look at it.",
@@ -260,7 +261,8 @@
               "sq107_clay_jotun_bracer",
               "sq107_shaper_s_ring"
             ]
-          }
+          },
+          "recap": "Something made of clay, with Thorgunna's drowned son Alf's face, knocked at her door and called her Mother. You followed its crumbling footprints to the clay jotuns and killed the shaper who made it from the ford-mud that remembered the boy. Thorgunna couldn't watch him fall apart again, and sent him back to the swamp."
         }
       }
     },
@@ -269,7 +271,7 @@
       "title": "The Unburied Thane",
       "level": 50,
       "giver": "gunnvor",
-      "offer": "This is GROUP work. The hagbui are draugr - barrow-dead - and their thane is old and terrible.\n\nMy brother Ketil went into the hagbui barrows in the north-west for our grandfather's sword, Leg-Biter, buried with the thane who killed him. Ketil didn't come out. Last week my seeing-stones showed him walking among the hagbui. Dead. Still walking.\n\nWill you [go into the barrows]?",
+      "offer": "This is GROUP work. The hagbui are draugr - barrow-dead - and their thane is old and terrible.\n\nMy brother Gudmund went into the hagbui barrows in the north-west for our grandfather's sword, Leg-Biter, buried with the thane who killed him. Gudmund didn't come out. Last week my seeing-stones showed him walking among the hagbui. Dead. Still walking.\n\nWill you [go into the barrows]?",
       "accept": "go into the barrows",
       "topics": {},
       "summary": "GROUP. Runemistress Gunnvor's brother went into the hagbui barrows for an ancestral sword and now walks among the draugr.",
@@ -321,7 +323,7 @@
             "level": 47
           },
           "count": 4,
-          "text": "Among them, one draugr wears a living man's ring - Gunnvor's family rune. Ketil, or what's left. He watches you and doesn't come closer.",
+          "text": "Among them, one draugr wears a living man's ring - Gunnvor's family rune. Gudmund, or what's left. He watches you and doesn't come closer.",
           "id": "s3"
         },
         {
@@ -337,7 +339,7 @@
             "name": "a runestone at the barrow mouth",
             "model": 1347
           },
-          "text": "'Here lies Ulfhedinn, who slew Gunnar Leg-Biter's-Bearer and took his sword into the dark. Who takes it out takes his place.' Ketil took it out. That's why he walks.",
+          "text": "'Here lies Ulfhedinn, who slew Gunnar Leg-Biter's-Bearer and took his sword into the dark. Who takes it out takes his place.' Gudmund took it out. That's why he walks.",
           "id": "s4"
         },
         {
@@ -395,11 +397,11 @@
           "type": "choice",
           "npc": "gunnvor",
           "goal": "Return to Runemistress Gunnvor",
-          "say": "You've seen him. Ketil. And the sword.\n\nThe runes say whoever bears Leg-Biter out of the barrow takes the thane's place, so Ketil walks. If I [burn the barrows], the hagbui burn - all of them, Ketil too, his soul with them. They'll never walk again.\n\nOr we [bury him with honour] - sword and all, in the thane's own barrow. He'll be the new thane. The hagbui will walk on. But he'll be Ketil, in a way. I can't. Tell me.",
+          "say": "You've seen him. Gudmund. And the sword.\n\nThe runes say whoever bears Leg-Biter out of the barrow takes the thane's place, so Gudmund walks. If I [burn the barrows], the hagbui burn - all of them, Gudmund too, his soul with them. They'll never walk again.\n\nOr we [bury him with honour] - sword and all, in the thane's own barrow. He'll be the new thane. The hagbui will walk on. But he'll be Gudmund, in a way. I can't. Tell me.",
           "options": [
             {
               "keyword": "burn the barrows",
-              "say": "Then I'll carve the fire-runes myself. Tonight. ... Goodbye, Ketil. You always were the brave one.",
+              "say": "Then I'll carve the fire-runes myself. Tonight. ... Goodbye, Gudmund. You always were the brave one.",
               "ending": "burned"
             },
             {
@@ -427,7 +429,8 @@
               "sq107_ketil_s_rune_belt",
               "sq107_runemistress_bracer"
             ]
-          }
+          },
+          "recap": "Runemistress Gunnvor's brother Gudmund went into the hagbui barrows for their grandfather's sword Leg-Biter and walked among the draugr. With friends you beat Thane Ulfhedinn the Unburied; whoever bears the sword out takes the thane's place. Gunnvor burned the barrows, Gudmund and all, so none of them will walk again."
         },
         "thane": {
           "text": "Take something from my grandfather's hoard.",
@@ -444,7 +447,8 @@
               "sq107_ketil_s_rune_belt",
               "sq107_runemistress_bracer"
             ]
-          }
+          },
+          "recap": "Runemistress Gunnvor's brother Gudmund went into the hagbui barrows for their grandfather's sword Leg-Biter and walked among the draugr. With friends you beat Thane Ulfhedinn the Unburied; whoever bears the sword out takes the thane's place. Gunnvor buried Gudmund with honour and the sword, the new thane of the barrows."
         }
       },
       "group": true
@@ -497,7 +501,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Hrafnsholm",
+      "recap": "The mud crab warriors came up Vanern's flats to the Wardens' camp every night. You cleared them; they're the least of Vanern's troubles."
     },
     {
       "id": "vn_vipers",
@@ -548,7 +554,8 @@
           }
         }
       },
-      "requires": "vn_crabs"
+      "requires": "vn_crabs",
+      "recap": "Forest vipers bit every runner the Wardens sent to the King along the reed road. You cleared it."
     },
     {
       "id": "vn_clay_pits",
@@ -614,7 +621,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Hagbui's Slaves",
+      "recap": "The quiet clay jotun in the middle of the swamp turned angry. In their dug-up pit you found black chains carved with the hagbui's barrow-runes: the hagbui were taking jotun as slaves for their forge in Hrafnsholm."
     },
     {
       "id": "vn_broken_jotun",
@@ -665,7 +674,8 @@
           }
         }
       },
-      "requires": "vn_clay_pits"
+      "requires": "vn_clay_pits",
+      "recap": "The broken jotun of the west, worked by the hagbui until they broke and then thrown out, killed anything that moved. You put them down; mercy, of a sort."
     },
     {
       "id": "vn_crippled",
@@ -716,7 +726,8 @@
           }
         }
       },
-      "requires": "vn_broken_jotun"
+      "requires": "vn_broken_jotun",
+      "recap": "The crippled jotun still wore the hagbui's runed chains, and the hagbui could call them back. You set them free, and Gunnvor felt the runes break."
     },
     {
       "id": "vn_orm_runners",
@@ -767,7 +778,8 @@
           }
         }
       },
-      "requires": "vn_broken_jotun"
+      "requires": "vn_broken_jotun",
+      "recap": "Jotun outcasts drove enslaved orms north-west, whipped till they dropped. You freed them, and found what they hauled: ice, in summer, out of Raumarik."
     },
     {
       "id": "vn_outcasts",
@@ -836,7 +848,8 @@
         }
       },
       "group": true,
-      "requires": "vn_orm_runners"
+      "requires": "vn_orm_runners",
+      "recap": "With friends you broke the jotun outcasts building a road of ice to Raumarik, and read what they carved in it: when Hati catches the moon, the long winter comes. The hagbui and the jotun both wait for it."
     },
     {
       "id": "vn_spiders",
@@ -887,7 +900,8 @@
           }
         }
       },
-      "requires": "vn_crippled"
+      "requires": "vn_crippled",
+      "recap": "You gathered forest spider silk, the strongest in Midgard, so Runemistress Gunnvor could spin rune-thread to bind the dead back into their barrows."
     },
     {
       "id": "vn_berserkers",
@@ -938,7 +952,8 @@
           }
         }
       },
-      "requires": "vn_vipers"
+      "requires": "vn_vipers",
+      "recap": "Hagbui berserkers, dead men who fight like they want to die again, roamed the ground below Hrafnsholm, the Wardens' lost watch-hold. You broke them."
     },
     {
       "id": "vn_spiritmasters",
@@ -1003,7 +1018,8 @@
           }
         }
       },
-      "requires": "vn_berserkers"
+      "requires": "vn_berserkers",
+      "recap": "You broke the hagbui spiritmasters and shamans who raised the dead of Vanern's barrows, and the dead stay down now, mostly."
     },
     {
       "id": "vn_runemasters",
@@ -1070,7 +1086,8 @@
         }
       },
       "group": true,
-      "requires": "vn_spiritmasters"
+      "requires": "vn_spiritmasters",
+      "recap": "With friends you broke the hagbui runemasters and thanes who keep the chained jotun in Hrafnsholm's yard, and the chains grew weaker."
     },
     {
       "id": "vn_hrafnsholm",
@@ -1136,7 +1153,8 @@
           }
         }
       },
-      "requires": "vn_berserkers"
+      "requires": "vn_berserkers",
+      "recap": "You scouted Hrafnsholm, the Wardens' hold for three hundred years: dead men on its frost-black walls, and the Wardens' raven banner torn and nailed upside down. They'll take it back for every Warden who held it."
     }
   ]
 }

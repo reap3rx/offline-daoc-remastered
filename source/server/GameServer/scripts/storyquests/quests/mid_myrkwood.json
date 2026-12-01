@@ -274,7 +274,8 @@
               "sq105_willow_heart_pendant",
               "sq105_weeping_sap_ring"
             ]
-          }
+          },
+          "recap": "Ottar felled an old willow, and the next morning his daughter Sunniva woke unable to speak, only weep. You fought through the weeping willows and faced the Elder Willow, and found her voice singing in a piece of heartwood. Ottar planted it and swore off felling, and Sunniva sang the next spring."
         },
         "burned": {
           "text": "She talks now. Doesn't stop. The willows by the house have started to lean toward it. Take this.",
@@ -290,7 +291,8 @@
               "sq105_woodcutter_s_belt",
               "sq105_weeping_sap_ring"
             ]
-          }
+          },
+          "recap": "Ottar felled an old willow, and the next morning his daughter Sunniva woke unable to speak, only weep. You fought through the weeping willows and faced the Elder Willow, and found her voice singing in a piece of heartwood. Ottar burned it that night, and Sunniva talks now; the willows by the house lean toward her."
         }
       }
     },
@@ -451,7 +453,8 @@
               "sq105_mare_queen_s_veil",
               "sq105_hoofprint_pendant"
             ]
-          }
+          },
+          "recap": "A mora, a night-mare, rode Asgerd's husband Grimkel every night and he was wasting away. You broke the moras' dance and beat the Mare-Queen, and brought back the bridle braided from his hair. Asgerd burned it, and Grimkel snored."
         },
         "given": {
           "text": "Take this.",
@@ -467,9 +470,11 @@
               "sq105_mare_queen_s_veil",
               "sq105_hoofprint_pendant"
             ]
-          }
+          },
+          "recap": "A mora, a night-mare, rode Asgerd's husband Grimkel every night and he was wasting away. You broke the moras' dance and beat the Mare-Queen, and brought back the bridle braided from his hair. Grimkel took it himself, and sleeps now, smiling a smile Asgerd doesn't like."
         }
-      }
+      },
+      "chain": "The Night-Mares"
     },
     {
       "id": "mw_frogs",
@@ -519,7 +524,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Groa's Road",
+      "recap": "Your first task in Myrkwood: you chased the giant bull frogs out of Galplen's well-stream, and stayed alive."
     },
     {
       "id": "mw_myrkcats",
@@ -570,7 +577,8 @@
           }
         }
       },
-      "requires": "mw_frogs"
+      "requires": "mw_frogs",
+      "recap": "Myrkcats stalked Galplen's edge at night and took the goats. You hunted the small ones near town."
     },
     {
       "id": "mw_carrion",
@@ -623,7 +631,8 @@
           }
         }
       },
-      "requires": "mw_myrkcats"
+      "requires": "mw_myrkcats",
+      "recap": "Carrion eaters waited on the east road for the next traveller to die. You drove them off and earned a place at the Woodwards' fire, and Captain Thora told you about the old volva in the willow-wood whom everyone wants."
     },
     {
       "id": "mw_haunts",
@@ -687,7 +696,8 @@
           }
         }
       },
-      "requires": "mw_carrion"
+      "requires": "mw_carrion",
+      "recap": "Haunts walked the willow road to Volva Groa's hut, and no one would carry her supplies. You cleared the road and carried them, and she was waiting: you took longer than she saw."
     },
     {
       "id": "mw_willows",
@@ -738,7 +748,8 @@
           }
         }
       },
-      "requires": "mw_haunts"
+      "requires": "mw_haunts",
+      "recap": "The weeping willows grew toward Groa's hut a little every year, wanting what she knows. You brought her a willow-heart to burn, and she told you why everyone wants her: she sees how things end, and the wolves want to know how Hati ends."
     },
     {
       "id": "mw_tinglers",
@@ -789,7 +800,8 @@
           }
         }
       },
-      "requires": "mw_willows"
+      "requires": "mw_willows",
+      "recap": "Tinglers in the western hollows had grown fat on Myrkwood's fear and came to Groa's door at night. You hunted them; fear is the coin of the times."
     },
     {
       "id": "mw_norsemen",
@@ -839,7 +851,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Warm Barrows",
+      "recap": "Decaying norsemen came out of the barrows south of Gna Faste. You put them down, but they kept coming, and Woodward Kalf said the barrows are warm."
     },
     {
       "id": "mw_shadows",
@@ -906,7 +920,8 @@
           }
         }
       },
-      "requires": "mw_norsemen"
+      "requires": "mw_norsemen",
+      "recap": "You got past the myrk shadows and looked inside a warm barrow: the hoard gone, the walls scorched with long claw-marks. Drakelings were robbing the graves for the cult's gold, and the dead woke angry."
     },
     {
       "id": "mw_worgs",
@@ -957,7 +972,8 @@
           }
         }
       },
-      "requires": "mw_willows"
+      "requires": "mw_willows",
+      "recap": "Grey worgs in the middle wood scouted for the werewolves of the west wood. You broke the packs and left the wolves blind."
     },
     {
       "id": "mw_werewolves",
@@ -1040,7 +1056,8 @@
         }
       },
       "group": true,
-      "requires": "mw_worgs"
+      "requires": "mw_worgs",
+      "recap": "With friends you hunted the werewolves of the west wood, Fenrir's kin, and their nobles. In their den lay a wolf's shoulder-blade carved with every phase of the moon, the last one gnawed away: they answer to Hati in Raumarik, who wants Groa to tell him how he ends."
     },
     {
       "id": "mw_mora_dancers",
@@ -1105,7 +1122,8 @@
           }
         }
       },
-      "requires": "mora"
+      "requires": "mora",
+      "recap": "Stirred up, the mora began dancing in the open in Myrkwood's south with dark hounds round them. You broke the dance and killed the hounds, and Asgerd slept."
     },
     {
       "id": "mw_watchers",
@@ -1156,7 +1174,8 @@
           }
         }
       },
-      "requires": "mw_shadows"
+      "requires": "mw_shadows",
+      "recap": "You blinded the svartalf watchers who watched the volva's road for the drakulv missionaries."
     },
     {
       "id": "mw_missionaries",
@@ -1225,7 +1244,8 @@
         }
       },
       "group": true,
-      "requires": "mw_watchers"
+      "requires": "mw_watchers",
+      "recap": "With friends you broke the svartalf predators who hunt for the missionaries' Wyrm-Deacon, and took the Hierophant's orders: bring the volva to Malmohus alive, with her half of the name. They mean to wake Gjalpinulva with Groa."
     }
   ]
 }

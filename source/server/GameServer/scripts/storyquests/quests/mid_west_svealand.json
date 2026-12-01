@@ -325,7 +325,8 @@
               "sq102_eyvind_s_cut_arm_ring",
               "sq102_blood_fellowship_torc"
             ]
-          }
+          },
+          "recap": "Asvor's son Eyvind swore the Blodfelag's blood-oath at sixteen, then ran when they burned a farm with the children in it. You killed the deserter-hunters and kept him alive in the bracken, and he came home to his mother; he sleeps with an axe under his bed."
         },
         "north": {
           "text": "It was meant to be his.",
@@ -341,7 +342,8 @@
               "sq102_oathbreaker_s_cloak",
               "sq102_blood_fellowship_torc"
             ]
-          }
+          },
+          "recap": "Asvor's son Eyvind swore the Blodfelag's blood-oath at sixteen, then ran when they burned a farm with the children in it. You killed the deserter-hunters and kept him alive in the bracken, and he chose to lead the other runaway boys north. His mother is proud of him."
         }
       }
     },
@@ -526,7 +528,8 @@
               "sq102_shield_mate_s_ring",
               "sq102_gothi_rune_belt"
             ]
-          }
+          },
+          "recap": "Huscarl Kolbein vanished on patrol and was seen running on all fours with the sveawolves. You followed the wolves, found the wolf-cord bound with his name and killed the haxa who wove it. Kolbein chose to be a man again, and walked through the keep's gate on two feet."
         },
         "wolf": {
           "text": "Take this.",
@@ -542,7 +545,8 @@
               "sq102_wolf_brother_pelt",
               "sq102_shield_mate_s_ring"
             ]
-          }
+          },
+          "recap": "Huscarl Kolbein vanished on patrol and was seen running on all fours with the sveawolves. You followed the wolves, found the wolf-cord bound with his name and killed the haxa who wove it. Kolbein chose the wolves, and howls for Grettir on the long nights."
         }
       }
     },
@@ -594,7 +598,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Blood-Hall",
+      "recap": "The Blodfelag take thralls from the farms, and something takes their minds. You gave the mindless thralls wandering the eastern road rest; they were Huginfel's neighbours once."
     },
     {
       "id": "ws_oathbreakers",
@@ -645,7 +651,8 @@
           }
         }
       },
-      "requires": "ws_thralls"
+      "requires": "ws_thralls",
+      "recap": "You broke the camp of the Blodfelag oathbreakers west of Huginfel, men who broke their oaths to their jarls and swore new ones in blood. They'll go west, like everything now."
     },
     {
       "id": "ws_henchmen",
@@ -715,7 +722,8 @@
           }
         }
       },
-      "requires": "ws_oathbreakers"
+      "requires": "ws_oathbreakers",
+      "recap": "You killed the Blodfelag henchmen on the thrall road and took one of their written blood-oaths: my blood to the Wolf's children, when the Wolf breaks his chain. They swear to Fenrir's brood."
     },
     {
       "id": "ws_wind_sprites",
@@ -765,7 +773,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Cold from the West",
+      "recap": "The playful wind sprites of the middle wood began blowing cold, icing the barley in summer. You calmed them; they don't make the cold, only carry it from the west."
     },
     {
       "id": "ws_she_wolves",
@@ -815,7 +825,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Bloodthirsty she-wolves were killing for pleasure in the middle wood. You hunted them; the Blodfelag feed them."
     },
     {
       "id": "ws_skogsfru",
@@ -866,7 +877,8 @@
           }
         }
       },
-      "requires": "ws_wind_sprites"
+      "requires": "ws_wind_sprites",
+      "recap": "The skogsfru, lovely wood-wives hollow as dead trees behind, came out of their groves to lure travellers. You drove them back; one said as she died that the winter comes through the trees."
     },
     {
       "id": "ws_frozen_gully",
@@ -931,7 +943,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Frozen Gully",
+      "recap": "A gully in the south-west froze in midsummer, and Ragnfrid's husband went to look and didn't come back. You found his crook at the edge and his face under the clear ice, peaceful as if asleep. The ice is spreading."
     },
     {
       "id": "ws_cold_lights",
@@ -982,7 +996,8 @@
           }
         }
       },
-      "requires": "ws_frozen_gully"
+      "requires": "ws_frozen_gully",
+      "recap": "Cold lights led men down onto the gully's ice, as they led Ragnfrid's husband. You put them out."
     },
     {
       "id": "ws_snow_imps",
@@ -1049,7 +1064,8 @@
         }
       },
       "group": true,
-      "requires": "ws_cold_lights"
+      "requires": "ws_cold_lights",
+      "recap": "With friends you cleared the snow imps and frost colts out of the gully: Raumarik things, in summer. The Blodfelag's windcallers pray to the north."
     },
     {
       "id": "ws_warhounds",
@@ -1099,7 +1115,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Hati's Hunt",
+      "recap": "The Blodfelag's warhounds tested Ragnfrid's fence every night. You killed them, and she had quiet nights for a while."
     },
     {
       "id": "ws_windcallers",
@@ -1150,7 +1168,8 @@
           }
         }
       },
-      "requires": "ws_warhounds"
+      "requires": "ws_warhounds",
+      "recap": "The Blodfelag's windcallers sang the north wind down onto the summer fields. You silenced them, and the wind dropped as they fell."
     },
     {
       "id": "ws_wolfwarriors",
@@ -1203,7 +1222,8 @@
         }
       },
       "group": true,
-      "requires": "ws_windcallers"
+      "requires": "ws_windcallers",
+      "recap": "With friends you broke the Blodfelag's wolfwarriors, the berserkers who wear the wolf and will lead when the Blodfelag march."
     },
     {
       "id": "ws_haxa",
@@ -1272,7 +1292,8 @@
         }
       },
       "group": true,
-      "requires": "ws_wolfwarriors"
+      "requires": "ws_wolfwarriors",
+      "recap": "With friends you broke the haxa, the Blodfelag's blood-witches, in their circle. The blood in their bowl had frozen into a wolf's head with its jaws open over the moon: Hati, Fenrir's son, who hunts the moon. When he catches it, the long winter comes."
     },
     {
       "id": "ws_blood_hall",
@@ -1338,14 +1359,15 @@
           }
         }
       },
-      "requires": "ws_henchmen"
+      "requires": "ws_henchmen",
+      "recap": "You scouted the Blodfelag's Blood-Hall in the west: a turf-roofed hall with a wolf's skull over the door, snow on its roof in summer, and dozens of thralls' chains in the yard. The Shieldwall will take it back for every one."
     },
     {
       "id": "ws_svartalf_hunters",
       "title": "The Southern Road",
       "level": 14,
       "giver": "eyvind",
-      "offer": "Svartalf hunters on the southern road. They used to trade - furs for iron, honest enough. Now they hunt travellers and say the dragon will pay them in gold.\n\nWill you [clear the road]?",
+      "offer": "The Shieldwall gave me a spear and a road to watch. More than an oathbreaker deserves.\n\nSvartalf hunters on the southern road. They used to trade - furs for iron, honest enough. Now they hunt travellers and say the dragon will pay them in gold.\n\nWill you [clear the road]?",
       "accept": "clear the road",
       "topics": {},
       "summary": "Svartalf hunters on West Svealand's southern road hunt travellers for the dragon's gold.",
@@ -1388,7 +1410,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Southern Road",
+      "recap": "Svartalf hunters on the southern road, honest fur traders once, began hunting travellers for a dragon's gold. You cleared them for Eyvind."
     },
     {
       "id": "ws_svartalf_chanters",
@@ -1455,7 +1479,8 @@
           }
         }
       },
-      "requires": "ws_svartalf_hunters"
+      "requires": "ws_svartalf_hunters",
+      "recap": "You broke the svartalf chanters who sang their hunters on, and found a drakulv pass stamped with a dragon's eye, good for the svartalf traders of Gotar. The dragon's road runs north from there."
     }
   ]
 }

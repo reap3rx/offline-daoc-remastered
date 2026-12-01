@@ -331,7 +331,8 @@
               "sq2_river_stone_ring",
               "sq2_reed_woven_sash"
             ]
-          }
+          },
+          "recap": "Wren Piper's little brother Pip went to the singing bridge where their father drowned, to hear Da sing again. You found him at the goblins' singing-pool: it was a goblin with reed whistles, using Da's voice. You told Wren the truth, and she'd rather hate a goblin than wonder."
         },
         "river": {
           "text": "Pip wants you to have this - it was Da's.",
@@ -347,7 +348,8 @@
               "sq2_reed_woven_sash",
               "sq2_fisherman_s_mantle"
             ]
-          }
+          },
+          "recap": "Wren Piper's little brother Pip went to the singing bridge where their father drowned, to hear Da sing again. You found him at the goblins' singing-pool: it was a goblin with reed whistles, using Da's voice. You told Wren it was only the river, and Pip says Da sang him a song before he slept."
         }
       }
     },
@@ -546,7 +548,8 @@
               "sq2_osric_s_scrip",
               "sq2_band_of_mercy"
             ]
-          }
+          },
+          "recap": "Brother Osric went north to preach to the filidh at their standing stone, and they made him their one willing heart. You broke their rite before it ended, and Osric came home to Sister Aldith and knelt and wouldn't get up."
         },
         "stayed": {
           "text": "Take this. He'd want you to have something of his.",
@@ -562,7 +565,8 @@
               "sq2_osric_s_scrip",
               "sq2_sacrificer_s_sickle_pin"
             ]
-          }
+          },
+          "recap": "Brother Osric went north to preach to the filidh at their standing stone, and they made him their one willing heart. You broke their rite before it ended, and Osric stayed with the frightened filidh who were left, not as a sacrifice but as a friar."
         }
       }
     },
@@ -628,7 +632,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Ants the size of cats came up from a hill south of Ludlow and stripped a field a night. You killed them and broke up the anthill, and saved half of Ludlow's winter in cabbages."
     },
     {
       "id": "bs_camlann_dead",
@@ -709,7 +714,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Bones of Badon",
+      "recap": "Ludlow buried twenty-nine men who came home from Camlann, and this month they began getting up. You laid them to rest and found a red cord with thirteen knots round every opened grave, like the cords the new brothers at Vetusta wear."
     },
     {
       "id": "bs_drowned_reach",
@@ -791,7 +798,8 @@
           }
         }
       },
-      "requires": "bs_camlann_dead"
+      "requires": "bs_camlann_dead",
+      "recap": "Drowned goblin fishermen were rising out of Huw the Ferryman's river. On the riverbed you found a black stone with a red key on it, ringed with big old bones in rotted mail - men's bones, carried there from somewhere else."
     },
     {
       "id": "bs_mother_of_marsh",
@@ -856,7 +864,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Slith broodlings were coming up into the road from the marsh south of Ludlow. You killed them and Slith, the mother of the marsh, to the old women's disappointment."
     },
     {
       "id": "bs_robbers_landing",
@@ -922,7 +931,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Bishop Pays",
+      "recap": "Robbers took the old landing west of Huw's ferry and robbed every boat, except some. In their lean-to you found why: 'Them as wears the red cord, let by. The Bishop pays.'"
     },
     {
       "id": "bs_highway",
@@ -1004,7 +1015,8 @@
           }
         }
       },
-      "requires": "bs_robbers_landing"
+      "requires": "bs_robbers_landing",
+      "recap": "Highwaymen in the cut on the Ludlow road were ambushing the Watch's couriers. You cleared them, but Sergeant Mabyn's report on the abbey was gone, and in its place lay a red cord with thirteen knots: the Bishop's calling card."
     },
     {
       "id": "bs_webs",
@@ -1070,7 +1082,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "A Watch messenger went missing in the spider forest north of the river. You cut him out of a cocoon, grey and half-starved but alive, with word of bones going south from the mine."
     },
     {
       "id": "bs_nain_raids",
@@ -1146,7 +1159,8 @@
               "sq2_frund_s_beard_clasp",
               "sq2_hearth_stone_belt"
             ]
-          }
+          },
+          "recap": "Nain dwarves out of the west hills were raiding Humberton's farms. You beat their war-leader Frund, who said red-hand men had burned their halls - the Crimson, driving the nain onto Albion. Sergeant Mabyn sent grain and an apology to the hills."
         },
         "line": {
           "text": "From the Pendragon's Watch.",
@@ -1161,7 +1175,8 @@
               "sq2_frund_s_beard_clasp",
               "sq2_hearth_stone_belt"
             ]
-          }
+          },
+          "recap": "Nain dwarves out of the west hills were raiding Humberton's farms. You beat their war-leader Frund, who said red-hand men had burned their halls - the Crimson, driving the nain onto Albion. Sergeant Mabyn kept the west road guarded."
         }
       }
     },
@@ -1246,7 +1261,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Red dwarf thieves in the east woods stole the clapper of Ludlow's church bell. You beat Agisthil at their camp and brought it back wrapped in a red cord, so Ludlow can ring for its dead again. Somebody doesn't want bells rung in these mountains."
     },
     {
       "id": "bs_goblins_north",
@@ -1314,7 +1330,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "What the Goblins Dug",
+      "recap": "The goblins of Tepok's Mine carried heavy sacks south to the river by night. You opened one: a big man's bones with a rusted torc, and a red dragon brooch - the badge Arthur's men wore at Mount Badon."
     },
     {
       "id": "bs_badon_cairn",
@@ -1405,7 +1423,8 @@
               "sq2_red_dragon_brooch",
               "sq2_grilk_s_toll_ring"
             ]
-          }
+          },
+          "recap": "The goblins had broken into a cairn of Arthur's dead from Mount Badon and were selling the bones. You beat Grilk, who led the diggers, and found a ledger in a human hand: for the Bishop, these remember how to fight. The bones went back to the cairn, with stones over the door."
         },
         "ludlow": {
           "text": "Ludlow rings its bell for Badon's dead.",
@@ -1421,7 +1440,8 @@
               "sq2_badon_torc",
               "sq2_grilk_s_toll_ring"
             ]
-          }
+          },
+          "recap": "The goblins had broken into a cairn of Arthur's dead from Mount Badon and were selling the bones. You beat Grilk, who led the diggers, and found a ledger in a human hand: for the Bishop, these remember how to fight. The bones went to Ludlow, and its bell rang for Badon's dead."
         }
       },
       "requires": "bs_goblins_north"
@@ -1492,7 +1512,8 @@
         }
       },
       "group": true,
-      "requires": "bs_badon_cairn"
+      "requires": "bs_badon_cairn",
+      "recap": "With friends you killed the Goblin Lord and the Great Gobzini, the conjurer who did the Bishop's bargaining for the bones of Badon. He went up in green smoke, and the trade was done."
     },
     {
       "id": "bs_summoner",
@@ -1542,7 +1563,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Salizern the summoner came to the field west of Humberton the week the new brothers came to Vetusta, and called things up out of the ground. You killed him; he wore a red cord too."
     },
     {
       "id": "bs_bishops_letters",
@@ -1581,7 +1603,7 @@
             "name": "a writing-desk in the cloister",
             "model": 1347
           },
-          "text": "Letters, in the fine crowned hand you know from Mithra's Tomb: 'Burhoff - Malgwyn is lost. Gather what Badon gives you. When the stones of Salisbury wake, march. M.'",
+          "text": "Letters in a fine hand, sealed with a crowned M: 'Burhoff - Malgwyn is lost. Gather what Badon gives you. When the stones of Salisbury wake, march. M.'",
           "give": {
             "name": "the Bishop's letters"
           },
@@ -1612,7 +1634,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Bells of Vetusta",
+      "recap": "Bishop Burhoff brought red-corded brothers into Vetusta Abbey and drove Prior Anselm out. You fought into the cloister and found letters on his desk, signed M: Morgana. Gather what Badon gives you; when the stones of Salisbury wake, march."
     },
     {
       "id": "bs_bells_of_vetusta",
@@ -1738,7 +1762,8 @@
         }
       },
       "group": true,
-      "requires": "bs_bishops_letters"
+      "requires": "bs_bishops_letters",
+      "recap": "With friends you cleared the abbey yard and kept Brother Teilo alive while he cut Vetusta's bound bell free. It rang a long peal across the mountains, and the true brothers came down out of the hills."
     },
     {
       "id": "bs_dark_bishop",
@@ -1826,7 +1851,8 @@
         }
       },
       "group": true,
-      "requires": "bs_bells_of_vetusta"
+      "requires": "bs_bells_of_vetusta",
+      "recap": "With friends you went down into the crypt and killed Dark Bishop Burhoff against his altar. He promised she would come through the gate in the lake, and his map marked the Giants' Dance on Salisbury Plain, Merlin's stones. Prior Anselm sent it to the Watch there."
     }
   ]
 }

@@ -255,7 +255,9 @@
             "choice": []
           }
         }
-      }
+      },
+      "chain": "The Road to Caille",
+      "recap": "You carried Herder-Chief Maelan's carded wool up the road from Brynach to Sarnat of Caille, where the valley's business gets done."
     },
     {
       "id": "bl_brogans_tools",
@@ -322,7 +324,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Coruscating Mine",
+      "recap": "The siog took the lurikeen miners' camp at the Coruscating Mine. You got Brogan's tools back from the ore carts, and found the stolen ore marked with somebody else's mark."
     },
     {
       "id": "bl_glamoured_miner",
@@ -389,7 +393,8 @@
           }
         }
       },
-      "requires": "bl_brogans_tools"
+      "requires": "bl_brogans_tools",
+      "recap": "Brogan's partner Cucugar was digging for the siog under a glamour. You subdued him at the mine mouth and the ring slid off his finger, and the ring wasn't siog-made."
     },
     {
       "id": "bl_ore_paid",
@@ -470,7 +475,8 @@
           }
         }
       },
-      "requires": "bl_glamoured_miner"
+      "requires": "bl_glamoured_miner",
+      "recap": "You beat the siog fence and read his ledger: twelve carts of ore, sold to the druid at the stones for wind-charms. At the Druid Circle you saw druids in black feather cloaks with an ore cart among the stones, and took the ledger to the Rangers at Druim Cain."
     },
     {
       "id": "bl_sloithi",
@@ -530,7 +536,8 @@
               "sq206_mine_mouth_bracer",
               "sq206_deep_seam_ring"
             ]
-          }
+          },
+          "recap": "You threw Sloithi the siog chief out of the miners' camp; he died with a wind-charm of yew in his fist. Brogan and the lurikeen picked up their tools and dug again."
         },
         "rest": {
           "text": "From the Coruscating Mine, closed with thanks.",
@@ -545,7 +552,8 @@
               "sq206_mine_mouth_bracer",
               "sq206_deep_seam_ring"
             ]
-          }
+          },
+          "recap": "You threw Sloithi the siog chief out of the miners' camp; he died with a wind-charm of yew in his fist. Brogan let the mine rest and took his lads off to dig in Lough Derg."
         }
       },
       "requires": "bl_ore_paid"
@@ -624,7 +632,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Wooing of Etain",
+      "recap": "Druid Ennis's sacred grove was browning in midsummer. You drove the moss sheeries off its roots and found the oak-heart gone from the oldest oak, with siog prints and black feathers round the hollow."
     },
     {
       "id": "oak_heart",
@@ -787,7 +797,8 @@
               "sq206_siog_thief_s_ring",
               "sq206_renegade_druid_torc"
             ]
-          }
+          },
+          "recap": "The siog had stolen the grove's golden oak-heart and sold it to the renegade druids at the stones. You fought through them and their archdruid, and found Ennis's own apprentice Aoibheann holding it; she had told them where it lay. Ennis forgave her, and she planted it with her own hands."
         },
         "turned_out": {
           "text": "Take this, from the grove.",
@@ -803,7 +814,8 @@
               "sq206_siog_thief_s_ring",
               "sq206_renegade_druid_torc"
             ]
-          }
+          },
+          "recap": "The siog had stolen the grove's golden oak-heart and sold it to the renegade druids at the stones. You fought through them and their archdruid, and found Ennis's own apprentice Aoibheann holding it; she had told them where it lay. By the old law, Ennis turned her out of the druids."
         }
       },
       "requires": "bl_dying_grove"
@@ -904,7 +916,8 @@
           }
         }
       },
-      "requires": "oak_heart"
+      "requires": "oak_heart",
+      "recap": "You guarded the replanting of the oak-heart in the sacred grove through the night against Riocard's thorn-hounds. When the singing ended a green flush ran up the oak's bark, and the grove breathed again."
     },
     {
       "id": "bl_ruadhs_letters",
@@ -973,7 +986,8 @@
           }
         }
       },
-      "requires": "bl_replanting"
+      "requires": "bl_replanting",
+      "recap": "At the Druid Circle you found Archdruid Ruadh's satchel, with letters in Riocard's hand: 'The Lady of the Wind will have her rival.' Sarnat of Caille knew the lady: Fuamnach, Midir's jealous first wife."
     },
     {
       "id": "veil",
@@ -1131,7 +1145,8 @@
               "sq206_veil_thread_bracelet",
               "sq206_wisp_light_cloak"
             ]
-          }
+          },
+          "recap": "Grandmother Muirenn's grandson Rian followed the veil wisps into the Otherworld at Samhain. You broke the orbs holding the veil open and beat its Keeper, and the boy tumbled out, still ten and full of their apples. Muirenn kept him, though he'll be seventeen by morning."
         },
         "veil": {
           "text": "Take this.",
@@ -1147,9 +1162,11 @@
               "sq206_veil_thread_bracelet",
               "sq206_wisp_light_cloak"
             ]
-          }
+          },
+          "recap": "Grandmother Muirenn's grandson Rian followed the veil wisps into the Otherworld at Samhain. You broke the orbs holding the veil open and beat its Keeper, and the boy tumbled out, still ten and full of their apples. Muirenn let him go back, and keeps a candle for him at Samhain."
         }
-      }
+      },
+      "chain": "Midir's Host"
     },
     {
       "id": "bl_host_searching",
@@ -1229,7 +1246,8 @@
           }
         }
       },
-      "requires": "veil"
+      "requires": "veil",
+      "recap": "Midir's host rode through Herder Tuathal's pasture, searching every byre. You drove off their horses, found a scarlet thread on the fence and heard the riders at their smokeless fire: the fly has come home."
     },
     {
       "id": "bl_midirs_rider",
@@ -1284,7 +1302,8 @@
           }
         }
       },
-      "requires": "bl_host_searching"
+      "requires": "bl_host_searching",
+      "recap": "You beat two riders of Bri Leith and took one of the hollow rings they carry messages in. Sarnat read it: 'Seek her where the scarlet fly rests. The wind is rising - Fuamnach is awake.'"
     },
     {
       "id": "bl_blademaster",
@@ -1335,7 +1354,8 @@
           }
         }
       },
-      "requires": "bl_midirs_rider"
+      "requires": "bl_midirs_rider",
+      "recap": "A mortal blademaster, carried off from a fair twenty years ago, still rode with Midir's host. You beat him on the pastures, and he lowered his sword and remembered: twenty years, and to him it had been a day."
     },
     {
       "id": "bl_aideens_dreams",
@@ -1410,7 +1430,8 @@
           }
         }
       },
-      "requires": "bl_ruadhs_letters"
+      "requires": "bl_ruadhs_letters",
+      "recap": "Nessa the Weaver's daughter Aideen dreamed every night of a golden hall under a hill and a yellow-haired man calling her by another name. In the holed stone on Moon Lake's shore you found a scarlet scale from a fly's wing, and Sarnat told you the truth: Aideen is Etain, born again."
     },
     {
       "id": "bl_scarlet_fly",
@@ -1473,7 +1494,8 @@
           }
         }
       },
-      "requires": "bl_aideens_dreams"
+      "requires": "bl_aideens_dreams",
+      "recap": "A scarlet fly the size of a sparrow sheltered every night on Moon Lake's menhir. You killed the wrath sprites and stood by the stone as a cold wind came down off the Heights hunting along the shore, and missed her."
     },
     {
       "id": "bl_fair_swap",
@@ -1556,7 +1578,8 @@
           }
         }
       },
-      "requires": "bl_scarlet_fly"
+      "requires": "bl_scarlet_fly",
+      "recap": "The mad changelings tried to swap Aideen for one of their own. You killed Lusmorebane, king of the Hollow, who cackled that the Lady of the Wind had paid for her, and found a doll made in Aideen's likeness, wearing her ribbon."
     },
     {
       "id": "bl_riocards_binding",
@@ -1647,7 +1670,8 @@
               "sq206_bresal_s_heir_torc",
               "sq206_circle_breaker_ring"
             ]
-          }
+          },
+          "recap": "Riocard, the renegade druid, had bound Aideen so Fuamnach's wind could find her wherever she ran. You killed him at the Druid Circle and brought Sarnat the ice-cold yew wand that held the binding. She broke it, and the air grew warmer."
         },
         "kept": {
           "text": "From the Muintir.",
@@ -1662,7 +1686,8 @@
               "sq206_bresal_s_heir_torc",
               "sq206_circle_breaker_ring"
             ]
-          }
+          },
+          "recap": "Riocard, the renegade druid, had bound Aideen so Fuamnach's wind could find her wherever she ran. You killed him at the Druid Circle and brought Sarnat the ice-cold yew wand that held the binding. She kept it wrapped in rowan, to know when Fuamnach comes."
         }
       },
       "requires": "bl_fair_swap"
@@ -1724,7 +1749,8 @@
               "sq206_hall_under_the_hill_ring",
               "sq206_weaver_s_daughter_belt"
             ]
-          }
+          },
+          "recap": "Aideen learned she was Etain, and you walked with her to the riders' camp, where Midir himself waited and looked at her as if she'd been gone a day. She chose to go under the hill at midsummer, and to come back at Samhain to see her mother."
         },
         "stay": {
           "text": "Take this. I made it for whoever helped me choose.",
@@ -1740,7 +1766,8 @@
               "sq206_hall_under_the_hill_ring",
               "sq206_weaver_s_daughter_belt"
             ]
-          }
+          },
+          "recap": "Aideen learned she was Etain, and you walked with her to the riders' camp, where Midir himself waited and looked at her as if she'd been gone a day. She chose to stay in Brynach and weave, and to think about the hall when she's old."
         }
       },
       "requires": "bl_riocards_binding"
@@ -1810,7 +1837,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Waylayers on the Road",
+      "recap": "Siog waylayers hit the carts on the Collory road from the rocks to the west. You cleared them and found where two rangers made their last stand with every arrow shot; the waylayers were paid in the same wind-charm coin as the stolen ore."
     },
     {
       "id": "bl_tower_horns",
@@ -1873,7 +1902,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Horns at Giolladhe's Tower",
+      "recap": "The Wild Hunt's horns sounded round Giolladhe's Tower every night. You thinned the rage wolves and faerie steeds that ran with them, and Watch-Sergeant Maudalin found a horn-sign cut into the tower: it had been marked."
     },
     {
       "id": "bl_mikka",
@@ -1926,7 +1957,8 @@
         }
       },
       "group": true,
-      "requires": "bl_tower_horns"
+      "requires": "bl_tower_horns",
+      "recap": "With friends you beat Mikka, champion of Midir's host, who had killed eleven rangers that year for sport. He fell laughing: the host is not the Rangers' enemy - the wind is. Look east."
     },
     {
       "id": "bl_road_east",
@@ -1985,7 +2017,8 @@
           }
         }
       },
-      "requires": "bl_mikka"
+      "requires": "bl_mikka",
+      "recap": "Ranger-Commander Fearghal wanted to know what it would take to open the Forest Gate into the Cursed Forest. You found Scout Fionnuala on the east border and cleared the black wraiths among the gate stones. It would take a war band."
     },
     {
       "id": "bl_heights_watch",
@@ -2053,7 +2086,8 @@
           }
         }
       },
-      "requires": "bl_aideens_dreams"
+      "requires": "bl_aideens_dreams",
+      "recap": "Fuamnach's wind came off the Empyrean Heights, and Keeper Rasa hadn't come down in a month. On the guardian stones you found frost in midsummer and a long cruel F carved by the wind, and the wind blew out of the Cursed Forest, where the Queen has taken Fuamnach in."
     },
     {
       "id": "bl_keepers_hut",
@@ -2116,7 +2150,8 @@
           }
         }
       },
-      "requires": "bl_heights_watch"
+      "requires": "bl_heights_watch",
+      "recap": "With friends you climbed to Keeper Rasa's hut on the Heights and killed the empyrean keepers circling it. Rasa had sung at her barred door for a month to keep out her own empyreans."
     },
     {
       "id": "bl_hru",
@@ -2167,7 +2202,8 @@
           }
         }
       },
-      "requires": "bl_keepers_hut"
+      "requires": "bl_keepers_hut",
+      "recap": "You broke Fuamnach's hold on Guardian Hru, the gentlest of Rasa's guardians, at the guardian stones. As he fell the wind went out of him, and up on the Heights Rasa sang him home."
     },
     {
       "id": "bl_niy",
@@ -2220,7 +2256,8 @@
         }
       },
       "group": true,
-      "requires": "bl_hru"
+      "requires": "bl_hru",
+      "recap": "With friends you broke Niy the Overseer on the eastern ridge, which looks into the Cursed Forest. With Niy free, Fuamnach stood alone at the Eye of the Wind."
     },
     {
       "id": "bl_fuamnach",
@@ -2294,7 +2331,8 @@
               "sq206_jealous_wife_s_ring",
               "sq206_stilled_wind_bracer"
             ]
-          }
+          },
+          "recap": "With friends you climbed to the Eye of the Wind and beat Fuamnach, Midir's jealous first wife, and every wind in the valley fell still. Keeper Rasa scattered her, and she'll be a thousand years gathering herself again."
         },
         "bind": {
           "text": "Take these. From the Heights, the Muintir, and a girl in Brynach who'll never know your name.",
@@ -2311,7 +2349,8 @@
               "sq206_jealous_wife_s_ring",
               "sq206_stilled_wind_bracer"
             ]
-          }
+          },
+          "recap": "With friends you climbed to the Eye of the Wind and beat Fuamnach, Midir's jealous first wife, and every wind in the valley fell still. Keeper Rasa bound her on the Heights and sits with her, in case the Queen comes looking."
         }
       },
       "group": true,

@@ -63,7 +63,7 @@
       "id": "teilo",
       "zone": 7,
       "realm": 1,
-      "name": "Brother Teilo",
+      "name": "Brother Deiniol",
       "model": 9,
       "level": 44,
       "pos": [
@@ -157,7 +157,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Afanc's Shore",
+      "recap": "Diamondback toads big as ponies had come up out of the shallows onto Llyn Barfog's north shore since Morgana came. You cleared the road and saw the north shore for yourself."
     },
     {
       "id": "lb_hatchlings",
@@ -225,7 +227,8 @@
           }
         }
       },
-      "requires": "lb_toads"
+      "requires": "lb_toads",
+      "recap": "Arthur dragged the Afanc out of this lake long ago, yet afanc hatchlings were breeding on the north shore. You killed them and found Carn March Arthur, the hoof-stone, chiselled with a message: what the King took out, the Queen puts back. Morgana is raising the Afanc."
     },
     {
       "id": "lb_gatekeeper",
@@ -314,7 +317,8 @@
         }
       },
       "group": true,
-      "requires": "lb_hatchlings"
+      "requires": "lb_hatchlings",
+      "recap": "With friends you broke the Crimson gatekeeper who chained wards over every stone Arthur touched on the Afanc's shore. The red chains went slack, and the Host has a shore to stand on."
     },
     {
       "id": "hounds",
@@ -481,7 +485,8 @@
               "sq7_cwn_annwn_collar",
               "sq7_harper_s_cord"
             ]
-          }
+          },
+          "recap": "Iolo heard the hounds of Annwn, the death omen, and went to hunt them rather than wait to die. You followed, beat the huntsman and found Iolo with his horn. He blew it and the hunt ran the other way, and the doom went somewhere he won't tell Nest."
         },
         "broken": {
           "text": "For bringing him home.",
@@ -497,9 +502,11 @@
               "sq7_cwn_annwn_collar",
               "sq7_harper_s_cord"
             ]
-          }
+          },
+          "recap": "Iolo heard the hounds of Annwn, the death omen, and went to hunt them rather than wait to die. You followed, beat the huntsman and found Iolo with his horn. He broke it rather than pass the doom to you, and chose a year with Nest."
         }
-      }
+      },
+      "chain": "The Hounds of Annwn"
     },
     {
       "id": "lb_huntsman",
@@ -552,7 +559,8 @@
         }
       },
       "group": true,
-      "requires": "hounds"
+      "requires": "hounds",
+      "recap": "With friends you brought down the Huntsman of Annwn, Morgana's own master of the hunt, on the western shore. No horn sounds at night now, and Gwion the Harper is writing the song."
     },
     {
       "id": "lb_cattle",
@@ -618,7 +626,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Lady's Cattle",
+      "recap": "The bwgan of the north-west hills drove off the Lady of the Lake's white cattle to feed Morgana's hounds. You drove off their hunters and found the pens empty, with big tracks going north into the hills beside the cattle's."
     },
     {
       "id": "lb_cythraul",
@@ -668,7 +678,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Cythraul, demons of Annwn, came up through Morgana's gate to walk the bwgan hills. You sent them back, and the Lady of the Lake felt every one go."
     },
     {
       "id": "lb_hill_king",
@@ -729,7 +740,8 @@
               "sq7_hill_king_s_crown_shard",
               "sq7_lake_herder_s_mantle"
             ]
-          }
+          },
+          "recap": "With friends you brought down the King of the Barfog Hills, a great beast Morgana bought with the Lady's own cattle, and found her last white cow alive. Lunete called her home under the water; on still nights you can hear her bell."
         },
         "farm": {
           "text": "From the Maidens of the Lake.",
@@ -745,7 +757,8 @@
               "sq7_hill_king_s_crown_shard",
               "sq7_white_cow_s_bell_collar"
             ]
-          }
+          },
+          "recap": "With friends you brought down the King of the Barfog Hills, a great beast Morgana bought with the Lady's own cattle, and found her last white cow alive. She went to the valley's farmers, and the valley has its cattle again."
         }
       },
       "group": true,
@@ -759,7 +772,7 @@
       "offer": "I'm the last brother of the abbey in the north - the last living one. Thirty years ago our abbot made a pact with the ghosts of an old legion: they would guard our house from raiders. They did. They guarded it from everything.\n\nThis winter my brothers died one by one, and rose again, and went back to their prayers. I ran. I am not proud of it. Will you [go to the abbey]? The abbot's psalter holds the pact. Perhaps it holds a way out.",
       "accept": "go to the abbey",
       "topics": {},
-      "summary": "Brother Teilo's abbey made a pact with the ghosts of a Roman legion, and now his dead brothers walk.",
+      "summary": "Brother Deiniol's abbey made a pact with the ghosts of a Roman legion, and now his dead brothers walk.",
       "steps": [
         {
           "type": "reach",
@@ -806,7 +819,7 @@
             "name": "a chained psalter on a lectern",
             "model": 1347
           },
-          "text": "The pact is written in the margin of the psalm for the dead: 'Guard this house until the last brother leaves it.' And Teilo left.",
+          "text": "The pact is written in the margin of the psalm for the dead: 'Guard this house until the last brother leaves it.' And Deiniol left.",
           "give": {
             "name": "the abbot's psalter"
           },
@@ -875,7 +888,7 @@
           "type": "choice",
           "npc": "elfodd",
           "goal": "Choose with the abbot",
-          "say": "Now I can read it - the last psalm, and every brother here goes to his rest, myself among them. The abbey will stand empty, and the raiders will come, and the valley will have no one to shelter it.\n\nOr we [keep watch], the dead brothers and I, without the legion - and the valley keeps its shelter. Teilo would have to live with that. Tell me: do I [read the psalm]?",
+          "say": "Now I can read it - the last psalm, and every brother here goes to his rest, myself among them. The abbey will stand empty, and the raiders will come, and the valley will have no one to shelter it.\n\nOr we [keep watch], the dead brothers and I, without the legion - and the valley keeps its shelter. Deiniol would have to live with that. Tell me: do I [read the psalm]?",
           "options": [
             {
               "keyword": "read the psalm",
@@ -884,7 +897,7 @@
             },
             {
               "keyword": "keep watch",
-              "say": "Then we watch. Tell Teilo we are not angry. Tell him to visit, if he can bear it.",
+              "say": "Then we watch. Tell Deiniol we are not angry. Tell him to visit, if he can bear it.",
               "next": "s8"
             }
           ],
@@ -893,7 +906,7 @@
         {
           "type": "talk",
           "npc": "teilo",
-          "goal": "Return to Brother Teilo",
+          "goal": "Return to Brother Deiniol",
           "say": "I heard them. All the way down here. Singing - all of them, the old psalm. And then the bell stopped.\n\nI'll go back in the spring and sweep the chapel. Somebody should.",
           "ending": "rest",
           "id": "s7"
@@ -901,7 +914,7 @@
         {
           "type": "talk",
           "npc": "teilo",
-          "goal": "Return to Brother Teilo",
+          "goal": "Return to Brother Deiniol",
           "say": "They're keeping watch. Still. Without the legion.\n\nI'll visit. I'll bring bread they can't eat and news they can't use. I suppose that's what brothers are for.",
           "ending": "watch",
           "id": "s8"
@@ -922,7 +935,8 @@
               "sq7_evocatus_ring",
               "sq7_copyist_s_bracer"
             ]
-          }
+          },
+          "recap": "Brother Deiniol's abbot made a pact with a Roman legion's ghosts to guard the abbey until its last brother left - and Deiniol left. You freed his dead brothers, beat Decimus, keeper of the pact, and the abbot read the last psalm. Deiniol heard them all singing, and then rest."
         },
         "watch": {
           "text": "Take this, from the abbey.",
@@ -938,9 +952,11 @@
               "sq7_vigil_cloak",
               "sq7_evocatus_ring"
             ]
-          }
+          },
+          "recap": "Brother Deiniol's abbot made a pact with a Roman legion's ghosts to guard the abbey until its last brother left - and Deiniol left. You freed his dead brothers and beat Decimus, keeper of the pact, but the dead brothers chose to keep watch over the valley without the legion."
         }
-      }
+      },
+      "chain": "The Last Psalm"
     },
     {
       "id": "lb_legion",
@@ -961,7 +977,7 @@
             135.0
           ],
           "radius": 50,
-          "goal": "Relieve the legionaries of the pact about 720 m north-east of Brother Teilo",
+          "goal": "Relieve the legionaries of the pact about 720 m north-east of Brother Deiniol",
           "target": "legionary of the pact",
           "count": 5,
           "id": "s1"
@@ -969,7 +985,7 @@
         {
           "type": "talk",
           "npc": "teilo",
-          "goal": "Tell Brother Teilo",
+          "goal": "Tell Brother Deiniol",
           "say": "Relieved. That's the word Decimus used, isn't it? I hope it's the word they all use.",
           "ending": "default",
           "id": "s2"
@@ -977,7 +993,7 @@
       ],
       "endings": {
         "default": {
-          "text": "From Brother Teilo.",
+          "text": "From Brother Deiniol.",
           "tragic": false,
           "rewards": {
             "xp_pct": 65,
@@ -991,7 +1007,8 @@
           }
         }
       },
-      "requires": "psalter"
+      "requires": "psalter",
+      "recap": "The legion's dead didn't all go with Decimus; some still marched round the abbey and stopped travellers on the north road. You relieved them."
     },
     {
       "id": "lb_letters",
@@ -1060,7 +1077,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Still Night",
+      "recap": "You took a Crimson letter in Morgana's own hand: the Gate of Annwn opens on the night the lake is still. The Lady of the Lake keeps it moving every night."
     },
     {
       "id": "lb_fay_knights",
@@ -1113,7 +1132,8 @@
         }
       },
       "group": true,
-      "requires": "lb_letters"
+      "requires": "lb_letters",
+      "recap": "With friends you cut down Morgana's fay knights in green steel, her kin from the Ellyll wood who guard the Gate from the west. Stripped of glamour, they bleed like anyone."
     },
     {
       "id": "lb_branwen",
@@ -1166,7 +1186,8 @@
         }
       },
       "group": true,
-      "requires": "lb_fay_knights"
+      "requires": "lb_fay_knights",
+      "recap": "With friends you defeated Gate-Captain Branwen, once a knight of the Lake, who held the south shore before the Gate of Annwn for Morgana. Sir Bors said she was a better knight than him, once."
     },
     {
       "id": "lb_lady",
@@ -1226,7 +1247,8 @@
               "sq7_lady_s_promise",
               "sq7_old_ways_torc"
             ]
-          }
+          },
+          "recap": "Llyn Barfog went still at noon. On the south shore the Lady of the Lake stood on the water, and through Lunete she asked what you would serve. You chose the sword, and she named you a knight of the Lake. Sir Percival waits for your word to march."
         },
         "ways": {
           "text": "From the Lady of the Lake. Sir Percival waits at the merchants: give him the word when you're ready to march.",
@@ -1242,7 +1264,8 @@
               "sq7_lady_s_promise",
               "sq7_sword_oath_ring"
             ]
-          }
+          },
+          "recap": "Llyn Barfog went still at noon. On the south shore the Lady of the Lake stood on the water, and through Lunete she asked what you would serve. You chose the old ways, and she named you her maidens' friend. Sir Percival waits for your word to march."
         }
       },
       "requires": "lb_branwen"

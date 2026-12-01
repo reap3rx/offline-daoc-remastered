@@ -108,6 +108,20 @@
       ],
       "guild": "the Forge of Khizil",
       "idle": "Every fire in Muspelheim is a dverge's business. Lately someone's selling ours."
+    },
+    {
+      "id": "mu_thrand",
+      "zone": 104,
+      "realm": 2,
+      "name": "Skald Thrand",
+      "model": 213,
+      "level": 30,
+      "pos": [
+        1266,
+        152,
+        147.6
+      ],
+      "idle": "Every battlefield has a song. This one's lost its words."
     }
   ],
   "quests": [
@@ -302,7 +316,8 @@
               "sq104_forgemaster_s_bracer",
               "sq104_lodestone_ring"
             ]
-          }
+          },
+          "recap": "Dagny's father Dagnar went into Muspelheim to map it and never came out. You found his burnt chest by the giants' bridge, followed his journal to the dverge mines and beat Forgemaster Ulvrik, who kept him in the furnace-hall. Dagnar came home grey and nearly blind, and sent his maps to the jarls, with his bill."
         },
         "burned": {
           "text": "Take something. You gave me my father.",
@@ -318,7 +333,8 @@
               "sq104_battered_chest_belt",
               "sq104_lodestone_ring"
             ]
-          }
+          },
+          "recap": "Dagny's father Dagnar went into Muspelheim to map it and never came out. You found his burnt chest by the giants' bridge, followed his journal to the dverge mines and beat Forgemaster Ulvrik, who kept him in the furnace-hall. Dagnar came home grey and nearly blind, and burned three years of maps so no army would march on the fire giants."
         }
       }
     },
@@ -533,7 +549,8 @@
               "sq104_fire_giant_thane_belt",
               "sq104_cinder_silk_cloak"
             ]
-          }
+          },
+          "recap": "Fire giants took Sven Ashbeard's patrol, and the skald Ragnvald alive. With friends you freed Ragnvald from the thane's camp, and learned that he sold them, and had already made the lay of their last stand. You told Sven the truth, and Ragnvald was outlawed."
         },
         "song": {
           "text": "Take something from the giants' hoard.",
@@ -549,7 +566,8 @@
               "sq104_fire_giant_thane_belt",
               "sq104_cinder_silk_cloak"
             ]
-          }
+          },
+          "recap": "Fire giants took Sven Ashbeard's patrol, and the skald Ragnvald alive. With friends you freed Ragnvald from the thane's camp, and learned that he sold them, and had already made the lay of their last stand. You let the song stand; Ashbeard's Eight are heroes forever, and Ragnvald sings it every night, knowing."
         }
       },
       "group": true
@@ -602,7 +620,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Hatchery",
+      "recap": "Noxious hounds with sulphur on their breath, unafraid of fire, came up to Brika's camp every night. You drove them off."
     },
     {
       "id": "mu_vents",
@@ -667,7 +687,8 @@
           }
         }
       },
-      "requires": "mu_hounds"
+      "requires": "mu_hounds",
+      "recap": "Vapor wraiths stirred Muspelheim's fires at the vents and black smoke drifted down over the Vale. You cleared them and the firecats; the black smoke comes from the hills to the west."
     },
     {
       "id": "mu_ashmongers",
@@ -717,7 +738,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Ash Road",
+      "recap": "Ashmongers began attacking every caravan on the ash road from the dverge hold. You cleared the road; the ash-folk are restless because the fires moved, and fires don't move."
     },
     {
       "id": "mu_soot",
@@ -782,7 +805,8 @@
           }
         }
       },
-      "requires": "mu_ashmongers"
+      "requires": "mu_ashmongers",
+      "recap": "The soot harvesters and flame throwers of the ash fields, old trading partners, began throwing fire at the dverge carts. You quieted them, and one carried the Forge of Khizil's own fire-salt."
     },
     {
       "id": "mu_ants",
@@ -846,7 +870,9 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Fire ants dug into the dverge sulphur pits and bit through iron boots. You cleared the pits.",
+      "chain": "The Fire-Sellers"
     },
     {
       "id": "mu_sparkers",
@@ -913,7 +939,8 @@
           }
         }
       },
-      "requires": "mu_ants"
+      "requires": "mu_ants",
+      "recap": "Dverge who left the forge called themselves the fire-sellers and sold its fire-salt. You broke their camp and found the tally: forty sacks, to the brood-priests, for the Mother's eggs."
     },
     {
       "id": "mu_igniters",
@@ -980,13 +1007,14 @@
         }
       },
       "group": true,
-      "requires": "mu_sparkers"
+      "requires": "mu_sparkers",
+      "recap": "With friends you brought down the dverge igniters and cracklers who led the fire-sellers. The forge won't sell another grain, though forty sacks are already gone."
     },
     {
       "id": "mu_sentries",
       "title": "The Burnt Sentries",
       "level": 22,
-      "giver": "ragnvald",
+      "giver": "mu_thrand",
       "offer": "The middle of Muspelheim was a battlefield once - the dead still stand their watch there, burnt black. They've begun marching.\n\nWill you [put them down]?",
       "accept": "put them down",
       "topics": {},
@@ -1001,15 +1029,15 @@
             74.5
           ],
           "radius": 50,
-          "goal": "Put down the burnt skeletal sentries about 710 m north-west of Ragnvald the Skald",
+          "goal": "Put down the burnt skeletal sentries about 790 m south-west of Skald Thrand",
           "target": "burnt skeletal sentry",
           "count": 5,
           "id": "s1"
         },
         {
           "type": "talk",
-          "npc": "ragnvald",
-          "goal": "Tell Ragnvald the Skald",
+          "npc": "mu_thrand",
+          "goal": "Tell Skald Thrand",
           "say": "Marching. The dead of an old war don't march without a reason.",
           "ending": "default",
           "id": "s2"
@@ -1030,13 +1058,15 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Old War",
+      "recap": "The burnt dead of Muspelheim's old battlefield began marching. You put them down for Skald Thrand."
     },
     {
       "id": "mu_old_war",
       "title": "The Old War",
       "level": 25,
-      "giver": "ragnvald",
+      "giver": "mu_thrand",
       "offer": "I'm a skald. I want the song of the old war - who these dead were, and who burned them. The charred warriors hold the middle of the field.\n\nWill you [find out]?",
       "accept": "find out",
       "topics": {},
@@ -1051,7 +1081,7 @@
             125.4
           ],
           "radius": 50,
-          "goal": "Fight through the charred skeletal warriors about 680 m north-west of Ragnvald the Skald",
+          "goal": "Fight through the charred skeletal warriors about 680 m south-west of Skald Thrand",
           "target": "charred skeletal warrior",
           "count": 4,
           "id": "s1"
@@ -1074,8 +1104,8 @@
         },
         {
           "type": "talk",
-          "npc": "ragnvald",
-          "goal": "Tell Ragnvald",
+          "npc": "mu_thrand",
+          "goal": "Tell Skald Thrand",
           "say": "The Wyrm-Mother. Gjalpinulva. They fought her brood here, long ago, and she went to sleep under Malmohus after. The dead march because the brood is back.\n\nThat's the song. I'd rather it ended differently this time.",
           "ending": "default",
           "id": "s3"
@@ -1097,7 +1127,8 @@
           }
         }
       },
-      "requires": "mu_sentries"
+      "requires": "mu_sentries",
+      "recap": "You fought through the charred warriors holding the middle of the old battlefield. Every shield bore a dragon struck through with a spear: they fought the Wyrm-Mother's brood here long ago, and Gjalpinulva went to sleep."
     },
     {
       "id": "mu_wyrms",
@@ -1148,7 +1179,8 @@
           }
         }
       },
-      "requires": "mu_vents"
+      "requires": "mu_vents",
+      "recap": "Young fire wyrms swarmed the northern hills, all of a single brood. You thinned them: somebody is keeping a dragon's nursery."
     },
     {
       "id": "mu_cinder_drakes",
@@ -1200,7 +1232,8 @@
         }
       },
       "group": true,
-      "requires": "mu_wyrms"
+      "requires": "mu_wyrms",
+      "recap": "With friends you broke the nest of the cinder drakes, the brood's elders, who guard the hatchery's eastern flank."
     },
     {
       "id": "mu_hatchery",
@@ -1283,7 +1316,8 @@
         }
       },
       "group": true,
-      "requires": "mu_cinder_drakes"
+      "requires": "mu_cinder_drakes",
+      "recap": "With friends you killed the drakulv brood-keepers and brood-priests and searched the warming-pits: a dozen eggs in the lava, and the priests' rite - when the Hierophant speaks the whole name, they hatch. The volva in Myrkwood has the other half."
     }
   ]
 }

@@ -283,7 +283,8 @@
               "sq101_broken_collar_bracer",
               "sq101_freedman_s_cloak"
             ]
-          }
+          },
+          "recap": "Gunnhild bought her own freedom with eleven years of pennies and had nearly saved her brother Ketil's thrall-price when he ran. You broke the runaway thralls' camp and found him, and he went back to Orm's yard and held out his arm for the brand, so his sister could buy him."
         },
         "north": {
           "text": "Take some of them.",
@@ -299,7 +300,8 @@
               "sq101_broken_collar_bracer",
               "sq101_runaway_s_ring"
             ]
-          }
+          },
+          "recap": "Gunnhild bought her own freedom with eleven years of pennies and had nearly saved her brother Ketil's thrall-price when he ran. You broke the runaway thralls' camp and found him, and he ran north, free, so his sister could keep her pennies and buy a farm."
         }
       }
     },
@@ -476,7 +478,8 @@
               "sq101_cradle_quilt_cloak",
               "sq101_nisse_s_red_cap"
             ]
-          }
+          },
+          "recap": "The farm's tomte, forgotten at Yule, stole Ragna's baby Ulf from his cradle and took him to their king on the south shore. You fought through the pillagers and beat the tomte king, and Granny Tomte gave Ulf back for a promise of porridge every Yule, with butter."
         },
         "forced": {
           "text": "Take this.",
@@ -492,7 +495,8 @@
               "sq101_barn_beam_bracer",
               "sq101_nisse_s_red_cap"
             ]
-          }
+          },
+          "recap": "The farm's tomte, forgotten at Yule, stole Ragna's baby Ulf from his cradle and took him to their king on the south shore. You fought through the pillagers and beat the tomte king, and took Ulf home with no promises. That night Ragna's barn burned."
         }
       }
     },
@@ -544,7 +548,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Rock crabs big as shields took over Audliten's fishing shallows and pinched the nets to rags. You cleared them."
     },
     {
       "id": "es_ants",
@@ -594,7 +599,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Army Ants",
+      "recap": "Army ants marched out of the south fields by Dvalin and ate farms bare in a night. You broke their march."
     },
     {
       "id": "es_ant_mound",
@@ -645,7 +652,8 @@
           }
         }
       },
-      "requires": "es_ants"
+      "requires": "es_ants",
+      "recap": "You killed the soldier ants guarding the army ants' mound south of Dvalin, and the workers scattered."
     },
     {
       "id": "es_dirges",
@@ -695,7 +703,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Sealed Barrow",
+      "recap": "The nordic dirges, singing ghosts that make listeners lie down for good, walked the old northern roads in growing numbers. You quieted them; the farmers say the song is always the same now, a winter song."
     },
     {
       "id": "es_ghouls",
@@ -746,7 +756,8 @@
           }
         }
       },
-      "requires": "es_dirges"
+      "requires": "es_dirges",
+      "recap": "Wayward ghouls were digging into the old dwarf barrow on the northern road, and ghouls don't dig. You stopped them; something in the barrow was calling them."
     },
     {
       "id": "es_dwarf_barrow",
@@ -815,7 +826,8 @@
         }
       },
       "group": true,
-      "requires": "es_ghouls"
+      "requires": "es_ghouls",
+      "recap": "With friends you went into the open dwarf barrow and put down its walking dead. Its runestone said the cold came out of the west in the year of the grey wolf, and the dwarves sealed themselves in against it. The last time, it was Fimbulwinter."
     },
     {
       "id": "es_tomte_raiders",
@@ -865,7 +877,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Tomte Raiders",
+      "recap": "Gangs of tomte pillagers came down from the south hills to raid East Svealand's farms. You drove them off; they were frightened, running from something and robbing as they ran."
     },
     {
       "id": "es_tomte_aggressors",
@@ -916,7 +930,8 @@
           }
         }
       },
-      "requires": "es_tomte_raiders"
+      "requires": "es_tomte_raiders",
+      "recap": "You broke the tomte aggressors who led the raids from their camp in the eastern hills. One carried a silver scale - not a fish's, something bigger, from the south."
     },
     {
       "id": "es_sveawolves",
@@ -966,7 +981,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Fenrir's Children",
+      "recap": "Sveawolf mothers brought their packs right up to the sheepfolds in daylight, unafraid of men. You taught them fear."
     },
     {
       "id": "es_lupines",
@@ -1017,7 +1034,8 @@
           }
         }
       },
-      "requires": "es_sveawolves"
+      "requires": "es_sveawolves",
+      "recap": "Lupines, half wolf and half something worse, came over the eastern hills and walked on two legs when they thought no one watched. You hunted them, and Old Ketilbjorn had seen men in wolf-skins running with them."
     },
     {
       "id": "es_grey_hames",
@@ -1068,7 +1086,8 @@
           }
         }
       },
-      "requires": "es_lupines"
+      "requires": "es_lupines",
+      "recap": "The men in wolf-skins were the Grey Hames, wildlings sworn by blood to the Fenris-wolf's children. You killed their scouts on the roads; they had already taken Ulfrstead."
     },
     {
       "id": "es_ulfrstead",
@@ -1135,7 +1154,8 @@
           }
         }
       },
-      "requires": "es_grey_hames"
+      "requires": "es_grey_hames",
+      "recap": "You scouted Ulfrstead from the ridge: wolves in the yard, Grey Hames on the walls, a wolf's whole skin nailed up as a banner and words burnt into the gate-post - the winter walks with them. The Steading-League will take it back before winter does."
     },
     {
       "id": "es_drakelings",
@@ -1185,7 +1205,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Brood-Keeper",
+      "recap": "Envy drakelings swarmed at the mouth of Nisse's Lair, dozens of them, and they came when somebody whistled. You thinned them out."
     },
     {
       "id": "es_silverscales",
@@ -1252,7 +1274,8 @@
           }
         }
       },
-      "requires": "es_drakelings"
+      "requires": "es_drakelings",
+      "recap": "You killed the silverscale drakelings guarding their nest by Nisse's Lair and found a man-made trough full of meat and a cloak-pin shaped like a dragon's eye, the same mark as the preacher's at Fort Veldon."
     },
     {
       "id": "es_wyrm_tongue",
@@ -1342,7 +1365,8 @@
         }
       },
       "group": true,
-      "requires": "es_silverscales"
+      "requires": "es_silverscales",
+      "recap": "With friends you beat Ottar Wyrm-Tongue, the drakulv missionary who fed the drakelings on his way north from Gotar, and he fell into his own trough. He carried a svartalf pass from the trading-post in Gotar."
     }
   ]
 }

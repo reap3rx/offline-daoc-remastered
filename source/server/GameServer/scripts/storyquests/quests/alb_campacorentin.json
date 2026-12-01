@@ -287,7 +287,8 @@
               "sq8_ring_of_the_faithful_page",
               "sq8_sealed_letter_sash"
             ]
-          }
+          },
+          "recap": "When Dame Elowen was a girl, the page Robin went to war with Sir Aldric and promised to come back with a letter. You found his ghost on the east road, faced Sir Aldric and gave Robin back his sword, and he gave you his letter: 'Wait for me.' Elowen went out to the gate to him, after sixty years."
         },
         "stayed": {
           "text": "Take something, for him.",
@@ -303,7 +304,8 @@
               "sq8_ring_of_the_faithful_page",
               "sq8_aldric_s_broken_spur"
             ]
-          }
+          },
+          "recap": "When Dame Elowen was a girl, the page Robin went to war with Sir Aldric and promised to come back with a letter. You found his ghost on the east road, faced Sir Aldric and gave Robin back his sword, and he gave you his letter: 'Wait for me.' Elowen let the boy go home, and keeps the letter under her pillow."
         }
       }
     },
@@ -479,7 +481,8 @@
               "sq8_heretic_s_satchel",
               "sq8_seeker_s_bracer"
             ]
-          }
+          },
+          "recap": "The hermit Esras was branded a heretic for saying the Lethantis Association bred the wood ogres. You found the Association's brands on the ogres, protected Esras from its seekers, and carried his thirty years of proof to his old student Ivo Penrose, for the Crown."
         },
         "burned": {
           "text": "For your discretion.",
@@ -495,7 +498,8 @@
               "sq8_ogre_hide_wrap",
               "sq8_seeker_s_bracer"
             ]
-          }
+          },
+          "recap": "The hermit Esras was branded a heretic for saying the Lethantis Association bred the wood ogres. You found the Association's brands on the ogres and protected Esras from its seekers. He burned his thirty years of proof so the ogres would not be hunted, and stays a madman."
         }
       }
     },
@@ -547,7 +551,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Poachers were snaring the king's forest where Uther hunted. You drove them off the north road for the Ulfwych Rangers."
     },
     {
       "id": "cf_whelps",
@@ -616,7 +621,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Merlin's Missing Page",
+      "recap": "Sylvan goblin whelps stole a Lethantis courier's satchel near Campacorentin Station. You found it chewed in their den, its scroll-case empty."
     },
     {
       "id": "cf_scroll",
@@ -701,7 +708,8 @@
           }
         }
       },
-      "requires": "cf_whelps"
+      "requires": "cf_whelps",
+      "recap": "The goblins had taken a page of Merlin's prophecies to their war camp. You broke the camp and brought it back: the white dragon, beaten under Vortigern's tower, fled into the south and sleeps. Archivist Tewdwr knew where - Dartmoor. Golestandt."
     },
     {
       "id": "cf_wisps",
@@ -751,7 +759,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Will o' wisps were luring travellers into the western swamps. You put them out; two woodcutters who followed them came back raving about a hermit in the bog."
     },
     {
       "id": "cf_ogre_road",
@@ -801,7 +810,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Bred Ogres",
+      "recap": "Wood ogre scourges came up from the south-west onto the Westwood road, further north than ever. You drove them off."
     },
     {
       "id": "cf_ogre_seers",
@@ -878,7 +889,8 @@
               "sq8_brand_scar_ring",
               "sq8_seer_bone_charm"
             ]
-          }
+          },
+          "recap": "You silenced the wood ogre seers who drove the others north, and found the Lethantis Association's seal burned into their harness: Esras the heretic was right. Ranger-Captain Gwion told every ranger, and Lethantis will have to answer."
         },
         "quiet": {
           "text": "From the Ulfwych Rangers.",
@@ -893,7 +905,8 @@
               "sq8_seer_bone_charm",
               "sq8_truth_teller_s_mantle"
             ]
-          }
+          },
+          "recap": "You silenced the wood ogre seers who drove the others north, and found the Lethantis Association's seal burned into their harness: Esras the heretic was right. Ranger-Captain Gwion kept it quiet and took it to Archivist Tewdwr privately."
         }
       },
       "requires": "cf_ogre_road"
@@ -1000,7 +1013,8 @@
         }
       },
       "group": true,
-      "requires": "cf_ogre_seers"
+      "requires": "cf_ogre_seers",
+      "recap": "With friends you broke the ogre berserkers and killed Gorrak the Bred-King, whose iron crown bore the number 1: the first of them. 'Made us. Left us.'"
     },
     {
       "id": "cf_spiders",
@@ -1064,7 +1078,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Bloated spiders and their mother Ciraron the Webweaver had webbed shut the road east of Caer Ulfwych. You killed them, and the rangers drank to you."
     },
     {
       "id": "cf_druid_barrow",
@@ -1132,7 +1147,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Merlin's Thorn",
+      "recap": "The druids who first kept Merlin's thorn walked from their barrow. You laid them to rest and read the ogham: Nimue of the Lake sealed the Old Man in the thorn; let none wake him who would use him."
     },
     {
       "id": "cf_waking_wood",
@@ -1198,7 +1215,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "The oak men and fellwoods were marching south toward the deep wood. You cut them down and faced the Elder Fellwood, which rooted itself and told you the Old Man's sleep is troubled: the trees go to guard him."
     },
     {
       "id": "cf_pixie_queen",
@@ -1266,7 +1284,8 @@
         }
       },
       "group": true,
-      "requires": "cf_druid_barrow"
+      "requires": "cf_druid_barrow",
+      "recap": "With friends you caught the pixies stealing the Thornwardens' charms from the thorn, and faced their Queen. In her thistledown lay a red-wax seal, a key under a crown: Morgana has been loosening Merlin's sleep one charm at a time."
     },
     {
       "id": "cf_green_witch",
@@ -1332,7 +1351,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "The Green Witch of the eastern deep wood had visitors in red robes. In her hut you found Morgana's letter: her Green Knight rides to the Caer to test their courage, and while all eyes are on him, Accolon of Gaul goes to the thorn."
     },
     {
       "id": "cf_blood_roots",
@@ -1413,7 +1433,8 @@
           }
         }
       },
-      "requires": "cf_pixie_queen"
+      "requires": "cf_pixie_queen",
+      "recap": "Crimson sacrificers were bleeding things over the roots that run to Merlin's thorn. You killed the druids and filidh at the altar; the roots will heal, but Morgana will try the front door next."
     },
     {
       "id": "cf_druids_way",
@@ -1497,7 +1518,8 @@
         }
       },
       "group": true,
-      "requires": "cf_blood_roots"
+      "requires": "cf_blood_roots",
+      "recap": "With friends you fought through the Druids of the Fogou and faced their archdruid Elithralia, once a Thornwarden, who had opened the old way under the roots. In the passage to the thorn were fresh armoured boot-prints: Accolon was already inside the wood."
     },
     {
       "id": "cf_merlins_thorn",
@@ -1654,7 +1676,8 @@
               "sq8_accolon_s_broken_scabbard_ring",
               "sq8_prophet_s_star_torc"
             ]
-          }
+          },
+          "recap": "With friends you kept Thornwarden Elaine alive at Merlin's thorn while she sang his sleep shut, and held off Accolon of Gaul when he stepped out of the trees. Merlin talked in his sleep of two dragons and a gate in the lake, and the Thornwardens kept their oath and let him sleep."
         },
         "asked": {
           "text": "From the thorn itself.",
@@ -1671,7 +1694,8 @@
               "sq8_accolon_s_broken_scabbard_ring",
               "sq8_thornwarden_s_mantle"
             ]
-          }
+          },
+          "recap": "With friends you kept Thornwarden Elaine alive at Merlin's thorn while she sang his sleep shut, and held off Accolon of Gaul when he stepped out of the trees. You asked the sleeping Merlin one question: the white dragon cannot be killed by steel alone - seek the Afanc's lake and the giants' quarry."
         }
       },
       "group": true,

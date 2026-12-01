@@ -91,6 +91,21 @@
       ],
       "guild": "the Seithkona Circle",
       "idle": "Saga sent me north from the Circle to watch the moon from closer. It's closer than I'd like."
+    },
+    {
+      "id": "rk_gudrun",
+      "zone": 108,
+      "realm": 2,
+      "name": "Trapper Gudrun",
+      "model": 168,
+      "level": 46,
+      "pos": [
+        1106,
+        906,
+        112.0
+      ],
+      "guild": "Trapper's Camp",
+      "idle": "Forty winters trapping, and I've never seen a bear that doesn't sleep."
     }
   ],
   "quests": [
@@ -273,7 +288,8 @@
               "sq108_trapper_s_snow_cloak",
               "sq108_bloodnail_s_belt"
             ]
-          }
+          },
+          "recap": "Sigrid, a Red Dagger assassin who wanted out, came half-dead to Einar the Trapper's fire with Hagall's bounty hunters behind her. You killed them and held the camp when the Red Daggers came. Hagall would never stop, so Sigrid went back to face him alone; if she isn't back by spring, Einar burns her things."
         },
         "gone": {
           "text": "Take this.",
@@ -289,7 +305,8 @@
               "sq108_trapper_s_snow_cloak",
               "sq108_bloodnail_s_belt"
             ]
-          }
+          },
+          "recap": "Sigrid, a Red Dagger assassin who wanted out, came half-dead to Einar the Trapper's fire with Hagall's bounty hunters behind her. You killed them and held the camp when the Red Daggers came. Sigrid disappeared south, to a fishing village, to learn to mend nets."
         }
       }
     },
@@ -473,7 +490,8 @@
               "sq108_breeder_s_saddle_belt",
               "sq108_eight_hoof_ring"
             ]
-          }
+          },
+          "recap": "With friends you protected a foal of Sleipnir's line on the western plain from the fenrir, who hunted it for its blood in a black iron bowl. The foal took to you, and Hroald Horse-Breeder tamed him gently; he'll be the finest horse in Midgard."
         },
         "free": {
           "text": "Take something.",
@@ -490,7 +508,8 @@
               "sq108_breeder_s_saddle_belt",
               "sq108_eight_hoof_ring"
             ]
-          }
+          },
+          "recap": "With friends you protected a foal of Sleipnir's line on the western plain from the fenrir, who hunted it for its blood in a black iron bowl. The foal took to you, and Hroald Horse-Breeder let him run free with the herd."
         }
       },
       "group": true
@@ -543,7 +562,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Hati's Howe",
+      "recap": "The icestriders of the north-east fells began hunting in packs, with Hati's soldiers walking behind them like herdsmen. You thinned them; the fells are the King's March's first post."
     },
     {
       "id": "rk_frostweavers",
@@ -608,7 +629,8 @@
           }
         }
       },
-      "requires": "rk_chillers"
+      "requires": "rk_chillers",
+      "recap": "You broke the icestrider frostweavers who spin ice over the fell paths for the winter wolves, and killed the wolves, and the March has a road."
     },
     {
       "id": "rk_wraiths",
@@ -659,7 +681,8 @@
           }
         }
       },
-      "requires": "rk_chillers"
+      "requires": "rk_chillers",
+      "recap": "The windswept wraiths on the moor, men who froze in the first winter, walked again because Hati calls the winter back. You laid them down."
     },
     {
       "id": "rk_wights",
@@ -742,7 +765,8 @@
         }
       },
       "group": true,
-      "requires": "rk_wraiths"
+      "requires": "rk_wraiths",
+      "recap": "With friends you broke the chillsome wights and the frore lich keeping Hati's frost-stones on the moor. Carved in the stone: the moon in every phase, and the wolf behind it closer each time."
     },
     {
       "id": "rk_winterwolves",
@@ -793,13 +817,14 @@
           }
         }
       },
-      "requires": "rk_frostweavers"
+      "requires": "rk_frostweavers",
+      "recap": "Savage winterwolves ran the Winterwolf Run in packs of twenty and took trappers, not bait. You thinned them for Einar; a Huntsman runs with them, a winterwolf as big as a horse."
     },
     {
       "id": "rk_bears",
       "title": "Frost-Bound",
       "level": 50,
-      "giver": "sigrid",
+      "giver": "rk_gudrun",
       "offer": "The frost bound bears in the wood south of camp - the cold's in their blood now, and they don't sleep. They come at the camp at night.\n\nWill you [drive them off]?",
       "accept": "drive them off",
       "topics": {},
@@ -814,15 +839,15 @@
             112.0
           ],
           "radius": 50,
-          "goal": "Drive off the frost bound bears about 200 m south of Sigrid",
+          "goal": "Drive off the frost bound bears about 200 m south of Trapper Gudrun",
           "target": "frost bound bear",
           "count": 5,
           "id": "s1"
         },
         {
           "type": "talk",
-          "npc": "sigrid",
-          "goal": "Tell Sigrid",
+          "npc": "rk_gudrun",
+          "goal": "Tell Trapper Gudrun",
           "say": "Quiet nights, for a while. Thank you.",
           "ending": "default",
           "id": "s2"
@@ -843,7 +868,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Frost-bound bears with the cold in their blood came at the trappers' camp at night. You drove them off."
     },
     {
       "id": "rk_soldiers",
@@ -894,7 +920,8 @@
           }
         }
       },
-      "requires": "rk_winterwolves"
+      "requires": "rk_winterwolves",
+      "recap": "You thinned the fenrir soldiers, half wolf and half man, holding the Fenrir Camp, the last thing between the March and Hati's Howe."
     },
     {
       "id": "rk_mystics",
@@ -963,7 +990,8 @@
         }
       },
       "group": true,
-      "requires": "rk_soldiers"
+      "requires": "rk_soldiers",
+      "recap": "With friends you broke the fenrir mystics who read the moon's road for Hati, and found what they read: Hati's jaws a hand's breadth from her. Three nights."
     },
     {
       "id": "rk_kings_march",
@@ -1013,7 +1041,8 @@
           }
         }
       },
-      "requires": "rk_mystics"
+      "requires": "rk_mystics",
+      "recap": "You climbed the ridge above Hati's Howe: a barrow the size of a hill, wolves sleeping in rings round it, and two eyes watching the moon. Huscarl Steinar sent you to Huscarl-Marshal Hallvard to give the word: the King's Host marches."
     }
   ]
 }

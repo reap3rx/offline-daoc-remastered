@@ -411,7 +411,8 @@
               "sq1_henge_stone_bracer",
               "sq1_drover_s_oilskin"
             ]
-          }
+          },
+          "recap": "Wenna Ashby's husband Aled hired on to guard a wagon of 'surveyors' who were really tomb-raiders. He wouldn't open the king's barrow, so they tied him to the great stones. You freed him, and you laid the barrow-king's torc he'd taken back on its bones."
         },
         "gold": {
           "text": "Take something from the barrow too. Aled says if there's a curse, it may as well be spread thin.",
@@ -427,7 +428,8 @@
               "sq1_torc_of_the_barrow_king",
               "sq1_henge_stone_bracer"
             ]
-          }
+          },
+          "recap": "Wenna Ashby's husband Aled hired on to guard a wagon of 'surveyors' who were really tomb-raiders. He wouldn't open the king's barrow, so they tied him to the great stones. You freed him, and he kept the barrow-king's torc; it's hidden in Wenna's flour."
         }
       }
     },
@@ -621,7 +623,8 @@
               "sq1_chalk_white_mantle",
               "sq1_basilisk_eye_ring"
             ]
-          }
+          },
+          "recap": "Rhodri Huntington went alone onto the giants' plain to hunt the White Horse of Salisbury for a lord's silver. You drove off the giants who took him and killed the basilisk whose glance was greying his legs. He'd seen the White Horse, and you let it be."
         },
         "hunted": {
           "text": "Take it and go.",
@@ -637,7 +640,8 @@
               "sq1_hide_of_the_white_horse",
               "sq1_basilisk_eye_ring"
             ]
-          }
+          },
+          "recap": "Rhodri Huntington went alone onto the giants' plain to hunt the White Horse of Salisbury for a lord's silver. You drove off the giants who took him and killed the basilisk whose glance was greying his legs. At dusk you hunted the White Horse down, and that night the hill-figure cracked."
         }
       }
     },
@@ -704,7 +708,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "The Downs Riders were cutting the best horses out of the wild herd and selling them north. You beat their leader and freed the pen, and found the bill of sale paid in Cornish tin."
     },
     {
       "id": "sp_stone_eyed",
@@ -770,7 +775,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Basilisks up from the south were turning the Downs' sheep to stone. You hunted them and found their nest; basilisks don't flee from much, unless something bigger is coming."
     },
     {
       "id": "sp_carrion",
@@ -834,7 +840,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Carrion drakes under the brute Slythcur gathered on the north-west heath, following the giants' march. You thinned them and killed Slythcur."
     },
     {
       "id": "sp_nymphs",
@@ -910,7 +917,8 @@
               "sq1_nymph_s_willow_ring",
               "sq1_veviel_s_dew_sash"
             ]
-          }
+          },
+          "recap": "The grove nymphs of the middle plain began striking at travellers. You faced Veviel, who leads them, and she whispered that the old ones are coming home to their stones. The nymphs were frightened of the giants, and the Sisters of Amesbury made friends of them."
         },
         "apart": {
           "text": "From the Sisters of Amesbury.",
@@ -925,7 +933,8 @@
               "sq1_veviel_s_dew_sash",
               "sq1_grove_pact_bracer"
             ]
-          }
+          },
+          "recap": "The grove nymphs of the middle plain began striking at travellers. You faced Veviel, who leads them, and she whispered that the old ones are coming home to their stones. The nymphs were frightened of the giants, and the Sisters leave their grove be."
         }
       }
     },
@@ -993,7 +1002,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Giants' Dance",
+      "recap": "Tomb-raiders were opening the barrows of the Long Knives in the western fields. You drove them off and found their pay-chit: Cornish tin, paid by the barrow - bring the bones to the stones."
     },
     {
       "id": "sp_what_spade_woke",
@@ -1060,7 +1071,8 @@
           }
         }
       },
-      "requires": "sp_diggers"
+      "requires": "sp_diggers",
+      "recap": "The diggers woke the murdered lords of the Long Knives, betrayed at Hengist's peace-feast. You laid the green ghasts to rest and stopped Cynewulf the Ghostwalker, whose forefather held a knife at that feast; he had come to apologise, four hundred years late."
     },
     {
       "id": "sp_paymaster",
@@ -1145,7 +1157,8 @@
           }
         }
       },
-      "requires": "sp_diggers"
+      "requires": "sp_diggers",
+      "recap": "You broke the tomb-raiders' camp on the eastern ridge and took the ledger of the tin that pays them: received of Bolster, herald of the Wrath of Golestandt. The dragon of Dartmoor is awake."
     },
     {
       "id": "sp_long_knives",
@@ -1272,7 +1285,8 @@
             "choice": [
               "sq1_feast_hall_torc"
             ]
-          }
+          },
+          "recap": "The lords of the Long Knives walked the field of the feast at night, looking for their killers. You calmed them, found Ambrosius's ring in the cup at the table's head, and broke Hengist's shade, still giving the word. The ring went back in the ground, and the lords rest."
         },
         "carried": {
           "text": "Ambrosius's ring goes with you.",
@@ -1288,7 +1302,8 @@
               "sq1_feast_hall_torc",
               "sq1_amesbury_shroud_mantle"
             ]
-          }
+          },
+          "recap": "The lords of the Long Knives walked the field of the feast at night, looking for their killers. You calmed them, found Ambrosius's ring in the cup at the table's head, and broke Hengist's shade, still giving the word. You carry the ring now; the stones will know it."
         }
       },
       "requires": "sp_what_spade_woke"
@@ -1341,7 +1356,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Wind mephits were scouring the turf off the south-west barrows, called by the giants, the Abbess thinks. You killed them."
     },
     {
       "id": "sp_footprints",
@@ -1407,7 +1423,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Lines of giants were marching north across the plain carrying stones. You thinned them and found pink-flecked granite at their camp: they walked here from Dartmoor."
     },
     {
       "id": "sp_giants_swine",
@@ -1457,7 +1474,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "The giants drove herds of huge boars north with them as a larder on the hoof. You hunted them, and the village has a winter's bacon."
     },
     {
       "id": "sp_runaways",
@@ -1537,7 +1555,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Men Who Ran South",
+      "recap": "Desperate escaped bandits in the far south fought like cornered dogs. You beat their leader and found giant-sized manacles filed through, and a note: Cottrel sold us to the giants."
     },
     {
       "id": "sp_cottrel",
@@ -1613,7 +1633,8 @@
               "sq1_cottrel_s_key_ring",
               "sq1_slaver_bane_mantle"
             ]
-          }
+          },
+          "recap": "With friends you broke Slave Master Cottrel's company and killed him among his own chains; he sold men to the giants to dig round the Dance, for tin. The eleven men in his pens went to the Abbess at Amesbury."
         },
         "camelot": {
           "text": "From the Pendragon's Watch.",
@@ -1629,7 +1650,8 @@
               "sq1_cottrel_s_key_ring",
               "sq1_freedman_s_torc"
             ]
-          }
+          },
+          "recap": "With friends you broke Slave Master Cottrel's company and killed him among his own chains; he sold men to the giants to dig round the Dance, for tin. The eleven men in his pens went to Camelot, to tell it with their scars."
         }
       },
       "group": true,
@@ -1713,7 +1735,8 @@
           }
         }
       },
-      "requires": "sp_paymaster"
+      "requires": "sp_paymaster",
+      "recap": "Granite giants from Dartmoor held the Giants' Dance itself. You cut through the outer ring and found Merlin's binding mark on the heel stone, scored across with two fresh marks: a dragon's claw, and the Crimson's key under a crown."
     },
     {
       "id": "sp_giants_dead",
@@ -1795,7 +1818,8 @@
         }
       },
       "group": true,
-      "requires": "sp_the_dance"
+      "requires": "sp_the_dance",
+      "recap": "With friends you fought through the mercenary tomb-raiders and the giant skeletons risen from the great barrow, the grave of the giants who first raised the stones, and killed Berik Liglim, master of the dig. Something enormous turned over in the dark below."
     },
     {
       "id": "sp_stonecaller",
@@ -1928,7 +1952,8 @@
               "sq1_dance_warden_s_mantle",
               "sq1_granite_breaker_gauntlet_ring"
             ]
-          }
+          },
+          "recap": "With friends you went into the heart of the Dance and silenced Clochfaen the Stone-Caller, who was singing the stones loose from Merlin's binding to carry them south; slowly they straightened. His tablet said the White Dragon wakes, and then the Sleeper. The Abbess sent it to Camelot."
         },
         "south": {
           "text": "From the Abbess of Amesbury.",
@@ -1945,7 +1970,8 @@
               "sq1_abbess_s_ring",
               "sq1_granite_breaker_gauntlet_ring"
             ]
-          }
+          },
+          "recap": "With friends you went into the heart of the Dance and silenced Clochfaen the Stone-Caller, who was singing the stones loose from Merlin's binding to carry them south; slowly they straightened. His tablet said the White Dragon wakes, and then the Sleeper. You carried it south toward Avalon."
         }
       },
       "group": true,

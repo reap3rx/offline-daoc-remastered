@@ -66,7 +66,7 @@
       "id": "mh_ketil",
       "zone": 116,
       "realm": 2,
-      "name": "Huscarl Ketil",
+      "name": "Huscarl Asbjorn",
       "model": 213,
       "level": 54,
       "pos": [
@@ -234,7 +234,8 @@
               "sq116_halla_s_hunting_cloak",
               "sq116_sacrificer_s_knife_ring"
             ]
-          }
+          },
+          "recap": "Halla's brother Bjorn came to Malmohus to hunt and took the drakulv's scale and name. You scattered the missionaries, ambushed a patrol carrying orders for a sacrifice - a Norse convert, big and willing - and beat the preacher who claimed him. Bjorn read the orders, came back, and gave Halla his scale."
         },
         "kept": {
           "text": "Take this, for bringing him back.",
@@ -250,7 +251,8 @@
               "sq116_sacrificer_s_knife_ring",
               "sq116_bjorn_s_prayer_belt"
             ]
-          }
+          },
+          "recap": "Halla's brother Bjorn came to Malmohus to hunt and took the drakulv's scale and name. You scattered the missionaries, ambushed a patrol carrying orders for a sacrifice - a Norse convert, big and willing - and beat the preacher who claimed him. Bjorn read the orders and came back, and Halla let him keep his scale."
         }
       }
     },
@@ -410,7 +412,8 @@
               "sq116_foister_s_cloak",
               "sq116_bloodbinder_torc"
             ]
-          }
+          },
+          "recap": "Someone was forging blades with Svein Hammerhand's mark for the drakulv. With friends you followed them to a svartalf forge in the north-east and beat the forgemaster, and found the smith behind it: Svein's own apprentice Egil. Svein walked him down to the jarl's men himself."
         },
         "forgiven": {
           "text": "Take something from the forge.",
@@ -428,7 +431,8 @@
               "sq116_foister_s_cloak",
               "sq116_bloodbinder_torc"
             ]
-          }
+          },
+          "recap": "Someone was forging blades with Svein Hammerhand's mark for the drakulv. With friends you followed them to a svartalf forge in the north-east and beat the forgemaster, and found the smith behind it: Svein's own apprentice Egil. Svein forgave him, though he won't forget."
         }
       },
       "group": true
@@ -452,7 +456,7 @@
             95.4
           ],
           "radius": 50,
-          "goal": "Close the road to the drakulv missionaries about 540 m north-west of Huscarl Ketil",
+          "goal": "Close the road to the drakulv missionaries about 540 m north-west of Huscarl Asbjorn",
           "target": "drakulv missionary",
           "count": 6,
           "id": "s1"
@@ -460,7 +464,7 @@
         {
           "type": "talk",
           "npc": "mh_ketil",
-          "goal": "Tell Huscarl Ketil",
+          "goal": "Tell Huscarl Asbjorn",
           "say": "Closed, for a day. The Oath will close it for good. The road's the first post we take.",
           "ending": "default",
           "id": "s2"
@@ -481,7 +485,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Dragon-Oath",
+      "recap": "Every drakulv missionary who walked into Midgard came down the road west of the camp, and they walked back with converts. You closed the road for a day; the Oath will close it for good."
     },
     {
       "id": "mh_patrols",
@@ -532,7 +538,8 @@
           }
         }
       },
-      "requires": "mh_missionaries"
+      "requires": "mh_missionaries",
+      "recap": "Bjorn the Convert knew the drakulv patrols that walk the north roads in fours and take anyone alone. You broke them; he prays now that she stays asleep."
     },
     {
       "id": "mh_infiltrators",
@@ -582,7 +589,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Svartalf Foist",
+      "recap": "Svartalf infiltrators crept up to the hunters' camp at night for Svein's forge-marks, to sell to the drakulv. You hunted them."
     },
     {
       "id": "mh_bloodbinders",
@@ -651,7 +660,8 @@
         }
       },
       "group": true,
-      "requires": "mh_infiltrators"
+      "requires": "mh_infiltrators",
+      "recap": "With friends you broke the svartalf bloodbinders in the Foist, who bound their own blood to Gjalpinulva's for her scale. Their bowl of blood moved on its own: for the Mother's waking. Every bound drop wakes with her."
     },
     {
       "id": "mh_vargs",
@@ -702,7 +712,8 @@
           }
         }
       },
-      "requires": "mh_patrols"
+      "requires": "mh_patrols",
+      "recap": "You hunted the drakulv's scaled vargs, half wolf and half drake, in the backwoods with Halla."
     },
     {
       "id": "mh_armguards",
@@ -723,7 +734,7 @@
             76.4
           ],
           "radius": 50,
-          "goal": "Thin the drakulv armguards about 560 m south-west of Huscarl Ketil",
+          "goal": "Thin the drakulv armguards about 560 m south-west of Huscarl Asbjorn",
           "target": "drakulv armguard",
           "count": 5,
           "id": "s1"
@@ -745,7 +756,7 @@
         {
           "type": "talk",
           "npc": "mh_ketil",
-          "goal": "Tell Ketil",
+          "goal": "Tell Asbjorn",
           "say": "Thinner. The sacrificers on the lines keep the rite going for the temple. Asa wants to hear about them.",
           "ending": "default",
           "id": "s3"
@@ -767,7 +778,8 @@
           }
         }
       },
-      "requires": "mh_vargs"
+      "requires": "mh_vargs",
+      "recap": "You thinned the drakulv armguards and axehands dug in across the middle of Malmohus, so the Oath can take the lines."
     },
     {
       "id": "mh_sacrificers",
@@ -836,7 +848,8 @@
         }
       },
       "group": true,
-      "requires": "mh_armguards"
+      "requires": "mh_armguards",
+      "recap": "With friends you broke the sacrificers keeping the rite burning on the lines to keep Gjalpinulva's sleep light. At the rite-fire was the Hierophant's note: the Mother's name is two halves, he has the first, and the volva who has the second has come south. Groa."
     },
     {
       "id": "mh_protectors",
@@ -857,7 +870,7 @@
             70.0
           ],
           "radius": 50,
-          "goal": "Thin the drakulv protectors about 750 m south-west of Huscarl Ketil",
+          "goal": "Thin the drakulv protectors about 750 m south-west of Huscarl Asbjorn",
           "target": "drakulv protector",
           "count": 5,
           "id": "s1"
@@ -865,7 +878,7 @@
         {
           "type": "talk",
           "npc": "mh_ketil",
-          "goal": "Tell Ketil",
+          "goal": "Tell Asbjorn",
           "say": "Thinner. The disciples in the west of the steps - they're the Hierophant's own. Asa wants them.",
           "ending": "default",
           "id": "s2"
@@ -887,7 +900,8 @@
           }
         }
       },
-      "requires": "mh_sacrificers"
+      "requires": "mh_sacrificers",
+      "recap": "You thinned the drakulv protectors and executioners holding the Wyrm-Temple's steps, the best the dragon has."
     },
     {
       "id": "mh_disciples",
@@ -954,7 +968,8 @@
         }
       },
       "group": true,
-      "requires": "mh_protectors"
+      "requires": "mh_protectors",
+      "recap": "With friends you broke the Hierophant's disciples and soultrappers, who carried his half of the dragon's name a syllable each. He has only what he carries himself now."
     },
     {
       "id": "mh_oath",
@@ -1004,7 +1019,8 @@
           }
         }
       },
-      "requires": "mh_disciples"
+      "requires": "mh_disciples",
+      "recap": "You climbed the hill above the Wyrm-Temple: smoke pouring from its mouth, drakulv on every step, and something under the hill breathing slowly. Volva Asa sent you to Volva Groa in the camp to swear the Oath."
     }
   ]
 }

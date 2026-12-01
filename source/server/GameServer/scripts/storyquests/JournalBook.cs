@@ -106,13 +106,21 @@ namespace DOL.GS.StoryQuests
             {
                 if (Same(x.Id, q.Id))
                 {
-                    quests.Add(new { title = x.Title, recap = x.Recap ?? "", state = finished ? "this" : "now" });
+                    quests.Add(new { title = x.Title, recap = finished ? RecapFor(p, x) : "", state = finished ? "this" : "now" });
                     break;
                 }
                 if (p != null && StoryQuestManager.Done(p, x.Id))
-                    quests.Add(new { title = x.Title, recap = x.Recap ?? "", state = "done" });
+                    quests.Add(new { title = x.Title, recap = RecapFor(p, x), state = "done" });
             }
             return new { name = ChainName(chain), count = chain.Count, quests };
+        }
+
+        /// <summary>What you did in a story quest you finished: the recap of the ending you came to, else the quest's.</summary>
+        public static string RecapFor(GamePlayer p, StoryQuestDef x)
+        {
+            StoryQuest f = p?.GetFinishedQuests().OfType<StoryQuest>().FirstOrDefault(s => Same(s.QuestId, x.Id));
+            string end = string.IsNullOrEmpty(f?.EndingTaken) ? "default" : f.EndingTaken;
+            return x.Endings.TryGetValue(end, out EndingDef e) && !string.IsNullOrWhiteSpace(e.Recap) ? e.Recap : x.Recap ?? "";
         }
 
         // ---------------------------------------------------------------- the classic quests (DataQuest rows)
@@ -362,7 +370,7 @@ namespace DOL.GS.StoryQuests
                     page["summary"] = s.Def.Summary ?? "";
                     page["group"] = s.Def.Group;
                     page["carry"] = s.Items;
-                    page["recap"] = s.Def.Recap ?? "";
+                    page["recap"] = finished ? RecapFor(p, s.Def) : "";
                     page["chain"] = ChainInfo(p, s.Def, finished);
                     if (finished)
                     {

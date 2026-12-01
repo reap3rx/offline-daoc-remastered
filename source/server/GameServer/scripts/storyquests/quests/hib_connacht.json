@@ -59,7 +59,7 @@
       "id": "cn_gormlaith",
       "zone": 207,
       "realm": 3,
-      "name": "Seer Gormlaith",
+      "name": "Seer Clodagh",
       "model": 365,
       "level": 32,
       "pos": [
@@ -343,7 +343,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Ardee's Lost Sons",
+      "recap": "Purses were vanishing from Ardee's market. Under the cheese-stall you found a bead of cheap blue glass, and at the road-gang's west lookout a stolen purse and a dozen more of the same beads. Somebody was paying the gang in blue glass."
     },
     {
       "id": "rowdies",
@@ -370,7 +372,7 @@
             "level": 5
           },
           "count": 5,
-          "text": "'Colm? The little one? He's with Ruairc's lot at the old camp. Ruairc's the boss now.'",
+          "text": "One of them spits out a tooth and talks fast: 'Colm? The little one? He's up at the north lookout with Ruairc's lot. Ruairc runs the lookout now.'",
           "id": "s1"
         },
         {
@@ -477,7 +479,8 @@
               "sq207_rowdy_s_sling_bracer",
               "sq207_hearthstone_ring"
             ]
-          }
+          },
+          "recap": "Aine's eldest, Ruairc, had been put out of the house and joined the road-gang, and little Colm ran off after him. You beat Ruairc at the north lookout, and Colm let slip that a man in a blue robe pays the gang in beads. Aine brought both her boys home, whatever their father had sworn."
         },
         "one": {
           "text": "Take this.",
@@ -493,7 +496,8 @@
               "sq207_rowdy_s_sling_bracer",
               "sq207_hearthstone_ring"
             ]
-          }
+          },
+          "recap": "Aine's eldest, Ruairc, had been put out of the house and joined the road-gang, and little Colm ran off after him. You beat Ruairc at the north lookout, and Colm let slip that a man in a blue robe pays the gang in beads. To keep the peace at home, Aine took only Colm back. Ruairc stayed out on the road, and she leaves a loaf for him on the west road every week."
         }
       },
       "requires": "cn_light_fingers"
@@ -617,14 +621,15 @@
           }
         }
       },
-      "requires": "rowdies"
+      "requires": "rowdies",
+      "recap": "Colm's man in the blue robe was the bead man, an agent of the Azure Order. You caught him at the north lookout and took his note: 'Keep the road busy. Keep the Fianna looking south. The Voice thanks you.' Constable Daire sent it to Druim Ligen that night."
     },
     {
       "id": "cn_road_gang",
       "title": "The Road-Gang",
       "level": 9,
       "giver": "cn_daire",
-      "offer": "No more beads, no more gang - that's my thinking. Their boss sits in the camp by the Tir na Nog road with every lad in Connacht who's lost his way.\n\nThe Fianna will back us. Take friends and [break the gang]. The lads who run, let them run home.",
+      "offer": "No more beads, no more gang - that's my thinking. Ruairc only ran a lookout. The real boss is a grown man who took the bead man's glass for all of them, and he sits in the camp by the Tir na Nog road with every lad in Connacht who's lost his way.\n\nThe Fianna will back us. Take friends and [break the gang]. The lads who run, let them run home.",
       "accept": "break the gang",
       "topics": {},
       "summary": "Without the bead man's pay the road-gang is shaky. Its boss still holds the camp by the Tir na Nog road.",
@@ -684,7 +689,8 @@
         }
       },
       "group": true,
-      "requires": "cn_the_bead_man"
+      "requires": "cn_the_bead_man",
+      "recap": "With the bead man's pay gone, you and your friends broke the road-gang at its camp by the Tir na Nog road. The lads who ran went home, and Ardee's road went quiet."
     },
     {
       "id": "cn_lost_flock",
@@ -764,7 +770,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Brona's husband Lochlann vanished on the Moors with his flock. You found his crook burned glassy by blue fire and his cloak in a ghoul hollow, but never Lochlann. Brona kept the flock going."
     },
     {
       "id": "cn_fallen_rings",
@@ -844,14 +851,16 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Wind on the Moors",
+      "recap": "Someone had pushed over the grave rings that keep the Moors' dead in the ground. You put the walking dead back down and found the Azure Order's ring of flames scorched into a toppled stone."
     },
     {
       "id": "cn_windaille_and_bas",
       "title": "Windaille and Bas",
       "level": 11,
       "giver": "cn_conall",
-      "offer": "Lochlann's boy says the ghouls have a pair of masters - two great ones, called Windaille and Bas, who lair on the high ground above the siabra tents. The boy says the man with the blue lantern goes there at night.\n\nWill you [hunt Windaille and Bas]? Take a friend; they don't fight fair.",
+      "offer": "A shepherd's lad came down off the Moors last night, white as milk. He says the ghouls have a pair of masters - two great ones, Windaille and Bas, who lair on the high ground above the siabra tents. And he swears a man with a blue lantern walks up there to meet them after dark.\n\nWill you [hunt Windaille and Bas]? Take a friend; they don't fight fair.",
       "accept": "hunt Windaille and Bas",
       "topics": {},
       "summary": "Two great ghouls, Windaille and Bas, lead the wind ghouls - and a man with a blue lantern visits them at night.",
@@ -927,7 +936,8 @@
         }
       },
       "group": true,
-      "requires": "cn_fallen_rings"
+      "requires": "cn_fallen_rings",
+      "recap": "You hunted down Windaille and Bas, the two great ghouls who lead the wind ghouls. In their lair lay an Azure lantern burning without oil, and orders to carry its fire over the grave rings every new moon."
     },
     {
       "id": "cn_fire_carrier",
@@ -1039,7 +1049,8 @@
               "sq207_rowan_berry_bracelet"
             ]
           },
-          "wake_event": "connacht_anger_sprites"
+          "wake_event": "connacht_anger_sprites",
+          "recap": "On the new moon you waited at the high stones and cut down the fire-carrier as he came over the heath with his ghouls around him, and the Moor's wind went back to being only wind. Reeve Conall sent his ever-burning brand to the Fianna at Druim Ligen, as proof that the Azure Order makes war."
         },
         "rowan": {
           "text": "Take this - from Basar, and from the Rowan.",
@@ -1056,7 +1067,8 @@
               "sq207_rowan_berry_bracelet"
             ]
           },
-          "wake_event": "connacht_anger_sprites"
+          "wake_event": "connacht_anger_sprites",
+          "recap": "On the new moon you waited at the high stones and cut down the fire-carrier as he came over the heath with his ghouls around him, and the Moor's wind went back to being only wind. Reeve Conall sent his ever-burning brand to Druidess Eabha, so the Rowan could put that fire out for good."
         }
       },
       "group": true,
@@ -1139,7 +1151,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Irewood Wakes",
+      "recap": "The Irewood had woken and was striking at everyone in it. On its east edge you found fresh-cut stumps and withies bundled in blue cord: the Azure Order was cutting the wood to weave its wicker men."
     },
     {
       "id": "cn_cluricaun_lodge",
@@ -1199,7 +1213,8 @@
           }
         }
       },
-      "requires": "cn_angry_wood"
+      "requires": "cn_angry_wood",
+      "recap": "You cleared Mac an Ol's old cellar of the lodge's cluricauns, and the retired cluricaun paid you in gossip: the woodcutter is Broc, a big man in Azure blue who bribes the lodge's brewer to let his carts through."
     },
     {
       "id": "cn_broc",
@@ -1268,7 +1283,8 @@
           }
         }
       },
-      "requires": "cn_cluricaun_lodge"
+      "requires": "cn_cluricaun_lodge",
+      "recap": "You stopped Broc the Woodcutter among his own stumps. His tally showed forty cartloads ordered for 'the great burning', and Elder Ruadhnait could feel the wood's heart sickening."
     },
     {
       "id": "cn_heart_of_the_irewood",
@@ -1301,7 +1317,7 @@
           ],
           "wake_m": 30,
           "goal": "Keep Elder Ruadhnait alive while she plants the seedling (the wood attacks in waves)",
-          "text": "The seedling takes. The blue fire in the Elder's bark flickers - and the Elder itself tears up its roots and walks.",
+          "text": "The seedling takes. The blue fire in the old tree's bark flickers - and the old irewood itself tears up its roots and walks.",
           "stages": [
             {
               "id": "d1",
@@ -1420,7 +1436,8 @@
               "sq207_seedling_mantle"
             ]
           },
-          "wake_event": "connacht_streaming_wisps"
+          "wake_event": "connacht_streaming_wisps",
+          "recap": "Broc's men had poured azure fire into the roots of the Irewood's heart. You kept Elder Ruadhnait alive while she planted a seedling of it, then brought down the blight-burnt old tree. She burned the blight out, fire against fire, and the Irewood is clean but scarred."
         },
         "rotted": {
           "text": "Take this, from the grove.",
@@ -1438,7 +1455,8 @@
               "sq207_seedling_mantle"
             ]
           },
-          "wake_event": "connacht_streaming_wisps"
+          "wake_event": "connacht_streaming_wisps",
+          "recap": "Broc's men had poured azure fire into the roots of the Irewood's heart. You kept Elder Ruadhnait alive while she planted a seedling of it, then brought down the blight-burnt old tree. She let the dead wood rot slowly, as wood should, trusting the seedling to grow into a new heart in a hundred years."
         }
       },
       "group": true,
@@ -1522,7 +1540,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Wicker Fields",
+      "recap": "Young people from Ardee and Basar were crossing the river to join the Azure Order. You broke up the Order's recruiting camp and took the recruiter's list: names, villages and prices in beads, every one wanted 'for the great burning'."
     },
     {
       "id": "cn_withe",
@@ -1585,7 +1605,8 @@
           }
         }
       },
-      "requires": "cn_blue_robes"
+      "requires": "cn_blue_robes",
+      "recap": "You laid Withe to rest, the oldest of the phantom wickermen that the Order's burnings leave behind, so the rest would wander leaderless for a while. Then word came from Druim Ligen: one of Fiachra's men was to be burned."
     },
     {
       "id": "wickerman",
@@ -1718,7 +1739,7 @@
             {
               "id": "d2",
               "type": "boss",
-              "name": "Maelgwn, Voice of the Azure",
+              "name": "Maelgwn, Tongue of the Voice",
               "center": [
                 762,
                 168
@@ -1729,11 +1750,11 @@
               "announce": "A tall idolater in deep blue. 'The fire wanted him. It will have you instead.'",
               "boss": {
                 "template": 60167712,
-                "name": "Maelgwn, Voice of the Azure",
+                "name": "Maelgwn, Tongue of the Voice",
                 "level": 30,
                 "health_mult": 2.2
               },
-              "success": "Maelgwn, Voice of the Azure falls.",
+              "success": "Maelgwn, Tongue of the Voice falls.",
               "fail": "You fall back."
             }
           ],
@@ -1790,7 +1811,8 @@
               "sq207_champion_s_ring",
               "sq207_patrol_spear_bracer"
             ]
-          }
+          },
+          "recap": "The Azure Order had taken a patrol from Druim Ligen. You fought through the idolaters and the phantom wickermen, cut Ronan out of the wicker man and struck down Maelgwn, the priest who meant to burn him. Ronan kept the Order's robe and went among them as a spy. Only you and Fiachra know he's alive."
         },
         "home": {
           "text": "Take this.",
@@ -1806,7 +1828,8 @@
               "sq207_champion_s_ring",
               "sq207_patrol_spear_bracer"
             ]
-          }
+          },
+          "recap": "The Azure Order had taken a patrol from Druim Ligen. You fought through the idolaters and the phantom wickermen, cut Ronan out of the wicker man and struck down Maelgwn, the priest who meant to burn him. Ronan came home and burned the Order's robe in the keep's courtyard while the whole garrison cheered."
         }
       },
       "requires": "cn_withe"
@@ -1816,7 +1839,7 @@
       "title": "Names for the Fire",
       "level": 28,
       "giver": "cn_eabha",
-      "offer": "Maelgwn was only a Voice - one of the Order's lesser priests. The Voice of the Azure, their high priest, still lives, and the great burning is still coming.\n\nThe idolaters at the circles chant from scrolls. Bring me one of their [fire-chants] and Elder Ruadhnait can read what they mean to burn.",
+      "offer": "Maelgwn was only the Voice's tongue - one of his lesser priests. The Voice of the Azure himself, their high priest, still lives, and the great burning is still coming.\n\nThe idolaters at the circles chant from scrolls. Bring me one of their [fire-chants] and Elder Ruadhnait can read what they mean to burn.",
       "accept": "fire-chants",
       "topics": {},
       "summary": "The great burning is still coming. Druidess Eabha wants the idolaters' fire-chant read.",
@@ -1871,7 +1894,8 @@
           }
         }
       },
-      "requires": "wickerman"
+      "requires": "wickerman",
+      "recap": "You took a fire-chant from the idolaters, and Elder Ruadhnait read it. It was no prayer to a god but a chant to a door: the Order's burnings are feeding the demon gate at Druim Ligen."
     },
     {
       "id": "cn_great_burning",
@@ -2034,14 +2058,15 @@
         }
       },
       "group": true,
-      "requires": "cn_names_for_the_fire"
+      "requires": "cn_names_for_the_fire",
+      "recap": "On the night of the great burning you and your friends cut forty farmers from Ardee and Basar out of the great wicker and struck down Sciathan, Hand of the Voice. In the ashes lay a letter that showed the whole bargain: the Amadan Dubh lends the Order his court's madness, and the Order's fires feed his gate."
     },
     {
       "id": "cn_the_touched",
       "title": "The Touched",
       "level": 29,
       "giver": "cn_muadhan",
-      "offer": "My boy gets up in the night and walks north-east, laughing. Most nights he's back at dawn, scratched and smiling. Some of the other lads don't come back at all.\n\nSeer Gormlaith says the ones who don't are the Touched - the Amadan's folk. Will you [follow the laughter] into the Fool's Court and see what it is that touches them? It's just up there, in the spiral trees.",
+      "offer": "My boy gets up in the night and walks north-east, laughing. Most nights he's back at dawn, scratched and smiling. Some of the other lads don't come back at all.\n\nSeer Clodagh says the ones who don't are the Touched - the Amadan's folk. Will you [follow the laughter] into the Fool's Court and see what it is that touches them? It's just up there, in the spiral trees.",
       "accept": "follow the laughter",
       "topics": {},
       "summary": "Farmer Muadhan's boy sleepwalks into the Fool's Court, laughing. Some who go become the Amadan's Touched.",
@@ -2094,7 +2119,7 @@
           "type": "talk",
           "npc": "cn_muadhan",
           "goal": "Bring the farmhand's cap to Farmer Muadhan, about 140 m north-east of Basar",
-          "say": "A bead in the band. My own boy's cap - I sewed that band.\n\nSo that's how they find them: the bead calls, the sleeper walks. I'm burning every cap on this farm. Tell Seer Gormlaith in Basar - she'll know what it means.",
+          "say": "A bead in the band. My own boy's cap - I sewed that band.\n\nSo that's how they find them: the bead calls, the sleeper walks. I'm burning every cap on this farm. Tell Seer Clodagh in Basar - she'll know what it means.",
           "ending": "default",
           "id": "s4"
         }
@@ -2114,7 +2139,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Fool's Court",
+      "recap": "Farmer Muadhan's son sleepwalked into the Fool's Court every night, laughing. You followed and found how it's done: an Azure bead sewn into a farmhand's cap calls the sleeper to the fool-king."
     },
     {
       "id": "cn_famines_feast",
@@ -2156,7 +2183,7 @@
         {
           "type": "talk",
           "npc": "cn_gormlaith",
-          "goal": "Return to Seer Gormlaith in Basar",
+          "goal": "Return to Seer Clodagh in Basar",
           "say": "Seven of ours came home. Seven. Thin as rakes and laughing at nothing, but home.\n\nThe Amadan Dubh will know. A grey pookha came to my door last night and asked for you by name. Pookhas don't come to doors. Be careful.",
           "ending": "default",
           "id": "s3"
@@ -2179,7 +2206,8 @@
           }
         }
       },
-      "requires": "cn_the_touched"
+      "requires": "cn_the_touched",
+      "recap": "You broke up Famine's feast in the Fool's Court, where the Touched starve at the fool-king's table, and seven Basar folk came home. Soon after, a grey pookha came to Seer Clodagh's door asking for you by name."
     },
     {
       "id": "cn_pookha_bargain",
@@ -2248,7 +2276,8 @@
               "sq207_pookha_hair_bracer",
               "sq207_broken_bargain_ring"
             ]
-          }
+          },
+          "recap": "The grey pookha offered the way into the fool-king's hall for the horn of Dorbal, the fool-king's huntsman. You took the horn and kept your bargain, and the pookha will call the hunt down on the Amadan Dubh."
         },
         "broken": {
           "text": "Keep the horn, then.",
@@ -2264,7 +2293,8 @@
               "sq207_pookha_hair_bracer",
               "sq207_broken_bargain_ring"
             ]
-          }
+          },
+          "recap": "The grey pookha offered the way into the fool-king's hall for the horn of Dorbal, the fool-king's huntsman. You took the horn and kept it. The pookha showed you the way all the same, and says that one day it will come for what you owe."
         }
       },
       "requires": "cn_famines_feast"
@@ -2339,7 +2369,7 @@
         {
           "type": "choice",
           "npc": "cn_gormlaith",
-          "goal": "Bring the bargain-knot to Seer Gormlaith in Basar",
+          "goal": "Bring the bargain-knot to Seer Clodagh in Basar",
           "say": "The bargain-knot. With the fool-king dead, half of it is just string.\n\nThe other half still binds the Voice to the gate. If I [burn the knot], the Voice loses the gate for good. If I [keep the knot], I can follow the thread to wherever the Voice hides, and the Rowan will know where to strike. Burn it, or keep it?",
           "options": [
             {
@@ -2373,7 +2403,8 @@
               "sq207_court_breaker_s_bracer"
             ]
           },
-          "wake_event": "connacht_fools_revel"
+          "wake_event": "connacht_fools_revel",
+          "recap": "With friends at your back you went into the fool-king's hall and killed the Amadan Dubh. His half of the bargain came loose in a knot of blue and black cord. Seer Clodagh burned it, and the Voice lost his gate for good."
         },
         "kept": {
           "text": "Take these, with the Rowan's thanks. Basar sleeps tonight.",
@@ -2391,7 +2422,8 @@
               "sq207_court_breaker_s_bracer"
             ]
           },
-          "wake_event": "connacht_fools_revel"
+          "wake_event": "connacht_fools_revel",
+          "recap": "With friends at your back you went into the fool-king's hall and killed the Amadan Dubh. His half of the bargain came loose in a knot of blue and black cord. Seer Clodagh kept it, to follow the thread to wherever the Voice hides. It runs west, into the Wicker Fields."
         }
       },
       "group": true,
@@ -2462,7 +2494,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Demon Gate",
+      "recap": "The siabra raiders camped near the demon gate were never short of coin. You raided their tents and found their ledger: every raid paid for in Azure beads, all to keep the Fianna on the river and away from the gate."
     },
     {
       "id": "cn_watch_on_the_gate",
@@ -2543,7 +2577,8 @@
           }
         }
       },
-      "requires": "cn_raider_tents"
+      "requires": "cn_raider_tents",
+      "recap": "The demon gate by Druim Ligen had begun to burn blue. You fought through its manes and found blue glass fused into its stones: someone was feeding the gate. And every raid had come just as the watch changed. Someone in the keep was talking."
     },
     {
       "id": "cn_jester",
@@ -2630,7 +2665,8 @@
               "sq207_turncoat_s_belt",
               "sq207_keep_watch_bracer"
             ]
-          }
+          },
+          "recap": "The mouth in Druim Ligen was Lorcan the Jester, the fool-king's spy. You found his letter, killed his go-between Juliy, and brought Champion Fiachra the month's watch-roster in Lorcan's own hand. Fiachra hanged him from the gate-tower."
         },
         "turned": {
           "text": "Take this. A clever thing done right.",
@@ -2646,7 +2682,8 @@
               "sq207_jester_s_bell_charm",
               "sq207_keep_watch_bracer"
             ]
-          }
+          },
+          "recap": "The mouth in Druim Ligen was Lorcan the Jester, the fool-king's spy. You found his letter, killed his go-between Juliy, and brought Champion Fiachra the month's watch-roster in Lorcan's own hand. Fiachra turned him instead, and now Lorcan feeds the Fool's Court false watch-times."
         }
       },
       "requires": "cn_watch_on_the_gate"
@@ -2656,7 +2693,7 @@
       "title": "Close the Gate",
       "level": 40,
       "giver": "fiachra",
-      "offer": "The bargain's broken, the jester's dealt with, and the fires are going out. But the gate's been fed so long that what's behind it is awake.\n\nThe Gate-Keeper - the thing that holds the gate from the other side - is coming through. If it comes through, it stays. Bring the best you have and [close the gate].",
+      "offer": "The jester's dealt with and my watch is tight again. But the gate's been fed for so long that what's behind it is awake.\n\nThe Gate-Keeper - the thing that holds the gate from the other side - is coming through. If it comes through, it stays. Bring the best you have and [close the gate].",
       "accept": "close the gate",
       "topics": {},
       "summary": "The demon gate has been fed so long that its Gate-Keeper is coming through.",
@@ -2763,7 +2800,8 @@
         }
       },
       "group": true,
-      "requires": "cn_jester"
+      "requires": "cn_jester",
+      "recap": "The demon gate had been fed for so long that its keeper woke. When Ghastrach the Gate-Keeper came through, you and your friends drove it back through its own door, and the gate went grey: just stones again."
     },
     {
       "id": "cn_salmon_of_knowledge",
@@ -2834,7 +2872,8 @@
               "sq207_thumb_of_knowledge",
               "sq207_poet_s_hazel_charm"
             ]
-          }
+          },
+          "recap": "You caught the Salmon of Knowledge for Finnegas the Poet, burned your thumb on it as it cooked and put the thumb in your mouth, as Fionn did before you. You told him you knew everything now. He'll be fishing another seven years."
         },
         "honest": {
           "text": "Take these.",
@@ -2849,7 +2888,8 @@
             "choice": [
               "sq207_thumb_of_knowledge"
             ]
-          }
+          },
+          "recap": "You caught the Salmon of Knowledge for Finnegas the Poet, burned your thumb on it as it cooked and put the thumb in your mouth, as Fionn did before you. You told him you knew nothing at all, and he called it the first honest answer anyone had given by that river."
         }
       }
     }

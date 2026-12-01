@@ -32,7 +32,7 @@
       "id": "grainne",
       "zone": 201,
       "realm": 3,
-      "name": "Grainne",
+      "name": "Saoirse",
       "model": 365,
       "level": 14,
       "pos": [
@@ -114,7 +114,7 @@
       "id": "sm_tadhg",
       "zone": 201,
       "realm": 3,
-      "name": "Miner Tadhg",
+      "name": "Miner Donncha",
       "model": 337,
       "level": 12,
       "pos": [
@@ -198,7 +198,8 @@
             "choice": []
           }
         }
-      }
+      },
+      "recap": "You carried Mine-Steward Maeve's letter down the valley from Ardagh to Warden-Captain Fionnbarr in Howth, where the Mine-Wardens have work for anyone willing."
     },
     {
       "id": "sm_rats_in_the_stores",
@@ -265,7 +266,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "You cleared rat boys out of Howth's mining stores and found a pinch of pale silver dust in the gnawed flour, silver that isn't Howth's and seems to glow."
     },
     {
       "id": "sm_sentinel_post",
@@ -328,7 +330,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "You broke the road-gang robbing miners west of Sentinel Ailbe's post. Their lookout's signal mirror was made of the same pale silver turning up all over the valley."
     },
     {
       "id": "sm_stinky",
@@ -338,7 +341,7 @@
       "offer": "There's a badger up the hill there, north-west - Stinky, we call him. Huge, filthy and clever. He steals our lunch-tins - dozens of them - and carries them off to his sett.\n\nWe're hungry and we're furious. Will you [deal with Stinky]? And bring back the tins.",
       "accept": "deal with Stinky",
       "topics": {},
-      "summary": "Stinky, a huge and clever badger, steals the miners' lunch-tins. Miner Tadhg wants them back.",
+      "summary": "Stinky, a huge and clever badger, steals the miners' lunch-tins. Miner Donncha wants them back.",
       "steps": [
         {
           "type": "kill",
@@ -348,7 +351,7 @@
             358
           ],
           "radius": 40,
-          "goal": "Defeat Stinky, the badger, at his sett about 140 m north-west of Miner Tadhg",
+          "goal": "Defeat Stinky, the badger, at his sett about 140 m north-west of Miner Donncha",
           "target": "Stinky",
           "count": 1,
           "id": "s1"
@@ -374,8 +377,8 @@
         {
           "type": "talk",
           "npc": "sm_tadhg",
-          "goal": "Bring the lunch-tins to Miner Tadhg, south-east of Stinky's sett",
-          "say": "Cathal's tin. Grainne's man, from Howth - the one the sheevra took.\n\nAnd moon-silver in it. Whatever the sheevra have found up east, it's coming down the mountain one pinch at a time. Grainne should have this tin.",
+          "goal": "Bring the lunch-tins to Miner Donncha, south-east of Stinky's sett",
+          "say": "Cathal's tin. Saoirse's man, from Howth - the one the sheevra took.\n\nAnd moon-silver in it. Whatever the sheevra have found up east, it's coming down the mountain one pinch at a time. Saoirse should have this tin.",
           "ending": "default",
           "id": "s3"
         }
@@ -396,7 +399,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "You beat Stinky, the huge badger who steals the miners' lunch-tins, and brought forty tins back to Miner Donncha. One belonged to Cathal, the miner the sheevra took, and held a lump of moon-silver."
     },
     {
       "id": "sm_creeping_stones",
@@ -463,7 +467,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Singing Stones",
+      "recap": "Small stones were creeping across the Stone Fields at night, knocking down walls. You broke the walking rocks and brought Breasal the Stonemason a still one, warm as a hand, with a fleck of glowing silver in its crack."
     },
     {
       "id": "sm_seireadan",
@@ -517,7 +523,8 @@
           }
         }
       },
-      "requires": "sm_creeping_stones"
+      "requires": "sm_creeping_stones",
+      "recap": "You silenced Seireadan, the old creature who sings to the stones, but the stones went on singing without him. Whatever they answer, it isn't him."
     },
     {
       "id": "walking_stones",
@@ -678,7 +685,8 @@
               "sq201_mason_s_plumb_ring",
               "sq201_walking_stone_belt"
             ]
-          }
+          },
+          "recap": "Breasal's grandfather's stone circle had walked off. You broke the walking stones and beat Grugoch, the spraggon chief who had woken them with an ogham stick because 'the silver told him to'. Breasal put the old stones back to sleep in their circle."
         },
         "walk": {
           "text": "Take this, for your trouble.",
@@ -694,7 +702,8 @@
               "sq201_walking_stone_belt",
               "sq201_lough_water_cloak"
             ]
-          }
+          },
+          "recap": "Breasal's grandfather's stone circle had walked off. You broke the walking stones and beat Grugoch, the spraggon chief who had woken them with an ogham stick because 'the silver told him to'. The stones wanted to see the lough, so Breasal let them walk on."
         }
       },
       "requires": "sm_seireadan"
@@ -841,7 +850,8 @@
         }
       },
       "group": true,
-      "requires": "walking_stones"
+      "requires": "walking_stones",
+      "recap": "Muirne of the Rowan knew the warm stones carried moon-silver from the deep vein the old druids sealed a thousand years ago. With friends you kept her alive at night while she pried the silver out of a stone ring, and the ring went still. Someone is selling that silver."
     },
     {
       "id": "sm_stolen_tools",
@@ -908,7 +918,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Spraggon Den",
+      "recap": "Ardagh's picks, shovels and lamps were vanishing from its tool-sheds. You raided the spraggons' cache and found a tally of tools traded to 'the shiny men east': the sheevra in their silver mail."
     },
     {
       "id": "sm_tinker",
@@ -962,7 +974,8 @@
           }
         }
       },
-      "requires": "sm_stolen_tools"
+      "requires": "sm_stolen_tools",
+      "recap": "You beat the spraggon tinker who ran the tool trade at the den mouth. His ledger showed every stolen pick paid for in pale silver dust."
     },
     {
       "id": "sm_boss",
@@ -1016,7 +1029,8 @@
           }
         }
       },
-      "requires": "sm_tinker"
+      "requires": "sm_tinker",
+      "recap": "You knocked Boss, the spraggon who named himself Boss, off his throne of stolen buckets and brought his crown of Ardagh's nails back to Mine-Steward Maeve."
     },
     {
       "id": "sm_sargoth",
@@ -1090,7 +1104,8 @@
               "sq201_sargoth_s_tusk_ring",
               "sq201_den_lord_s_mantle"
             ]
-          }
+          },
+          "recap": "With friends you broke Sargoth, who ruled the Spraggon Den's mouth, and Ardagh's tools came home by the barrow-load. Maeve had them melted down and made new."
         },
         "kept": {
           "text": "Take this, from Ardagh.",
@@ -1106,7 +1121,8 @@
               "sq201_sargoth_s_tusk_ring",
               "sq201_den_lord_s_mantle"
             ]
-          }
+          },
+          "recap": "With friends you broke Sargoth, who ruled the Spraggon Den's mouth, and Ardagh's tools came home by the barrow-load. Maeve kept them, since a pick's a pick."
         }
       },
       "group": true,
@@ -1142,7 +1158,7 @@
           "type": "talk",
           "npc": "sm_senan",
           "goal": "Bring the sheevra arrow to Foreman Senan on the mine road",
-          "say": "Moon-silver arrowheads. They're tipping ARROWS with it.\n\nThey must have a mountain of the stuff. Grainne in Howth's been asking for help - her Cathal's one of the men they took to dig it.",
+          "say": "Moon-silver arrowheads. They're tipping ARROWS with it.\n\nThey must have a mountain of the stuff. Saoirse in Howth's been asking for help - her Cathal's one of the men they took to dig it.",
           "ending": "default",
           "id": "s2"
         }
@@ -1162,7 +1178,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Sheevra's Miners",
+      "recap": "You cleared the sheevra archers off the spoil heaps over the mine road, and Foreman Senan found their arrows tipped with moon-silver."
     },
     {
       "id": "sheevra_mine",
@@ -1174,7 +1192,7 @@
       "topics": {
         "Odhran": "The ranger. He's by the stables. He's been watching the east slopes all season."
       },
-      "summary": "The sheevra have been taking men to work their silver mines. Grainne's husband is one of them.",
+      "summary": "The sheevra have been taking men to work their silver mines. Saoirse's husband is one of them.",
       "steps": [
         {
           "type": "talk",
@@ -1315,11 +1333,11 @@
           "type": "choice",
           "npc": "cathal",
           "goal": "Talk to Cathal, the freed miner",
-          "say": "I found it, you know. The vein. That's why they kept me. Silver like nobody's seen since my grandfather's day - and below it, the pale stuff, the moon-silver, singing in the rock. Enough to make Grainne and me rich ten times over.\n\nIf we [claim the vein], the sheevra will come back for it. Every year. We'd need guards and walls and we'd never sleep easy. Or we [collapse the mine], and go home poor, and nobody fights over it ever again.",
+          "say": "I found it, you know. The vein. That's why they kept me. Silver like nobody's seen since my grandfather's day - and below it, the pale stuff, the moon-silver, singing in the rock. Enough to make Saoirse and me rich ten times over.\n\nIf we [claim the vein], the sheevra will come back for it. Every year. We'd need guards and walls and we'd never sleep easy. Or we [collapse the mine], and go home poor, and nobody fights over it ever again.",
           "options": [
             {
               "keyword": "claim the vein",
-              "say": "Then I'll stake it today. Grainne will kill me. And then she'll buy a cow. Ten cows.",
+              "say": "Then I'll stake it today. Saoirse will kill me. And then she'll buy a cow. Ten cows.",
               "next": "s7"
             },
             {
@@ -1333,7 +1351,7 @@
         {
           "type": "talk",
           "npc": "grainne",
-          "goal": "Return to Grainne in Howth",
+          "goal": "Return to Saoirse in Howth",
           "say": "He's home, and he's RICH, and he's hired six men with spears to guard a hole in a hill.\n\nThe sheevra will come back. He knows. I know. I married a fool. A rich fool. Here - take a share.",
           "ending": "claim",
           "id": "s7"
@@ -1341,7 +1359,7 @@
         {
           "type": "talk",
           "npc": "grainne",
-          "goal": "Return to Grainne in Howth",
+          "goal": "Return to Saoirse in Howth",
           "say": "He brought the mountain down on it. All that silver, and he buried it.\n\nAnd then he came home and slept for two days, and when he woke up he asked me what was for supper, like nothing happened. I've never loved him more.",
           "ending": "collapse",
           "id": "s8"
@@ -1362,7 +1380,8 @@
               "sq201_miner_s_pick_bracer",
               "sq201_sheevra_chief_s_belt"
             ]
-          }
+          },
+          "recap": "Saoirse's husband Cathal had been taken by the sheevra to dig. You found his broken pick on the ridge, then freed him and the other captives at the far diggings. Cathal had found a vein like nothing seen in years, and he staked his claim."
         },
         "collapse": {
           "text": "Take this.",
@@ -1378,7 +1397,8 @@
               "sq201_miner_s_pick_bracer",
               "sq201_sheevra_chief_s_belt"
             ]
-          }
+          },
+          "recap": "Saoirse's husband Cathal had been taken by the sheevra to dig. You found his broken pick on the ridge, then freed him and the other captives at the far diggings. Cathal had found a great vein, and he brought the mountain down on it rather than let anyone dig there again."
         }
       },
       "requires": "sm_ridge_archers"
@@ -1414,7 +1434,7 @@
           "type": "talk",
           "npc": "sm_fiacc",
           "goal": "Bring Scar-nose's collar to Trapper Fiacc on the High Pastures",
-          "say": "Dergal's mark. Chieftain Dergal - he holds the main working in the east, they say. His overseer, Camlin, runs the diggings.\n\nWarden-Captain Fionnbarr in Howth will want this collar. Tell him the pastures are safe to cross again.",
+          "say": "Dergal's mark. Not the Dergan outpost's chieftain over at the lough - another Dergal, a sheevra one; the name runs in their chieftains like a fever. This one holds the main working in the east, they say. His overseer, Camlin, runs the diggings.\n\nWarden-Captain Fionnbarr in Howth will want this collar. Tell him the pastures are safe to cross again.",
           "ending": "default",
           "id": "s2"
         }
@@ -1434,7 +1454,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Sheevra Chieftain",
+      "recap": "You killed Scar-nose, the sheevra's war-badger that ran down escaped miners. His collar bore the mark of the sheevra chieftain Dergal, who holds their main working in the east."
     },
     {
       "id": "sm_overseer",
@@ -1536,7 +1558,8 @@
           }
         }
       },
-      "requires": "sm_scar_nose"
+      "requires": "sm_scar_nose",
+      "recap": "You caught Overseer Camlin at the far workings counting the silver. He crawled off wounded, but his tally showed forty carts of moon-silver sold to the druids of the hollow for blue beads."
     },
     {
       "id": "sm_chieftain_dergal",
@@ -1647,7 +1670,8 @@
         }
       },
       "group": true,
-      "requires": "sm_overseer"
+      "requires": "sm_overseer",
+      "recap": "With the Mine-Wardens you broke Chieftain Dergal's muster at the lake camp before it could march on Howth. Dergal was dragged off by his own guards, bleeding, to the main working."
     },
     {
       "id": "sm_gray_miners",
@@ -1726,7 +1750,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Broken Seal",
+      "recap": "The gray spectres at the Fallen Camp are forty-one miners killed when the east shaft fell in. You found their foreman's last entry: they broke through below the old druids' seal into pale, singing silver."
     },
     {
       "id": "sm_bones_of_the_camp",
@@ -1797,7 +1823,8 @@
           }
         }
       },
-      "requires": "sm_gray_miners"
+      "requires": "sm_gray_miners",
+      "recap": "You gathered the Fallen Camp's bones for burial and found the druids' seal at the collapsed shaft, split down the middle by sheevra picks. Forty-one names were said over the graves."
     },
     {
       "id": "sm_up_the_shaft",
@@ -1861,7 +1888,8 @@
           }
         }
       },
-      "requires": "sm_bones_of_the_camp"
+      "requires": "sm_bones_of_the_camp",
+      "recap": "You held the collapsed shaft against the deamhan long enough for Sister Ethna to look down it. Coiled round the moon-silver at the bottom was something big, and growing."
     },
     {
       "id": "sm_thing_in_the_vein",
@@ -1936,7 +1964,8 @@
               "sq201_thing_slayer_s_bracer"
             ]
           },
-          "wake_event": "silvermine_deep_wind"
+          "wake_event": "silvermine_deep_wind",
+          "recap": "With everyone you could bring, you went down into the sealed vein and killed the Thing in the Vein, the deamhan lord feeding on the moon-silver. The forty-one miners rested at last, and Sister Ethna sealed the vein again."
         },
         "mined": {
           "text": "Take these, with the Rowan's thanks and forty-one others'.",
@@ -1954,7 +1983,8 @@
               "sq201_thing_slayer_s_bracer"
             ]
           },
-          "wake_event": "silvermine_deep_wind"
+          "wake_event": "silvermine_deep_wind",
+          "recap": "With everyone you could bring, you went down into the sealed vein and killed the Thing in the Vein, the deamhan lord feeding on the moon-silver. The forty-one miners rested at last, and Sister Ethna let the vein be mined, carefully, with the Rowan watching every cart."
         }
       },
       "group": true,
@@ -2011,7 +2041,8 @@
           }
         }
       },
-      "requires": "sm_night_field"
+      "requires": "sm_night_field",
+      "recap": "Druids Muirne once trained were working moon-silver at the old stones in the hollow. You beat them and brought her their satchel: ground moon-silver and the Azure Order's blue-glass beads."
     },
     {
       "id": "sm_nictol",
@@ -2080,7 +2111,8 @@
           }
         }
       },
-      "requires": "sm_druid_stones"
+      "requires": "sm_druid_stones",
+      "recap": "You faced Nictol the Unkempt, once the best of the Rowan, at his hut of bones. His letters from 'the Broker' showed the moon-silver going to the Voice of the Azure, because silver fire opens the gate in Connacht faster than wood."
     },
     {
       "id": "sm_moon_silver_broker",
@@ -2138,7 +2170,8 @@
         }
       },
       "group": true,
-      "requires": "sm_nictol"
+      "requires": "sm_nictol",
+      "recap": "With friends you struck the Moon-Silver Broker's camp in the south of the hollow. His ledger traced every load from the sheevra's mines to the Wicker Fields in Connacht and the Voice of the Azure himself."
     }
   ]
 }

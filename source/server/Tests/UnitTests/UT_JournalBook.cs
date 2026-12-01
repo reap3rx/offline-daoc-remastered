@@ -57,6 +57,20 @@ public class UT_JournalBook
     }
 
     [Test]
+    public void Recaps_ByEnding()
+    {
+        var q = Q("a");
+        q.Recap = "what you did";
+        q.Endings["default"] = new EndingDef { Text = "x" };
+        q.Endings["sad"] = new EndingDef { Text = "y", Recap = "the sad one" };
+        Assert.That(JournalBook.RecapFor(null, q), Is.EqualTo("what you did"), "the quest's own, when the ending has none");
+        var r = Q("b");
+        r.Endings["default"] = new EndingDef { Text = "x", Recap = "the default ending's" };
+        Assert.That(JournalBook.RecapFor(null, r), Is.EqualTo("the default ending's"));
+        Assert.That(JournalBook.RecapFor(null, Q("c")), Is.EqualTo(""), "none written yet");
+    }
+
+    [Test]
     public void Plurals()
     {
         Assert.That(JournalBook.Plural("Armsman"), Is.EqualTo("Armsmen"));

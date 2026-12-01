@@ -259,7 +259,8 @@
               "sq6_moor_grass_cloak",
               "sq6_stalker_bone_ring"
             ]
-          }
+          },
+          "recap": "Kerra Aldar wanted the white she-wolf who led the pack against her flock dead. Tregarth the hunter showed you why she did it: the death stalkers had eaten her cubs. You killed the stalkers and let her go west, and Kerra shouted, and will understand by spring."
         },
         "revenge": {
           "text": "Take it. Take all of it.",
@@ -275,9 +276,11 @@
               "sq6_white_fang_necklace",
               "sq6_stalker_bone_ring"
             ]
-          }
+          },
+          "recap": "Kerra Aldar wanted the white she-wolf who led the pack against her flock dead. Tregarth the hunter showed you why she did it: the death stalkers had eaten her cubs. You killed the stalkers, and then her, and Kerra had her wish and didn't feel the way she'd expected."
         }
-      }
+      },
+      "chain": "The White She-Wolf"
     },
     {
       "id": "drowned_ninth",
@@ -444,7 +447,7 @@
           "type": "talk",
           "npc": "hywel",
           "goal": "Bring Kit home to Old Hywel",
-          "say": "He's home. And the legion's asleep - he says you laid the eagle down with them.\n\nFour hundred years, that road. My family will still lay a wreath, mind. Out of respect. But we won't be going to find anyone.",
+          "say": "He's home. And the legion's asleep - he says you laid the eagle down with them.\n\nTwo hundred years, that road. My family will still lay a wreath, mind. Out of respect. But we won't be going to find anyone.",
           "ending": "rest",
           "id": "s9"
         },
@@ -472,7 +475,8 @@
               "sq6_legionary_cingulum",
               "sq6_standard_bearer_s_cape"
             ]
-          }
+          },
+          "recap": "Old Hywel's grandson Kit laid the family's wreath on the drowned legion's road and didn't come home; they made him carry their eagle. You broke their rearguard and their centurion at the great barrow, and laid the eagle down there with them. Kit came home, and the legion slept."
         },
         "home": {
           "text": "Take something.",
@@ -488,9 +492,11 @@
               "sq6_eagle_of_the_ninth",
               "sq6_legionary_cingulum"
             ]
-          }
+          },
+          "recap": "Old Hywel's grandson Kit laid the family's wreath on the drowned legion's road and didn't come home; they made him carry their eagle. You broke their rearguard and their centurion at the great barrow, and brought Kit and the Eagle of the Ninth home to Hywel's house. That night he heard marching coming up the road."
         }
-      }
+      },
+      "chain": "The Drowned Ninth"
     },
     {
       "id": "cw_moor_bears",
@@ -540,7 +546,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "New to Cornwall",
+      "recap": "Your first task in Cornwall: you chased the young brown bears out of the Station's bins, and stayed alive, which Sergeant Jory says is the first lesson."
     },
     {
       "id": "cw_spiderlings",
@@ -591,7 +599,8 @@
           }
         }
       },
-      "requires": "cw_moor_bears"
+      "requires": "cw_moor_bears",
+      "recap": "You cleared the cliff spiderlings spinning over the paths north of Cornwall Station."
     },
     {
       "id": "cw_moor_wolves",
@@ -644,7 +653,8 @@
           }
         }
       },
-      "requires": "cw_spiderlings"
+      "requires": "cw_spiderlings",
+      "recap": "You drove off the moor wolves that hunt round the Station at dusk, and Lieutenant Penhale gave you a place at the Men of Tintagel's fire."
     },
     {
       "id": "cw_cliff_spiders",
@@ -694,7 +704,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Gorlois's Men",
+      "recap": "You broke the nests of the cliff spiders, big as ponies, on the cliff tops west of the Station. You're not new any more."
     },
     {
       "id": "cw_gorlois_men",
@@ -761,7 +773,8 @@
           }
         }
       },
-      "requires": "cw_cliff_spiders"
+      "requires": "cw_cliff_spiders",
+      "recap": "The ghosts of Duke Gorlois's knights, who died defending a duke who wasn't there the night Uther came to Tintagel wearing his face, began coming out of the Ghostly Church. You faced Brother Jarrel, their dead priest, and he asked you: it wasn't him, was it? He knows now."
     },
     {
       "id": "cw_muryans",
@@ -826,7 +839,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Giants' Promises",
+      "recap": "The muryans, Cornwall's shrinking fae, sided with the giants. You broke them at their mound and caught their trickster, who squeaked that the giants were here before Corineus and promised to make them big again."
     },
     {
       "id": "cw_buccas",
@@ -876,7 +891,8 @@
             ]
           }
         }
-      }
+      },
+      "recap": "The buccas, the fishermen's sea-spirits, came inland angry, driven out of the sea by a white storm out of Lyonesse. You beat them into listening; the old women would call it the white dragon's weather."
     },
     {
       "id": "cw_wolf_dens",
@@ -941,7 +957,8 @@
           }
         }
       },
-      "requires": "white_wolf"
+      "requires": "white_wolf",
+      "recap": "The white she-wolf was gone, but her pack's den mothers bred in the middle moor faster than anyone could kill them. You killed the den mothers and pack leaders, and Kerra's flocks will see the spring."
     },
     {
       "id": "cw_old_beeches",
@@ -1006,7 +1023,8 @@
           }
         }
       },
-      "requires": "cw_muryans"
+      "requires": "cw_muryans",
+      "recap": "The giants sang the oldest beeches of the east wood awake, and they walked west to join them. You felled them, and the Oath of Corineus will plant again where they stood."
     },
     {
       "id": "cw_rooters",
@@ -1056,14 +1074,15 @@
             ]
           }
         }
-      }
+      },
+      "recap": "Giant rooters were turning up the southern downs in lines. You killed them, and Oath-Keeper Gerens knew what they were clearing: ground for the giants' road from Dartmoor."
     },
     {
       "id": "cw_ninth_road",
       "title": "The Ninth's Road",
       "level": 33,
       "giver": "hywel",
-      "offer": "Kit came home - thanks to you. But the Ninth still march. Every night, out of Cardova and along the road to the old fort, and back.\n\nWhy do they march? Will you [find out]?",
+      "offer": "Kit came home - thanks to you. But the eagle's gone, with giants' prints in the mud where it lay, and the Ninth march again. Every night, out of Cardova and along the road to the old fort, and back.\n\nWhy do they march? Will you [find out]?",
       "accept": "find out",
       "topics": {},
       "summary": "The Drowned Ninth march every night from the Catacombs of Cardova to the old Roman fort and back.",
@@ -1124,7 +1143,8 @@
           }
         }
       },
-      "requires": "drowned_ninth"
+      "requires": "drowned_ninth",
+      "recap": "The giants took the eagle back and the Drowned Ninth marched again, every night from the Catacombs of Cardova to the old Roman fort. You fought the legionnaires on the road and found a giant's rune scratched into their bones: DIG. The giants had bound the Ninth to dig."
     },
     {
       "id": "cw_favius",
@@ -1191,7 +1211,8 @@
         }
       },
       "group": true,
-      "requires": "cw_ninth_road"
+      "requires": "cw_ninth_road",
+      "recap": "With friends you fought into the old Roman fort and broke Centurion Favius, the first of the Ninth the giants bound. He told you they had taken the eagle into Cardova, and while they hold it, the Ninth march."
     },
     {
       "id": "cw_eagle",
@@ -1294,7 +1315,8 @@
         }
       },
       "group": true,
-      "requires": "cw_favius"
+      "requires": "cw_favius",
+      "recap": "With friends you went to the mouth of Cardova and killed the Legate of the Ninth who guarded the eagle for the giants. Along the marching road every legionnaire stopped and sat down, and the Oath of Corineus buried the eagle with honour at the Station."
     },
     {
       "id": "cw_giant_graves",
@@ -1359,7 +1381,9 @@
           }
         }
       },
-      "group": true
+      "group": true,
+      "chain": "The Quarry Road",
+      "recap": "With friends you broke the giant skeletons standing in the graves Corineus filled, and killed Aricoer, keeper of the souls they caged. The souls went free."
     },
     {
       "id": "cw_quarry_road",
@@ -1442,7 +1466,8 @@
         }
       },
       "group": true,
-      "requires": "cw_giant_graves"
+      "requires": "cw_giant_graves",
+      "recap": "With friends you fought the quarry-giants and stoneshapers on the road from Dartmoor and read their tally: stones for the Dance, for the causeway in the marsh, and for 'the Sleeper's door'. Every one came from Dartmoor."
     },
     {
       "id": "cw_cirfans",
@@ -1505,7 +1530,8 @@
               "sq6_drake_fire_ring",
               "sq6_great_drake_s_tooth"
             ]
-          }
+          },
+          "recap": "With friends you killed Cirfans, the great drake of the west, Golestandt's own grandchild, where the quarry road turns south; far away, the white dragon felt him die. Gerens carved the oath on his bones: Corineus threw the last one off the cliff, and we are still here."
         },
         "tintagel": {
           "text": "From the Men of Tintagel.",
@@ -1522,7 +1548,8 @@
               "sq6_drake_fire_ring",
               "sq6_great_drake_s_tooth"
             ]
-          }
+          },
+          "recap": "With friends you killed Cirfans, the great drake of the west, Golestandt's own grandchild, where the quarry road turns south; far away, the white dragon felt him die. His head went to Tintagel on a cart, so all Cornwall knows the oath still holds."
         }
       },
       "group": true,

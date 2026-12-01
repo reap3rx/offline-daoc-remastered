@@ -106,6 +106,36 @@
       ],
       "guild": "the Seithkona Circle",
       "idle": "The moon's afraid. You can see it, if you know how to look."
+    },
+    {
+      "id": "sk_solvi",
+      "zone": 106,
+      "realm": 2,
+      "name": "Ranger Solvi",
+      "model": 213,
+      "level": 34,
+      "pos": [
+        162,
+        1100,
+        42.3
+      ],
+      "guild": "the Wolfsbane Rangers",
+      "idle": "Everything on this shore is frightened this year. Even the orms."
+    },
+    {
+      "id": "sk_bersi",
+      "zone": 106,
+      "realm": 2,
+      "name": "Ranger Bersi",
+      "model": 213,
+      "level": 36,
+      "pos": [
+        632,
+        1228,
+        88.6
+      ],
+      "guild": "the Wolfsbane Rangers",
+      "idle": "Burnt from the inside, every tree. Something's coming north."
     }
   ],
   "quests": [
@@ -345,7 +375,8 @@
               "sq106_moonbound_ring",
               "sq106_warder_s_fang_bracer"
             ]
-          }
+          },
+          "recap": "Hallgerd's husband Bard was bitten by a werewolf and fled into the ravine before the full moon could keep him changed. You gathered wolfsbane and werewolf blood for Seithkona Ulfrun's cure and found him guarding Ylfa, a bitten girl of eight. There was one dose. Bard drank it and came home; at night he listens at the ravine's edge."
         },
         "child": {
           "text": "Take this. The girl made it for you.",
@@ -361,7 +392,8 @@
               "sq106_moonbound_ring",
               "sq106_warder_s_fang_bracer"
             ]
-          }
+          },
+          "recap": "Hallgerd's husband Bard was bitten by a werewolf and fled into the ravine before the full moon could keep him changed. You gathered wolfsbane and werewolf blood for Seithkona Ulfrun's cure and found him guarding Ylfa, a bitten girl of eight. There was one dose. Bard gave it to Ylfa, who went home to her mother; Bard stayed in the ravine."
         }
       }
     },
@@ -550,7 +582,8 @@
               "sq106_scout_s_grey_cloak",
               "sq106_sidhe_brooch"
             ]
-          }
+          },
+          "recap": "Ranger Eyvor's best scout Thorvald went to watch a sidhe camp in western Skona and sent no word for a month. You found him inside it with their war maps, and fought off the sidhe druid who came for him - the brother of Niamh, the sidhe woman he loved. Thorvald took the maps home; he sits looking west."
         },
         "returned": {
           "text": "Don't tell the jarl.",
@@ -566,7 +599,8 @@
               "sq106_scout_s_grey_cloak",
               "sq106_sidhe_brooch"
             ]
-          }
+          },
+          "recap": "Ranger Eyvor's best scout Thorvald went to watch a sidhe camp in western Skona and sent no word for a month. You found him inside it with their war maps, and fought off the sidhe druid who came for him - the brother of Niamh, the sidhe woman he loved. Thorvald gave the maps back to her, and Eyvor won't tell the jarl."
         }
       }
     },
@@ -618,7 +652,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Ulfhamr",
+      "recap": "Werewolf skulkers, Ulfhamr's scouts, watched the Wolfsbane Rangers' camp from the north woods. You hunted them; something is gathering at the hold."
     },
     {
       "id": "sk_wolverines",
@@ -683,7 +719,8 @@
           }
         }
       },
-      "requires": "sk_skulkers"
+      "requires": "sk_skulkers",
+      "recap": "Young wolverines and brush cats driven out of the middle of the ravine blocked the north woods trail. You cleared it; everything is running from the werewolves."
     },
     {
       "id": "sk_tinglers",
@@ -733,7 +770,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Moon-Stone",
+      "recap": "Great tinglers grew fat on the Seithkona Circle's bad dreams and came to the stones at night. You drove them off; the seithkonas all dream the same thing."
     },
     {
       "id": "sk_wind_spirits",
@@ -784,7 +823,8 @@
           }
         }
       },
-      "requires": "sk_tinglers"
+      "requires": "sk_tinglers",
+      "recap": "Wind spirits on the eastern heights carried the werewolves' howls to the moon, louder every night. You silenced them."
     },
     {
       "id": "sk_moon_stone",
@@ -837,7 +877,8 @@
           }
         }
       },
-      "requires": "sk_wind_spirits"
+      "requires": "sk_wind_spirits",
+      "recap": "You read the Circle's moon-stone with Seithkona Saga: the moon running across the sky, and behind it a wolf, gaining. Hati, Fenrir's son. When he catches it, the long winter comes."
     },
     {
       "id": "sk_guards",
@@ -888,7 +929,8 @@
           }
         }
       },
-      "requires": "sk_wolverines"
+      "requires": "sk_wolverines",
+      "recap": "You thinned the werewolf guards patrolling round Ulfhamr, the werewolf hold in Skona's middle."
     },
     {
       "id": "sk_warders",
@@ -939,7 +981,8 @@
           }
         }
       },
-      "requires": "sk_guards"
+      "requires": "sk_guards",
+      "recap": "You broke the werewolf warders who keep Ulfhamr's wards of blood and moonlight, and Seithkona Ulfrun felt them give."
     },
     {
       "id": "sk_headsmen",
@@ -992,7 +1035,8 @@
         }
       },
       "group": true,
-      "requires": "sk_warders"
+      "requires": "sk_warders",
+      "recap": "With friends you hunted the wolfaur headsmen who hunt men in the south of the ravine and will lead Hati's host north."
     },
     {
       "id": "sk_ulfhamr",
@@ -1058,13 +1102,14 @@
           }
         }
       },
-      "requires": "sk_headsmen"
+      "requires": "sk_headsmen",
+      "recap": "You crept up to the ridge above Ulfhamr: black logs and bones, wolf-skulls on every post, and rangers' grey cloaks hung among the pelts on its gate. The Wolfsbane Rangers will take it for every one of them."
     },
     {
       "id": "sk_orms",
       "title": "The Green Orms",
       "level": 33,
-      "giver": "thorvald",
+      "giver": "sk_solvi",
       "offer": "The green orms on the western shore have come up out of the water and onto the paths. They've never done that.\n\nWill you [drive them back]?",
       "accept": "drive them back",
       "topics": {},
@@ -1079,15 +1124,15 @@
             42.4
           ],
           "radius": 50,
-          "goal": "Drive back the green orms about 400 m north of Thorvald",
+          "goal": "Drive back the green orms about 400 m north of Ranger Solvi",
           "target": "green orm",
           "count": 5,
           "id": "s1"
         },
         {
           "type": "talk",
-          "npc": "thorvald",
-          "goal": "Tell Thorvald",
+          "npc": "sk_solvi",
+          "goal": "Tell Ranger Solvi",
           "say": "Back in the water. Something in the ravine frightened them. Everything's frightened, this year.",
           "ending": "default",
           "id": "s2"
@@ -1108,13 +1153,15 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Western Strand",
+      "recap": "Green orms came up out of the water onto the western shore's paths, frightened by something in the ravine. You drove them back."
     },
     {
       "id": "sk_sidhe",
       "title": "The Strangers on the Strand",
       "level": 35,
-      "giver": "thorvald",
+      "giver": "sk_solvi",
       "offer": "The sidhe on the strand - strangers, from somewhere far off. They've always been odd. Now they shoot at anyone who comes near.\n\nWill you [push them back]?",
       "accept": "push them back",
       "topics": {},
@@ -1129,15 +1176,15 @@
             43.0
           ],
           "radius": 50,
-          "goal": "Push back the sidhe gaoite about 100 m north of Thorvald",
+          "goal": "Push back the sidhe gaoite about 100 m north of Ranger Solvi",
           "target": "sidhe gaoite",
           "count": 4,
           "id": "s1"
         },
         {
           "type": "talk",
-          "npc": "thorvald",
-          "goal": "Tell Thorvald",
+          "npc": "sk_solvi",
+          "goal": "Tell Ranger Solvi",
           "say": "They said something, as they fell back. 'The winter wolf comes, and your moon dies.' Even the strangers know.",
           "ending": "default",
           "id": "s2"
@@ -1159,13 +1206,14 @@
           }
         }
       },
-      "requires": "sk_orms"
+      "requires": "sk_orms",
+      "recap": "The sidhe strangers on the western strand began shooting at anyone who came near. You pushed them back, and as they fell back they said: the winter wolf comes, and your moon dies."
     },
     {
       "id": "sk_dryads",
       "title": "The Angry Wood",
       "level": 34,
-      "giver": "bard",
+      "giver": "sk_bersi",
       "offer": "The dryads of the south-east wood have turned on everyone. Something's burning their trees - from the south.\n\nWill you [calm the wood]?",
       "accept": "calm the wood",
       "topics": {},
@@ -1180,15 +1228,15 @@
             136.0
           ],
           "radius": 50,
-          "goal": "Calm the dryad blossoms about 820 m east of Bard",
+          "goal": "Calm the dryad blossoms about 820 m east of Ranger Bersi",
           "target": "dryad blossom",
           "count": 5,
           "id": "s1"
         },
         {
           "type": "talk",
-          "npc": "bard",
-          "goal": "Tell Bard",
+          "npc": "sk_bersi",
+          "goal": "Tell Ranger Bersi",
           "say": "Calmer. They showed me the burnt trees. Burnt from inside - claws, and fire.",
           "ending": "default",
           "id": "s2"
@@ -1209,13 +1257,15 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Drake Trail",
+      "recap": "The dryads of the south-east wood turned on everyone. You calmed them, and they showed Ranger Bersi their trees, burnt from the inside by claws and fire."
     },
     {
       "id": "sk_drakes",
       "title": "The Drake Trail",
       "level": 37,
-      "giver": "bard",
+      "giver": "sk_bersi",
       "offer": "Young silverscale drakes on the trail up from Malmohus. The dragon's brood, coming north. They'll find the werewolves sooner or later - and I don't know who I'd rather won.\n\nBring friends. Will you [break the drakes]?",
       "accept": "break the drakes",
       "topics": {},
@@ -1230,7 +1280,7 @@
             137.4
           ],
           "radius": 50,
-          "goal": "Break the young silverscale drakes about 800 m east of Bard",
+          "goal": "Break the young silverscale drakes about 800 m east of Ranger Bersi",
           "target": "young silverscale drake",
           "count": 3,
           "id": "s1"
@@ -1253,8 +1303,8 @@
         },
         {
           "type": "talk",
-          "npc": "bard",
-          "goal": "Tell Bard",
+          "npc": "sk_bersi",
+          "goal": "Tell Ranger Bersi",
           "say": "Let the wolves and men kill each other. That's their plan. Both threads, one trap. Midgard has to win both.",
           "ending": "default",
           "id": "s3"
@@ -1278,7 +1328,8 @@
         }
       },
       "group": true,
-      "requires": "sk_dryads"
+      "requires": "sk_dryads",
+      "recap": "With friends you broke the young silverscale drakes coming north up the trail from Malmohus, and found a drakulv banner: the dragon's eye over a wolf's skull. Let wolves and men kill each other, and the brood takes what's left. Midgard has to win both."
     }
   ]
 }

@@ -108,6 +108,7 @@ namespace DOL.GS.StoryQuests
         public string Text;                            // said / shown at the end
         public RewardsDef Rewards;                     // (default: the quest's)
         public bool Tragic;                            // the journal says so
+        public string Recap;                           // the journal: what you did, told for this ending
         [JsonProperty("wake_event")] public string WakeEvent;   // a dynamic event this ending sets off (a disturbance)
     }
 

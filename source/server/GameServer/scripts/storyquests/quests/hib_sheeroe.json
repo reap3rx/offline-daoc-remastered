@@ -260,7 +260,8 @@
               "sq216_madman_s_bracer",
               "sq216_glimmerling_cloak"
             ]
-          }
+          },
+          "recap": "Healer Bebhinn's husband Lochlann was elfshot by a glimmer archer and could only hum. You put the elfshot madmen to rest and followed the pull of a glowing arrowhead down the valley to the archer. Bebhinn broke the archer's own arrowhead, and Lochlann looked at her again."
         },
         "kept": {
           "text": "Take this.",
@@ -276,9 +277,11 @@
               "sq216_madman_s_bracer",
               "sq216_glimmerling_cloak"
             ]
-          }
+          },
+          "recap": "Healer Bebhinn's husband Lochlann was elfshot by a glimmer archer and could only hum. You put the elfshot madmen to rest and followed the pull of a glowing arrowhead down the valley to the archer. Bebhinn gave the arrowhead to the Muster instead, and sings Lochlann's four notes with him."
         }
-      }
+      },
+      "chain": "The Four Notes"
     },
     {
       "id": "sh_subverters",
@@ -350,7 +353,8 @@
           }
         }
       },
-      "requires": "elfshot"
+      "requires": "elfshot",
+      "recap": "Some of the elfshot, struck more than once, go raging down the valley at night, always south-east. You stopped them and found a faint light in every glimmer-glass splinter behind their eyes: the Glimmer makes lamps of the minds it takes."
     },
     {
       "id": "sh_four_notes",
@@ -473,7 +477,8 @@
           }
         }
       },
-      "requires": "sh_subverters"
+      "requires": "sh_subverters",
+      "recap": "Lochlann's four notes were the Glimmer King's call, the same Druid Ceallach heard from the lights over the Lough Gur crannog. You kept Ceallach alive on the west ridge while he sang a counter-song with a fifth note, and the touched stopped walking. The call can be broken."
     },
     {
       "id": "azure_village",
@@ -640,7 +645,8 @@
               "sq216_pale_horse_bracer",
               "sq216_inquisitor_s_ring"
             ]
-          }
+          },
+          "recap": "With friends you drove the Azure cleansers out of the lurikeen village in the northern hills, killed the pale horses carrying prisoners east and beat the inquisitor. Seven lurikeen came out of a locked hut alive, and Elder Cnoc chose to rebuild, with a watch-tower this time."
         },
         "west": {
           "text": "Take this. I won't need it in the west.",
@@ -657,10 +663,12 @@
               "sq216_pale_horse_bracer",
               "sq216_inquisitor_s_ring"
             ]
-          }
+          },
+          "recap": "With friends you drove the Azure cleansers out of the lurikeen village in the northern hills, killed the pale horses carrying prisoners east and beat the inquisitor. Seven lurikeen came out of a locked hut alive, and Elder Cnoc led his people west, together."
         }
       },
-      "group": true
+      "group": true,
+      "chain": "The Cleansing"
     },
     {
       "id": "sh_pale_pastures",
@@ -804,7 +812,8 @@
           }
         }
       },
-      "requires": "azure_village"
+      "requires": "azure_village",
+      "recap": "The Azure ledger said 'held'. You found the pen in the Pale Pastures where they kept lurikeen and touched folk to burn, broke it open and got every prisoner clear over the ridge. A list on the pen said: when the Inquisitor gives the word."
     },
     {
       "id": "sh_young_captain",
@@ -878,7 +887,8 @@
           }
         }
       },
-      "requires": "sh_pale_pastures"
+      "requires": "sh_pale_pastures",
+      "recap": "Ailill, a young Azure captain held prisoner by the Muster, warned you the Grand Inquisitor meant to burn the whole Healers' Valley. You killed the banishers with the pitch-carts on the ridge road and brought him their order: burn the valley, then the Muster's camp with whatever is in it - Ailill too."
     },
     {
       "id": "sh_azure_captains",
@@ -960,7 +970,8 @@
         }
       },
       "group": true,
-      "requires": "sh_young_captain"
+      "requires": "sh_young_captain",
+      "recap": "With friends you killed the Grand Inquisitor's three captains, Dsaldor, Thror and Coseal, who lit the Azure's pyres. Without them the Order can only preach, and the lurikeen of the north slept that night."
     },
     {
       "id": "sh_lords_west",
@@ -1025,7 +1036,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Glimmer Lords",
+      "recap": "Sentinel-Captain Maeve, up from Lough Gur, hunts the Glimmer's ten named lords. You killed Orist and Mianed, and Mianed left a slate of glimmer-glass listing mortal names with ranks beside them; the first was Gearoid Iarla, the sleeping Earl."
     },
     {
       "id": "sh_lords_middle",
@@ -1106,7 +1119,8 @@
         }
       },
       "group": true,
-      "requires": "sh_lords_west"
+      "requires": "sh_lords_west",
+      "recap": "With friends you killed Kelegur, Zeit and Meldun, the three lords holding the middle valleys, who were to be the Earl's captains. With the Earl asleep under his lake they have no army to lead."
     },
     {
       "id": "sh_lords_keepers",
@@ -1172,7 +1186,8 @@
           }
         }
       },
-      "requires": "sh_lords_middle"
+      "requires": "sh_lords_middle",
+      "recap": "You killed Xaquira and Arios, the lords who hang back while the lights gather round them. When Arios went out the valley went dark around him, and there were fewer lights after: they keep the King's lamps."
     },
     {
       "id": "sh_venlar",
@@ -1240,7 +1255,8 @@
         }
       },
       "group": true,
-      "requires": "sh_lords_keepers"
+      "requires": "sh_lords_keepers",
+      "recap": "With friends you went up the glowing East Valley and killed Glimmer Venlar, the King's guard-lord, who keeps the way to the Prince's Hollow. He died saying the Prince was waiting, and left a letter that wasn't meant for you."
     },
     {
       "id": "sh_answer",
@@ -1310,7 +1326,8 @@
           }
         }
       },
-      "requires": "sh_venlar"
+      "requires": "sh_venlar",
+      "recap": "In Lough Gur you took Cliodna's letter to the Glimmer King: 'The north for me, the south for you, and Lug between us.' You killed Glimmer Zanllvi on the road and found the King's answer in the Prince's Hollow: agreed. The mines, the revels, the wind, the fog and the lights were all one bargain."
     },
     {
       "id": "sh_saumer",
@@ -1363,7 +1380,8 @@
         }
       },
       "group": true,
-      "requires": "sh_answer"
+      "requires": "sh_answer",
+      "recap": "With friends you killed Glimmer Saumer, the oldest and strongest of the lords, at the western edge of the King's ring. As he fell, something enormous among the stones to the east looked at you."
     },
     {
       "id": "sh_broken_bargain",
@@ -1423,7 +1441,8 @@
               "sq216_unlit_lantern_torc",
               "sq216_ring_of_the_broken_bargain"
             ]
-          }
+          },
+          "recap": "Cliodna's north and the Glimmer King's south are both broken, but the King's answer names the Fomorian Eye. You walked down the dark valley with Druid Ceallach and sent the letter to Tara, so the King and his druids can watch the north."
         },
         "burned": {
           "text": "From Aine's Circle.",
@@ -1439,7 +1458,8 @@
               "sq216_unlit_lantern_torc",
               "sq216_ring_of_the_broken_bargain"
             ]
-          }
+          },
+          "recap": "Cliodna's north and the Glimmer King's south are both broken, but the King's answer names the Fomorian Eye. You walked down the dark valley with Druid Ceallach and burned the letter in blue flame, so that no one would ever read it again."
         }
       },
       "requires": "sh_saumer"

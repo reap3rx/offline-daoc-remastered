@@ -120,6 +120,36 @@
       ],
       "guild": "the Nalliten Runecasters",
       "idle": "The staves say the same thing every night. Fire under the ground, in the south."
+    },
+    {
+      "id": "gt_eirny",
+      "zone": 103,
+      "realm": 2,
+      "name": "Runecaster Eirny",
+      "model": 168,
+      "level": 28,
+      "pos": [
+        392,
+        1248,
+        123.7
+      ],
+      "guild": "the Nalliten Runecasters",
+      "idle": "The hills have always had their hosts. They've never had warm ground."
+    },
+    {
+      "id": "gt_tove",
+      "zone": 103,
+      "realm": 2,
+      "name": "Seithkona Tove",
+      "model": 168,
+      "level": 30,
+      "pos": [
+        985,
+        1402,
+        117.4
+      ],
+      "guild": "the Nalliten Runecasters",
+      "idle": "Half my sisters sing to something under the ground now. I sing louder."
     }
   ],
   "quests": [
@@ -301,7 +331,8 @@
               "sq103_black_pool_ring",
               "sq103_fiddler_s_bow_bracer"
             ]
-          }
+          },
+          "recap": "Torunn's son Eilif, eleven, learned the fiddle in one summer from the nacken of the black pool, and went back to pay for the lessons; the nacken's price is always a life. You broke its dancers and drove it back into the pool, and Eilif burned the fiddle that held the last tune. He can't play a note now."
         },
         "kept": {
           "text": "Take this, for my boy.",
@@ -317,7 +348,8 @@
               "sq103_black_pool_ring",
               "sq103_fiddler_s_bow_bracer"
             ]
-          }
+          },
+          "recap": "Torunn's son Eilif, eleven, learned the fiddle in one summer from the nacken of the black pool, and went back to pay for the lessons; the nacken's price is always a life. You broke its dancers and drove it back into the pool, and Eilif kept the fiddle, swearing never to play the last tune."
         }
       }
     },
@@ -485,7 +517,8 @@
               "sq103_seeress_veil",
               "sq103_flayer_s_hook_ring"
             ]
-          }
+          },
+          "recap": "Seeress Alfdis's apprentice Hild stole her stave of forbidden blood-runes and went to the gotawitches. You destroyed their seithr orbs and stopped the rite at the runestone, but Hild had used the runes. Alfdis kept the law and branded her herself, gently, and sent her to friends in Myrkwood."
         },
         "blame": {
           "text": "Take this. I won't need it where I'm going.",
@@ -501,7 +534,8 @@
               "sq103_unbranded_bracer",
               "sq103_flayer_s_hook_ring"
             ]
-          }
+          },
+          "recap": "Seeress Alfdis's apprentice Hild stole her stave of forbidden blood-runes and went to the gotawitches. You destroyed their seithr orbs and stopped the rite at the runestone, but Hild had used the runes. Alfdis took the blame - her stave, her teaching - and went into exile; Hild took her seat."
         }
       }
     },
@@ -553,7 +587,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "Fort Atla's Lakes",
+      "recap": "Wolf nipper packs came down to Fort Atla's walls at dusk, pushed out of the west, from Svealand where the snow came in summer. You thinned them."
     },
     {
       "id": "gt_hobgoblins",
@@ -604,7 +640,8 @@
           }
         }
       },
-      "requires": "gt_nippers"
+      "requires": "gt_nippers",
+      "recap": "Hobgoblin fish-catchers cut the fort's nets on the north lakes. You drove them off, and the barracks had fish for supper."
     },
     {
       "id": "gt_wildlings",
@@ -671,7 +708,8 @@
           }
         }
       },
-      "requires": "gt_hobgoblins"
+      "requires": "gt_hobgoblins",
+      "recap": "Wildlings camped by the lakes, further east than they had ever come. You broke the camp and found a drawing of a great wolf with its jaws over the moon, and the wildlings running from it: the Blodfelag's story, out of West Svealand."
     },
     {
       "id": "gt_drowned_souls",
@@ -721,7 +759,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Scale Trade",
+      "recap": "The drowned of a ship wrecked off the east shore walked the beach every night. You gave them rest, and Old Skald Hrafn made them a verse."
     },
     {
       "id": "gt_drowned_ship",
@@ -804,7 +844,8 @@
         }
       },
       "group": true,
-      "requires": "gt_drowned_souls"
+      "requires": "gt_drowned_souls",
+      "recap": "With friends you fought through the wreck's skeletal crew, still rowing, and searched the hold: a chest of warm red dragon-scales, shipped north to the Mother's priests."
     },
     {
       "id": "gt_outcasts",
@@ -855,7 +896,8 @@
           }
         }
       },
-      "requires": "gt_drowned_ship"
+      "requires": "gt_drowned_ship",
+      "recap": "The svartalf outcasts on the trade road stopped selling iron and began selling scale, and taking travellers for the Mother. You cleared the road; the dragon is waking, and buying."
     },
     {
       "id": "gt_scale_guards",
@@ -922,7 +964,8 @@
           }
         }
       },
-      "requires": "gt_outcasts"
+      "requires": "gt_outcasts",
+      "recap": "You broke the scale-traders' guards beside the old svartalf post and took their ledger: scale sold north, gold paid south, to the drakulv of Malmohus and their new Hierophant, who is after a volva in Myrkwood."
     },
     {
       "id": "gt_preacher",
@@ -975,13 +1018,14 @@
         }
       },
       "group": true,
-      "requires": "gt_scale_guards"
+      "requires": "gt_scale_guards",
+      "recap": "With friends you silenced the dragon-preacher who turned Gotar's svartalf outcasts to the drakulv. The camp scattered, though the scale-caravans still run."
     },
     {
       "id": "gt_hosts",
       "title": "The Restless Hosts",
       "level": 16,
-      "giver": "eilif",
+      "giver": "gt_eirny",
       "offer": "The hosts of the hills - wind and earth - have always been here. But they're restless. They're attacking anything that walks the hills.\n\nWill you [quiet them]?",
       "accept": "quiet them",
       "topics": {},
@@ -996,7 +1040,7 @@
             119.1
           ],
           "radius": 50,
-          "goal": "Quiet the hosts of the wind about 110 m east of Eilif",
+          "goal": "Quiet the hosts of the wind about 110 m east of Runecaster Eirny",
           "target": "host of the wind",
           "count": 4,
           "id": "s1"
@@ -1017,8 +1061,8 @@
         },
         {
           "type": "talk",
-          "npc": "eilif",
-          "goal": "Tell Eilif",
+          "npc": "gt_eirny",
+          "goal": "Tell Runecaster Eirny",
           "say": "Quieter. They're restless because the ground is warm. The ground's never warm, here.",
           "ending": "default",
           "id": "s3"
@@ -1039,7 +1083,9 @@
             ]
           }
         }
-      }
+      },
+      "chain": "The Warm Ground",
+      "recap": "The hosts of wind and earth in Gotar's southern hills grew restless and attacked anything that walked there. You quieted them; they were restless because the ground was warm, and the ground is never warm here."
     },
     {
       "id": "gt_pooks",
@@ -1089,13 +1135,14 @@
             ]
           }
         }
-      }
+      },
+      "recap": "The perfidious pooks on Gotar's east coast stopped playing pranks and began luring travellers off the cliffs. You hunted them for Flayer Kolr."
     },
     {
       "id": "gt_carrion",
       "title": "The Warm Vale",
       "level": 18,
-      "giver": "eilif",
+      "giver": "gt_eirny",
       "offer": "Carrion eaters gather in the south-east vale. They're feeding on something that died there - big things, all burnt.\n\nWill you [go and look]?",
       "accept": "go and look",
       "topics": {},
@@ -1110,7 +1157,7 @@
             118.4
           ],
           "radius": 50,
-          "goal": "Clear the carrion eaters about 820 m east of Eilif",
+          "goal": "Clear the carrion eaters about 820 m east of Runecaster Eirny",
           "target": "carrion eater",
           "count": 4,
           "id": "s1"
@@ -1133,9 +1180,9 @@
         },
         {
           "type": "talk",
-          "npc": "eilif",
-          "goal": "Tell Eilif",
-          "say": "Burnt from inside. Drakelings. They're coming up from the south. Hild at the seith circle will know more.",
+          "npc": "gt_eirny",
+          "goal": "Tell Runecaster Eirny",
+          "say": "Burnt from inside. Drakelings. They're coming up from the south. Seithkona Tove at the seith circle will know more.",
           "ending": "default",
           "id": "s3"
         }
@@ -1156,13 +1203,14 @@
           }
         }
       },
-      "requires": "gt_hosts"
+      "requires": "gt_hosts",
+      "recap": "Carrion eaters gathered over the south-east vale. You found elk and bear burnt from the inside on glassy earth, and small clawed tracks: drakelings, coming up from the south."
     },
     {
       "id": "gt_drakelings",
       "title": "Envy Drakelings",
       "level": 19,
-      "giver": "hild",
+      "giver": "gt_tove",
       "offer": "Envy drakelings on the southern edge. They covet everything - gold, fire, the light itself - and they eat what they can't take.\n\nWill you [drive them back]?",
       "accept": "drive them back",
       "topics": {},
@@ -1177,15 +1225,15 @@
             122.3
           ],
           "radius": 50,
-          "goal": "Drive back the envy drakelings about 200 m south-west of Hild",
+          "goal": "Drive back the envy drakelings about 200 m south-west of Seithkona Tove",
           "target": "envy drakeling",
           "count": 5,
           "id": "s1"
         },
         {
           "type": "talk",
-          "npc": "hild",
-          "goal": "Tell Hild",
+          "npc": "gt_tove",
+          "goal": "Tell Seithkona Tove",
           "say": "Back. For now. The dragon's spawn don't come north on their own. Something called them.",
           "ending": "default",
           "id": "s2"
@@ -1207,13 +1255,14 @@
           }
         }
       },
-      "requires": "gt_carrion"
+      "requires": "gt_carrion",
+      "recap": "Envy drakelings that covet everything crept up Gotar's southern edge from Myrkwood and Malmohus. You drove them back; the dragon's spawn don't come north on their own."
     },
     {
       "id": "gt_gotawitches",
       "title": "The Turned Circle",
       "level": 21,
-      "giver": "hild",
+      "giver": "gt_tove",
       "offer": "Half the seithkona at the circle have turned - they sing to the dragon now, with the gotawitches. They called the drakelings.\n\nBring friends. Will you [break the turned circle]?",
       "accept": "break the turned circle",
       "topics": {},
@@ -1228,7 +1277,7 @@
             118.3
           ],
           "radius": 40,
-          "goal": "Break the gotawitches about 20 m south of Hild",
+          "goal": "Break the gotawitches about 20 m south of Seithkona Tove",
           "target": "gotawitch",
           "count": 3,
           "id": "s1"
@@ -1265,8 +1314,8 @@
         },
         {
           "type": "talk",
-          "npc": "hild",
-          "goal": "Tell Hild",
+          "npc": "gt_tove",
+          "goal": "Tell Seithkona Tove",
           "say": "They were trying to finish the name. To call her by it - a dragon called by her true name wakes all the way.\n\nThe volva in Myrkwood. Everyone wants her. Go to Galplen - and go carefully. Myrkwood isn't Gotar.",
           "ending": "default",
           "id": "s4"
@@ -1290,7 +1339,8 @@
         }
       },
       "group": true,
-      "requires": "gt_drakelings"
+      "requires": "gt_drakelings",
+      "recap": "With friends you broke the gotawitches and the half of the seithkona who had turned to sing for the dragon and called the drakelings. On the circle's stone they had been carving her true name, trying to finish it."
     }
   ]
 }

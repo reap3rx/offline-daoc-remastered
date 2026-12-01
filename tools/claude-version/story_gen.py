@@ -117,6 +117,21 @@ class Zone:
                 q['endings'][k]['wake_event'] = e['wake_event']
         self.quests.append(q)
 
+    def story(self, chains, recaps):
+        """The journal's history (owner 2026-12-01: "a short summary of what you've already done in that quest chain ...
+        name the quest chain something"): each chain's name, on its first quest, and what you did in each quest - one
+        recap, or one per ending ({ending: text}) where the endings tell it differently. JournalBook.cs shows them."""
+        byid = {q['id']: q for q in self.quests}
+        for qid, name in chains.items():
+            byid[qid]['chain'] = name
+        for qid, r in recaps.items():
+            q = byid[qid]
+            if isinstance(r, dict):
+                for k, t in r.items():
+                    q['endings'][k]['recap'] = t
+            else:
+                q['recap'] = r
+
     def check(self):
         names = {'%s_%s' % (self.prefix(), slug(i['name'])) for i in self.items}
         npcs = {n['id'] for n in self.npcs}

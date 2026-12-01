@@ -654,7 +654,8 @@
     "joined": {
      "text": ""
     }
-   }
+   },
+   "recap": "Old Mother Hesketh of Cotswold Village saw a young adventurer go off alone toward trouble, if only she could remember who. You helped her remember, found them, and they joined you on the road."
   },
   {
    "id": "companion_mid",
@@ -1197,7 +1198,8 @@
     "joined": {
      "text": ""
     }
-   }
+   },
+   "recap": "Old Gunnar One-Ear of Mularn saw a young adventurer go off alone toward trouble, if only he could remember who. You helped him remember, found them, and they joined you on the road."
   },
   {
    "id": "companion_hib",
@@ -1768,7 +1770,8 @@
     "joined": {
      "text": ""
     }
-   }
+   },
+   "recap": "Old Tadhg of Mag Mell saw a young adventurer go off alone toward trouble, if only he could remember who. You helped him remember, found them, and they joined you on the road."
   }
  ]
 }
