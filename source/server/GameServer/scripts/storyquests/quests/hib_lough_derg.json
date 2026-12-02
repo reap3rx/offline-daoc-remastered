@@ -1747,7 +1747,8 @@
             "template": 60159273,
             "name": "anger sprite",
             "level": 11,
-            "tier": "green"
+            "tier": "green",
+            "model": 633
           },
           "count": 5,
           "text": "One of them drops what it was beating on: a goatskin drum, split clean across.",

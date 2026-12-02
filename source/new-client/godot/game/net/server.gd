@@ -1523,17 +1523,38 @@ const SMART_HEAL_TYPES := ["Heal", "HealOverTime"]
 ## A single-target friendly spell (a heal, a buff - target "Realm", no radius) in action combat or on the controller
 ## (owner 2026-11-23, Bugs & Fixes): the friendly nearest the crosshair (an event's people too), else you - not the group's
 ## lowest (that's the smart heals' job). True when it was such a spell (its target is now selected).
+## Owner 2026-12-02 (Bugs & Fixes: "the cursor will target the friendly bot/npc you're pointing at, and if you're looking
+## at nothing, it'll target yourself ... I tried targeting NPCs by clicking them with a mouse and casting renewal on them,
+## and it did not cast the spell on them"): the same without action combat - the friendly under the pointer - and in both
+## a friendly you picked yourself (clicked) stays the target; with neither, you. Heals included (the smart heals pick the
+## neediest).
 func _friendly_at_crosshair(line: int, level: int, ac) -> bool:
-	if ac == null or not bool(ac.get("on")) or not ac.has_method("friendly_at_crosshair"):
-		return false
 	var s := _spell_of(line, level)
 	if s.is_empty() or String(s.get("target", "")) != "Realm" or int(s.get("radius", 0)) != 0:
 		return false
 	var reach := float(s.get("range", 0)) * 0.025
-	if not ac.friendly_at_crosshair(reach if reach > 0.0 else 45.0):
-		var v := viewer()
-		if v and v.has_method("target_self"):
-			v.target_self()
+	if reach <= 0.0:
+		reach = 45.0
+	var v := viewer()
+	if v == null:
+		return false
+	if ac != null and bool(ac.get("on")) and ac.has_method("friendly_at_crosshair"):
+		if ac.friendly_at_crosshair(reach):
+			return true
+	elif v.has_method("_click_pick") and v.get_viewport().gui_get_hovered_control() == null:
+		var n = v._click_pick(v.get_viewport().get_mouse_position()).get("npc")
+		if n != null and is_instance_valid(n) and n.state.alive and n.is_friendly() and v.player != null \
+				and n.global_position.distance_to(v.player.global_position) <= reach:
+			if ac != null and ac.has_method("_select_quiet"):
+				ac._select_quiet(n)
+			elif client:
+				client.call("Target", int(n.spawn.get("oid", 0)), 0x8000 | 0x6000)
+			return true
+	var cur = v.npcs.target if v.npcs else null
+	if cur != null and is_instance_valid(cur) and cur.state.alive and cur.is_friendly():
+		return true                                      # (the friendly you clicked)
+	if v.has_method("target_self"):
+		v.target_self()
 	return true
 
 
@@ -1580,11 +1601,21 @@ func _heal_target_spell(s: Dictionary, player: Node3D) -> bool:
 	var reach := float(s.get("range", 0)) * 0.025
 	var best_oid := -1                                   # -1: you
 	var best := clampf(float(PlayerData.hp) / maxf(1.0, float(PlayerData.max_hp)), 0.0, 1.0)
+	var best_d := INF
 	var cands := {}                                      # oid -> health share
 	for g in PlayerData.group:
 		cands[int(g.get("oid", 0))] = float(g.get("hp", 1.0))
 	if int(world.get("pet_oid")) > 0:
 		cands[int(world.pet_oid)] = -1.0                 # (its NpcState says)
+	# (owner 2026-12-02: "I no longer want it restricted to groups. It should target the nearest bot/NPC (including event
+	# NPCs) who need a heal") - every friendly near, by its health share; the nearest among equals
+	for i in world.active:
+		var fn = world.active[i]
+		if fn == null or not is_instance_valid(fn) or not fn.state.alive or not fn.is_friendly():
+			continue
+		var foid := int(fn.spawn.get("oid", 0))
+		if foid > 0 and not cands.has(foid) and float(fn.state.health) < 0.999:
+			cands[foid] = -1.0
 	for oid in cands:
 		var st = world.by_oid.get(oid)
 		if st == null or not st.alive:
@@ -1594,9 +1625,11 @@ func _heal_target_spell(s: Dictionary, player: Node3D) -> bool:
 		if reach > 0.0 and at.distance_to(player.global_position) > reach:
 			continue
 		var frac: float = float(cands[oid]) if float(cands[oid]) >= 0.0 else float(st.health)
-		if frac < best - 0.001:
+		var d: float = at.distance_to(player.global_position)
+		if frac < best - 0.001 or (absf(frac - best) <= 0.001 and best_oid >= 0 and d < best_d):
 			best = frac
 			best_oid = int(oid)
+			best_d = d
 	if best_oid < 0:
 		if v.has_method("target_self"):
 			v.target_self()
@@ -1720,7 +1753,7 @@ func smart_heal_entries() -> Array:
 func smart_lines(e: Dictionary) -> Array:
 	var k := String(e.get("id", "")).substr(10)
 	var h := smart_heal(k)
-	var out := ["Casts your best %s heal on whoever in your group needs it most (you, if no one is hurt more)." % String(SMART_WORDS.get(k, k)),
+	var out := ["Casts your best %s heal on whoever near you needs it most - your group, bots, an event's people (you, if no one is hurt more)." % String(SMART_WORDS.get(k, k)),
 			"Now: %s" % String(h.get("name", "none known yet"))]
 	return out
 

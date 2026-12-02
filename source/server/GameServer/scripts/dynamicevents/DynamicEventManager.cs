@@ -323,6 +323,17 @@ namespace DOL.GS.DynamicEvents
                 return TryBotTargetLocked(bot, out target);
         }
 
+        static readonly System.Collections.Concurrent.ConcurrentDictionary<GameBot, long> _bossWait = new();
+
+        /// <summary>A boss stage with fewer than three others (people there, and bots already sent) besides this bot.</summary>
+        static bool BossShortHanded(ChainRuntime c, GameBot bot, int sent)
+        {
+            if (c.Stage?.Def.Type != "boss" || c.Stage.Boss is not { IsAlive: true } boss)
+                return false;
+            int there = c.PeopleNear(new Point3D(boss.X, boss.Y, boss.Z), Math.Max(1500, c.Stage.RadiusUnits * 1.5)).Count(p => p != bot);
+            return there + sent < HardcoreBotPolicy.BossCrewOthers;
+        }
+
         static bool TryBotTargetLocked(GameBot bot, out BotEventTarget target)
         {
             target = null;
@@ -332,7 +343,8 @@ namespace DOL.GS.DynamicEvents
             Vector3 bestAt = default;
             foreach (ChainRuntime c in Chains)
             {
-                if (c.Region != bot.CurrentRegion || c.Def.Levels == null || bot.Level < c.Def.Levels[0] - 2 || bot.Level < c.Def.BotMinLevel)
+                if (c.Region != bot.CurrentRegion || c.Def.Levels == null || bot.Level < c.Def.BotMinLevel ||
+                    !HardcoreBotPolicy.EventLevelOk(bot.Level, c.Def.Levels[0], Hardcore.On))
                     continue;
                 Vector3 at;
                 if (c.Stage != null)
@@ -347,6 +359,10 @@ namespace DOL.GS.DynamicEvents
                 foreach (GameBot old in mine.Where(kv => kv.Value < now || !kv.Key.IsAlive).Select(kv => kv.Key).ToList())
                     mine.Remove(old);
                 if (mine.Count >= (c.Def.Bots > 0 ? c.Def.Bots : BotsPerEvent) && !mine.ContainsKey(bot))
+                    continue;
+                // a mortal bot doesn't walk into a boss fight that hasn't enough hands - counting the bots already
+                // on their way (owner 2026-12-02)
+                if (Hardcore.On && !mine.ContainsKey(bot) && BossShortHanded(c, bot, mine.Count))
                     continue;
                 double dx = bot.X - at.X, dy = bot.Y - at.Y, d = Math.Sqrt(dx * dx + dy * dy);
                 // a siege's chains (an island assault, its raids) call from anywhere in the region, and come first
@@ -416,6 +432,33 @@ namespace DOL.GS.DynamicEvents
             }
             else
                 return false;
+            // a mortal bot waits back from a boss until three others are there with it, a while, then goes
+            // (owner 2026-12-02: "Safer events")
+            if (Hardcore.On && c.Stage?.Def.Type == "boss" && c.Stage.Boss is { IsAlive: true } boss)
+            {
+                if (BossShortHanded(c, bot, 0) && !(bot.InCombat && bot.TargetObject == boss))
+                {
+                    long since = _bossWait.GetOrAdd(bot, now);
+                    if (now - since > HardcoreBotPolicy.BossWaitMs)
+                    {
+                        _bossWait.TryRemove(bot, out _);
+                        lock (_botsAt)
+                            if (_botsAt.TryGetValue(c, out var gone))
+                                gone.Remove(bot);
+                        return false;
+                    }
+                    Vector3 mid = c.Stage.Center;
+                    Vector2 away = new(bot.X - mid.X, bot.Y - mid.Y);
+                    if (away.LengthSquared() < 1f)
+                        away = new Vector2(1, 0);
+                    away = Vector2.Normalize(away) * (float)Math.Max(1200, c.Stage.RadiusUnits * 1.6);
+                    at = new Vector3(mid.X + away.X, mid.Y + away.Y, mid.Z);
+                    foe = null;
+                    doing = $"{c.Def.Title}: waiting for more hands before {boss.Name}";
+                }
+                else
+                    _bossWait.TryRemove(bot, out _);
+            }
             if (BotWaypoint?.Invoke(c, bot) is Vector3 way)
             {
                 // across the water first (a siege's island): to the roane at the shore, fighting only what's on the way

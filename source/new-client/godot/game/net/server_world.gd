@@ -1127,7 +1127,8 @@ func _message(d: Dictionary) -> void:
 		phenomena.call("play", String(d.text).split("|"))
 		return
 	if String(d.text).begins_with("#HCDEATH|") or String(d.text).begins_with("#HCGHOST|") or String(d.text).begins_with("#HCWORLD|") \
-			or String(d.text).begins_with("#EPITAPH|") or String(d.text).begins_with("#MEMORIAL|") or String(d.text).begins_with("#MEMIDX|") or String(d.text).begins_with("#MEMLIST|"):   # the Hardcore world (Hardcore.cs)
+			or String(d.text).begins_with("#EPITAPH|") or String(d.text).begins_with("#MEMORIAL|") or String(d.text).begins_with("#MEMIDX|") or String(d.text).begins_with("#MEMLIST|") \
+			or String(d.text).begins_with("#REGIDX|") or String(d.text).begins_with("#REGLIST|"):   # the Hardcore world (Hardcore.cs; the registry: owner 2026-12-02, "a combat window chat message still")
 		HcUi.handle(self, String(d.text))
 		return
 	if String(d.text).begins_with("#DIFF|"):              # the world's difficulty (WorldDifficulty.cs): level|name

@@ -90,8 +90,9 @@ namespace DOL.GS
                         continue;
                     lock (Lock)
                         ByZone[marks[0].Zone] = marks;
-                    foreach (Mark m in marks)
-                        ShowOrb(m);
+                    // (owner 2026-12-02: "now that we've got the spawns correct, can we get rid of all of the marks from
+                    // appearing in game?") - the marks are kept for the zone builder, but their orbs stay hidden after a
+                    // restart; a new mark shows its own, and /zmark show brings the rest back
                 }
             }
             catch (Exception ex)
@@ -254,6 +255,26 @@ namespace DOL.GS
             }
         }
 
+        /// <summary>/zmark show | hide: every mark's orb, in every zone (hidden after a restart).</summary>
+        public static int ShowAll(bool show)
+        {
+            List<Mark> all;
+            lock (Lock)
+                all = ByZone.Values.SelectMany(l => l).ToList();
+            if (show)
+            {
+                foreach (Mark m in all)
+                    if (!Orbs.ContainsKey(m.Id))
+                        ShowOrb(m);
+                return Orbs.Count;
+            }
+            int n = Orbs.Count;
+            foreach (GameNPC orb in Orbs.Values.ToList())
+                orb.Delete();
+            Orbs.Clear();
+            return n;
+        }
+
         static string Short(string s, int n) => s.Length <= n ? s : s[..(n - 1)] + ".";
 
         /// <summary>The window's lists and the marks nearby: "#ZMARK|{json}".</summary>
@@ -284,7 +305,8 @@ namespace DOL.GS
 namespace DOL.GS.Commands
 {
     [CmdAttribute("&zmark", ePrivLevel.Player, "Mark a spot for the zone's design (opens the window)",
-        "/zmark - the window", "/zmark del [id] - remove a mark (the nearest without an id)", "/zmark list")]
+        "/zmark - the window", "/zmark del [id] - remove a mark (the nearest without an id)", "/zmark list",
+        "/zmark show | hide - the marks' orbs (hidden after a restart)")]
     public class ZoneMarkCommandHandler : AbstractCommandHandler, ICommandHandler
     {
         public void OnCommand(GameClient client, string[] args)
@@ -315,6 +337,10 @@ namespace DOL.GS.Commands
                     DisplayMessage(client, m != null ? $"Mark {m.Id} removed." : "No mark to remove (none within 2000 units).");
                     break;
                 }
+                case "show":
+                case "hide":
+                    DisplayMessage(client, sub == "show" ? $"{ZoneMarks.ShowAll(true)} mark orbs shown." : $"{ZoneMarks.ShowAll(false)} mark orbs hidden.");
+                    return;
                 case "list":
                     foreach (ZoneMarks.Mark m in ZoneMarks.Near(p, 20))
                         DisplayMessage(client, $"{m.Id}: {m.Kind}, {m.Theme}, {m.Difficulty}, {m.Size}, {m.Time} at {m.X},{m.Y}" +

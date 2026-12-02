@@ -157,7 +157,8 @@
           "mob": {
             "template": 5232525,
             "name": "ruthless brigand",
-            "level": 41
+            "level": 41,
+            "model": 18
           },
           "count": 5,
           "id": "s3"
@@ -191,7 +192,8 @@
                 "template": 5232525,
                 "name": "Harrow Vane, Brigand-Captain",
                 "level": 45,
-                "health_mult": 2.5
+                "health_mult": 2.5,
+                "model": 18
               },
               "success": "Harrow Vane, Brigand-Captain falls.",
               "fail": "You fall back.",
@@ -205,7 +207,8 @@
                     "level": [
                       40,
                       41
-                    ]
+                    ],
+                    "model": 18
                   }
                 ]
               }

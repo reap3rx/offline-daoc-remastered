@@ -1212,7 +1212,8 @@
         34,
         36
        ],
-       "guild": "the Glimmer"
+       "guild": "the Glimmer",
+       "model": 2332
       },
       {
        "template": 60157791,
@@ -1264,7 +1265,8 @@
          34,
          36
         ],
-        "guild": "the Glimmer"
+        "guild": "the Glimmer",
+        "model": 2332
        }
       ]
      },
@@ -1314,7 +1316,8 @@
         34,
         36
        ],
-       "guild": "the Glimmer"
+       "guild": "the Glimmer",
+       "model": 2332
       }
      ],
      "boss": {

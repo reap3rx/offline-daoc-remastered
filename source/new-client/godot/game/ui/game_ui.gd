@@ -95,6 +95,7 @@ var learned: Control                         # the new spell / style / ability b
 ## weights are already new - UiArt.reload_text; the rest pick their sizes up as they draw).
 func text_changed() -> void:
 	root.theme = UiArt.tooltip_theme()
+	UiArt.install_tooltips()
 	for c in [chat, chat_combat]:
 		if c and is_instance_valid(c):
 			c.apply_text()
@@ -111,6 +112,7 @@ func _ready() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	root.theme = UiArt.tooltip_theme()
+	UiArt.install_tooltips()
 	var cfg := UiArt.load_settings()
 	ui_scale = float(cfg.get_value("interface", "ui_scale", 1.0))
 	get_viewport().size_changed.connect(_rescale)

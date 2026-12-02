@@ -311,7 +311,7 @@ namespace DOL.GS
 
         // ---- a better look --------------------------------------------------------------------------------------------
 
-        private static readonly Dictionary<(int, int, int), List<DbItemTemplate>> _looks = new();
+        private static readonly Dictionary<(int, int, int), List<(string Key, int Level, DbItemTemplate T)>> _looks = new();
         private static readonly Lock _looksLock = new();
 
         /// <summary>The model of a higher-level plain item of the same kind, slot and realm (10 to 25 levels up, within
@@ -323,42 +323,62 @@ namespace DOL.GS
 
         private static bool Endgame(DbItemTemplate t) => t.Level >= 48 || EndgameWords.Any(w => t.Name?.Contains(w, StringComparison.OrdinalIgnoreCase) == true);
 
-        /// <summary>The model of a plain item of its kind from `from` to `to` levels above (within 47), never an end-game look.</summary>
-        public static void BetterLook(DbItemTemplate u, int level, int from, int to)
+        /// <summary>The distinct looks of a kind, slot and realm (one entry a look as the client draws it - LookKeys: many
+        /// model numbers draw the same thing), each at the lowest level a plain item of it has, never an end-game look.</summary>
+        private static List<(string Key, int Level, DbItemTemplate T)> LooksOf(DbItemTemplate u)
         {
-            if (level >= 47)
-                return;
-            List<DbItemTemplate> pool;
             (int, int, int) key = (u.Object_Type, u.Item_Type, u.Realm);
             lock (_looksLock)
             {
-                if (!_looks.TryGetValue(key, out pool))
+                if (_looks.TryGetValue(key, out var have))
+                    return have;
+                var byKey = new Dictionary<string, (string Key, int Level, DbItemTemplate T)>();
+                try
                 {
-                    pool = new List<DbItemTemplate>();
-                    try
+                    WhereClause w = DB.Column("Object_Type").IsEqualTo(u.Object_Type).And(DB.Column("Item_Type").IsEqualTo(u.Item_Type))
+                        .And(DB.Column("Model").IsGreaterThan(0));
+                    foreach (DbItemTemplate t in GameServer.Database.SelectObjects<DbItemTemplate>(w))
                     {
-                        WhereClause w = DB.Column("Object_Type").IsEqualTo(u.Object_Type).And(DB.Column("Item_Type").IsEqualTo(u.Item_Type))
-                            .And(DB.Column("Model").IsGreaterThan(0)).And(DB.Column("Level").IsGreaterOrEqualTo(25));
-                        foreach (DbItemTemplate t in GameServer.Database.SelectObjects<DbItemTemplate>(w))
-                            if ((t.Realm == u.Realm || t.Realm == 0) && t.Id_nb?.StartsWith("nu", StringComparison.OrdinalIgnoreCase) != true
-                                && t.Id_nb?.Contains('#') != true && t.Id_nb?.StartsWith("Unique_") != true && t.Level <= 50)
-                                pool.Add(t);
+                        if ((t.Realm != u.Realm && t.Realm != 0) || t.Id_nb?.StartsWith("nu", StringComparison.OrdinalIgnoreCase) == true
+                            || t.Id_nb?.Contains('#') == true || t.Id_nb?.StartsWith("Unique_") == true || t.Level < 1 || t.Level > 50 || Endgame(t))
+                            continue;
+                        string k = LookKeys.Key(t.Item_Type, t.Model, t.Extension);
+                        if (!byKey.TryGetValue(k, out var cur) || t.Level < cur.Level)
+                            byKey[k] = (k, t.Level, t);
                     }
-                    catch (Exception e)
-                    {
-                        log.Warn($"SpecialLoot.BetterLook: {key}: {e.Message}");
-                    }
-                    _looks[key] = pool;
                 }
+                catch (Exception e)
+                {
+                    log.Warn($"SpecialLoot.LooksOf: {key}: {e.Message}");
+                }
+                var list = byKey.Values.OrderBy(x => x.Level).ToList();
+                _looks[key] = list;
+                return list;
             }
-            int lo = level + from, hi = Math.Min(47, level + to);
-            List<DbItemTemplate> fit = pool.FindAll(t => t.Level >= lo && t.Level <= hi && t.Model != u.Model && !Endgame(t));
+        }
+
+        /// <summary>A look of the drop's kind first seen `from` to `to` levels from its own (within 47), one that really
+        /// differs from the one it has (owner 2026-12-02: "random drops have different looks to them, with rarer drops
+        /// being the nicer looking armor appearances" - LootOverhaul.Apply asks lower for a plain drop, higher for a rare
+        /// one). The nearest ones when none fall in the band.</summary>
+        public static void BetterLook(DbItemTemplate u, int level, int from, int to)
+        {
+            if (level >= 47 && from > 0)
+                return;
+            List<(string Key, int Level, DbItemTemplate T)> looks = LooksOf(u);
+            if (looks.Count == 0)
+                return;
+            int lo = Math.Max(1, level + from), hi = Math.Min(47, level + to);
+            string mine = LookKeys.Key(u.Item_Type, u.Model, u.Extension);
+            var fit = looks.FindAll(l => l.Level >= lo && l.Level <= hi && l.Key != mine);
+            if (fit.Count == 0)
+                fit = looks.Where(l => l.Key != mine && l.Level <= 47).OrderBy(l => Math.Abs(l.Level - (lo + hi) / 2)).Take(3).ToList();
             if (fit.Count == 0)
                 return;
-            DbItemTemplate pick = fit[Util.Random(0, fit.Count - 1)];
+            DbItemTemplate pick = fit[Util.Random(0, fit.Count - 1)].T;
             u.Model = pick.Model;
-            if (u.Extension == 0 && pick.Extension > 0)
-                u.Extension = pick.Extension;
+            if (u.Item_Type == (int) eInventorySlot.TorsoArmor || (u.Extension == 0 && pick.Extension > 0))
+                u.Extension = pick.Extension;      // (a torso's extension is part of its look: its mesh)
         }
     }
 }

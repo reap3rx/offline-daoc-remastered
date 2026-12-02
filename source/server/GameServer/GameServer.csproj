@@ -1,4 +1,4 @@
-﻿<Project>
+<Project>
     <PropertyGroup>
         <BaseIntermediateOutputPath>..\build\GameServer\$(Configuration)\</BaseIntermediateOutputPath>
     </PropertyGroup>
@@ -94,5 +94,6 @@
         <EmbeddedResource Include="scripts\zonebuilds\*.json" LogicalName="ZoneBuilds.%(Filename)%(Extension)" />
         <EmbeddedResource Include="scripts\reputation\*.json" LogicalName="Reputation.%(Filename)%(Extension)" />
         <EmbeddedResource Include="gameutils\data\level_bands.json" />
+    <EmbeddedResource Include="gameutils\data\look_keys.json" LogicalName="LookKeys.json" />
     </ItemGroup>
 </Project>

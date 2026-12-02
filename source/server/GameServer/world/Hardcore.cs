@@ -638,10 +638,42 @@ public static class Hardcore
 
     public static bool IsGhost(GamePlayer p) => p != null && Ghosts.ContainsKey(p);
 
+    /// <summary>Fallen for good (a ghost now, or will be at its next log-in) - not just lingering.</summary>
+    public static bool HasFallen(GamePlayer p) => On && p != null && (Ghosts.ContainsKey(p) || LifeOf(p).Fallen);
+
+    /// <summary>The character list's place line for a Hardcore character (PacketLib1104.SendCharacterOverview): "@fallen"
+    /// for one whose spirit has passed, "@dying" for one whose spirit still lingers, else null (owner 2026-12-02: "there
+    /// needs to be something on the character select screen that indicates the character is dead").</summary>
+    public static string OverviewMark(string characterId)
+    {
+        if (!On || string.IsNullOrEmpty(characterId))
+            return null;
+        try
+        {
+            DbHardcoreLife l = Lives.TryGetValue("p:" + characterId, out DbHardcoreLife have) ? have
+                : DOLDB<DbHardcoreLife>.SelectObject(DB.Column("LifeKey").IsEqualTo("p:" + characterId));
+            if (l == null)
+                return null;
+            if (l.Fallen)
+            {
+                DbHardcoreFallen rec = DOLDB<DbHardcoreFallen>.SelectObject(DB.Column("FallenId").IsEqualTo(l.FallenId));
+                if (rec != null && !rec.Undone)
+                    return "@fallen";
+            }
+            return l.LingerLeft > 0 ? "@dying" : null;
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("hardcore overview: " + ex.Message);
+            return null;
+        }
+    }
+
     /// <summary>A fallen player rises as a ghost at their grave (or the memorial wall).</summary>
     public static void Ghost(GamePlayer p, DbHardcoreFallen rec)
     {
         Ghosts[p] = rec;
+        PersonalCompanions.SendAway(p, true);          // (owner 2026-12-02: the dead walk alone)
         (ushort region, int x, int y, int z, ushort h) = Graveyard.GhostSpot(rec);
         Passing[p] = 0;
         try
@@ -673,6 +705,15 @@ public static class Hardcore
             if (p.ObjectState != GameObject.eObjectState.Active || !Ghosts.ContainsKey(p))
                 return 0;
             p.Stealth(true);
+            // everything a death changed on the player's side, told again (owner 2026-12-02: "when you release it still
+            // does not let you move around in action camera or with the controller. It does when you log back in"):
+            // alive, the death window gone, the speed, the action mode
+            NewClient.Send(p, "#HCDEATH|0");
+            p.Out.SendPlayerRevive(p);
+            p.Out.SendStatusUpdate();
+            p.Out.SendUpdateMaxSpeed();
+            if (ActionCombat.IsActive(p))
+                ActionCombat.Send(p, "mode|1");
             NewClient.Send(p, $"#HCGHOST|1|{rec.FallenId}|{Clean(rec.Name)}");
             p.Out.SendMessage("You walk among the dead now: unseen and unheard. Read the graves; you cannot leave this place.",
                 eChatType.CT_YouDied, eChatLoc.CL_SystemWindow);

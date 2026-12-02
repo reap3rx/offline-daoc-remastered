@@ -93,7 +93,8 @@
         48,
         50
        ],
-       "guild": "the Glimmer"
+       "guild": "the Glimmer",
+       "model": 618
       },
       {
        "template": 60161430,
@@ -102,7 +103,8 @@
         47,
         49
        ],
-       "guild": "the Glimmer"
+       "guild": "the Glimmer",
+       "model": 2332
       }
      ],
      "success": "The garrison breaks.",
@@ -1023,7 +1025,8 @@
          48,
          50
         ],
-        "guild": "the Glimmer"
+        "guild": "the Glimmer",
+        "model": 618
        }
       ]
      },
@@ -1127,7 +1130,8 @@
          48,
          50
         ],
-        "guild": "the Glimmer"
+        "guild": "the Glimmer",
+        "model": 618
        }
       ]
      },

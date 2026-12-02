@@ -275,7 +275,9 @@ public static class TreasureChests
                 z.Pending.Add(GameLoop.GameLoopTime + wait);
             }
         }
-        if (chest.Trapped)
+        // (owner 2026-12-02: "while it's funny in the standard server, it's probably too unfair in hardcore to get killed
+        // by a treasure chest" - the Hardcore world's chests are never trapped)
+        if (chest.Trapped && !Hardcore.On)
         {
             Spring(chest, who);
             return true;

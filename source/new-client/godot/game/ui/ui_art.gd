@@ -448,11 +448,30 @@ static func bar_style(state: int) -> StyleBox:
 
 ## Tooltips the client's way: a short caption in a dark box (the client's tooltips.csv is captions; item details
 ## live in the information window). Tooltips are their own little windows, so the size is screen pixels.
+## Every tooltip the same dark box, wherever its control lives (owner 2026-12-02: the new windows outside the game UI's
+## layer - the journal book, the parchment pages, the graveyard's tablets - showed Godot's own half-clear tooltip): the
+## tooltip look put on the default theme every control falls back to.
+static func install_tooltips() -> void:
+	var t := tooltip_theme()
+	var d := ThemeDB.get_default_theme()
+	if d == null:
+		return
+	d.set_stylebox("panel", "TooltipPanel", t.get_stylebox("panel", "TooltipPanel"))
+	d.set_font("font", "TooltipLabel", t.get_font("font", "TooltipLabel"))
+	d.set_font_size("font_size", "TooltipLabel", t.get_font_size("font_size", "TooltipLabel"))
+	for k in ["font_color", "font_shadow_color"]:
+		d.set_color(k, "TooltipLabel", t.get_color(k, "TooltipLabel"))
+	for k in ["shadow_offset_x", "shadow_offset_y"]:
+		d.set_constant(k, "TooltipLabel", t.get_constant(k, "TooltipLabel"))
+
+
 static func tooltip_theme() -> Theme:
 	var t := Theme.new()
 	var panel := StyleBoxFlat.new()
-	panel.bg_color = Color(0.03, 0.028, 0.025, 0.94)       # dark, a thin gold rim; room to breathe (owner 2026-11-16:
-	panel.border_color = Color(0.62, 0.5, 0.28, 0.9)       # "too cramped")
+	panel.bg_color = Color(0.03, 0.028, 0.025, 0.98)       # dark, a thin gold rim; room to breathe (owner 2026-11-16:
+	panel.border_color = Color(0.62, 0.5, 0.28, 1.0)       # "too cramped"); solid (owner 2026-12-02: "too transparent,
+	panel.shadow_color = Color(0, 0, 0, 0.45)              # hard to see against the new UI elements") with a soft
+	panel.shadow_size = 4                                  # shadow to lift it off the parchment
 	panel.set_border_width_all(1)
 	panel.set_corner_radius_all(3)
 	panel.content_margin_left = 10

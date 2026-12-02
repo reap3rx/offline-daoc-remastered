@@ -1445,14 +1445,14 @@
      "boss": {
       "template": 60165444,
       "name": "Mog the Highwayman",
-      "level": 9,
+      "level": 8,
       "size": 60,
       "pos": [
        560,
        480,
        128.3
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 50,
@@ -1576,9 +1576,9 @@
      "boss": {
       "template": 60166491,
       "name": "Grubb Bigfist",
-      "level": 10,
+      "level": 8,
       "size": 70,
-      "health_mult": 2.5
+      "health_mult": 1.6
      },
      "adds": {
       "every_s": 50,

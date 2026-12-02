@@ -307,10 +307,25 @@ func pressed(event: InputEvent, id: String) -> bool:
 
 ## Does this event (pressed or released) belong to the action? Modifiers ignored - a release often comes without
 ## them (Action Combat's hold-to-charge / hold-to-guard buttons).
+## A press that is exactly another action's key, with its modifiers (Ctrl+T, the torch), isn't this one's (T) - owner
+## 2026-12-02: "My torch suddenly quit working ... control + t did not work" in action combat: a button there bound to T
+## took Ctrl+T first (and the controller's torch, which presses your torch key).
 func matches(event: InputEvent, id: String) -> bool:
 	for d in _held.get(id, []):
 		if _event_is(event, d, false):
+			if event.is_pressed() and not _event_is(event, d, true) and _exactly_other(event, id):
+				return false
 			return true
+	return false
+
+
+func _exactly_other(event: InputEvent, id: String) -> bool:
+	for other in _held:
+		if other == id:
+			continue
+		for d in _held[other]:
+			if _event_is(event, d, true):
+				return true
 	return false
 
 

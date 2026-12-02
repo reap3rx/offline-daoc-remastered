@@ -1632,7 +1632,8 @@
                 "template": 12967,
                 "name": "Accolon of Gaul",
                 "level": 25,
-                "health_mult": 2.2
+                "health_mult": 2.2,
+                "model": 28
               },
               "success": "Accolon of Gaul falls.",
               "fail": "You fall back."

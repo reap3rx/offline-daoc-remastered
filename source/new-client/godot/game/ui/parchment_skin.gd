@@ -98,8 +98,10 @@ static func _on_added(n: Node) -> void:
 		return
 	var p: Node = n.get_parent()
 	while p != null:
-		if p is ClassicWindow:
-			if p.has_meta("parchment"):
+		if p is Window:
+			return                                          # (a popup of its own - a tooltip: owner 2026-12-02, "tool tips
+		if p is ClassicWindow:                              # are still transparent": its dark box was washed tan, its
+			if p.has_meta("parchment"):                     # cream text inked brown; it keeps its own look)
 				_ink_later.call_deferred(n)
 			return
 		p = p.get_parent()
@@ -111,6 +113,8 @@ static func _ink_later(n: Variant) -> void:      # (untyped: it may be gone by t
 
 
 static func ink_tree(n: Node) -> void:
+	if n is Window:
+		return                                             # (a tooltip or popup open over it keeps its own look)
 	if n is Control:
 		ink(n as Control)
 	for c in n.get_children():
@@ -136,6 +140,8 @@ static func on_paper(ci: CanvasItem) -> bool:
 		return true
 	var p: Node = ci
 	while p != null:
+		if p is Window:
+			return false                                    # (a tooltip's own drawing: not on the paper)
 		if p is ClassicWindow:
 			if p.has_meta("parchment"):
 				ci.set_meta("_paper", true)

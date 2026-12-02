@@ -83,6 +83,14 @@ snow_cover={
 "type": "float",
 "value": 0.0
 }
+snow_map={
+"type": "vec4",
+"value": Vector4(0, 0, 8000, 0)
+}
+snow_map_tex={
+"type": "sampler2D",
+"value": ""
+}
 season_leaf={
 "type": "color",
 "value": Color(1, 1, 1, 0)

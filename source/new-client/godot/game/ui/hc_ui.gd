@@ -95,6 +95,7 @@ func _on_death(f: PackedStringArray) -> void:
 		if _death:
 			_death.visible = false
 		_death_until = 0
+		_restore_controls()
 		return
 	if _death == null:
 		_build_death()
@@ -235,6 +236,45 @@ func _hide_release() -> void:
 
 # ---------------------------------------------------------------- the ghost
 
+## A death's leftovers on this side, cleared (owner 2026-12-02: "when you release it still does not let you move around in
+## action camera or with the controller. It does when you log back in to that character"): the body standing, the old
+## death window shut, nothing focused, no hidden question still holding the pad, the action camera's cursor let go. Three
+## seconds on, what still keeps the controls free is written to the log (a ghost that still can't move says why there).
+func _restore_controls() -> void:
+	var sc := get_tree().current_scene
+	if sc == null:
+		return
+	var p = sc.get("player")
+	if p and p.get("dead") == true and p.has_method("revive"):
+		p.revive()
+	var ui = sc.get("ui")
+	if ui and ui.has_method("show_release"):
+		ui.show_release(false)
+	get_viewport().gui_release_focus()
+	for n in get_tree().get_nodes_in_group("ui_modal"):
+		if n is CanvasItem and not (n as CanvasItem).is_visible_in_tree():
+			n.remove_from_group("ui_modal")
+	var ac = sc.get("action_combat")
+	if ac:
+		ac.set("_toggle_free", false)
+		ac.set("_win_free", false)
+	get_tree().create_timer(3.0).timeout.connect(_report_controls)
+
+
+func _report_controls() -> void:
+	var sc := get_tree().current_scene
+	if sc == null or sc.get("player") == null:
+		return
+	var p = sc.get("player")
+	var ac = sc.get("action_combat")
+	var modal := []
+	for n in get_tree().get_nodes_in_group("ui_modal"):
+		modal.append("%s(%s)" % [n.name, (n as CanvasItem).is_visible_in_tree() if n is CanvasItem else "?"])
+	var f := get_viewport().gui_get_focus_owner()
+	print("[hc] controls after death: dead=%s input=%s cc='%s' ghost=%s action_on=%s cursor=%s playing=%s focus=%s modal=%s" % [
+			p.get("dead"), p.get("input_enabled"), p.get("cc"), p.get("ghost"), ac.get("on") if ac else "-",
+			p.get("action_cursor"), Server.playing, f.name if f else "-", modal])
+
 func _on_ghost(f: PackedStringArray) -> void:
 	var on := f.size() > 1 and f[1] == "1"
 	if not on:
@@ -251,6 +291,7 @@ func _on_ghost(f: PackedStringArray) -> void:
 	if _death:
 		_death.visible = false
 	_death_until = 0
+	_restore_controls()
 	if _ghost:
 		return
 	_ghost = Control.new()

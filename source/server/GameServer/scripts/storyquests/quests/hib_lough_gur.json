@@ -1334,7 +1334,8 @@
           "mob": {
             "template": 60161430,
             "name": "glimmer light",
-            "level": 33
+            "level": 33,
+            "model": 2332
           },
           "count": 4,
           "text": "Each light, as it goes out, makes a sound like someone sighing in their sleep.",
@@ -1634,7 +1635,8 @@
                     "level": [
                       33,
                       34
-                    ]
+                    ],
+                    "model": 2332
                   }
                 ]
               },
@@ -2226,7 +2228,8 @@
                     "level": [
                       36,
                       37
-                    ]
+                    ],
+                    "model": 2332
                   },
                   {
                     "template": 60161424,
@@ -2324,7 +2327,8 @@
           "mob": {
             "template": 60161430,
             "name": "glimmer light",
-            "level": 33
+            "level": 33,
+            "model": 2332
           },
           "count": 6,
           "id": "s1"

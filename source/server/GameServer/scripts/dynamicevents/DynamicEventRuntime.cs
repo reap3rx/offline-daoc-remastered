@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -920,7 +920,7 @@ namespace DOL.GS.DynamicEvents
                     if (Kills >= Def.Kill) { Outcome = StageOutcome.Success; return; }
                     if (Elapsed >= Def.TimeS) { Outcome = StageOutcome.Fail; return; }
                     int alive = Spawned.Count(n => n.IsAlive && n.Role == EventRole.Hostile);
-                    int want = Math.Min((int) Math.Round(Def.Alive * Math.Min(Scale, 2.0)), Def.Kill - Kills);
+                    int want = Math.Min(Def.Alive + AddsFor(PeopleHere), Def.Kill - Kills);
                     for (int i = alive; i < want; i++)
                         SpawnHostile(Pick(Def.Mobs), Chain.Around(Center, RadiusUnits * 0.85), null);
                     if (alive <= 3)
@@ -943,7 +943,7 @@ namespace DOL.GS.DynamicEvents
                         _nextWave = now + 1000L * Def.Waves.EveryS;
                         var from = Def.Waves.NearM > 0 ? AroundAt(Protect, Def.Waves.NearM * 40)
                             : Def.Waves.From.Count > 0 ? Chain.ToWorld(Def.Waves.From[Util.Random(Def.Waves.From.Count - 1)]) : Center;
-                        int n = Math.Max(1, (int) Math.Round(Def.Waves.Count * Scale));
+                        int n = Math.Max(1, Def.Waves.Count + AddsFor(PeopleHere));
                         // a wave waits while the last two are still mostly up: they don't pile up on a group that is
                         // holding but not winning fast (owner 2026-11-02: the siege's second stage overwhelmed a full group)
                         int standing = Spawned.Count(x => x.IsAlive && x.Role == EventRole.Hostile);
@@ -958,8 +958,9 @@ namespace DOL.GS.DynamicEvents
                     if (Elapsed >= Def.TimeS) { Outcome = StageOutcome.Fail; return; }
                     if (Def.Path.Count > 1 && !Boss.InCombat && (Boss.Brain as StandardMobBrain)?.HasAggro != true)
                         Roam(Boss);                          // a hunt: it walks its range until someone finds it
-                    // adds (owner 2026-11-02: "the minute we killed one of them, a few more would spawn in"): the first call
-                    // a while into the fight, then every so often, and only while fewer than a call's worth are still up
+                    // adds (owner 2026-12-02: "an interesting challenge, not overwhelming"): none until the boss is
+                    // outnumbered - five engaged - then one per person past four, three at most; they go for the healers
+                    // and casters. The first call a while into the fight, then every so often, only while fewer are up.
                     if (Def.Adds != null && Boss.InCombat)
                     {
                         if (_bossFightFrom == 0)
@@ -967,15 +968,16 @@ namespace DOL.GS.DynamicEvents
                             _bossFightFrom = now;
                             _nextAdds = now + 1000L * Math.Max(25, Def.Adds.EveryS / 2);
                         }
-                        int cap = Math.Max(1, (int) Math.Round(Def.Adds.Count * Math.Min(Scale, 1.6)));
+                        var engaged = Chain.PeopleNear(CenterPoint, RadiusUnits * 1.5).ToList();
+                        int cap = AddsFor(engaged.Count);
                         int up = Spawned.Count(x => x.IsAlive && x.Role == EventRole.Hostile);
                         if (now >= _nextAdds && up < cap)
                         {
                             _nextAdds = now + 1000L * Math.Max(60, Def.Adds.EveryS);
-                            GameLiving target = Chain.PeopleNear(CenterPoint, RadiusUnits * 1.5).OrderBy(p => p.GetDistanceTo(Boss)).FirstOrDefault();
+                            var marks = Vulnerable(engaged, Boss);
                             var at = new Vector3(Boss.X, Boss.Y, Boss.Z);
                             for (int i = up; i < cap; i++)
-                                SpawnHostile(Pick(Def.Adds.Mobs), Chain.Around(at, 350), target);
+                                SpawnHostile(Pick(Def.Adds.Mobs), Chain.Around(at, 350), marks.Count > 0 ? marks[(i - up) % marks.Count] : null);
                         }
                     }
                     break;
@@ -996,7 +998,7 @@ namespace DOL.GS.DynamicEvents
                         SpawnNode();
                     }
                     int guards = Spawned.Count(n => n.IsAlive && n.Role == EventRole.Hostile);
-                    int wantGuards = (int) Math.Round(Def.Alive * Math.Min(Scale, 2.0));
+                    int wantGuards = Def.Alive + AddsFor(PeopleHere);
                     if (guards < wantGuards && now >= _nextAdds)
                     {
                         _nextAdds = now + 20_000;
@@ -1078,9 +1080,15 @@ namespace DOL.GS.DynamicEvents
                     sprung = true;
                     if (!string.IsNullOrEmpty(a.Say))
                         NpcSpeech.Say(lead, a.Say);
-                    int n = Math.Max(1, (int) Math.Round(a.Count * Math.Min(Scale, 2.0)));
-                    for (int i = 0; i < n; i++)
+                    // the ambush as written, and an extra only per person past four, three at most - and those go
+                    // for the healers and casters (owner 2026-12-02)
+                    var here = Chain.PeopleNear(CenterPoint, RadiusUnits * 1.5).ToList();
+                    int extra = AddsFor(here.Count);
+                    var marks = Vulnerable(here, lead);
+                    for (int i = 0; i < Math.Max(1, a.Count); i++)
                         SpawnHostile(Pick(a.Mobs), Chain.Around(target, 700), lead);
+                    for (int i = 0; i < extra; i++)
+                        SpawnHostile(Pick(a.Mobs), Chain.Around(target, 700), marks.Count > 0 ? marks[i % marks.Count] : lead);
                 }
                 _pathIndex++;
                 if (sprung)
@@ -1691,6 +1699,24 @@ namespace DOL.GS.DynamicEvents
         /// should be able to take care of it with only little difficulty, and a half group it would be a challenge but
         /// doable"): the base counts are for one or two; four people see about half as many again, eight twice as many,
         /// never more - a group's healing and crowd control grow faster than its head count.</summary>
+        /// <summary>Extra monsters an event adds for its crowd (owner 2026-12-02: "only 1 extra spawn per person after 5 ...
+        /// if there are 5 fighting the boss, he spawns 1 add. If there are 6, he spawns 2. 7, 3, and 3 is the cap").</summary>
+        public static int AddsFor(int engaged) => Math.Clamp(engaged - 4, 0, 3);
+
+        /// <summary>How exposed someone is to an add: healers first, then casters, then the rest.</summary>
+        public static int Frailty(GameLiving l)
+        {
+            ICharacterClass cls = l is GamePlayer p ? p.CharacterClass : l is GameBot b ? b.CharacterClass : null;
+            if (cls == null)
+                return 2;
+            var c = (eCharacterClass) cls.ID;
+            return BotPartyRoles.IsHealingClass(c) ? 0 : CasterCounter.IsCasterClass(c) ? 1 : 2;
+        }
+
+        /// <summary>The ones the adds go for: the frailest first, the nearest to the fight among equals.</summary>
+        static List<GameLiving> Vulnerable(IEnumerable<GameLiving> people, GameObject near) =>
+            people.Where(p => p.IsAlive).OrderBy(Frailty).ThenBy(p => near == null ? 0 : p.GetDistanceTo(near)).ToList();
+
         double ComputeScale()
         {
             int people = Chain.PeopleNear(CenterPoint, RadiusUnits * 1.5).Count();

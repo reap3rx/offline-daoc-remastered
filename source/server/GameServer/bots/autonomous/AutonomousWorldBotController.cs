@@ -3267,6 +3267,14 @@ namespace DOL.GS
             return true;
         }
 
+        private bool HardcoreOthersNear(GameNPC npc)
+        {
+            foreach (GameNPC o in npc.GetNPCsInRadius(HardcoreBotPolicy.OthersNearRadius))
+                if (o != npc && o.IsAlive && IsExperienceMonster(o))
+                    return true;
+            return false;
+        }
+
         private GameNPC FindCampTarget(GameBot bot)
         {
             bool savage = SavageBotCombatPolicy.MustMeleePull((eCharacterClass)bot.CharacterClass.ID);
@@ -3312,6 +3320,10 @@ namespace DOL.GS
                     AutonomousSoloCampFloor.Allows(bot.Level, npc.EffectiveLevel))
                 .Where(npc => !_failedSavageMeleePullTargets.TryGetValue(npc.ObjectID,
                     out long retryTick) || retryTick <= nowTick)
+                // a lone mortal bot pulls greens - a blue from level 10, rested and alone (HardcoreBotPolicy)
+                .Where(npc => !Hardcore.On || _groupDirective?.IsDynamic == true || (bot.Group?.MemberCount ?? 1) >= 2 ||
+                    HardcoreBotPolicy.SoloMayPull(bot.Level, npc.Level, ConLevels.GetConColor(bot.GetConLevel(npc)),
+                        bot.HealthPercent, HardcoreOthersNear(npc)))
                 // Ordinary outdoor Savages use the same live-target search as
                 // other melee classes. Only dungeons and audited risky camps
                 // require the extra reversible approach proof below.
@@ -3476,6 +3488,9 @@ namespace DOL.GS
                 maximumTargetCon = (ConColor)Math.Clamp((int)maximumTargetCon + persona.SoloConShift(),
                     (int)ConColor.GREEN, (int)ConColor.ORANGE);
             }
+            // a lone mortal bot plans around greens, whatever its taste (owner 2026-12-02, HardcoreBotPolicy)
+            if (Hardcore.On && !sharedGroup && groupSize < 2)
+                maximumTargetCon = (ConColor)Math.Min((int)maximumTargetCon, (int)HardcoreBotPolicy.SoloCampCeiling(bot.Level));
             // Normal groups start at yellow-or-better, but every death retry is
             // allowed to step down through green. Grey creatures are rejected
             // when candidates are built and can never become a recovery goal.

@@ -1146,14 +1146,13 @@ public class Gravekeeper : GameNPC
             SayTo(player, "The dead here rest easy. There are no graves to keep in this world.");
             return true;
         }
+        // (owner 2026-12-02: "the original dialogue box is also still appearing" - the greeting page's links are the
+        // choices now; the old #SMENU box is gone)
         SayTo(player, AtGate
-            ? "Walk softly. Every name here was someone. Read them, if you will, or look in the [registry] - or I can take you [home]."
+            ? "Walk softly. Every name here was someone. Read them, if you will, or look in the [registry]. I can take you [home], " +
+              "or across to the [Field of the Fallen] or the [Veterans' Ground]."
             : "The fallen of the realm lie in two grounds: the [Field of the Fallen], for those the wilds took, and the [Veterans' Ground], " +
-              "for those who fell in the frontiers. I can take you to either. (/hc find <name> searches the graves.)");
-        if (NewClient.Is(player))
-            NewClient.Send(player, AtGate
-                ? "#SMENU|Gravekeeper|The Graveyard Registry=/hc registry|Back to the capital=/hc visit home|To the Field of the Fallen=/hc visit field|To the Veterans' Ground=/hc visit vets|Stay a while="
-                : "#SMENU|Gravekeeper|The Graveyard Registry=/hc registry|The Field of the Fallen=/hc visit field|The Veterans' Ground=/hc visit vets|Not now=");
+              "for those who fell in the frontiers. I can take you to either, or you may read the [registry]. (/hc find <name> searches the graves.)");
         return true;
     }
 

@@ -38,8 +38,12 @@ void fragment() {
 		discard;
 	}
 	// (clumps of the crown, half a metre or so: which leaves fall first, which turn red and which gold)
-	float clump = fract(sin(dot(floor(leaf_w * 0.9), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
-	if (deciduous > 0.5 && clump < season_bare) {
+	// (owner 2026-12-02: the leaves left in winter "appear too square/blocky ... Perhaps they should be bare?": the clumps
+	// are smaller with wavy edges, so the last ones read as bunches of leaves, and deep winter takes them all)
+	vec3 q = leaf_w * 1.8;
+	q += 0.45 * sin(q.yzx * 2.3 + q.zxy * 1.7);
+	float clump = fract(sin(dot(floor(q), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+	if (deciduous > 0.5 && clump < season_bare * 1.06) {
 		discard;
 	}
 	vec4 c = texture(albedo_tex, UV);
@@ -53,7 +57,7 @@ void fragment() {
 	}
 	if (snow_cover > 0.0) {
 		float up = dot(FRONT_FACING ? NORMAL : -NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
-		ALBEDO = mix(ALBEDO, vec3(0.88, 0.9, 0.95), snow_cover * 0.75 * smoothstep(0.25, 0.75, up));
+		ALBEDO = mix(ALBEDO, vec3(0.88, 0.9, 0.95), snow_at(leaf_w, snow_cover) * 0.75 * smoothstep(0.25, 0.75, up));
 	}
 	ALPHA = cutout(c.a, textureQueryLod(albedo_tex, UV).x, alpha_cut);
 	ALPHA_SCISSOR_THRESHOLD = 0.5;

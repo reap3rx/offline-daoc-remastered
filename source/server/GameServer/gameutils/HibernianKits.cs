@@ -336,6 +336,12 @@ namespace DOL.GS
             }
             if (!list.Contains(who))
                 list.Add(who);
+            // a player's heals from fighting reach the realm's bots near, an event's people and the Host's soldiers too
+            // (owner 2026-12-02: "the aoe proc heals should also heal them if they're close enough")
+            if (who is GamePlayer)
+                foreach (GameNPC n in who.GetNPCsInRadius((ushort) Math.Min(65000, range)))
+                    if (n.IsAlive && n.Realm == who.Realm && !list.Contains(n) && AllyTarget.IsAlly((GamePlayer) who, n))
+                        list.Add(n);
             return list;
         }
 

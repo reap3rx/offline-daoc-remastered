@@ -517,7 +517,8 @@
           "mob": {
             "template": 60161430,
             "name": "bog light",
-            "level": 39
+            "level": 39,
+            "model": 966
           },
           "count": 4,
           "id": "s2"
@@ -1573,7 +1574,8 @@
           "mob": {
             "template": 60161430,
             "name": "bog light",
-            "level": 43
+            "level": 43,
+            "model": 966
           },
           "count": 6,
           "text": "Each light, as it goes out, drops something: a speck of bright stone, like a chip off a gem.",
@@ -1807,7 +1809,8 @@
                     "level": [
                       44,
                       45
-                    ]
+                    ],
+                    "model": 2332
                   }
                 ]
               }

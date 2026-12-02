@@ -250,7 +250,8 @@
                 "template": 60164357,
                 "name": "the Nacken of the Black Pool",
                 "level": 9,
-                "health_mult": 2.0
+                "health_mult": 2.0,
+                "model": 866
               },
               "success": "the Nacken of the Black Pool falls.",
               "fail": "You fall back.",

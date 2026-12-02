@@ -149,6 +149,7 @@ func _ready() -> void:
 	_menu_root = Control.new()
 	_menu_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_menu_root.theme = UiArt.tooltip_theme()
+	UiArt.install_tooltips()
 	_menu_layer.add_child(_menu_root)
 	_menu = OptionsWindow.new()
 	_menu.pregame = true
@@ -303,7 +304,18 @@ func _build_select() -> void:
 			var c: Dictionary = chars[i]
 			_label(("%s THE %s" % [c.name, c.class_name]).to_upper(), 796, y + 3, 206, 22, 15,
 					GOLD_HI if on else CREAM, HORIZONTAL_ALIGNMENT_LEFT, "R")
-			_label(("LEVEL %d IN %s" % [int(c.level), _where(c)]).to_upper(), 796, y + 23, 208, 18, 13, DIM,
+			# the Hardcore world (owner 2026-12-02: "something on the character select screen that indicates the
+			# character is dead"): the server's place line says "@fallen" (its spirit passed) or "@dying" (it lingers)
+			var mark := String(c.get("location_text", ""))
+			var line := ("LEVEL %d IN %s" % [int(c.level), _where(c)]).to_upper()
+			var line_col := DIM
+			if mark == "@fallen":
+				line = "FALLEN AT LEVEL %d - A GHOST" % int(c.level)
+				line_col = Color(0.86, 0.32, 0.26)
+			elif mark == "@dying":
+				line = "LEVEL %d - SPIRIT LINGERING" % int(c.level)
+				line_col = Color(0.72, 0.76, 0.92)
+			_label(line, 796, y + 23, 208, 18, 13, line_col,
 					HORIZONTAL_ALIGNMENT_LEFT, "R").add_theme_font_override("font", _font_reg)
 		else:
 			_label("EMPTY", 796, y + 11, 208, 22, 16, GOLD_HI if i == sel else DIM, HORIZONTAL_ALIGNMENT_LEFT, "R")
@@ -2757,6 +2769,10 @@ var _zone_names := {}
 
 
 func _where(c: Dictionary) -> String:
+	if String(c.get("location_text", "")) == "@fallen":
+		return "the graveyard"
+	if String(c.get("location_text", "")) == "@dying":
+		return "the place they fell"
 	if String(c.get("location_text", "")) != "":         # the server's own words for where the character is
 		return String(c.location_text)
 	var loc = c.get("location")

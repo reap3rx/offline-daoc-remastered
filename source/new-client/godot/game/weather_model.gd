@@ -460,32 +460,50 @@ static func now_look(zone_id: int, x: float, y: float, unix: float) -> Dictionar
 	return l
 
 
-## How much snow lies on the ground (0..1): the last eight hours here, snow building it up and the warmth melting it -
-## slowly in winter, fast in rain and summer.
+## How much snow lies on the ground (0..1) at a place (x: the region's game units east - the weather comes in fronts from
+## the west): snow building it up and the warmth melting it - slowly in winter, fast in rain and summer. Each zone's
+## snowfall is worked out step by step and kept (_snow_end), looking back far enough that the deepest snow has melted
+## to nothing (owner 2026-12-02: it lay eight hours' worth, then vanished at once when the snowfall dropped out of that).
+static var _snow_hist := {}              # zone id -> {"k0": the first step kept, "c": the snow after each step}
+const SNOW_BACK := 300                   # steps looked back (the deepest snow in the coldest month melts in ~250)
+
+
 static func snow_cover(zone_id: int, x: float, unix: float) -> float:
 	var ft := unix - x / front_units_s()
 	var k := int(floor(ft / step_s()))
 	var f := ft / step_s() - float(k)
-	var c := climate(zone_id)
-	var month := int(Clock.date_of(unix).month)
-	var share := float((c.get("snow", []) as Array)[month]) if (c.get("snow", []) as Array).size() == 12 else 0.0
-	var cover := 0.0
-	for n in range(-48, 1):
-		var kn := local_kind(zone_id, k + n)
-		var part := f if n == 0 else 1.0
-		var add := 0.0
-		match kn:
-			8: add = 0.05
-			9: add = 0.16
-			10: add = 0.25
-		var melt := 0.0
-		if add <= 0.0:
-			if kn in [4, 5, 6, 7, 11, 12, 13]:
-				melt = 0.12
-			else:
-				melt = lerpf(0.08, 0.004, share)              # (cold months: it lies for days)
-		cover = clampf(cover + (add - melt) * part, 0.0, 1.0)
-	return cover
+	return clampf(_snow_end(zone_id, k - 1) + _snow_rate(zone_id, k) * f, 0.0, 1.0)
+
+
+## A step's change to the snow lying: what falls, else what melts.
+static func _snow_rate(zone_id: int, k: int) -> float:
+	var kn := local_kind(zone_id, k)
+	match kn:
+		8: return 0.05
+		9: return 0.16
+		10: return 0.25
+	if kn in [4, 5, 6, 7, 11, 12, 13]:
+		return -0.12
+	var sn: Array = climate(zone_id).get("snow", [])
+	var share := float(sn[int(Clock.date_of(float(k) * step_s()).month)]) if sn.size() == 12 else 0.0
+	return -lerpf(0.08, 0.004, share)              # (cold months: it lies for days)
+
+
+## The snow lying at the end of step k in a zone.
+static func _snow_end(zone_id: int, k: int) -> float:
+	var h: Dictionary = _snow_hist.get(zone_id, {})
+	if h.is_empty() or k < int(h.k0) + SNOW_BACK or k - (int(h.k0) + (h.c as PackedFloat32Array).size()) > 3000:
+		h = {"k0": k - SNOW_BACK - 60, "c": PackedFloat32Array()}     # (from bare ground, far enough back)
+		_snow_hist[zone_id] = h
+	var c: PackedFloat32Array = h.c
+	var k0 := int(h.k0)
+	if k - k0 >= c.size():
+		var prev := c[c.size() - 1] if c.size() > 0 else 0.0
+		while k0 + c.size() <= k:
+			prev = clampf(prev + _snow_rate(zone_id, k0 + c.size()), 0.0, 1.0)
+			c.append(prev)
+		h.c = c
+	return c[k - k0]
 
 
 ## The look of the year for the trees and grass, by day of year (keyframes eased between): [day, leaf colour, how

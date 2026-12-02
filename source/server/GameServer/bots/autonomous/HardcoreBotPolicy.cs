@@ -1,0 +1,59 @@
+using System;
+
+namespace DOL.GS;
+
+/// <summary>How a mortal bot keeps itself alive in the Hardcore world (owner 2026-12-02: "find a way to make them not
+/// die so much ... none have made it to level 10"). Pure rules, so they can be tested; the controller, WorldTalk and the
+/// event manager apply them. Smarter behaviour only - no extra raises.</summary>
+public static class HardcoreBotPolicy
+{
+    /// <summary>The hardest con a lone mortal bot plans a camp around: greens. Below level 5 the con table has few or no
+    /// greens (at level 1 there are none), so a young bot hunts what is no higher than itself, then below itself.</summary>
+    public static ConColor SoloCampCeiling(int level) => level switch
+    {
+        <= 1 => ConColor.YELLOW,
+        <= 4 => ConColor.BLUE,
+        _ => ConColor.GREEN,
+    };
+
+    /// <summary>May a lone mortal bot pull this one? Greens; a young bot (under 5) what is below it (its own level at 1);
+    /// from level 10 a blue too, but only at full health and with nothing else near it to join in.</summary>
+    public static bool SoloMayPull(int botLevel, int targetLevel, ConColor con, int healthPercent, bool othersNear)
+    {
+        if (botLevel <= 1)
+            return targetLevel <= 1;
+        if (botLevel <= 4)
+            return targetLevel < botLevel;
+        if (con <= ConColor.GREEN)
+            return true;
+        return botLevel >= 10 && con == ConColor.BLUE && healthPercent >= 95 && !othersNear;
+    }
+
+    public const int OthersNearRadius = 900;
+
+    /// <summary>A lone mortal bot losing a fight breaks off: very low, low with a second foe or anything yellow or
+    /// worse on it, or three on it at all.</summary>
+    public static bool ShouldRun(int healthPercent, int foesNow, int hardestCon)
+    {
+        if (foesNow <= 0)
+            return false;
+        if (healthPercent < 30)
+            return true;
+        if (healthPercent < 60 && (foesNow >= 2 || hardestCon >= (int)ConColor.YELLOW))
+            return true;
+        return foesNow >= 3 && healthPercent < 85;
+    }
+
+    /// <summary>How far it looks for guards to run to, and how long it runs.</summary>
+    public const int GuardSearchRadius = 7_000;
+    public const int RunMs = 20_000;
+    public const int RunAwayDistance = 2_400;
+    public const int RerunAfterMs = 15_000;
+
+    /// <summary>A mortal bot stays out of a boss fight until it has this many others with it.</summary>
+    public const int BossCrewOthers = 3;
+    public const int BossWaitMs = 120_000;
+
+    /// <summary>The level a mortal bot needs to join an event: the event's own lowest (not two under, as elsewhere).</summary>
+    public static bool EventLevelOk(int botLevel, int eventLow, bool hardcore) => botLevel >= (hardcore ? eventLow : eventLow - 2);
+}

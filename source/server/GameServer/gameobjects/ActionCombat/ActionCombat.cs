@@ -1263,9 +1263,13 @@ namespace DOL.GS
 
 		/// <summary>
 		/// Monsters meleeing an action player spread around them instead of stacking on one spot (owner 2026-10-26:
-		/// stacked monsters were hard to target apart). Two or more take slots on a ring: in their present order
-		/// around the player, at most RingMaxStepDegrees apart (two stand 60 degrees apart, six close the circle),
-		/// the ring turned to where they already are so nobody walks far. False: follow as usual (one alone).
+		/// stacked monsters were hard to target apart). Two or more take places on a ring around the player, at most
+		/// RingMaxStepDegrees apart (two stand 60 degrees apart, six close the circle). A place, once taken, is kept: its
+		/// compass bearing from the player stays the monster's while it fights there (owner 2026-12-02: "they dance back and
+		/// forth, switching positions with each other, making it really difficult to continuously target one mob" - the
+		/// ring used to be worked out again every quarter second from where everyone stood, so two monsters walking past
+		/// each other swapped places, walked back, and swapped again). A newcomer takes the free bearing nearest where it
+		/// comes from; one that leaves the fight gives its place up. False: follow as usual (one alone).
 		/// </summary>
 		public static bool TryGetRingSlot(GameNPC npc, GamePlayer player, out System.Numerics.Vector3 slot)
 		{
@@ -1274,37 +1278,106 @@ namespace DOL.GS
 			if (!IsActive(player) || !IsRingAttacker(npc, player))
 				return false;
 
-			System.Collections.Generic.List<(GameNPC npc, double angle)> ring = new();
+			System.Collections.Generic.List<GameNPC> fighting = new();
 
 			foreach (GameNPC other in player.GetNPCsInRadius(RingScanRadius))
 			{
 				if (other == npc || IsRingAttacker(other, player))
-					ring.Add((other, Math.Atan2(other.Y - player.Y, other.X - player.X)));
+					fighting.Add(other);
 			}
 
-			if (ring.Count < 2)
-				return false;
-
-			ring.Sort((a, b) => a.angle != b.angle ? a.angle.CompareTo(b.angle) : a.npc.ObjectID.CompareTo(b.npc.ObjectID));
-			double step = Math.Min(2 * Math.PI / ring.Count, RingMaxStepDegrees * Math.PI / 180.0);
-
-			// Where the ring sits: the turn that keeps everyone closest to where they stand.
-			double sx = 0, sy = 0;
-
-			for (int i = 0; i < ring.Count; i++)
-			{
-				sx += Math.Cos(ring[i].angle - i * step);
-				sy += Math.Sin(ring[i].angle - i * step);
-			}
-
-			double baseAngle = Math.Atan2(sy, sx);
-			int index = ring.FindIndex(x => x.npc == npc);
-
-			if (index < 0)
+			if (!fighting.Contains(npc))
 				return false;                       // (not near the player yet: run up as usual)
-			double a = baseAngle + index * step;
+
+			RingPlaces places = _rings.GetValue(player, _ => new RingPlaces());
+			double a;
+
+			lock (places)
+			{
+				foreach (GameNPC gone in System.Linq.Enumerable.ToList(places.Bearing.Keys))
+				{
+					if (!fighting.Contains(gone))
+						places.Bearing.Remove(gone);
+				}
+
+				if (fighting.Count < 2)
+					return false;
+
+				if (!places.Bearing.TryGetValue(npc, out a))
+				{
+					double step = Math.Min(2 * Math.PI / fighting.Count, RingMaxStepDegrees * Math.PI / 180.0);
+					a = FreeBearing(Math.Atan2(npc.Y - player.Y, npc.X - player.X), places.Bearing.Values, step);
+					places.Bearing[npc] = a;
+				}
+			}
+
 			slot = new System.Numerics.Vector3((float) (player.X + Math.Cos(a) * RingRadius), (float) (player.Y + Math.Sin(a) * RingRadius), player.Z);
 			return true;
+		}
+
+		/// <summary>Each action player's ring: who stands where (a compass bearing from the player, radians).</summary>
+		private sealed class RingPlaces
+		{
+			public readonly System.Collections.Generic.Dictionary<GameNPC, double> Bearing = new();
+		}
+
+		private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GamePlayer, RingPlaces> _rings = new();
+
+		private static double AngleApart(double a, double b)
+		{
+			double d = Math.Abs(a - b) % (2 * Math.PI);
+			return d > Math.PI ? 2 * Math.PI - d : d;
+		}
+
+		/// <summary>The bearing nearest <paramref name="want"/> at least <paramref name="step"/> from every taken one; the
+		/// middle of the widest gap when there is none.</summary>
+		public static double FreeBearing(double want, System.Collections.Generic.IEnumerable<double> taken, double step)
+		{
+			System.Collections.Generic.List<double> t = System.Linq.Enumerable.ToList(taken);
+
+			if (t.Count == 0)
+				return want;
+
+			System.Collections.Generic.List<double> tries = new() { want };
+
+			foreach (double b in t)
+			{
+				tries.Add(b + step);
+				tries.Add(b - step);
+			}
+
+			double best = double.NaN, bestD = double.MaxValue;
+
+			foreach (double c in tries)
+			{
+				if (!System.Linq.Enumerable.All(t, b => AngleApart(b, c) >= step - 1e-6))
+					continue;
+				double d = AngleApart(c, want);
+				if (d < bestD)
+				{
+					bestD = d;
+					best = c;
+				}
+			}
+
+			if (!double.IsNaN(best))
+				return Math.Atan2(Math.Sin(best), Math.Cos(best));
+
+			t.Sort((x, y) => Math.Atan2(Math.Sin(x), Math.Cos(x)).CompareTo(Math.Atan2(Math.Sin(y), Math.Cos(y))));
+			double gapAt = 0, gap = -1;
+
+			for (int i = 0; i < t.Count; i++)
+			{
+				double from = Math.Atan2(Math.Sin(t[i]), Math.Cos(t[i]));
+				double to = i + 1 < t.Count ? Math.Atan2(Math.Sin(t[i + 1]), Math.Cos(t[i + 1])) : Math.Atan2(Math.Sin(t[0]), Math.Cos(t[0])) + 2 * Math.PI;
+				if (to - from > gap)
+				{
+					gap = to - from;
+					gapAt = from + gap / 2;
+				}
+			}
+
+			return Math.Atan2(Math.Sin(gapAt), Math.Cos(gapAt));
 		}
 
 		// ------------------------------------------------------------------ archery (bows, crossbows, thrown)

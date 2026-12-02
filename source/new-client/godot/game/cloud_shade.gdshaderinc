@@ -11,6 +11,35 @@ global uniform sampler2D cloud_shadow_tex;  // r: the share of the sun that gets
 varying float cloud_k;
 varying float cloud_spec;
 
+// Snow on the ground by place (owner 2026-12-02: "snow wouldn't just fall neatly into one zone ... can we make it so that
+// you can see it from the distance too even if it's in a different zone?"): SkySystem works out the snow lying at points
+// a couple of hundred metres apart over the loaded zones round you and hands it over as a small map; a surface reads its
+// own place on it, the map's points blended into each other and its edges wavered, so a snowfall thins out over a
+// border instead of stopping at it. Off (dungeons, no map yet): the one amount everywhere (`fallback`, snow_cover).
+global uniform vec4 snow_map;              // xy the map's middle (world x, z), z its size in metres, w 1 while in use
+global uniform sampler2D snow_map_tex;     // r: the snow lying there (0..1)
+
+float snow_map_noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	vec2 m = mod(i, 289.0);
+	float a = fract(sin(dot(m, vec2(127.1, 311.7))) * 43758.5453);
+	float b = fract(sin(dot(mod(i + vec2(1.0, 0.0), 289.0), vec2(127.1, 311.7))) * 43758.5453);
+	float c = fract(sin(dot(mod(i + vec2(0.0, 1.0), 289.0), vec2(127.1, 311.7))) * 43758.5453);
+	float e = fract(sin(dot(mod(i + vec2(1.0, 1.0), 289.0), vec2(127.1, 311.7))) * 43758.5453);
+	return mix(mix(a, b, f.x), mix(c, e, f.x), f.y);
+}
+
+float snow_at(vec3 wp, float fallback) {
+	if (snow_map.w <= 0.0) {
+		return fallback;
+	}
+	vec2 uv = (wp.xz - snow_map.xy) / snow_map.z + 0.5;
+	uv += (vec2(snow_map_noise(wp.xz * 0.004), snow_map_noise(wp.xz * 0.004 + vec2(41.0, 17.0))) - 0.5) * 0.05;
+	return texture(snow_map_tex, clamp(uv, vec2(0.0), vec2(1.0))).r;
+}
+
 float cloud_shade(vec3 wp) {
 	if (cloud_shadow_map.w <= 0.0) {
 		return 1.0;

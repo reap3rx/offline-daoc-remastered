@@ -62,7 +62,45 @@ public static class CharacterStyle
         // what you own already counts (the first time this runs, and anything given while you were away)
         foreach (DbInventoryItem it in p.Inventory.AllItems.ToList())
             Unlock(p, it, announce: false);
+        Fold(p);
     }
+
+    /// <summary>Two unlocks of one look (the same slot, kind and drawing - LookKeys; owner 2026-12-02: two tacuil vests
+    /// that look alike, unlocked twice for their names) become one: the first kept, the rest forgotten.</summary>
+    public static void Fold(GamePlayer p)
+    {
+        List<DbStyleUnlock> list = UnlocksOf(p);
+        List<DbStyleUnlock> gone = new();
+        lock (list)
+        {
+            var seen = new HashSet<string>();
+            foreach (DbStyleUnlock u in list.Where(u => u.Kind == "look").ToList())
+            {
+                if (seen.Add(LookId(u.Slot, u.ObjectType, u.Model, u.Extension)))
+                    continue;
+                list.Remove(u);
+                gone.Add(u);
+            }
+        }
+        foreach (DbStyleUnlock u in gone)
+        {
+            try
+            {
+                GameServer.Database.DeleteObject(u);
+            }
+            catch (Exception ex)
+            {
+                DOL.Logging.LoggerManager.Create(typeof(CharacterStyle)).Warn("style fold: " + ex.Message);
+            }
+        }
+    }
+
+    /// <summary>One look, once: its slot (either hand one), its kind (cloth / leather ..., a weapon's type) and what is drawn.</summary>
+    public static string LookId(int slot, int objectType, int model, int extension) =>
+        $"{(slot is 10 or 11 ? 10 : slot)}/{objectType}/{LookKeys.Key(slot, model, extension)}";
+
+    private static bool SameLook(DbStyleUnlock u, int slot, int model, int extension) =>
+        u != null && LookKeys.Same(u.Slot, u.Model, u.Extension, slot, model, extension);
 
     // ---------------------------------------------------------------- unlocking
 
@@ -97,7 +135,8 @@ public static class CharacterStyle
         List<DbStyleUnlock> list = UnlocksOf(p);
         lock (list)
         {
-            if (list.Any(u => u.Kind == "look" && u.Model == item.OwnModel && u.Extension == item.Extension && SameSlot(u.Slot, item.Item_Type)))
+            string id = LookId(item.Item_Type, item.Object_Type, item.OwnModel, item.Extension);
+            if (list.Any(u => u.Kind == "look" && LookId(u.Slot, u.ObjectType, u.Model, u.Extension) == id))
                 return;
             var u = new DbStyleUnlock
             {
@@ -178,7 +217,7 @@ public static class CharacterStyle
                 return "You haven't unlocked that look.";
             if (!Fits(p, worn, u))
                 return $"{u.Name} doesn't fit {worn.Name}.";
-            if (u.Model == worn.OwnModel && u.Extension == worn.Extension)
+            if (SameLook(u, worn.Item_Type, worn.OwnModel, worn.Extension))
                 SetLook(worn, p.InternalID, 0, 0);
             else
                 SetLook(worn, p.InternalID, u.Model, u.Extension);
@@ -469,7 +508,7 @@ public static class CharacterStyle
                         return "You haven't unlocked that look.";
                     if (!FitsCompanion(p, bot, kept, u))
                         return $"{u.Name} doesn't fit {kept.Name}.";
-                    if (u.Model == kept.OwnModel && u.Extension == kept.Extension)
+                    if (SameLook(u, kept.Item_Type, kept.OwnModel, kept.Extension))
                         SetLook(kept, p.InternalID, 0, 0);
                     else
                         SetLook(kept, p.InternalID, u.Model, u.Extension);
@@ -539,7 +578,7 @@ public static class CharacterStyle
             if (kept != null)
             {
                 (int m, int x) = LookOn(kept);
-                DbStyleUnlock cur = m > 0 ? looks.FirstOrDefault(u => u.Model == m && u.Extension == x) : null;
+                DbStyleUnlock cur = m > 0 ? looks.FirstOrDefault(u => SameLook(u, kept.Item_Type, m, x)) : null;
                 sb.Append(cur?.ObjectId ?? "0").Append('|');
                 bool first = true;
                 foreach (DbStyleUnlock u in looks.Where(u => IsLookSlot(slot) && FitsCompanion(p, bot, kept, u)).OrderBy(u => u.Name))
@@ -763,7 +802,7 @@ public static class CharacterStyle
             if (worn != null)
             {
                 (int m, int x) = LookOn(worn);
-                DbStyleUnlock cur = m > 0 ? looks.FirstOrDefault(u => u.Model == m && u.Extension == x && Fits(p, worn, u)) : null;
+                DbStyleUnlock cur = m > 0 ? looks.FirstOrDefault(u => SameLook(u, worn.Item_Type, m, x) && Fits(p, worn, u)) : null;
                 sb.Append(cur?.ObjectId ?? "0");
                 sb.Append('|');
                 bool first = true;

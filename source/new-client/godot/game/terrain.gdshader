@@ -33,14 +33,23 @@ global uniform float wetness;          // the remastered rain: darker, glossy gr
 global uniform float snow_cover;
 global uniform vec4 season_grass;
 
+// (owner 2026-12-02: the snow came out "too blocky and unnatural looking" - squares on the ground: the hash of a big
+// world position lost its precision on the GPU and the noise ran on the grid's axes. Now the cell number is kept small,
+// the grid is turned off the world's axes, and the drifts are warped by a broad noise of their own)
+float snow_hash(vec2 i) {
+	i = mod(i, 289.0);
+	return fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453);
+}
+
 float snow_noise(vec2 p) {
+	p = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * p;
 	vec2 i = floor(p);
 	vec2 f = fract(p);
-	f = f * f * (3.0 - 2.0 * f);
-	float a = fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453);
-	float b = fract(sin(dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7))) * 43758.5453);
-	float c = fract(sin(dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
-	float d = fract(sin(dot(i + vec2(1.0, 1.0), vec2(127.1, 311.7))) * 43758.5453);
+	f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+	float a = snow_hash(i);
+	float b = snow_hash(i + vec2(1.0, 0.0));
+	float c = snow_hash(i + vec2(0.0, 1.0));
+	float d = snow_hash(i + vec2(1.0, 1.0));
 	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 }
 
@@ -100,12 +109,14 @@ void fragment() {
 		ALBEDO = mix(ALBEDO, l * season_grass.rgb * 1.5, season_grass.a * green);
 	}
 	float snowy = 0.0;
-	if (snow_cover > 0.0) {
+	float sc = snow_cover > 0.0 ? snow_at(world_pos, snow_cover) : 0.0;   // (the snow lying here: SkySystem's map)
+	if (sc > 0.001) {
 		// snow on the flat and gentle ground first, in drifts, the steep slopes last
 		float up = dot(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
-		float n = snow_noise(world_pos.xz * 0.35) * 0.6 + snow_noise(world_pos.xz * 1.7) * 0.4;
+		vec2 sp = world_pos.xz + 4.0 * vec2(snow_noise(world_pos.xz * 0.05), snow_noise(world_pos.xz * 0.05 + 31.7));
+		float n = snow_noise(sp * 0.35) * 0.6 + snow_noise(sp * 1.7) * 0.4;
 		float lie = smoothstep(0.55, 0.85, up) * (0.55 + 0.45 * n);
-		snowy = smoothstep(1.0 - snow_cover, 1.0 - snow_cover + 0.3, lie * (0.5 + 0.5 * snow_cover) + snow_cover * 0.35);
+		snowy = smoothstep(1.0 - sc, 1.0 - sc + 0.3, lie * (0.5 + 0.5 * sc) + sc * 0.35);
 		ALBEDO = mix(ALBEDO, vec3(0.86, 0.89, 0.94) * (0.92 + 0.08 * n), snowy);
 		ROUGHNESS = mix(ROUGHNESS, 0.75, snowy);
 		SPECULAR = mix(SPECULAR, 0.35, snowy);

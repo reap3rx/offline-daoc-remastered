@@ -34,6 +34,9 @@ public static class AutonomousWorldTalk
         public bool InFight;
         public int MinHealth = 100;
         public int MaxFoes;
+        public int Foes;                                     // (at the last sample)
+        public int HardestCon = int.MinValue;
+        public long RanAt;
         public long LastSample;
         public bool Called;
         public int WorstCon;
@@ -48,6 +51,9 @@ public static class AutonomousWorldTalk
             InFight = true;
             MinHealth = 100;
             MaxFoes = 0;
+            Foes = 0;
+            HardestCon = int.MinValue;
+            RanAt = 0;
             WorstCon = 0;
             Called = false;
             Allies.Clear();
@@ -157,7 +163,9 @@ public static class AutonomousWorldTalk
     /// <summary>The controller calls this each turn (in and out of combat): it follows the bot's fights.</summary>
     public static void Observe(GameBot bot)
     {
-        if (bot == null || !bot.IsAutonomousWorldBot || bot.IsTemporaryGroupHelper || !AnyPlayerInRegion(bot))
+        // (the Hardcore world: a bot's death is for good whether or not anyone is there to see it, so it watches its
+        // fights everywhere - claude 2026-12-02)
+        if (bot == null || !bot.IsAutonomousWorldBot || bot.IsTemporaryGroupHelper || !Hardcore.On && !AnyPlayerInRegion(bot))
             return;
         long now = GameLoop.GameLoopTime;
         Watch w = Watches.GetOrAdd(bot.DatabaseID, _ => new Watch());
@@ -174,6 +182,19 @@ public static class AutonomousWorldTalk
                 return;
             w.LastSample = now;
             Sample(bot, w);
+            // a mortal bot losing a fight breaks off: it yells for help and runs for the nearest guards (or just away),
+            // whatever its class (owner 2026-12-02: "Run and call for help")
+            if (Hardcore.On && bot.Group == null && !bot.IsPlayerLedGroup && !IsFleeing(bot) &&
+                (w.RanAt == 0 || now - w.RanAt > HardcoreBotPolicy.RerunAfterMs) &&
+                HardcoreBotPolicy.ShouldRun(bot.HealthPercent, w.Foes, w.HardestCon))
+            {
+                w.RanAt = now;
+                w.Called = true;
+                if (!AutonomousHelpCalls.TryFightCall(bot, w.FoeNames))
+                    bot.Yell(AutonomousHelpCalls.Pick(HardcoreRunYells));
+                RunForGuards(bot, w.FoesAt);
+                return;
+            }
             // losing a fight it can't win alone: it yells for help (only when it is alone - a group helps itself), and a
             // caster or healer often runs for it instead of trading blows (owner 2026-11-16)
             if (!w.Called && bot.Group == null && !bot.IsPlayerLedGroup && bot.HealthPercent < 45 &&
@@ -207,6 +228,9 @@ public static class AutonomousWorldTalk
         if (bot.TargetObject is GameLiving t && t.IsAlive && t.Realm != bot.Realm && t.InCombat && !foes.Contains(t))
             foes.Add(t);
         w.MaxFoes = Math.Max(w.MaxFoes, foes.Count);
+        w.Foes = foes.Count;
+        foreach (GameLiving f in foes)
+            w.HardestCon = Math.Max(w.HardestCon, (int)bot.GetConLevel(f));
         if (foes.Count > 0)
         {
             w.FoesAt = new Vector3((float)foes.Average(f => f.X), (float)foes.Average(f => f.Y), (float)foes.Average(f => f.Z));
@@ -323,6 +347,42 @@ public static class AutonomousWorldTalk
 
     /// <summary>Away from what's on it, about a hundred feet, for a few seconds.</summary>
     private static void StartFlee(GameBot bot, Vector3 foes) => StartFlee(bot, foes, FleeDistance, FleeMs);
+
+    private static readonly string[] HardcoreRunYells =
+    {
+        "I can't hold them - I'm running!", "Help! Guards! GUARDS!", "Too much - falling back!", "Someone help, I'm going down!",
+    };
+
+    /// <summary>A mortal bot's flight: to the nearest guard of its realm it can find, else well away from what's on it.</summary>
+    public static void RunForGuards(GameBot bot, Vector3 foes)
+    {
+        if (bot?.CurrentZone == null)
+            return;
+        GameNPC guard = null;
+        try
+        {
+            guard = bot.GetNPCsInRadius(HardcoreBotPolicy.GuardSearchRadius).OfType<GameNPC>()
+                .Where(n => n is GameGuard && n.IsAlive && n.Realm == bot.Realm)
+                .OrderBy(n => n.GetDistanceTo(bot)).FirstOrDefault();
+        }
+        catch (Exception) { }
+        if (guard == null)
+        {
+            StartFlee(bot, foes, HardcoreBotPolicy.RunAwayDistance, HardcoreBotPolicy.RunMs);
+            return;
+        }
+        var to = new Vector3(guard.X, guard.Y, guard.Z);
+        try
+        {
+            Vector3? floor = PathfindingProvider.Instance.GetClosestPoint(bot.CurrentZone, to, 128, 128, 256,
+                PathfindingProvider.Instance.DefaultFilters);
+            if (floor.HasValue)
+                to = floor.Value;
+        }
+        catch (Exception) { }
+        Flights[bot.DatabaseID] = new Flight { To = to, Until = GameLoop.GameLoopTime + HardcoreBotPolicy.RunMs };
+        Log.Info($"BOT_FLEES bot={bot.Name} class={bot.CharacterClass?.Name} health={bot.HealthPercent} to=guard {guard.Name}");
+    }
 
     /// <summary>Running now (KeepFleeing moves it).</summary>
     public static bool IsFleeing(GameBot bot) => bot != null && Flights.TryGetValue(bot.DatabaseID, out Flight f) && GameLoop.GameLoopTime < f.Until;

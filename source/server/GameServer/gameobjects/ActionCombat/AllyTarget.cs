@@ -25,6 +25,11 @@ namespace DOL.GS
 			{
 				GamePlayer => true,
 				GameBot => true,                   // your companions
+				// an event's own people - its giver, those it asks you to protect, its allies - and the Host's soldiers
+				// (owner 2026-12-02: casting Renewal on Guardian Fionn of the Curmudgeon Harvest "did not cast the spell on them")
+				DOL.GS.DynamicEvents.EventNpc ev => ev.Role is DOL.GS.DynamicEvents.EventRole.Protect or
+					DOL.GS.DynamicEvents.EventRole.Ally or DOL.GS.DynamicEvents.EventRole.Giver,
+				DOL.GS.DynamicEvents.LugSoldier => true,
 				GameNPC npc => npc.Brain is IControlledBrain,   // pets, summons, turrets - not merchants and guards
 				_ => false
 			};

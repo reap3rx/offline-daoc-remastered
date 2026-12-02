@@ -1289,7 +1289,8 @@
           42,
           44
          ],
-         "guild": "the Glimmer"
+         "guild": "the Glimmer",
+         "model": 966
         },
         {
          "template": 60161430,
@@ -1298,7 +1299,8 @@
           42,
           44
          ],
-         "guild": "the Glimmer"
+         "guild": "the Glimmer",
+         "model": 966
         }
        ]
       },
@@ -1323,7 +1325,8 @@
           42,
           44
          ],
-         "guild": "the Glimmer"
+         "guild": "the Glimmer",
+         "model": 966
         }
        ]
       },
@@ -1347,7 +1350,8 @@
           42,
           44
          ],
-         "guild": "the Glimmer"
+         "guild": "the Glimmer",
+         "model": 966
         }
        ]
       }
@@ -2368,7 +2372,8 @@
          42,
          44
         ],
-        "guild": "the Glimmer"
+        "guild": "the Glimmer",
+        "model": 966
        },
        {
         "template": 60161408,

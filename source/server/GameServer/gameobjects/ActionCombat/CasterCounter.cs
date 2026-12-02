@@ -47,7 +47,9 @@ namespace DOL.GS
 		};
 
 		public static bool IsCaster(GamePlayer player) =>
-			player?.CharacterClass != null && Array.IndexOf(Casters, (eCharacterClass) player.CharacterClass.ID) >= 0;
+			player?.CharacterClass != null && IsCasterClass((eCharacterClass) player.CharacterClass.ID);
+
+		public static bool IsCasterClass(eCharacterClass c) => Array.IndexOf(Casters, c) >= 0;
 
 		/// <summary>A pure caster with a staff in hand: their held attack is the counter.</summary>
 		public static bool CanCounter(GamePlayer player)

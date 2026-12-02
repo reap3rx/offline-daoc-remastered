@@ -169,7 +169,8 @@
           "mob": {
             "template": 60161430,
             "name": "glimmerling",
-            "level": 46
+            "level": 46,
+            "model": 2332
           },
           "count": 5,
           "id": "s3"
@@ -217,7 +218,8 @@
                     "level": [
                       45,
                       46
-                    ]
+                    ],
+                    "model": 2332
                   }
                 ]
               }
@@ -440,7 +442,8 @@
                     "level": [
                       46,
                       47
-                    ]
+                    ],
+                    "model": 618
                   }
                 ]
               },

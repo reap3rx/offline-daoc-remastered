@@ -40,6 +40,18 @@ var wx_shift := 0.0
 var _wx_left := 0.0
 var _snow_left := 0.0
 var snow_cover := 0.0
+var _snow_target := 0.0
+# the snow map (cloud_shade.gdshaderinc snow_at): the snow lying at points SNOW_MAP_M / SNOW_MAP_N apart round you
+const SNOW_MAP_N := 40
+const SNOW_MAP_M := 8000.0
+var _sm_tex: ImageTexture
+var _sm_now := PackedFloat32Array()      # shown (-1: not yet - takes its value at once)
+var _sm_want := PackedFloat32Array()     # worked out
+var _sm_centre := Vector2.INF            # the map's middle in the region's game units (on its own grid)
+var _sm_left := 0.0
+var _sm_max := 0.0
+var _sm_f := -1.0
+var _sm_rect := Vector4.ZERO
 var _snow_set := -1.0
 var _season_set := Vector4(-1, -1, -1, -1)
 static var _zone_index := {}
@@ -173,6 +185,163 @@ func apply_view() -> void:
 	var clip := _fog_now().x * ZoneLoader.view_mult
 	environment.fog_depth_begin = clip * 0.3
 	environment.fog_depth_end = clip * 1.6
+
+
+## A low sun behind a ridge (owner 2026-12-02: "sun appears to glow through the ground at sunrise and sunset, instead
+## of creating a shadow from behind the mountain"): the hills far off cast no shadow into the haze (past the shadow
+## distance), so the haze round you glowed toward a sun the mountain hides. The ground is walked toward the sun from
+## where you are, a few kilometres out; with the sun under that skyline the haze gets no sunlight (a soft edge of a
+## couple of degrees). 1 = the sun in the open. Looked again when you've moved or the sun has.
+var _hz_at := Vector3.INF
+var _hz_dir := Vector3.ZERO
+var _hz_k := 1.0
+
+
+func _sun_over_ridge(sun_dir: Vector3) -> float:
+	if dungeon or _follow == null or not is_instance_valid(_follow) or sun_dir.y > 0.5:
+		return 1.0
+	var p := _follow.global_position
+	if _hz_at != Vector3.INF and p.distance_to(_hz_at) < 8.0 and sun_dir.dot(_hz_dir) > 0.9995:
+		return _hz_k
+	_hz_at = p
+	_hz_dir = sun_dir
+	var flat := Vector2(sun_dir.x, sun_dir.z)
+	if flat.length() < 0.01:
+		_hz_k = 1.0
+		return _hz_k
+	var sun_ang := atan2(sun_dir.y, flat.length())
+	flat = flat.normalized()
+	var ridge := -PI * 0.5
+	var d := 25.0
+	while d < 3500.0:
+		var h := _ground_y(p.x + flat.x * d, p.z + flat.y * d)
+		if not is_nan(h):
+			ridge = maxf(ridge, atan2(h - (p.y + 2.0), d))
+		d *= 1.17
+	_hz_k = clampf((sun_ang - ridge) / deg_to_rad(2.5) + 0.5, 0.0, 1.0)
+	return _hz_k
+
+
+func _ground_y(x: float, z: float) -> float:
+	var h := NAN
+	if region:
+		h = region.height_at(x, z)
+	elif zone:
+		h = zone.height_at(x - zone.global_position.x, z - zone.global_position.z)
+	return h if is_finite(h) and absf(h) < 100000.0 else NAN
+
+
+## Snow on the ground by place (owner 2026-12-02: "snow wouldn't just fall neatly into one zone. Can it like blend a bit
+## into the bordering zones ... can we make it so that you can see it from the distance too even if it's in a different
+## zone?"): every half second, while the snow lying was one amount for the whole world (where you stood), so a snowy
+## zone looked bare from the next and all of it turned white as you crossed. Now the snow lying is worked out at points
+## a couple of hundred metres apart over the zones round you (WeatherModel.snow_cover: by the zone's weather, and its
+## fronts coming in from the west - one side of a zone can have had snow and the other not), eased toward as it
+## changes (settling and melting over about a minute), and handed to every shader as a small map (snow_map_tex); a
+## surface reads its own place on it, the points blended and the edges wavered (cloud_shade.gdshaderinc snow_at). The
+## map follows you a few cells at a time; worked out again every 20 s.
+func _snow_map_tick(unix: float, zid: int) -> void:
+	var n := SNOW_MAP_N
+	var off := dungeon or zone == null or _follow == null or not is_instance_valid(_follow)
+	if off:
+		if _sm_rect.w != 0.0:
+			_sm_rect.w = 0.0
+			_sm_max = 0.0
+			RenderingServer.global_shader_parameter_set("snow_map", _sm_rect)
+		_sm_centre = Vector2.INF
+		return
+	var cell_u := SNOW_MAP_M / float(n) / 0.025
+	var here := region_xy()
+	var snapped := Vector2(roundf(here.x / cell_u), roundf(here.y / cell_u)) * cell_u
+	if _sm_now.size() != n * n:
+		_sm_now.resize(n * n)
+		_sm_now.fill(-1.0)
+		_sm_want.resize(n * n)
+		_sm_want.fill(0.0)
+	var moved := _sm_centre == Vector2.INF or snapped.distance_to(_sm_centre) > cell_u * 5.0
+	if moved and _sm_centre != Vector2.INF:
+		_sm_shift(int(roundf((snapped.x - _sm_centre.x) / cell_u)), int(roundf((snapped.y - _sm_centre.y) / cell_u)))
+	_sm_left -= 0.5
+	if moved or _sm_left <= 0.0 or snow_forced >= 0.0:
+		_sm_left = 20.0
+		if moved:
+			_sm_centre = snapped
+		_sm_build(unix, zid, cell_u)
+	var changed := false
+	for i in n * n:
+		var c := _sm_now[i]
+		var v := _sm_want[i] if c < 0.0 or snow_forced >= 0.0 else move_toward(c, _sm_want[i], 0.008)
+		if v != c:
+			_sm_now[i] = v
+			changed = true
+	var f := _t("snow_cover", 1.0) if _t("seasons", 1.0) > 0.5 else 0.0
+	if changed or f != _sm_f or _sm_tex == null:
+		_sm_f = f
+		var px := PackedFloat32Array()
+		px.resize(n * n)
+		var mx := 0.0
+		for i in n * n:
+			px[i] = clampf(_sm_now[i] * f, 0.0, 1.0)
+			mx = maxf(mx, px[i])
+		_sm_max = mx
+		var img := Image.create_from_data(n, n, false, Image.FORMAT_RF, px.to_byte_array())
+		if _sm_tex == null:
+			_sm_tex = ImageTexture.create_from_image(img)
+			RenderingServer.global_shader_parameter_set("snow_map_tex", _sm_tex)
+		else:
+			_sm_tex.update(img)
+	# where the map lies in the world, every tick: the world moves under you when you cross into another zone
+	var mid := (_sm_centre - _zone_off_u()) * 0.025
+	var rect := Vector4(mid.x, mid.y, SNOW_MAP_M, 1.0)
+	if rect != _sm_rect:
+		_sm_rect = rect
+		RenderingServer.global_shader_parameter_set("snow_map", rect)
+
+
+## The current zone's corner in the region's game units (region_xy's offset).
+func _zone_off_u() -> Vector2:
+	if _zone_index.is_empty():
+		region_xy()
+	var z: Dictionary = _zone_index.get(str(int(zone.info.get("id", -1))), {})
+	return Vector2(float(z.get("x", 0)), float(z.get("y", 0))) * 8192.0
+
+
+func _sm_build(unix: float, zid: int, cell_u: float) -> void:
+	var n := SNOW_MAP_N
+	var zoff := _zone_off_u()
+	var cache := {}
+	var forced_wx := 0.25 * float(wx_forced - 7) if wx_forced in [8, 9, 10] and snow_forced < 0.0 else 0.0
+	for j in n:
+		for i in n:
+			var v := 0.0
+			if snow_forced >= 0.0:
+				v = snow_forced
+			else:
+				var u := _sm_centre + (Vector2(i, j) + Vector2(0.5 - n * 0.5, 0.5 - n * 0.5)) * cell_u
+				var id := zid
+				if region:
+					var zl: ZoneLoader = region.zone_at((u.x - zoff.x) * 0.025, (u.y - zoff.y) * 0.025)
+					if zl:
+						id = int(zl.info.get("id", zid))
+				var key := id * 1000 + i
+				if cache.has(key):
+					v = cache[key]
+				else:
+					v = WeatherModel.snow_cover(id, u.x, unix)
+					cache[key] = v
+				v = maxf(v, forced_wx)
+			_sm_want[j * n + i] = v
+
+
+## The map moved with you by (dx, dy) cells: what's still on it keeps its place; the new edge takes its value at once.
+func _sm_shift(dx: int, dy: int) -> void:
+	var n := SNOW_MAP_N
+	var old := _sm_now.duplicate()
+	for j in n:
+		for i in n:
+			var si := i + dx
+			var sj := j + dy
+			_sm_now[j * n + i] = old[sj * n + si] if si >= 0 and sj >= 0 and si < n and sj < n else -1.0
 
 
 func _zones() -> Array:
@@ -452,9 +621,13 @@ func _refresh_wx() -> void:
 	_snow_left -= 0.5
 	if _snow_left <= 0.0 or snow_forced >= 0.0:
 		_snow_left = 20.0
-		snow_cover = snow_forced if snow_forced >= 0.0 else WeatherModel.snow_cover(zid, x, unix)
+		_snow_target = snow_forced if snow_forced >= 0.0 else WeatherModel.snow_cover(zid, x, unix)
 		if wx_forced in [8, 9, 10] and snow_forced < 0.0:
-			snow_cover = maxf(snow_cover, 0.25 * float(wx_forced - 7))
+			_snow_target = maxf(_snow_target, 0.25 * float(wx_forced - 7))
+	# (owner 2026-12-02: the snow on the ground "appeared suddenly ... disappeared suddenly" - it was looked up every
+	# 20 s and put down at once; now it settles and melts over about a minute)
+	snow_cover = _snow_target if snow_forced >= 0.0 else move_toward(snow_cover, _snow_target, 0.008)
+	_snow_map_tick(unix, zid)
 	_season_look(unix)
 
 
@@ -1039,11 +1212,12 @@ func _remaster_frame(w: Dictionary = {}, sun_dir := Vector3.UP) -> void:
 		# with the cloud shadows on, the haze's light follows the whole sky's openness and the shaft volume below puts
 		# the gaps in it (stage 3b); off, the gap above you lights all of it (stage 2)
 		var so := sun_sky if _cs_on else sun_open
+		var hz := _sun_over_ridge(sun_dir)
 		if sun:
-			sun.light_volumetric_fog_energy = lerpf(_t("moonfog", 0.15), _t("sunfog", 1.6), day) * so * so * rain_k
+			sun.light_volumetric_fog_energy = lerpf(_t("moonfog", 0.15), _t("sunfog", 1.6) * hz, day) * so * so * rain_k
 		environment.volumetric_fog_anisotropy = lerpf(_t("overcast_aniso", 0.15),
 				lerpf(_t("moon_aniso", 0.3), _t("aniso", 0.7), day), so * (1.0 - 0.6 * clampf(float(wx.get("mist", 0.0)), 0.0, 1.0)))
-		environment.fog_sun_scatter = _t("scatter", 0.12) * sun_open
+		environment.fog_sun_scatter = _t("scatter", 0.12) * sun_open * hz
 		# the haze under a closed sky still lit, by the sky's own light (unlit, a thick mist went navy blue)
 		environment.volumetric_fog_ambient_inject = _t("inject", 0.2) + _t("overcast_inject", 0.6) * (1.0 - so)
 		_shafts_frame()
@@ -1267,6 +1441,7 @@ func _weather_fx(delta: float, sun_dir: Vector3) -> void:
 		RenderingServer.global_shader_parameter_set("wetness", wet)
 	# snow lying on the ground and on everything facing up (WeatherModel.snow_cover; Options: SEASONS & SNOW)
 	var sc := snow_cover * _t("snow_cover", 1.0) if _t("seasons", 1.0) > 0.5 else 0.0
+	sc = maxf(sc, _sm_max)                                   # (the shaders' gate: the most lying anywhere on the map)
 	if absf(sc - _snow_set) > 0.004:
 		_snow_set = sc
 		RenderingServer.global_shader_parameter_set("snow_cover", sc)

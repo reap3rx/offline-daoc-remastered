@@ -120,10 +120,18 @@ namespace DOL.GS
                     forged = Forge(g, level, weapon);
                 if (weapon || armor)
                 {
-                    if (tier == Tier.Fine)
-                        SpecialLoot.BetterLook(g, level, 5, 10);
-                    else if (tier >= Tier.Superior)
-                        SpecialLoot.BetterLook(g, level, 10, 25);
+                    // (owner 2026-12-02: drops that look different from each other, the rarer the finer) - a look
+                    // first seen this many levels from the drop's own: a shoddy one an older look, a plain one one of
+                    // its own levels, a fine one a little above, a superior one well above, a legendary one the best
+                    // short of the end-game looks
+                    switch (tier)
+                    {
+                        case Tier.Shoddy: if (Util.Chance(50)) SpecialLoot.BetterLook(g, level, -15, -3); break;
+                        case Tier.Plain: if (Util.Chance(60)) SpecialLoot.BetterLook(g, level, -6, 3); break;
+                        case Tier.Fine: SpecialLoot.BetterLook(g, level, 3, 12); break;
+                        case Tier.Superior: SpecialLoot.BetterLook(g, level, 10, 25); break;
+                        case Tier.Legendary: SpecialLoot.BetterLook(g, level, 20, 40); break;
+                    }
                     int dyeChance = tier switch { Tier.Superior => 15, Tier.Legendary => 40, _ => 0 };
                     if (g.Color == 0 && Util.Chance(dyeChance))
                         g.Color = DyeColorFor(g, level);

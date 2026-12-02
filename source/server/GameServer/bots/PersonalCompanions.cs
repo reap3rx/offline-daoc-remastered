@@ -280,8 +280,35 @@ namespace DOL.GS
         // ---------------------------------------------------------------- at your side
 
         /// <summary>The companion beside you (a fresh one at your level); null when it can't come (a full group ...).</summary>
+        /// <summary>The Hardcore world (owner 2026-12-02: "Companions need to be automatically dismissed and unable to be
+        /// summoned when a character dies"): the companion leaves when its player's spirit passes - home, not fallen (a
+        /// /bs death brings its player back with it at home, to be called).</summary>
+        public static void SendAway(GamePlayer p, bool told)
+        {
+            Record r = Load(p);
+            if (Of(p) is not GameBot bot)
+                return;
+            if (!bot.IsAlive)
+                return;                                 // (fallen itself: its own two minutes go on)
+            _active.TryRemove(p, out _);
+            Release(bot);
+            if (r != null)
+            {
+                r.Home = true;
+                Save(p, r);
+            }
+            if (told)
+                p.Out.SendMessage($"{bot.Name} bows their head over you, and goes home.", eChatType.CT_YouDied, eChatLoc.CL_SystemWindow);
+        }
+
         static GameBot Spawn(GamePlayer p, Record r, bool loud)
         {
+            if (Hardcore.HasFallen(p))
+            {
+                if (loud)
+                    p.Out.SendMessage("The dead walk alone.", eChatType.CT_System, eChatLoc.CL_SystemWindow);
+                return null;                            // (a ghost calls no one, at log-in or ever)
+            }
             if (Of(p) is GameBot old)
             {
                 _active.TryRemove(p, out _);
@@ -383,8 +410,10 @@ namespace DOL.GS
             Record r = Load(p);
             if (r == null)
                 return p.Level < QuestLevel ? $"You have no companion yet (at level {QuestLevel} someone in town can help)." : "You have no companion yet - see the companion quest in your journal.";
-            if (!p.IsAlive)
+            if (!p.IsAlive || Hardcore.IsDying(p))
                 return "You can't call anyone while you're dead.";
+            if (Hardcore.HasFallen(p))
+                return "The dead walk alone.";
             // (owner 2026-11-12: calling back a dead companion mid-fight would be a free resurrection - not in combat)
             if (p.InCombat)
                 return "You can't call your companion while you're in combat.";

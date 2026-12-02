@@ -19,6 +19,8 @@ namespace DOL.GS;
 public static class TemporaryGroupStableTravel
 {
     private const int CompanionBoardingRadius = 650;
+    private const int PersonalCompanionBoardingRadius = 2500;
+    private static readonly DOL.Logging.Logger log = DOL.Logging.LoggerManager.Create(typeof(TemporaryGroupStableTravel));
     private const int BoardAfterPlayerMountMilliseconds = 550;
     private const int PlayerRouteStartMilliseconds = 4000;
     private const int CompanionStaggerMilliseconds = 125;
@@ -122,8 +124,13 @@ public static class TemporaryGroupStableTravel
                 bot.ObjectState is GameObject.eObjectState.Active,
                 bot.Group == player.Group,
                 bot.PlayerGroupLeader == player,
-                Distance(bot, player)))
+                // your own companion rides with you from anywhere near (owner 2026-12-02: "When you buy a horse taxi
+                // ticket, your companion needs to be on one too") - it may have been resting or looting a little way off
+                bot.IsPersonalCompanion && Distance(bot, player) <= PersonalCompanionBoardingRadius ? 0 : Distance(bot, player)))
             .ToArray();
+        foreach (GameBot b in player.Group.GetMembersInTheGroup().OfType<GameBot>().Where(b => !eligible.Contains(b)))
+            log.Info($"STABLE_MIRROR_SKIP player=\"{player.Name}\" bot=\"{b.Name}\" helper={b.IsTemporaryGroupHelper} companion={b.IsPersonalCompanion} " +
+                     $"alive={b.IsAlive} leader={(b.PlayerGroupLeader == player)} distance={Distance(b, player)}");
         if (eligible.Length == 0)
             return;
 

@@ -605,7 +605,7 @@ void fragment() {
 #endif
 		if (snow_cover > 0.0) {                          // snow on roofs, rocks, walls' tops and the crowns of trees
 			float upn = dot(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
-			float sn = snow_cover * smoothstep(0.45, 0.85, upn);
+			float sn = snow_at((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, snow_cover) * smoothstep(0.45, 0.85, upn);
 #ifdef FOLIAGE
 			sn *= 0.6;
 #else

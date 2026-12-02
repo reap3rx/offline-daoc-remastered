@@ -61,9 +61,13 @@ void fragment() {
 	if (deciduous > 0.5) {
 		// the picture's leaves (its green parts, the bark stays): turned or fallen like the near tree's
 		float leafy = smoothstep(1.05, 1.4, c.g / max(max(c.r, c.b), 0.003)) * step(0.003, c.g);   // (a ratio: the pictures are dark)
-		vec2 cell = floor(uv * vec2(textureSize(atlas, 0)) / 6.0);
+		vec2 px = uv * vec2(textureSize(atlas, 0)) / 4.0;
+		px += 0.45 * sin(px.yx * 1.9);
+		vec2 cell = floor(px);
 		float clump = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
-		if (leafy > 0.5 && clump < season_bare * 0.88) {   // (a few kept: far off a bare crown still reads as a tree)
+		// (owner 2026-12-02: the kept clumps "look like little squares just floating in the distance" - bare as the near
+		// tree in deep winter, only the picture's trunk and branches)
+		if (leafy > 0.5 && clump < season_bare * 1.06) {
 			a_cut = 0.0;
 		}
 		if (season_leaf.a > 0.0) {
@@ -73,7 +77,8 @@ void fragment() {
 		}
 	}
 	if (snow_cover > 0.0) {
-		ALBEDO = mix(ALBEDO, vec3(0.88, 0.9, 0.95), snow_cover * 0.55 * smoothstep(0.55, 0.15, UV.y) * c.a);
+		float sc = snow_at((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, snow_cover);
+		ALBEDO = mix(ALBEDO, vec3(0.88, 0.9, 0.95), sc * 0.55 * smoothstep(0.55, 0.15, UV.y) * c.a);
 	}
 	ALPHA = a_cut;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;

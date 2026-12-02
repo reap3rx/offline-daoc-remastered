@@ -140,6 +140,8 @@ namespace DOL.GS.PacketHandler
 							{
 								locationDescription = m_gameClient.GetTranslatedSpotDescription(region, c.Xpos, c.Ypos, c.Zpos);
 							}
+							// the Hardcore world: a fallen (or still lingering) character says so on the list
+							locationDescription = Hardcore.OverviewMark(c.ObjectId) ?? locationDescription;
 							pak.FillString(locationDescription, 24);
 
 							string classname = string.Empty;

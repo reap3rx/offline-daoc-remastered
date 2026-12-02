@@ -530,7 +530,9 @@ func _show_page(d: Dictionary) -> void:
 	if bool(d.get("loading", false)):
 		_body.add_child(_label("...", 12, FAINT, false))
 	var active := state == "active"
-	_guide.disabled = not active
+	# (owner 2026-12-02: "X does not [work]. We will need to have quest guides built in for every one of our quests if
+	# we're going to have this button ... We should just disable this feature for now")
+	_guide.disabled = true
 	_remove.disabled = not active or int(d.get("idx", -1)) < 0 and not String(d.get("k", "")).begins_with("o:")
 	_guide.visible = not _guide.disabled                   # (a finished quest or a lead: Close alone)
 	_remove.visible = not _remove.disabled
@@ -700,8 +702,14 @@ func _input(event: InputEvent) -> void:
 	if f is LineEdit or f is TextEdit:
 		return                                             # (typing in the chat)
 	var k := (event as InputEventKey).keycode
+	if k == KEY_ESCAPE:
+		# the book is "ui_modal" while open, so GameUI leaves Esc to it (its rule for a question on screen): it closes
+		# itself - the key, or the pad's B made into Esc
+		hide_window()
+		vp.set_input_as_handled()
+		return
 	if event.has_meta("pad"):
-		return                                             # (the pad's own Esc: B closes as any window)
+		return
 	match k:
 		KEY_Q:
 			_step_tab(-1)
