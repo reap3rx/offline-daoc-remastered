@@ -190,6 +190,292 @@
    "yaw": -264,
    "sink": 0.3,
    "note": "The Roane Wife: Fergal the Fisher's thatched hut north of Tir na mBeo, its door behind him (owner's /loc 26067,41578 dir 264); the town's round huts face -yaw"
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Sabha's rock",
+   "pos": [
+    214.0,
+    797.5
+   ],
+   "yaw": 20,
+   "sink": 0.5,
+   "note": "The Price of Dew: the rock north of the mere where Sabha sits"
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Tavie's stone",
+   "pos": [
+    258.0,
+    911.0
+   ],
+   "yaw": 70,
+   "sink": 0.6,
+   "note": "Beautiful Music: the stone by the mere where Tavie sits to play"
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "rocks by the spring-well",
+   "pos": [
+    682.0,
+    120.0
+   ],
+   "yaw": 10,
+   "sink": 0.7,
+   "note": "Grubb's Truce"
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "rocks by the spring-well",
+   "pos": [
+    680.0,
+    116.0
+   ],
+   "yaw": 140,
+   "sink": 0.8,
+   "note": "Grubb's Truce"
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "rocks by the spring-well",
+   "pos": [
+    684.0,
+    124.0
+   ],
+   "yaw": 250,
+   "sink": 0.8,
+   "note": "Grubb's Truce"
+  },
+  {
+   "file": "models/hceltwell.gltf",
+   "name": "the old spring-well",
+   "pos": [
+    700.0,
+    115.0
+   ],
+   "yaw": 30,
+   "sink": 0.2,
+   "note": "The Hill War: the spring-well just north of Cormac's plot, that the little folk fight over"
+  }
+ ],
+ "100": [
+  {
+   "zone": 0,
+   "file": "models/well.gltf",
+   "name": "Ingrith's well",
+   "pos": [
+    1284.5,
+    728.0
+   ],
+   "yaw": 0,
+   "sink": 0.1,
+   "note": "Seeress Ingrith's well at Haggerfel, that shows her what's coming"
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "felled spruce",
+   "pos": [
+    449.0,
+    906.5
+   ],
+   "yaw": 70,
+   "sink": 0.1,
+   "note": "The Huldra's Bargain: the spruce Hallvard felled at the western woods' edge"
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "Torstein's logs",
+   "pos": [
+    968.5,
+    1242.5
+   ],
+   "yaw": 15,
+   "sink": 0.1,
+   "note": "The Wood-Eaters: the spruce trunks cut for Mularn's new longhouse"
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "Torstein's logs",
+   "pos": [
+    969.5,
+    1245.0
+   ],
+   "yaw": 12,
+   "sink": -0.5,
+   "note": "The Wood-Eaters: the spruce trunks, stacked"
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "Torstein's logs",
+   "pos": [
+    966.0,
+    1246.5
+   ],
+   "yaw": 18,
+   "sink": -1.0,
+   "note": "The Wood-Eaters: the spruce trunks, stacked"
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "Hallvard's timber",
+   "pos": [
+    1203.5,
+    1336.0
+   ],
+   "yaw": 80,
+   "sink": 0.1,
+   "note": "The Huldra's Bargain: the timber for Hallvard's house at the west edge of Mularn"
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "Hallvard's timber",
+   "pos": [
+    1204.5,
+    1338.5
+   ],
+   "yaw": 84,
+   "sink": -0.5,
+   "note": "The Huldra's Bargain: the timber, stacked"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Leif's boulder",
+   "pos": [
+    406.5,
+    729.0
+   ],
+   "yaw": 40,
+   "sink": 0.4,
+   "note": "The Shepherd's Boy: the boulder Leif hides behind, in the rocks north of the fold"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "rocks north of the fold",
+   "pos": [
+    412.0,
+    724.0
+   ],
+   "yaw": 160,
+   "sink": 0.6,
+   "note": "The Shepherd's Boy"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "rocks north of the fold",
+   "pos": [
+    399.0,
+    721.5
+   ],
+   "yaw": 250,
+   "sink": 0.8,
+   "note": "The Shepherd's Boy"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "rocks north of the fold",
+   "pos": [
+    402.0,
+    738.0
+   ],
+   "yaw": 300,
+   "sink": 0.9,
+   "note": "The Shepherd's Boy"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Grakka's rocks",
+   "pos": [
+    603.0,
+    439.0
+   ],
+   "yaw": 10,
+   "sink": 0.6,
+   "note": "The Houndmaster's Law: the rocks Bone-Singer Grakka rises from"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Grakka's rocks",
+   "pos": [
+    611.0,
+    446.0
+   ],
+   "yaw": 200,
+   "sink": 0.8,
+   "note": "The Houndmaster's Law"
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "gnawed logs",
+   "pos": [
+    852.0,
+    1255.0
+   ],
+   "yaw": 30,
+   "sink": 0.2,
+   "note": "The wood-eater hive: gnawed logs"
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "gnawed logs",
+   "pos": [
+    866.0,
+    1268.0
+   ],
+   "yaw": 110,
+   "sink": 0.2,
+   "note": "The wood-eater hive: gnawed logs"
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "gnawed logs",
+   "pos": [
+    841.0,
+    1236.0
+   ],
+   "yaw": 75,
+   "sink": 0.2,
+   "note": "The wood-eater hive: gnawed logs"
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "gnawed logs",
+   "pos": [
+    790.0,
+    1214.0
+   ],
+   "yaw": 140,
+   "sink": 0.2,
+   "note": "The wood-eater hive's heart: gnawed logs"
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "gnawed logs",
+   "pos": [
+    772.0,
+    1226.0
+   ],
+   "yaw": 20,
+   "sink": 0.2,
+   "note": "The wood-eater hive's heart: gnawed logs"
+  }
+ ],
+ "0": [
+  {
+   "file": "models/boulder.gltf",
+   "name": "Greymuzzle's boulder",
+   "pos": [
+    330.0,
+    396.0
+   ],
+   "yaw": 20,
+   "sink": 0.5,
+   "note": "Wolves at the Fold: the boulder Old Greymuzzle's den is dug under, on the downs"
   }
  ]
 }

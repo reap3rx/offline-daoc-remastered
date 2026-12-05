@@ -146,7 +146,16 @@ namespace DOL.GS.StoryQuests
     {
         public string Id;
         public string Say;                             // their words ({name}, {class}, {race} filled in)
+        /// <summary>Other words for some players (owner 2026-12-05: who you are can matter): the first whose If they
+        /// meet is said instead of Say.</summary>
+        public List<AltSay> Says = new();
         public List<ReplyDef> Replies = new();
+    }
+
+    public class AltSay
+    {
+        public string If;                              // terms, as ReplyDef.If
+        public string Say;
     }
 
     /// <summary>What you say, and what it does - one of: Go (they answer: another node), Done (the step is done and the
@@ -163,6 +172,14 @@ namespace DOL.GS.StoryQuests
         public bool Accept;
         public bool Leave;
         public string Say;
+        /// <summary>Only for some players (owner 2026-12-05: "a Necromancer can let the acolyte son go"): terms, any one
+        /// will do (a term's parts joined by &amp; must all hold; ! before a part negates it) - "class=Necromancer",
+        /// "race=Troll", "realm=2", "quest" (done), "quest:ending", "quest/step" (on it), "quest#mark" (a mark set by an
+        /// earlier reply of that quest). Unless: not for those.</summary>
+        public string If;
+        public string Unless;
+        /// <summary>Remembered on the quest when picked (a choice the story answers later: "quest#mark").</summary>
+        public string Mark;
 
         [JsonIgnore] public string Role => Accept ? "accept" : Leave ? "leave" : !string.IsNullOrEmpty(Go) ? "go"
             : !string.IsNullOrEmpty(Next) || !string.IsNullOrEmpty(Ending) ? "choose" : Done ? "done" : "leave";

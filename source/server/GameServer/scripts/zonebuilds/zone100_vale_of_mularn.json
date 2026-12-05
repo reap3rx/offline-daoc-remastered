@@ -329,7 +329,7 @@
   "dragon-preacher": {
    "from": "drakulv missionary",
    "tier": "yellow",
-   "name": "dragon-preacher",
+   "name": "drakulv preacher",
    "faction": "vendo",
    "guild": "Gjalpinulva's Missionaries",
    "aggro": [
@@ -485,8 +485,7 @@
    "spawn": {
     "wood-eater soldier": 4,
     "wood-eater worker": 5
-   },
-   "dress": "pests"
+   }
   },
   {
    "id": "hive_throne",
@@ -619,7 +618,7 @@
     6000,
     6000,
     24000,
-    24800
+    21600
    ],
    "spawn": {
     "young grendelorm": 21,
@@ -649,6 +648,263 @@
    ],
    "r": 240,
    "dress": "bandits"
+  },
+  {
+   "id": "woodcutters_camp",
+   "kind": "scene",
+   "note": "The Wood-Eaters: Torstein's woodcutters' camp at the south woods' edge, where the spruce for the longhouse lies",
+   "at": [
+    38480,
+    49520
+   ],
+   "r": 380,
+   "dress": "woodcutter"
+  },
+  {
+   "id": "shepherds_fold",
+   "kind": "scene",
+   "note": "The Shepherd's Boy: Sigvor's sheepfold in the hills east of Darkness Falls",
+   "at": [
+    15680,
+    31680
+   ],
+   "r": 300,
+   "dress": "sheepfold"
+  },
+  {
+   "id": "frost_stone",
+   "kind": "scene",
+   "note": "The Frost in the Tracks: the old boundary-stone on the high pass north-west of Darkness Falls",
+   "at": [
+    4720,
+    23920
+   ],
+   "r": 120,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ylva_fire",
+   "kind": "scene",
+   "note": "The Huldra's Bargain: Ylva's own fire by the tents west of the huldu ring",
+   "at": [
+    8560,
+    37840
+   ],
+   "r": 120,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1563,
+     60,
+     40
+    ],
+    [
+     1563,
+     -70,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "veldon_houndpen",
+   "kind": "scene",
+   "note": "The Houndmaster's Law: Bjarki's hound-pen behind Fort Veldon's forge, its hurdles torn down",
+   "at": [
+    46640,
+    7840
+   ],
+   "r": 160,
+   "props": [
+    [
+     4222,
+     -120,
+     0,
+     1024
+    ],
+    [
+     4222,
+     0,
+     110,
+     0
+    ],
+    [
+     4222,
+     120,
+     20,
+     3000
+    ],
+    [
+     1565,
+     30,
+     -40
+    ],
+    [
+     1565,
+     -40,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "ketil_paddock",
+   "kind": "scene",
+   "note": "Hive Hunters: Ketil's paddock behind the tavern, hurdles chewed through",
+   "at": [
+    50600,
+    50120
+   ],
+   "r": 120,
+   "props": [
+    [
+     4222,
+     -80,
+     60,
+     1024
+    ],
+    [
+     4222,
+     60,
+     90,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "outcasts_fire",
+   "kind": "scene",
+   "note": "The Outcasts: the huldu outcasts' little fire by the road below the watchtower",
+   "at": [
+    16400,
+    50000
+   ],
+   "r": 120,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     3470,
+     70,
+     -50
+    ]
+   ]
+  },
+  {
+   "id": "vendo_camp_hides",
+   "kind": "scene",
+   "note": "The Red Eye: the vendo hunting camp - hides on racks among the tents",
+   "at": [
+    25240,
+    23040
+   ],
+   "r": 300,
+   "props": [
+    [
+     479,
+     260,
+     160
+    ],
+    [
+     479,
+     -280,
+     200
+    ],
+    [
+     1565,
+     120,
+     -180
+    ]
+   ]
+  },
+  {
+   "id": "moor_barrow",
+   "kind": "scene",
+   "note": "The Bone-Collectors: the old barrow on the moor, dug open",
+   "at": [
+    22400,
+    20800
+   ],
+   "r": 200,
+   "dress": "cairn"
+  },
+  {
+   "id": "carter_road",
+   "kind": "scene",
+   "note": "The Snake-Finders: Orm the Carter's cart on the Haggerfel road",
+   "at": [
+    49440,
+    40080
+   ],
+   "r": 160,
+   "props": [
+    [
+     3405,
+     0,
+     0,
+     900
+    ],
+    [
+     3470,
+     90,
+     70
+    ],
+    [
+     3470,
+     130,
+     -40
+    ],
+    [
+     3473,
+     -90,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "jarl_keg",
+   "kind": "scene",
+   "note": "The Jarl's Keg: the keg on its side west of town, goblins round it",
+   "at": [
+    45120,
+    48600
+   ],
+   "r": 60,
+   "props": [
+    [
+     1560,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "preacher_post",
+   "kind": "scene",
+   "note": "The Dragon-Preacher: the torch-post at the Vendo Caverns' mouth, hung with red vellum",
+   "at": [
+    26480,
+    7840
+   ],
+   "r": 60,
+   "props": [
+    [
+     1561,
+     0,
+     0
+    ]
+   ]
   }
  ]
 }

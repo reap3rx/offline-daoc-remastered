@@ -405,7 +405,7 @@ namespace DOL.GS.StoryQuests
         static void ShowNode(GamePlayer p, StoryNpc npc, StoryQuestDef q, StoryQuest s, string where, TalkNode node, string said)
         {
             var heard = _heard.GetOrAdd(HeardKey(p, q.Id, where), _ => new HashSet<string>(StringComparer.OrdinalIgnoreCase));
-            string text = Words(node.Say, p);
+            string text = Words(NodeSay(p, node), p);
             if (!string.IsNullOrEmpty(said))
                 text = said + "\n\n" + text;
             lock (heard)
@@ -430,6 +430,8 @@ namespace DOL.GS.StoryQuests
                 if (!Same(q.Giver, npc.Def.Id) || !CanTake(p, q) || Node(q.Talk, a[3]) is not TalkNode on || i < 0 || i >= on.Replies.Count)
                     return;
                 ReplyDef r = on.Replies[i];
+                if (!Offered(p, r))
+                    return;
                 if (!string.IsNullOrEmpty(r.Go) && Node(q.Talk, r.Go) is TalkNode go)
                 {
                     ShowNode(p, npc, q, null, "offer", go, null);
@@ -441,6 +443,7 @@ namespace DOL.GS.StoryQuests
                 StoryQuest sq = Take(p, npc, q);
                 if (sq == null)
                     return;
+                sq.SetMark(r.Mark);
                 string thanks = Words(r.Say, p);
                 // the first step is with them too: the talk goes on; else their thanks, the lead to where you go next
                 if (sq.Step_ is StepDef first && first.Type is "talk" or "choice" && Same(first.Npc, npc.Def.Id) && first.Talk.Count > 0)
@@ -455,6 +458,9 @@ namespace DOL.GS.StoryQuests
                 Node(st.Talk, a[3]) is not TalkNode n || i < 0 || i >= n.Replies.Count)
                 return;
             ReplyDef rp = n.Replies[i];
+            if (!Offered(p, rp))
+                return;
+            s.SetMark(rp.Mark);
             switch (rp.Role)
             {
                 case "go":
@@ -1246,23 +1252,50 @@ namespace DOL.GS.StoryQuests
             if (p == null || string.IsNullOrWhiteSpace(terms))
                 return false;
             foreach (string t in terms.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-            {
-                if (t.Contains('/'))
-                {
-                    if (OnStep(p, t))
-                        return true;
-                }
-                else if (t.IndexOf(':') is int c and > 0)
-                {
-                    string q = t[..c], e = t[(c + 1)..];
-                    if (p.GetFinishedQuests().OfType<StoryQuest>().Any(x => Same(x.QuestId, q) && Same(x.EndingTaken, e)))
-                        return true;
-                }
-                else if (Done(p, t))
+                if (t.Split('&', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).All(a => a.StartsWith('!') ? !Atom(p, a[1..].Trim()) : Atom(p, a)))
                     return true;
-            }
             return false;
         }
+
+        /// <summary>One term of Meets: "quest/step", "quest:ending", "quest#mark", "class=", "race=", "realm=", "quest".</summary>
+        static bool Atom(GamePlayer p, string t)
+        {
+            if (t.IndexOf('=') is int eq and > 0)
+            {
+                string k = t[..eq].Trim().ToLowerInvariant(), v = t[(eq + 1)..].Trim();
+                return k switch
+                {
+                    "class" => Same(p.CharacterClass?.Name, v) || Same(p.CharacterClass?.ID.ToString(), v)
+                        || Same(p.CharacterClass?.BaseName, v),
+                    "race" => Same(p.RaceName, v) || Same(p.Race.ToString(), v),
+                    "realm" => Same(((int) p.Realm).ToString(), v) || Same(p.Realm.ToString(), v),
+                    "level" => int.TryParse(v, out int lv) && p.Level >= lv,
+                    _ => false,
+                };
+            }
+            if (t.IndexOf('#') is int h and > 0)
+            {
+                string q = t[..h], m = t[(h + 1)..];
+                return Doing(p, q)?.HasMark(m) == true
+                    || p.GetFinishedQuests().OfType<StoryQuest>().Any(x => Same(x.QuestId, q) && x.HasMark(m));
+            }
+            if (t.Contains('/'))
+                return OnStep(p, t);
+            if (t.IndexOf(':') is int c and > 0)
+            {
+                string q = t[..c], e = t[(c + 1)..];
+                return p.GetFinishedQuests().OfType<StoryQuest>().Any(x => Same(x.QuestId, q) && Same(x.EndingTaken, e));
+            }
+            return Done(p, t);
+        }
+
+        /// <summary>Whether a reply is offered to this player (ReplyDef.If / Unless).</summary>
+        public static bool Offered(GamePlayer p, ReplyDef r) =>
+            r != null && (string.IsNullOrWhiteSpace(r.If) || Meets(p, r.If)) && (string.IsNullOrWhiteSpace(r.Unless) || !Meets(p, r.Unless));
+
+        /// <summary>A node's words for this player (TalkNode.Says: the first alternative they meet).</summary>
+        public static string NodeSay(GamePlayer p, TalkNode n) =>
+            n?.Says?.FirstOrDefault(a => !string.IsNullOrWhiteSpace(a.If) && Meets(p, a.If))?.Say ?? n?.Say;
 
         /// <summary>Whether this player sees a story person (StoryNpc.IsVisibleTo): HiddenIf hides; with ShownIf, only
         /// those it names - or anyone on one of its During steps.</summary>

@@ -91,6 +91,21 @@ namespace DOL.GS.StoryQuests
             SetCustomProperty("items", string.Join("|", l));
         }
 
+        /// <summary>What earlier replies marked (ReplyDef.Mark): a choice the story answers later.</summary>
+        public List<string> Marks => (GetCustomProperty("f") ?? "").Split('|', StringSplitOptions.RemoveEmptyEntries).ToList();
+
+        public bool HasMark(string m) => Marks.Any(x => string.Equals(x, m, StringComparison.OrdinalIgnoreCase));
+
+        public void SetMark(string m)
+        {
+            if (string.IsNullOrEmpty(m) || HasMark(m))
+                return;
+            var l = Marks;
+            l.Add(m);
+            SetCustomProperty("f", string.Join("|", l));
+            SaveIntoDatabase();
+        }
+
         // ---------------------------------------------------------------- moving on
 
         public void SetStep(string id, int count = 0)

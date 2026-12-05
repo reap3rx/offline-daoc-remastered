@@ -93,20 +93,22 @@ namespace DOL.GS.StoryQuests
         {
             if (p == null || npc == null || node == null || q == null)
                 return;
-            string kind = where == "offer" ? "offer" : node.Replies.Any(r => r.Role == "choose") ? "choice" : "talk";
+            // (a reply only for some players - ReplyDef.If - is left out for the rest; each keeps its own number)
+            var offered = node.Replies.Select((r, i) => (r, i)).Where(x => StoryQuestManager.Offered(p, x.r)).ToList();
+            string kind = where == "offer" ? "offer" : offered.Any(x => x.r.Role == "choose") ? "choice" : "talk";
             if (!NewClient.Is(p))
             {
                 // (the old client: the words, and the replies as [keywords] it can whisper - its number)
-                npc.SayTo(p, text + "\n" + string.Join("  ", node.Replies.Select((r, i) => $"[{i + 1}] {r.Text}")));
+                npc.SayTo(p, text + "\n" + string.Join("  ", offered.Select(x => $"[{x.i + 1}] {x.r.Text}")));
                 return;
             }
             npc.TurnTo(p, 10000);
-            var replies = node.Replies.Select((r, i) => new
+            var replies = offered.Select(x => new
             {
-                i,
-                text = r.Text,
-                role = r.Role,
-                asked = r.Role == "go" && heard != null && heard.Contains(r.Go),
+                x.i,
+                text = StoryQuestManager.Fill(p, x.r.Text),
+                role = x.r.Role,
+                asked = x.r.Role == "go" && heard != null && heard.Contains(x.r.Go),
             }).ToList();
             var msg = new Dictionary<string, object>
             {

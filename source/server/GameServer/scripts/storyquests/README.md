@@ -46,6 +46,11 @@ can be told as conversations instead of [keywords] - The Roane Wife is the first
   done, on as the step says), `next` / `ending` (a decision), `accept` (the offer: you take the quest), `leave` (you end
   the talk). `say` on a reply: their answer when nothing else of theirs follows (a decision's reply, a thank-you that
   says where to go next).
+- Who you are (2026-12-05): a reply's `if` / `unless` shows it only to those who meet (or don't meet) the terms, and
+  `mark` remembers the answer on the quest (`quest#mark` in terms later). A node's `says` - `[{if, say}]` - is what they
+  say instead when the first of those terms is met. Terms: `,` any of, `&` all of, `!` not; atoms `class=Bard`,
+  `race=Celt`, `realm=Hibernia`, `level=20` (at least), `quest`, `quest:ending`, `quest/step`, `quest#mark`. A
+  conditional reply is never the only way on (`UT_StoryRework` checks the terms name real classes, races and marks).
 - One conversation, one sitting: when a step is done and the next step is with the same person, they go straight on.
 - `scene` on a `reach` / `search` / `kill` / `encounter` step: a page of the story as it ends - what you find there and
   what it tells you to do next (`text` goes to the chat only when there is no scene).

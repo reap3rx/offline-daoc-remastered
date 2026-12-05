@@ -238,7 +238,8 @@
     50,
     350
    ],
-   "roam": 150
+   "roam": 150,
+   "name": "faerie dancer"
   },
   "dragon ant worker": {
    "from": "dragon ant worker",
@@ -777,9 +778,7 @@
    ],
    "r": 320,
    "respawn": 300,
-   "spawn": {
-    "young poacher": 4
-   },
+   "spawn": {},
    "dress": "trappers"
   },
   {
@@ -1285,7 +1284,14 @@
     41400
    ],
    "r": 160,
-   "dress": "lookouts"
+   "dress": "lookouts",
+   "props": [
+    [
+     1471,
+     70,
+     40
+    ]
+   ]
   },
   {
    "id": "cutpurse_camp",
@@ -1297,6 +1303,229 @@
    ],
    "r": 240,
    "dress": "bandits"
+  },
+  {
+   "id": "ada_fold",
+   "kind": "scene",
+   "note": "Wolves at the Fold: Goodwife Ada's sheep-fold behind the farmhouse",
+   "at": [
+    10080,
+    26000
+   ],
+   "r": 260,
+   "dress": "sheepfold"
+  },
+  {
+   "id": "stolen_sheaves",
+   "kind": "scene",
+   "note": "Little Green Legs: the spriggarns' dancing floor of trampled sheaves round a thorn tree",
+   "at": [
+    34640,
+    30880
+   ],
+   "r": 200,
+   "props": [
+    [
+     4210,
+     0,
+     0
+    ],
+    [
+     3480,
+     160,
+     90
+    ],
+    [
+     3480,
+     -150,
+     120
+    ],
+    [
+     3480,
+     40,
+     -170
+    ],
+    [
+     3470,
+     -60,
+     -60
+    ]
+   ]
+  },
+  {
+   "id": "cutpurse_hollow",
+   "kind": "scene",
+   "note": "Cutpurses on the King's Road: Hob Crowley's camp in a hollow south-east of Cotswold",
+   "at": [
+    28000,
+    36200
+   ],
+   "r": 360,
+   "dress": "bandits"
+  },
+  {
+   "id": "pedlar_camp",
+   "kind": "scene",
+   "note": "The Pilgrim's Letters: Gerrit the pedlar's camp by the north road",
+   "at": [
+    23920,
+    14080
+   ],
+   "r": 200,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     3470,
+     80,
+     40
+    ],
+    [
+     1600,
+     -150,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "rite_stone_1",
+   "kind": "scene",
+   "note": "The Dead Won't Lie Still: a rite stone marked with the red key, on the barrow road",
+   "at": [
+    40240,
+    40480
+   ],
+   "r": 80,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "rite_stone_2",
+   "kind": "scene",
+   "note": "The Dead Won't Lie Still: the second rite stone, among the barrows",
+   "at": [
+    47600,
+    47840
+   ],
+   "r": 80,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "rite_stone_3",
+   "kind": "scene",
+   "note": "The Dead Won't Lie Still: the third rite stone, on the tomb's hill",
+   "at": [
+    56800,
+    44800
+   ],
+   "r": 80,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "gronyr_yard",
+   "kind": "scene",
+   "note": "Ants in the Furrow: Gronyr's yard by the barn north of Cotswold - torn seed-sacks",
+   "at": [
+    23440,
+    21640
+   ],
+   "r": 160,
+   "props": [
+    [
+     3470,
+     60,
+     40
+    ],
+    [
+     3470,
+     -40,
+     70
+    ],
+    [
+     3480,
+     -110,
+     -30
+    ],
+    [
+     3405,
+     120,
+     -60
+    ]
+   ]
+  },
+  {
+   "id": "ant_seed_heap",
+   "kind": "scene",
+   "note": "Ants in the Furrow: the stolen seed heaped by the queen's mound",
+   "at": [
+    46320,
+    21360
+   ],
+   "r": 80,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     40,
+     30
+    ],
+    [
+     3480,
+     -50,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "pilgrims_castoffs",
+   "kind": "scene",
+   "note": "The Pilgrim's Letters: what the young converts threw away, below the stones",
+   "at": [
+    28000,
+    10080
+   ],
+   "r": 80,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3474,
+     50,
+     30
+    ],
+    [
+     3470,
+     -40,
+     40
+    ]
+   ]
   }
  ]
 }
