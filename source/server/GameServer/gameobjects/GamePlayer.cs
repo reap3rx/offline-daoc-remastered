@@ -8750,7 +8750,7 @@ namespace DOL.GS
 
                     if (ad != null && ad.IsMeleeAttack && (ad.AttackResult == eAttackResult.TargetNotVisible || ad.AttackResult == eAttackResult.OutOfRange))
                     {
-                        if (ad.Target != null && IsObjectInFront(ad.Target, 120) && IsWithinRadius(ad.Target, attackComponent.AttackRange))
+                        if (ad.Target != null && IsObjectInFront(ad.Target, 120) && GroundSnap.InReach(this, ad.Target, attackComponent.AttackRange))
                             attackComponent.attackAction.OnHeadingUpdate();
                     }
                 }
@@ -8895,37 +8895,19 @@ namespace DOL.GS
             }
         }
 
-        private int _previousInventoryWeight;
-        private int _previousMaxCarryingCapacity;
-
-        public bool IsEncumbered { get; private set;}
-        public double MaxSpeedModifierFromEncumbrance { get; private set; }
+        // No encumbrance (owner 2026-12-04: "I want to remove the encumbrance mechanic, and offer bag upgrades"): what you
+        // carry never slows you - the backpack's places (Backpack.cs) are the only limit. The two stay for the code that
+        // reads them (MaxSpeedCalculator, the bots), always "not encumbered".
+        public bool IsEncumbered { get; private set; }
+        public double MaxSpeedModifierFromEncumbrance { get; private set; } = 1.0;
 
         public void UpdateEncumbrance(bool forced = false)
         {
-            int inventoryWeight = Inventory.InventoryWeight;
-            int maxCarryingCapacity = MaxCarryingCapacity;
-
-            if (!forced && _previousInventoryWeight == inventoryWeight && _previousMaxCarryingCapacity == maxCarryingCapacity)
+            if (!IsEncumbered && MaxSpeedModifierFromEncumbrance == 1.0)
                 return;
-
-            double maxCarryingCapacityRatio = maxCarryingCapacity * 0.35;
-            double newMaxSpeedModifier = 1 - inventoryWeight / maxCarryingCapacityRatio + maxCarryingCapacity / maxCarryingCapacityRatio;
-
-            if (forced || MaxSpeedModifierFromEncumbrance != newMaxSpeedModifier)
-            {
-                if (inventoryWeight > maxCarryingCapacity)
-                    IsEncumbered = true;           // (the client's HUD shows it - a red bag with the weight - not the chat: owner 2026-11-12)
-                else
-                    IsEncumbered = false;
-
-                MaxSpeedModifierFromEncumbrance = newMaxSpeedModifier;
-                Out.SendUpdateMaxSpeed(); // Should automatically end up updating max speed using `MaxSpeedModifierFromEncumbrance` if `IsEncumbered` is set to true.
-            }
-
-            _previousInventoryWeight = inventoryWeight;
-            _previousMaxCarryingCapacity = maxCarryingCapacity;
-            Out.SendEncumbrance();
+            IsEncumbered = false;
+            MaxSpeedModifierFromEncumbrance = 1.0;
+            Out.SendUpdateMaxSpeed();
         }
 
         public void UpdateEquipmentAppearance()
@@ -9579,7 +9561,7 @@ namespace DOL.GS
         public virtual bool DropItem(eInventorySlot slot_pos, out WorldInventoryItem droppedItem)
         {
             droppedItem = null;
-            if (slot_pos >= eInventorySlot.FirstBackpack && slot_pos <= eInventorySlot.LastBackpack)
+            if (Backpack.IsBackpack(slot_pos))
             {
                 lock (Inventory.Lock)
                 {
@@ -11973,7 +11955,7 @@ namespace DOL.GS
                     return false;
                 }
 
-                if (item.SlotPosition < (int)eInventorySlot.FirstBackpack || item.SlotPosition > (int)eInventorySlot.LastBackpack)
+                if (!Backpack.IsBackpack(item.SlotPosition))
                 {
                     Out.SendMessage(LanguageMgr.GetTranslation(Client.Account.Language, "GamePlayer.OpenSelfCraft.CanOnlyCraftBackpack"), eChatType.CT_System, eChatLoc.CL_SystemWindow);
                     return false;

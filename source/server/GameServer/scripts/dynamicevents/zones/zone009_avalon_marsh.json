@@ -81,14 +81,14 @@
      "boss": {
       "template": 12019,
       "name": "The Ghoul Lord of Avalon",
-      "level": 20,
+      "level": 19,
       "size": 70,
       "pos": [
        444,
        509,
        63.8
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -284,8 +284,8 @@
       "name": "Sister Enid",
       "template": 60161835,
       "level": 11,
-      "model": 74,
-      "equipment": "9f2bc6dd-5b20-4853-9584-3c393d75f4cd",
+      "model": 37,
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9",
       "health_mult": 10,
       "pos": [
        990,
@@ -338,7 +338,19 @@
          11
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12005,
+        "level": [
+         8,
+         8
+        ],
+        "name": "bogman runt"
+       },
+       "say": "Bogman runts come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Sister Enid. \"They came from over there - let's finish this.\"",
      "fail": "Sister Enid falls. The attackers are left to do as they please - for now.",
@@ -415,14 +427,14 @@
      "boss": {
       "template": 12007,
       "name": "Mudgrip the Bog-Chief",
-      "level": 13,
+      "level": 12,
       "size": 74,
       "pos": [
        1064,
        626,
        48.2
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -783,14 +795,14 @@
      "boss": {
       "template": 12032,
       "name": "The Mire Colossus",
-      "level": 16,
+      "level": 15,
       "size": 96,
       "pos": [
        608,
        1292,
        44.8
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -1046,14 +1058,14 @@
      "boss": {
       "template": 12021,
       "name": "Grandfather Leaper",
-      "level": 17,
+      "level": 16,
       "size": 110,
       "pos": [
        979,
        1300,
        41.9
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -1307,7 +1319,7 @@
        490,
        46.6
       ],
-      "health_mult": 3,
+      "health_mult": 2.2,
       "guild": "of the Black Barge"
      },
      "adds": {
@@ -1320,7 +1332,8 @@
         "level": [
          18,
          20
-        ]
+        ],
+        "model": 902
        },
        {
         "template": 12075,
@@ -1679,7 +1692,19 @@
         ],
         "guild": "the Drowned Vigil"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12017,
+        "level": [
+         19,
+         21
+        ],
+        "name": "ghoul levy"
+       },
+       "say": "Ghoul levies come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first rush breaks - and the Lord-Commander walks up out of the water.",
      "fail": "Mabon falls in the chapel.",

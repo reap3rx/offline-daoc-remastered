@@ -6,7 +6,7 @@
       "zone": 2,
       "realm": 1,
       "name": "Wren Piper",
-      "model": 38,
+      "model": 475,
       "level": 4,
       "pos": [
         1199,
@@ -14,73 +14,78 @@
         55.0
       ],
       "idle": "Pip's always off somewhere. Usually he comes back.",
-      "size": 40
+      "size": 40,
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "corwen_fisher",
       "zone": 2,
       "realm": 1,
       "name": "Old Corwen",
-      "model": 9,
+      "model": 960,
       "level": 10,
       "pos": [
         1172,
         1088,
         55.0
       ],
-      "idle": "The river gives, the river takes. Mostly it takes, this year."
+      "idle": "The river gives, the river takes. Mostly it takes, this year.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "pip_piper",
       "zone": 2,
       "realm": 1,
       "name": "Pip Piper",
-      "model": 9,
+      "model": 255,
       "level": 2,
       "pos": [
-        579,
-        566,
-        44.0
+        538,
+        541,
+        50.2
       ],
       "during": [
         "singing_bridge/s5"
       ],
-      "size": 38
+      "size": 32,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "sister_aldith",
       "zone": 2,
       "realm": 1,
       "name": "Sister Aldith",
-      "model": 38,
+      "model": 37,
       "level": 14,
       "pos": [
         610,
         1082,
         57.1
       ],
-      "idle": "Pray for the filidh, if you pray. Somebody must."
+      "idle": "Pray for the filidh, if you pray. Somebody must.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "hedda_woodcutter",
       "zone": 2,
       "realm": 1,
       "name": "Hedda the Woodcutter",
-      "model": 38,
+      "model": 36,
       "level": 9,
       "pos": [
         985,
         458,
         59.0
       ],
-      "idle": "Wood doesn't cut itself. More's the pity."
+      "idle": "Wood doesn't cut itself. More's the pity.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "brother_osric",
       "zone": 2,
       "realm": 1,
       "name": "Brother Osric",
-      "model": 9,
+      "model": 257,
       "level": 7,
       "pos": [
         1062,
@@ -89,14 +94,15 @@
       ],
       "during": [
         "willing_heart/s5"
-      ]
+      ],
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "bs_reeve_gwenda",
       "zone": 2,
       "realm": 1,
       "name": "Reeve Gwenda",
-      "model": 38,
+      "model": 476,
       "level": 30,
       "pos": [
         1190,
@@ -104,28 +110,30 @@
         55.0
       ],
       "guild": "the Pendragon's Watch",
-      "idle": "Ludlow sent forty men to Camlann. Eleven came home. The other twenty-nine are in the graveyard, and they won't stay there."
+      "idle": "Ludlow sent forty men to Camlann. Eleven came home. The other twenty-nine are in the graveyard, and they won't stay there.",
+      "equipment": "Lysagh"
     },
     {
       "id": "bs_ferryman_huw",
       "zone": 2,
       "realm": 1,
       "name": "Huw the Ferryman",
-      "model": 9,
+      "model": 33,
       "level": 24,
       "pos": [
         720,
         800,
         57.5
       ],
-      "idle": "I've ferried the living across this river thirty years. Lately the dead want a ride."
+      "idle": "I've ferried the living across this river thirty years. Lately the dead want a ride.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "bs_sergeant_mabyn",
       "zone": 2,
       "realm": 1,
       "name": "Sergeant Mabyn",
-      "model": 9,
+      "model": 471,
       "level": 36,
       "pos": [
         522,
@@ -133,14 +141,15 @@
         69.7
       ],
       "guild": "the Pendragon's Watch",
-      "idle": "Humberton keep. Four walls, one gate and nowhere near enough men."
+      "idle": "Humberton keep. Four walls, one gate and nowhere near enough men.",
+      "equipment": "GuardsmanExeter"
     },
     {
       "id": "bs_prior_anselm",
       "zone": 2,
       "realm": 1,
       "name": "Prior Anselm",
-      "model": 32,
+      "model": 954,
       "level": 40,
       "pos": [
         648,
@@ -148,14 +157,15 @@
         57.1
       ],
       "guild": "the Abbey Faithful",
-      "idle": "Vetusta's bell has rung the hours for three hundred years. It hasn't rung since the Bishop's new brothers came."
+      "idle": "Vetusta's bell has rung the hours for three hundred years. It hasn't rung since the Bishop's new brothers came.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "bs_brother_teilo",
       "zone": 2,
       "realm": 1,
       "name": "Brother Teilo",
-      "model": 9,
+      "model": 474,
       "level": 22,
       "pos": [
         660,
@@ -163,14 +173,15 @@
         57.1
       ],
       "guild": "the Abbey Faithful",
-      "idle": "They threw us out with nothing but our habits. I kept my psalter. I'll have the abbey back too."
+      "idle": "They threw us out with nothing but our habits. I kept my psalter. I'll have the abbey back too.",
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "bs_scout_elowen",
       "zone": 2,
       "realm": 1,
       "name": "Scout Morfudd",
-      "model": 38,
+      "model": 259,
       "level": 32,
       "pos": [
         520,
@@ -178,7 +189,8 @@
         61.3
       ],
       "guild": "the Pendragon's Watch",
-      "idle": "Goblins I can count. What the goblins are carrying out of that mine, I don't like."
+      "idle": "Goblins I can count. What the goblins are carrying out of that mine, I don't like.",
+      "equipment": "ScoutTrainer"
     }
   ],
   "quests": [
@@ -207,8 +219,8 @@
           "zone": 2,
           "at": [
             934,
-            452,
-            60.0
+            495,
+            59.7
           ],
           "goal": "Search the north end of the magic bridge",
           "clue": {
@@ -241,9 +253,9 @@
           "type": "encounter",
           "zone": 2,
           "at": [
-            575,
-            560,
-            51.0
+            536,
+            536,
+            51.9
           ],
           "wake_m": 30,
           "goal": "Find Pip at the goblins' singing-pool",
@@ -254,9 +266,9 @@
               "type": "boss",
               "name": "Gobble-Eye the Singer",
               "center": [
-                575,
-                560,
-                51.0
+                536,
+                536,
+                51.9
               ],
               "radius": 30,
               "time_s": 600,
@@ -379,7 +391,7 @@
             140,
             150.4
           ],
-          "goal": "Search the path to the northern standing stone",
+          "goal": "Search Brother Osric's camp on the path north",
           "clue": {
             "name": "a dropped satchel and a torn page",
             "model": 1882
@@ -438,7 +450,8 @@
                 "template": 12675,
                 "name": "Brother Osric",
                 "level": 7,
-                "model": 9
+                "model": 257,
+                "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
               },
               "waves": {
                 "every_s": 20,
@@ -592,7 +605,8 @@
           "goal": "Kill the ants in Ludlow's fields about 130 m north of Reeve Gwenda",
           "target": "large ant",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The last ant curls up among the cabbages. Their trail runs south, across the road."
         },
         {
           "type": "kill",
@@ -606,7 +620,8 @@
           "goal": "Break up the anthill south of the road",
           "target": "ant drone",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The drones are dead and the hill's caved in. The ants will find somewhere else to live."
         },
         {
           "type": "talk",
@@ -657,7 +672,8 @@
           "goal": "Lay the risen dead in Ludlow graveyard to rest about 240 m north-west of Reeve Gwenda",
           "target": "weak skeleton",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The bones fall among the headstones and lie still."
         },
         {
           "type": "kill",
@@ -671,7 +687,8 @@
           "goal": "Kill the spectral hounds in the fields",
           "target": "spectral hound",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The hounds fade out of the fields. Behind you, some of the graves stand open."
         },
         {
           "type": "search",
@@ -740,7 +757,8 @@
           "goal": "Put down the drowned fishermen in the reach about 150 m north of Huw the Ferryman",
           "target": "undead goblin fisherman",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The drowned fishermen sink back into the slow water, nets and all. Something dark lies on the riverbed."
         },
         {
           "type": "search",
@@ -762,15 +780,16 @@
           "type": "kill",
           "zone": 2,
           "at": [
-            600,
-            565,
-            52.1
+            536,
+            536,
+            51.9
           ],
           "radius": 50,
           "goal": "Kill the drowned warriors at the singing pool",
           "target": "undead goblin warrior",
           "count": 2,
-          "id": "s3"
+          "id": "s3",
+          "text": "The drowned warriors fall in the reeds. Their mail is far older than any goblin."
         },
         {
           "type": "talk",
@@ -823,7 +842,8 @@
           "goal": "Kill the slith broodlings in the marsh about 310 m south of Reeve Gwenda",
           "target": "slith broodling",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The broodlings are dead. Deeper in the reeds, something big starts to hiss."
         },
         {
           "type": "kill",
@@ -886,10 +906,11 @@
             59.6
           ],
           "radius": 50,
-          "goal": "Clear the robbers from the landing about 190 m west of Huw the Ferryman",
+          "goal": "Clear the robbers' camp on the riverbank about 190 m west of Huw the Ferryman",
           "target": "robber",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The robbers scatter. Their lean-to stands open on the bank."
         },
         {
           "type": "search",
@@ -957,7 +978,8 @@
           "goal": "Clear the bandits on the highway about 610 m east of Sergeant Mabyn",
           "target": "bandit",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The bandits run for the cut. Up there, the highwaymen are waiting."
         },
         {
           "type": "kill",
@@ -971,7 +993,8 @@
           "goal": "Kill the highwaymen in the cut",
           "target": "highwayman",
           "count": 2,
-          "id": "s2"
+          "id": "s2",
+          "text": "The highwaymen fall in the cut. Their ambush lies scattered across the road."
         },
         {
           "type": "search",
@@ -1040,15 +1063,16 @@
           "goal": "Kill the giant spiders in the north forest about 720 m north of Sergeant Mabyn",
           "target": "giant spider",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The spiders are dead. Deeper in, the webs are thick - and one cocoon is moving."
         },
         {
           "type": "search",
           "zone": 2,
           "at": [
-            760,
-            260,
-            67.8
+            775,
+            232,
+            68.5
           ],
           "goal": "Search the webs for the messenger",
           "clue": {
@@ -1107,7 +1131,8 @@
           "goal": "Fight off the nain raiders on the west road about 330 m south-west of Sergeant Mabyn",
           "target": "dwarf raider",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The raiders fall back along the west road, to their war-leader."
         },
         {
           "type": "kill",
@@ -1202,7 +1227,8 @@
           "goal": "Fight through the red dwarf thieves in the east woods about 530 m north of Reeve Gwenda",
           "target": "red dwarf thief",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The thieves scatter into the trees, running for their camp in the north-east."
         },
         {
           "type": "kill",
@@ -1216,7 +1242,8 @@
           "goal": "Defeat Agisthil at the red dwarf camp",
           "target": "Agisthil",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Agisthil goes down among the stolen pots. Somewhere in this mess is Ludlow's clapper."
         },
         {
           "type": "search",
@@ -1269,7 +1296,7 @@
       "title": "Bones Going South",
       "level": 11,
       "giver": "bs_scout_elowen",
-      "offer": "The goblins of Tepok's Mine have been coming out at night with sacks. Heavy sacks. They carry them south to the river and come back with silver.\n\nWill you [stop a sack]? Kill their scouts on the raid path and see what they're carrying.",
+      "offer": "The goblins of Tepok's Mine have been coming out at night with sacks. Heavy sacks. They carry them south to the river and come back with silver.\n\nThese hills were Arthur's once - his men fought at [mount badon] not far from here. Will you [stop a sack]? Kill their scouts on the raid path and see what they're carrying.",
       "accept": "stop a sack",
       "topics": {
         "mount badon": "Arthur's great victory, twelve battles in. The Saxons broke and there was peace for a generation."
@@ -1288,7 +1315,8 @@
           "goal": "Kill the goblin scouts on the raid path about 320 m south-west of Scout Morfudd",
           "target": "goblin scout",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The scouts fall on the raid path. One of them was carrying a heavy sack."
         },
         {
           "type": "search",
@@ -1356,7 +1384,8 @@
           "goal": "Fight into the goblin camp about 330 m west of Scout Morfudd",
           "target": "goblin",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The goblins scatter. At the camp's heart, Grilk is shouting at his diggers."
         },
         {
           "type": "kill",
@@ -1370,7 +1399,8 @@
           "goal": "Defeat Grilk, who leads the diggers",
           "target": "Grilk",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Grilk falls. Past his camp, the mine mouth stands open."
         },
         {
           "type": "search",
@@ -1468,7 +1498,8 @@
           "goal": "Defeat the Goblin Lord about 430 m west of Scout Morfudd",
           "target": "Goblin Lord",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The Goblin Lord falls. In the far north corner, green smoke rises over the hills."
         },
         {
           "type": "kill",
@@ -1537,7 +1568,8 @@
           "goal": "Defeat Summoner Salizern about 210 m west of Sergeant Mabyn",
           "target": "Summoner Salizern",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Salizern falls, and whatever he called sinks back into the field. A red cord is knotted round his wrist."
         },
         {
           "type": "talk",
@@ -1588,15 +1620,16 @@
           "goal": "Fight through the dark brothers in the cloister about 350 m south of Prior Anselm",
           "target": "dark brother",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The dark brothers fall in the cloister. The Bishop's writing-desk stands unguarded."
         },
         {
           "type": "search",
           "zone": 2,
           "at": [
-            600,
-            1450,
-            64.1
+            560,
+            1490,
+            60.8
           ],
           "goal": "Search the Bishop's writing-desk",
           "clue": {
@@ -1660,7 +1693,8 @@
           "goal": "Clear the dark brothers-in-arms from the abbey yard about 430 m south of Brother Teilo",
           "target": "dark brother-in-arms",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The yard is clear. Brother Teilo runs for the bell-tower."
         },
         {
           "type": "encounter",
@@ -1691,7 +1725,8 @@
                 "template": 12964,
                 "name": "Brother Teilo",
                 "level": 14,
-                "model": 9
+                "model": 474,
+                "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
               },
               "waves": {
                 "every_s": 20,
@@ -1715,7 +1750,9 @@
                     "level": [
                       12,
                       13
-                    ]
+                    ],
+                    "model": 479,
+                    "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
                   },
                   {
                     "template": 12075,
@@ -1792,9 +1829,9 @@
           "type": "kill",
           "zone": 2,
           "at": [
-            541,
-            1598,
-            61.6
+            545,
+            1580,
+            60.8
           ],
           "radius": 50,
           "goal": "Defeat Dark Bishop Burhoff",
@@ -1807,9 +1844,9 @@
           "type": "search",
           "zone": 2,
           "at": [
-            538,
-            1600,
-            61.7
+            545,
+            1575,
+            60.8
           ],
           "goal": "Search the Bishop's altar",
           "clue": {

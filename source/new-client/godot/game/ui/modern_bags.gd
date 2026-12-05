@@ -2,7 +2,8 @@ extends ClassicWindow
 ## The modern inventory (owner 2026-11-02: "a modern inventory that auto sorts based on item type and value and wallet
 ## that contains things like our new event currency, Seals from DF and any other currencies that are in the game").
 ## Opens from the modern menu bar and the inventory key while STYLE is MODERN (docs/MODERN_UI.md):
-##   - the backpack's 40 places as one grid, sorted - weapons, shields, armour, jewellery, ammunition,
+##   - the backpack's places as one grid (40, and up to 60 more bought from the Valor Quartermaster - Backpack.cs, owner
+##     2026-12-04; past seven rows it scrolls), sorted - weapons, shields, armour, jewellery, ammunition,
 ##     poisons, crafting, the rest; inside each, the higher level / better quality first. Each square is still the
 ##     item's own backpack place: drag, double-click or right-click to equip (owner 2026-11-04; what can't be worn is
 ##     selected instead, then Shift+I / U), as on the classic rows; a search box dims what doesn't match;
@@ -17,6 +18,9 @@ const CELL := 32.0
 const COLS := 8
 const GRID_X := 12.0
 const GRID_Y := 46.0
+const MIN_ROWS := 5
+const MAX_ROWS := 7                             # rows shown before the grid scrolls
+const BELOW := 94.0                             # the places count, the wallet's title and the wallet under the grid
 # the currencies (by name: the client only hears an item's name) - GameItemCurrencyMerchant's MoneyKeys and the event
 # merchant's mark (ItemTemplate: event_mark, DiamondSeal, SapphireSeal, EmeraldSeal, aurulite, atlanteanglass,
 # dragonscales ...)
@@ -33,7 +37,10 @@ static var _open: Array = []                    # the open bag windows (to refre
 var _cells: Array = []
 var _search: LineEdit
 var _wallet: RichTextLabel
-var _weight: Label
+var _weight: Label                              # (now the places count: no encumbrance - owner 2026-12-04)
+var _scroll: ScrollContainer
+var _wallet_title: Label
+var _rows := -1
 var _sorted_by: Label
 var _quiver: Button
 var _poisons: Button
@@ -63,10 +70,9 @@ func build() -> void:
 	_poisons.pressed.connect(func(): PlayerData.window_toggle.emit("poisons"))
 	add_child(_poisons)
 	_weight = UiArt.label("", 8, UiArt.CREAM)
-	_weight.position = Vector2(GRID_X + 60, GRID_Y + 5 * CELL + 4)
 	_weight.size = Vector2(COLS * CELL - 60, 12)
 	_weight.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_weight.tooltip_text = "WEIGHT CARRIED / CARRYING CAPACITY"
+	_weight.tooltip_text = "BACKPACK PLACES IN USE / ALL YOU HAVE - THE VALOR QUARTERMASTER SELLS MORE (50 MARKS OF VALOR EACH, UP TO 100)"
 	_weight.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_weight)
 	_search = LineEdit.new()
@@ -87,34 +93,60 @@ func build() -> void:
 	_sorted_by.size = Vector2(COLS * CELL - 134, 12)
 	_sorted_by.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_sorted_by)
-	for i in PlayerData.SACK * 5:
+	_scroll = ScrollContainer.new()
+	_scroll.position = Vector2(GRID_X, GRID_Y)
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	UiArt.themed(_scroll)
+	add_child(_scroll)
+	var grid := GridContainer.new()
+	grid.columns = COLS
+	grid.add_theme_constant_override("h_separation", int(CELL) - 30)
+	grid.add_theme_constant_override("v_separation", int(CELL) - 30)
+	_scroll.add_child(grid)
+	for i in PlayerData.SACK * 5 + PlayerData.MAX_EXTRA:
 		var c := BagCell.new()
-		c.position = Vector2(GRID_X + (i % COLS) * CELL, GRID_Y + (i / COLS) * CELL)
-		c.size = Vector2(CELL - 2, CELL - 2)
-		add_child(c)
+		c.custom_minimum_size = Vector2(CELL - 2, CELL - 2)
+		grid.add_child(c)
 		_cells.append(c)
-	var wl := UiArt.label("WALLET", 8, UiArt.DIM)
-	wl.position = Vector2(GRID_X, GRID_Y + 5 * CELL + 4)
-	wl.size = Vector2(80, 12)
-	add_child(wl)
+	_wallet_title = UiArt.label("WALLET", 8, UiArt.DIM)
+	_wallet_title.size = Vector2(80, 12)
+	add_child(_wallet_title)
 	_wallet = RichTextLabel.new()
 	_wallet.bbcode_enabled = true
 	_wallet.fit_content = false
 	_wallet.scroll_active = true
-	_wallet.position = Vector2(GRID_X, GRID_Y + 5 * CELL + 17)
-	_wallet.size = Vector2(COLS * CELL, SIZE.y - (GRID_Y + 5 * CELL + 17) - 10)
 	_wallet.add_theme_font_override("normal_font", UiArt.font(true))
 	_wallet.add_theme_font_size_override("normal_font_size", 9)
 	_wallet.add_theme_color_override("default_color", UiArt.CREAM)
 	_wallet.mouse_filter = Control.MOUSE_FILTER_PASS
 	UiArt.themed(_wallet)
 	add_child(_wallet)
+	_layout()
 	PlayerData.inventory_changed.connect(refresh)
 	PlayerData.changed.connect(_refresh_wallet)
 	tree_exiting.connect(func():
 		PlayerData.inventory_changed.disconnect(refresh)
 		PlayerData.changed.disconnect(_refresh_wallet))
 	refresh()
+
+
+## The grid as tall as the backpack (five to seven rows; more scroll), the places count and the wallet under it, and
+## the window to fit.
+func _layout() -> void:
+	var rows := clampi(ceili(PlayerData.backpack_slots().size() / float(COLS)), MIN_ROWS, MAX_ROWS)
+	var scrolls := ceili(PlayerData.backpack_slots().size() / float(COLS)) > MAX_ROWS
+	if rows == _rows and _scroll.size.x == COLS * CELL + (10.0 if scrolls else 0.0):
+		return
+	_rows = rows
+	_scroll.size = Vector2(COLS * CELL + (10.0 if scrolls else 0.0), rows * CELL)
+	var y := GRID_Y + rows * CELL
+	_weight.position = Vector2(GRID_X + 60, y + 4)
+	_wallet_title.position = Vector2(GRID_X, y + 4)
+	_wallet.position = Vector2(GRID_X, y + 17)
+	_wallet.size = Vector2(COLS * CELL, BELOW - 27)
+	min_size = Vector2(SIZE.x, y + BELOW)
+	max_size = min_size
+	set_window_size(min_size)
 
 
 static func receive_wallet(text: String) -> void:
@@ -175,7 +207,7 @@ static func group_of(it: Dictionary) -> int:
 static func sorted_slots() -> Array:
 	var full: Array = []
 	var empty: Array = []
-	for s in range(PlayerData.BACKPACK, PlayerData.BACKPACK_END + 1):
+	for s in PlayerData.backpack_slots():
 		var it := PlayerData.item_at(s)
 		if it.is_empty():
 			empty.append(s)
@@ -192,6 +224,7 @@ func refresh() -> void:
 	_quiver.visible = cls in ARCHERS
 	_poisons.visible = cls in POISONERS
 	var order := sorted_slots()
+	_layout()
 	var q := _search.text.strip_edges().to_lower() if _search else ""
 	for i in _cells.size():
 		var c: BagCell = _cells[i]
@@ -202,10 +235,8 @@ func refresh() -> void:
 		c.refresh()
 		var it := PlayerData.item_at(c.slot)
 		c.modulate.a = 1.0 if q == "" or it.is_empty() or String(it.get("name", "")).to_lower().contains(q) else 0.25
-	if Server.active:
-		_weight.text = "WEIGHT %d / %d" % [Server.weight_now, Server.weight_max] if Server.weight_max >= 0 else ""
-	elif PlayerData.stats.size() >= 8:
-		_weight.text = "WEIGHT %d / %d" % [PlayerData.inventory_weight(), maxi(int(PlayerData.effective_stats()[0]), int(PlayerData.stats[0]))]
+	var places: Array = PlayerData.backpack_slots()
+	_weight.text = "PLACES %d / %d" % [places.size() - PlayerData.free_slots(), places.size()]
 	_refresh_wallet()
 
 
@@ -219,7 +250,7 @@ func _refresh_wallet() -> void:
 	var held := {}
 	for n in server_wallet:
 		held[String(n)] = int(server_wallet[n])
-	for s in range(PlayerData.BACKPACK, PlayerData.BACKPACK_END + 1):
+	for s in PlayerData.backpack_slots():
 		var it := PlayerData.item_at(s)
 		if not it.is_empty() and is_currency(it):
 			var n := String(it.get("name", ""))

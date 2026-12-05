@@ -601,6 +601,198 @@
     "Hits": 17
    },
    "lore": "Red scale on gold. Taken off a priest."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Firecat-Whisker Ring",
+   "base": [
+    41,
+    35
+   ],
+   "level": 24,
+   "bonuses": {
+    "Dex": 8,
+    "Qui": 8,
+    "Str": 4,
+    "Hits": 20
+   },
+   "lore": "Three singed whiskers bound in copper. They still twitch."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Ash-Grey Wrap",
+   "base": [
+    41,
+    33
+   ],
+   "level": 24,
+   "bonuses": {
+    "Con": 8,
+    "Hits": 24,
+    "Body": 3,
+    "Crush": 3,
+    "Slash": 3
+   },
+   "lore": "Wrapped linen, grey with Muspelheim's ash."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Lookout's Soot-Glass",
+   "base": [
+    41,
+    24
+   ],
+   "level": 26,
+   "bonuses": {
+    "Pie": 9,
+    "Int": 4,
+    "Dex": 4,
+    "Power": 4,
+    "Hits": 16
+   },
+   "lore": "Smoked glass a fire giant looked through. Everything is a little redder."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Giant-Hide Belt",
+   "base": [
+    41,
+    32
+   ],
+   "level": 26,
+   "bonuses": {
+    "Str": 9,
+    "Con": 9,
+    "Dex": 4,
+    "Hits": 22
+   },
+   "lore": "Cut from a fire giant's sandal strap. It's wide enough for two."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Watchman's Ember Torc",
+   "base": [
+    41,
+    29
+   ],
+   "level": 29,
+   "bonuses": {
+    "Str": 10,
+    "Con": 10,
+    "Dex": 5,
+    "Hits": 25
+   },
+   "lore": "A torc of black iron. It glows faintly in the dark."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Ingvild's Spare Cloak-Pin",
+   "base": [
+    41,
+    35
+   ],
+   "level": 29,
+   "bonuses": {
+    "Qui": 10,
+    "Con": 5,
+    "Dex": 5,
+    "Hits": 17,
+    "Power": 3
+   },
+   "lore": "A huscarl's cloak-pin bent into a ring - Ingvild's idea of a joke."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Raukomaz Cinder",
+   "base": [
+    41,
+    24
+   ],
+   "level": 30,
+   "bonuses": {
+    "Int": 10,
+    "Con": 5,
+    "Power": 4,
+    "Hits": 18
+   },
+   "lore": "A cinder that never goes out. Hold it and you feel braver."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Burnt-Ground Bracer",
+   "base": [
+    41,
+    33
+   ],
+   "level": 30,
+   "bonuses": {
+    "Dex": 10,
+    "Qui": 10,
+    "Str": 5,
+    "Hits": 26
+   },
+   "lore": "Hardened leather, blackened by Muspelheim's ground."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Pyre-Heart Shard",
+   "base": [
+    41,
+    29
+   ],
+   "level": 36,
+   "bonuses": {
+    "Pie": 12,
+    "Int": 6,
+    "Dex": 6,
+    "Power": 5,
+    "Hits": 22
+   },
+   "lore": "A shard of something that burned for a hundred years. It's cooling, slowly."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Huscarl's Fireproof Mantle",
+   "base": [
+    41,
+    26
+   ],
+   "level": 36,
+   "bonuses": {
+    "Con": 12,
+    "Hits": 36,
+    "Body": 4,
+    "Crush": 4,
+    "Slash": 4
+   },
+   "lore": "Wet felt over mail-link. The huscarls of the burning east wear nothing else."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Ingvild's Thanks",
+   "base": [
+    41,
+    35
+   ],
+   "level": 36,
+   "bonuses": {
+    "Str": 12,
+    "Con": 12,
+    "Dex": 6,
+    "Hits": 31
+   },
+   "lore": "A plain iron ring. She took it off her own hand."
   }
  ]
 }

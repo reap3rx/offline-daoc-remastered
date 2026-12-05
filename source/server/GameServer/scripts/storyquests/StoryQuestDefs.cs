@@ -29,6 +29,36 @@ namespace DOL.GS.StoryQuests
         public List<string> During = new();            // "<quest>/<step>": there only then (empty: always)
         [JsonProperty("brain")] public string Brain;   // "peace" (default for friendly), "wander"
         public bool Replaces;                          // the zone's old NPC of this name (an old quest's giver) steps aside
+        /// <summary>How it holds itself (owner 2026-12-04, The Roane Wife retold): "dead" (a body - still clickable),
+        /// "mez" (spellbound: the sleeping Z's over its head), "sit"; Poses: on a step of a quest, for whoever is on it
+        /// ("quest/step" -> pose).</summary>
+        public string Pose;
+        public Dictionary<string, string> Poses = new();
+        /// <summary>Who sees it (owner 2026-12-04: "Muirne should only appear once the correct quest completion flags
+        /// have been met"; endings that leave a mark on the world): a list of terms, any one will do - "quest" (done),
+        /// "quest:ending" (done that way), "quest/step" (on that step). ShownIf: only those; HiddenIf: not them.</summary>
+        [JsonProperty("shown_if")] public string ShownIf;
+        [JsonProperty("hidden_if")] public string HiddenIf;
+        /// <summary>A ferryman: says Greet, and on its keyword rows you across (a fade to black) to To.</summary>
+        public FerryDef Ferry;
+    }
+
+    public class FerryDef
+    {
+        public double[] To;                            // zone metres [x, y] (or [x, y, z]) on the far side
+        public string Greet = "Across the water? Just say [take me across].";
+        public string Word = "take me across";
+        public string Crossing = "You are rowed across the water...";   // the words on the black
+    }
+
+    /// <summary>A line of a scripted moment (a talk step's Script): who says what, or walks where, or leaves.</summary>
+    public class ScriptLine
+    {
+        public string Npc;
+        public string Say;
+        public double[] Walk;                          // zone metres [x, y, z]: walks there (into the water, say)
+        public bool Gone;                              // leaves the world (back at its post later for everyone else)
+        public double Wait = 3;                        // seconds before the next line
     }
 
     public class StoryQuestDef
@@ -50,6 +80,10 @@ namespace DOL.GS.StoryQuests
         public string Summary;                         // the journal's line under the name
         public string Recap;                           // the journal: what you did, once it's done (owner 2026-12-01)
         public string Chain;                           // the first quest of a chain: the chain's name in the journal
+        /// <summary>The offer as a conversation (owner 2026-12-04, see <see cref="TalkNode"/>): its first node is what
+        /// the giver says on a click; a reply with Accept takes the quest. Empty: the old Offer with [keywords].</summary>
+        public List<TalkNode> Talk = new();
+        public string Waiting;                         // the giver, clicked while you're on it and they've nothing new
         public List<StepDef> Steps = new();
         public Dictionary<string, EndingDef> Endings = new();
         public RewardsDef Rewards;                     // the default ending's rewards
@@ -80,12 +114,67 @@ namespace DOL.GS.StoryQuests
         public List<OptionDef> Options = new();        // choice: the answers
         public string Next;                            // the step after this one (default: the next in the list)
         public string Ending;                          // this step ends the quest (an Endings key, or "default")
+        /// <summary>talk / choice: the conversation (see <see cref="TalkNode"/>); its first node opens on a click.
+        /// Empty: the old Say with a [keyword].</summary>
+        public List<TalkNode> Talk = new();
+        /// <summary>reach / search / kill / encounter: what you find, shown as a page of the story as the step ends -
+        /// the moment that says what happened and what to do next (Text still goes to the chat as before).</summary>
+        public string Scene;
+        /// <summary>scene: the page's button (a scene step is a page of the story that waits for you: "I hear someone
+        /// approaching...", "Turn to fight!").</summary>
+        public string Button;
+        /// <summary>kill: where its monsters come from (default At) - an ambush comes down from the camp.</summary>
+        public double[] From;
+        public bool Ambush;                            // kill: they come straight for you
+        [JsonProperty("last_words")] public string LastWords;   // kill: the last one says this as it dies
+        public List<NpcDef> With = new();              // kill: others that come with it (not counted)
+        /// <summary>talk: instead of a conversation, a moment you watch (lines over their heads, walking away); the step
+        /// is done when it ends, and its Scene (if any) is the page after.</summary>
+        public List<ScriptLine> Script = new();
+        /// <summary>What your companion says as the step begins, if you have one with you (owner 2026-12-04: "companions
+        /// making some sort of comment on certain quest stages ... on whatever choice you made, or incoming ambush").</summary>
+        public string Companion;
+    }
+
+    /// <summary>
+    /// One thing someone says in a conversation, and what you can say back (owner 2026-12-04: "the dialogue options you
+    /// get to choose from should come from your character (as if they're talking or asking questions)" - in a neutral
+    /// voice that fits any character - and "If there isn't any further dialogue for clicking on an option, it shouldn't
+    /// be there"). A conversation is a list of these; the first is where it opens.
+    /// </summary>
+    public class TalkNode
+    {
+        public string Id;
+        public string Say;                             // their words ({name}, {class}, {race} filled in)
+        public List<ReplyDef> Replies = new();
+    }
+
+    /// <summary>What you say, and what it does - one of: Go (they answer: another node), Done (the step is done and the
+    /// quest moves on as the step says), Next / Ending (a decision: that step or that ending), Accept (an offer: you take
+    /// the quest), Leave (you end the talk; nothing changes). Say: their answer, shown when nothing else of theirs follows
+    /// (a decision's reply, a "thank you" as you take the quest).</summary>
+    public class ReplyDef
+    {
+        public string Text;
+        public string Go;
+        public bool Done;
+        public string Next;
+        public string Ending;
+        public bool Accept;
+        public bool Leave;
+        public string Say;
+
+        [JsonIgnore] public string Role => Accept ? "accept" : Leave ? "leave" : !string.IsNullOrEmpty(Go) ? "go"
+            : !string.IsNullOrEmpty(Next) || !string.IsNullOrEmpty(Ending) ? "choose" : Done ? "done" : "leave";
     }
 
     public class ClueDef
     {
         public string Name;
         public ushort Model;
+        /// <summary>The search spot goes on the nearest of the zone's objects of this model within 40 m of At (a hide
+        /// rack in a camp the zone build laid out), not on At itself.</summary>
+        public ushort Near;
     }
 
     public class QuestItemDef
@@ -110,6 +199,7 @@ namespace DOL.GS.StoryQuests
         public bool Tragic;                            // the journal says so
         public string Recap;                           // the journal: what you did, told for this ending
         [JsonProperty("wake_event")] public string WakeEvent;   // a dynamic event this ending sets off (a disturbance)
+        public string Companion;                       // what your companion says about how it ended
     }
 
     public class RewardsDef

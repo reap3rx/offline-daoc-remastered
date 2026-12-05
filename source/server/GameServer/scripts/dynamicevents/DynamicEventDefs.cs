@@ -41,6 +41,8 @@ namespace DOL.GS.DynamicEvents
         public bool Manual;                        // started only by the zone's siege (ZoneSiege), never by the clock
         public int Bots;                           // how many autonomous bots may join it (0: the usual six)
         [JsonProperty("bot_min_level")] public int BotMinLevel;          // no bot below this joins (an elite island)
+        [JsonProperty("keep_residents")] public bool KeepResidents;      // the place's own monsters stay while it runs
+                                                   // (ChainRuntime.HoldResidents: by default they are held off its ground)
         [JsonProperty("min_people")] public int MinPeople;               // a giver sets out only with this many (players
                                                                           // and bots) at hand, a player among them
         public string Start;
@@ -180,6 +182,19 @@ namespace DOL.GS.DynamicEvents
         public List<double[]> From = new();        // defend: where waves come from (boss adds: round the boss)
         [JsonProperty("near_m")] public double NearM;   // defend: or this far from the one kept alive, wherever they are now
         public List<MobDef> Mobs = new();
+        public SwarmDef Swarm;                     // defend: every Nth wave a swarm of weak ones instead
+    }
+
+    /// <summary>A defend stage's swarm (owner 2026-12-03): every Nth wave is a crowd of weak ones instead - two for
+    /// everyone in the fight, three in a siege; a con under the event's ordinary monsters, two fifths of the health, each
+    /// after someone picked at random (StageRuntime.SpawnSwarm).</summary>
+    public class SwarmDef
+    {
+        [JsonProperty("every_n")] public int EveryN = 3;
+        [JsonProperty("every_s")] public int EveryS = 45;   // a boss's brood (adds.swarm): this long between broods
+        public int Min = 4;                        // at least this many, however few are there
+        public MobDef Mob;
+        public string Say;                         // announced as it comes
     }
 
     public class AmbushDef

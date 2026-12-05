@@ -42,6 +42,15 @@ namespace DOL.GS
 
         public const int TonicMinutes = 10, PulseMs = 3000, DraughtReuseS = 60;
 
+        /// <summary>The Draught of Swiftness (owner 2026-12-03: "make it the same speed as the Hastener speed, and it
+        /// disappears after combat (just like hastener speed). 9 charges"): the hastener's Speed of the Realm (spell 2430:
+        /// 147%, ten minutes, its effect group, so it neither stacks with a speed song nor slows one) on yourself, out of
+        /// combat; a fight ends it as it ends the hastener's.</summary>
+        public const string SwiftnessId = "valor_swiftness_draught";
+        public const int SwiftnessSpell = 30856, SwiftnessCharges = 9;
+        public const string SwiftnessName = "Draught of Swiftness";
+        public const string SwiftnessDesc = "Not in combat: for ten minutes you run as fast as a hastener's speed. Attacking or being attacked ends it. Nine uses.";
+
         static double Share(Pool pool, bool tonic) => tonic ? (pool == Pool.Endurance ? 5 : 4) : (pool == Pool.Endurance ? 40 : 30);
 
         /// <summary>The templates (ValorQuartermasters.EnsureTemplates, at the start).</summary>
@@ -59,6 +68,18 @@ namespace DOL.GS
                 t.Price = 1; t.Level = 1; t.Weight = 1; t.Quality = 100; t.Condition = 50_000; t.MaxCondition = 50_000;
                 t.Durability = 50_000; t.MaxDurability = 50_000; t.PackSize = 1; t.MaxCount = 1; t.IsDropable = true; t.IsPickable = true;
                 t.IsTradable = true; t.Description = k.Desc;
+                if (fresh) GameServer.Database.AddObject(t); else GameServer.Database.SaveObject(t);
+            }
+            {
+                var t = GameServer.Database.FindObjectByKey<DbItemTemplate>(SwiftnessId);
+                bool fresh = t == null;
+                t ??= new DbItemTemplate();
+                t.Id_nb = SwiftnessId; t.Name = SwiftnessName; t.Model = 2546;
+                t.Object_Type = basis?.Object_Type ?? (int) eObjectType.Magical; t.Item_Type = basis?.Item_Type ?? 40;
+                t.SpellID = SwiftnessSpell; t.Charges = SwiftnessCharges; t.MaxCharges = SwiftnessCharges; t.CanUseEvery = 5;
+                t.Price = 1; t.Level = 1; t.Weight = 1; t.Quality = 100; t.Condition = 50_000; t.MaxCondition = 50_000;
+                t.Durability = 50_000; t.MaxDurability = 50_000; t.PackSize = 1; t.MaxCount = 1; t.IsDropable = true; t.IsPickable = true;
+                t.IsTradable = true; t.Description = SwiftnessDesc;
                 if (fresh) GameServer.Database.AddObject(t); else GameServer.Database.SaveObject(t);
             }
         }
@@ -82,6 +103,21 @@ namespace DOL.GS
                         Frequency = k.Tonic ? PulseMs / 100 : 0, ClientEffect = IconFor(k.Pool, k.Tonic),
                         Icon = IconFor(k.Pool, k.Tonic), Description = k.Desc,
                         SpellGroup = k.Spell, SharedTimerGroup = k.Spell,   // (its own reuse: GamePlayer's potion timer goes by this)
+                    };
+                    SkillBase.AddScriptedSpell(GlobalSpellsLines.Item_Effects, new Spell(d, 1));
+                }
+                if (SkillBase.GetSpellByID(SwiftnessSpell) is Spell had)
+                    Console.WriteLine($"[ValorPotions] spell {SwiftnessSpell} is already {had.Name}");
+                else
+                {
+                    // the hastener's own numbers (Speed of the Realm, spell 2430), on yourself
+                    var d = new DbSpell
+                    {
+                        SpellID = SwiftnessSpell, Name = SwiftnessName, Type = "SwiftnessDraught", Target = "Self",
+                        Value = 147, Duration = 600, EffectGroup = 10, ClientEffect = 2430, Icon = 2430, Description = SwiftnessDesc,
+                        Message1 = "Your speed greatly increases!", Message2 = "{0}'s speed greatly increases!",
+                        Message3 = "Your speed returns to normal.", Message4 = "{0}'s speed returns to normal.",
+                        SpellGroup = SwiftnessSpell, SharedTimerGroup = SwiftnessSpell,
                     };
                     SkillBase.AddScriptedSpell(GlobalSpellsLines.Item_Effects, new Spell(d, 1));
                 }
@@ -164,6 +200,18 @@ namespace DOL.GS.Spells
             SendEffectAnimation(target, 0, false, 1);
             MessageToLiving(target, got > 0 ? $"You recover {got} {ValorPotions.Word(pool)}." : $"Your {ValorPotions.Word(pool)} is already full.", eChatType.CT_Spell);
         }
+    }
+
+    /// <summary>The Draught of Swiftness (ValorPotions): the hastener's speed on yourself - not drunk in a fight, ended by
+    /// one, like any speed buff.</summary>
+    [SpellHandler(eSpellType.SwiftnessDraught)]
+    public class SwiftnessDraughtSpellHandler : SpeedEnhancementSpellHandler, IDrinkCheck
+    {
+        public SwiftnessDraughtSpellHandler(GameLiving caster, Spell spell, SpellLine line) : base(caster, spell, line) { }
+
+        public string WhyNot(GamePlayer p) => p.InCombat ? "You can't drink that in the middle of a fight." : null;
+
+        protected override int CalculateEffectDuration(GameLiving target) => Spell.Duration;
     }
 
     /// <summary>A Tonic (ValorPotions): ten minutes of strong regeneration while out of combat; not drunk in combat.</summary>

@@ -291,7 +291,7 @@ func _build_equipment() -> void:
 	_grid.add_theme_constant_override("h_separation", 6)
 	_grid.add_theme_constant_override("v_separation", 6)
 	sc.add_child(_grid)
-	for i in PlayerData.SACK * 5:
+	for i in PlayerData.SACK * 5 + PlayerData.MAX_EXTRA:        # (the bought places too: Backpack.cs)
 		var c := HeroCell.new()
 		c.panel = self
 		c.custom_minimum_size = Vector2(30, 30)
@@ -359,7 +359,7 @@ func _build_comp_equipment() -> void:
 	_grid.add_theme_constant_override("h_separation", 6)
 	_grid.add_theme_constant_override("v_separation", 6)
 	sc.add_child(_grid)
-	for i in PlayerData.SACK * 5:
+	for i in PlayerData.SACK * 5 + PlayerData.MAX_EXTRA:
 		var c := CompCell.new()
 		c.panel = self
 		c.custom_minimum_size = Vector2(30, 30)
@@ -628,6 +628,7 @@ func _build_style() -> void:
 			+ "Pick a slot on your figure, then a look: what you wear there shows it, and keeps its own stats. It's "
 			+ "free, and the look stays with that item.\n\n"
 			+ "Armour takes looks from your own realm that you could wear; a weapon takes looks of its own kind.\n\n"
+			+ "A weapon with a proc can wear any glow you've unlocked for its kind of weapon - loot a glowing one to unlock its glow.\n\n"
 			+ "[color=#e0c07a]HIDE[/color] and [color=#e0c07a]HOOD[/color] beside the slots hide your helm or cloak, "
 			+ "put your hood up, or hide a weapon while it's sheathed.")
 	UiArt.themed(about)
@@ -736,6 +737,30 @@ func _fill_style() -> void:
 	_look_list.add_child(LookRow.make(self, "0", 0, "Its own look", cur == "0" or cur == "", COL1.y - 16))
 	for l in looks:
 		_look_list.add_child(LookRow.make(self, String(l[0]), int(l[1]), String(l[3]), String(l[0]) == cur, COL1.y - 16))
+	# a weapon's glows (CharacterStyle.cs): those unlocked for its family, on a weapon with a proc
+	if style_slot >= 10 and style_slot <= 13 and not is_companion():
+		var g: Dictionary = d.get("glow", {})
+		var gh := UiArt.label("GLOWS", 8, UiArt.GOLD_HI)
+		gh.custom_minimum_size = Vector2(COL1.y - 16, 18)
+		gh.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		_look_list.add_child(gh)
+		if not bool(g.get("can", false)):
+			var no := UiArt.label("Only a weapon with a proc glows.", 8, UiArt.DIM)
+			no.custom_minimum_size = Vector2(COL1.y - 16, 16)
+			_look_list.add_child(no)
+		else:
+			var gcur := String(g.get("current", "0"))
+			_look_list.add_child(LookRow.make(self, "0", 0, "Its own glow", gcur == "0" or gcur == "", COL1.y - 16,
+					func(): wear_glow("0")))
+			var gl: Array = g.get("glows", [])
+			for e in gl:
+				var gid := String(e[0])
+				_look_list.add_child(LookRow.make(self, gid, 0, String(e[2]), gid == gcur, COL1.y - 16, func(): wear_glow(gid)))
+			if gl.is_empty():
+				var none := UiArt.label("Loot weapons of this kind with glows to unlock more.", 8, UiArt.DIM)
+				none.custom_minimum_size = Vector2(COL1.y - 16, 16)
+				none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				_look_list.add_child(none)
 
 
 const TIER_NAMES := ["COMMON", "UNCOMMON", "RARE", "LEGENDARY"]
@@ -833,6 +858,11 @@ func dye_slot(slot: int) -> void:
 func wear_look(id: String) -> void:
 	if Server.active:
 		Server.command("/style %slook %d %s" % ["c " if is_companion() else "", style_slot, id])
+
+
+func wear_glow(id: String) -> void:
+	if Server.active:
+		Server.command("/style glow %d %s" % [style_slot, id])
 
 
 func _slot(parent: Control, s: int, at: Vector2, cell: float) -> void:
@@ -977,8 +1007,8 @@ func _refresh_stats() -> void:
 		if String(w.call(srv.get("craft_skill", ""))) != "":
 			lines.append("[color=%s]CRAFTING[/color]  %s" % [gold, String(w.call(srv.craft_skill)).to_upper()])
 	lines.append("[color=%s]ACTIVE WEAPON[/color]  %s" % [gold, {"standard": "STANDARD", "twohand": "TWO HANDED", "ranged": "RANGED"}.get(PlayerData.active_weapon, "-")])
-	if Server.active:
-		lines.append("[color=%s]WEIGHT[/color]  %d / %d" % [gold, Server.weight_now, Server.weight_max])
+	var places: Array = PlayerData.backpack_slots()
+	lines.append("[color=%s]BACKPACK[/color]  %d / %d PLACES" % [gold, places.size() - PlayerData.free_slots(), places.size()])
 	lines.append("[color=%s]MONEY[/color]  %s" % [gold, PlayerData.money_text().to_upper()])
 	_stats.text = "\n".join(lines)
 
@@ -1328,6 +1358,13 @@ func _fill_training() -> void:
 			_train_rows.add_child(row)
 		if _specs().is_empty():
 			_train_rows.add_child(UiArt.label("ASKING THE SERVER..." if Server.active else "TRAINING NEEDS THE SERVER", 8, UiArt.DIM))
+		elif not _baseline().is_empty():
+			# the spells every one of your class has by level, no training (owner 2026-12-04: "Baseline spells that aren't
+			# trainable ... under the specializations part, under a submenu called baseline")
+			_train_rows.add_child(_pick_row("BASELINE", "-", "BY YOUR LEVEL", true, _book_spec == BASELINE, func():
+				_book_spec = BASELINE
+				_fill_training()
+				_fill_book()))
 	else:
 		_train_pts.text = "POINTS  %d" % Server.ra_points
 		for ra in Server.realm_abilities:
@@ -1404,6 +1441,22 @@ func _usable() -> Dictionary:
 	return out
 
 
+const BASELINE := -2                                    # the book's BASELINE page (not a specialization)
+
+
+## Every baseline skill in the book (its "(BASE)" groups, under whichever specialization the server put them), once.
+func _baseline() -> Array:
+	var out: Array = []
+	var seen := {}
+	for sp in _specs():
+		for k in sp.skills:
+			if String(k.group).ends_with("(BASE)") and not seen.has(String(k.group) + "|" + String(k.name)):
+				seen[String(k.group) + "|" + String(k.name)] = true
+				out.append(k)
+	out.sort_custom(func(a, b): return String(a.group) < String(b.group) if String(a.group) != String(b.group) else int(a.level) < int(b.level))
+	return out
+
+
 func _fill_book() -> void:
 	if _book_list == null or not is_instance_valid(_book_list):
 		return
@@ -1415,6 +1468,9 @@ func _fill_book() -> void:
 		_book_sub.text = "ASKING THE SERVER..." if Server.active else "THE SPELLBOOK NEEDS THE SERVER"
 		return
 	var spec: Dictionary = {}
+	if _book_spec == BASELINE:
+		var base := _baseline()
+		spec = {"index": BASELINE, "name": "Baseline", "level": PlayerData.level, "skills": base}
 	for sp in specs:
 		if int(sp.index) == _book_spec:
 			spec = sp
@@ -1426,8 +1482,11 @@ func _fill_book() -> void:
 		spec = specs[0]
 	_book_spec = int(spec.index)
 	_book_head.text = String(spec.name).to_upper()
-	var known := (spec.skills as Array).filter(func(k): return bool(k.have)).size()
-	_book_sub.text = "LEVEL %d NOW  -  %d OF %d KNOWN" % [int(spec.level), known, (spec.skills as Array).size()]
+	# a specialization's own skills here; its baseline ones are on the BASELINE page
+	var shown: Array = spec.skills if _book_spec == BASELINE else (spec.skills as Array).filter(func(k): return not String(k.group).ends_with("(BASE)"))
+	var known := shown.filter(func(k): return bool(k.have)).size()
+	_book_sub.text = ("YOUR LEVEL %d  -  %d OF %d KNOWN, NO TRAINING" if _book_spec == BASELINE else "LEVEL %d NOW  -  %d OF %d KNOWN") \
+			% [int(spec.level), known, shown.size()]
 	var use := _usable()
 	# the smart heals (Server.smart_heal_entries) head the book of the specialization whose heals they cast
 	var smart: Array = Server.smart_heal_entries()
@@ -1448,8 +1507,8 @@ func _fill_book() -> void:
 			srow.setup(s, 0, true, true, COL3.y - 20, String(s.smart).to_upper())
 			_book_list.add_child(srow)
 	var group := ""
-	for k in spec.skills:
-		var g := String(k.group)
+	for k in shown:
+		var g := String(k.group).trim_suffix(" (BASE)")
 		if g != group:
 			group = g
 			var gl := UiArt.label(g.to_upper(), 8, UiArt.GOLD)
@@ -1629,7 +1688,7 @@ class StyleSlot extends InventorySheet.EquipSlot:
 
 	func _make_custom_tooltip(for_text: String) -> Object:
 		if panel and panel.is_companion():
-			return UiArt.label(for_text, 9, UiArt.CREAM)
+			return UiArt.label(for_text, 9, Color(0.30, 0.15, 0.08))   # (ink: the tooltip card is parchment)
 		return super._make_custom_tooltip(for_text)
 
 	func _notification(what: int) -> void:
@@ -1691,7 +1750,7 @@ class CompSlot extends InventorySheet.EquipSlot:
 		panel.give_companion(int(data.slot))
 
 	func _make_custom_tooltip(for_text: String) -> Object:
-		return UiArt.label(for_text, 9, UiArt.CREAM)
+		return UiArt.label(for_text, 9, Color(0.30, 0.15, 0.08))   # (ink: the tooltip card is parchment)
 
 	func _notification(_what: int) -> void:
 		pass
@@ -2040,7 +2099,7 @@ class BookRow extends Control:
 	func _make_custom_tooltip(for_text: String) -> Object:
 		if have and String(data.get("id", "")) != "":
 			return ItemTooltip.skill(data)
-		var l := UiArt.label(for_text, 9, UiArt.CREAM)
+		var l := UiArt.label(for_text, 9, Color(0.30, 0.15, 0.08))   # (ink: the tooltip card is parchment)
 		return l
 
 	## The pad's buttons on a spellbook line (Pad): A uses it, X tells what it is, Y puts it on a controller button.

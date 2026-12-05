@@ -53,6 +53,7 @@ func set_frame(frame_bitmap: String, frame_rect := Rect2()) -> void:
 		frame = load("res://game/ui/parchment_skin.gd").paper(size if size != Vector2.ZERO else Vector2(200, 200))
 		add_child(frame)
 		move_child(frame, 0)
+		load("res://game/ui/ui_opacity.gd").apply(self)   # (its UI TRANSPARENCY slider)
 		return
 	var bg := UiArt.picture(frame_bitmap, frame_rect)
 	if resizable:

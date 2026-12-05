@@ -22,7 +22,7 @@
   "Chieftain Ultan": "orange",
   "Follower of Ultan": "yellow",
   "Rathil O'Carolan": "yellow",
-  "Juliy the Jester": "orange",
+  "Juliy the Jester": "yellow",
   "Daewain": "yellow",
   "Orik": "yellow",
   "Sraoi": "yellow",
@@ -32,11 +32,11 @@
   "Lucan": "blue",
   "Spykit": "green",
   "Irewood Seedling": "blue",
-  "Famine": "orange",
-  "Dorbal": "orange",
+  "Famine": "yellow",
+  "Dorbal": "yellow",
   "Touched": "orange",
   "Amadan": "red",
-  "Amadan Dubh": "purple"
+  "Amadan Dubh": "red"
  },
  "factions": {
   "bandits": {
@@ -155,12 +155,14 @@
   "fishing bear forager": {
    "from": "fishing bear forager",
    "tier": "blue",
-   "roam": 400
+   "roam": 400,
+   "model": 96
   },
   "fishing bear": {
    "from": "fishing bear",
    "tier": "yellow",
-   "roam": 350
+   "roam": 350,
+   "model": 96
   },
   "water beetle": {
    "from": "water beetle",
@@ -439,7 +441,7 @@
   "Broc the Woodcutter": {
    "from": "azure idolater",
    "name": "Broc the Woodcutter",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "azure",
    "aggro": [
     90,
@@ -625,7 +627,8 @@
    "spawn": {
     "curmudgeon harvester": 4,
     "wandering curmudgeon": 1
-   }
+   },
+   "dress": "curmudgeons"
   },
   {
    "id": "curmudgeon_cart",
@@ -786,7 +789,8 @@
     "rowdy": 3,
     "gang boss": 1,
     "gang hound": 2
-   }
+   },
+   "dress": "outlaws"
   },
   {
    "id": "gang_lookout_n",
@@ -800,7 +804,8 @@
    "spawn": {
     "villainous youth": 3,
     "rowdy": 1
-   }
+   },
+   "dress": "lookouts"
   },
   {
    "id": "gang_lookout_w",
@@ -814,7 +819,8 @@
    "spawn": {
     "villainous youth": 3,
     "gang hound": 1
-   }
+   },
+   "dress": "lookouts"
   },
   {
    "id": "gang_road",
@@ -937,7 +943,8 @@
     "skeletal pawn": 5,
     "skeletal minion": 2,
     "ghostly siabra": 1
-   }
+   },
+   "dress": "stone_ring"
   },
   {
    "id": "grave_ring_1",
@@ -952,7 +959,8 @@
     "skeletal pawn": 5,
     "skeletal minion": 2,
     "ghostly siabra": 1
-   }
+   },
+   "dress": "stone_ring"
   },
   {
    "id": "grave_ring_2",
@@ -967,7 +975,8 @@
     "skeletal pawn": 5,
     "skeletal minion": 2,
     "ghostly siabra": 1
-   }
+   },
+   "dress": "stone_ring"
   },
   {
    "id": "grave_ring_west",
@@ -981,7 +990,8 @@
    "spawn": {
     "skeletal pawn": 4,
     "ghostly siabra": 2
-   }
+   },
+   "dress": "stone_ring"
   },
   {
    "id": "ghoul_hollow_0",
@@ -1202,7 +1212,8 @@
    "respawn": 900,
    "spawn": {
     "Broc the Woodcutter": 1
-   }
+   },
+   "dress": "woodcutter"
   },
   {
    "id": "wicker_circle_e",
@@ -1217,7 +1228,8 @@
     "azure idolater": 5,
     "azure acolyte": 3,
     "phantom wickerman": 2
-   }
+   },
+   "dress": "wicker_circle"
   },
   {
    "id": "wicker_circle_w",
@@ -1231,7 +1243,8 @@
    "spawn": {
     "phantom wickerman": 3,
     "azure idolater": 3
-   }
+   },
+   "dress": "wicker_circle"
   },
   {
    "id": "azure_camp",
@@ -1245,7 +1258,8 @@
    "spawn": {
     "azure idolater": 4,
     "azure acolyte": 4
-   }
+   },
+   "dress": "order_camp"
   },
   {
    "id": "azure_procession",
@@ -1509,7 +1523,63 @@
    "spawn": {
     "amadan touched": 4,
     "pookha": 1
-   }
+   },
+   "dress": "thorn_court"
+  },
+  {
+   "id": "lochlann_fold",
+   "kind": "scene",
+   "note": "The Lost Flock: Lochlann's sheep-fold on the Moors - broken hurdles round a haystack",
+   "at": [
+    36080,
+    30480
+   ],
+   "r": 300,
+   "dress": "sheepfold"
+  },
+  {
+   "id": "withy_cutting",
+   "kind": "scene",
+   "note": "The Angry Wood: the Azure cutters' withies, stacked by a cart at the Irewood's east edge",
+   "at": [
+    16920,
+    22280
+   ],
+   "r": 200,
+   "dress": "withy_cutting"
+  },
+  {
+   "id": "irewood_heart",
+   "kind": "scene",
+   "note": "The Heart of the Irewood: the old stones round the heart's clearing",
+   "at": [
+    12000,
+    28000
+   ],
+   "r": 400,
+   "dress": "stone_ring"
+  },
+  {
+   "id": "great_wicker",
+   "kind": "scene",
+   "note": "The Great Burning: the idolaters' torches and fire round the great wicker",
+   "at": [
+    31440,
+    13120
+   ],
+   "r": 500,
+   "dress": "wicker_circle"
+  },
+  {
+   "id": "fools_court_ring",
+   "kind": "scene",
+   "note": "The Touched / Famine's Feast: the Fool's Court, a ring of blackthorn in the spiral trees",
+   "at": [
+    58600,
+    17800
+   ],
+   "r": 400,
+   "dress": "thorn_court"
   }
  ]
 }

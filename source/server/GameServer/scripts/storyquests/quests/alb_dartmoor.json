@@ -6,37 +6,39 @@
       "zone": 4,
       "realm": 1,
       "name": "Mirela Stonewright",
-      "model": 38,
+      "model": 35,
       "level": 40,
       "pos": [
-        143,
-        323,
-        112.1
+        134,
+        331,
+        119.4
       ],
-      "idle": "Grimspound stands because we keep our oaths. Even the ones we made to giants."
+      "idle": "Grimspound stands because we keep our oaths. Even the ones we made to giants.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "jory",
       "zone": 4,
       "realm": 1,
       "name": "Jory Stonewright",
-      "model": 9,
+      "model": 32,
       "level": 38,
       "pos": [
-        986,
-        498,
-        9.5
+        992,
+        500,
+        6.1
       ],
       "during": [
         "quarry_oath/s2"
-      ]
+      ],
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "mirela_circle",
       "zone": 4,
       "realm": 1,
       "name": "Mirela Stonewright",
-      "model": 38,
+      "model": 35,
       "level": 40,
       "pos": [
         1286,
@@ -45,43 +47,46 @@
       ],
       "during": [
         "quarry_oath/s6"
-      ]
+      ],
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "bryn_asquith",
       "zone": 4,
       "realm": 1,
       "name": "Bryn Asquith",
-      "model": 38,
+      "model": 259,
       "level": 48,
       "pos": [
-        158,
-        300,
-        75.5
+        135,
+        295,
+        105.4
       ],
       "guild": "Dragonslayer",
-      "idle": "Golestandt sleeps. Dragonslayers don't."
+      "idle": "Golestandt sleeps. Dragonslayers don't.",
+      "equipment": "PaladinTrainer"
     },
     {
       "id": "brother_alun",
       "zone": 4,
       "realm": 1,
       "name": "Brother Alun",
-      "model": 9,
+      "model": 472,
       "level": 40,
       "pos": [
         121,
         326,
         124.6
       ],
-      "idle": "Fire. Fire and a voice in it. Leave me be."
+      "idle": "Fire. Fire and a voice in it. Leave me be.",
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "sir_wystan",
       "zone": 4,
       "realm": 1,
       "name": "Sir Wystan",
-      "model": 9,
+      "model": 474,
       "level": 47,
       "pos": [
         998,
@@ -91,14 +96,15 @@
       "guild": "Dragonslayer",
       "during": [
         "dragons_tithe/s6"
-      ]
+      ],
+      "equipment": "PaladinTrainer"
     },
     {
       "id": "dm_hedda",
       "zone": 4,
       "realm": 1,
       "name": "Quarry-Mother Hedda",
-      "model": 38,
+      "model": 955,
       "level": 56,
       "pos": [
         122,
@@ -106,7 +112,40 @@
         114.7
       ],
       "guild": "the Quarry-Oath of Grimspound",
-      "idle": "Seventy years I've kept the oath with the giants. Seventy years they kept it back. Now the dragon sings and they've forgotten every word."
+      "idle": "Seventy years I've kept the oath with the giants. Seventy years they kept it back. Now the dragon sings and they've forgotten every word.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
+    },
+    {
+      "id": "dm_elowen",
+      "zone": 4,
+      "realm": 1,
+      "name": "Drover Elowen Penrose",
+      "model": 36,
+      "level": 36,
+      "pos": [
+        1401.0,
+        133.0,
+        41.0
+      ],
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb",
+      "guild": "the Penrose Drove",
+      "idle": "Dartmoor ponies pull every cart from here to Camelot. Or they did, until the giants came."
+    },
+    {
+      "id": "dm_hob",
+      "zone": 4,
+      "realm": 1,
+      "name": "Hob Penrose",
+      "model": 256,
+      "level": 34,
+      "pos": [
+        1408.0,
+        137.0,
+        41.0
+      ],
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+      "guild": "the Penrose Drove",
+      "idle": "Elowen does the talking. I do the catching. Mostly I do the running."
     }
   ],
   "quests": [
@@ -161,14 +200,15 @@
             "model": 18
           },
           "count": 5,
-          "id": "s3"
+          "id": "s3",
+          "text": "The brigands fall back among their tents. Their captain is shouting for his sword."
         },
         {
           "type": "encounter",
           "zone": 4,
           "at": [
-            992,
-            508,
+            999,
+            512,
             6.0
           ],
           "wake_m": 30,
@@ -180,8 +220,8 @@
               "type": "boss",
               "name": "Harrow Vane, Brigand-Captain",
               "center": [
-                992,
-                508,
+                999,
+                512,
                 6.0
               ],
               "radius": 30,
@@ -245,7 +285,8 @@
                 "template": 770005,
                 "name": "Mirela Stonewright",
                 "level": 40,
-                "model": 38
+                "model": 35,
+                "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
               },
               "waves": {
                 "every_s": 20,
@@ -410,15 +451,16 @@
             "level": 51
           },
           "count": 4,
-          "id": "s3"
+          "id": "s3",
+          "text": "The road's watchers fall. South, below the lair, smoke rises from a heap of rubble."
         },
         {
           "type": "search",
           "zone": 4,
           "at": [
-            1004,
-            1372,
-            5.5
+            1000,
+            1405,
+            5.0
           ],
           "goal": "Search the smouldering rubble below the lair",
           "clue": {
@@ -433,8 +475,8 @@
           "zone": 4,
           "at": [
             1000,
-            1362,
-            6.6
+            1405,
+            5.0
           ],
           "wake_m": 30,
           "goal": "Dig Sir Wystan out of the rubble",
@@ -446,8 +488,8 @@
               "name": "Keep Sir Wystan alive while he is dug out",
               "center": [
                 1000,
-                1362,
-                6.6
+                1405,
+                5.0
               ],
               "radius": 30,
               "duration_s": 100,
@@ -457,7 +499,8 @@
                 "template": 770002,
                 "name": "Sir Wystan",
                 "level": 47,
-                "model": 9
+                "model": 474,
+                "equipment": "PaladinTrainer"
               },
               "waves": {
                 "every_s": 22,
@@ -465,13 +508,13 @@
                 "from": [
                   [
                     1012,
-                    1368,
-                    5.5
+                    1411,
+                    5.0
                   ],
                   [
                     990,
-                    1352,
-                    7.7
+                    1395,
+                    5.0
                   ]
                 ],
                 "mobs": [
@@ -497,8 +540,8 @@
               "name": "Stonelord Gauth, Tithe-Taker",
               "center": [
                 1000,
-                1362,
-                6.6
+                1405,
+                5.0
               ],
               "radius": 30,
               "time_s": 480,
@@ -606,15 +649,16 @@
           "type": "kill",
           "zone": 4,
           "at": [
-            220,
-            700,
-            22.5
+            229,
+            686,
+            7.4
           ],
           "radius": 50,
           "goal": "Kill the Stonecrush excavators about 400 m south of Bryn Asquith",
           "target": "Stonecrush excavator",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The excavators fall in their own trenches. The digging stops - for today."
         },
         {
           "type": "talk",
@@ -658,15 +702,16 @@
           "type": "kill",
           "zone": 4,
           "at": [
-            240,
-            560,
-            96.2
+            278,
+            572,
+            7.4
           ],
           "radius": 50,
           "goal": "Fight through the Stonecrush rockgrinders about 270 m south of Bryn Asquith",
           "target": "Stonecrush rockgrinder",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The rockgrinders fall. North of them, the dig-head lies open."
         },
         {
           "type": "search",
@@ -735,7 +780,8 @@
           "goal": "Bring down Kez about 1.0 km south of Bryn Asquith",
           "target": "Kez",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Kez falls among his demolishers. The south-west digs go quiet."
         },
         {
           "type": "talk",
@@ -788,7 +834,8 @@
           "goal": "Stop the granite giant herdsmen about 860 m east of Mirela Stonewright",
           "target": "granite giant herdsman",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The herdsmen fall, and the ponies scatter back onto the moor."
         },
         {
           "type": "talk",
@@ -840,7 +887,8 @@
           "goal": "Bring down Tegbuk about 750 m east of Mirela Stonewright",
           "target": "Tegbuk",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Tegbuk falls. At the end, he looks at you - and his lips move round the old oath."
         },
         {
           "type": "talk",
@@ -886,7 +934,7 @@
           "type": "kill",
           "zone": 4,
           "at": [
-            760,
+            740,
             800,
             14.2
           ],
@@ -894,7 +942,8 @@
           "goal": "Silence the stonecallers about 810 m south-east of Quarry-Mother Hedda",
           "target": "granite giant stonecaller",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The stonecallers fall, and their song breaks off. In the ring, the speaking-stone hums on."
         },
         {
           "type": "talk",
@@ -983,7 +1032,7 @@
       "title": "The Stone-Herald",
       "level": 56,
       "giver": "dm_hedda",
-      "offer": "The voice in the stone - it comes from the Stone-Herald, the giant who speaks for the dragon. He stands in the ring and sings Golestandt's words into every stone on the moor.\n\nKill the voice and the moor goes quiet. Bring a group. Will you [silence the Herald]?",
+      "offer": "The voice in the stone - it comes from the Stone-Herald, the giant who speaks for the dragon. He stands among the old standing stones east of the ring and sings Golestandt's words into every stone on the moor.\n\nKill the voice and the moor goes quiet. Bring a group. Will you [silence the Herald]?",
       "accept": "silence the Herald",
       "topics": {},
       "summary": "The Stone-Herald, the giant who speaks for Golestandt, sings the dragon's words into Dartmoor's stones from the stonecallers' ring.",
@@ -992,15 +1041,16 @@
           "type": "kill",
           "zone": 4,
           "at": [
-            760,
-            800,
-            14.2
+            835,
+            850,
+            9.0
           ],
           "radius": 70,
           "goal": "Silence the Stone-Herald about 810 m south-east of Quarry-Mother Hedda",
           "target": "the Stone-Herald",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The Stone-Herald falls among the old stones, and every stone on the moor goes quiet."
         },
         {
           "type": "talk",
@@ -1054,7 +1104,8 @@
           "goal": "Kill the granite giant outlookers about 1.1 km south-east of Bryn Asquith",
           "target": "granite giant outlooker",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The outlookers fall on the south road. No one shouts for the pounders."
         },
         {
           "type": "talk",
@@ -1098,15 +1149,16 @@
           "type": "kill",
           "zone": 4,
           "at": [
-            1200,
-            1150,
-            97.8
+            1152,
+            1148,
+            7.1
           ],
           "radius": 50,
           "goal": "Quiet the granite knockers about 1.3 km south-east of Mirela Stonewright",
           "target": "granite knocker",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The knockers stop knocking. Under the road, something breathes."
         },
         {
           "type": "talk",
@@ -1157,7 +1209,8 @@
           "goal": "Bring down Gorm Throne-Warden about 1.6 km south-east of Bryn Asquith",
           "target": "Gorm Throne-Warden",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Gorm Throne-Warden falls. Gogmagog's throne stands open."
         },
         {
           "type": "talk",
@@ -1269,6 +1322,221 @@
         }
       },
       "requires": "dm_gorm"
+    },
+    {
+      "id": "dm_wild_ponies",
+      "title": "Gone Wild",
+      "level": 34,
+      "giver": "dm_elowen",
+      "offer": "The moor ponies have run wild since the giants came. The stallions charge anything on two legs - they've broken two of Hob's ribs. The herd grazes on the flats just west of our camp, along the lake shore.\n\nWill you [cull the mad stallions]? It hurts me to ask. The mares will settle once the worst of them are gone.",
+      "accept": "cull the mad stallions",
+      "topics": {},
+      "summary": "The Dartmoor ponies have run wild since the giants came; the Penrose drovers can't work the herd.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 4,
+          "at": [
+            1300,
+            180,
+            41.5
+          ],
+          "radius": 50,
+          "goal": "Cull the wild Dartmoor ponies about 110 m south-west of Drover Elowen Penrose",
+          "target": "dartmoor pony",
+          "count": 5,
+          "text": "The worst of the stallions are down. The rest of the herd stands off, watching, but doesn't charge.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "dm_elowen",
+          "goal": "Tell Drover Elowen Penrose",
+          "say": "Thank you. That was ugly work. Hob - put the kettle on.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Penrose Drove.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq4_drover_s_lasso_ring",
+              "sq4_pony_hair_bracelet"
+            ]
+          }
+        }
+      },
+      "recap": "Dartmoor's ponies had run wild. I culled the mad stallions by the north lake for the Penrose drovers.",
+      "chain": "The Penrose Drove"
+    },
+    {
+      "id": "dm_broken_carts",
+      "title": "The Broken Carts",
+      "level": 36,
+      "giver": "dm_hob",
+      "offer": "We had a second camp west of here - three carts and a season's tack. Granite giants came down to the lake and tipped the lot over like toys. Elowen's mother's saddle-book was in one of them: every pony we've ever bred, back forty years.\n\nWill you [go to the broken carts]? Kill the giants hanging about there and find the book.",
+      "accept": "go to the broken carts",
+      "topics": {},
+      "summary": "Granite giants wrecked the Penrose drovers' second camp on Dartmoor's north lake.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 4,
+          "at": [
+            1250,
+            230,
+            40.8
+          ],
+          "radius": 50,
+          "goal": "Kill the granite giants round the drovers' broken camp about 180 m south-west of Hob Penrose",
+          "target": "granite giant",
+          "count": 3,
+          "text": "The granite giants crash down among the carts they overturned.",
+          "id": "s1"
+        },
+        {
+          "type": "search",
+          "zone": 4,
+          "at": [
+            1250,
+            230,
+            40.8
+          ],
+          "goal": "Search the overturned carts for the saddle-book",
+          "clue": {
+            "name": "a leather saddle-book",
+            "model": 32031
+          },
+          "text": "Wedged under a cart, dry inside its oilskin: the Penrose saddle-book. Forty years of ponies.",
+          "give": {
+            "name": "Penrose Saddle-Book"
+          },
+          "id": "s2"
+        },
+        {
+          "type": "talk",
+          "npc": "dm_hob",
+          "goal": "Bring the saddle-book to Hob Penrose",
+          "say": "Elowen will cry. She won't let you see it, mind. ...The giants weren't just passing - there were tracks of a big one, a herdsman, driving them. Talk to her.",
+          "ending": "default",
+          "id": "s3"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Penrose Drove.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 70,
+            "copper_per_level": 59,
+            "marks": 7,
+            "items": [],
+            "choice": [
+              "sq4_giant_knuckle_bead",
+              "sq4_penrose_cart_wright_s_belt"
+            ]
+          }
+        }
+      },
+      "requires": "dm_wild_ponies",
+      "recap": "Granite giants wrecked the Penrose drovers' second camp. I killed them and found the Penrose saddle-book in the overturned carts."
+    },
+    {
+      "id": "dm_herd_giant",
+      "title": "The Herd-Giant",
+      "level": 39,
+      "giver": "dm_elowen",
+      "offer": "Hob says it was a herdsman. I know which one: Hornback. He's driving our ponies off the moor for the giants' carts - Golestandt's quarries want hauling, too. He herds them on the lake flats west of here, by the water.\n\nWill you [stop Hornback]? Take friends. He's the size of a barn.",
+      "accept": "stop hornback",
+      "topics": {},
+      "summary": "Hornback, a granite giant herdsman, drives Dartmoor's ponies off the moor to haul for Golestandt's quarries.",
+      "steps": [
+        {
+          "type": "encounter",
+          "zone": 4,
+          "at": [
+            1304,
+            264,
+            39.6
+          ],
+          "wake_m": 30,
+          "goal": "Stop Hornback the Herd-Giant on the lake flats about 160 m south-west of Drover Elowen Penrose",
+          "text": "A giant stands among the ponies, whistling through a stone. The herd mills round him like sheep.",
+          "stages": [
+            {
+              "id": "b1",
+              "type": "boss",
+              "name": "Hornback the Herd-Giant",
+              "center": [
+                1304,
+                264,
+                39.6
+              ],
+              "radius": 30,
+              "time_s": 600,
+              "objective": "Stop Hornback the Herd-Giant on the lake flats about 160 m south-west of Drover Elowen Penrose",
+              "announce": "Hornback stops whistling. The ponies scatter.",
+              "boss": {
+                "template": 770003,
+                "name": "Hornback the Herd-Giant",
+                "level": 42,
+                "health_mult": 2.4
+              },
+              "success": "Hornback falls like a landslide. The herding stone rolls out of his hand.",
+              "fail": "You fall back.",
+              "adds": {
+                "every_s": 30,
+                "count": 1,
+                "mobs": [
+                  {
+                    "template": 770017,
+                    "name": "maddened pony",
+                    "level": [
+                      35,
+                      36
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "dm_elowen",
+          "goal": "Tell Drover Elowen Penrose",
+          "say": "Then the herd is free. We'll drive what's left down to Camelot before winter. Take something - and if you ever need a pony, you'll have one from the Penrose drove.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Penrose Drove.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq4_hornback_s_herding_stone",
+              "sq4_drove_master_s_torc",
+              "sq4_moorland_wool_cloak"
+            ]
+          }
+        }
+      },
+      "requires": "dm_broken_carts",
+      "recap": "I killed Hornback the Herd-Giant on Dartmoor's lake flats. The ponies are free, and the Penrose drove can work again."
     }
   ]
 }

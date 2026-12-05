@@ -27,6 +27,7 @@ const GLOBALS := {"remaster_fx": [RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.0],
 		"relief_strength": [RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.12],
 		"shine_strength": [RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.6],
 		"wind_strength": [RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 1.0],
+		"wind_dir": [RenderingServer.GLOBAL_VAR_TYPE_VEC2, Vector2(1, 0)],
 		"foliage_light": [RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.7]}
 
 
@@ -374,6 +375,7 @@ global uniform vec3 zone_fill;         // the zone's ambient tint, added back wh
 global uniform float relief_strength;  // surface relief from the texture's light and dark (metres per unit)
 global uniform float shine_strength;   // smoother, shinier light parts
 global uniform float wind_strength;    // trees and bushes sway
+global uniform vec2 wind_dir;          // where the wind blows (SkySystem): the branches lean with it
 global uniform float foliage_light;    // canopies shaded as rounded shapes
 global uniform float wetness;          // rain-soaked surfaces: darker, glossy (project.godot [shader_globals])
 global uniform float snow_cover;       // snow lying on everything facing up (SkySystem / WeatherModel, owner 2026-11-29)
@@ -470,6 +472,7 @@ void vertex() {
 		float leafy = 1.0 - smoothstep(0.85, 0.98, solid);
 		float reach = mix(0.3, 1.0, smoothstep(0.8, 3.0, length(VERTEX.xz)));
 		vec3 off = vec3(sway, 0.0, sway * 0.55) * 0.08 * hb * hb * reach;
+		off += vec3(wind_dir.x, 0.0, wind_dir.y) * max(wind_strength - 1.2, 0.0) * (0.75 + 0.25 * sin(TIME * 0.55 + ph)) * 0.02 * hb * hb * reach;
 		off += vec3(sin(TIME * 6.5 + wp.x * 2.1 + wp.y * 3.1), sin(TIME * 7.9 + wp.z * 2.3) * 0.5,
 				sin(TIME * 5.7 + wp.z * 1.9 + wp.y * 2.7)) * 0.025 * min(h * 2.0, 1.0);
 		VERTEX += inverse(mat3(MODEL_MATRIX)) * (off * wind_strength * leafy);

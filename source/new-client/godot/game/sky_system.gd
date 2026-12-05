@@ -422,6 +422,8 @@ func _setup_dungeon() -> void:
 	if _rain:
 		_rain.emitting = false
 		_rain.visible = false
+	if _splash:
+		_splash.emitting = false
 	var fc: Array = zone.info.fog.get("color", [0, 0, 0])
 	var fog_color := Color(float(fc[0]), float(fc[1]), float(fc[2]))
 	var amount := clampf(float(zone.info.fog.get("amount", 0)) / 100.0, 0.0, 1.0)
@@ -612,6 +614,10 @@ func _refresh_wx() -> void:
 	_was_rain = lerpf(_was_rain, rain_now, 0.2)
 	_steam = maxf(0.0, _steam - 0.5 / 180.0)                # (three minutes to burn off)
 	l.mist = maxf(float(l.mist), 0.3 * _steam)              # (wisps, not a fog bank: 0.7 whited the land out)
+	if wx_forced < 0:
+		_character(l, zid, xy.x, unix)
+	else:
+		_character_forced(l)
 	wx = l
 	# the storm cells in view, for the sky (every two seconds)
 	_cells_left -= 0.5
@@ -624,6 +630,10 @@ func _refresh_wx() -> void:
 		_snow_target = snow_forced if snow_forced >= 0.0 else WeatherModel.snow_cover(zid, x, unix)
 		if wx_forced in [8, 9, 10] and snow_forced < 0.0:
 			_snow_target = maxf(_snow_target, 0.25 * float(wx_forced - 7))
+		# a blizzard or a heavy snowfall piles it up fast (owner 2026-12-03: "high accumulation") - over the model's own
+		# slow build, while it lasts; after, it settles back to the model's depth
+		if snow_forced < 0.0 and float(l.snow) > 0.7 and float(l.get("heavy", 0.0)) > 0.5:
+			_snow_target = maxf(_snow_target, minf(1.0, snow_cover + 0.07))
 	# (owner 2026-12-02: the snow on the ground "appeared suddenly ... disappeared suddenly" - it was looked up every
 	# 20 s and put down at once; now it settles and melts over about a minute)
 	snow_cover = _snow_target if snow_forced >= 0.0 else move_toward(snow_cover, _snow_target, 0.008)
@@ -739,6 +749,9 @@ func _blend_in(d: Dictionary, section: String, key: String, w: Dictionary) -> Va
 	return out
 
 
+var _fire_shadow_t := 0.0
+
+
 func _update(_delta: float) -> void:
 	if sky_now.is_empty():
 		_tick_clock()
@@ -748,6 +761,12 @@ func _update(_delta: float) -> void:
 	FxLight.day_scale = lerpf(0.3, 1.0, night_level)          # (spell lights: a third as strong in full sun)
 	for zl in _zones():
 		(zl as ZoneLoader).set_light_level(night_level)
+	_fire_shadow_t -= _delta
+	if _fire_shadow_t <= 0.0:
+		_fire_shadow_t = 0.3
+		var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+		if cam:
+			ZoneLoader.share_fire_shadows(_zones(), cam.global_position)
 	# the sun and moon where they really are (Clock: the realm's latitude, the day of the year, the hour; the moon by
 	# its phase) - a long low winter day, a high summer one; the old sky's colours follow the solar hour above
 	var sun_dir: Vector3 = sky_now.get("sun", Vector3.UP)
@@ -819,15 +838,36 @@ func _update(_delta: float) -> void:
 		for zl in _zones():
 			(zl as ZoneLoader).set_water_light(up, sun.light_color, Color(fog).lightened(0.15))
 	if _rain:
+		var rain_k := 0.0
 		if not wx.is_empty():
-			_rain.amount_ratio = clampf(float(wx.rain) * _t("rain", 1.0), 0.0, 1.0)
+			rain_k = clampf(float(wx.rain) * _t("rain", 1.0), 0.0, 1.0)
 		else:
-			_rain.amount_ratio = 0.0 if _snowing() else clampf(storm * 1.2 - 0.15, 0.0, 1.0)   # (snow zones: AmbientLife's snow)
-		_rain.emitting = _rain.amount_ratio > 0.01
+			rain_k = 0.0 if _snowing() else clampf(storm * 1.2 - 0.15, 0.0, 1.0)   # (snow zones: AmbientLife's snow)
+		# (owner 2026-12-03: "heavy, and sometimes at an angle ... with the wind") - the drops' share squared (a drizzle
+		# thin, a downpour a wall of water), slanted by the wind and its gusts, falling a little faster in a storm
+		rain_k = rain_k * lerpf(rain_k, 1.0, 0.25)
+		_rain.amount_ratio = rain_k
+		_rain.emitting = rain_k > 0.004
+		var blow := clampf(wind_now * _t("rain_slant", 2.4), 0.0, 13.0)         # sideways, metres a second
+		var down := _rain_speed * lerpf(1.0, 1.35, rain_k)
+		var dir := Vector3(wind_dir.x * blow, -down, wind_dir.y * blow)
+		var pm := _rain.process_material as ParticleProcessMaterial
+		if dir.distance_to(_rain_dir_set) > 0.25:
+			_rain_dir_set = dir
+			pm.direction = dir.normalized()
+			pm.initial_velocity_min = dir.length()
+			pm.initial_velocity_max = dir.length() * 1.15
 		if _follow:
 			# emit from the client's rain ceiling above the player (following the feet put the emitter at ground
-			# level, so every drop fell straight into the terrain and storms showed no rain)
-			_rain.global_position = _follow.global_position + Vector3(0.0, _rain_ceiling, 0.0)
+			# level, so every drop fell straight into the terrain and storms showed no rain) - upwind of you by as far
+			# as the wind carries a drop on its way down, so it still lands round you
+			var upwind := -Vector3(dir.x, 0.0, dir.z) * (_rain_ceiling / down)
+			_rain.global_position = _follow.global_position + Vector3(0.0, _rain_ceiling, 0.0) + upwind
+		if _splash:
+			_splash.amount_ratio = clampf(rain_k * 1.2, 0.0, 1.0)
+			_splash.emitting = remastered and rain_k > 0.05 and not dungeon
+			_splash.follow = _follow
+			_splash.zone = zone
 	if remastered:
 		_remaster_frame(w, sun_dir)
 		_weather_fx(_delta, sun_dir)
@@ -843,7 +883,9 @@ func _sun_sprite(main: Dictionary, key: String, noon: float) -> Color:
 func _build_rain() -> void:
 	var r: Dictionary = data.get("rain", {})
 	_rain = GPUParticles3D.new()
-	_rain.amount = int(_f(r, "max_drops", 1000))
+	# (owner 2026-12-03: "it needs heavier rain effects, ones that go more than straight down") - room for a downpour:
+	# the share of these drops follows how hard it rains (squared: a drizzle stays thin, a storm is a wall of water)
+	_rain.amount = maxi(int(_f(r, "max_drops", 1000)), RAIN_DROPS)
 	var speed := _f(r, "velocity", 500) * UNITS
 	var ceiling := _f(r, "ceiling", 400) * UNITS
 	var floor_y := _f(r, "floor", -200) * UNITS
@@ -858,17 +900,22 @@ func _build_rain() -> void:
 	pm.direction = Vector3(0, -1, 0)
 	pm.spread = 2.0
 	pm.initial_velocity_min = speed
-	pm.initial_velocity_max = speed
+	pm.initial_velocity_max = speed * 1.15
 	pm.gravity = Vector3.ZERO
+	pm.particle_flag_align_y = true                       # (each streak along its fall: slanted in the wind)
+	pm.scale_min = 0.9
+	pm.scale_max = 1.25
+	_rain_speed = speed
+	_rain_fall_s = (ceiling - floor_y) / maxf(speed, 0.1)
 	_rain.process_material = pm
 	_rain.position.y = ceiling
-	var quad := QuadMesh.new()
-	quad.size = Vector2(0.02, _f(r, "drop_length", 20) * UNITS)
+	_rain.local_coords = false
+	# two crossed strips (no billboard: the streak keeps the slant its fall gives it, seen from any side)
+	var quad := _cross_strip(Vector2(0.022, _f(r, "drop_length", 20) * UNITS * 1.35))
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
-	mat.billboard_keep_scale = true
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	# streak colour: top to bottom colours from the file (alpha fades in toward the bottom of each drop)
 	var grad := Gradient.new()
 	grad.set_color(0, _rgba(r.get("top_color", [160, 160, 160, 0])))
@@ -881,10 +928,42 @@ func _build_rain() -> void:
 	gt.height = 32
 	mat.albedo_texture = gt
 	mat.albedo_color = Color(1, 1, 1, 1)
-	quad.material = mat
+	quad.surface_set_material(0, mat)
 	_rain.draw_pass_1 = quad
 	_rain.emitting = false
 	add_child(_rain)
+	_build_splashes()
+
+
+const RAIN_DROPS := 7000
+var _rain_speed := 12.5
+var _rain_fall_s := 1.2
+var _rain_dir_set := Vector3(0, -1, 0)
+var _splash                             # (RainSplashes: rain_splashes.gd)
+
+
+## Two strips crossed at right angles, standing up (a rain streak to align with its fall).
+static func _cross_strip(size: Vector2) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var hw := size.x * 0.5
+	var hh := size.y * 0.5
+	for axis in [Vector3(1, 0, 0), Vector3(0, 0, 1)]:
+		var a: Vector3 = -axis * hw + Vector3(0, -hh, 0)
+		var b: Vector3 = axis * hw + Vector3(0, -hh, 0)
+		var c: Vector3 = axis * hw + Vector3(0, hh, 0)
+		var d: Vector3 = -axis * hw + Vector3(0, hh, 0)
+		for v in [[a, Vector2(0, 1)], [b, Vector2(1, 1)], [c, Vector2(1, 0)], [a, Vector2(0, 1)], [c, Vector2(1, 0)], [d, Vector2(0, 0)]]:
+			st.set_uv(v[1])
+			st.add_vertex(v[0])
+	return st.commit()
+
+
+## Splashes round you while it rains (as hard as it rains): on the ground where each lands (RainSplashes).
+func _build_splashes() -> void:
+	_splash = preload("res://game/rain_splashes.gd").new()
+	_splash.name = "RainSplashes"
+	add_child(_splash)
 
 
 func _texture(file: String, texture_set: String) -> Texture2D:
@@ -1401,18 +1480,13 @@ func _weather_fx(delta: float, sun_dir: Vector3) -> void:
 		_sky_mat.set_shader_parameter("cloud_amb", Vector3(amb.r, amb.g, amb.b))
 	# lightning: a heavy storm's flashes, one to three flickers each
 	var bolts := _t("lightning", 1.0)
-	var local_bolts := (float(wx.bolt) > 0.3) if not wx.is_empty() else (storm > 0.6 and not _snowing())
+	var severe := bool(wx.get("severe_now", false)) and not _snowing()
+	var local_bolts := (float(wx.bolt) > 0.3 or severe) if not wx.is_empty() else (storm > 0.6 and not _snowing())
 	_far_lightning(delta, sun_dir)
 	if local_bolts and bolts > 0.0:
 		_flash_next -= delta
 		if _flash_next <= 0.0:
-			_flash_pulses = _flash_rng.randi_range(1, 3)
-			_flash = _flash_rng.randf_range(0.6, 1.0)
-			lightning.emit(_flash)
-			_flash_next = _flash_rng.randf_range(5.0, 16.0) / maxf(storm, 0.6)
-			if bool(wx.get("severe_now", false)):          # (severe: close, bright and often)
-				_flash_next /= 3.0
-				_flash = minf(_flash * 1.5, 1.6)
+			_lightning_event(severe, sun_dir)
 	if _flash > 0.0:
 		_flash = maxf(_flash - delta * 7.0, 0.0)
 		if _flash == 0.0 and _flash_pulses > 1:
@@ -1421,14 +1495,20 @@ func _weather_fx(delta: float, sun_dir: Vector3) -> void:
 	_sky_mat.set_shader_parameter("flash", _flash * bolts)
 	if _flash > 0.0:
 		environment.ambient_light_energy += _flash * bolts * 0.9
-	# the wind picks up with the storm
+	# the wind picks up with the storm - and blows from somewhere, in gusts (owner 2026-12-03: "windy and clear ... the
+	# wind is ripping through as a front passes, and the trees are swaying")
 	var wind := _t("wind", 1.0) * (1.0 + _t("storm_wind", 1.5) * storm)
 	if not wx.is_empty():
 		wind = _t("wind", 1.0) * float(wx.wind)
+	_wind_tick(delta, wind)
+	wind = wind_now
 	if absf(wind - _wind_set) > 0.01:
 		_wind_set = wind
 		RenderingServer.global_shader_parameter_set("wind_strength", wind)
 		Fig3Figure.wind = wind
+	if wind_dir.distance_to(_wind_dir_set) > 0.01:
+		_wind_dir_set = wind_dir
+		RenderingServer.global_shader_parameter_set("wind_dir", wind_dir)
 	_water_fx(sun_dir)
 	_night_sky(sun_dir)
 	# wet in the rain (a minute to soak), dry after it (three minutes)
@@ -1534,6 +1614,150 @@ func _far_lightning(delta: float, _sun_dir: Vector3) -> void:
 
 var _bolt_az := Vector2(-1, 0)
 var _bolt_seed := 0.0
+
+
+# ---------------------------------------------------------------- the wild weather (owner 2026-12-03)
+## "I want it feeling like 'oh shit, it's really bad weather' when the severe weather shows up" - and something of it in
+## the ordinary weather: a downpour of a rain, a blustery clear day with a front ripping through, a heavy snowfall.
+## The wind has a direction (the weather comes in from the west: it blows east, wandering) and gusts; the rain slants
+## with it, the snow drives with it, the trees lean with it; lightning crackles through the clouds and strikes the land
+## round you, the nearer the louder (ZoneAudio: the thunder, the rain and the wind).
+
+var wind_dir := Vector2(1, 0)              # where the wind blows to (x east, y south), length 1
+var wind_now := 1.0                        # the wind's strength with its gusts this moment
+var _wind_dir_set := Vector2(0, 0)
+var _wind_t := 0.0
+var _windy_mix := 0.0                      # the weather's character, eased in and out over a minute
+var _heavy_mix := 0.0
+var _windy_want := 0.0
+var _heavy_want := 0.0
+var _gust := 0.0
+signal strike(distance_m: float, strength: float)   # a bolt to the ground (ZoneAudio: its crack and its thunder)
+const LightningStrike := preload("res://game/lightning_strike.gd")
+
+
+## The wind's direction and gusts: east by the fronts, wandering slowly (a quarter turn either way over the hours, and
+## a little within a minute); the gusts the stronger the wind, a few seconds each.
+func _wind_tick(delta: float, base: float) -> void:
+	_wind_t += delta
+	var unix := now_unix()
+	var az := 0.55 * sin(unix / 2700.0) + 0.35 * sin(unix / 830.0 + 1.3) + 0.12 * sin(_wind_t * 0.21)
+	wind_dir = Vector2(cos(az), sin(az))
+	var g := 0.5 + 0.5 * sin(_wind_t * 0.37) * sin(_wind_t * 0.113 + 0.7)   # (0..1, a slow beat)
+	var spike := maxf(0.0, sin(_wind_t * 0.71 + 2.0 * sin(_wind_t * 0.19)))
+	_gust = g * 0.6 + spike * spike * 0.4
+	var amp := clampf(0.12 + 0.11 * base, 0.12, 0.6) * _t("gusts", 1.0)
+	wind_now = base * (1.0 + amp * (_gust * 2.0 - 0.6))
+
+
+## The weather's character for a step of the realm's weather (WeatherModel's own hash of the step: every client and the
+## same moment agree): a front's rain a downpour three times in ten, a clear or fair day blustery now and then (more in
+## the stormy months), a snowfall a heavy one three times in ten; severe weather always the worst of it.
+func _character(l: Dictionary, zid: int, x: float, unix: float) -> void:
+	var kind := int(l.get("kind", 0))
+	var ft := unix - x / WeatherModel.front_units_s()
+	var k := int(floor(ft / WeatherModel.step_s()))
+	if float(l.get("f", 0.0)) > 0.9:
+		k += 1                                              # (the next step's character as its front comes over)
+	var u := WeatherModel.u01(WeatherModel.weather_region(zid), k, 0x57A2)
+	var month := int(Clock.date_of(unix).month)
+	var blustery := month in [1, 2, 3, 4, 10, 11, 12]
+	_windy_want = 0.0
+	_heavy_want = 0.0
+	match kind:
+		0, 1, 2:
+			if u < (0.16 if blustery else 0.07):
+				_windy_want = 1.0
+		5, 6, 7:
+			if u < 0.3:
+				_heavy_want = 1.0
+		9:
+			if u < 0.3:
+				_heavy_want = 1.0
+		10, 11, 12, 13:
+			_heavy_want = 1.0
+	_apply_character(l, 0.5)
+
+
+## /wx with a kind held: that kind at its wildest (tests).
+func _character_forced(l: Dictionary) -> void:
+	var kind := int(l.get("kind", 0))
+	_windy_want = 1.0 if kind in [0, 1, 2] and _t("force_windy", 0.0) > 0.5 else 0.0
+	_heavy_want = 1.0 if kind in [5, 6, 7, 9, 10, 11, 12, 13] else 0.0
+	_windy_mix = _windy_want
+	_heavy_mix = _heavy_want
+	_apply_character(l, 0.0)
+
+
+func _apply_character(l: Dictionary, step_s: float) -> void:
+	if step_s > 0.0:
+		_windy_mix = move_toward(_windy_mix, _windy_want, step_s / 60.0)
+		_heavy_mix = move_toward(_heavy_mix, _heavy_want, step_s / 60.0)
+	var wind := float(l.get("wind", 1.0))
+	var rain := float(l.get("rain", 0.0))
+	var snow := float(l.get("snow", 0.0))
+	var mist := float(l.get("mist", 0.0))
+	# blustery: the wind ripping through under a clear sky
+	wind = lerpf(wind, maxf(wind * 2.8, 2.6), _windy_mix)
+	# heavy: rain to the full, the air grey with it; snow to the full, driven, the land whiting out
+	if rain > 0.05:
+		rain = lerpf(rain, 1.0, _heavy_mix)
+		mist = lerpf(mist, maxf(mist, 0.32), _heavy_mix)
+		wind = lerpf(wind, maxf(wind, 1.7), _heavy_mix * 0.6)
+	if snow > 0.05:
+		snow = lerpf(snow, 1.0, _heavy_mix)
+		wind = lerpf(wind, maxf(wind, 2.4), _heavy_mix)
+		mist = lerpf(mist, maxf(mist, 0.5), _heavy_mix)
+	l.wind = wind
+	l.rain = rain
+	l.snow = snow
+	l.mist = mist
+	l.windy = _windy_mix
+	l.heavy = _heavy_mix
+
+
+## A lightning flash: in the clouds (a flicker through them, a crackle across the sky) or down to the ground (a bolt
+## round you - in severe weather more often and nearer - its thunder by how far off it struck).
+func _lightning_event(severe: bool, sun_dir: Vector3) -> void:
+	var kind := int(wx.get("kind", 7)) if not wx.is_empty() else 7
+	var gale := kind == 13
+	_flash_pulses = _flash_rng.randi_range(1, 3)
+	if severe and not gale:
+		_flash_next = _flash_rng.randf_range(1.2, 4.0)
+	elif gale:
+		_flash_next = _flash_rng.randf_range(4.0, 11.0)
+	else:
+		_flash_next = _flash_rng.randf_range(3.5, 10.0) / maxf(storm, 0.6)
+	_flash_next /= maxf(_t("lightning_rate", 1.0), 0.1)
+	var to_ground := _flash_rng.randf() < (0.55 if severe else 0.35) * _t("strikes", 1.0)
+	if not to_ground or _follow == null:
+		# in the clouds: the sky lights from within, and a crackle of a bolt runs across it
+		_flash = _flash_rng.randf_range(0.45, 0.9) * (1.3 if severe else 1.0)
+		lightning.emit(_flash * 0.7)
+		var az := _flash_rng.randf_range(-PI, PI)
+		_bolt_az = Vector2(cos(az), sin(az))
+		_bolt_seed = _flash_rng.randf_range(0.0, 100.0)
+		_bolt = _flash_rng.randf_range(0.7, 1.0)
+		_sky_mat.set_shader_parameter("bolt", Vector4(_bolt_az.x, _bolt_az.y, _bolt_seed, _bolt))
+		return
+	# down to the ground
+	var near := severe and _flash_rng.randf() < 0.22
+	var d := _flash_rng.randf_range(70.0, 220.0) if near else (_flash_rng.randf_range(160.0, 900.0) if severe else _flash_rng.randf_range(350.0, 1600.0))
+	var az2 := _flash_rng.randf_range(-PI, PI)
+	var me := _follow.global_position
+	var at := me + Vector3(cos(az2), 0.0, sin(az2)) * d
+	var gy := _ground_y(at.x, at.z)
+	if not is_finite(gy):
+		gy = me.y
+	var cam := get_viewport().get_camera_3d()
+	var eye := cam.global_position if cam else me
+	var bolt := LightningStrike.new()
+	bolt.strength = clampf(1.25 - d / 1600.0, 0.5, 1.2) * _t("lightning", 1.0)
+	add_child(bolt)
+	bolt.build(Vector3(at.x, gy + _flash_rng.randf_range(380.0, 520.0), at.z), Vector3(at.x, gy, at.z), eye, _flash_rng,
+			clampf(d * 0.004, 0.9, 5.0))
+	_flash = clampf(1.6 - d / 1200.0, 0.5, 1.6)
+	strike.emit(d, _flash)
 signal far_lightning(strength: float, delay_s: float)   # ZoneAudio: far thunder, long after
 
 
@@ -1553,6 +1777,7 @@ func _life_tick(sun_dir: Vector3) -> void:
 	var daylight := clampf((sun_dir.y + 0.05) * 6.0, 0.0, 1.0)
 	if "--life-log" in OS.get_cmdline_user_args() and Engine.get_process_frames() % 120 == 0:
 		print("[life] zone %s storm %.2f snowing %s night %.2f at %s" % [zone.info.get("id"), storm, _snowing(), night_level, at])
+	_life.wind_dir = wind_dir                                # (the snow driven with the wind)
 	_life.tick(at, _zones(), int(zone.info.get("id", -1)), dungeon, night_level, storm,
 			_wind_set if _wind_set > 0.0 else 1.0, daylight, Callable(self, "_t"), _realm(), snow_amount(),
 			season() if _t("seasons", 1.0) > 0.5 else 1, _firefly_doy())

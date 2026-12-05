@@ -21,8 +21,8 @@
    "start": "s1",
    "giver": {
     "template": 60165769,
-    "model": 328,
-    "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
+    "model": 321,
+    "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
     "guild": "the Southern Muster",
     "name": "Captain Brogan of Ceannai",
     "level": 50,
@@ -75,7 +75,8 @@
         48,
         50
        ],
-       "guild": "the Glimmer"
+       "guild": "the Glimmer",
+       "model": 2389
       },
       {
        "template": 60161424,
@@ -158,7 +159,8 @@
          48,
          50
         ],
-        "guild": "the Glimmer"
+        "guild": "the Glimmer",
+        "model": 2389
        }
       ]
      },
@@ -197,8 +199,8 @@
    "start": "s1",
    "giver": {
     "template": 60165769,
-    "model": 328,
-    "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
+    "model": 537,
+    "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
     "guild": "the Southern Muster",
     "name": "Captain Ronan of the Clann",
     "level": 50,
@@ -442,8 +444,8 @@
    "start": "s1",
    "giver": {
     "template": 60165769,
-    "model": 328,
-    "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
+    "model": 537,
+    "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
     "guild": "the Southern Muster",
     "name": "Captain Ruairc",
     "level": 50,
@@ -480,9 +482,9 @@
      "objective": "Break the garrison at the Middle Valleys",
      "announce": "The Muster is at the Middle Valleys! Break the garrison!",
      "center": [
-      1000,
-      780,
-      117.7
+      1039,
+      788,
+      92.9
      ],
      "radius": 75,
      "time_s": 1200,
@@ -545,8 +547,8 @@
      "duration_s": 210,
      "protect": {
       "template": 60165769,
-      "model": 365,
-      "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
+      "model": 314,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
       "guild": "the Southern Muster",
       "name": "Keener Brid",
       "level": 50,
@@ -572,9 +574,9 @@
         170.1
        ],
        [
-        1060,
-        700,
-        142.6
+        1055,
+        681,
+        168.6
        ]
       ],
       "mobs": [
@@ -605,12 +607,24 @@
         ],
         "guild": "the Glimmer"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60161409,
+        "level": [
+         48,
+         50
+        ],
+        "name": "glimmer mote"
+       },
+       "say": "Glimmer motes come swarming in - a whole rabble of them!"
+      }
      },
      "center": [
-      1000,
-      780,
-      117.7
+      1039,
+      788,
+      92.9
      ],
      "radius": 75,
      "success": "Done - on to whoever holds the place!",
@@ -630,9 +644,9 @@
      "objective": "Defeat Warlord of the Valleys",
      "announce": "The Warlord of the Valleys: 'Brighter than you. Always brighter.'",
      "center": [
-      1000,
-      780,
-      117.7
+      1039,
+      788,
+      92.9
      ],
      "radius": 80,
      "time_s": 1200,
@@ -703,8 +717,8 @@
    "start": "s1",
    "giver": {
     "template": 60165769,
-    "model": 328,
-    "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
+    "model": 541,
+    "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
     "guild": "the Southern Muster",
     "name": "Keener-Captain Muadhnait",
     "level": 50,
@@ -741,9 +755,9 @@
      "objective": "Break the garrison at the East Valley",
      "announce": "The Muster is at the East Valley! Break the garrison!",
      "center": [
-      1420,
+      1440,
       1000,
-      89.3
+      88.4
      ],
      "radius": 75,
      "time_s": 1200,
@@ -757,7 +771,8 @@
         49,
         51
        ],
-       "guild": "the Glimmer"
+       "guild": "the Glimmer",
+       "model": 2388
       },
       {
        "template": 622,
@@ -859,9 +874,9 @@
      "flag": 466,
      "flag_name": "pennant of the Muster",
      "center": [
-      1420,
+      1440,
       1000,
-      89.3
+      88.4
      ],
      "radius": 75,
      "success": "Done - on to whoever holds the place!",
@@ -881,9 +896,9 @@
      "objective": "Defeat The King's Champion",
      "announce": "The King's Champion lowers a blade of light: 'None pass to the Prince.'",
      "center": [
-      1420,
+      1440,
       1000,
-      89.3
+      88.4
      ],
      "radius": 80,
      "time_s": 1200,
@@ -915,7 +930,8 @@
          49,
          51
         ],
-        "guild": "the Glimmer"
+        "guild": "the Glimmer",
+        "model": 2388
        }
       ]
      },
@@ -967,8 +983,8 @@
      "duration_s": 600,
      "protect": {
       "template": 60165769,
-      "model": 328,
-      "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
+      "model": 306,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
       "guild": "the Southern Muster",
       "name": "Banner-Captain of the Muster",
       "level": 50,
@@ -991,7 +1007,7 @@
        [
         200,
         330,
-        91.5
+        91.4
        ],
        [
         300,
@@ -1007,7 +1023,8 @@
          48,
          50
         ],
-        "guild": "the Glimmer"
+        "guild": "the Glimmer",
+        "model": 2389
        },
        {
         "template": 60161424,
@@ -1028,7 +1045,19 @@
         "guild": "the Glimmer",
         "model": 618
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60161408,
+        "level": [
+         48,
+         50
+        ],
+        "name": "glimmer mote"
+       },
+       "say": "Glimmer motes come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The Muster holds.",
      "success": "The Glimmer breaks against the Muster's line. The Glimmering Upland holds - and the clock starts again.",
@@ -1072,8 +1101,8 @@
      "duration_s": 600,
      "protect": {
       "template": 60165769,
-      "model": 328,
-      "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
+      "model": 304,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
       "guild": "the Southern Muster",
       "name": "Banner-Captain of the Muster",
       "level": 50,
@@ -1133,7 +1162,19 @@
         "guild": "the Glimmer",
         "model": 618
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60161409,
+        "level": [
+         48,
+         50
+        ],
+        "name": "glimmer mote"
+       },
+       "say": "Glimmer motes come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The Muster holds.",
      "success": "The Glimmer breaks against the Muster's line. The Azure March holds - and the clock starts again.",
@@ -1169,16 +1210,16 @@
      "objective": "Keep the Muster's captain alive at the Middle Valleys",
      "announce": "The Glimmer is coming back for the Middle Valleys! The Muster will hold as long as it can - help them, or it falls!",
      "center": [
-      1000,
-      780,
-      117.7
+      1039,
+      788,
+      92.9
      ],
      "radius": 80,
      "duration_s": 600,
      "protect": {
       "template": 60165769,
-      "model": 328,
-      "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
+      "model": 540,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
       "guild": "the Southern Muster",
       "name": "Banner-Captain of the Muster",
       "level": 50,
@@ -1204,9 +1245,9 @@
         170.1
        ],
        [
-        1060,
-        700,
-        142.6
+        1055,
+        681,
+        168.6
        ]
       ],
       "mobs": [
@@ -1237,7 +1278,19 @@
         ],
         "guild": "the Glimmer"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60161409,
+        "level": [
+         48,
+         50
+        ],
+        "name": "glimmer mote"
+       },
+       "say": "Glimmer motes come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The Muster holds.",
      "success": "The Glimmer breaks against the Muster's line. The Middle Valleys holds - and the clock starts again.",
@@ -1273,16 +1326,16 @@
      "objective": "Keep the Muster's captain alive at the East Valley",
      "announce": "The Glimmer is coming back for the East Valley! The Muster will hold as long as it can - help them, or it falls!",
      "center": [
-      1420,
+      1440,
       1000,
-      89.3
+      88.4
      ],
      "radius": 80,
      "duration_s": 600,
      "protect": {
       "template": 60165769,
-      "model": 328,
-      "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
+      "model": 537,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
       "guild": "the Southern Muster",
       "name": "Banner-Captain of the Muster",
       "level": 50,
@@ -1308,9 +1361,9 @@
         89.6
        ],
        [
-        1380,
+        1376,
         1100,
-        158.8
+        162.5
        ]
       ],
       "mobs": [
@@ -1321,7 +1374,8 @@
          49,
          51
         ],
-        "guild": "the Glimmer"
+        "guild": "the Glimmer",
+        "model": 2388
        },
        {
         "template": 622,
@@ -1341,7 +1395,19 @@
         ],
         "guild": "the Glimmer"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 621,
+        "level": [
+         49,
+         51
+        ],
+        "name": "glimmer mote"
+       },
+       "say": "Glimmer motes come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The Muster holds.",
      "success": "The Glimmer breaks against the Muster's line. The East Valley holds - and the clock starts again.",
@@ -1372,15 +1438,15 @@
    "start": "q1",
    "giver": {
     "template": 60165769,
-    "model": 328,
-    "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
+    "model": 540,
+    "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
     "guild": "the Southern Muster",
     "name": "Muster-Captain Niamh",
     "level": 55,
     "pos": [
-     1400,
-     1080,
-     133.9
+     1376,
+     1084,
+     164.4
     ],
     "health_mult": 8,
     "size": 58,
@@ -1411,9 +1477,9 @@
      "objective": "Defeat Maldahar the Glimmer Prince",
      "announce": "Maldahar the Glimmer Prince rises in his hollow, too bright to look at: 'My father sends his regards. He's been waiting for you since the lake.'",
      "center": [
-      900,
-      1240,
-      63.9
+      896,
+      1247,
+      64.2
      ],
      "radius": 85,
      "time_s": 2400,
@@ -1531,7 +1597,8 @@
        "level": [
         39,
         43
-       ]
+       ],
+       "model": 2389
       }
      ],
      "success": "You have cleared the glimmer gate. Glimmer Warden Faelan comes out to fight.",
@@ -1627,7 +1694,8 @@
        "level": [
         39,
         43
-       ]
+       ],
+       "model": 2389
       }
      ],
      "boss": {
@@ -1672,7 +1740,9 @@
        496,
        90.8
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 306,
+      "equipment": "Guardian"
      },
      "waves": {
       "every_s": 30,
@@ -1709,7 +1779,8 @@
         "level": [
          39,
          43
-        ]
+        ],
+        "model": 2389
        }
       ]
      },
@@ -1762,8 +1833,8 @@
       "name": "Druid Saoirse",
       "template": 60161797,
       "level": 55,
-      "model": 388,
-      "equipment": "72416435-a85d-4d1a-9887-a2ad716632c9",
+      "model": 343,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
       "health_mult": 10,
       "pos": [
        1407,
@@ -1808,7 +1879,19 @@
          52
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 44030,
+        "level": [
+         48,
+         52
+        ],
+        "name": "glimmer mote"
+       },
+       "say": "Glimmer motes come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Druid Saoirse. \"They came from over there - let's finish this.\"",
      "fail": "Druid Saoirse falls. The attackers are left to do as they please - for now.",
@@ -1992,8 +2075,8 @@
       ],
       "health_mult": 10,
       "template": 60161797,
-      "model": 388,
-      "equipment": "72416435-a85d-4d1a-9887-a2ad716632c9"
+      "model": 304,
+      "equipment": "Guardian"
      },
      "waves": {
       "every_s": 30,

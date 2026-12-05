@@ -202,8 +202,7 @@ namespace DOL.GS.Commands
                             {
                                 foreach (var pItem in client.Player.Inventory.AllItems)
                                 {
-                                    if (pItem.SlotPosition < (int)eInventorySlot.FirstBackpack ||
-                                        pItem.SlotPosition > (int)eInventorySlot.LastBackpack)
+                                    if (!Backpack.IsBackpack(pItem.SlotPosition))
                                         continue; 
                                     playerItems.Add(pItem);
                                 }

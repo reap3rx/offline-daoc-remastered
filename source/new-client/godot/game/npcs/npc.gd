@@ -952,6 +952,11 @@ func _process_view(delta: float, cam: Camera3D) -> void:
 			casting_spell = false
 	if anim == null or _action_left > 0.0:
 		return
+	if pose == "dead":                                # a body (set_pose): its death clip's last frame, held
+		if anim.assigned_animation != "death" and anim.has_animation("death"):
+			anim.play("death", 0.0)
+			anim.seek(anim.current_animation_length, true)
+		return
 	if casting_spell:                                 # the cast's loop, held until the spell lands (cast_end)
 		if anim.current_animation != _cast_clips[1] and anim.has_animation(_cast_clips[1]):
 			anim.play(_cast_clips[1], 0.1)
@@ -1011,6 +1016,62 @@ func _process_view(delta: float, cam: Camera3D) -> void:
 
 var _action_left := 0.0
 var sitting := false                          # sat at a campfire (the server's #SIT line): sit_idle while it stands still
+
+
+## How the server says it holds itself ("#POSE|oid|pose", StoryQuestManager.Sight - owner 2026-12-04, The Roane Wife
+## retold): "dead" - a body lying where it fell, still clickable (the roane on the shore you search); "mez" - spellbound,
+## the sleeping Z's rising over its head (Muirne while Maol holds her skin); "sit"; "" - itself again.
+var pose := ""
+var _zzz: Node3D
+
+
+func set_pose(p: String) -> void:
+	if p == pose:
+		return
+	var was := pose
+	pose = p
+	if was == "sit":
+		set_sitting(false)
+	if is_instance_valid(_zzz):
+		_zzz.queue_free()
+	_zzz = null
+	_shown_mode = -1
+	match p:
+		"dead":
+			if anim and anim.has_animation("death"):
+				anim.play("death", 0.0)
+				anim.seek(anim.current_animation_length, true)
+		"sit":
+			set_sitting(true)
+		"mez":
+			_zzz = _make_zzz()
+			add_child(_zzz)
+
+
+## Three Z's that drift up and fade over its head, one after another, for as long as it's spellbound.
+func _make_zzz() -> Node3D:
+	var root := Node3D.new()
+	root.name = "Zzz"
+	root.position = Vector3(0.12, maxf(1.0, height) + 0.2, 0.0)
+	for i in 3:
+		var l := Label3D.new()
+		l.text = "z" if i == 0 else "Z"
+		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		l.font_size = 36 + i * 12
+		l.pixel_size = 0.004
+		l.outline_size = 10
+		l.modulate = Color(0.86, 0.9, 1.0, 0.0)
+		l.outline_modulate = Color(0.12, 0.14, 0.3, 1.0)
+		root.add_child(l)
+		var lead := i * 0.7
+		var tw := l.create_tween().set_loops()
+		tw.tween_interval(lead)
+		tw.tween_callback(func(): l.position = Vector3.ZERO)
+		tw.tween_property(l, "modulate:a", 0.95, 0.35)
+		tw.parallel().tween_property(l, "position", Vector3(0.22, 0.5, 0.0), 1.8)
+		tw.tween_property(l, "modulate:a", 0.0, 0.4)
+		tw.tween_interval(2.1 - lead)
+	return root
 
 
 ## Sat down at (or got up from) a campfire: the figure's own sit down / stand up, then its seated idle while it rests.

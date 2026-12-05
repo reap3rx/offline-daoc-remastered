@@ -21,7 +21,7 @@
    "start": "s1",
    "giver": {
     "template": 60157478,
-    "model": 362,
+    "model": 537,
     "guild": "the Host of Lug",
     "name": "Captain Eogan",
     "level": 50,
@@ -37,7 +37,8 @@
     "busy": "Not yet. The Host is still forming up - rest, and gather.",
     "cooldown_s": 120,
     "thanks": "Hold here! The Host holds the Hollow Road - and the next thirty minutes are ours to use.",
-    "regret": "Fall back to the line! We'll go again."
+    "regret": "Fall back to the line! We'll go again.",
+    "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
    },
    "guards": [
     {
@@ -194,7 +195,7 @@
    "start": "s1",
    "giver": {
     "template": 60157478,
-    "model": 362,
+    "model": 540,
     "guild": "the Host of Lug",
     "name": "Captain Fedelm",
     "level": 50,
@@ -210,7 +211,8 @@
     "busy": "Not yet. The Host is still forming up - rest, and gather.",
     "cooldown_s": 120,
     "thanks": "Hold here! The Host holds the Ford of Sorrows - and the next thirty minutes are ours to use.",
-    "regret": "Fall back to the line! We'll go again."
+    "regret": "Fall back to the line! We'll go again.",
+    "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
    },
    "guards": [
     {
@@ -437,7 +439,7 @@
    "start": "s1",
    "giver": {
     "template": 60157478,
-    "model": 362,
+    "model": 306,
     "guild": "the Host of Lug",
     "name": "Captain Loegaire",
     "level": 50,
@@ -453,7 +455,8 @@
     "busy": "Not yet. The Host is still forming up - rest, and gather.",
     "cooldown_s": 120,
     "thanks": "Hold here! The Host holds the Hag-Wood - and the next thirty minutes are ours to use.",
-    "regret": "Fall back to the line! We'll go again."
+    "regret": "Fall back to the line! We'll go again.",
+    "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
    },
    "guards": [
     {
@@ -541,7 +544,7 @@
      "duration_s": 210,
      "protect": {
       "template": 60157478,
-      "model": 362,
+      "model": 956,
       "guild": "the Host of Lug",
       "name": "Druid Senach",
       "level": 50,
@@ -550,7 +553,8 @@
        705,
        124.6
       ],
-      "health_mult": 6
+      "health_mult": 6,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
      },
      "waves": {
       "every_s": 25,
@@ -602,7 +606,19 @@
         ],
         "guild": "the Unseelie Court"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60164285,
+        "level": [
+         48,
+         50
+        ],
+        "name": "mummy wretch"
+       },
+       "say": "Mummy wretches come swarming in - a whole rabble of them!"
+      }
      },
      "center": [
       965,
@@ -702,7 +718,7 @@
    "start": "s1",
    "giver": {
     "template": 60157478,
-    "model": 362,
+    "model": 541,
     "guild": "the Host of Lug",
     "name": "Captain Scathach Og",
     "level": 50,
@@ -718,7 +734,8 @@
     "busy": "Not yet. The Host is still forming up - rest, and gather.",
     "cooldown_s": 120,
     "thanks": "Hold here! The Host holds the Thorn Gate - and the next thirty minutes are ours to use.",
-    "regret": "Fall back to the line! We'll go again."
+    "regret": "Fall back to the line! We'll go again.",
+    "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
    },
    "guards": [
     {
@@ -971,7 +988,7 @@
      "duration_s": 600,
      "protect": {
       "template": 60157478,
-      "model": 362,
+      "model": 537,
       "guild": "the Host of Lug",
       "name": "Banner-Captain of the Hollow Road",
       "level": 50,
@@ -980,7 +997,8 @@
        1080,
        125.0
       ],
-      "health_mult": 14
+      "health_mult": 14,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "waves": {
       "every_s": 32,
@@ -1030,7 +1048,19 @@
         ],
         "guild": "the Unseelie Court"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60161227,
+        "level": [
+         48,
+         50
+        ],
+        "name": "court fool"
+       },
+       "say": "Court fools come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The Host holds - and it's still the King's ground.",
      "success": "The court breaks against the Host's line. The Hollow Road holds - and the clock starts again.",
@@ -1074,7 +1104,7 @@
      "duration_s": 600,
      "protect": {
       "template": 60157478,
-      "model": 362,
+      "model": 304,
       "guild": "the Host of Lug",
       "name": "Banner-Captain of the Ford",
       "level": 50,
@@ -1083,7 +1113,8 @@
        867,
        125.1
       ],
-      "health_mult": 14
+      "health_mult": 14,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "waves": {
       "every_s": 32,
@@ -1133,7 +1164,19 @@
         ],
         "guild": "the Unseelie Court"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160718,
+        "level": [
+         48,
+         50
+        ],
+        "name": "dorocha shade"
+       },
+       "say": "Dorocha shades come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The Host holds - and it's still the King's ground.",
      "success": "The court breaks against the Host's line. The Ford of Sorrows holds - and the clock starts again.",
@@ -1177,7 +1220,7 @@
      "duration_s": 600,
      "protect": {
       "template": 60157478,
-      "model": 362,
+      "model": 540,
       "guild": "the Host of Lug",
       "name": "Banner-Captain of the Hag-Wood",
       "level": 50,
@@ -1186,7 +1229,8 @@
        705,
        124.6
       ],
-      "health_mult": 14
+      "health_mult": 14,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "waves": {
       "every_s": 32,
@@ -1238,7 +1282,19 @@
         ],
         "guild": "the Unseelie Court"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60164285,
+        "level": [
+         48,
+         50
+        ],
+        "name": "mummy wretch"
+       },
+       "say": "Mummy wretches come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The Host holds - and it's still the King's ground.",
      "success": "The court breaks against the Host's line. The Hag-Wood holds - and the clock starts again.",
@@ -1282,7 +1338,7 @@
      "duration_s": 600,
      "protect": {
       "template": 60157478,
-      "model": 362,
+      "model": 306,
       "guild": "the Host of Lug",
       "name": "Banner-Captain of the Thorn Gate",
       "level": 50,
@@ -1291,7 +1347,8 @@
        640,
        130.5
       ],
-      "health_mult": 14
+      "health_mult": 14,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "waves": {
       "every_s": 32,
@@ -1354,7 +1411,20 @@
         ],
         "guild": "the Unseelie Court"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60158249,
+        "level": [
+         48,
+         50
+        ],
+        "model": 1885,
+        "name": "lesser bainshee"
+       },
+       "say": "Lesser bainshees come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The Host holds - and it's still the King's ground.",
      "success": "The court breaks against the Host's line. The Thorn Gate holds - and the clock starts again.",
@@ -1385,7 +1455,7 @@
    "start": "q1",
    "giver": {
     "template": 60157478,
-    "model": 362,
+    "model": 339,
     "guild": "the Host of Lug",
     "name": "Champion Lugaid",
     "level": 55,
@@ -1402,7 +1472,8 @@
     "busy": "Not yet. Gather.",
     "cooldown_s": 180,
     "thanks": "She's gone. The Queen is gone. The forest is the King's - for now.",
-    "regret": "Back! Back to the Thorn Gate! We'll come again."
+    "regret": "Back! Back to the Thorn Gate! We'll come again.",
+    "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
    },
    "guards": [
     {

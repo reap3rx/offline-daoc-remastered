@@ -6,21 +6,22 @@
       "zone": 8,
       "realm": 1,
       "name": "Dame Elowen Marsh",
-      "model": 38,
+      "model": 955,
       "level": 25,
       "pos": [
         970,
         878,
         44.9
       ],
-      "idle": "I'm old. Old women are allowed to sit and look at the road."
+      "idle": "I'm old. Old women are allowed to sit and look at the road.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "robin",
       "zone": 8,
       "realm": 1,
       "name": "Robin the Page",
-      "model": 9,
+      "model": 902,
       "level": 6,
       "pos": [
         1162,
@@ -40,21 +41,22 @@
       "zone": 8,
       "realm": 1,
       "name": "Scholar Ivo Penrose",
-      "model": 9,
+      "model": 34,
       "level": 18,
       "pos": [
         340,
         160,
         46.0
       ],
-      "idle": "The Lethantis Association does excellent work. Write that down. They read everything."
+      "idle": "The Lethantis Association does excellent work. Write that down. They read everything.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "esras",
       "zone": 8,
       "realm": 1,
       "name": "Esras the Hermit",
-      "model": 9,
+      "model": 960,
       "level": 20,
       "pos": [
         152,
@@ -65,14 +67,15 @@
         "heretic/s3",
         "heretic/s4",
         "heretic/s5"
-      ]
+      ],
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "cf_ifan",
       "zone": 8,
       "realm": 1,
       "name": "Station-Warden Ifan",
-      "model": 9,
+      "model": 471,
       "level": 26,
       "pos": [
         264,
@@ -80,7 +83,8 @@
         45.2
       ],
       "guild": "the Ulfwych Rangers",
-      "idle": "Campacorentin Station. Last warm fire before the wood swallows you."
+      "idle": "Campacorentin Station. Last warm fire before the wood swallows you.",
+      "equipment": "ScoutTrainer"
     },
     {
       "id": "cf_tewdwr",
@@ -95,14 +99,15 @@
         46.0
       ],
       "guild": "the Lethantis Association",
-      "idle": "The Association keeps every book in Albion worth keeping. And a few that aren't."
+      "idle": "The Association keeps every book in Albion worth keeping. And a few that aren't.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "cf_gwion",
       "zone": 8,
       "realm": 1,
       "name": "Ranger-Captain Gwion",
-      "model": 28,
+      "model": 489,
       "level": 38,
       "pos": [
         952,
@@ -110,14 +115,15 @@
         44.8
       ],
       "guild": "the Ulfwych Rangers",
-      "idle": "Caer Ulfwych holds the middle of the wood. The edges hold themselves, mostly."
+      "idle": "Caer Ulfwych holds the middle of the wood. The edges hold themselves, mostly.",
+      "equipment": "ScoutTrainer"
     },
     {
       "id": "cf_elaine",
       "zone": 8,
       "realm": 1,
       "name": "Thornwarden Elaine",
-      "model": 38,
+      "model": 477,
       "level": 40,
       "pos": [
         940,
@@ -125,21 +131,23 @@
         45.1
       ],
       "guild": "the Thornwardens",
-      "idle": "We keep the old man's sleep. It's harder than it sounds."
+      "idle": "We keep the old man's sleep. It's harder than it sounds.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "cf_alun",
       "zone": 8,
       "realm": 1,
       "name": "Forester Alun",
-      "model": 9,
+      "model": 33,
       "level": 30,
       "pos": [
         1525,
         412,
         41.4
       ],
-      "idle": "The trees have started moving at night. Not swaying. Moving."
+      "idle": "The trees have started moving at night. Not swaying. Moving.",
+      "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
     }
   ],
   "quests": [
@@ -233,7 +241,8 @@
                     "level": [
                       4,
                       5
-                    ]
+                    ],
+                    "model": 902
                   }
                 ]
               }
@@ -394,7 +403,8 @@
                 "template": 12498,
                 "name": "Esras the Hermit",
                 "level": 18,
-                "model": 9
+                "model": 960,
+                "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
               },
               "waves": {
                 "every_s": 20,
@@ -525,7 +535,8 @@
           "goal": "Drive off the poachers on the north road about 570 m south-east of Station-Warden Ifan",
           "target": "poacher",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The poachers drop their snares and run for the trees. The north road's clear."
         },
         {
           "type": "talk",
@@ -576,7 +587,8 @@
           "goal": "Chase down the sylvan goblin whelps about 360 m east of Station-Warden Ifan",
           "target": "sylvan goblin whelp",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The whelps scatter, squealing, back along the north road to their den."
         },
         {
           "type": "search",
@@ -586,7 +598,7 @@
             409,
             51.5
           ],
-          "goal": "Search the goblins' den",
+          "goal": "Search the whelps' den on the north road",
           "clue": {
             "name": "a den of stolen things",
             "model": 1347
@@ -630,7 +642,7 @@
       "title": "The Missing Page",
       "level": 9,
       "giver": "cf_tewdwr",
-      "offer": "The satchel was carrying a page of Merlin's prophecies - one of the oldest we have. The goblins will have taken it to their war camp; they think writing is magic.\n\nThey're not wrong. Will you [recover the page]?",
+      "offer": "The satchel was carrying a page of Merlin's prophecies - one of the oldest we have. The goblins will have taken it to their war camp, east of here off the north road; they think writing is magic.\n\nThey're not wrong. Will you [recover the page]?",
       "accept": "recover the page",
       "topics": {},
       "summary": "A page of Merlin's prophecies was taken by the sylvan goblins to their war camp.",
@@ -647,7 +659,8 @@
           "goal": "Fight through the sylvan goblin hunters about 800 m south-east of Archivist Tewdwr",
           "target": "sylvan goblin hunter",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The hunters break and run north-west, to their war camp."
         },
         {
           "type": "kill",
@@ -658,10 +671,11 @@
             44.2
           ],
           "radius": 50,
-          "goal": "Break the goblins' war camp",
+          "goal": "Break the goblins' war camp, back to the north-west",
           "target": "sylvan goblin warrior",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The warriors fall among the tents. The camp is yours to search."
         },
         {
           "type": "search",
@@ -733,7 +747,8 @@
           "goal": "Put out the will o' wisps about 710 m south of Station-Warden Ifan",
           "target": "will o' wisp",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The last light winks out over the bog. Far off in the swamp, someone laughs."
         },
         {
           "type": "talk",
@@ -784,7 +799,8 @@
           "goal": "Drive the wood ogre scourges off the road about 390 m west of Ranger-Captain Gwion",
           "target": "wood ogre scourge",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The scourges lumber off south, back toward the ogre wood."
         },
         {
           "type": "talk",
@@ -836,7 +852,8 @@
           "goal": "Silence the wood ogre seers about 360 m south-west of Ranger-Captain Gwion",
           "target": "wood ogre seer",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The seers' song breaks off. Their harnesses lie in the mud, old leather and older marks."
         },
         {
           "type": "search",
@@ -933,7 +950,8 @@
           "goal": "Break the wood ogre berserkers about 420 m west of Ranger-Captain Gwion",
           "target": "wood ogre berserker",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The berserkers fall. Behind them, something huge is getting up."
         },
         {
           "type": "encounter",
@@ -1038,7 +1056,8 @@
           "goal": "Kill the bloated spiders about 350 m east of Ranger-Captain Gwion",
           "target": "bloated spider",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The spiders curl up and die. Up the east road, the webs are thicker - and something big moves in them."
         },
         {
           "type": "kill",
@@ -1052,7 +1071,8 @@
           "goal": "Kill Ciraron the Webweaver",
           "target": "Ciraron Webweaver",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Ciraron falls out of her web. The east road is open."
         },
         {
           "type": "talk",
@@ -1086,7 +1106,7 @@
       "title": "The Druids Who Don't Rest",
       "level": 12,
       "giver": "cf_elaine",
-      "offer": "There's a barrow east of the Caer where the old druids lie - the ones who first kept the thorn. They've started walking.\n\nWhen the keepers walk, something's wrong with what they kept. Will you [go to the barrow]?",
+      "offer": "There's a barrow east of the Caer where the old druids lie - the ones who first kept the thorn, after [Nimue] sealed it. They've started walking.\n\nWhen the keepers walk, something's wrong with what they kept. Will you [go to the barrow]?",
       "accept": "go to the barrow",
       "topics": {
         "nimue": "The Lady of the Lake's maiden - some say the Lady herself. Merlin taught her everything. She used it to seal him in a thorn. Whether he asked her to, nobody knows."
@@ -1105,7 +1125,8 @@
           "goal": "Lay the undead druids to rest about 140 m north-east of Thornwarden Elaine",
           "target": "undead druid",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The druids lie down again in their barrow. One of the stones inside is carved."
         },
         {
           "type": "search",
@@ -1173,7 +1194,8 @@
           "goal": "Cut down the walking oak men about 210 m north-west of Forester Alun",
           "target": "oak man",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The oak men fall and lie still. Their tracks run south-west, where something bigger is walking."
         },
         {
           "type": "kill",
@@ -1240,7 +1262,8 @@
           "goal": "Catch the pixie thieves about 150 m north of Thornwarden Elaine",
           "target": "pixie scout",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The pixies scatter south, giggling, toward their Queen's glades."
         },
         {
           "type": "kill",
@@ -1309,7 +1332,8 @@
           "goal": "Confront the Green Witch about 460 m east of Ranger-Captain Gwion",
           "target": "Green Witch",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The Green Witch falls in her doorway. Inside, a letter lies on the table."
         },
         {
           "type": "search",
@@ -1359,7 +1383,7 @@
       "title": "Blood on the Roots",
       "level": 21,
       "giver": "cf_elaine",
-      "offer": "Sacrificers in the deep wood - druids turned to the Crimson, and filidh with them. They bleed things over the roots that run to the thorn. The roots drink it, and the thorn loosens.\n\nWill you [stop the bleeding]?",
+      "offer": "Sacrificers in the deep wood - druids turned to the Crimson, and filidh with them. They bleed things over the roots that run to the thorn. The roots drink it, and the thorn loosens.\n\nTake friends - they fight for the Crimson now. Will you [stop the bleeding]?",
       "accept": "stop the bleeding",
       "topics": {},
       "summary": "Crimson sacrificers in the deep wood feed blood to the roots of Merlin's thorn.",
@@ -1376,7 +1400,8 @@
           "goal": "Kill the druid sacrificers about 590 m south-east of Thornwarden Elaine",
           "target": "druid sacrificer",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The druid sacrificers fall. Their altar still runs red - and on the eastern ridge, the filidh are at it too."
         },
         {
           "type": "kill",
@@ -1390,7 +1415,8 @@
           "goal": "Kill the filidh sacrificers on the eastern ridge",
           "target": "filidh sacrificer",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The filidh fall on the ridge. Back at the glade, the altar is unguarded."
         },
         {
           "type": "search",
@@ -1434,7 +1460,8 @@
         }
       },
       "requires": "cf_pixie_queen",
-      "recap": "Crimson sacrificers were bleeding things over the roots that run to Merlin's thorn. You killed the druids and filidh at the altar; the roots will heal, but Morgana will try the front door next."
+      "recap": "Crimson sacrificers were bleeding things over the roots that run to Merlin's thorn. You killed the druids and filidh at the altar; the roots will heal, but Morgana will try the front door next.",
+      "group": true
     },
     {
       "id": "cf_druids_way",
@@ -1458,7 +1485,8 @@
           "goal": "Fight through the Druids of the Fogou about 670 m south-east of Thornwarden Elaine",
           "target": "druid",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The druids fall back to their archdruid by the Fogou."
         },
         {
           "type": "kill",
@@ -1573,7 +1601,8 @@
                 "template": 60167630,
                 "name": "Thornwarden Elaine",
                 "level": 24,
-                "model": 38
+                "model": 477,
+                "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
               },
               "waves": {
                 "every_s": 20,

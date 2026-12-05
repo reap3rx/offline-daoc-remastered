@@ -16,7 +16,7 @@
  "notes": "Zone brief 2026-11-23 (Zone Reviews, Shannon Estuary tab), owner's notes: Wild, blending to a deadly feel toward Lough Gur; about 750 monsters; Connla a starting zone; Sinann the purple at Connla's Well. Coordinates are zone-local units (metres x 40).",
  "keep": [],
  "tiers": {
-  "Kirwyn": "orange",
+  "Kirwyn": "yellow",
   "Srandamar": "orange",
   "Lethe": "orange",
   "Muir": "orange",
@@ -252,7 +252,8 @@
     80,
     500
    ],
-   "roam": 250
+   "roam": 250,
+   "model": 902
   },
   "moss sheerie": {
    "from": "moss sheerie",
@@ -461,7 +462,7 @@
   },
   "eriu waylayer": {
    "from": "eriu waylayer",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "eriu",
    "aggro": [
     80,
@@ -482,7 +483,8 @@
    "roam": 150,
    "guards": {
     "eriu henter": 2
-   }
+   },
+   "model": 336
   },
   "eriu well-caller": {
    "from": "eriu kedger",
@@ -509,7 +511,8 @@
    "guards": {
     "eriu huscarl": 1,
     "eriu henter": 2
-   }
+   },
+   "model": 339
   },
   "hazel sprite": {
    "from": "fury sprite",
@@ -536,7 +539,7 @@
   "greater water elemental": {
    "from": "greater water elemental",
    "name": "drowned-river elemental",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "well",
    "aggro": [
     85,
@@ -748,8 +751,8 @@
    "id": "toll_gang",
    "kind": "camp",
    "at": [
-    23600,
-    18800
+    27520,
+    25920
    ],
    "r": 480,
    "respawn": 300,
@@ -757,7 +760,8 @@
     "villainous youth": 4,
     "rowdy": 3,
     "toll-keeper": 1
-   }
+   },
+   "dress": "outlaws"
   },
   {
    "id": "toll_road",
@@ -771,7 +775,8 @@
    "spawn": {
     "villainous youth": 4,
     "rowdy": 2
-   }
+   },
+   "dress": "bandits"
   },
   {
    "id": "runaway_den",
@@ -785,7 +790,8 @@
    "spawn": {
     "villainous youth": 3,
     "rowdy": 3
-   }
+   },
+   "dress": "outlaws"
   },
   {
    "id": "bridge_road",
@@ -853,7 +859,8 @@
    "spawn": {
     "spraggon": 4,
     "feccan": 2
-   }
+   },
+   "dress": "pests"
   },
   {
    "id": "merrow_island",
@@ -1094,7 +1101,8 @@
    "spawn": {
     "spraggonix elder": 1,
     "spraggonix": 2
-   }
+   },
+   "dress": "pests"
   },
   {
    "id": "lugradan_crag",
@@ -1137,7 +1145,8 @@
    "spawn": {
     "eriu fiscere": 4,
     "eriu ambusher": 1
-   }
+   },
+   "dress": "trappers"
   },
   {
    "id": "well_glades",
@@ -1166,7 +1175,8 @@
    "respawn": 3600,
    "spawn": {
     "Sinann": 1
-   }
+   },
+   "dress": "stone_group"
   },
   {
    "id": "stones_west",
@@ -1180,7 +1190,8 @@
    "spawn": {
     "eriu well-caller": 2,
     "eriu kedger": 1
-   }
+   },
+   "dress": "stone_group"
   },
   {
    "id": "stones_east",
@@ -1194,7 +1205,8 @@
    "spawn": {
     "water elemental": 2,
     "hazel sprite": 2
-   }
+   },
+   "dress": "stone_group"
   },
   {
    "id": "stones_south",
@@ -1208,7 +1220,8 @@
    "spawn": {
     "greater water elemental": 1,
     "water elemental": 1
-   }
+   },
+   "dress": "stone_group"
   },
   {
    "id": "well_shallows",
@@ -1483,7 +1496,8 @@
     "eriu huscarl": 2,
     "eriu henter": 4,
     "eriu kedger": 2
-   }
+   },
+   "dress": "dergans"
   },
   {
    "id": "war_camp_gate",
@@ -1497,7 +1511,8 @@
    "spawn": {
     "eriu henter": 3,
     "eriu waylayer": 1
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "totem_ring",
@@ -1510,7 +1525,8 @@
    "respawn": 300,
    "spawn": {
     "eriu kedger": 3
-   }
+   },
+   "dress": "totem_stones"
   },
   {
    "id": "kedger_huts",
@@ -1524,7 +1540,8 @@
    "spawn": {
     "eriu kedger": 2,
     "eriu henter": 2
-   }
+   },
+   "dress": "trappers"
   },
   {
    "id": "danderpaw_den",
@@ -1537,7 +1554,8 @@
    "respawn": 360,
    "spawn": {
     "eriu waylayer": 2
-   }
+   },
+   "dress": "trappers"
   },
   {
    "id": "nasco_post",
@@ -1550,7 +1568,8 @@
    "respawn": 300,
    "spawn": {
     "eriu henter": 3
-   }
+   },
+   "dress": "trappers"
   },
   {
    "id": "solas_watch",
@@ -1564,7 +1583,8 @@
    "spawn": {
     "eriu ambusher": 2,
     "eriu henter": 1
-   }
+   },
+   "dress": "lookouts"
   },
   {
    "id": "warlord_hall",
@@ -1577,7 +1597,8 @@
    "respawn": 900,
    "spawn": {
     "eriu warlord": 1
-   }
+   },
+   "dress": "trappers"
   },
   {
    "id": "waylay_road",
@@ -1591,7 +1612,8 @@
    "spawn": {
     "eriu waylayer": 2,
     "eriu ambusher": 1
-   }
+   },
+   "dress": "trappers"
   },
   {
    "id": "eriu_hunt",
@@ -1683,6 +1705,61 @@
    "names": [
     "wind ghoul"
    ]
+  },
+  {
+   "id": "morning_star",
+   "kind": "scene",
+   "note": "Salt in the River / The False Light: the wreck of the Morning Star on the northern sands",
+   "at": [
+    7600,
+    22920
+   ],
+   "r": 300,
+   "dress": "wreckage"
+  },
+  {
+   "id": "eriu_hunting_camp",
+   "kind": "scene",
+   "note": "The Eriu Hostage: the eriu hunting camp where Orla was kept, clear of the ant hill",
+   "at": [
+    42000,
+    44000
+   ],
+   "r": 420,
+   "dress": "trappers"
+  },
+  {
+   "id": "salmon_stone",
+   "kind": "scene",
+   "note": "Storm the War-Camp: the salmon totem-stone",
+   "at": [
+    50000,
+    47000
+   ],
+   "r": 200,
+   "dress": "totem_stones"
+  },
+  {
+   "id": "otter_stone",
+   "kind": "scene",
+   "note": "Storm the War-Camp: the otter totem-stone",
+   "at": [
+    53000,
+    47200
+   ],
+   "r": 200,
+   "dress": "totem_stones"
+  },
+  {
+   "id": "drowned_woman_stone",
+   "kind": "scene",
+   "note": "Storm the War-Camp: the drowned woman",
+   "at": [
+    52200,
+    43400
+   ],
+   "r": 200,
+   "dress": "totem_stones"
   }
  ]
 }

@@ -378,7 +378,19 @@
          36
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60164268,
+        "level": [
+         36,
+         36
+        ],
+        "name": "mud crab hatchling"
+       },
+       "say": "Mud crab hatchlings come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Kjell the Bog-Warden. \"They came from over there - let's finish this.\"",
      "fail": "Kjell the Bog-Warden falls. The attackers are left to do as they please - for now.",
@@ -715,7 +727,20 @@
          35
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 60166239,
+        "name": "small black orm",
+        "level": [
+         35,
+         35
+        ]
+       },
+       "say": "The water churns - the Great Orm's young come slithering out!"
+      }
      },
      "success": "The Great Black Orm falls. The way is safe again.",
      "fail": "The Great Black Orm slips away - for now.",
@@ -984,7 +1009,7 @@
        232,
        42.4
       ],
-      "health_mult": 3.5,
+      "health_mult": 3.0,
       "guild": "Herald of the Winter"
      },
      "adds": {
@@ -1372,7 +1397,19 @@
         ],
         "guild": "the Hagbui"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60161916,
+        "level": [
+         40,
+         42
+        ],
+        "name": "hagbui thrall"
+       },
+       "say": "Hagbui thralls come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first rush breaks - and the ground shakes. A jotun in black rune-chains walks out of the bog.",
      "fail": "Rune-Woman Asdis falls at the door.",

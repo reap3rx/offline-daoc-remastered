@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using DOL.Database;
 using DOL.GS.PacketHandler;
 
@@ -69,7 +70,7 @@ namespace DOL.GS
             if (!int.TryParse(slotArg.TrimEnd('+'), out int slotNo))     // (from the list: "<slot>+")
                 return SellMenu(p, bot);
             DbInventoryItem item = p.Inventory.GetItem((eInventorySlot) slotNo);
-            if (item == null || slotNo < (int) eInventorySlot.FirstBackpack || slotNo > (int) eInventorySlot.LastBackpack)
+            if (item == null || !Backpack.IsSlot(p, slotNo))
                 return "That isn't in your bags.";
             long pays = CompanionPays(item);
             if (pays <= 0)
@@ -94,22 +95,27 @@ namespace DOL.GS
 
         static readonly System.Collections.Concurrent.ConcurrentDictionary<GamePlayer, long> _saleSaid = new();
 
+        public const string SellPrefix = "#CSELL|";
+
+        /// <summary>What in your bags they'd take, for the new client's selling window (owner 2026-12-04: "come up as kind
+        /// of like a merchant window or version of your backpack where you can scroll through the items like your
+        /// backpack, and sell them the same way"): "#CSELL|{name, fee, items:[{slot, pays}]}" - sent again after each
+        /// sale from it, so the window stays current.</summary>
         static string SellMenu(GamePlayer p, GameBot bot)
         {
-            var entries = new List<(string, string)>();
-            for (int s = (int) eInventorySlot.FirstBackpack; s <= (int) eInventorySlot.LastBackpack && entries.Count < 40; s++)
+            var sb = new StringBuilder();
+            sb.Append("{\"name\":\"").Append(bot.Name.Replace("\"", "").Replace("\\", "")).Append("\",\"fee\":").Append(SellFeePercent).Append(",\"items\":[");
+            int n = 0;
+            foreach (eInventorySlot s in Backpack.Slots(p))
             {
-                DbInventoryItem item = p.Inventory.GetItem((eInventorySlot) s);
-                long pays = CompanionPays(item);
+                long pays = CompanionPays(p.Inventory.GetItem(s));
                 if (pays <= 0)
                     continue;
-                string count = item.Count > 1 ? $" x{item.Count}" : "";
-                entries.Add(($"{item.Name}{count}: {Money.GetShortString(pays)}", $"/companion sell {s}+"));
+                sb.Append(n++ == 0 ? "" : ",").Append("{\"slot\":").Append((int) s).Append(",\"pays\":").Append(pays).Append('}');
             }
-            if (entries.Count == 0)
-                return $"{bot.Name} looks through your bags: nothing worth selling.";
-            Menu(p, $"Sell to {bot.Name} ({SellFeePercent}% fee)", entries);
-            return null;
+            sb.Append("]}");
+            NewClient.Send(p, SellPrefix + sb);
+            return n == 0 ? $"{bot.Name} looks through your bags: nothing worth selling." : null;
         }
     }
 }

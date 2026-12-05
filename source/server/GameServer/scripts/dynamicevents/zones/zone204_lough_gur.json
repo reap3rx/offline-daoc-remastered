@@ -127,9 +127,9 @@
      "objective": "Drive the gurite raiders off the road",
      "announce": "The gurites hold the south road at the old road post, and they are stopping everyone. Drive them out.",
      "center": [
-      440,
+      456,
       940,
-      121.2
+      119.3
      ],
      "radius": 70,
      "count": 10,
@@ -180,9 +180,9 @@
      "objective": "Keep Sentinel Brogan alive while he raises the road post again",
      "announce": "Sentinel Brogan of Ceannai has come out to raise the road post again. The gurites are coming back for it!",
      "center": [
-      440,
+      456,
       940,
-      121.2
+      119.3
      ],
      "radius": 70,
      "duration_s": 120,
@@ -196,7 +196,7 @@
       ],
       "health_mult": 10,
       "template": 60165769,
-      "model": 328,
+      "model": 321,
       "guild": "the Sentinels of Ceannai",
       "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762"
      },
@@ -288,8 +288,8 @@
       "name": "Eithne the Miller",
       "template": 60161797,
       "level": 32,
-      "model": 388,
-      "equipment": "72416435-a85d-4d1a-9887-a2ad716632c9",
+      "model": 365,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca",
       "health_mult": 10,
       "pos": [
        700,
@@ -334,7 +334,19 @@
          32
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60161603,
+        "level": [
+         28,
+         31
+        ],
+        "name": "luch kit"
+       },
+       "say": "Luch kits come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Eithne the Miller. \"They came from over there - let's finish this.\"",
      "fail": "Eithne the Miller falls. The attackers are left to do as they please - for now.",
@@ -424,7 +436,20 @@
          31
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 60161603,
+        "name": "lesser luch",
+        "level": [
+         28,
+         31
+        ]
+       },
+       "say": "The ground heaves - Luchtigern's Get calls up the rats!"
+      }
      },
      "success": "Luchtigern's Get falls. Somewhere in the fields, something squeals with rage.",
      "fail": "The Great Luch slips away - for now.",
@@ -518,8 +543,8 @@
       ],
       "health_mult": 10,
       "template": 60161797,
-      "model": 388,
-      "equipment": "72416435-a85d-4d1a-9887-a2ad716632c9"
+      "model": 365,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
      },
      "waves": {
       "every_s": 30,
@@ -763,7 +788,9 @@
        540,
        111.6
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 306,
+      "equipment": "Guardian"
      },
      "waves": {
       "every_s": 30,
@@ -854,8 +881,8 @@
       "name": "Ferryman Colm",
       "template": 60161797,
       "level": 34,
-      "model": 388,
-      "equipment": "72416435-a85d-4d1a-9887-a2ad716632c9",
+      "model": 962,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
       "health_mult": 10,
       "pos": [
        1140,
@@ -900,7 +927,19 @@
          34
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60161866,
+        "level": [
+         30,
+         31
+        ],
+        "name": "gurite recruit"
+       },
+       "say": "Gurite recruits come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Ferryman Colm. \"They came from over there - let's finish this.\"",
      "fail": "Ferryman Colm falls. The attackers are left to do as they please - for now.",
@@ -1451,7 +1490,8 @@
         35,
         37
        ],
-       "guild": "the Earl's Host"
+       "guild": "the Earl's Host",
+       "model": 2495
       },
       {
        "template": 60158464,
@@ -1469,7 +1509,8 @@
         36,
         38
        ],
-       "guild": "the Earl's Host"
+       "guild": "the Earl's Host",
+       "model": 652
       }
      ],
      "success": "Gearoid Iarla reels in the saddle and turns his horse to the water. 'Not yet,' he says, to no one. 'The shoes are not yet worn.' The lake closes over him, and his host after him.",
@@ -1517,7 +1558,8 @@
         35,
         37
        ],
-       "guild": "the Earl's Host"
+       "guild": "the Earl's Host",
+       "model": 2495
       },
       {
        "template": 60158464,
@@ -1535,7 +1577,8 @@
         36,
         38
        ],
-       "guild": "the Earl's Host"
+       "guild": "the Earl's Host",
+       "model": 652
       }
      ],
      "boss": {
@@ -1548,7 +1591,8 @@
        106.6
       ],
       "health_mult": 2.5,
-      "guild": "the Earl's Host"
+      "guild": "the Earl's Host",
+      "model": 652
      },
      "success": "The host breaks and goes back under the water.",
      "fail": "",
@@ -1672,7 +1716,8 @@
       "level": 38,
       "size": 62,
       "health_mult": 2.0,
-      "guild": "the Sorrowing Wood"
+      "guild": "the Sorrowing Wood",
+      "model": 1853
      },
      "adds": {
       "every_s": 40,
@@ -1790,7 +1835,19 @@
          36
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60159815,
+        "level": [
+         33,
+         35
+        ],
+        "name": "deamhan pup"
+       },
+       "say": "Deamhan pups come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"They went back into the dark. Thank you. I'll let the fire burn down now.\"",
      "success": "The deamhan pull back - all but one, bigger than the rest, that comes up the road on its own.",
@@ -1890,7 +1947,7 @@
      "duration_s": 180,
      "protect": {
       "template": 60163820,
-      "model": 342,
+      "model": 343,
       "guild": "Aine's Circle",
       "name": "Druid Siofra",
       "level": 36,
@@ -1899,7 +1956,8 @@
        1118,
        121.5
       ],
-      "health_mult": 8
+      "health_mult": 8,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
      },
      "waves": {
       "every_s": 22,
@@ -1940,7 +1998,19 @@
         ],
         "guild": "the Order of the Azure"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60158171,
+        "level": [
+         34,
+         36
+        ],
+        "name": "azure novice"
+       },
+       "say": "Azure novices come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"They're out. All of them. Touched, not lost - there's a difference, and the Azure never learned it.\"",
      "success": "The touched folk are safe in the trees. The crusaders' captain comes on alone, with a torch.",
@@ -1971,7 +2041,8 @@
       "level": 38,
       "size": 60,
       "health_mult": 2.0,
-      "guild": "of the Order of the Azure"
+      "guild": "of the Order of the Azure",
+      "model": 290
      },
      "adds": {
       "every_s": 40,

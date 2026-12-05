@@ -61,7 +61,8 @@
        "level": [
         3,
         3
-       ]
+       ],
+       "model": 902
       }
      ],
      "success": "You have cleared the wreck. Captain Hrafn of the Drowned comes out to fight.",
@@ -89,14 +90,14 @@
      "boss": {
       "template": 60166181,
       "name": "Captain Hrafn of the Drowned",
-      "level": 7,
+      "level": 6,
       "size": 67,
       "pos": [
        1057,
        584,
        118.9
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -165,7 +166,8 @@
        "level": [
         3,
         3
-       ]
+       ],
+       "model": 902
       }
      ],
      "boss": {
@@ -255,7 +257,8 @@
         "level": [
          3,
          3
-        ]
+        ],
+        "model": 902
        }
       ]
      },
@@ -361,7 +364,19 @@
          3
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60162170,
+        "level": [
+         3,
+         3
+        ],
+        "name": "hobgoblin brat"
+       },
+       "say": "Hobgoblin brats come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Asa the Net-Mender. \"They came from over there - let's finish this.\"",
      "fail": "Asa the Net-Mender falls. The attackers are left to do as they please - for now.",
@@ -379,9 +394,9 @@
      "objective": "Clear the net-drying racks",
      "announce": "They came from the net-drying racks. Follow them back and clear it out.",
      "center": [
-      842,
-      1159,
-      114.6
+      1000,
+      1180,
+      113.8
      ],
      "radius": 60,
      "time_s": 1200,
@@ -429,23 +444,23 @@
      "objective": "Defeat Snaggletooth",
      "announce": "Snaggletooth stands at the net-drying racks. Bring friends.",
      "center": [
-      842,
-      1159,
-      114.6
+      1000,
+      1180,
+      113.8
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 60162172,
       "name": "Snaggletooth",
-      "level": 10,
+      "level": 9,
       "size": 70,
       "pos": [
-       842,
-       1159,
-       114.6
+       1000,
+       1180,
+       113.8
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -803,14 +818,14 @@
      "boss": {
       "template": 60167946,
       "name": "Wildling Chieftain Skarn",
-      "level": 17,
+      "level": 16,
       "size": 83,
       "pos": [
        360,
        581,
        118.9
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -1065,14 +1080,14 @@
      "boss": {
       "template": 60164933,
       "name": "Kvist the Imp-King",
-      "level": 8,
+      "level": 7,
       "size": 44,
       "pos": [
        731,
        953,
        119.5
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -1086,7 +1101,20 @@
          5
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 60168012,
+        "name": "wood imp",
+        "level": [
+         5,
+         5
+        ]
+       },
+       "say": "The Imp-King whistles - imps pour out of every pine!"
+      }
      },
      "success": "Kvist the Imp-King falls. The way is safe again.",
      "fail": "Kvist the Imp-King slips away - for now.",
@@ -1380,7 +1408,7 @@
        1180,
        113.3
       ],
-      "health_mult": 4,
+      "health_mult": 2.2,
       "guild": "of the Scale-Traders"
      },
      "adds": {
@@ -1457,9 +1485,9 @@
      "objective": "Keep Skald Ingvild alive while she sings the drowned to rest",
      "announce": "The wreck's bell is ringing and the drowned are coming ashore! Skald Ingvild of Fort Atla is on the beach singing them to rest - keep her alive!",
      "center": [
-      1040,
-      440,
-      111.4
+      990,
+      400,
+      115.0
      ],
      "radius": 70,
      "duration_s": 180,
@@ -1470,9 +1498,9 @@
       "name": "Skald Ingvild",
       "level": 17,
       "pos": [
-       1040,
-       440,
-       111.4
+       990,
+       400,
+       115.0
       ],
       "health_mult": 8
      },
@@ -1481,18 +1509,18 @@
       "count": 3,
       "from": [
        [
-        1080,
-        470,
-        111.8
-       ],
-       [
-        1000,
-        420,
-        114.8
-       ],
-       [
-        1060,
+        1030,
         400,
+        112.0
+       ],
+       [
+        1025,
+        420,
+        112.3
+       ],
+       [
+        1010,
+        435,
         111.7
        ]
       ],
@@ -1504,7 +1532,8 @@
          14,
          16
         ],
-        "guild": "of the wreck"
+        "guild": "of the wreck",
+        "model": 902
        },
        {
         "template": 60166175,
@@ -1515,7 +1544,19 @@
         ],
         "guild": "of the wreck"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160165,
+        "level": [
+         14,
+         16
+        ],
+        "name": "lost soul"
+       },
+       "say": "Lost souls come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Every drowned man deserves a verse. Even the ones who row for dragons.\"",
      "success": "The drowned lie down in the surf one by one - all but the last, who walks up out of the sea with the ship's wheel still in his hands.",
@@ -1535,9 +1576,9 @@
      "objective": "Defeat the Drowned Steersman",
      "announce": "The Drowned Steersman, weed in his ribs, a red scale nailed to his wheel: 'We carried her scale. We were promised the shore.'",
      "center": [
-      1040,
-      440,
-      111.4
+      990,
+      400,
+      115.0
      ],
      "radius": 80,
      "time_s": 1200,
@@ -1547,11 +1588,11 @@
       "level": 19,
       "size": 65,
       "pos": [
-       1040,
-       440,
-       111.4
+       990,
+       400,
+       115.0
       ],
-      "health_mult": 3,
+      "health_mult": 2.2,
       "guild": "of the wreck"
      },
      "adds": {
@@ -1565,7 +1606,8 @@
          14,
          16
         ],
-        "guild": "of the wreck"
+        "guild": "of the wreck",
+        "model": 902
        }
       ]
      },

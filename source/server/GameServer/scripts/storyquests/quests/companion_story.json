@@ -17,8 +17,8 @@
      "type": "reach",
      "zone": 8,
      "at": [
-      477,
-      359,
+      470,
+      330,
       45.4
      ],
      "radius": 25,
@@ -30,8 +30,8 @@
      "type": "encounter",
      "zone": 8,
      "at": [
-      477,
-      359,
+      470,
+      330,
       45.4
      ],
      "wake_m": 30,
@@ -42,8 +42,8 @@
        "type": "boss",
        "name": "Grey Hand Cutthroat-Chief",
        "center": [
-        477,
-        359,
+        470,
+        330,
         45.4
        ],
        "radius": 35,
@@ -83,8 +83,8 @@
      "type": "companion",
      "zone": 8,
      "at": [
-      477,
-      359,
+      470,
+      330,
       45.4
      ],
      "goal": "Talk with your companion",
@@ -224,22 +224,22 @@
      "type": "reach",
      "zone": 6,
      "at": [
-      870,
-      774,
-      138.8
+      830,
+      770,
+      143.5
      ],
      "radius": 25,
      "goal": "Find the prison of the Grey Hand in Cornwall",
-     "text": "An empty cage. Scratched into its bars, in Master Aldous Crane's hand: 'Not the relic. Me. They want what I know.'"
+     "text": "An empty cage. Scratched into its bars, in Master Aldous Crane's hand: 'Not the relic. Me. They want what I know.' Behind you, keys jangle: the gaoler, Crake, coming back."
     },
     {
      "id": "fight",
      "type": "encounter",
      "zone": 6,
      "at": [
-      870,
-      774,
-      138.8
+      830,
+      770,
+      143.5
      ],
      "wake_m": 30,
      "goal": "Defeat Gaoler Crake",
@@ -249,9 +249,9 @@
        "type": "boss",
        "name": "Gaoler Crake",
        "center": [
-        870,
-        774,
-        138.8
+        830,
+        770,
+        143.5
        ],
        "radius": 35,
        "time_s": 900,
@@ -290,9 +290,9 @@
      "type": "companion",
      "zone": 6,
      "at": [
-      870,
-      774,
-      138.8
+      830,
+      770,
+      143.5
      ],
      "goal": "Talk with your companion",
      "say": "Moved. Again. And Garrick Thorne... Master Aldous Crane's own student, before me. I'm sorry, {name} - I'm angry, and none of it's at you. Thank you for staying. [Always]",
@@ -430,9 +430,9 @@
      "type": "reach",
      "zone": 4,
      "at": [
-      954,
-      392,
-      22.8
+      1040,
+      460,
+      5.1
      ],
      "radius": 25,
      "goal": "Find Master Aldous Crane in Dartmoor",
@@ -443,9 +443,9 @@
      "type": "encounter",
      "zone": 4,
      "at": [
-      954,
-      392,
-      22.8
+      1040,
+      460,
+      5.1
      ],
      "wake_m": 30,
      "goal": "Defeat the Grey Master",
@@ -455,9 +455,9 @@
        "type": "boss",
        "name": "the Grey Master",
        "center": [
-        954,
-        392,
-        22.8
+        1040,
+        460,
+        5.1
        ],
        "radius": 35,
        "time_s": 900,
@@ -496,9 +496,9 @@
      "type": "companion",
      "zone": 4,
      "at": [
-      954,
-      392,
-      22.8
+      1040,
+      460,
+      5.1
      ],
      "goal": "Talk with your companion",
      "say": "Master Aldous Crane says I've nothing left to learn from him. That the rest I learned from you. I don't know about that. But I know I'm not going anywhere, {name}. Not without you. [Nor I without you]",
@@ -739,22 +739,22 @@
      "type": "reach",
      "zone": 106,
      "at": [
-      999,
-      750,
-      88.6
+      1300,
+      920,
+      132.0
      ],
      "radius": 25,
      "goal": "Find the prison of the Unsworn in Skona Ravine",
-     "text": "An empty cage. Scratched into its bars, in Astrid Stonebrow's hand: 'Not the relic. Me. They want what I know.'"
+     "text": "An empty cage. Scratched into its bars, in Astrid Stonebrow's hand: 'Not the relic. Me. They want what I know.' Keys rattle behind you: Jailer Skeggi is back from his rounds."
     },
     {
      "id": "fight",
      "type": "encounter",
      "zone": 106,
      "at": [
-      999,
-      750,
-      88.6
+      1300,
+      920,
+      132.0
      ],
      "wake_m": 30,
      "goal": "Defeat Jailer Skeggi",
@@ -764,9 +764,9 @@
        "type": "boss",
        "name": "Jailer Skeggi",
        "center": [
-        999,
-        750,
-        88.6
+        1300,
+        920,
+        132.0
        ],
        "radius": 35,
        "time_s": 900,
@@ -805,9 +805,9 @@
      "type": "companion",
      "zone": 106,
      "at": [
-      999,
-      750,
-      88.6
+      1300,
+      920,
+      132.0
      ],
      "goal": "Talk with your companion",
      "say": "Moved. Again. And Kol Oathless... Astrid Stonebrow's own student, before me. I'm sorry, {name} - I'm angry, and none of it's at you. Thank you for staying. [Always]",

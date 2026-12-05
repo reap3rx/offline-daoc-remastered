@@ -670,6 +670,11 @@ func _on_world_inner(kind: String, d: Dictionary) -> void:
 			weapon_stats = d
 			PlayerData.changed.emit()
 		"quest":                                          # your journal (QuestEntry): a line set or removed
+			# (index 0 is the server's task line - PacketLib173.SendTaskInfo: "You have no current personal task." and
+			# any missions. Owner 2026-12-04: "If there is no personal task, it doesn't need to be on the tracker (or
+			# quest journal)" - the line goes, and with nothing else in it so does the entry)
+			if int(d.index) == 0:
+				d.name = String(d.name).replace("You have no current personal task.", "").strip_edges()
 			if String(d.name) == "":
 				quests.erase(int(d.index))
 			else:
@@ -1217,19 +1222,40 @@ var bot_names := {}                      # a bot marker's id -> the bot's name (
 
 ## The name of the realm bot whose map dot is at p (bot_dots' metres), or "".
 func bot_name_at(p: Vector3) -> String:
-	for id in map_markers:
-		if int(id) < QUEST_MARKERS and _marker_here(map_markers[id]).is_equal_approx(p):
-			return String(bot_names.get(int(id), ""))
+	for d in bot_dots_named():
+		if (d[0] as Vector3).is_equal_approx(p):
+			return String(d[1])
 	return ""
 
 
 func bot_dots() -> PackedVector3Array:
 	var out := PackedVector3Array()
+	for d in bot_dots_named():
+		out.append(d[0])
+	return out
+
+
+## The realm bots' dots in the zone you are in, each with its name: [[metres, name], ...] in one pass over the markers
+## (owner 2026-12-03: the pad's pointer over the map dropped the game to 6 fps - the map's hover asked each dot's name
+## one by one, and each question went through every marker and every zone).
+func bot_dots_named() -> Array:
+	var out := []
+	var zid := current_zone_id()
+	var z := zone_info(zid)
+	if z.is_empty():
+		return out
+	var region := int(z.get("region", -1))
+	var x0 := float(z.get("x", 0)) * 8192.0
+	var y0 := float(z.get("y", 0)) * 8192.0
+	var x1 := x0 + float(z.get("w", 0)) * 8192.0
+	var y1 := y0 + float(z.get("h", 0)) * 8192.0
 	for id in map_markers:
-		if int(id) < QUEST_MARKERS:
-			var p := _marker_here(map_markers[id])
-			if p != Vector3.INF:
-				out.append(p)
+		if int(id) >= QUEST_MARKERS:
+			continue
+		var v: Vector4 = map_markers[id]
+		if int(v.x) != region or v.y < x0 or v.y >= x1 or v.z < y0 or v.z >= y1:
+			continue
+		out.append([Vector3((v.y - x0) * 0.025, v.w * 0.025, (v.z - y0) * 0.025), String(bot_names.get(int(id), ""))])
 	return out
 
 
@@ -1494,10 +1520,18 @@ func use_entry(id: String, player: Node3D, zone_id: int, target_in_view: bool) -
 		pass                                             # (action combat: the friendly at the crosshair, else you)
 	elif parts.size() >= 4 and parts[1] == "spell" and _heal_target(int(parts[2]), int(parts[3]), player):
 		pass                                             # (a heal: on whoever needs it most - no facing needed)
-	elif ac != null and ac.has_method("before_use"):
-		ac.before_use()                                  # (action combat: the reticle's target, faced)
-	elif player.has_method("face_lock"):
-		player.face_lock()                               # (locked on: turn to the target before the server checks)
+	else:
+		# You turn to your target only for a spell cast at an enemy (owner 2026-12-04: "When using abilities like
+		# stealth when you have a target, it auto faces your target. Auto facing the target should only apply to
+		# casting offensive spells, not every ability"): not for an ability, an item, or a spell on yourself or a friend.
+		var faces := false
+		if parts.size() >= 4 and parts[1] == "spell":
+			var sp := _spell_of(int(parts[2]), int(parts[3]))
+			faces = sp.is_empty() or String(sp.get("target", "")) in ["Enemy", "Cone"]
+		if ac != null and ac.has_method("before_use"):
+			ac.before_use(faces)                         # (action combat: the reticle's target - faced for such a spell)
+		elif faces and player.has_method("face_lock"):
+			player.face_lock()                           # (locked on: turn to the target before the server checks)
 	var r := to_region(zone_id, player.global_position)
 	var heading := heading_of(fposmod(-rad_to_deg(player.facing()), 360.0))
 	var speed := Vector2(player.velocity.x, player.velocity.z).length() / 0.025
@@ -2204,6 +2238,18 @@ func style_line(f: PackedStringArray) -> void:
 						if x.size() >= 4:
 							looks.append([String(x[0]), int(x[1]), int(x[2]), String(x[3])])
 				_style_in.get_or_add("slots", {})[int(f[2])] = {"current": String(f[3]), "looks": looks}
+		"glow":
+			# a weapon slot's glows (CharacterStyle.cs): the one worn ("0" its own), whether it can glow (a proc weapon),
+			# and each unlocked for its family: [id, effect, name]
+			if f.size() >= 5:
+				var gl: Array = []
+				if f.size() > 5 and String(f[5]) != "":
+					for e in String(f[5]).split(";", false):
+						var x := e.split("~")
+						if x.size() >= 3:
+							gl.append([String(x[0]), int(x[1]), String(x[2])])
+				var sd: Dictionary = _style_in.get_or_add("slots", {}).get_or_add(int(f[2]), {})
+				sd["glow"] = {"current": String(f[3]), "can": f[4] == "1", "glows": gl}
 		"dyes":
 			# every swatch: [colour, name, tier (0 Common .. 3 Legendary), charges (-1 for good, 0 none left, -2 never had)]
 			var dyes: Array = []

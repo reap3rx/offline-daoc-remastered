@@ -330,7 +330,19 @@
          46
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12999,
+        "level": [
+         45,
+         47
+        ],
+        "name": "whelp of Annwn"
+       },
+       "say": "Whelps of Annwn come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Elen of the Lake. \"They came from over there - let's finish this.\"",
      "fail": "Elen of the Lake falls. The attackers are left to do as they please - for now.",
@@ -903,7 +915,20 @@
          46
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 13018,
+        "name": "adder hatchling",
+        "level": [
+         46,
+         46
+        ]
+       },
+       "say": "The shallows writhe with adder hatchlings!"
+      }
      },
      "success": "The Lake Wyrm falls. The way is safe again.",
      "fail": "The Lake Wyrm slips away - for now.",
@@ -1125,10 +1150,22 @@
          47,
          49
         ],
-        "model": 485,
+        "model": 902,
         "guild": "Mordred's host"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12999,
+        "level": [
+         45,
+         47
+        ],
+        "name": "whelp of Annwn"
+       },
+       "say": "Whelps of Annwn come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Listen - the water's moving. The Gate can't open on moving water.\"",
      "success": "The lake ripples, then rolls - and something that came halfway through the Gate is caught on the shore.",
@@ -1158,7 +1195,7 @@
       "template": 12016,
       "name": "the Shade of Camlann",
       "level": 51,
-      "model": 485,
+      "model": 902,
       "size": 70,
       "pos": [
        700,
@@ -1179,7 +1216,7 @@
          47,
          49
         ],
-        "model": 485,
+        "model": 902,
         "guild": "Mordred's host"
        },
        {
@@ -1334,7 +1371,8 @@
       "level": 50,
       "size": 62,
       "health_mult": 4,
-      "guild": "of the Crimson"
+      "guild": "of the Crimson",
+      "model": 480
      },
      "adds": {
       "every_s": 40,
@@ -1629,7 +1667,7 @@
    "start": "s1",
    "giver": {
     "template": 60167630,
-    "model": 28,
+    "model": 260,
     "equipment": "38762ab0-5f99-47cd-85b0-0bfaa37d71f9",
     "guild": "the Knights of the Lake",
     "name": "Dame Lionors",
@@ -1752,9 +1790,9 @@
         160.8
        ],
        [
-        320,
-        850,
-        78.6
+        282,
+        859,
+        112.6
        ],
        [
         260,
@@ -1790,7 +1828,19 @@
         ],
         "guild": "out of Annwn"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12999,
+        "level": [
+         45,
+         47
+        ],
+        "name": "whelp of Annwn"
+       },
+       "say": "Whelps of Annwn come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"It's up. Let her see it from her Gate.\"",
      "success": "They break - and whoever leads them comes out.",
@@ -2186,7 +2236,19 @@
         ],
         "guild": "the Crimson"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12075,
+        "level": [
+         45,
+         47
+        ],
+        "name": "crimson novice"
+       },
+       "say": "Crimson novices come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "Morgana's host breaks against the line. The Afanc's Shore holds - and the clock starts again.",
@@ -2291,7 +2353,19 @@
         "size": 50,
         "guild": "the Crimson"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 13001,
+        "level": [
+         45,
+         47
+        ],
+        "name": "cythraul imp"
+       },
+       "say": "Cythraul imps come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "Morgana's host breaks against the line. The Bwgan Hills holds - and the clock starts again.",
@@ -2357,9 +2431,9 @@
         160.8
        ],
        [
-        320,
-        850,
-        78.6
+        282,
+        859,
+        112.6
        ],
        [
         260,
@@ -2396,7 +2470,19 @@
         "model": 1900,
         "guild": "Morgana's Guard"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12999,
+        "level": [
+         45,
+         47
+        ],
+        "name": "whelp of Annwn"
+       },
+       "say": "Whelps of Annwn come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "Morgana's host breaks against the line. The Western Shore holds - and the clock starts again.",
@@ -2502,7 +2588,19 @@
         "model": 1900,
         "guild": "Morgana's Guard"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12129,
+        "level": [
+         47,
+         49
+        ],
+        "name": "cythraul imp"
+       },
+       "say": "Cythraul imps come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "Morgana's host breaks against the line. The Fay Wood holds - and the clock starts again.",

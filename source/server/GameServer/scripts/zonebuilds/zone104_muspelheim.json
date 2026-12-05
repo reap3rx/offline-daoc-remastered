@@ -355,7 +355,7 @@
   },
   "fire giant watchman": {
    "from": "fire giant watchman",
-   "tier": "red",
+   "tier": "orange",
    "faction": "giants",
    "aggro": [
     85,
@@ -365,7 +365,7 @@
   },
   "fire giant guard": {
    "from": "fire giant guard",
-   "tier": "red",
+   "tier": "orange",
    "faction": "giants",
    "aggro": [
     85,
@@ -501,8 +501,8 @@
    "id": "ragnvald_cairn",
    "kind": "clear",
    "at": [
-    50240,
-    45920
+    52400,
+    44880
    ],
    "r": 1600,
    "names": [
@@ -648,8 +648,8 @@
    "id": "hatchery",
    "kind": "camp",
    "at": [
-    30400,
-    12000
+    33280,
+    8640
    ],
    "r": 640,
    "respawn": 900,
@@ -658,14 +658,15 @@
     "brood-priest": 2,
     "brood-keeper": 3,
     "young fire wyrm": 3
-   }
+   },
+   "dress": "order_camp"
   },
   {
    "id": "cinder_nest",
    "kind": "camp",
    "at": [
-    37920,
-    13440
+    38880,
+    14800
    ],
    "r": 480,
    "respawn": 600,
@@ -718,7 +719,8 @@
     "fire giant watchman": 2,
     "fire giant guard": 2,
     "fire giant lookout": 2
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "burning_east",
@@ -749,7 +751,8 @@
    "spawn": {
     "pyrotasm": 3,
     "magmatasm": 2
-   }
+   },
+   "dress": "torch_ring"
   },
   {
    "id": "fire_sellers",
@@ -766,6 +769,61 @@
     "dverge crackler": 8
    },
    "spacing": 260
+  },
+  {
+   "id": "huscarl_forward_camp",
+   "kind": "scene",
+   "note": "Huscarl Ingvild's forward camp in Muspelheim's burning east, in sight of the fire giants' watch",
+   "at": [
+    54560,
+    35680
+   ],
+   "r": 300,
+   "dress": "war_squad"
+  },
+  {
+   "id": "giant_lookout_camp",
+   "kind": "scene",
+   "note": "The Lay of Ragnvald: the fire giants' lookout camp on the eastern ridges",
+   "at": [
+    52000,
+    22600
+   ],
+   "r": 200,
+   "dress": "war_squad"
+  },
+  {
+   "id": "thane_camp",
+   "kind": "scene",
+   "note": "The Lay of Ragnvald: the giants' camp where Ragnvald sings for the thane",
+   "at": [
+    52400,
+    44880
+   ],
+   "r": 320,
+   "dress": "war_squad"
+  },
+  {
+   "id": "fire_sellers_camp",
+   "kind": "scene",
+   "note": "The Fire-Sellers: the dverge fire-sellers' camp on its hill-top",
+   "at": [
+    25120,
+    61920
+   ],
+   "r": 240,
+   "dress": "miners"
+  },
+  {
+   "id": "old_war_cairn",
+   "kind": "scene",
+   "note": "The Old War: the cairn in the middle of the old battlefield",
+   "at": [
+    32400,
+    26400
+   ],
+   "r": 200,
+   "dress": "cairn"
   }
  ]
 }

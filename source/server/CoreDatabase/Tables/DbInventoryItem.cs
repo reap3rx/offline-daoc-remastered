@@ -638,11 +638,30 @@ namespace DOL.Database
 				return Extension;
 			}
 		}
+		/// <summary>
+		/// A glow put on this item (owner 2026-12-03, the Style page: a weapon's glow unlocked for its family, worn on a
+		/// weapon with a proc): the game server sets this to find it by the item's id (CharacterStyle.cs) - 0 when it has
+		/// none. What is shown (Effect); the item's own stays in its template (OwnEffect).
+		/// </summary>
+		public static Func<string, int> GlowOf;
+
 		public virtual int Effect
 		{
-			get { return Template.Effect; }
+			get
+			{
+				if (GlowOf != null && ObjectId != null)
+				{
+					int g = GlowOf(ObjectId);
+					if (g > 0)
+						return g;
+				}
+				return Template.Effect;
+			}
 			set { Template.Effect = value;}
 		}
+
+		/// <summary>The glow without any chosen one: the item's own.</summary>
+		public int OwnEffect => Template.Effect;
 		public virtual int Quality
 		{
 			get { return Template.Quality; }

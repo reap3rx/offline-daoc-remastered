@@ -75,7 +75,11 @@ namespace DOL.UnitTests
             for (int i = 0; i < d.Raids.Count + 2; i++)
             {
                 seen.Add(s.NextRaid(d));
-                Assert.That(s.RaidToughness, Is.GreaterThan(tough), "each raid harder");
+                if (i <= 3)
+                    Assert.That(s.RaidToughness, Is.GreaterThan(tough), "each raid harder, to the fourth");
+                else
+                    Assert.That(s.RaidToughness, Is.EqualTo(tough), "then no harder: challenging but fair (owner 2026-12-03)");
+                Assert.That(s.RaidToughness, Is.LessThanOrEqualTo(1.6));
                 tough = s.RaidToughness;
                 s.RaidHeld(now, d);
                 TimeSpan gap = s.NextRaidUtc - now;

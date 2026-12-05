@@ -6,34 +6,36 @@
       "zone": 200,
       "realm": 3,
       "name": "Eithne",
-      "model": 365,
+      "model": 312,
       "level": 6,
       "pos": [
         675,
         194
       ],
-      "idle": "He doesn't cry like my baby. He doesn't smell like my baby. He's not my baby."
+      "idle": "He doesn't cry like my baby. He doesn't smell like my baby. He's not my baby.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "brid",
       "zone": 200,
       "realm": 3,
       "name": "Wise-Woman Brid",
-      "model": 365,
+      "model": 957,
       "level": 20,
       "pos": [
         692,
         176,
         133.3
       ],
-      "idle": "Brew water in an eggshell in front of a changeling and it'll speak. Ask me how I know."
+      "idle": "Brew water in an eggshell in front of a changeling and it'll speak. Ask me how I know.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "siofra",
       "zone": 200,
       "realm": 3,
       "name": "Siofra of the Blackthorn",
-      "model": 603,
+      "model": 712,
       "level": 10,
       "pos": [
         668,
@@ -42,57 +44,72 @@
       "during": [
         "changeling/s5"
       ],
-      "size": 45
+      "size": 50
     },
     {
       "id": "fergal",
       "zone": 200,
       "realm": 3,
       "name": "Fergal the Fisher",
-      "model": 337,
+      "model": 305,
       "level": 13,
       "pos": [
-        634,
-        1140
+        651.7,
+        1039.5,
+        133.6,
+        956
       ],
-      "idle": "Seven years she was my wife. Seven good years."
+      "idle": "Have you seen a woman out on the water? Grey eyes. Grey and silver in her hair.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+      "hidden_if": "roane:sea"
     },
     {
       "id": "aoibhe",
       "zone": 200,
       "realm": 3,
       "name": "Aoibhe",
-      "model": 365,
+      "model": 313,
       "level": 4,
       "pos": [
-        624,
-        1150
+        830.6,
+        1034.9,
+        116.6
       ],
-      "idle": "Mam's coming back. She said she would. She said.",
-      "size": 40
+      "idle": "Da used to take me out past the reeds. We'd stay out till it got dark.",
+      "size": 34,
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
+      "pose": "sit",
+      "hidden_if": "roane,roane/s12b,roane/s13a"
     },
     {
       "id": "muirne",
       "zone": 200,
       "realm": 3,
       "name": "Muirne of the Roane",
-      "model": 365,
+      "model": 310,
       "level": 14,
       "pos": [
-        1318,
-        846
+        1366,
+        921
       ],
       "during": [
-        "roane/s6",
-        "roane/s7"
-      ]
+        "roane/s9",
+        "roane/s10",
+        "roane/s11"
+      ],
+      "equipment": "5d0a3d5d-da66-4372-8402-4941a1197a0c",
+      "poses": {
+        "roane/s9": "mez",
+        "roane/s10": "mez",
+        "roane/s11": "mez"
+      }
     },
     {
       "id": "mandra",
       "zone": 200,
       "realm": 3,
       "name": "Mandra",
-      "model": 430,
+      "model": 541,
       "level": 4,
       "pos": [
         702,
@@ -100,14 +117,15 @@
       ],
       "idle": "Sixteen, and he thinks he knows the world. I was sixteen once. I know exactly what he knows.",
       "size": 48,
-      "replaces": true
+      "replaces": true,
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "dallan",
       "zone": 200,
       "realm": 3,
       "name": "Dallan",
-      "model": 337,
+      "model": 304,
       "level": 6,
       "pos": [
         455,
@@ -118,60 +136,65 @@
         "mandras_boy/s2",
         "mandras_boy/s3"
       ],
-      "size": 42
+      "size": 44,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "nessa",
       "zone": 200,
       "realm": 3,
       "name": "Bonesetter Nessa",
-      "model": 365,
+      "model": 539,
       "level": 18,
       "pos": [
         664,
         178
       ],
-      "idle": "Bites, breaks and bad luck. Mostly bites, this season."
+      "idle": "Bites, breaks and bad luck. Mostly bites, this season.",
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "cormac",
       "zone": 200,
       "realm": 3,
       "name": "Farmer Cormac",
-      "model": 337,
+      "model": 288,
       "level": 12,
       "pos": [
         706,
         140
       ],
-      "idle": "Turnips. A whole field. Dug up, bitten once each, and dropped."
+      "idle": "Turnips. A whole field. Dug up, bitten once each, and dropped.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "rhian",
       "zone": 200,
       "realm": 3,
       "name": "Rhian the Dyer",
-      "model": 365,
+      "model": 329,
       "level": 14,
       "pos": [
         697,
         207
       ],
       "idle": "Woad for blue, weld for yellow, madder for red. And for pests - well. You'll see.",
-      "replaces": true
+      "replaces": true,
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "orlaith",
       "zone": 200,
       "realm": 3,
       "name": "Orlaith the Herbwife",
-      "model": 365,
+      "model": 296,
       "level": 22,
       "pos": [
         438,
         812
       ],
-      "idle": "Glowcaps, dew, mere-weed. Everything worth having grows where the good folk are."
+      "idle": "Glowcaps, dew, mere-weed. Everything worth having grows where the good folk are.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "sabha",
@@ -200,14 +223,15 @@
         1125
       ],
       "idle": "A drum's a heart you can hold. Mine was stolen.",
-      "replaces": true
+      "replaces": true,
+      "equipment": "BardTrainer"
     },
     {
       "id": "lady",
       "zone": 200,
       "realm": 3,
       "name": "the Lady of the Mere",
-      "model": 603,
+      "model": 2111,
       "level": 30,
       "pos": [
         252,
@@ -218,20 +242,22 @@
         "beautiful_music/s6",
         "the_ladys_bargain/s5"
       ],
-      "size": 55
+      "size": 60,
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "cathbad",
       "zone": 200,
       "realm": 3,
       "name": "Reeve Cathbad",
-      "model": 337,
+      "model": 307,
       "level": 20,
       "pos": [
         714,
         214
       ],
-      "idle": "Every sack counted in. Every sack counted out. And still the numbers lie."
+      "idle": "Every sack counted in. Every sack counted out. And still the numbers lie.",
+      "equipment": "Lysagh"
     },
     {
       "id": "fereinn",
@@ -246,20 +272,22 @@
       ],
       "guild": "an exile",
       "idle": "Siabra, yes. Not theirs. Not anyone's. Say what you came to say.",
-      "replaces": true
+      "replaces": true,
+      "equipment": "RangerTrainer"
     },
     {
       "id": "oran",
       "zone": 200,
       "realm": 3,
       "name": "Seanchai Oran",
-      "model": 337,
+      "model": 962,
       "level": 30,
       "pos": [
         664,
         213
       ],
-      "idle": "Every barrow has a story. That one's story was 'stay shut'."
+      "idle": "Every barrow has a story. That one's story was 'stay shut'.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "riona",
@@ -273,48 +301,269 @@
         824
       ],
       "idle": "A month in a siabra pit. Ask me how I am. Go on.",
-      "replaces": true
+      "replaces": true,
+      "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
     },
     {
       "id": "ronan",
       "zone": 200,
       "realm": 3,
-      "name": "Ronan of the Roane",
-      "model": 337,
+      "name": "Ronnat of the Roane",
+      "model": 310,
       "level": 20,
       "pos": [
         1180,
         1028
       ],
       "guild": "the Roane",
-      "idle": "The lake remembers everything. Lately it remembers blood."
+      "idle": "Three of my sisters went up on the north rocks at the low tide, and didn't come back to the water. And the ones you'll meet on Dergan Island? They didn't choose that shore. Ruadhan's men hold their skins.",
+      "equipment": "5d0a3d5d-da66-4372-8402-4941a1197a0c"
     },
     {
       "id": "cara",
       "zone": 200,
       "realm": 3,
       "name": "Cara the Lorewoman",
-      "model": 365,
+      "model": 345,
       "level": 30,
       "pos": [
         602,
         1142
       ],
-      "idle": "Ask me about anything older than your grandmother. Newer things, ask the market."
+      "idle": "Ask me about anything older than your grandmother. Newer things, ask the market.",
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "lir",
       "zone": 200,
       "realm": 3,
       "name": "Captain Lir",
-      "model": 337,
+      "model": 536,
       "level": 40,
       "pos": [
         676,
         222
       ],
       "guild": "Mag Mell Guard",
-      "idle": "Mag Mell has walls on three sides. The fourth side is the lake. Think about that."
+      "idle": "Mag Mell has walls on three sides. The fourth side is the lake. Think about that.",
+      "equipment": "Guardian"
+    },
+    {
+      "id": "fergal_dock",
+      "zone": 200,
+      "realm": 3,
+      "name": "Fergal the Fisher",
+      "model": 305,
+      "level": 13,
+      "pos": [
+        831.4,
+        1033.0,
+        116.6
+      ],
+      "pose": "sit",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+      "shown_if": "roane:sea",
+      "idle": "(He's sitting on the end of the dock with his feet in the water, the way Aoibhe used to.)\n\nEvery morning there's a seal out past the reeds. A small one. I wave."
+    },
+    {
+      "id": "muirne_dock",
+      "zone": 200,
+      "realm": 3,
+      "name": "Muirne of the Roane",
+      "model": 310,
+      "level": 14,
+      "pos": [
+        829.0,
+        1033.9,
+        116.6
+      ],
+      "equipment": "5d0a3d5d-da66-4372-8402-4941a1197a0c",
+      "during": [
+        "roane/s12a"
+      ]
+    },
+    {
+      "id": "muirne_home",
+      "zone": 200,
+      "realm": 3,
+      "name": "Muirne",
+      "model": 310,
+      "level": 14,
+      "pos": [
+        655.3,
+        1040.6,
+        133.4,
+        956
+      ],
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
+      "pose": "mez",
+      "shown_if": "roane:home,roane/s12b",
+      "idle": "(She smiles at you pleasantly, the way you'd smile at a stranger.)\n\nFergal's out on the water. Can I help you?"
+    },
+    {
+      "id": "aoibhe_home",
+      "zone": 200,
+      "realm": 3,
+      "name": "Aoibhe",
+      "model": 313,
+      "level": 4,
+      "size": 34,
+      "pos": [
+        654.5,
+        1037.7,
+        133.4,
+        956
+      ],
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
+      "shown_if": "roane:home,roane/s12b",
+      "idle": "Da took me out past the reeds this morning! Mam waved from the door the whole way."
+    },
+    {
+      "id": "muirne_war",
+      "zone": 200,
+      "realm": 3,
+      "name": "Muirne of the Roane",
+      "model": 310,
+      "level": 20,
+      "pos": [
+        1183,
+        1033
+      ],
+      "guild": "the Roane",
+      "equipment": "5d0a3d5d-da66-4372-8402-4941a1197a0c",
+      "shown_if": "roane:sea",
+      "idle": "They skinned my sisters on the north rocks, and they'd have kept me like a dog. When the war band crosses to Ruadhan's island, I'll be in the water beside you - and Aoibhe will be watching from the rocks."
+    },
+    {
+      "id": "ferry_west",
+      "zone": 200,
+      "realm": 3,
+      "name": "Daithi the Ferryman",
+      "model": 293,
+      "level": 12,
+      "pos": [
+        825.8,
+        1038.9
+      ],
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+      "idle": "",
+      "ferry": {
+        "to": [
+          1215.8,
+          963.8
+        ],
+        "word": "take me across",
+        "greet": "Over to the east shore? Sit in the middle and keep your hands in the boat. The far dock's under the high ground. Just say [take me across].",
+        "crossing": "Daithi rows you out across Lough Derg. The town falls away behind, and the far shore comes up grey out of the mist..."
+      }
+    },
+    {
+      "id": "ferry_east",
+      "zone": 200,
+      "realm": 3,
+      "name": "Tadhg the Ferryman",
+      "model": 288,
+      "level": 12,
+      "pos": [
+        1215.2,
+        960.3
+      ],
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+      "idle": "",
+      "ferry": {
+        "to": [
+          824.4,
+          1035.7
+        ],
+        "word": "take me across",
+        "greet": "Back to the west dock? I don't like this shore lately. Just say [take me across].",
+        "crossing": "Tadhg pulls hard for the west shore and doesn't look back at the rocks..."
+      }
+    },
+    {
+      "id": "resa",
+      "zone": 200,
+      "realm": 3,
+      "name": "Resa",
+      "model": 310,
+      "level": 13,
+      "pos": [
+        1177,
+        1024
+      ],
+      "guild": "the Roane",
+      "equipment": "5d0a3d5d-da66-4372-8402-4941a1197a0c",
+      "replaces": true,
+      "idle": "My sister Una went up on the north rocks at the low tide. She didn't come back to the water.\n\nI keep counting heads in the shallows, and I keep coming up one short."
+    },
+    {
+      "id": "roane_dead1",
+      "zone": 200,
+      "realm": 3,
+      "name": "a roane maiden",
+      "model": 310,
+      "level": 12,
+      "pos": [
+        1218,
+        912
+      ],
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
+      "pose": "dead",
+      "during": [
+        "roane/s2",
+        "roane/s3",
+        "roane/s4",
+        "roane/s5",
+        "roane/s6",
+        "roane/s7",
+        "roane/s8"
+      ]
+    },
+    {
+      "id": "roane_dead2",
+      "zone": 200,
+      "realm": 3,
+      "name": "a roane maiden",
+      "model": 310,
+      "level": 12,
+      "pos": [
+        1200,
+        880
+      ],
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
+      "pose": "dead",
+      "during": [
+        "roane/s2",
+        "roane/s3",
+        "roane/s4",
+        "roane/s5",
+        "roane/s6",
+        "roane/s7",
+        "roane/s8"
+      ]
+    },
+    {
+      "id": "roane_dead3",
+      "zone": 200,
+      "realm": 3,
+      "name": "a roane maiden",
+      "model": 310,
+      "level": 12,
+      "pos": [
+        1193,
+        856
+      ],
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
+      "pose": "dead",
+      "during": [
+        "roane/s2",
+        "roane/s3",
+        "roane/s4",
+        "roane/s5",
+        "roane/s6",
+        "roane/s7",
+        "roane/s8"
+      ]
     }
   ],
   "quests": [
@@ -491,165 +740,566 @@
       "title": "The Roane Wife",
       "level": 14,
       "giver": "fergal",
-      "offer": "My wife Muirne was a roane - a seal-woman. Seven years ago I found her skin on the rocks and hid it, and she stayed, and married me, and we had a girl. I told myself she was happy.\n\nA month ago she found the skin in the thatch and went back to the sea. And now Aoibhe says the roane on the north-east shore are being hunted for their skins. Will you [find Muirne]? Aoibhe knows where the [chest] was.",
       "accept": "find Muirne",
-      "topics": {
-        "chest": "Ask Aoibhe. She's by the nets. She found it first."
-      },
-      "summary": "Fergal hid his selkie wife's skin to keep her. She found it and went back to the sea - and now the roane are being hunted.",
+      "summary": "Fergal the Fisher kept his wife Muirne, a roane, by hiding her sealskin. She found it and fled - and skinners from Dergan Island are on the east shore.",
       "steps": [
         {
+          "id": "s1",
           "type": "talk",
           "npc": "aoibhe",
-          "goal": "Talk to Aoibhe",
-          "say": "Mam's skin was in the chest. In the thatch, in a chest. She found it when the roof leaked. She cried and cried and then she kissed me and went down to the water and didn't come back. Are you going to find her? Tell her the roof's [fixed].",
-          "keyword": "fixed",
-          "id": "s1"
-        },
-        {
-          "type": "reach",
-          "zone": 200,
-          "at": [
-            1185,
-            1035
+          "goal": "Talk to Aoibhe at the end of the west dock",
+          "talk": [
+            {
+              "id": "start",
+              "say": "(A girl of seven or so sits on the end of the dock with her feet in the water, picking at a net that doesn't need it.)\n\nAre you from Da?",
+              "replies": [
+                {
+                  "text": "He's worried about you.",
+                  "go": "worried"
+                },
+                {
+                  "text": "He says you were the last to see your mother.",
+                  "go": "mam"
+                }
+              ]
+            },
+            {
+              "id": "worried",
+              "say": "He's always worried now. He doesn't take me out in the boat any more. He just stands at the door and looks at the water.\n\nWe used to go every morning. I'd do the nets and he'd row, and he'd let me put my hands over the side. The water's never cold to me. Da says that's because I'm stubborn.",
+              "replies": [
+                {
+                  "text": "What did your mother say before she left?",
+                  "go": "mam"
+                }
+              ]
+            },
+            {
+              "id": "mam",
+              "say": "She came down here after supper with something wrapped in her shawl. She sat right where you're standing and held it like a baby.\n\nShe said she was going to swim with the seals on the east shore for a while, and I wasn't to tell Da. She kissed my head and said, 'You'll understand when you're older, a stor.'\n\nThen she walked into the water with her shawl on, and she didn't come up.",
+              "replies": [
+                {
+                  "text": "She didn't come up?",
+                  "go": "seal"
+                },
+                {
+                  "text": "Why weren't you to tell your father?",
+                  "go": "secret"
+                },
+                {
+                  "text": "I'll go to the east shore and find her.",
+                  "done": true,
+                  "say": "Daithi will row you - he's just there. ...Tell Mam I'm minding the nets. And tell her Da's sad. He'd never say."
+                }
+              ]
+            },
+            {
+              "id": "seal",
+              "say": "There was a seal. Out past the end of the dock - a grey one. It looked at me for a long time, and then it went east.\n\n(She says it the way you'd say it was raining.)",
+              "replies": [
+                {
+                  "text": "Why weren't you to tell your father?",
+                  "go": "secret"
+                },
+                {
+                  "text": "I'll go to the east shore and find her.",
+                  "done": true,
+                  "say": "Daithi will row you - he's just there. ...Tell Mam I'm minding the nets. And tell her Da's sad. He'd never say."
+                }
+              ]
+            },
+            {
+              "id": "secret",
+              "say": "I don't know. She sounded cross when she said Da. She's never cross with Da.\n\nAre you going to find her? Daithi takes people across to the east shore. He's right there.",
+              "replies": [
+                {
+                  "text": "She didn't come up?",
+                  "go": "seal"
+                },
+                {
+                  "text": "I'll go to the east shore and find her.",
+                  "done": true,
+                  "say": "Daithi will row you - he's just there. ...Tell Mam I'm minding the nets. And tell her Da's sad. He'd never say."
+                }
+              ]
+            }
           ],
-          "radius": 20,
-          "goal": "Go to the north-east shore where the roane gather",
-          "text": "Seals in the shallows - and too many empty, bloody rocks. Something's been hunting here.",
-          "id": "s2"
+          "companion": "A man doesn't hide a thing in the thatch unless he knows it's wrong. ...Still. Let's find her."
         },
         {
-          "type": "kill",
-          "zone": 200,
-          "at": [
-            1266,
-            813
-          ],
-          "radius": 25,
-          "goal": "Hunt down the siabra skin-hunters",
-          "mob": {
-            "template": 60161282,
-            "name": "ghastly siabra",
-            "level": 13
-          },
-          "count": 5,
-          "text": "One carries a sack of sealskins. Not Muirne's. They mention 'the big one, the grey-and-silver' - taken alive to their master.",
-          "id": "s3"
-        },
-        {
+          "id": "s2",
           "type": "search",
           "zone": 200,
           "at": [
-            1300,
-            830
+            1218,
+            912
           ],
-          "goal": "Search the skin-hunters' camp",
+          "npc": "roane_dead1",
+          "goal": "Take Daithi's ferry to the east shore, and search north along the shore",
           "clue": {
-            "name": "a stack of stolen sealskins",
-            "model": 1347
+            "name": "a roane maiden"
           },
-          "text": "A dozen sealskins, salted and stacked. None of them grey-and-silver. A woman's voice, behind the tents, singing in a language like waves.",
-          "id": "s4"
+          "text": "A woman lies dead at the waterline.",
+          "scene": "A woman lies at the waterline, half in the shallows, as if she'd been dragged out of them. Whatever she came ashore in, her sealskin is gone. Round her wrists, the red marks of a rope.\n\nFurther along the shore, gulls are circling something else.",
+          "companion": "'She walked into the water and didn't come up.' Poor mite tells it like a story she heard."
         },
         {
-          "type": "encounter",
+          "id": "s3",
+          "type": "search",
           "zone": 200,
           "at": [
-            1320,
-            846
+            1200,
+            880
           ],
-          "wake_m": 30,
-          "goal": "Defeat the dergan skinner",
-          "text": "The skinner falls on his own knives. Behind him, a woman with her arms bound, and a grey-and-silver skin across his saddle.",
-          "stages": [
-            {
-              "id": "b1",
-              "type": "boss",
-              "name": "Maol the Skinner",
-              "center": [
-                1320,
-                846
-              ],
-              "radius": 30,
-              "time_s": 600,
-              "objective": "Defeat Maol the Skinner",
-              "announce": "A dergan in an apron of sealskin. 'The grey one's worth twenty. She's mine.'",
-              "boss": {
-                "template": 30000,
-                "name": "Maol the Skinner",
-                "level": 16,
-                "health_mult": 2.2
-              },
-              "success": "Maol the Skinner falls.",
-              "fail": "You fall back.",
-              "adds": {
-                "every_s": 30,
-                "count": 1,
-                "mobs": [
-                  {
-                    "template": 60159913,
-                    "name": "dergan fury",
-                    "level": [
-                      12,
-                      13
-                    ]
-                  }
-                ]
-              }
-            }
-          ],
-          "id": "s5"
+          "npc": "roane_dead2",
+          "goal": "Follow the shore north",
+          "clue": {
+            "name": "a roane maiden"
+          },
+          "text": "Another body, and a skinning knife.",
+          "scene": "Another. This one fought: the shingle is churned for yards, and there's blood on the rocks that isn't hers.\n\nHalf-buried in the stones lies a skinning knife. Burned into its bone handle is a red hand - the mark the Dergans of the island paint on their shields.\n\nA little further on, something grey lies just above the tide line.",
+          "companion": "Rope marks. Somebody took their time with her."
         },
         {
-          "type": "talk",
-          "npc": "muirne",
-          "goal": "Talk to Muirne",
-          "say": "Fergal sent you? ...Of course. He's a kind man. He was always a kind man, except for the once.\n\nI loved him, you know. That's the cruel part. I loved him and I loved the sea, and he only gave me the choice of one. Is Aoibhe well? Is the roof [fixed]?",
-          "keyword": "fixed",
+          "id": "s4",
+          "type": "search",
+          "zone": 200,
+          "at": [
+            1193,
+            856
+          ],
+          "npc": "roane_dead3",
+          "goal": "Search further along the shore",
+          "clue": {
+            "name": "a roane maiden"
+          },
+          "text": "A third body - and behind you, footsteps.",
+          "scene": "The third is very young. Beside her lies a corner of grey fur, cut away clean and thrown aside as not worth the salt.\n\nBehind you, the shingle crunches.",
+          "companion": "A red hand on the knife. Dergans - island men, this far from their boats."
+        },
+        {
+          "id": "s5",
+          "type": "kill",
+          "zone": 200,
+          "at": [
+            1193,
+            856
+          ],
+          "radius": 6,
+          "from": [
+            1240,
+            850
+          ],
+          "ambush": true,
+          "goal": "Fight off the skinners",
+          "count": 2,
+          "mob": {
+            "template": 60159913,
+            "name": "dergan skinner",
+            "tier": "blue",
+            "level": 13
+          },
+          "last_words": "Too late... the grey one's not for you... she's Maol's now...",
+          "text": "The skinners came from the high ground to the east, where smoke rises from a camp.",
+          "scene": "The second skinner dies with a laugh still in his throat.\n\nThey came down from the high ground to the east. Up there, above the shore, a column of smoke stands against the sky - a camp.",
+          "companion": "{name} - behind us! Off the high ground!"
+        },
+        {
+          "id": "s6",
+          "type": "search",
+          "zone": 200,
+          "at": [
+            1352,
+            905
+          ],
+          "goal": "Search the skinners' camp on the high ground to the east",
+          "clue": {
+            "name": "a skin stretched on a rack",
+            "near": 479
+          },
+          "text": "Sealskins on the racks - and one apart from the others.",
+          "companion": "Smoke, up on the rise. That's where they came from."
+        },
+        {
+          "id": "s7",
+          "type": "scene",
+          "goal": "Look at the skin on the rack",
+          "button": "I hear someone approaching...",
+          "scene": "Sealskins hang from the racks, scraped and salted - eight, ten, more - and every one of them was someone.\n\nOne hangs apart from the rest on its own frame, not yet salted: grey, shot through with silver, like the hair Fergal described.\n\nBehind you, someone is singing. A man. Badly."
+        },
+        {
+          "id": "s8",
+          "type": "scene",
+          "goal": "Face the voice behind you",
+          "button": "Turn to fight!",
+          "scene": "\"Lovely, isn't she? Too lovely to skin, that one. So she keeps my camp now.\"\n\nThe voice is close behind you. \"While I hold her pelt, she'll do anything I say. Ask Ruadhan's lads on the island - every roane on that shore fights for them, and not one of them chose to.\"\n\n\"So you'll put that skin down. It's mine, and so is she.\"",
+          "companion": "Did you hear that? Someone's coming."
+        },
+        {
+          "id": "s9",
+          "type": "kill",
+          "zone": 200,
+          "at": [
+            1352,
+            905
+          ],
+          "radius": 6,
+          "ambush": true,
+          "goal": "Defeat Maol the Skinner",
+          "count": 1,
+          "mob": {
+            "template": 60159917,
+            "name": "Maol the Skinner",
+            "tier": "yellow",
+            "level": 16,
+            "size": 64,
+            "health_mult": 1.6
+          },
+          "with": [
+            {
+              "template": 60159913,
+              "name": "dergan skinner",
+              "tier": "blue",
+              "level": 13
+            }
+          ],
+          "text": "Maol the Skinner falls.",
+          "scene": "Maol falls across his own skinning bench.\n\nBy the trees, the woman he held looks up for the first time. Her eyes are clearing - slowly, like water settling after a stone.\n\nThe grey-and-silver skin still hangs on its frame.",
+          "companion": "That's no skinner's apron - he's dressed for war. Mind yourself, {name}."
+        },
+        {
+          "id": "s10",
+          "type": "search",
+          "zone": 200,
+          "at": [
+            1352,
+            905
+          ],
+          "goal": "Take the grey-and-silver skin from the rack",
+          "clue": {
+            "name": "a grey-and-silver sealskin",
+            "near": 479
+          },
           "give": {
             "name": "Muirne's sealskin"
           },
-          "id": "s6"
+          "text": "You take down the grey-and-silver skin.",
+          "scene": "The skin is heavier than it looks, and warm, as if someone were still wearing it.\n\nBehind you, Muirne gets slowly to her feet. Her eyes follow the skin in your hands, and nothing else."
         },
         {
+          "id": "s11",
           "type": "choice",
           "npc": "muirne",
-          "goal": "Help Muirne choose",
-          "say": "I could [go home] - with my skin in my own keeping this time, and stay because I choose to. Fergal will have to live with knowing I might leave.\n\nOr I take Aoibhe [into the sea]. She's half roane. She'd learn the water in a summer. Fergal would have the house, and the boat, and the empty bed. Tell me. I've only ever been told.",
-          "options": [
+          "goal": "Talk to Muirne",
+          "talk": [
             {
-              "keyword": "go home",
-              "say": "Home. With my skin under my own pillow. ...He'll learn. We both will.",
-              "next": "s8"
+              "id": "start",
+              "say": "(She speaks slowly, like someone talking in her sleep.)\n\nHe's dead. I felt it, like a rope cut. But you're holding me now. I can think a little. I can't choose. Whoever holds the skin does the choosing.\n\nWho are you?",
+              "replies": [
+                {
+                  "text": "Fergal sent me.",
+                  "go": "fergal"
+                },
+                {
+                  "text": "Aoibhe says she's minding the nets, and that her Da's sad.",
+                  "go": "aoibhe"
+                }
+              ]
             },
             {
-              "keyword": "into the sea",
-              "say": "Then I'll come for her at the next tide. Tell him gently. Tell him she'll wave from the rocks.",
-              "next": "s9"
+              "id": "fergal",
+              "say": "Fergal.\n\n(Something crosses her face - fondness, and fear of the fondness.)\n\nI love him. I know I do. I don't know if I'd love him with my skin on my back. I've never once been let find out.",
+              "replies": [
+                {
+                  "text": "Aoibhe says she's minding the nets, and that her Da's sad.",
+                  "go": "aoibhe"
+                },
+                {
+                  "text": "What happens if I give you the skin?",
+                  "go": "sea"
+                },
+                {
+                  "text": "What happens if I take it back to Fergal?",
+                  "go": "home"
+                }
+              ]
+            },
+            {
+              "id": "aoibhe",
+              "say": "Minding the nets. Of course she is.\n\nShe doesn't know what her father did. She thinks the sun rises and sets in him. ...Some days it nearly does.",
+              "replies": [
+                {
+                  "text": "What happens if I give you the skin?",
+                  "go": "sea"
+                },
+                {
+                  "text": "What happens if I take it back to Fergal?",
+                  "go": "home"
+                }
+              ]
+            },
+            {
+              "id": "sea",
+              "say": "Then I'm free, and I'm myself, and I go home to the sea - and I take Aoibhe with me. She's half roane. She'll learn the water in a summer.\n\nShe'll grieve for him. She'll grow out of it, and when she's older I'll tell her what he did, and she'll understand. ...That's what I tell myself.",
+              "replies": [
+                {
+                  "text": "And Fergal?",
+                  "go": "alone"
+                },
+                {
+                  "text": "What happens if I take it back to Fergal?",
+                  "go": "home"
+                },
+                {
+                  "text": "Here. Your skin is yours.",
+                  "next": "s12a",
+                  "say": "(She takes it in both hands and draws it round her shoulders like a shawl. Her back straightens. Her eyes go clear and cold as the lough.)\n\nThank you. I'll fetch my daughter now. If you'd see us go, come to the west dock."
+                },
+                {
+                  "text": "I'm taking it back to Fergal.",
+                  "next": "s12b",
+                  "say": "(She nods slowly. Already her face is softening.)\n\nThen I'll go home. Fergal will want to thank you. I'll be there before you - I always know the way back to him."
+                }
+              ]
+            },
+            {
+              "id": "alone",
+              "say": "Fergal will have what he made: a house by the water, and no one in it.\n\n(For a moment she isn't sleepwalking at all.)\n\nHe took eight years from me. I won't let him have her too.",
+              "replies": [
+                {
+                  "text": "What happens if I take it back to Fergal?",
+                  "go": "home"
+                },
+                {
+                  "text": "Here. Your skin is yours.",
+                  "next": "s12a",
+                  "say": "(She takes it in both hands and draws it round her shoulders like a shawl. Her back straightens. Her eyes go clear and cold as the lough.)\n\nThank you. I'll fetch my daughter now. If you'd see us go, come to the west dock."
+                },
+                {
+                  "text": "I'm taking it back to Fergal.",
+                  "next": "s12b",
+                  "say": "(She nods slowly. Already her face is softening.)\n\nThen I'll go home. Fergal will want to thank you. I'll be there before you - I always know the way back to him."
+                }
+              ]
+            },
+            {
+              "id": "home",
+              "say": "Then he hides it again, and I wake up happy. I'll love him. I'll laugh at his jokes and mend his nets, and Aoibhe will have her mother and her father under one roof, and never know.\n\nI won't remember this. Not one word of it. That's the mercy in it.",
+              "replies": [
+                {
+                  "text": "Is that what you want?",
+                  "go": "want"
+                },
+                {
+                  "text": "What happens if I give you the skin?",
+                  "go": "sea"
+                },
+                {
+                  "text": "Here. Your skin is yours.",
+                  "next": "s12a",
+                  "say": "(She takes it in both hands and draws it round her shoulders like a shawl. Her back straightens. Her eyes go clear and cold as the lough.)\n\nThank you. I'll fetch my daughter now. If you'd see us go, come to the west dock."
+                },
+                {
+                  "text": "I'm taking it back to Fergal.",
+                  "next": "s12b",
+                  "say": "(She nods slowly. Already her face is softening.)\n\nThen I'll go home. Fergal will want to thank you. I'll be there before you - I always know the way back to him."
+                }
+              ]
+            },
+            {
+              "id": "want",
+              "say": "I can't want anything. That's the whole of it.\n\nYou'll have to want it for me. Choose.",
+              "replies": [
+                {
+                  "text": "What happens if I give you the skin?",
+                  "go": "sea"
+                },
+                {
+                  "text": "Here. Your skin is yours.",
+                  "next": "s12a",
+                  "say": "(She takes it in both hands and draws it round her shoulders like a shawl. Her back straightens. Her eyes go clear and cold as the lough.)\n\nThank you. I'll fetch my daughter now. If you'd see us go, come to the west dock."
+                },
+                {
+                  "text": "I'm taking it back to Fergal.",
+                  "next": "s12b",
+                  "say": "(She nods slowly. Already her face is softening.)\n\nThen I'll go home. Fergal will want to thank you. I'll be there before you - I always know the way back to him."
+                }
+              ]
             }
           ],
-          "id": "s7"
+          "companion": "Careful what you say to her. Whoever holds that skin does her thinking - and right now that's you."
         },
         {
+          "id": "s12a",
           "type": "talk",
-          "npc": "fergal",
-          "goal": "Return to Fergal",
-          "say": "She's home. She walked in with her skin over her arm and hung it on the peg by the door, where I can see it every day.\n\nShe says that's the bargain. I'd make it a thousand times.",
-          "ending": "home",
-          "id": "s8"
+          "npc": "aoibhe",
+          "goal": "Go to the west dock, where Muirne is fetching Aoibhe",
+          "take": "Muirne's sealskin",
+          "script": [
+            {
+              "npc": "muirne_dock",
+              "say": "Aoibhe. Come here, a stor.",
+              "wait": 3
+            },
+            {
+              "npc": "aoibhe",
+              "say": "Mam! You came back! I minded the nets, I did every one -",
+              "wait": 3.5
+            },
+            {
+              "npc": "muirne_dock",
+              "say": "I know you did. Leave them now. We're going.",
+              "wait": 3
+            },
+            {
+              "npc": "aoibhe",
+              "say": "Going where? I'll get Da -",
+              "wait": 2.5
+            },
+            {
+              "npc": "muirne_dock",
+              "say": "No. Not Da. We're going home to the sea, you and I. You're half roane - the water's never been cold to you, has it?",
+              "wait": 5
+            },
+            {
+              "npc": "aoibhe",
+              "say": "But Da can come. Da loves the water. He'll be sad.",
+              "wait": 3.5
+            },
+            {
+              "npc": "muirne_dock",
+              "say": "Your Da took my skin and kept me in a cage for eight years, and you were born in it. Be glad you're leaving it.",
+              "wait": 5.5
+            },
+            {
+              "npc": "aoibhe",
+              "say": "...Can I say goodbye?",
+              "wait": 3
+            },
+            {
+              "npc": "muirne_dock",
+              "say": "Wave to him from the rocks. He'll see.",
+              "walk": [
+                843.9,
+                1028.1,
+                115.3
+              ],
+              "wait": 2.5
+            },
+            {
+              "npc": "aoibhe",
+              "walk": [
+                843.6,
+                1029.9,
+                115.3
+              ],
+              "wait": 6.5
+            },
+            {
+              "npc": "muirne_dock",
+              "gone": true,
+              "wait": 1.0
+            },
+            {
+              "npc": "aoibhe",
+              "gone": true,
+              "wait": 1.5
+            }
+          ],
+          "scene": "Out past the end of the dock, two grey heads break the water - one large, one small.\n\nThe small one looks back at the town for a long time. Then they're gone.",
+          "companion": "You gave her back herself. Whatever it costs that girl... I can't call it wrong."
         },
         {
+          "id": "s13a",
           "type": "talk",
           "npc": "fergal",
-          "goal": "Return to Fergal",
-          "say": "She came at the tide and took Aoibhe. I watched from the door. Aoibhe waved.\n\nShe'll wave from the rocks, Muirne said. I'll be on the rocks every morning. Take this. It's from the boat. I won't fish again.",
+          "goal": "Tell Fergal",
           "ending": "sea",
-          "id": "s9"
+          "talk": [
+            {
+              "id": "start",
+              "say": "(Fergal is standing at his door. He's been standing there a long time.)\n\nI saw two seals off the west dock. A big one and a little one. The little one kept looking back.\n\n...It was them. Wasn't it.",
+              "replies": [
+                {
+                  "text": "Muirne took Aoibhe into the sea.",
+                  "go": "told"
+                },
+                {
+                  "text": "I gave Muirne back her skin.",
+                  "go": "told"
+                }
+              ]
+            },
+            {
+              "id": "told",
+              "say": "(He sits down on the step as if his legs have gone.)\n\nOf course she did. Of course. I'd have done the same.\n\nI did this. Not you. I did this eight years ago on the north rocks, and every day after.",
+              "replies": [
+                {
+                  "text": "Muirne is safe, at least.",
+                  "go": "safe"
+                }
+              ]
+            },
+            {
+              "id": "safe",
+              "say": "Safe. Yes. Whatever else, the skinners didn't get her. Thank you for that. I mean it.",
+              "replies": [
+                {
+                  "text": "Take care of yourself, Fergal.",
+                  "done": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s12b",
+          "type": "talk",
+          "npc": "fergal",
+          "goal": "Bring Muirne's sealskin to Fergal",
+          "ending": "home",
+          "take": "Muirne's sealskin",
+          "talk": [
+            {
+              "id": "start",
+              "say": "(Fergal sees what's in your hands, and then who is standing behind him at the door, and his face breaks open. Aoibhe is already hanging on her mother's arm, talking a mile a minute.)\n\nMuirne! Aoibhe, look - look who's home!\n\nAnd you brought it. You brought it back.",
+              "replies": [
+                {
+                  "text": "Here. Her skin.",
+                  "go": "given"
+                },
+                {
+                  "text": "Are you sure about this?",
+                  "go": "sure"
+                }
+              ]
+            },
+            {
+              "id": "sure",
+              "say": "Sure? She's home. She's smiling. Look at her.\n\n(Muirne smiles. It doesn't reach her eyes. It doesn't need to - he isn't looking at her eyes.)",
+              "replies": [
+                {
+                  "text": "Here. Her skin.",
+                  "go": "given"
+                }
+              ]
+            },
+            {
+              "id": "given",
+              "say": "(He takes the skin and folds it small, the way you'd fold a letter you mean to keep. His eyes go, just for a moment, to the thatch.)\n\nThank you. You don't know what you've given me. Aoibhe - help your mother in. We'll have the boat out in the morning, the three of us.",
+              "replies": [
+                {
+                  "text": "Look after them.",
+                  "done": true
+                }
+              ]
+            }
+          ],
+          "companion": "...You saw her eyes, {name}. I hope you know what you've done. I'm not sure I do."
         }
       ],
       "endings": {
         "home": {
-          "text": "Take this. Muirne says it was meant for a friend of the roane.",
+          "text": "Take this. There's no price on what you've brought home to me.",
           "tragic": false,
           "rewards": {
             "xp_pct": 100,
@@ -663,10 +1313,11 @@
               "sq200_skinner_s_ring"
             ]
           },
-          "recap": "Fergal the Fisher had hidden his roane wife's sealskin for seven years; when Muirne found it she went back to the sea, and siabra skin-hunters were hunting the roane. You broke the skin-hunters, killed the dergan skinner and freed Muirne with her skin. She chose to go home to Fergal, this time with her skin in her own keeping."
+          "recap": "Fergal the Fisher kept his roane wife Muirne for eight years by hiding her sealskin. When she found it and fled, Dergan skinners caught her on the east shore. You killed Maol the Skinner, took back her skin - and gave it to Fergal. Muirne is home and smiling, and doesn't remember any of it. Aoibhe has her mother and her father under one roof.",
+          "companion": "A happy family. ...She didn't know your face when she smiled at you. Did you notice?"
         },
         "sea": {
-          "text": "Take this.",
+          "text": "(He presses something into your hands without looking at it.)\n\nTake this. It's from the boat. I won't be needing it.",
           "tragic": true,
           "rewards": {
             "xp_pct": 100,
@@ -680,10 +1331,133 @@
               "sq200_roane_pearl_pendant"
             ]
           },
-          "recap": "Fergal the Fisher had hidden his roane wife's sealskin for seven years; when Muirne found it she went back to the sea, and siabra skin-hunters were hunting the roane. You broke the skin-hunters, killed the dergan skinner and freed Muirne with her skin. She chose the sea, and at the next tide she came for their daughter Aoibhe too."
+          "recap": "Fergal the Fisher kept his roane wife Muirne for eight years by hiding her sealskin. When she found it and fled, Dergan skinners caught her on the east shore. You killed Maol the Skinner and gave Muirne back her skin. She took their daughter Aoibhe into the lough, and Fergal sits on the west dock every morning, waving at a small grey seal.",
+          "companion": "He'll be waving at that seal every morning for the rest of his life."
         }
       },
-      "chain": "The Red Lake"
+      "chain": "The Red Lake",
+      "talk": [
+        {
+          "id": "start",
+          "say": "(The net in his hands was finished an hour ago. He keeps mending it.)\n\nMy wife's gone. Four nights now. If you've come along the lough - have you seen a woman with grey eyes, and grey and silver in her hair?",
+          "replies": [
+            {
+              "text": "What happened?",
+              "go": "what"
+            },
+            {
+              "text": "I haven't. I'm sorry.",
+              "leave": true
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "say": "She went up to mend the roof last week, and she found something I'd hidden in the thatch. She sat on the ladder with it in her lap for a long time. That night she was gone.\n\n(He doesn't look at you.)",
+          "replies": [
+            {
+              "text": "What did she find?",
+              "go": "skin"
+            },
+            {
+              "text": "Why would you hide something from your wife?",
+              "go": "skin"
+            }
+          ]
+        },
+        {
+          "id": "skin",
+          "say": "...Her skin. Her sealskin.\n\nMuirne's a roane. You'll have heard the old fishermen's talk and taken it for talk. It isn't.",
+          "replies": [
+            {
+              "text": "What's a roane?",
+              "go": "roane"
+            },
+            {
+              "text": "How did you come to have her skin?",
+              "go": "found"
+            }
+          ]
+        },
+        {
+          "id": "roane",
+          "say": "Grey seals - the ones with the old eyes. On certain nights they come up on the rocks and step out of their skins and walk as women.\n\nOut of it, a roane's a woman like any other. She'll laugh at you, cook for you, mend your nets. But the skin is her. Whoever takes it from her has her heart, whether she'd give it or no. And once it's back in her own hands, the sea is all she wants.",
+          "replies": [
+            {
+              "text": "How did you come to have Muirne's?",
+              "go": "found"
+            }
+          ]
+        },
+        {
+          "id": "found",
+          "say": "Eight years ago I was hauling nets off the north rocks and found it drying there - a grey sealskin shot with silver. Finest pelt I ever touched. I took it home to sell.\n\nThat night a woman came to my door, soaked to the knee, and she looked at me like no one had ever looked at me. I didn't ask where she'd come from. I didn't want to know.",
+          "replies": [
+            {
+              "text": "Did you know what you'd done?",
+              "go": "knew"
+            },
+            {
+              "text": "What's a roane?",
+              "go": "roane"
+            }
+          ]
+        },
+        {
+          "id": "knew",
+          "say": "Not then. Not for a year. Aoibhe came - she was still in the cradle - and one morning Muirne found the skin in the net-loft.\n\nI watched her face change. Like waking. She looked at me as if she'd never seen me before, and she went to the door with it. I took it out of her hands. She fought me. I held on.\n\nAnd the moment it was mine again, so was she. Smiling. As if none of it had happened.",
+          "replies": [
+            {
+              "text": "You kept her against her will.",
+              "go": "will"
+            },
+            {
+              "text": "And then?",
+              "go": "hid"
+            }
+          ]
+        },
+        {
+          "id": "hid",
+          "say": "I hid it in a chest up in the thatch, and we were happy. I was happy. Seven years.\n\nThen the roof leaked, and she went up to mend it.",
+          "replies": [
+            {
+              "text": "You kept her against her will.",
+              "go": "will"
+            },
+            {
+              "text": "Where is she now?",
+              "go": "where"
+            }
+          ]
+        },
+        {
+          "id": "will",
+          "say": "I told myself she'd have left a baby crying in an empty house. I told myself a lot of things, for seven years.\n\n(He finally looks up.)\n\nI know what I did. And I'd still give anything to have her back.",
+          "replies": [
+            {
+              "text": "Where is she now?",
+              "go": "where"
+            }
+          ]
+        },
+        {
+          "id": "where",
+          "say": "The sea, I'd have said. But the fishermen say men from Dergan Island are on the east shore, taking seals for their pelts. Roane among them. If they find her...\n\nAoibhe was the last to speak to her. Our girl. She won't tell me what her mother said - she won't tell me much of anything lately. She's down at the west dock, at the nets. Will you talk to her? And then, if you're willing - find Muirne.",
+          "replies": [
+            {
+              "text": "I'll talk to Aoibhe, and I'll find Muirne.",
+              "accept": true,
+              "say": "Thank you. The dock's just east of town, where the land runs down to the water. Aoibhe will be at the end of it, at the nets. She always is."
+            },
+            {
+              "text": "I need to think about it.",
+              "leave": true
+            }
+          ]
+        }
+      ],
+      "waiting": "Did Aoibhe say anything? ...About me?"
     },
     {
       "id": "youth_gone_wrong",
@@ -724,7 +1498,8 @@
                 "template": 60167226,
                 "name": "Mandra",
                 "level": 4,
-                "model": 430
+                "model": 541,
+                "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
               },
               "waves": {
                 "every_s": 20,
@@ -1086,7 +1861,8 @@
           "goal": "Fight through the rowdies at the south camp",
           "target": "rowdy",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The rowdies give way round their fire. Beyond it, by the biggest tent, the ringleader is shouting them back into line."
         },
         {
           "type": "kill",
@@ -1242,7 +2018,8 @@
           "give": {
             "name": "a fistful of lucradan hair"
           },
-          "id": "s2"
+          "id": "s2",
+          "text": "A fistful of moulted lucradan hair, red-gold and greasy. Rhian will want it all."
         },
         {
           "type": "kill",
@@ -1258,7 +2035,8 @@
           "give": {
             "name": "a spraggonoll bone charm"
           },
-          "id": "s3"
+          "id": "s3",
+          "text": "The spraggonoll's charm: a knucklebone on a thong, scratched with something that might be a face."
         },
         {
           "type": "talk",
@@ -1360,7 +2138,7 @@
           ],
           "radius": 25,
           "goal": "Follow the ditch east",
-          "text": "The ditch runs east under the hill, straight to the curmudgeons' store - where a dam of packed mud holds the stolen water in a pond for their mill wheel. Flat-footed mudmen splash along its top.",
+          "text": "The ditch runs east under the hill, straight to the curmudgeons' store - where a dam of packed mud holds the stolen water in a pond behind their store, to wash the barley they steal. Flat-footed mudmen splash along its top.",
           "id": "s3"
         },
         {
@@ -1769,17 +2547,24 @@
           "type": "kill",
           "zone": 200,
           "at": [
-            1538,
-            988
+            1565,
+            965
           ],
-          "radius": 40,
-          "goal": "Take a cured hide from a curmudgeon trapper in the east valley",
-          "target": "curmudgeon trapper",
-          "count": 2,
+          "radius": 20,
+          "goal": "Take a cured hide from a curmudgeon trapper at the edge of the east valley camp",
+          "count": 1,
           "give": {
             "name": "a curmudgeon-cured hide"
           },
-          "id": "s3"
+          "id": "s3",
+          "text": "The trapper's pack holds a hide cured stiff and pale, and it stinks exactly as Tavie promised. It will outlast the drum.",
+          "mob": {
+            "template": 60159548,
+            "name": "curmudgeon trapper",
+            "level": 11,
+            "tier": "blue",
+            "model": 249
+          }
         },
         {
           "type": "talk",
@@ -1816,7 +2601,8 @@
                 "template": 60167226,
                 "name": "Tavie",
                 "level": 12,
-                "model": 310
+                "model": 310,
+                "equipment": "BardTrainer"
               },
               "waves": {
                 "every_s": 20,
@@ -1928,7 +2714,8 @@
           "goal": "Fight past the mere guardians",
           "target": "mere guardian",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The guardians sink back into the water. Out on the mere, the Lady rises from her lilies, and she is not smiling."
         },
         {
           "type": "kill",
@@ -2050,7 +2837,7 @@
             170
           ],
           "radius": 30,
-          "goal": "Follow the tunnel's line east",
+          "goal": "Follow the clay trail east to the curmudgeons' store",
           "text": "The clay trail ends at the curmudgeons' store. Harvesters are packing barley sacks into carts - Mag Mell's sacks, with the reeve's own mark on them.",
           "id": "s2"
         },
@@ -2065,7 +2852,8 @@
           "goal": "Drive off the curmudgeon harvesters",
           "target": "curmudgeon harvester",
           "count": 4,
-          "id": "s3"
+          "id": "s3",
+          "text": "The harvesters run for the hills, squealing. The carts stand where they left them, still loaded with Mag Mell's barley."
         },
         {
           "type": "search",
@@ -2121,7 +2909,7 @@
       "offer": "I'm putting a watch on the next cart, and the watch needs armour. Kylirean the armourer will stitch it if he has the [makings] - and he's fussy.\n\nBring him the makings, then ride with the cart. Will you [outfit the watch]?",
       "accept": "outfit the watch",
       "topics": {
-        "makings": "Lough wolf skins for the jerkins. Mudman chert for the studs - there's good flint in them, if you break them right."
+        "makings": "Lough wolf skins for the jerkins - the wolves run in the hills north of town. Mudman chert for the studs - there's good flint in them, if you break them right. They shamble round the curmudgeons' store, east along the north shore."
       },
       "summary": "Reeve Cathbad's watch will guard the next grain cart, once Kylirean the armourer has the makings of their armour.",
       "steps": [
@@ -2139,7 +2927,8 @@
           "give": {
             "name": "lough wolf skins"
           },
-          "id": "s1"
+          "id": "s1",
+          "text": "Three good grey skins. Kylirean will grumble that they're wet, and use them anyway."
         },
         {
           "type": "kill",
@@ -2155,14 +2944,15 @@
           "give": {
             "name": "mudman chert"
           },
-          "id": "s2"
+          "id": "s2",
+          "text": "The mudmen slump into heaps. In each one, a seam of dark chert - good flint, if you break it right."
         },
         {
           "type": "talk",
           "npc": "cathbad",
           "goal": "Bring the makings to Cathbad",
-          "say": "Kylirean grumbled and sewed all night, and the watch looks like a watch now.\n\nThe cart goes out by the old mill road. Meet it at the [mill].",
-          "keyword": "mill",
+          "say": "Kylirean grumbled and sewed all night, and the watch looks like a watch now.\n\nThe cart goes south on the Mardagh road tonight. Meet it on the [Mardagh road], short of the town.",
+          "keyword": "Mardagh road",
           "take": "lough wolf skins",
           "id": "s3"
         },
@@ -2174,7 +2964,7 @@
             755
           ],
           "wake_m": 30,
-          "goal": "Guard the grain cart on the mill road",
+          "goal": "Guard the grain cart on the Mardagh road",
           "text": "Tharl drops with a curse. In his belt pouch: a note in siabra script, and a wax seal - a red hand.",
           "stages": [
             {
@@ -2193,7 +2983,8 @@
                 "template": 60158958,
                 "name": "the reeve's grain cart",
                 "level": 12,
-                "model": 413
+                "model": 3406,
+                "size": 50
               },
               "waves": {
                 "every_s": 20,
@@ -2400,7 +3191,7 @@
       "title": "Hughar's Ledger",
       "level": 14,
       "giver": "cathbad",
-      "offer": "The curmudgeons' go-between is Hughar the poacher - the one with the cruiach daemon hide that Alastriona swears was hers.\n\nHe keeps the ledger: every sack, every coin, every red hand. Bring me that ledger and Guardian Fionn can take it to the High King. Take friends. Hughar's no fool. Will you [take the ledger]?",
+      "offer": "The curmudgeons' go-between is Hughar the poacher - the one with the cruiach daemon hide that Alastriona swears was hers.\n\nHe keeps the ledger: every sack, every coin, every red hand. Bring me that ledger and Guardian Fionn can take it to the High King. He keeps to the curmudgeons' camp in the east valley, at the Bri Leith edge, with his poachers round him. Take friends. Hughar's no fool. Will you [take the ledger]?",
       "accept": "take the ledger",
       "topics": {},
       "summary": "Hughar the poacher keeps the curmudgeons' ledger of every sack sold across the lake.",
@@ -2413,10 +3204,11 @@
             988
           ],
           "radius": 40,
-          "goal": "Fight through the poachers in the east valley",
+          "goal": "Fight through the poachers at the curmudgeons' camp in the east valley",
           "target": "curmudgeon poacher",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The poachers scatter into the valley. In the middle of their camp, Hughar is stuffing a ledger into his pack."
         },
         {
           "type": "kill",
@@ -2489,7 +3281,8 @@
           "goal": "Put down the skeletal pawns at the barrow",
           "target": "skeletal pawn",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The pawns fall apart into heaps of old bone. Behind them, the barrow's door-stone stands a hand's width open."
         },
         {
           "type": "search",
@@ -2556,7 +3349,7 @@
           ],
           "radius": 30,
           "goal": "Go to the edge of the haunted wood",
-          "text": "Grey trees, grey moss, and a mist that never quite lifts. On the stumps: candle-ends of red wax, dozens of them, in a ring.",
+          "text": "Grey trees, grey moss, and a mist that never quite lifts. In a clearing at the wood's edge: a ring of rush-torches, burned down to stubs, each one tied with a strip of red cloth.",
           "id": "s1"
         },
         {
@@ -2566,12 +3359,12 @@
             1394,
             292
           ],
-          "goal": "Search the ring of candles",
+          "goal": "Search the ring of torches",
           "clue": {
-            "name": "a ring of red candles",
+            "name": "a ring of burned-down torches",
             "model": 1876
           },
-          "text": "Red wax, stamped with the same hand. And a scrap of paper: 'Every night you sing, the dead walk further. Sing until they reach Mag Mell.'",
+          "text": "The red strips are stamped with the same hand. And tucked under one torch, a scrap of paper: 'Every night you sing, the dead walk further. Sing until they reach Mag Mell.'",
           "give": {
             "name": "a scrap of the summoning"
           },
@@ -2590,7 +3383,8 @@
             "template": 60160936,
             "name": "mist wraith",
             "level": 13,
-            "tier": "blue"
+            "tier": "blue",
+            "model": 929
           },
           "count": 4,
           "text": "The wraiths come apart like cobweb. Behind them, in the mud, boot prints going south - towards the farm.",
@@ -2600,11 +3394,11 @@
           "type": "reach",
           "zone": 200,
           "at": [
-            1300,
-            478
+            1336,
+            540
           ],
           "radius": 30,
-          "goal": "Follow the trail to the Parthanan farm road",
+          "goal": "Follow the trail south to the Parthanan farm",
           "text": "The farm road. Fresh hoofprints, and a farmhand who will not look you in the eye.",
           "id": "s4"
         },
@@ -2612,10 +3406,10 @@
           "type": "search",
           "zone": 200,
           "at": [
-            1312,
-            468
+            1361,
+            568
           ],
-          "goal": "Search the farm",
+          "goal": "Search the farm's haystacks",
           "clue": {
             "name": "a saddlebag in a hayrick",
             "model": 1347
@@ -2677,7 +3471,8 @@
           "goal": "Cut through the siabra at the Dergan outpost",
           "target": "siabra",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The siabra at the gate are down. Inside the outpost, a voice is shouting for the chieftain."
         },
         {
           "type": "encounter",
@@ -2906,7 +3701,8 @@
           "give": {
             "name": "an uncut war-stone"
           },
-          "id": "s2"
+          "id": "s2",
+          "text": "The fury's belt-pouch holds a smooth grey stone from the lake bed, cut deep with marks you can't read. Cara can."
         },
         {
           "type": "talk",
@@ -2919,8 +3715,8 @@
         {
           "type": "talk",
           "npc": "ronan",
-          "goal": "Return to Ronan of the Roane",
-          "say": "Ruadhan.\n\nThe roane will watch the war camp for you, from the water. Go when you're ready. And take this - from Muirne.",
+          "goal": "Return to Ronnat of the Roane",
+          "say": "Ruadhan.\n\nThe roane will watch the war camp for you, from the water. Go when you're ready. And take this - from the roane.",
           "ending": "default",
           "id": "s4"
         }
@@ -2942,7 +3738,7 @@
         }
       },
       "requires": "roane",
-      "recap": "Ronan of the Roane told you the roane see boats crossing to Dergan Island every night. Cara the Lorewoman read the oath-stone you took from a dergan fury: the warlord gathering the Dergans is Ruadhan of the Red Hand."
+      "recap": "Ronnat of the Roane told you the roane see boats crossing to Dergan Island every night. Cara the Lorewoman read the oath-stone you took from a dergan fury: the warlord gathering the Dergans is Ruadhan of the Red Hand."
     },
     {
       "id": "the_war_camp",
@@ -2963,7 +3759,7 @@
           ],
           "radius": 20,
           "goal": "Reach the high ground north of the war camp",
-          "text": "Below you: tents for a hundred, cookfires, siabra archers on the palisade - and Mag Mell's barley sacks piled under oilcloth.",
+          "text": "Below you: tents for a hundred, cookfires, siabra archers watching from the rocks - and Mag Mell's barley sacks piled under oilcloth.",
           "id": "s1"
         },
         {
@@ -2989,7 +3785,8 @@
           "goal": "Thin the furies guarding the war tent",
           "target": "dergan fury",
           "count": 3,
-          "id": "s3"
+          "id": "s3",
+          "text": "The furies are down, and nobody has noticed yet. The war tent's flap hangs open."
         },
         {
           "type": "search",
@@ -3012,7 +3809,7 @@
         {
           "type": "talk",
           "npc": "ronan",
-          "goal": "Return to Ronan",
+          "goal": "Return to Ronnat",
           "say": "Next week.\n\nTake it to the captain in Mag Mell. And thank you. The roane don't forget. ...Listen - the war bands are already moving on the east edge. They know someone was in the camp.",
           "ending": "default",
           "id": "s5"
@@ -3060,7 +3857,8 @@
           "goal": "Silence the whistlers who watch the outpost road",
           "target": "whistler",
           "count": 2,
-          "id": "s1"
+          "id": "s1",
+          "text": "The last whistler's call breaks off. Nobody on the outpost road gave the alarm - and in the outpost, someone is packing a satchel in a hurry."
         },
         {
           "type": "encounter",
@@ -3157,8 +3955,8 @@
           "type": "reach",
           "zone": 200,
           "at": [
-            1068,
-            1492
+            1098,
+            1488
           ],
           "radius": 25,
           "goal": "Reach the pens on the island's south shore",
@@ -3169,8 +3967,8 @@
           "type": "encounter",
           "zone": 200,
           "at": [
-            1062,
-            1486
+            1096,
+            1484
           ],
           "wake_m": 30,
           "goal": "Free the roane and hold the pens",
@@ -3181,10 +3979,10 @@
               "type": "defend",
               "name": "Keep the roane captives safe",
               "center": [
-                1062,
-                1486
+                1096,
+                1484
               ],
-              "radius": 30,
+              "radius": 20,
               "duration_s": 120,
               "objective": "Keep the roane captives safe",
               "announce": "You cut the first net. Every Dergan on the south shore comes running.",
@@ -3192,18 +3990,19 @@
                 "template": 60167226,
                 "name": "roane captive",
                 "level": 16,
-                "model": 365
+                "model": 539,
+                "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
               },
               "waves": {
                 "every_s": 25,
                 "count": 2,
                 "from": [
                   [
-                    1074,
-                    1492
+                    1106,
+                    1494
                   ],
                   [
-                    1052,
+                    1086,
                     1476
                   ]
                 ],
@@ -3229,10 +4028,10 @@
               "type": "boss",
               "name": "Slavemaster Cuan",
               "center": [
-                1062,
-                1486
+                1096,
+                1484
               ],
-              "radius": 30,
+              "radius": 20,
               "time_s": 480,
               "objective": "Defeat Slavemaster Cuan",
               "announce": "A Dergan with a sealskin whip wades out of the shallows. 'My stock. MY treasury.'",
@@ -3251,7 +4050,7 @@
         {
           "type": "talk",
           "npc": "ronan",
-          "goal": "Return to Ronan",
+          "goal": "Return to Ronnat",
           "say": "Every one of them. Every one.\n\nRuadhan will know by morning. Tell your captain to be quick - and when the island is stormed, the roane will carry anyone who asks across the water. That's a promise.",
           "ending": "default",
           "id": "s3"

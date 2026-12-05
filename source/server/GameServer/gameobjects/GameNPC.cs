@@ -1073,6 +1073,10 @@ namespace DOL.GS
 		}
 
 		private bool m_loadedFromScript = true;
+		/// <summary>Placed at a height on purpose (a script's spot on an upper floor the navmesh hasn't got): the ground
+		/// rule (GroundSnap) leaves it there.</summary>
+		public bool KeepsPlacedHeight { get; set; }
+
 		public bool LoadedFromScript
 		{
 			get { return m_loadedFromScript; }
@@ -2123,6 +2127,9 @@ namespace DOL.GS
 		/// <returns>true if the npc has been successfully added</returns>
 		public override bool AddToWorld()
 		{
+			// (owner 2026-12-03: a spawn left in the air or under the ground is put on it. 2026-12-04: from the place it was
+			// just given - the rule read the place it had last stood, see GroundSnap.Apply)
+			GroundSnap.Apply(this);
 			movementComponent.ForceUpdatePosition();
 
 			if (!base.AddToWorld())

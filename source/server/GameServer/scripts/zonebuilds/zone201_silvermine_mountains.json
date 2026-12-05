@@ -15,11 +15,11 @@
  "notes": "Zone brief 2026-11-22 (Zone Reviews, Silvermine tab), owner's notes: Wild (agreed), keep near 800 monsters, a few greens near Howth (a starting zone). The lake's little island is kept for the old blademaster. Coordinates are zone-local units (metres x 40).",
  "keep": [],
  "tiers": {
-  "Scar-nose": "orange",
+  "Scar-nose": "yellow",
   "Tracker Tremain": "yellow",
   "Sargoth": "orange",
-  "Boss": "orange",
-  "Nictol the Unkempt": "orange",
+  "Boss": "yellow",
+  "Nictol the Unkempt": "yellow",
   "Ualtar": "yellow",
   "Sapper": "yellow",
   "Scuttle": "yellow",
@@ -299,7 +299,7 @@
   "spraggon tinker": {
    "from": "spraggonite",
    "name": "spraggon tinker",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "spraggons",
    "aggro": [
     60,
@@ -478,7 +478,7 @@
   "Thing in the Vein": {
    "from": "deamhan creig",
    "name": "the Thing in the Vein",
-   "tier": "purple",
+   "tier": "red",
    "faction": "deamhan",
    "size": 1.8,
    "roam": 60,
@@ -682,7 +682,8 @@
     "villainous youth": 5,
     "rowdy": 3,
     "gang lookout": 1
-   }
+   },
+   "dress": "outlaws"
   },
   {
    "id": "gang_road",
@@ -740,7 +741,8 @@
     "spraggonilt": 4,
     "spraggonoll": 3,
     "spraggon tinker": 1
-   }
+   },
+   "dress": "pests"
   },
   {
    "id": "tool_cache",
@@ -768,7 +770,8 @@
    "spawn": {
     "spraggon": 4,
     "spraggonilt": 2
-   }
+   },
+   "dress": "pests"
   },
   {
    "id": "high_pastures",
@@ -826,7 +829,8 @@
    "respawn": 300,
    "spawn": {
     "spraggonet": 5
-   }
+   },
+   "dress": "pests"
   },
   {
    "id": "mine_slopes",
@@ -858,7 +862,8 @@
     "sheevra swordsman": 6,
     "sheevra archer": 3,
     "sheevra chieftain": 1
-   }
+   },
+   "dress": "sheevra_camp"
   },
   {
    "id": "mine_workings",
@@ -872,21 +877,23 @@
    "spawn": {
     "sheevra miner": 6,
     "sheevra swordsman": 3
-   }
+   },
+   "dress": "diggings"
   },
   {
    "id": "spoil_heaps",
    "kind": "camp",
    "at": [
-    50000,
-    35200
+    50400,
+    35600
    ],
    "r": 480,
    "respawn": 300,
    "spawn": {
     "sheevra archer": 4,
     "sheevra skirmisher": 3
-   }
+   },
+   "dress": "diggings"
   },
   {
    "id": "lake_camp",
@@ -901,7 +908,8 @@
     "sheevra swordsman": 4,
     "sheevra skirmisher": 2,
     "sheevra miner": 3
-   }
+   },
+   "dress": "sheevra_camp"
   },
   {
    "id": "dergal_goes",
@@ -1010,7 +1018,8 @@
    "respawn": 1500,
    "spawn": {
     "Moon-Silver Broker": 1
-   }
+   },
+   "dress": "caravan"
   },
   {
    "id": "fallen_camp",
@@ -1057,7 +1066,8 @@
    "spawn": {
     "gray spectre": 5,
     "skeletal pawn": 4
-   }
+   },
+   "dress": "miners"
   },
   {
    "id": "collapsed_shaft",
@@ -1099,6 +1109,45 @@
     "Stormlord": 1
    },
    "time": "night"
+  },
+  {
+   "id": "miners_cairn",
+   "kind": "scene",
+   "note": "The Broken Seal: the Miners' Cairn, where Sister Ethna says the forty-one names",
+   "at": [
+    48200,
+    47040
+   ],
+   "r": 150,
+   "dress": "cairn"
+  },
+  {
+   "id": "nictol_camp",
+   "kind": "scene",
+   "note": "Nictol the Unkempt: his lean-to of hides and bones in the south-west",
+   "at": [
+    4920,
+    63720
+   ],
+   "r": 240,
+   "dress": "hermit"
+  },
+  {
+   "id": "breasals_circle",
+   "kind": "scene",
+   "note": "The Walking Stones: Breasal's grandfather's circle - the one stone that didn't walk",
+   "at": [
+    25200,
+    14400
+   ],
+   "r": 300,
+   "props": [
+    [
+     1471,
+     0,
+     0
+    ]
+   ]
   }
  ]
 }

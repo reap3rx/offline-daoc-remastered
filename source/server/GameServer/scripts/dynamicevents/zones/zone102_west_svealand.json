@@ -89,14 +89,14 @@
      "boss": {
       "template": 60158532,
       "name": "Hjalmar Blood-Oath",
-      "level": 20,
+      "level": 19,
       "size": 74,
       "pos": [
        417,
        1182,
        114.2
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -362,7 +362,19 @@
          15
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60158520,
+        "level": [
+         10,
+         12
+        ],
+        "name": "blodfelag whelp"
+       },
+       "say": "Blodfelag whelps come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Runner Eydis. \"They came from over there - let's finish this.\"",
      "fail": "Runner Eydis falls. The attackers are left to do as they please - for now.",
@@ -439,14 +451,14 @@
      "boss": {
       "template": 60158521,
       "name": "Ulf the Faithless",
-      "level": 17,
+      "level": 16,
       "size": 70,
       "pos": [
        893,
        1100,
        139.7
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -752,7 +764,8 @@
          "level": [
           13,
           14
-         ]
+         ],
+         "model": 136
         }
        ]
       }
@@ -796,7 +809,8 @@
        "level": [
         13,
         14
-       ]
+       ],
+       "model": 136
       },
       {
        "template": 60161682,
@@ -832,14 +846,14 @@
      "boss": {
       "template": 60166190,
       "name": "The Elder Skogsfru",
-      "level": 16,
+      "level": 15,
       "size": 70,
       "pos": [
        642,
        275,
        146.9
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -900,7 +914,8 @@
        "level": [
         13,
         14
-       ]
+       ],
+       "model": 136
       },
       {
        "template": 60161682,
@@ -993,7 +1008,8 @@
         "level": [
          13,
          14
-        ]
+        ],
+        "model": 136
        },
        {
         "template": 60161682,
@@ -1100,7 +1116,19 @@
          15
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60166662,
+        "level": [
+         14,
+         15
+        ],
+        "name": "svartalf youngling"
+       },
+       "say": "Svartalf younglings come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Skald Bersi. \"They came from over there - let's finish this.\"",
      "fail": "Skald Bersi falls. The attackers are left to do as they please - for now.",
@@ -1169,14 +1197,14 @@
      "boss": {
       "template": 20008,
       "name": "Ulfhild the Svartalf",
-      "level": 17,
+      "level": 16,
       "size": 65,
       "pos": [
        632,
        1301,
        121.4
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -1432,7 +1460,19 @@
         ],
         "guild": "out of the endless winter"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60158514,
+        "level": [
+         15,
+         17
+        ],
+        "name": "blodfelag whelp"
+       },
+       "say": "Blodfelag whelps come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Snow in summer. My grandfather said this would come. Nobody believed him either.\"",
      "success": "The raiders break - and out of the blizzard comes the one riding it, a haxa with frost in her hair.",
@@ -1495,7 +1535,7 @@
        1060,
        136.5
       ],
-      "health_mult": 3.5,
+      "health_mult": 2.2,
       "guild": "of the Blodfelag"
      },
      "adds": {
@@ -1848,9 +1888,9 @@
       "count": 4,
       "from": [
        [
-        353,
-        792,
-        144.2
+        357,
+        799,
+        149.5
        ],
        [
         380,
@@ -1858,9 +1898,9 @@
         150.3
        ],
        [
-        330,
+        338,
         840,
-        150.0
+        152.9
        ]
       ],
       "mobs": [
@@ -1900,7 +1940,19 @@
         ],
         "guild": "the Blodfelag"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60158514,
+        "level": [
+         15,
+         17
+        ],
+        "name": "blodfelag whelp"
+       },
+       "say": "Blodfelag whelps come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first rush breaks - and the Haxa-Mother walks out of the snow.",
      "fail": "Shield-Warden Sola falls at the door.",

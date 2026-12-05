@@ -517,6 +517,7 @@ class MapView extends Control:
 	var _drag_from := Vector2.ZERO
 	var _moved := false
 	var _info := ""
+	var _info_at := Vector2(-1, -1)
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP
@@ -576,9 +577,14 @@ class MapView extends Control:
 				line += "\nLEVELS %d-%d" % [int(lv[0]), int(lv[1])]
 			consider.call(_mark_frac(Vector2(float(e.x), float(e.y)) / 0.025), line)
 		if z == w.current_zone:
-			for b in WorldLink.bot_dots():
-				var bname := Server.bot_name_at(b) if Server.active else ""
-				consider.call(_mark_frac(Vector2(b.x, b.z) / 0.025), bname.to_upper() if bname != "" else "A GAMEBOT OF YOUR REALM")
+			if Server.active:                               # (each dot with its name, in one pass - Server.bot_dots_named)
+				for d in Server.bot_dots_named():
+					var b: Vector3 = d[0]
+					var bname := String(d[1])
+					consider.call(_mark_frac(Vector2(b.x, b.z) / 0.025), bname.to_upper() if bname != "" else "A GAMEBOT OF YOUR REALM")
+			else:
+				for b in WorldLink.bot_dots():
+					consider.call(_mark_frac(Vector2(b.x, b.z) / 0.025), "A GAMEBOT OF YOUR REALM")
 			for c in WorldLink.companion_dots():
 				consider.call(_mark_frac(Vector2(c.x, c.z) / 0.025), "A COMPANION OF YOURS")
 		return best[0]
@@ -673,6 +679,9 @@ class MapView extends Control:
 				return
 		if String(w.shown.get("kind", "")) != "region":
 			if event is InputEventMouseMotion:
+				if event.position == _info_at:
+					return                                  # (the pad sends its pointer twice a frame: once is enough)
+				_info_at = event.position
 				var info := _hover_info(event.position)
 				if info != _info:
 					_info = info

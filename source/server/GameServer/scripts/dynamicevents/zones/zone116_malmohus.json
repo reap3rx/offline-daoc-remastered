@@ -194,26 +194,28 @@
        1095,
        73.6
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 163,
+      "equipment": "MidTownGuard"
      },
      "waves": {
       "every_s": 30,
       "count": 2,
       "from": [
        [
-        1272,
-        1010,
-        93.2
+        1276,
+        1165,
+        69.2
        ],
        [
-        1332,
-        1038,
-        84.7
+        1199,
+        1102,
+        69.1
        ],
        [
-        1354,
-        1100,
-        85.3
+        1199,
+        1088,
+        68.5
        ]
       ],
       "mobs": [
@@ -330,7 +332,19 @@
          46
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60164855,
+        "level": [
+         39,
+         43
+        ],
+        "name": "drakulv acolyte"
+       },
+       "say": "Drakulv acolytes come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Torvald the Cartographer. \"They came from over there - let's finish this.\"",
      "fail": "Torvald the Cartographer falls. The attackers are left to do as they please - for now.",
@@ -514,8 +528,8 @@
       ],
       "health_mult": 10,
       "template": 60167667,
-      "model": 158,
-      "equipment": "625ff360-c1cf-4560-854a-c3679ec98d55"
+      "model": 163,
+      "equipment": "MidTownGuard"
      },
      "waves": {
       "every_s": 30,
@@ -759,7 +773,9 @@
        541,
        106.5
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 163,
+      "equipment": "MidTownGuard"
      },
      "waves": {
       "every_s": 30,
@@ -829,7 +845,7 @@
    "start": "s1",
    "giver": {
     "template": 60157473,
-    "model": 160,
+    "model": 162,
     "equipment": "SvasudGuard",
     "guild": "the Oath of the Volur",
     "name": "Oath-Captain Halla",
@@ -867,9 +883,9 @@
      "objective": "Break the drakulv post on the Missionary Road",
      "announce": "The Dragon-Oath is on the Missionary Road! Break the post!",
      "center": [
-      600,
-      300,
-      84.6
+      584,
+      276,
+      71.8
      ],
      "radius": 75,
      "time_s": 1200,
@@ -921,9 +937,9 @@
      "objective": "Defeat Arch-Missionary Thrand",
      "announce": "Arch-Missionary Thrand, who sent the first preachers north: 'I converted half of Svealand. I'll pray for you too.'",
      "center": [
-      600,
-      300,
-      84.6
+      584,
+      276,
+      71.8
      ],
      "radius": 80,
      "time_s": 1200,
@@ -1216,7 +1232,7 @@
    "start": "s1",
    "giver": {
     "template": 60157473,
-    "model": 160,
+    "model": 163,
     "equipment": "SvasudGuard",
     "guild": "the Oath of the Volur",
     "name": "Shield-Maiden Hild",
@@ -1254,9 +1270,9 @@
      "objective": "Break the drakulv on the Armguard Lines",
      "announce": "The Dragon-Oath is on the Armguard Lines! Break them!",
      "center": [
-      750,
-      850,
-      100.9
+      794,
+      846,
+      69.4
      ],
      "radius": 75,
      "time_s": 1200,
@@ -1308,43 +1324,44 @@
      "objective": "Keep Volva Asa alive while the banner goes up",
      "announce": "Volva Asa is raising the volur's banner on the lines - and the drakulv are coming for it!",
      "center": [
-      750,
-      850,
-      100.9
+      794,
+      846,
+      69.4
      ],
      "radius": 80,
      "duration_s": 240,
      "protect": {
       "template": 60157473,
-      "model": 157,
+      "model": 164,
       "guild": "the Oath of the Volur",
       "name": "Volva Asa",
       "level": 54,
       "health_mult": 8,
       "pos": [
-       750,
-       850,
-       100.9
-      ]
+       794,
+       846,
+       69.4
+      ],
+      "equipment": "ShamanTrainer"
      },
      "waves": {
       "every_s": 28,
       "count": 4,
       "from": [
        [
-        690,
-        820,
-        158.5
+        801,
+        916,
+        80.9
        ],
        [
-        810,
-        880,
-        69.3
+        794,
+        911,
+        82.3
        ],
        [
-        750,
-        790,
-        127.7
+        801,
+        776,
+        83.3
        ]
       ],
       "mobs": [
@@ -1375,7 +1392,19 @@
         ],
         "guild": "Gjalpinulva's Drakulv"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160110,
+        "level": [
+         51,
+         53
+        ],
+        "name": "drakulv acolyte"
+       },
+       "say": "Drakulv acolytes come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"It's up. Let the Hierophant see it from his temple.\"",
      "success": "They break - and whoever leads them comes out.",
@@ -1395,9 +1424,9 @@
      "objective": "Defeat Line-Jarl Steinolf",
      "announce": "Line-Jarl Steinolf, in drakulv scale over his old huscarl's mail: 'I swore to Eirik once. The Mother pays better.'",
      "center": [
-      750,
-      850,
-      100.9
+      794,
+      846,
+      69.4
      ],
      "radius": 80,
      "time_s": 1200,
@@ -1694,9 +1723,9 @@
      "objective": "Keep the host's captain alive at the Missionary Road",
      "announce": "The drakulv is coming back for the Missionary Road! The host will hold as long as it can - help them, or it falls!",
      "center": [
-      600,
-      300,
-      84.6
+      584,
+      276,
+      71.8
      ],
      "radius": 80,
      "duration_s": 600,
@@ -1708,9 +1737,9 @@
       "name": "Oath-Captain of the Volur",
       "level": 55,
       "pos": [
-       600,
-       300,
-       84.6
+       584,
+       276,
+       71.8
       ],
       "health_mult": 14
      },
@@ -1719,18 +1748,18 @@
       "count": 4,
       "from": [
        [
-        540,
-        270,
-        71.9
+        654,
+        276,
+        71.0
        ],
        [
-        660,
-        330,
-        139.2
+        514,
+        283,
+        74.0
        ],
        [
-        600,
-        240,
+        514,
+        269,
         70.6
        ]
       ],
@@ -1762,7 +1791,19 @@
         ],
         "guild": "Gjalpinulva's Drakulv"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160115,
+        "level": [
+         50,
+         52
+        ],
+        "name": "drakulv acolyte"
+       },
+       "say": "Drakulv acolytes come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "The drakulv breaks against the line. The Missionary Road holds - and the clock starts again.",
@@ -1866,7 +1907,19 @@
         ],
         "guild": "the Scale-Traders"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 55003,
+        "level": [
+         50,
+         52
+        ],
+        "name": "svartalf youngling"
+       },
+       "say": "Svartalf younglings come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "The drakulv breaks against the line. The Svartalf Foist holds - and the clock starts again.",
@@ -1902,9 +1955,9 @@
      "objective": "Keep the host's captain alive at the Armguard Lines",
      "announce": "The drakulv is coming back for the Armguard Lines! The host will hold as long as it can - help them, or it falls!",
      "center": [
-      750,
-      850,
-      100.9
+      794,
+      846,
+      69.4
      ],
      "radius": 80,
      "duration_s": 600,
@@ -1916,9 +1969,9 @@
       "name": "Oath-Captain of the Volur",
       "level": 55,
       "pos": [
-       750,
-       850,
-       100.9
+       794,
+       846,
+       69.4
       ],
       "health_mult": 14
      },
@@ -1927,19 +1980,19 @@
       "count": 4,
       "from": [
        [
-        690,
-        820,
-        158.5
+        801,
+        916,
+        80.9
        ],
        [
-        810,
-        880,
-        69.3
+        794,
+        911,
+        82.3
        ],
        [
-        750,
-        790,
-        127.7
+        801,
+        776,
+        83.3
        ]
       ],
       "mobs": [
@@ -1970,7 +2023,19 @@
         ],
         "guild": "the drakulv's hounds"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160110,
+        "level": [
+         51,
+         53
+        ],
+        "name": "drakulv acolyte"
+       },
+       "say": "Drakulv acolytes come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "The drakulv breaks against the line. The Armguard Lines holds - and the clock starts again.",
@@ -2074,7 +2139,19 @@
         ],
         "guild": "the Hierophant's Disciples"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160111,
+        "level": [
+         53,
+         55
+        ],
+        "name": "drakulv acolyte"
+       },
+       "say": "Drakulv acolytes come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "The drakulv breaks against the line. The Temple Steps holds - and the clock starts again.",
@@ -2105,7 +2182,7 @@
    "start": "t1",
    "giver": {
     "template": 60157473,
-    "model": 157,
+    "model": 959,
     "guild": "the Oath of the Volur",
     "name": "Volva Groa",
     "level": 60,
@@ -2151,9 +2228,9 @@
      "objective": "Defeat the Drakulv Hierophant",
      "announce": "The Hierophant rises from the altar, in robes of red scale, the dragon's eye burning on his brow: 'Groa. You brought me the rest of her name. How kind.'",
      "center": [
-      900,
-      1380,
-      133.8
+      880,
+      1316,
+      70.6
      ],
      "radius": 90,
      "time_s": 2700,

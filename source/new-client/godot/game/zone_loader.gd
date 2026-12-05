@@ -685,7 +685,48 @@ func set_light_level(level: float) -> void:
 		if is_instance_valid(o):
 			o.light_energy = float(o.get_meta("base_energy")) * (0.15 + 0.85 * level)
 			if bool(o.get_meta("fire", false)) or o.name == "Torch":
-				var want := shadows and (o.name != "Torch" or o.has_meta("flicker"))
+				# a fire casts only while it holds one of the few shadow places (share_fire_shadows); your lantern always
+				var want := shadows and (o.has_meta("flicker") if o.name == "Torch" else bool(o.get_meta("shadow_slot", false)))
+				if o.shadow_enabled != want:
+					o.shadow_enabled = want
+
+
+## Owner 2026-12-04 (the belt lantern flickering at night near a town: "I was near a town, so I think it was shadow
+## competition"): every fire of every loaded zone cast its shadow after dark, and Godot has room for only a few omni
+## shadows at full size - the lights swapped places in its shadow atlas frame by frame and a broad patch of ground
+## round you blinked between two shades. Now only the fires nearest you (FIRE_SHADOWS, within FIRE_SHADOW_M - their
+## shadows fade out by 25 m anyway) cast; one that holds a place keeps it until another is FIRE_SHADOW_STICKY m nearer.
+## SkySystem calls this a few times a second.
+const FIRE_SHADOWS := 3
+const FIRE_SHADOW_M := 30.0
+const FIRE_SHADOW_STICKY := 3.0
+
+
+static func share_fire_shadows(zones: Array, at: Vector3) -> void:
+	var cands := []
+	for zl in zones:
+		var z := zl as ZoneLoader
+		if z == null:
+			continue
+		for o in z._lights:
+			if not is_instance_valid(o) or not bool(o.get_meta("fire", false)):
+				continue
+			var d := o.global_position.distance_to(at)
+			if not o.visible or not o.is_visible_in_tree() or d > FIRE_SHADOW_M:
+				o.set_meta("shadow_slot", false)
+			else:
+				cands.append([d - (FIRE_SHADOW_STICKY if bool(o.get_meta("shadow_slot", false)) else 0.0), o, z])
+	cands.sort_custom(func(a, b): return a[0] < b[0])
+	for i in cands.size():
+		cands[i][1].set_meta("shadow_slot", i < FIRE_SHADOWS)
+	for zl in zones:
+		var z := zl as ZoneLoader
+		if z == null:
+			continue
+		var shadows := flicker_enabled and z._light_level > 0.35
+		for o in z._lights:
+			if is_instance_valid(o) and bool(o.get_meta("fire", false)):
+				var want := shadows and bool(o.get_meta("shadow_slot", false))
 				if o.shadow_enabled != want:
 					o.shadow_enabled = want
 
@@ -884,7 +925,75 @@ func remove_placed_light(at: Vector3) -> void:
 
 # ---------------------------------------------------------------- fixtures
 
+## Buildings the zone's own file hasn't got (claude 2026-12-04, the quality pass: the strongholds the stories name -
+## Ulfhamr, Hrafnsholm, the Blood-Hall... - stood as tents and banners; owner: "If you need Godot open for buildings
+## you'd like to place, you have my permission"). res://game/world/zone_additions.json, by zone id: the game's own
+## building models, read from the zone folder that has one ("zone": 106, "file": "models/nwerefort.gltf", its textures
+## from there too), stood on the ground at "pos" [x, z] (zone metres; [x, y, z] gives the height), "sink" metres into
+## it, turned "yaw" degrees, at "scale"; walled like the zone's own Collide fixtures unless "collide" is false; "remove"
+## [[x, z], ...] takes away the zone's own fixtures standing there (a tree in the hall's floor). Content
+## is per computer (each one converts its own), so they live here, in the game, not in the zone's file.
+const ADDITIONS := "res://game/world/zone_additions.json"
+static var _additions = null
+var _src_mats := {}
+
+
+func _add_buildings() -> void:
+	if _additions == null:
+		_additions = {}
+		if FileAccess.file_exists(ADDITIONS):
+			var all = JSON.parse_string(FileAccess.get_file_as_string(ADDITIONS))
+			if all is Dictionary:
+				_additions = all
+	var mine = (_additions as Dictionary).get(str(int(info.get("id", -1))), [])
+	if not (mine is Array):
+		return
+	for a in mine:
+		if not (a is Dictionary) or not a.has("file") or not a.has("pos"):
+			continue
+		var src := int(a.get("zone", info.get("id", -1)))
+		var file := String(a.file) if src == int(info.get("id", -1)) else "../zone%03d/%s" % [src, String(a.file)]
+		if not FileAccess.file_exists(dir.path_join(file)):
+			push_warning("zone_additions: no %s" % dir.path_join(file))
+			continue
+		var m := -1
+		for i in info.models.size():
+			if String(info.models[i].file) == file:
+				m = i
+				break
+		if m < 0:
+			var entry := {"name": String(a.get("name", file.get_file().get_basename())), "file": file, "ambient_only": false}
+			if src != int(info.get("id", -1)):
+				entry["src_zone"] = src
+			info.models.append(entry)
+			m = info.models.size() - 1
+		for r in a.get("remove", []):                      # (the zone's own trees it would stand on, by where they stand)
+			info.fixtures = info.fixtures.filter(func(f): return absf(float(f.pos[0]) - float(r[0])) > 1.0 \
+					or absf(float(f.pos[2]) - float(r[1])) > 1.0)
+		var p: Array = a.pos
+		var at := Vector3(float(p[0]), 0.0, float(p[1])) if p.size() == 2 else Vector3(float(p[0]), float(p[1]), float(p[2]))
+		if p.size() == 2:
+			at.y = _grid_height(at.x, at.z) - float(a.get("sink", 0.0))
+		info.fixtures.append({"m": m, "name": String(a.get("name", "")), "pos": [at.x, at.y, at.z],
+				"yaw": float(a.get("yaw", 0.0)), "scale": float(a.get("scale", 1.0)),
+				"collide": bool(a.get("collide", true)), "source": "added", "id": -1})
+
+
+## An added building's materials: its own zone's textures, in this zone's texture set.
+func _src_materials(src: int) -> NifMaterials:
+	if not _src_mats.has(src):
+		var base := dir.path_join("../zone%03d" % src)
+		var folders := {}
+		for k in info.texture_sets:
+			folders[k] = base.path_join(info.texture_sets[k])
+		var nm := NifMaterials.new(folders, texture_set)
+		nm.world = true
+		_src_mats[src] = nm
+	return _src_mats[src]
+
+
 func _build_fixtures() -> void:
+	_add_buildings()
 	var per_model := {}
 	for f in info.fixtures:
 		var m := int(f.m)
@@ -921,7 +1030,11 @@ func _build_fixtures() -> void:
 	for m in per_model:
 		var model: Dictionary = info.models[m]
 		var tm := Time.get_ticks_usec()
+		var own := materials
+		if model.has("src_zone"):                          # (an added building: its textures are its own zone's)
+			materials = _src_materials(int(model.src_zone))
 		var parts := _load_model(dir.path_join(model.file), bool(model.get("ambient_only", false)))
+		materials = own
 		prof["models"] = int(prof.get("models", 0)) + Time.get_ticks_usec() - tm
 		if parts.is_empty() or (parts.meshes.is_empty() and parts.particles.is_empty() and parts.doors.is_empty()):
 			continue

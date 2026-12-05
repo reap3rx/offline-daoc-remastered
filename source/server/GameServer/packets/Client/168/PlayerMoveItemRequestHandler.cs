@@ -40,7 +40,8 @@ namespace DOL.GS.PacketHandler.Client.v168
 
             bool isFromSlotValid = fromClientSlot is (>= eInventorySlot.Ground and <= eInventorySlot.LastBackpack) or
                                                      (>= eInventorySlot.FirstVault and <= eInventorySlot.LastVault) or
-                                                     (>= eInventorySlot.FirstBagHorse and <= eInventorySlot.LastBagHorse);
+                                                     (>= eInventorySlot.FirstBagHorse and <= eInventorySlot.LastBagHorse) ||
+                                   Backpack.IsSlot(client.Player, fromClientSlot);             // a bought backpack place
 
             if (!isFromSlotValid)
             {
@@ -51,7 +52,8 @@ namespace DOL.GS.PacketHandler.Client.v168
             bool isToSlotValid = toClientSlot is eInventorySlot.GeneralVault or
                                                  (>= eInventorySlot.Ground and <= eInventorySlot.LastBackpack) or
                                                  (>= eInventorySlot.FirstVault and <= eInventorySlot.LastVault) or
-                                                 (>= eInventorySlot.FirstBagHorse and <= eInventorySlot.LastBagHorse);
+                                                 (>= eInventorySlot.FirstBagHorse and <= eInventorySlot.LastBagHorse) ||
+                                 Backpack.IsSlot(client.Player, toClientSlot);
 
             if (!isToSlotValid)
             {

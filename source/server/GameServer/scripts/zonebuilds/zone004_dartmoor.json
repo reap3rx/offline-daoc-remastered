@@ -309,8 +309,8 @@
    "id": "cp1_garrison",
    "kind": "camp",
    "at": [
-    9200,
-    28800
+    10240,
+    26800
    ],
    "r": 640,
    "respawn": 360,
@@ -391,7 +391,8 @@
     "granite giant herdsman": 2,
     "granite giant": 3,
     "granite giant stonecaller": 1
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "cp2_moor",
@@ -426,13 +427,12 @@
    "id": "cp3_garrison",
    "kind": "camp",
    "at": [
-    30400,
+    29600,
     32000
    ],
    "r": 640,
    "respawn": 900,
    "spawn": {
-    "the Stone-Herald": 1,
     "granite giant gatherer": 3
    }
   },
@@ -505,7 +505,8 @@
    "spawn": {
     "granite giant outlooker": 3,
     "granite giant pounder": 3
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "cp4_road",
@@ -606,6 +607,42 @@
     "Dartmoor pony"
    ],
    "block": "all"
+  },
+  {
+   "id": "penrose_wreck",
+   "kind": "scene",
+   "note": "The Penrose drove's second camp, west of the drovers' camp - carts overturned by the giants",
+   "at": [
+    50000,
+    9200
+   ],
+   "r": 360,
+   "dress": "curmudgeons"
+  },
+  {
+   "id": "herald_stones",
+   "kind": "camp",
+   "note": "The Stone-Herald among the old standing stones east of the stonecallers' ring",
+   "at": [
+    33400,
+    34000
+   ],
+   "r": 240,
+   "respawn": 1200,
+   "spawn": {
+    "the Stone-Herald": 1
+   }
+  },
+  {
+   "id": "giants_throne",
+   "kind": "scene",
+   "note": "The Giants' Throne: Gogmagog's seat of raw granite, ringed with standing stones",
+   "at": [
+    49400,
+    56400
+   ],
+   "r": 240,
+   "dress": "stone_ring"
   }
  ]
 }

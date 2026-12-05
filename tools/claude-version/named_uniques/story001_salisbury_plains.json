@@ -844,6 +844,76 @@
     "Hits": 22
    },
    "lore": "Cut from a granite giant's knuckle-guard."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Barrow-Watch Bracer",
+   "base": [
+    41,
+    33
+   ],
+   "level": 27,
+   "bonuses": {
+    "Dex": 9,
+    "Qui": 9,
+    "Str": 4,
+    "Hits": 23
+   },
+   "lore": "Scuffed leather, stamped with the Watch's dragon."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Downs-Turf Cloak",
+   "base": [
+    41,
+    26
+   ],
+   "level": 27,
+   "bonuses": {
+    "Con": 9,
+    "Hits": 27,
+    "Body": 3,
+    "Crush": 3,
+    "Slash": 3
+   },
+   "lore": "Green wool the colour of the barrow downs."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Tregear's Tin Signet",
+   "base": [
+    41,
+    35
+   ],
+   "level": 28,
+   "bonuses": {
+    "Qui": 9,
+    "Con": 5,
+    "Dex": 5,
+    "Hits": 17,
+    "Power": 3
+   },
+   "lore": "A heavy ring of Cornish tin. It was a tin-reeve's."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Outrider's Watch-Horn",
+   "base": [
+    41,
+    29
+   ],
+   "level": 28,
+   "bonuses": {
+    "Str": 9,
+    "Con": 9,
+    "Dex": 5,
+    "Hits": 24
+   },
+   "lore": "A small horn on a thong. The Watch's outriders blow it twice for help."
   }
  ]
 }

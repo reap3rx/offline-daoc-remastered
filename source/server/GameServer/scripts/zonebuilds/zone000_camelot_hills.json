@@ -25,11 +25,11 @@
   "Mulgrut Maggot": "blue",
   "Hugrath Wormly": "yellow",
   "Aithne Con": "yellow",
-  "Fielath": "orange",
+  "Fielath": "yellow",
   "Weakened demon": "yellow",
   "Cilydd Difwych": "yellow",
   "Cyfer Difwych": "yellow",
-  "Cyfwlch Difwych": "orange",
+  "Cyfwlch Difwych": "yellow",
   "Dwarven Priest": "blue"
  },
  "factions": {
@@ -748,7 +748,8 @@
    "respawn": 300,
    "spawn": {
     "convert guard": 4
-   }
+   },
+   "dress": "druids"
   },
   {
    "id": "north_heath",
@@ -778,7 +779,8 @@
    "respawn": 300,
    "spawn": {
     "young poacher": 4
-   }
+   },
+   "dress": "trappers"
   },
   {
    "id": "spriggarn_hills",
@@ -871,7 +873,8 @@
     "cutpurse": 4,
     "bandit": 2,
     "bandit lieutenant": 1
-   }
+   },
+   "dress": "bandits"
   },
   {
    "id": "road_gang_walk",
@@ -951,7 +954,8 @@
     "bandit henchman": 3,
     "bandit thaumaturge": 2,
     "bandit lieutenant": 1
-   }
+   },
+   "dress": "bandits"
   },
   {
    "id": "difwych_hills",
@@ -1044,7 +1048,8 @@
     "crimson acolyte": 6,
     "crimson initiate": 3,
     "crimson tomb-warden": 1
-   }
+   },
+   "dress": "wicker_circle"
   },
   {
    "id": "tomb_rite",
@@ -1059,7 +1064,8 @@
     "crimson acolyte": 3,
     "undead filidh": 2,
     "rotting zombie": 2
-   }
+   },
+   "dress": "torch_ring"
   },
   {
    "id": "tomb_watch",
@@ -1116,7 +1122,8 @@
     "large skeleton": 3,
     "putrid zombie": 2,
     "undead filidh": 1
-   }
+   },
+   "dress": "cairn"
   },
   {
    "id": "df_mouth",
@@ -1240,7 +1247,8 @@
     "bandit henchman": 4,
     "bandit thaumaturge": 2,
     "bandit leader": 1
-   }
+   },
+   "dress": "bandits"
   },
   {
    "id": "old_fort_road",
@@ -1267,6 +1275,28 @@
     "bandit": 2,
     "bandit henchman": 1
    }
+  },
+  {
+   "id": "caddoc_camp",
+   "kind": "scene",
+   "note": "What the Tomb Keeps: Caddoc's cold camp below the tomb",
+   "at": [
+    52000,
+    41400
+   ],
+   "r": 160,
+   "dress": "lookouts"
+  },
+  {
+   "id": "cutpurse_camp",
+   "kind": "scene",
+   "note": "A Friend for the Road (companion): the cutpurses' camp south-east of Cotswold",
+   "at": [
+    20000,
+    36000
+   ],
+   "r": 240,
+   "dress": "bandits"
   }
  ]
 }

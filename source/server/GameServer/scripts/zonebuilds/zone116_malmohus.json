@@ -332,8 +332,8 @@
    "id": "cp1_garrison",
    "kind": "camp",
    "at": [
-    24000,
-    12000
+    23360,
+    11040
    ],
    "r": 640,
    "respawn": 360,
@@ -341,7 +341,8 @@
     "drakulv sacrificer": 1,
     "drakulv missionary": 4,
     "patrolling drakulv": 3
-   }
+   },
+   "dress": "order_camp"
   },
   {
    "id": "cp1_road",
@@ -372,7 +373,8 @@
     "svartalf bloodbinder": 1,
     "svartalf foister": 4,
     "svartalf infiltrator": 3
-   }
+   },
+   "dress": "miners"
   },
   {
    "id": "cp2_foist",
@@ -408,8 +410,8 @@
    "id": "cp3_garrison",
    "kind": "camp",
    "at": [
-    30000,
-    34000
+    31760,
+    33840
    ],
    "r": 640,
    "respawn": 360,
@@ -417,7 +419,8 @@
     "drakulv sacrificer": 1,
     "drakulv armguard": 4,
     "drakulv axehand": 2
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "cp3_lines",
@@ -449,7 +452,8 @@
     "drakulv executioner": 1,
     "drakulv protector": 3,
     "drakulv attendant": 3
-   }
+   },
+   "dress": "wicker_circle"
   },
   {
    "id": "cp4_steps",
@@ -472,15 +476,16 @@
    "id": "disciples",
    "kind": "camp",
    "at": [
-    18400,
-    49600
+    18880,
+    51360
    ],
    "r": 480,
    "respawn": 600,
    "spawn": {
     "drakulv disciple": 3,
     "drakulv soultrapper": 2
-   }
+   },
+   "dress": "torch_ring"
   },
   {
    "id": "temple_guard",
@@ -494,14 +499,15 @@
    "spawn": {
     "Temple-Warden Brandr": 1,
     "drakulv attendant": 2
-   }
+   },
+   "dress": "torch_ring"
   },
   {
    "id": "wyrm_temple",
    "kind": "clear",
    "at": [
-    36000,
-    55200
+    35200,
+    52640
    ],
    "r": 2400,
    "names": [
@@ -589,6 +595,39 @@
     "Temple-Warden Brandr"
    ],
    "block": "all"
+  },
+  {
+   "id": "temple_mouth",
+   "kind": "scene",
+   "note": "The Wyrm-Temple: the altar, torches and stones before the temple's mouth",
+   "at": [
+    35280,
+    53600
+   ],
+   "r": 2000,
+   "dress": "wicker_circle"
+  },
+  {
+   "id": "bloodbinders_altar",
+   "kind": "scene",
+   "note": "The Bloodbinders: the svartalf bloodbinders' altar by the foist",
+   "at": [
+    56160,
+    25600
+   ],
+   "r": 160,
+   "dress": "wicker_circle"
+  },
+  {
+   "id": "rite_fire",
+   "kind": "scene",
+   "note": "The Rite: the sacrificers' rite-fire on the lines",
+   "at": [
+    36200,
+    36200
+   ],
+   "r": 160,
+   "dress": "torch_ring"
   }
  ]
 }

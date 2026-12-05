@@ -338,7 +338,19 @@
          16
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60157981,
+        "level": [
+         13,
+         15
+        ],
+        "name": "arachite hatchling"
+       },
+       "say": "Arachite hatchlings come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Sven the Webcutter. \"They came from over there - let's finish this.\"",
      "fail": "Sven the Webcutter falls. The attackers are left to do as they please - for now.",
@@ -436,7 +448,20 @@
          15
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 60157981,
+        "name": "arachite broodling",
+        "level": [
+         13,
+         15
+        ]
+       },
+       "say": "The High Priestess calls the brood - broodlings drop from the trees!"
+      }
      },
      "success": "The Arachite High Priestess falls. The way is safe again.",
      "fail": "The Arachite High Priestess slips away - for now.",
@@ -461,9 +486,9 @@
      "objective": "Drive the arachite shadowslinkers off the road to Galplen",
      "announce": "With The Arachite Brood lost, the arachite shadowslinkers have spread down onto the road to Galplen and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      550,
-      575,
-      121.0
+      470,
+      590,
+      120.7
      ],
      "radius": 70,
      "count": 10,
@@ -499,9 +524,9 @@
       "name": "Arachite shadowslinker warleader",
       "level": 17,
       "pos": [
-       550,
-       575,
-       121.0
+       470,
+       590,
+       120.7
       ],
       "health_mult": 2
      },
@@ -522,9 +547,9 @@
      "objective": "Protect Roadwarden Ylva, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Ylva has come out to set the road to Galplen right. The arachite shadowslinkers are coming back for it!",
      "center": [
-      550,
-      575,
-      121.0
+      470,
+      590,
+      120.7
      ],
      "radius": 70,
      "duration_s": 120,
@@ -532,9 +557,9 @@
       "name": "Roadwarden Ylva",
       "level": 16,
       "pos": [
-       550,
-       575,
-       121.0
+       470,
+       590,
+       120.7
       ],
       "health_mult": 10,
       "template": 60167290,
@@ -546,19 +571,19 @@
       "count": 2,
       "from": [
        [
-        486,
-        632,
-        122.2
+        522,
+        620,
+        121.8
        ],
        [
-        465,
-        569,
-        121.1
+        425,
+        590,
+        123.0
        ],
        [
-        496,
-        510,
-        121.2
+        470,
+        635,
+        123.1
        ]
       ],
       "mobs": [
@@ -1102,7 +1127,19 @@
          13
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60159827,
+        "level": [
+         10,
+         13
+        ],
+        "name": "decaying trollkin"
+       },
+       "say": "Decaying trollkin come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"The tower holds! Drinks are on me when the quartermaster isn't looking.\"",
      "success": "The walking dead break off the attack. Sentry Tower holds.",
@@ -1249,7 +1286,19 @@
          13
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60159827,
+        "level": [
+         10,
+         13
+        ],
+        "name": "decaying trollkin"
+       },
+       "say": "Decaying trollkin come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Sentry Tower is ours again. The quartermaster will be glad to see you.\"",
      "success": "Sentry Tower is held by the realm again. Its garrison and quartermaster are back.",
@@ -1636,7 +1685,7 @@
        1000,
        124.3
       ],
-      "health_mult": 4,
+      "health_mult": 3.0,
       "guild": "Get of Hati"
      },
      "adds": {
@@ -1790,7 +1839,19 @@
         ],
         "guild": "running with Fenrir's Kin"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60166670,
+        "level": [
+         25,
+         27
+        ],
+        "name": "svartalf youngling"
+       },
+       "say": "Svartalf younglings come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Groa saw this night years ago. She said someone would come. I didn't believe her.\"",
      "success": "Wolves and svartalf both fall back - and a wyrm-priest in red scale walks out of the willows, alone, smiling.",

@@ -81,14 +81,14 @@
      "boss": {
       "template": 60164910,
       "name": "The Burning Wickerman",
-      "level": 32,
+      "level": 31,
       "size": 67,
       "pos": [
        784,
        325,
        131.2
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -123,13 +123,13 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Phantom Wickermans Hold the Road to Druim Ligen",
-     "objective": "Drive the phantom wickermans off the road to Druim Ligen",
-     "announce": "With The Phantom Wickermen lost, the phantom wickermans have spread down onto the road to Druim Ligen and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "The Phantom Wickermen Hold the Road to Druim Ligen",
+     "objective": "Drive the phantom wickermen off the road to Druim Ligen",
+     "announce": "With The Phantom Wickermen lost, the phantom wickermen have spread down onto the road to Druim Ligen and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      988,
-      431,
-      157.0
+      960,
+      220,
+      120.2
      ],
      "radius": 70,
      "count": 10,
@@ -157,13 +157,13 @@
       "name": "Phantom wickerman warleader",
       "level": 31,
       "pos": [
-       988,
-       431,
-       157.0
+       960,
+       220,
+       120.2
       ],
       "health_mult": 2
      },
-     "success": "The phantom wickermans are gone from the road to Druim Ligen. It will need setting right.",
+     "success": "The phantom wickermen are gone from the road to Druim Ligen. It will need setting right.",
      "fail": "",
      "on_success": "o2",
      "on_fail": "o1",
@@ -178,11 +178,11 @@
      "type": "defend",
      "name": "Set It Right",
      "objective": "Protect Roadwarden Aine, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Aine has come out to set the road to Druim Ligen right. The phantom wickermans are coming back for it!",
+     "announce": "Roadwarden Aine has come out to set the road to Druim Ligen right. The phantom wickermen are coming back for it!",
      "center": [
-      988,
-      431,
-      157.0
+      960,
+      220,
+      120.2
      ],
      "radius": 70,
      "duration_s": 120,
@@ -190,30 +190,32 @@
       "name": "Roadwarden Aine",
       "level": 30,
       "pos": [
-       988,
-       431,
-       157.0
+       960,
+       220,
+       120.2
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 314,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "waves": {
       "every_s": 30,
       "count": 2,
       "from": [
        [
-        908,
-        458,
-        155.0
+        900,
+        250,
+        128.3
        ],
        [
-        913,
-        392,
-        158.0
+        950,
+        280,
+        147.4
        ],
        [
-        964,
-        349,
-        156.3
+        1000,
+        260,
+        129.9
        ]
       ],
       "mobs": [
@@ -236,8 +238,8 @@
       ]
      },
      "thanks": "\"That's done - the road to Druim Ligen is safe again. Thank you.\"",
-     "success": "The phantom wickermans break and scatter. The road to Druim Ligen is open again.",
-     "fail": "Roadwarden Aine falls, and the phantom wickermans take the road back.",
+     "success": "The phantom wickermen break and scatter. The road to Druim Ligen is open again.",
+     "fail": "Roadwarden Aine falls, and the phantom wickermen take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -338,7 +340,19 @@
          24
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60166584,
+        "level": [
+         21,
+         24
+        ],
+        "name": "wisp mote"
+       },
+       "say": "Wisp motes come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Muireann the Woodward. \"They came from over there - let's finish this.\"",
      "fail": "Muireann the Woodward falls. The attackers are left to do as they please - for now.",
@@ -415,14 +429,14 @@
      "boss": {
       "template": 60168131,
       "name": "Elder Irewood",
-      "level": 30,
+      "level": 29,
       "size": 67,
       "pos": [
        501,
        546,
        166.8
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -768,14 +782,14 @@
      "boss": {
       "template": 60167968,
       "name": "Cathal of the Four Winds",
-      "level": 9,
+      "level": 8,
       "size": 67,
       "pos": [
        1324,
        883,
        126.0
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -891,7 +905,7 @@
       ],
       "health_mult": 10,
       "template": 60165770,
-      "model": 389,
+      "model": 303,
       "equipment": "d8359758-1be0-4703-95f9-4e17bbb88a2b"
      },
      "waves": {
@@ -1016,48 +1030,6 @@
      }
     },
     {
-     "id": "a2",
-     "type": "boss",
-     "name": "The Wrathful One",
-     "objective": "Defeat the Wrathful One",
-     "announce": "The Wrathful One stands at the sprites' blackthorn. Bring friends.",
-     "center": [
-      453,
-      277,
-      129.6
-     ],
-     "radius": 70,
-     "time_s": 1200,
-     "boss": {
-      "template": 60157888,
-      "name": "The Wrathful One",
-      "level": 15,
-      "size": 68,
-      "pos": [
-       453,
-       277,
-       129.6
-      ],
-      "health_mult": 2.5
-     },
-     "adds": {
-      "every_s": 60,
-      "count": 2,
-      "mobs": [
-       {
-        "template": 60157888,
-        "name": "anger sprite",
-        "level": [
-         11,
-         13
-        ]
-       }
-      ]
-     },
-     "success": "The Wrathful One falls. The way is safe again.",
-     "fail": "The Wrathful One slips away - for now.",
-     "on_success": "end",
-     "on_fail": "o1",
      "reward": {
       "xp_pct": 20,
       "copper_per_level": 150,
@@ -1068,7 +1040,86 @@
         "silver_chance": 20
        }
       ]
-     }
+     },
+     "id": "a2",
+     "type": "defend",
+     "name": "Cut the Blackthorn",
+     "objective": "Keep Thorn-Cutter Sadhbh alive while she cuts the blackthorn down",
+     "announce": "Thorn-Cutter Sadhbh of the Rowan comes up from the fields with a billhook and a sack of salt. 'Hold them off me. Cut it, salt it, and it won't grow back angry.'",
+     "center": [
+      453,
+      277,
+      129.6
+     ],
+     "radius": 60,
+     "duration_s": 120,
+     "protect": {
+      "template": 60167226,
+      "name": "Thorn-Cutter Sadhbh",
+      "level": 13,
+      "model": 346,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
+      "pos": [
+       451,
+       281,
+       129.6
+      ],
+      "health_mult": 5,
+      "guild": "Order of the Rowan"
+     },
+     "waves": {
+      "every_s": 25,
+      "count": 3,
+      "from": [
+       [
+        430,
+        262,
+        129.6
+       ],
+       [
+        474,
+        262,
+        129.6
+       ],
+       [
+        455,
+        300,
+        129.6
+       ]
+      ],
+      "mobs": [
+       {
+        "template": 60157888,
+        "name": "anger sprite",
+        "level": [
+         11,
+         13
+        ]
+       },
+       {
+        "template": 60163477,
+        "name": "lunantishee",
+        "level": [
+         8,
+         9
+        ]
+       },
+       {
+        "template": 60157888,
+        "name": "wrathful sprite",
+        "level": [
+         13,
+         14
+        ],
+        "size": 60
+       }
+      ]
+     },
+     "thanks": "Down, and salted. It'll be a meadow by spring, and nothing in it will scream at you.",
+     "success": "The last of the blackthorn comes down. The sprites drift off, sulking, with nothing left to be angry in.",
+     "fail": "Sadhbh drops her billhook and runs. The blackthorn shrieks behind her.",
+     "on_success": "end",
+     "on_fail": "o1"
     },
     {
      "id": "o1",
@@ -1144,7 +1195,9 @@
        382,
        131.2
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 303,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "waves": {
       "every_s": 30,
@@ -1282,7 +1335,19 @@
          32
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 10107,
+        "level": [
+         28,
+         30
+        ],
+        "name": "lesser manes"
+       },
+       "say": "Lesser manes come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Still standing. Still standing! Druim Ligen owes you a drink.\"",
      "success": "The manes break - and the gate roars. Something big is climbing through.",
@@ -1310,9 +1375,9 @@
      "boss": {
       "template": 12359,
       "name": "Morcant of the Gate",
-      "level": 36,
+      "level": 35,
       "size": 75,
-      "health_mult": 2.0,
+      "health_mult": 1.8,
       "guild": "Lord of the Burning Gate"
      },
      "adds": {
@@ -1580,7 +1645,7 @@
       "name": "the Lord of Misrule",
       "level": 37,
       "size": 70,
-      "health_mult": 2.0,
+      "health_mult": 1.8,
       "guild": "of the Fool's Court"
      },
      "adds": {
@@ -1659,13 +1724,14 @@
       "template": 0,
       "name": "Miller Fionnuala",
       "level": 16,
-      "model": 365,
+      "model": 317,
       "pos": [
        1238,
        700,
        121.0
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
      },
      "waves": {
       "every_s": 25,
@@ -1696,7 +1762,19 @@
          18
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60165989,
+        "level": [
+         16,
+         18
+        ],
+        "name": "siabra recruit"
+       },
+       "say": "Siabra recruits come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"My stones are whole. Go - they're at the ferry!\"",
      "success": "The raiders break off from the mill - and make for the ferry.",
@@ -1725,13 +1803,14 @@
       "template": 0,
       "name": "Ferryman Breasal",
       "level": 17,
-      "model": 337,
+      "model": 363,
       "pos": [
        1242,
        653,
        120.3
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
      },
      "waves": {
       "every_s": 25,
@@ -1769,9 +1848,22 @@
          17,
          19
         ],
-        "size": 55
+        "size": 55,
+        "model": 339
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60165989,
+        "level": [
+         16,
+         18
+        ],
+        "name": "siabra recruit"
+       },
+       "say": "Siabra recruits come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Not my ferry, you pale devils. Not today.\"",
      "success": "The raiders fall back to their boats, and their captain comes ashore himself.",
@@ -1801,8 +1893,9 @@
       "name": "Captain Scathach",
       "level": 21,
       "size": 62,
-      "health_mult": 2.0,
-      "guild": "Siabra Raiders"
+      "health_mult": 1.8,
+      "guild": "Siabra Raiders",
+      "model": 345
      },
      "adds": {
       "every_s": 40,
@@ -1864,7 +1957,8 @@
         17,
         19
        ],
-       "size": 55
+       "size": 55,
+       "model": 339
       }
      ],
      "boss": {
@@ -1876,7 +1970,8 @@
        653,
        120.3
       ],
-      "health_mult": 2
+      "health_mult": 2,
+      "model": 336
      },
      "success": "The crossing is clear. Basar will want its ferry back.",
      "fail": "",
@@ -1905,13 +2000,14 @@
       "template": 0,
       "name": "Ferryman Breasal",
       "level": 17,
-      "model": 337,
+      "model": 363,
       "pos": [
        1242,
        653,
        120.3
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
      },
      "waves": {
       "every_s": 30,
@@ -1964,7 +2060,7 @@
    "giver": {
     "name": "Fisher Deirdre",
     "level": 12,
-    "model": 365,
+    "model": 540,
     "guild": "Basar fisherfolk",
     "health_mult": 3,
     "pos": [
@@ -1977,7 +2073,8 @@
     "reply": "Mind the big one. There's always a big one.",
     "busy": "I'm still salting the last lot. Come back a little later.",
     "cooldown_s": 900,
-    "thanks": "A full basket - Basar eats this week. Here, for your trouble."
+    "thanks": "A full basket - Basar eats this week. Here, for your trouble.",
+    "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
    },
    "start": "f1",
    "stages": [
@@ -2017,7 +2114,8 @@
        "level": [
         11,
         13
-       ]
+       ],
+       "model": 96
       },
       {
        "template": 60160892,
@@ -2025,7 +2123,8 @@
        "level": [
         9,
         11
-       ]
+       ],
+       "model": 96
       }
      ],
      "gathered": "You net a leaping salmon.",
@@ -2056,7 +2155,7 @@
       "name": "Mother Pikebane",
       "level": 14,
       "size": 70,
-      "health_mult": 2.0,
+      "health_mult": 1.8,
       "guild": "of the River"
      },
      "adds": {
@@ -2069,7 +2168,8 @@
         "level": [
          9,
          11
-        ]
+        ],
+        "model": 96
        }
       ]
      },
@@ -2107,7 +2207,7 @@
    "start": "w1",
    "giver": {
     "name": "Bebhinn of the Rowan",
-    "model": 365,
+    "model": 343,
     "level": 30,
     "pos": [
      610,
@@ -2122,7 +2222,8 @@
     "busy": "Not yet. Rest, and gather.",
     "cooldown_s": 120,
     "thanks": "The fields are free. We'll plant rowan where the wicker stood.",
-    "regret": "Back, back! We'll try again when we're stronger."
+    "regret": "Back, back! We'll try again when we're stronger.",
+    "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
    },
    "guards": [
     {
@@ -2131,7 +2232,8 @@
      "level": 26,
      "model": 362,
      "guild": "Order of the Rowan",
-     "count": 2
+     "count": 2,
+     "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     }
    ],
    "stages": [
@@ -2300,7 +2402,7 @@
    "manual": true,
    "bots": 8,
    "bot_min_level": 18,
-   "hint": "Blue fire on the hills: the Azure Order has come back to burn the Rowan grove.",
+   "hint": "Blue fire on the hills: the Azure Order has come back to burn the grove the Rowan planted in the Wicker Fields.",
    "wake_m": 160,
    "auto_fail_s": 900,
    "start": "x1",
@@ -2322,14 +2424,15 @@
       "template": 0,
       "name": "Grove-Warden Lasairiona",
       "level": 28,
-      "model": 365,
+      "model": 346,
       "pos": [
        720,
        185,
        129.3
       ],
       "health_mult": 4,
-      "guild": "Order of the Rowan"
+      "guild": "Order of the Rowan",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
      },
      "waves": {
       "every_s": 22,
@@ -2346,9 +2449,9 @@
         140.4
        ],
        [
-        700,
-        120,
-        192.4
+        720,
+        125,
+        173.5
        ]
       ],
       "mobs": [
@@ -2377,7 +2480,19 @@
          29
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60158182,
+        "level": [
+         25,
+         27
+        ],
+        "name": "azure novice"
+       },
+       "say": "Azure novices come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The torch-bearers break - and their fire-priest comes down the hill himself.",
      "fail": "The grove burns.",

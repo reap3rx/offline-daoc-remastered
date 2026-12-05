@@ -178,7 +178,7 @@ internal static class WorldSwitch
             "This world is the Hardcore world: everyone is mortal (made by the launcher's WORLD switch).");
         WriteProperty(c, "world_difficulty", "0", "The world's difficulty: 0 Story, 1 Veteran, 2 Heroic, 3 Legendary (changed at an Oracle).");
         WriteProperty(c, "world_fresh", "1",
-            "A brand new world: its first start sets the calendar to noon on the first day of Year 1 (WorldCalendar; owner 2026-11-30).");
+            "A brand new world: its first start sets the calendar to noon on the first day of spring, Year 1 (WorldCalendar; owner 2026-11-30).");
         progress?.Invoke($"Making the {(hardcore ? "Hardcore" : "new")} world: tidying the new save…");
         Exec("VACUUM");
         using var check = c.CreateCommand();
@@ -302,8 +302,8 @@ internal static class WorldSwitch
         t.Commit();
     }
 
-    /// <summary>The world's clock (WorldCalendar: ServerProperty world_clock_offset) at noon on the first day of Year 1 - the
-    /// calendar's day 0 (the client shows its year 0 as Year 1), 8 o'clock.</summary>
+    /// <summary>The world's clock (WorldCalendar: ServerProperty world_clock_offset) at noon on the first day of spring,
+    /// Year 1 - the calendar's day 78 (WorldCalendar.FirstDay, the equinox; the client shows its year 0 as Year 1).</summary>
     private static void SetYearOne(string db, string serverDir)
     {
         double epochUnix = 1796014800, epochGameS = 28792800, rate = 27;
@@ -324,7 +324,8 @@ internal static class WorldSwitch
             // (the calendar's own numbers, as shipped)
         }
         double now = (DateTime.UtcNow - DateTime.UnixEpoch).TotalSeconds;
-        double offset = epochUnix + (12 * 3600.0 - epochGameS) / rate - now;      // (owner 2026-11-30: a new world starts at noon)
+        const int FirstDay = 78;                                                    // (WorldCalendar.FirstDay: owner 2026-12-02, spring)
+        double offset = epochUnix + (FirstDay * 86400.0 + 12 * 3600.0 - epochGameS) / rate - now;   // (owner 2026-11-30: at noon)
         using var c = new SQLiteConnection($"Data Source={db};Version=3;Pooling=False;Default Timeout=30");
         c.Open();
         WriteProperty(c, "world_clock_offset", offset.ToString("R", System.Globalization.CultureInfo.InvariantCulture),

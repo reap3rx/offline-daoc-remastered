@@ -174,7 +174,8 @@
     80,
     550
    ],
-   "roam": 350
+   "roam": 350,
+   "model": 474
   },
   "forest chief": {
    "from": "forest chief",
@@ -209,7 +210,8 @@
     70,
     450
    ],
-   "roam": 150
+   "roam": 150,
+   "model": 902
   },
   "large boulderling": {
    "from": "large boulderling",
@@ -364,7 +366,7 @@
   },
   "hill shaman": {
    "from": "hill shaman",
-   "tier": "red",
+   "tier": "orange",
    "faction": "hillfolk",
    "guild": "the Red-Corded Tribes",
    "aggro": [
@@ -499,7 +501,8 @@
    "respawn": 300,
    "spawn": {
     "ghost miner": 6
-   }
+   },
+   "dress": "diggings"
   },
   {
    "id": "beak_rocks",
@@ -526,7 +529,8 @@
    "spawn": {
     "goblin warrior": 6,
     "goblin scout": 3
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "red_road",
@@ -558,7 +562,8 @@
     "forest chief": 1,
     "forest smuggler": 4,
     "forest tracker": 2
-   }
+   },
+   "dress": "outlaws"
   },
   {
    "id": "rock_hollow",
@@ -755,7 +760,41 @@
    "spawn": {
     "necromancer": 2,
     "undead druid": 3
-   }
+   },
+   "dress": "cairn"
+  },
+  {
+   "id": "mabli_circle",
+   "kind": "scene",
+   "note": "The Last Shift: Mabli's night in a salt circle on the path to the old diggings",
+   "at": [
+    24160,
+    22240
+   ],
+   "r": 160,
+   "dress": "lookouts"
+  },
+  {
+   "id": "hill_bounds",
+   "kind": "scene",
+   "note": "The Crimson Bargain: the hill-folk's boundary stones, where the red-eyed warriors stand",
+   "at": [
+    8000,
+    25000
+   ],
+   "r": 200,
+   "dress": "totem_stones"
+  },
+  {
+   "id": "smugglers_cart",
+   "kind": "scene",
+   "note": "The Red Road: a smugglers' cart on the forest road",
+   "at": [
+    35200,
+    27600
+   ],
+   "r": 160,
+   "dress": "caravan"
   }
  ]
 }

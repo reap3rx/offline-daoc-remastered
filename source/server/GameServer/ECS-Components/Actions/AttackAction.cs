@@ -139,7 +139,7 @@ namespace DOL.GS
             if (ad == null || !ad.IsMeleeAttack || (ad.AttackResult is not eAttackResult.TargetNotVisible and not eAttackResult.OutOfRange))
                 return;
 
-            if (ad.Target != null && _owner.IsObjectInFront(ad.Target, 120) && _owner.IsWithinRadius(ad.Target, AttackComponent.AttackRange))
+            if (ad.Target != null && _owner.IsObjectInFront(ad.Target, 120) && GroundSnap.InReach(_owner, ad.Target, AttackComponent.AttackRange))
                 _firstTick = true;
         }
 

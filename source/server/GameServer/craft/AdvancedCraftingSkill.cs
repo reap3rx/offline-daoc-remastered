@@ -87,6 +87,8 @@ namespace DOL.GS
 		public virtual bool IsAllowedToCombine(GamePlayer player, DbInventoryItem item)
 		{
 			if(item == null) return false;
+			if (Commissions.CraftingClosed(player))      // (owner 2026-12-03: crafters take commissions; players don't craft)
+				return false;
 			
 			if(player.TradeWindow.ItemsCount <= 0)
 			{

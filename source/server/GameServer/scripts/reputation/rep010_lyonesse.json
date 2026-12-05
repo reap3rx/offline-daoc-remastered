@@ -2,7 +2,7 @@
  "zone": 10,
  "name": "Lyonesse",
  "levels": [
-  40,
+  30,
   52
  ],
  "realm": 1,
@@ -176,7 +176,11 @@
   "ly_pike_line": "lyonesse_remnant",
   "ly_drowned_knights": "lyonesse_remnant",
   "ly_meliodas": "lyonesse_remnant",
-  "ly_cailleach": "harpers_of_tristan"
+  "ly_cailleach": "harpers_of_tristan",
+  "ly_drowned_market": "harpers_of_tristan",
+  "ly_dunters": "lyonesse_remnant",
+  "ly_freybugs": "lyonesse_remnant",
+  "ly_lookout": "lyonesse_remnant"
  },
  "events": {
   "ly_white_storm": "lyonesse_remnant",

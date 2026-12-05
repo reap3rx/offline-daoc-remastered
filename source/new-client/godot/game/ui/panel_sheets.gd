@@ -307,6 +307,18 @@ class SkillRow extends Control:
 		data["id"] = id
 		return self
 
+	## The pad's buttons on an ability (owner 2026-12-04: "when you highlight something that can go on a bar, like
+	## stealth, sprint, challenge, etc., it should have the ability to assign to controller with Y. Only for the ones
+	## that are assignable"): A uses it, X tells what it is, Y puts it on a controller button (PadAssign) - Y only for
+	## what a bar can take (the server's skills).
+	func pad_actions() -> Array:
+		var out := [["a", "USE", func(): PlayerData.use_skill.emit(data)], ["x", "INFO", func(): PlayerData.skill_info.emit(data)]]
+		if Server.active and String(data.get("id", "")).begins_with("srv:"):
+			var scene := get_tree().current_scene if is_inside_tree() else null
+			var gui = scene.get("ui") if scene else null
+			out.append(["y", "ASSIGN TO CONTROLLER", func(): load("res://game/input/pad_assign.gd").start(gui, data)])
+		return out
+
 	func _notification(what: int) -> void:
 		if what == NOTIFICATION_MOUSE_ENTER and Server.active:
 			Server.prefetch_skill(data)                    # the server's delve text, ready for the hover box

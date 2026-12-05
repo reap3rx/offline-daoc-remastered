@@ -99,6 +99,9 @@ internal sealed partial class MainForm
         if (MessageBox.Show(this, ask, "World", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
             return;
 
+        if (from == StandardWorld)
+            await CloudReleaseForSwitchAsync();          // (owner 2026-12-02: the cloud save stayed "in use" after a switch)
+
         _switchingWorld = true;
         _worldButton.Enabled = _startButton.Enabled = false;
         bool made = false;
@@ -131,6 +134,46 @@ internal sealed partial class MainForm
             await CloudSyncInAsync();                     // (another computer may have played the Standard world meanwhile)
     }
 
+    /// <summary>Leaving the Standard world (owner 2026-12-02: "switching from standard to hardcore ... leaves the cloud save
+    /// marked as in use"): cloud saves are the Standard world's alone, so before it is put away its progress goes up (if
+    /// the cloud hasn't had it yet) and this computer lets go of the save - another computer can play it at once. Switching
+    /// back takes the cloud's save again and marks it in use (CloudSyncInAsync).</summary>
+    private async Task CloudReleaseForSwitchAsync()
+    {
+        CloudSave? cloud = _cloud;
+        if (cloud == null || !cloud.Enabled || _cloudBusy)
+            return;
+        if (!cloud.Reachable)
+        {
+            _footer.Text = "Cloud save: Google Drive can't be reached - the Standard world's progress goes up the next time you play it.";
+            return;
+        }
+        bool push;
+        try { push = cloud.LocalChanged(); } catch { push = false; }
+        if (push)
+            BeginCloudWork(cloud, pulling: false);
+        try
+        {
+            await Task.Run(() =>
+            {
+                if (push)
+                    cloud.Push(CloudLog);
+                cloud.ClearInUse();
+            });
+        }
+        catch (Exception e)
+        {
+            MessageBox.Show(this, "The Standard world's progress could not be saved to Google Drive: " + e.Message +
+                "\n\nIt is safe on this computer and goes up the next time you play the Standard world and stop the server.",
+                "Cloud save", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        finally
+        {
+            if (push)
+                EndCloudWork(cloud);
+        }
+    }
+
     private static string Cap(string world) => world == HardcoreWorld ? "Hardcore" : "Standard";
 
     /// <summary>RESET SERVER (owner 2026-11-30, in place of DELETE ALL BOTS: "sets all of the bots back to level 1, deletes all
@@ -158,7 +201,7 @@ internal sealed partial class MainForm
                       "  •  Every player character is deleted, with their items, coin, houses and achievements.\n" +
                       "  •  Every bot starts over at level 1 (the same bots, arriving again in waves).\n" +
                       (world == "Hardcore" ? "  •  The graveyards are emptied.\n" : "") +
-                      "  •  The calendar goes back to noon on the first day of Year 1, under a clear sky; events, sieges, campaigns, keeps and relics start over.\n" +
+                      "  •  The calendar goes back to noon on the first day of spring, Year 1, under a clear sky; events, sieges, campaigns, keeps and relics start over.\n" +
                       "  •  World difficulty goes back to Story.\n\n" +
                       "Your launcher options stay. A copy of the current save is kept in data\\backups." +
                       (world == "Standard" && _cloud?.Enabled == true ? "\n\nCloud save is on: the fresh world goes up to Google Drive the next time the server stops." : "") +
@@ -178,9 +221,9 @@ internal sealed partial class MainForm
             _footer.Text = $"Resetting the {world} world…";
             WorldSwitch.ResetResult r = await Task.Run(() => WorldSwitch.Reset(_database, _serverDirectory,
                 Path.Combine(_root, "data", "backups"), s => BeginInvoke(() => _footer.Text = s)));
-            _footer.Text = $"The {world} world is fresh: {r.Bots:N0} bots back at level 1, noon on the first day of Year 1. (Old save: {Path.GetFileName(r.Backup)})";
+            _footer.Text = $"The {world} world is fresh: {r.Bots:N0} bots back at level 1, noon on the first day of spring, Year 1. (Old save: {Path.GetFileName(r.Backup)})";
             MessageBox.Show(this, $"The {world} world starts over.\n\n{r.Bots:N0} bots will arrive at level 1 as the starting zones have room. " +
-                $"The world starts at noon on the first day of Year 1, under a clear sky.\n\nThe old save is kept as data\\backups\\{Path.GetFileName(r.Backup)}.",
+                $"The world starts at noon on the first day of spring, Year 1, under a clear sky.\n\nThe old save is kept as data\\backups\\{Path.GetFileName(r.Backup)}.",
                 "Reset server", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (Exception e)

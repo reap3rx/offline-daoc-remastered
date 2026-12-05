@@ -95,5 +95,6 @@
         <EmbeddedResource Include="scripts\reputation\*.json" LogicalName="Reputation.%(Filename)%(Extension)" />
         <EmbeddedResource Include="gameutils\data\level_bands.json" />
     <EmbeddedResource Include="gameutils\data\look_keys.json" LogicalName="LookKeys.json" />
+    <EmbeddedResource Include="gameutils\data\feature_spots.json" LogicalName="FeatureSpots.json" />
     </ItemGroup>
 </Project>

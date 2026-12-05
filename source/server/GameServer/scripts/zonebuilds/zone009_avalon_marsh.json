@@ -393,7 +393,7 @@
   },
   "giant wolf": {
    "from": "giant wolf",
-   "tier": "orange",
+   "tier": "yellow",
    "aggro": [
     80,
     550
@@ -459,7 +459,7 @@
   },
   "ghoul footman": {
    "from": "ghoul footman",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "vigil",
    "guild": "the Drowned Vigil",
    "aggro": [
@@ -591,8 +591,7 @@
    "r": 400,
    "respawn": 300,
    "spawn": {
-    "mist sprite": 6,
-    "pixie": 2
+    "mist sprite": 8
    }
   },
   {
@@ -608,7 +607,8 @@
     "bogman gatherer": 5,
     "bogman trapper": 3,
     "bogman hunter": 2
-   }
+   },
+   "dress": "curmudgeons"
   },
   {
    "id": "east_dead",
@@ -888,7 +888,8 @@
     "ghoul lord": 3,
     "ghoul knight": 6,
     "ghoul footman": 4
-   }
+   },
+   "dress": "order_camp"
   },
   {
    "id": "vigil_walls",
@@ -901,7 +902,52 @@
    "respawn": 360,
    "spawn": {
     "ghoul footman": 6
-   }
+   },
+   "dress": "drill_ground"
+  },
+  {
+   "id": "vigil_torches",
+   "kind": "scene",
+   "note": "Until Relieved: the Vigil's torches on poles in the north marsh",
+   "at": [
+    15840,
+    16800
+   ],
+   "r": 240,
+   "dress": "torch_ring"
+  },
+  {
+   "id": "bog_nets",
+   "kind": "scene",
+   "note": "The Bogmen's Nets: the net-stakes across the channel",
+   "at": [
+    50000,
+    22400
+   ],
+   "r": 160,
+   "dress": "wreckage"
+  },
+  {
+   "id": "shambler_load",
+   "kind": "scene",
+   "note": "The Shambling Road: what the shamblers carried, dropped on the road",
+   "at": [
+    13600,
+    44800
+   ],
+   "r": 160,
+   "dress": "wreckage"
+  },
+  {
+   "id": "grey_hand_meet",
+   "kind": "scene",
+   "note": "The Grey Hand (companion story): their meeting fire in the north-east",
+   "at": [
+    63560,
+    6720
+   ],
+   "r": 200,
+   "dress": "lookouts"
   }
  ]
 }

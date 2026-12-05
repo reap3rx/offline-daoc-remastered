@@ -177,7 +177,7 @@
   },
   "clay jotun guard": {
    "from": "clay jotun guard",
-   "tier": "red",
+   "tier": "orange",
    "faction": "clay",
    "aggro": [
     85,
@@ -379,7 +379,8 @@
    "spawn": {
     "clay jotun guard": 2,
     "clay jotun": 2
-   }
+   },
+   "dress": "druids"
   },
   {
    "id": "jotun_west",
@@ -530,6 +531,61 @@
     "forest spider queen": 1,
     "forest spider": 2
    }
+  },
+  {
+   "id": "hrolf_camp",
+   "kind": "scene",
+   "note": "Orm-Hunter Hrolf's camp by the bog tower in Vanern's north: hides, a fire, a cart",
+   "at": [
+    40200,
+    8000
+   ],
+   "r": 340,
+   "dress": "trappers"
+  },
+  {
+   "id": "hagbui_mounds",
+   "kind": "scene",
+   "note": "The Unburied Thane: the hagbui barrow-mounds in the north-west",
+   "at": [
+    10320,
+    14480
+   ],
+   "r": 240,
+   "dress": "cairn"
+  },
+  {
+   "id": "dug_pit",
+   "kind": "scene",
+   "note": "The Clay Pits: the dug-up pit, with the hagbui's chains",
+   "at": [
+    25600,
+    38400
+   ],
+   "r": 160,
+   "dress": "diggings"
+  },
+  {
+   "id": "outcast_camp",
+   "kind": "scene",
+   "note": "The Outcasts: the jotun outcasts' camp on the ice road",
+   "at": [
+    26520,
+    8400
+   ],
+   "r": 240,
+   "dress": "skinners"
+  },
+  {
+   "id": "hrafnsholm_banner",
+   "kind": "scene",
+   "note": "Hrafnsholm: below the hold's walls, the Wardens' banner nailed upside down",
+   "at": [
+    16000,
+    7200
+   ],
+   "r": 160,
+   "dress": "war_squad"
   }
  ]
 }

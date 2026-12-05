@@ -6,35 +6,37 @@
       "zone": 100,
       "realm": 2,
       "name": "Sigrun Tovesdottir",
-      "model": 168,
+      "model": 163,
       "level": 6,
       "pos": [
         1250,
         1301,
         117.0
       ],
-      "idle": "Hallvard. You haven't seen a big, slow, kind man called Hallvard? No. Of course not."
+      "idle": "Hallvard. You haven't seen a big, slow, kind man called Hallvard? No. Of course not.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "grima",
       "zone": 100,
       "realm": 2,
       "name": "Old Grima",
-      "model": 157,
+      "model": 959,
       "level": 20,
       "pos": [
         1240,
         1243,
         117.2
       ],
-      "idle": "The hidden folk are older than the jarls. Older than the gods, some say. Only fools say it loudly."
+      "idle": "The hidden folk are older than the jarls. Older than the gods, some say. Only fools say it loudly.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "hallvard",
       "zone": 100,
       "realm": 2,
       "name": "Hallvard",
-      "model": 213,
+      "model": 154,
       "level": 7,
       "pos": [
         262,
@@ -44,28 +46,30 @@
       "during": [
         "huldra/s5",
         "huldra/s6"
-      ]
+      ],
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "bjarki",
       "zone": 100,
       "realm": 2,
       "name": "Bjarki Houndmaster",
-      "model": 213,
+      "model": 155,
       "level": 14,
       "pos": [
         1158,
         184,
         132.6
       ],
-      "idle": "A good hound is worth three huscarls. Don't tell the huscarls."
+      "idle": "A good hound is worth three huscarls. Don't tell the huscarls.",
+      "equipment": "HunterTrainer"
     },
     {
       "id": "bjarki_spring",
       "zone": 100,
       "realm": 2,
       "name": "Bjarki Houndmaster",
-      "model": 213,
+      "model": 155,
       "level": 14,
       "pos": [
         704,
@@ -74,14 +78,15 @@
       ],
       "during": [
         "gormr/s5"
-      ]
+      ],
+      "equipment": "HunterTrainer"
     },
     {
       "id": "md_ragnhild",
       "zone": 100,
       "realm": 2,
       "name": "Huscarl-Captain Ragnhild",
-      "model": 168,
+      "model": 166,
       "level": 30,
       "pos": [
         1236,
@@ -89,14 +94,15 @@
         117.4
       ],
       "guild": "King Eirik's Huscarls",
-      "idle": "Mularn sleeps sound because somebody doesn't. Tonight that's me."
+      "idle": "Mularn sleeps sound because somebody doesn't. Tonight that's me.",
+      "equipment": "MidTownGuard"
     },
     {
       "id": "md_ingrith",
       "zone": 100,
       "realm": 2,
       "name": "Seeress Ingrith",
-      "model": 168,
+      "model": 164,
       "level": 40,
       "pos": [
         1290,
@@ -104,14 +110,15 @@
         124.0
       ],
       "guild": "the Volur of Haggerfel",
-      "idle": "The well at Haggerfel shows me things. Lately it shows me snow, and a red eye in the dark."
+      "idle": "The well at Haggerfel shows me things. Lately it shows me snow, and a red eye in the dark.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "md_thorvald",
       "zone": 100,
       "realm": 2,
       "name": "Warden Thorvald",
-      "model": 213,
+      "model": 156,
       "level": 32,
       "pos": [
         1148,
@@ -119,14 +126,15 @@
         132.6
       ],
       "guild": "King Eirik's Huscarls",
-      "idle": "Fort Veldon watches the north road. Lately the north road watches back."
+      "idle": "Fort Veldon watches the north road. Lately the north road watches back.",
+      "equipment": "MidTownGuard"
     },
     {
       "id": "md_eydis",
       "zone": 100,
       "realm": 2,
       "name": "Eydis the Go-Between",
-      "model": 168,
+      "model": 167,
       "level": 22,
       "pos": [
         438,
@@ -134,7 +142,8 @@
         129.8
       ],
       "guild": "the Volur of Haggerfel",
-      "idle": "My grandmother married one of the hidden folk. Don't laugh. It's why they talk to me."
+      "idle": "My grandmother married one of the hidden folk. Don't laugh. It's why they talk to me.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     }
   ],
   "quests": [
@@ -403,9 +412,9 @@
           "type": "encounter",
           "zone": 100,
           "at": [
-            604,
-            422,
-            161.9
+            607,
+            442,
+            171.1
           ],
           "wake_m": 30,
           "goal": "Kill the vendo shaman who cursed the spring",
@@ -416,9 +425,9 @@
               "type": "boss",
               "name": "Bone-Singer Grakka",
               "center": [
-                604,
-                422,
-                161.9
+                607,
+                442,
+                171.1
               ],
               "radius": 30,
               "time_s": 600,
@@ -545,7 +554,8 @@
           "goal": "Chase off the hobgoblin pranksters about 210 m north-west of Huscarl-Captain Ragnhild",
           "target": "hobgoblin prankster",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The pranksters scatter, bells jangling. The goat is still on the roof."
         },
         {
           "type": "talk",
@@ -597,7 +607,8 @@
           "goal": "Drive off the little water goblins about 310 m north-west of Huscarl-Captain Ragnhild",
           "target": "little water goblin",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The water goblins splash off into the ponds. Their stash is in the reeds."
         },
         {
           "type": "search",
@@ -665,7 +676,8 @@
           "goal": "Thin out the vein spiderlings about 270 m north of Huscarl-Captain Ragnhild",
           "target": "vein spiderling",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The spiderlings curl up in the grass. Fewer of them, anyway."
         },
         {
           "type": "talk",
@@ -716,7 +728,8 @@
           "goal": "Stop the hobgoblin snake-finders about 460 m north of Huscarl-Captain Ragnhild",
           "target": "hobgoblin snake-finder",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The snake-finders drop their bags and run. The Haggerfel road is clear."
         },
         {
           "type": "talk",
@@ -767,7 +780,8 @@
           "goal": "Push back the wood-eaters about 320 m west of Huscarl-Captain Ragnhild",
           "target": "wood-eater",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wood-eaters scuttle back south toward their hive."
         },
         {
           "type": "talk",
@@ -819,7 +833,8 @@
           "goal": "Hunt the wood-eater hunters about 370 m north-west of Huscarl-Captain Ragnhild",
           "target": "wood-eater hunter",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The hunters fall. Something in the hive is feeding them well."
         },
         {
           "type": "talk",
@@ -871,7 +886,8 @@
           "goal": "Bring down the wood-eater king about 460 m west of Huscarl-Captain Ragnhild",
           "target": "wood-eater king",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wood-eater king falls in the hive's heart, and the hive goes quiet."
         },
         {
           "type": "talk",
@@ -925,7 +941,8 @@
           "goal": "Drive back the huldu lurkers about 80 m north of Eydis the Go-Between",
           "target": "huldu lurker",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The lurkers melt back into the woods, still frightened."
         },
         {
           "type": "talk",
@@ -977,7 +994,8 @@
           "goal": "Move on the huldu outcasts about 90 m south-west of Eydis the Go-Between",
           "target": "huldu outcast",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The outcasts go, west, looking back over their shoulders."
         },
         {
           "type": "talk",
@@ -1091,15 +1109,16 @@
           "type": "kill",
           "zone": 100,
           "at": [
-            240,
-            650,
-            221.0
+            223,
+            660,
+            237.5
           ],
           "radius": 50,
           "goal": "Lay the phantom hounds about 1.0 km south-west of Warden Thorvald",
           "target": "phantom hound",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The phantom hounds fade into the spray of the falls."
         },
         {
           "type": "talk",
@@ -1151,7 +1170,8 @@
           "goal": "Put down the rabid wolfhounds about 580 m south-west of Warden Thorvald",
           "target": "rabid wolfhound",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wolfhounds are at peace. One of them wore a farm's collar."
         },
         {
           "type": "talk",
@@ -1263,15 +1283,16 @@
           "type": "kill",
           "zone": 100,
           "at": [
-            600,
-            420,
-            162.3
+            606,
+            430,
+            166.6
           ],
           "radius": 50,
           "goal": "Stop the vendo bone-collectors about 760 m north-west of Seeress Ingrith",
           "target": "vendo bone-collector",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The bone-collectors drop their sacks. The bones inside are old - barrow bones."
         },
         {
           "type": "talk",
@@ -1323,7 +1344,8 @@
           "goal": "Break the vendo shamans about 710 m north-west of Seeress Ingrith",
           "target": "vendo shaman",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The shamans fall. Their fetishes have red eyes painted on them."
         },
         {
           "type": "talk",
@@ -1367,11 +1389,11 @@
           "type": "search",
           "zone": 100,
           "at": [
-            690,
-            205,
-            163.2
+            640,
+            190,
+            167.0
           ],
-          "goal": "Search the cave mouth for the preacher's tracts",
+          "goal": "Search the Vendo Caverns' mouth for the preacher's tracts",
           "clue": {
             "name": "red vellum nailed to a post",
             "model": 1347

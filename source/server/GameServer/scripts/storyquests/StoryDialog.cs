@@ -82,6 +82,84 @@ namespace DOL.GS.StoryQuests
                 NpcSpeech.SayTo(npc, p, Bubble(text));
         }
 
+        /// <summary>
+        /// One node of a conversation (owner 2026-12-04: your character's own replies, every one doing something): their
+        /// words and your replies, each sent back as "#r &lt;quest&gt; &lt;step or offer&gt; &lt;node&gt; &lt;n&gt;" (the
+        /// whisper channel the [keywords] use). A reply that leads to something already heard is marked "asked".
+        /// kind: offer (with the quest window's parts), talk, or choice (a reply decides).
+        /// </summary>
+        public static void Converse(GamePlayer p, GameNPC npc, StoryQuestDef q, StoryQuest s, string where, TalkNode node,
+            string text, ISet<string> heard, bool bubble = true)
+        {
+            if (p == null || npc == null || node == null || q == null)
+                return;
+            string kind = where == "offer" ? "offer" : node.Replies.Any(r => r.Role == "choose") ? "choice" : "talk";
+            if (!NewClient.Is(p))
+            {
+                // (the old client: the words, and the replies as [keywords] it can whisper - its number)
+                npc.SayTo(p, text + "\n" + string.Join("  ", node.Replies.Select((r, i) => $"[{i + 1}] {r.Text}")));
+                return;
+            }
+            npc.TurnTo(p, 10000);
+            var replies = node.Replies.Select((r, i) => new
+            {
+                i,
+                text = r.Text,
+                role = r.Role,
+                asked = r.Role == "go" && heard != null && heard.Contains(r.Go),
+            }).ToList();
+            var msg = new Dictionary<string, object>
+            {
+                ["oid"] = npc.ObjectID,
+                ["name"] = npc.Name,
+                ["kind"] = kind,
+                ["text"] = text,
+                ["options"] = new List<object>(),
+                ["replies"] = replies,
+                ["reply_to"] = $"#r {q.Id} {where} {node.Id}",
+                ["quest"] = new { id = q.Id, title = q.Title, level = q.Level, group = q.Group, summary = q.Summary,
+                    goal = s?.Step_?.Goal },
+            };
+            if (kind == "offer")
+            {
+                msg["rewards"] = Rewards(p, q, null);
+                if (JournalBook.ChainInfo(p, q, false) is object chain)
+                    msg["chain"] = chain;
+            }
+            NewClient.Send(p, Prefix + JsonConvert.SerializeObject(msg));
+            if (bubble)
+                NpcSpeech.SayTo(npc, p, Bubble(text));
+        }
+
+        /// <summary>A moment of the story as you arrive or a fight ends (StepDef.Scene): a page with what you find, and
+        /// under it what to do now.</summary>
+        public static void Scene(GamePlayer p, StoryQuest s, string text, string goal) => Scene(p, s, text, goal, null, null);
+
+        /// <param name="button">the page's one button (a scene step's: "I hear someone approaching..."); null: Continue</param>
+        /// <param name="cmd">what the button sends (a scene step's "/storyquest page quest step"); null: it just closes</param>
+        public static void Scene(GamePlayer p, StoryQuest s, string text, string goal, string button, string cmd)
+        {
+            if (p == null || s?.Def == null || string.IsNullOrEmpty(text))
+                return;
+            if (!NewClient.Is(p))
+            {
+                p.Out.SendMessage(text, eChatType.CT_Important, eChatLoc.CL_SystemWindow);
+                return;
+            }
+            NewClient.Send(p, Prefix + JsonConvert.SerializeObject(new Dictionary<string, object>
+            {
+                ["oid"] = 0,
+                ["name"] = s.Def.Title,
+                ["kind"] = "scene",
+                ["text"] = text,
+                ["options"] = new List<object>(),
+                ["button"] = button ?? "",
+                ["cmd"] = cmd ?? "",
+                ["quest"] = new { id = s.Def.Id, title = s.Def.Title, level = s.Def.Level, group = s.Def.Group,
+                    summary = s.Def.Summary, goal },
+            }));
+        }
+
         /// <summary>The words' first sentence or two, without the brackets: what floats over the speaker's head.</summary>
         public static string Bubble(string text)
         {
@@ -126,10 +204,12 @@ namespace DOL.GS.StoryQuests
             }
             RewardsDef first = endings.Select(x => x.r).FirstOrDefault(r => r != null);
             long levelXp = StoryQuestManager.XpAtLevel(lvl);    // (paid at your level, whatever the quest's)
+            // what the quest pays you now (ContentXp: a share of a level, or more than the time spent grinding would)
+            long payXp = lvl < 50 && first != null ? (long) (ContentXp.Quest(lvl, first.XpPct) * ContentXp.Rate) : 0;
             return new
             {
-                xp_pct = first?.XpPct ?? 0,
-                xp = lvl < 50 && first != null ? (long) (Math.Max(0, levelXp) * first.XpPct / 100.0) : 0,
+                xp_pct = levelXp > 0 && payXp > 0 ? Math.Round(payXp * 100.0 / levelXp) : first?.XpPct ?? 0,
+                xp = payXp,
                 copper = first != null ? (long) first.CopperPerLevel * lvl : 0,
                 marks = first?.Marks ?? 0,
                 endings = endings.Count,

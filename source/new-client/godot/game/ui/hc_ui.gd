@@ -83,6 +83,10 @@ func _window(id: String, size: Vector2, at: Vector2) -> Control:
 	w.size = size
 	w.setup(id, "interact", Rect2(), at)
 	_root.add_child(w)
+	# on parchment like every window (owner 2026-12-04: the Hardcore windows too); its slider: HARDCORE
+	load("res://game/ui/parchment_skin.gd").dress(w)
+	w.set_meta("ui_id", "hardcore")
+	load("res://game/ui/ui_opacity.gd").apply(w)
 	w.visible = false
 	return w
 

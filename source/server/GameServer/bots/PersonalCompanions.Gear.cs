@@ -232,8 +232,10 @@ namespace DOL.GS
             if (given != null)
                 list.Add(($"Take back {given.Template?.Name}", "/companion take " + slotNo));
             int offered = 0;
-            for (var bag = eInventorySlot.FirstBackpack; bag <= eInventorySlot.LastBackpack && offered < 12; bag++)
+            foreach (eInventorySlot bag in Backpack.Slots(p))
             {
+                if (offered >= 12)
+                    break;
                 DbInventoryItem it = p.Inventory.GetItem(bag);
                 if (it == null || !Fits(it, at) || (bot != null && CantUse(bot, it) != null))
                     continue;
@@ -256,7 +258,7 @@ namespace DOL.GS
             if (r == null)
                 return "You have no companion.";
             if (!int.TryParse(slotArg, out int slotNo) || !int.TryParse(bagArg, out int bagNo) || GearSlots.All(g => (int) g.Slot != slotNo) ||
-                bagNo < (int) eInventorySlot.FirstBackpack || bagNo > (int) eInventorySlot.LastBackpack)
+                !Backpack.IsSlot(p, bagNo))
                 return "/companion gear picks what to give.";
             var slot = (eInventorySlot) slotNo;
             DbInventoryItem item = p.Inventory.GetItem((eInventorySlot) bagNo);

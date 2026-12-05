@@ -14,6 +14,16 @@ extends CanvasLayer
 ##   scale      0.7 - 1.6
 ##   stack      move overlapping plates apart (default on)
 ##   cast_bar   the cast bar under the plate (default on)
+## Mini plates for your own side (owner 2026-12-04: "an option for mini name plates for friendly targets ... see if
+## someone is in trouble without getting overwhelmed by too many nameplates"): with FRIENDLY TOO and MINI on, a friend's
+## plate is only a thin health bar - green, turning yellow under half and orange under a quarter - with its name and
+## its percent only if asked for; no title, lines, cast bar or frame. Whoever you have targeted keeps the full plate.
+##   friendly_mini  the mini plates (default off)
+##   mini_stack     they move apart like the others (default off: each stays over its own head)
+##   mini_width     the bar's length, 24 - 120 px at 1080 lines (default 56)
+##   mini_thick     its thickness, 2 - 12 px (default 4)
+##   mini_name      the name over it (default off)
+##   mini_pct       the percent beside it (default off)
 
 const RANGE := 40.0                         # metres: the overhead names' range (NamePlates.NAME_RANGE)
 const BAR := Vector2(112, 8)                # px at 1080 lines and size 1.0
@@ -47,7 +57,13 @@ static func opt(key: String) -> Variant:
 				"stack": bool(cfg.get_value("nameplates", "stack", true)),
 				"cast_bar": bool(cfg.get_value("nameplates", "cast_bar", true)),
 				"lines": bool(cfg.get_value("nameplates", "lines", true)),
-				"line_px": float(cfg.get_value("nameplates", "line_px", 4.0))}
+				"line_px": float(cfg.get_value("nameplates", "line_px", 4.0)),
+				"friendly_mini": bool(cfg.get_value("nameplates", "friendly_mini", false)),
+				"mini_stack": bool(cfg.get_value("nameplates", "mini_stack", false)),
+				"mini_width": float(cfg.get_value("nameplates", "mini_width", 56.0)),
+				"mini_thick": float(cfg.get_value("nameplates", "mini_thick", 4.0)),
+				"mini_name": bool(cfg.get_value("nameplates", "mini_name", false)),
+				"mini_pct": bool(cfg.get_value("nameplates", "mini_pct", false))}
 	return _opts.get(key)
 
 
@@ -85,6 +101,8 @@ func _gather() -> void:
 		return
 	var mode := int(opt("show"))
 	var friendly := bool(opt("friendly"))
+	var mini_on := friendly and bool(opt("friendly_mini"))
+	var mini_stack := bool(opt("mini_stack"))
 	var vp := get_viewport().get_visible_rect().size
 	var s := vp.y / 1080.0 * clampf(float(opt("scale")), 0.5, 2.0)
 	var pp := manager.player.global_position
@@ -116,12 +134,16 @@ func _gather() -> void:
 		if at.x < -200 or at.y < -100 or at.x > vp.x + 200 or at.y > vp.y + 100:
 			continue
 		var tgt2 := n == manager.target
+		# a friend's mini plate (not your target's: that one keeps the whole plate)
+		var mini := mini_on and not tgt2 and n.is_friendly()
 		var size := BAR * s * (1.18 if tgt2 else 1.0)
-		if int(opt("health_text")) > 0:
+		if mini:
+			size = mini_size(vp.y / 1080.0)
+		elif int(opt("health_text")) > 0:
 			size.y = maxf(size.y, 12.0 * s)
 		var cast := -1.0
 		var c: Array = casts.get(int(n.spawn.get("oid", -1)), [])
-		if bool(opt("cast_bar")) and c.size() == 2 and now < int(c[1]):
+		if not mini and bool(opt("cast_bar")) and c.size() == 2 and now < int(c[1]):
 			cast = clampf(float(now - int(c[0])) / maxf(1.0, float(int(c[1]) - int(c[0]))), 0.0, 1.0)
 		# green your realm's; yellow a peaceful one (and, offline, a monster that won't attack first - the server
 		# doesn't send how aggressive a monster is); red the rest
@@ -132,13 +154,15 @@ func _gather() -> void:
 			fill = NEUTRAL
 		# no level beside the bar any more (everyone fights on one footing, owner 2026-11-19): the border's colour
 		# says how strong it is next to you instead
-		_plates.append({"n": n, "at": at, "size": size, "s": s, "name": String(n.spawn.get("name", "")),
-				"title": String(NamePlates.titles.get(int(n.spawn.get("oid", -1)), "")),
+		if mini:
+			fill = mini_color(n.state.health)
+		_plates.append({"n": n, "at": at, "size": size, "s": s, "name": String(n.spawn.get("name", "")), "mini": mini,
+				"title": "" if mini else String(NamePlates.titles.get(int(n.spawn.get("oid", -1)), "")),
 				"level": "", "lcol": n.con_color(PlayerData.level), "fill": fill, "edge": n.strength_color(),
 				# the name in the colour it had before the plate came up (its con colour; your realm's green)
 				# (owner 2026-11-23)
 				"ncol": NamePlates.FRIENDLY if n.is_friendly() else n.con_color(PlayerData.level),
-				"boss": is_boss(n),
+				"boss": is_boss(n) and not mini,
 				"frac": clampf(n.state.health, 0.0, 1.0), "cast": cast, "tgt": tgt2,
 				"vit": manager.vit.get(int(n.spawn.get("oid", -1)), [100, -1]) if "vit" in manager else [100, -1],
 				"dbf": _debuffs_of(n) if tgt2 else [],
@@ -151,11 +175,15 @@ func _gather() -> void:
 		return float(a.dist) > float(b.dist))
 	for p in _plates:
 		p["rect"] = _rect_of(p)
-	if bool(opt("stack")) and _plates.size() > 1:
+	# (a mini plate moves apart by its own switch, the others by STACK; one that doesn't stack is in nobody's way)
+	var stack_full := bool(opt("stack"))
+	if (stack_full or (mini_on and mini_stack)) and _plates.size() > 1:
 		var placed: Array = []
 		var order := _plates.duplicate()
 		order.sort_custom(func(a, b): return (a.rect as Rect2).position.y > (b.rect as Rect2).position.y)
 		for p in order:
+			if not (mini_stack if bool(p.get("mini", false)) else stack_full):
+				continue
 			var r: Rect2 = p.rect
 			var moved := true
 			var guard := 0
@@ -200,8 +228,73 @@ func _debuff_h(p: Dictionary) -> float:
 	return 0.0 if (p.get("dbf", []) as Array).is_empty() else (DEBUFF_PX + 11.0) * float(p.s)
 
 
+## A mini plate's bar (px on screen; k = the screen's lines / 1080) and its colour by health: green, yellow under
+## half, orange under a quarter (not red: red is an enemy's).
+static func mini_size(k: float) -> Vector2:
+	return Vector2(clampf(float(opt("mini_width")), 24.0, 120.0), clampf(float(opt("mini_thick")), 2.0, 12.0)) * k
+
+
+static func mini_color(health: float) -> Color:
+	if health < 0.25:
+		return Color(0.95, 0.45, 0.1)
+	if health < 0.5:
+		return Color(0.92, 0.78, 0.12)
+	return FRIEND
+
+
+func _mini_name_px(p: Dictionary) -> int:
+	return maxi(8, roundi(10.0 * float(p.s) * UiArt.text_scale("plates")))
+
+
+func _mini_pct_px(p: Dictionary) -> int:
+	return maxi(8, roundi(maxf(9.0 * float(p.s), (p.size as Vector2).y * 1.3) * UiArt.text_scale("plates")))
+
+
+func _mini_pct(p: Dictionary) -> String:
+	return "%d%%" % roundi(float(p.frac) * 100.0)
+
+
+## A mini plate's box: the bar centred over the head, its name over it and its percent to its right when shown.
+func _mini_rect(p: Dictionary) -> Rect2:
+	var size: Vector2 = p.size
+	var name_h := _font.get_height(_mini_name_px(p)) if bool(opt("mini_name")) else 0.0
+	var w := size.x
+	if bool(opt("mini_pct")):
+		w += 3.0 * float(p.s) + _font.get_string_size("100%", HORIZONTAL_ALIGNMENT_LEFT, -1, _mini_pct_px(p)).x
+	return Rect2(Vector2(p.at.x - size.x * 0.5, p.at.y - name_h - size.y), Vector2(w, name_h + size.y))
+
+
+func _draw_mini(p: Dictionary) -> void:
+	var r: Rect2 = p.rect
+	var a: float = p.alpha
+	var size: Vector2 = p.size
+	var name_h := 0.0
+	if bool(opt("mini_name")):
+		var npx := _mini_name_px(p)
+		name_h = _font.get_height(npx)
+		var nw := _font.get_string_size(String(p.name), HORIZONTAL_ALIGNMENT_LEFT, -1, npx).x
+		var base := Vector2(r.position.x + size.x * 0.5 - nw * 0.5, r.position.y + _font.get_ascent(npx))
+		var ncol: Color = p.get("ncol", Color(0.92, 0.9, 0.85))
+		ncol.a = a
+		_canvas.draw_string_outline(_font, base, String(p.name), HORIZONTAL_ALIGNMENT_LEFT, -1, npx, 2, Color(0, 0, 0, 0.85 * a))
+		_canvas.draw_string(_font, base, String(p.name), HORIZONTAL_ALIGNMENT_LEFT, -1, npx, ncol)
+	var bar := Rect2(Vector2(r.position.x, r.position.y + name_h), size)
+	_canvas.draw_rect(bar.grow(1.0), Color(0, 0, 0, 0.9 * a))
+	_canvas.draw_rect(bar, Color(0.06, 0.05, 0.05, 0.82 * a))
+	var fill: Color = p.fill
+	fill.a = a
+	_canvas.draw_rect(Rect2(bar.position, Vector2(size.x * float(p.frac), size.y)), fill)
+	if bool(opt("mini_pct")):
+		var tpx := _mini_pct_px(p)
+		var tb := Vector2(bar.end.x + 3.0 * float(p.s), bar.position.y + size.y * 0.5 + _font.get_ascent(tpx) * 0.36)
+		_canvas.draw_string_outline(_font, tb, _mini_pct(p), HORIZONTAL_ALIGNMENT_LEFT, -1, tpx, 2, Color(0, 0, 0, 0.9 * a))
+		_canvas.draw_string(_font, tb, _mini_pct(p), HORIZONTAL_ALIGNMENT_LEFT, -1, tpx, Color(1, 1, 1, a))
+
+
 ## The whole plate's box (name line, bar, cast bar) around its anchor over the head.
 func _rect_of(p: Dictionary) -> Rect2:
+	if bool(p.get("mini", false)):
+		return _mini_rect(p)
 	var s: float = p.s
 	var size: Vector2 = p.size
 	var name_h := _font.get_height(_name_px(p))
@@ -272,6 +365,9 @@ func _name_px(p: Dictionary) -> int:
 
 func _draw_plates() -> void:
 	for p in _plates:
+		if bool(p.get("mini", false)):
+			_draw_mini(p)
+			continue
 		var r: Rect2 = p.rect
 		var s: float = p.s
 		var a: float = p.alpha

@@ -6,74 +6,79 @@
       "zone": 203,
       "realm": 3,
       "name": "Watch-Captain Aodhan",
-      "model": 337,
+      "model": 535,
       "level": 36,
       "pos": [
         805,
         388
       ],
       "guild": "the Watch of Moher",
-      "idle": "From the top of this tower you can see thirty miles of sea. On a clear day. We haven't had a clear day in a month."
+      "idle": "From the top of this tower you can see thirty miles of sea. On a clear day. We haven't had a clear day in a month.",
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
     },
     {
       "id": "cm_gormlaith",
       "zone": 203,
       "realm": 3,
       "name": "Seer Gormlaith",
-      "model": 365,
+      "model": 957,
       "level": 34,
       "pos": [
         658,
         522
       ],
       "guild": "the Seers of Moher",
-      "idle": "I read omens for a living. This month the omens are reading me."
+      "idle": "I read omens for a living. This month the omens are reading me.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "sorcha",
       "zone": 203,
       "realm": 3,
       "name": "Sorcha",
-      "model": 365,
+      "model": 314,
       "level": 16,
       "pos": [
         664,
         514
       ],
-      "idle": "I saw myself on the cliffs. Myself. Smiling at me."
+      "idle": "I saw myself on the cliffs. Myself. Smiling at me.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "lorcan",
       "zone": 203,
       "realm": 3,
       "name": "Old Lorcan",
-      "model": 362,
+      "model": 962,
       "level": 30,
       "pos": [
         676,
         500
       ],
-      "idle": "A fetch at morning means long life. At evening, death. Nobody wants to say which it was."
+      "idle": "A fetch at morning means long life. At evening, death. Nobody wants to say which it was.",
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     },
     {
       "id": "nuala",
       "zone": 203,
       "realm": 3,
       "name": "Nuala the Net-Mender",
-      "model": 365,
+      "model": 311,
       "level": 34,
       "pos": [
         672,
         498
       ],
-      "idle": "Every seventh year the sea takes a child. We call it the sea. It isn't the sea."
+      "idle": "Every seventh year the sea takes a child. We call it the sea. It isn't the sea.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "fintan",
       "zone": 203,
       "realm": 3,
       "name": "Fintan",
-      "model": 337,
+      "model": 304,
       "level": 12,
       "pos": [
         168,
@@ -82,48 +87,52 @@
       "during": [
         "koalinth_pact/s6"
       ],
-      "size": 42
+      "size": 34,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "cm_dubhdara",
       "zone": 203,
       "realm": 3,
       "name": "Fisher Dubhdara",
-      "model": 337,
+      "model": 305,
       "level": 26,
       "pos": [
         240,
         560
       ],
-      "idle": "I hid in the rocks when they came. I'm still hiding, if I'm honest. I just do it standing up now."
+      "idle": "I hid in the rocks when they came. I'm still hiding, if I'm honest. I just do it standing up now.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "cm_muadhan",
       "zone": 203,
       "realm": 3,
       "name": "Seer Muadhan",
-      "model": 337,
+      "model": 956,
       "level": 32,
       "pos": [
         600,
         1000
       ],
       "guild": "the Seers of Moher",
-      "idle": "The stones of the circle used to hum. Now they hiss. Stones shouldn't hiss."
+      "idle": "The stones of the circle used to hum. Now they hiss. Stones shouldn't hiss.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "cm_conall",
       "zone": 203,
       "realm": 3,
       "name": "Watchman Conall",
-      "model": 337,
+      "model": 306,
       "level": 28,
       "pos": [
         1220,
         260
       ],
       "guild": "the Watch of Moher",
-      "idle": "The lurikeen who lived in those huts were friends of mine. The bocan ate them. Or worse."
+      "idle": "The lurikeen who lived in those huts were friends of mine. The bocan ate them. Or worse.",
+      "equipment": "Guardian"
     }
   ],
   "quests": [
@@ -148,7 +157,8 @@
           "goal": "Drive off 5 bocan on the Connacht road, about 510 m east of Watch-Captain Aodhan",
           "target": "bocan",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The bocan scatter off the road, gibbering. Away east by the lurikeen huts, Watchman Conall raises a hand."
         },
         {
           "type": "talk",
@@ -340,7 +350,8 @@
                 "template": 60163820,
                 "name": "the beacon-keeper",
                 "level": 26,
-                "model": 337
+                "model": 309,
+                "equipment": "Guardian"
               },
               "waves": {
                 "every_s": 20,
@@ -418,7 +429,7 @@
       "offer": "Three evenings ago I saw myself on the cliff path. My own face, my own shawl - walking toward me, smiling. Then gone.\n\nA fetch, Old [Lorcan] says. At evening, it means death. I'm twenty-two years old. Will you [find it]? Find it before it finds me.",
       "accept": "find it",
       "topics": {
-        "Lorcan": "Old Lorcan, by the well. He knows every omen there is, and believes in half of them."
+        "Lorcan": "Old Lorcan, by the shop. He knows every omen there is, and believes in half of them."
       },
       "summary": "Sorcha saw her own fetch - her double - on the cliffs at evening. An omen of death.",
       "steps": [
@@ -467,7 +478,8 @@
           "goal": "Destroy 4 drifting fetches",
           "target": "fetch",
           "count": 4,
-          "id": "s4"
+          "id": "s4",
+          "text": "The fetches tear like mist. One of them wore Sorcha's shawl - and its tracks go on to the very edge of the cliff."
         },
         {
           "type": "search",
@@ -512,7 +524,7 @@
                 "name": "Sorcha's Fetch",
                 "level": 27,
                 "health_mult": 2.2,
-                "model": 365
+                "model": 314
               },
               "success": "Sorcha's Fetch falls.",
               "fail": "You fall back.",
@@ -680,7 +692,8 @@
           "goal": "Break 3 fetches at the cairn",
           "target": "fetch",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The fetches break and stream away over the edge. On the cairn, something grey is caught between the stones."
         },
         {
           "type": "search",
@@ -807,7 +820,7 @@
             945
           ],
           "radius": 40,
-          "goal": "Drive off 5 koalinth slinkers at the koalinth landing, about 690 m south-west of Nuala the Net-Mender",
+          "goal": "Drive off 5 koalinth slinkers on the koalinth rocks, about 690 m south-west of Nuala the Net-Mender",
           "target": "koalinth slinker",
           "count": 5,
           "text": "Among the cut nets: a coil of Norse rope, tarred, tied in a sea-knot no Hibernian uses.",
@@ -846,7 +859,7 @@
       "title": "The Seventh Year",
       "level": 30,
       "giver": "nuala",
-      "offer": "Every seventh year, a child of this village is lost to the sea. Swept off the rocks. We mourn them and we say it's the sea.\n\nThis is the seventh year, and last night my son Fintan was gone from his bed. The footprints on the floor were webbed. Will you [find Fintan]?",
+      "offer": "Every seventh year, a child of this village is lost to the sea. Swept off the rocks. We mourn them and we say it's the sea.\n\nThis is the seventh year, and last night my son Fintan was gone from his bed. The footprints on the floor were webbed. The webbed prints went down to the old fishing camp in the middle cove. Will you [find Fintan]?",
       "accept": "find Fintan",
       "topics": {},
       "summary": "Every seventh year a child of Nuala's village is lost to the sea. This year it was her son - and the footprints were webbed.",
@@ -860,7 +873,7 @@
           ],
           "radius": 20,
           "goal": "Go to the old fishing camp in the middle cove, about 480 m west of Nuala the Net-Mender",
-          "text": "The camp's empty - the Norse took the crew. On the door of the hut, scratched faintly: seven lines, and then seven more, and then seven more.",
+          "text": "The camp's empty - the Norse took the crew. On the tent-pole, scratched faintly: seven lines, and then seven more, and then seven more. Webbed prints lead away south, up the cliff path toward the cliff dwellers' nets.",
           "id": "s1"
         },
         {
@@ -884,7 +897,7 @@
             212,
             636
           ],
-          "goal": "Search the fishing camp's hut",
+          "goal": "Search the fishing camp's tent",
           "clue": {
             "name": "a koalinth-scale token",
             "model": 1347
@@ -906,7 +919,8 @@
           "goal": "Fight through 5 koalinth slinkers on the southern rocks",
           "target": "koalinth slinker",
           "count": 5,
-          "id": "s4"
+          "id": "s4",
+          "text": "The slinkers slip back into the surf. On the last rock, something tall with a staff of coral turns to face you."
         },
         {
           "type": "encounter",
@@ -1212,7 +1226,7 @@
       "title": "Paid in Silver",
       "level": 30,
       "giver": "cm_aodhan",
-      "offer": "If the Norse are paying the cliff dwellers, someone keeps the tally. They have a lookout on the cliffs north of the ravine.\n\nWill you [find the tally]? I want to know what they're being paid for.",
+      "offer": "If the Norse are paying the cliff dwellers, someone keeps the tally. They keep a watch-camp on the cliffs north of the ravine.\n\nWill you [find the tally]? I want to know what they're being paid for.",
       "accept": "find the tally",
       "topics": {},
       "summary": "The Norse are paying the cliff dwellers in silver. Somebody keeps the tally.",
@@ -1221,28 +1235,29 @@
           "type": "kill",
           "zone": 203,
           "at": [
-            340,
-            520
+            350,
+            530
           ],
           "radius": 40,
-          "goal": "Defeat the cliff dweller elder at the lookout, about 480 m west of Watch-Captain Aodhan",
+          "goal": "Defeat the cliff dweller elder at the watch-camp, about 460 m west of Watch-Captain Aodhan",
           "target": "cliff dweller elder",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The elder falls. His watch-camp is a bedroll, a fire, and a knotted cord hung where he could see it."
         },
         {
           "type": "search",
           "zone": 203,
           "at": [
-            345,
-            525
+            354,
+            534
           ],
-          "goal": "Search the lookout (click the glinting spot)",
+          "goal": "Search the watch-camp (click the glinting spot)",
           "clue": {
             "name": "a tally of knots",
             "model": 1347
           },
-          "text": "A knotted cord: so many silver for the coves kept clear, so many for the watchtower road, so many for 'lights on the cliffs when the fog man calls'. And one big knot, for Whelihan's word.",
+          "text": "A knotted cord, a tally in Norse fashion. So many silver for the coves kept clear, so many for the watchtower road, so many for 'lights on the cliffs when the fog man calls'. And one big knot, for Whelihan's word.",
           "give": {
             "name": "the tally-cord"
           },
@@ -1274,7 +1289,7 @@
         }
       },
       "requires": "cm_dweller_raids",
-      "recap": "You beat the cliff dweller elder at the lookout and took the tally the Norse paid by: silver for the coves kept clear, the watchtower road, and wreckers' lights on the cliffs 'when the fog man calls', all on Chief Whelihan's word."
+      "recap": "You beat the cliff dweller elder at the watch-camp and took the tally the Norse paid by: silver for the coves kept clear, the watchtower road, and wreckers' lights on the cliffs 'when the fog man calls', all on Chief Whelihan's word."
     },
     {
       "id": "cm_spearmen",
@@ -1297,7 +1312,8 @@
           "goal": "Break 5 cliff dweller spearmen at the nets, about 760 m south-west of Watch-Captain Aodhan",
           "target": "cliff dweller spearman",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The spearmen fall among their nets. Their elder comes down off the rocks, spear lowered."
         },
         {
           "type": "kill",
@@ -1310,7 +1326,8 @@
           "goal": "Defeat the cliff dweller elder at the nets",
           "target": "cliff dweller elder",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "The elder goes down, and the nets on the south cliff tops hang empty."
         },
         {
           "type": "talk",
@@ -1361,7 +1378,8 @@
           "goal": "Break the cliff dweller elder at the hold, about 560 m south-west of Watch-Captain Aodhan",
           "target": "cliff dweller elder",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The elder falls at the hold. Above the ravine, Chief Whelihan has seen it, and is coming down."
         },
         {
           "type": "kill",
@@ -1469,7 +1487,8 @@
           "goal": "Kill 4 Norse bowmen at the stockade gate",
           "target": "Norse bowman",
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The bowmen at the gate go down. Inside, men in chains are carrying water - Hibernians."
         },
         {
           "type": "talk",
@@ -1504,7 +1523,7 @@
       "title": "The Thralls",
       "level": 31,
       "giver": "cm_dubhdara",
-      "offer": "Breasal. Colm. The others. They're in the longphort, in chains. I saw them carrying water.\n\nI hid once. I won't hide again. Will you [free them]? I'll show you the stream where they fetch water - they're guarded, but not well.",
+      "offer": "Breasal. Colm. The others. They're in the longphort, in chains. I saw them carrying water.\n\nI hid once. I won't hide again. Will you [free them]? The stream where they fetch water runs down to the shingle north of here - they're guarded, but not well.",
       "accept": "free them",
       "topics": {},
       "summary": "The fishing crew taken from the middle cove are thralls in the Norse longphort.",
@@ -1520,7 +1539,8 @@
           "goal": "Kill 5 Norse raiders guarding the water-carriers on the shingle, about 220 m north of Fisher Dubhdara",
           "target": "Norse raider",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The guards fall on the shingle. The water-carriers stand very still, their fetters clinking."
         },
         {
           "type": "search",
@@ -1570,7 +1590,7 @@
       "title": "The Skald's Saga",
       "level": 33,
       "giver": "cm_aodhan",
-      "offer": "The jarl's skald. If he sings about the grey man, he knows the bargain - who made it, and what for.\n\nWill you [bring me the saga]? The skald keeps by the beached ships. Take his harp, or his life, or both. I want the words.",
+      "offer": "The jarl's skald. If he sings about the grey man, he knows the bargain - who made it, and what for.\n\nWill you [bring me the saga]? Take friends - the longphort is a war-band. The skald keeps by the beached ships. Take his harp, or his life, or both. I want the words.",
       "accept": "bring me the saga",
       "topics": {},
       "summary": "Jarl Hrafn's skald sings every night of the grey man who brought the Norse to the Cliffs.",
@@ -1586,7 +1606,8 @@
           "goal": "Kill 3 Norse huscarls by the beached longships, about 670 m west of Watch-Captain Aodhan",
           "target": "Norse huscarl",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The huscarls fall. By the water, a man with a harp stands up from his fire, and draws a sword instead."
         },
         {
           "type": "encounter",
@@ -1664,14 +1685,15 @@
         }
       },
       "requires": "cm_thralls",
-      "recap": "You fought to the beached longships and beat Thorgeir the Skald. His saga told the bargain: the grey man came to Jarl Hrafn for 'a lady of the forest court', to keep King Lug's people busy on the coast."
+      "recap": "You fought to the beached longships and beat Thorgeir the Skald. His saga told the bargain: the grey man came to Jarl Hrafn for 'a lady of the forest court', to keep King Lug's people busy on the coast.",
+      "group": true
     },
     {
       "id": "cm_raven_banner",
       "title": "The Raven Banner",
       "level": 35,
       "giver": "cm_aodhan",
-      "offer": "Before the Watch attacks, I want their banner. A Norse war-band that loses its banner loses its luck - they believe it, and that's enough.\n\nWill you [take the banner]? It flies over the jarl's hall in the longphort.",
+      "offer": "Before the Watch attacks, I want their banner. A Norse war-band that loses its banner loses its luck - they believe it, and that's enough.\n\nWill you [take the banner]? Not alone - the jarl keeps his hersir by it. It flies over the jarl's hall in the longphort.",
       "accept": "take the banner",
       "topics": {},
       "summary": "Watch-Captain Aodhan wants the Norse raven banner from the longphort before the attack.",
@@ -1681,20 +1703,21 @@
           "zone": 203,
           "at": [
             190,
-            250
+            212
           ],
           "radius": 40,
           "goal": "Fight through the Norse hersir at the jarl's hall, about 630 m west of Watch-Captain Aodhan",
           "target": "Norse hersir",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The hersir falls at the hall door. Over the long roof, the raven banner snaps in the wind."
         },
         {
           "type": "search",
           "zone": 203,
           "at": [
-            195,
-            255
+            190,
+            205
           ],
           "goal": "Cut down the raven banner (click the glinting spot)",
           "clue": {
@@ -1733,7 +1756,8 @@
         }
       },
       "requires": "cm_skald",
-      "recap": "You fought through the hersir at the jarl's hall and cut down the Norse raven banner, black on red wool. Every longship on the coast would know by nightfall that the war-band had lost its luck."
+      "recap": "You fought through the hersir at the jarl's hall and cut down the Norse raven banner, black on red wool. Every longship on the coast would know by nightfall that the war-band had lost its luck.",
+      "group": true
     },
     {
       "id": "cm_rift",
@@ -1749,21 +1773,22 @@
           "type": "kill",
           "zone": 203,
           "at": [
-            1240,
-            520
+            1295,
+            505
           ],
           "radius": 40,
-          "goal": "Drive off 5 moheran distorters at the rift, about 580 m east of Seer Gormlaith",
+          "goal": "Drive off 5 moheran distorters at the rift's edge, about 640 m east of Seer Gormlaith",
           "target": "moheran distorter",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The distorters warp and vanish. Fog is pouring through the rift's edge like water through a weir."
         },
         {
           "type": "search",
           "zone": 203,
           "at": [
-            1245,
-            525
+            1290,
+            505
           ],
           "goal": "Catch the fog in the rift (click the glinting spot)",
           "clue": {
@@ -1877,7 +1902,8 @@
           "goal": "Break 3 vehement guardians at the stone circle, about 90 m south-west of Seer Muadhan",
           "target": "vehement guardian",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The guardians crumble. In the circle, one stone is hissing like a kettle."
         },
         {
           "type": "search",

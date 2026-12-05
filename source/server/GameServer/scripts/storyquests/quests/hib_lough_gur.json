@@ -13,14 +13,15 @@
         200,
         123.7
       ],
-      "idle": "My brother was the better poet. Ask anyone. Ask him - when he's sane."
+      "idle": "My brother was the better poet. Ask anyone. Ask him - when he's sane.",
+      "equipment": "BardTrainer"
     },
     {
       "id": "lg_oisin",
       "zone": 204,
       "realm": 3,
       "name": "Woodward Oisin",
-      "model": 337,
+      "model": 334,
       "level": 34,
       "pos": [
         304,
@@ -28,42 +29,45 @@
         122.9
       ],
       "guild": "Culraid",
-      "idle": "Mind the saplings. They look like saplings. That's the whole trick."
+      "idle": "Mind the saplings. They look like saplings. That's the whole trick.",
+      "equipment": "RangerTrainer"
     },
     {
       "id": "tadhg_inn",
       "zone": 204,
       "realm": 3,
       "name": "Tadhg the Innkeeper",
-      "model": 337,
+      "model": 363,
       "level": 22,
       "pos": [
         1190,
         1006,
         107.4
       ],
-      "idle": "Grandfather's harp hung over the bar sixty years. The luck of the house."
+      "idle": "Grandfather's harp hung over the bar sixty years. The luck of the house.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "dara",
       "zone": 204,
       "realm": 3,
       "name": "Dara the Potboy",
-      "model": 337,
+      "model": 304,
       "level": 12,
       "pos": [
         1182,
         1002,
         107.4
       ],
-      "idle": "I didn't drink anything. Much."
+      "idle": "I didn't drink anything. Much.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "lg_maeve",
       "zone": 204,
       "realm": 3,
       "name": "Sentinel Maeve",
-      "model": 365,
+      "model": 541,
       "level": 40,
       "pos": [
         1166,
@@ -71,14 +75,15 @@
         106.5
       ],
       "guild": "the Sentinels of Ceannai",
-      "idle": "Ceannai sent me south to keep the road. The road keeps getting longer."
+      "idle": "Ceannai sent me south to keep the road. The road keeps getting longer.",
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
     },
     {
       "id": "lg_colm",
       "zone": 204,
       "realm": 3,
       "name": "Ferryman Colm",
-      "model": 337,
+      "model": 962,
       "level": 30,
       "pos": [
         1150,
@@ -86,7 +91,8 @@
         106.8
       ],
       "guild": "the Lough Gur Ferry",
-      "idle": "Forty years on this lake and I never once saw it lit from underneath. Until this spring."
+      "idle": "Forty years on this lake and I never once saw it lit from underneath. Until this spring.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "lg_eithne",
@@ -101,7 +107,8 @@
         115.6
       ],
       "guild": "Eithne's Mill",
-      "idle": "The luch ate the seed corn, then the thatch, then the cat. I'm not joking about the cat."
+      "idle": "The luch ate the seed corn, then the thatch, then the cat. I'm not joking about the cat.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "lg_ceallach",
@@ -116,14 +123,15 @@
         113.4
       ],
       "guild": "Aine's Circle",
-      "idle": "Aine sits on the shore and combs her hair. Every child here knows that. The lights on the water aren't her."
+      "idle": "Aine sits on the shore and combs her hair. Every child here knows that. The lights on the water aren't her.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "lg_siofra",
       "zone": 204,
       "realm": 3,
       "name": "Druid Siofra",
-      "model": 365,
+      "model": 343,
       "level": 38,
       "pos": [
         426,
@@ -131,14 +139,15 @@
         121.3
       ],
       "guild": "Aine's Circle",
-      "idle": "Touched isn't lost. Touched is touched. They need a fire and somebody who listens."
+      "idle": "Touched isn't lost. Touched is touched. They need a fire and somebody who listens.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "eoin",
       "zone": 204,
       "realm": 3,
       "name": "Eoin",
-      "model": 337,
+      "model": 338,
       "level": 30,
       "pos": [
         428,
@@ -147,23 +156,25 @@
       ],
       "during": [
         "amadan/s5"
-      ]
+      ],
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     },
     {
       "id": "lg_grainne",
       "zone": 204,
       "realm": 3,
       "name": "Grainne",
-      "model": 365,
+      "model": 313,
       "level": 20,
       "pos": [
-        552,
-        1316,
-        148.9
+        556,
+        1323,
+        153.0
       ],
       "during": [
         "lg_taken_girl/s2"
-      ]
+      ],
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "lg_captive",
@@ -179,7 +190,8 @@
       ],
       "during": [
         "lg_bear_trade/s2"
-      ]
+      ],
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "lg_ennis",
@@ -194,7 +206,8 @@
         129.2
       ],
       "guild": "the Order of the Azure",
-      "idle": "The Order of the Azure has one enemy: the Glimmer. Everything else is a matter of time."
+      "idle": "The Order of the Azure has one enemy: the Glimmer. Everything else is a matter of time.",
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     }
   ],
   "quests": [
@@ -297,7 +310,8 @@
             "level": 5
           },
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The last of them drops out of the thatch. The roofs of Culraid creak, and settle."
         },
         {
           "type": "kill",
@@ -385,7 +399,8 @@
             "level": 7
           },
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The last luch crashes down in the barley. Ahead, the road runs on to the lake, clear."
         },
         {
           "type": "talk",
@@ -454,7 +469,8 @@
                 "template": 60161797,
                 "name": "Eithne the Miller",
                 "level": 28,
-                "model": 365
+                "model": 365,
+                "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
               },
               "waves": {
                 "every_s": 20,
@@ -650,7 +666,8 @@
             "level": 29
           },
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The luch mounts scatter, squealing. Somewhere close, someone very small is singing very badly."
         },
         {
           "type": "search",
@@ -684,7 +701,8 @@
             "level": 29
           },
           "count": 5,
-          "id": "s4"
+          "id": "s4",
+          "text": "The last cluricaun sits down hard and starts to cry. Behind him, a crowned one gets up off a barrel."
         },
         {
           "type": "encounter",
@@ -741,7 +759,7 @@
           "type": "choice",
           "npc": "tadhg_inn",
           "goal": "Bring the harp back to Tadhg",
-          "say": "The harp! Oh, thank the gods - wait. What did he say? That it was THEIRS? And something about the lights?\n\n...Grandfather did say he won it at dice. From a very small man. In a cellar. And he played it every night on the jetty, the old fool, and we laughed at him.\n\nIf it's theirs, I should [give it back]. Or I [keep it], and the cluricauns can sulk. It's been over that bar sixty years.",
+          "say": "The harp! Oh, thank the gods - wait. What did he say? That it was THEIRS? And something about the lights?\n\n...Grandfather did say he won it at dice. From a very small man. In a cellar. And he played it every night down at the water, the old fool, and we laughed at him.\n\nIf it's theirs, I should [give it back]. Or I [keep it], and the cluricauns can sulk. It's been over that bar sixty years.",
           "options": [
             {
               "keyword": "give it back",
@@ -799,7 +817,7 @@
       "title": "Grandfather's Tune",
       "level": 31,
       "giver": "dara",
-      "offer": "Can I tell you something? Tadhg doesn't listen.\n\nHis grandda played that harp every night on the jetty. The same tune, over and over. Since the harp went, the lights came. I wrote the tune down once - I was learning. Will you [take the tune] to the druids on the hill? They'll know what it is.",
+      "offer": "Can I tell you something? Tadhg doesn't listen.\n\nHis grandda played that harp every night down by the water. The same tune, over and over. Since the harp went, the lights came. I wrote the tune down once - I was learning. Will you [take the tune] to the druids on the hill? They'll know what it is.",
       "accept": "take the tune",
       "topics": {},
       "summary": "Dara wrote down the tune Tadhg's grandfather played on the jetty every night - the lights came when it stopped.",
@@ -813,7 +831,7 @@
             75.6
           ],
           "radius": 20,
-          "goal": "Watch the lake from the north jetty at dusk about 120 m north-west of Dara the Potboy",
+          "goal": "Watch the lake from the north shore at dusk about 120 m north-west of Dara the Potboy",
           "text": "Out on the water, a pale light rises, hangs a moment over the crannog, and sinks. Something under the lake breathes out.",
           "id": "s1"
         },
@@ -821,7 +839,7 @@
           "type": "talk",
           "npc": "lg_ceallach",
           "goal": "Take Dara's tune to Druid Ceallach at the stone circle",
-          "say": "Let me see. ...Oh. Oh, that's old. That's a lulling - a sleep-song. Somebody's grandfather sat on that jetty every night for sixty years singing the lake to sleep, and nobody knew.\n\nAnd now he's dead, and the harp's been gone, and the lake is waking up. And something is waking it on purpose.",
+          "say": "Let me see. ...Oh. Oh, that's old. That's a lulling - a sleep-song. Somebody's grandfather sat by that water every night for sixty years singing the lake to sleep, and nobody knew.\n\nAnd now he's dead, and the harp's been gone, and the lake is waking up. And something is waking it on purpose.",
           "ending": "default",
           "id": "s2"
         }
@@ -859,9 +877,9 @@
           "type": "kill",
           "zone": 204,
           "at": [
-            440,
+            448,
             940,
-            121.2
+            120.1
           ],
           "radius": 25,
           "goal": "Kill the gurite waylayers at the burned road post about 730 m west of Sentinel Maeve",
@@ -871,14 +889,15 @@
             "level": 31
           },
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The waylayers break and run for the trees. The road post's ashes are still warm."
         },
         {
           "type": "search",
           "zone": 204,
           "at": [
-            446,
-            946,
+            453,
+            945,
             120.1
           ],
           "goal": "Search the road post",
@@ -946,7 +965,8 @@
             "level": 32
           },
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The post is yours. A boat is pulled up on the shore below it, with rope still in the bottom."
         },
         {
           "type": "search",
@@ -961,7 +981,7 @@
             "name": "a strongbox of bright gems",
             "model": 1347
           },
-          "text": "Gems that glow on their own, and a bill of sale scratched on bark: 'Six, to the bear-folk at the cave-mouth west of the lake. Paid in light.'",
+          "text": "Gems that glow on their own, and a bill of sale scratched on bark: 'Six, to the bear-folk at Treibh Caillte, over the west shore. Paid in light.'",
           "give": {
             "name": "the bark bill of sale"
           },
@@ -1021,7 +1041,8 @@
             "level": 33
           },
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The troglodytes scuttle back into the dark. Something by the rocks moves - a man, tied, alive."
         },
         {
           "type": "talk",
@@ -1047,7 +1068,8 @@
             "level": 33
           },
           "count": 5,
-          "id": "s3"
+          "id": "s3",
+          "text": "The thralls fall. The trade-road is quiet, and the bound man can walk now, if slowly."
         },
         {
           "type": "talk",
@@ -1099,7 +1121,8 @@
           "goal": "Kill Tiomoid, who keeps the gurites' watch in the hills about 1.1 km west of Sentinel Maeve",
           "target": "Tiomoid",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Tiomoid falls, his horn half-raised. The gurites' watch in the hills is blind tonight."
         },
         {
           "type": "kill",
@@ -1158,12 +1181,12 @@
           "type": "reach",
           "zone": 204,
           "at": [
-            240,
-            1150,
-            150.8
+            195,
+            1178,
+            152.0
           ],
           "radius": 25,
-          "goal": "Gather below the gurite camp in the hills about 940 m west of Sentinel Maeve",
+          "goal": "Gather under the rocks of the gurite camp in the hills about 980 m west of Sentinel Maeve",
           "text": "Smoke from the camp. Lookouts on the rocks. Somewhere inside, someone is laughing.",
           "id": "s1"
         },
@@ -1319,7 +1342,8 @@
             "level": 32
           },
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The hollow's quiet. The ferns where the touched sleep are only ferns again."
         },
         {
           "type": "kill",
@@ -1383,9 +1407,9 @@
           "type": "reach",
           "zone": 204,
           "at": [
-            440,
+            448,
             940,
-            121.2
+            120.1
           ],
           "radius": 20,
           "goal": "Take the road into the southern woods",
@@ -1408,7 +1432,8 @@
             "level": 33
           },
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The waylayers are down. Down the road, in the woods, someone is still laughing."
         },
         {
           "type": "kill",
@@ -1603,7 +1628,8 @@
                 "template": 60163820,
                 "name": "Druid Siofra",
                 "level": 36,
-                "model": 365
+                "model": 343,
+                "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
               },
               "waves": {
                 "every_s": 20,
@@ -1755,7 +1781,8 @@
             "level": 34
           },
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The ring breaks. The fairies that are left fly off into the wood, weeping louder than before."
         },
         {
           "type": "search",
@@ -1827,7 +1854,8 @@
             "level": 36
           },
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The fairy soldiers fall back, weeping. Through the trees, a girl in a cold crown is sitting very still."
         },
         {
           "type": "talk",
@@ -1891,7 +1919,8 @@
             "level": 36
           },
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The grey men come apart like mist. Their trail leads deeper in, toward the heart of the court."
         },
         {
           "type": "search",
@@ -1951,9 +1980,9 @@
           "type": "kill",
           "zone": 204,
           "at": [
-            546,
-            1318,
-            150.3
+            553,
+            1322,
+            152.8
           ],
           "radius": 50,
           "goal": "Defeat the Melancholic Fairy Queen in the heart of the Sorrowing Wood about 820 m south-west of Druid Ceallach",
@@ -2047,7 +2076,8 @@
             "level": 35
           },
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The dullahans fall and lie still. The barrow's stones are scored with hoofprints - fresh ones."
         },
         {
           "type": "search",
@@ -2189,9 +2219,9 @@
           "type": "encounter",
           "zone": 204,
           "at": [
-            949,
-            874,
-            105.6
+            938,
+            878,
+            109.1
           ],
           "wake_m": 30,
           "goal": "Defeat the Glimmer's herald on the crannog",
@@ -2202,9 +2232,9 @@
               "type": "boss",
               "name": "Fionnlugh, Herald of the Glimmer",
               "center": [
-                949,
-                874,
-                105.6
+                938,
+                878,
+                109.1
               ],
               "radius": 30,
               "time_s": 600,
@@ -2331,7 +2361,8 @@
             "model": 2332
           },
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The last light goes out with a sigh. The west shore is dark, and the lake behind it."
         },
         {
           "type": "talk",
@@ -2366,7 +2397,7 @@
       "title": "The Wisps of the Crannog",
       "level": 34,
       "giver": "lg_ennis",
-      "offer": "The lights have keepers: wisps, brighter and harder, that come ashore at night near the crannog. Kill a keeper and its lights go out for a week.\n\nWill you [hunt the wisps]? You'll need to be on the north jetty at night. Bring blue fire if you have it. You don't. Bring friends.",
+      "offer": "The lights have keepers: wisps, brighter and harder, that come ashore at night near the crannog. Kill a keeper and its lights go out for a week.\n\nWill you [hunt the wisps]? You'll need to be on the north shore at night. Bring blue fire if you have it. You don't. Bring friends.",
       "accept": "hunt the wisps",
       "topics": {},
       "summary": "Brother Ennis wants the Glimmer's wisps hunted on the shore by the crannog.",
@@ -2387,7 +2418,8 @@
             "level": 35
           },
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The last keeper bursts. Out on the water, a string of little lights winks out, one by one."
         },
         {
           "type": "talk",

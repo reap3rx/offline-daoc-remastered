@@ -133,7 +133,7 @@ namespace DOL.GS
 		private static bool IsPoison(DbInventoryItem item) => item != null && item.Object_Type == (int) eObjectType.Poison;
 
 		private static bool InBackpack(DbInventoryItem item) =>
-			item != null && item.SlotPosition >= (int) eInventorySlot.FirstBackpack && item.SlotPosition <= (int) eInventorySlot.LastBackpack;
+			item != null && Backpack.IsBackpack(item.SlotPosition);
 
 		private static void Clear(PoisonBagState state, int i)
 		{

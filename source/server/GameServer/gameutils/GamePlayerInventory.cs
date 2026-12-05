@@ -46,7 +46,8 @@ namespace DOL.GS
             // in addition, a player with a housing vault may still have an item in cache that may have been
             // removed by another player with the appropriate house permission.
 
-            WhereClause whereClause = DB.Column("SlotPosition").IsLessOrEqualTo((int) eInventorySlot.LastVault).Or(DB.Column("SlotPosition").IsGreaterOrEqualTo(500).And(DB.Column("SlotPosition").IsLessThan(600)));
+            WhereClause whereClause = DB.Column("SlotPosition").IsLessOrEqualTo((int) eInventorySlot.LastVault).Or(DB.Column("SlotPosition").IsGreaterOrEqualTo(500).And(DB.Column("SlotPosition").IsLessThan(600)))
+                .Or(DB.Column("SlotPosition").IsGreaterOrEqualTo((int) eInventorySlot.FirstBackpackExtra).And(DB.Column("SlotPosition").IsLessOrEqualTo((int) eInventorySlot.LastBackpackExtra)));   // the bought backpack places
             return DOLDB<DbInventoryItem>.SelectObjectsAsync(DB.Column("OwnerID").IsEqualTo(inventoryId).And(whereClause)).ContinueWith(task => task.Result as IList);
         }
 
@@ -386,6 +387,10 @@ namespace DOL.GS
         /// </summary>
         /// <param name="slot">SlotPosition to check</param>
         /// <returns>the slot if it's valid or eInventorySlot.Invalid if not</returns>
+        /// <summary>The backpack's bought places (Backpack.cs) come right after its 40th in any range that takes in the whole backpack.</summary>
+        protected override IEnumerable<eInventorySlot> RangeSlots(eInventorySlot minSlot, eInventorySlot maxSlot) =>
+            Backpack.Range(minSlot, maxSlot, Backpack.Unlocked(m_player));
+
         protected override eInventorySlot GetValidInventorySlot(eInventorySlot slot)
         {
             switch (slot)
@@ -417,7 +422,7 @@ namespace DOL.GS
                     break;
             }
 
-            if ((slot >= eInventorySlot.FirstBackpack && slot <= eInventorySlot.LastBackpack)
+            if (Backpack.IsSlot(m_player, slot)            // the 40 and the places bought (Backpack.cs)
                 //				|| ( slot >= eInventorySlot.Mithril && slot <= eInventorySlot.Copper ) // can't place items in money slots, is it?
                 || (slot >= eInventorySlot.HorseArmor && slot <= eInventorySlot.Horse)
                 || (slot >= eInventorySlot.FirstVault && slot <= eInventorySlot.LastVault)
@@ -835,7 +840,14 @@ namespace DOL.GS
                 }
                 case eInventorySlot.LeftHandWeapon:
                 {
-                    if ((eInventorySlot) item.Item_Type != slot ||
+                    // Anything one-handed that goes in the main hand goes in the left too, for those who fight with two
+                    // (owner 2026-12-04: "some daggers that can be equipped in the left hand, and others that can't ...
+                    // anything that is one handed and equippable in the main hand should also be equippable in the left
+                    // hand" - it went by each item's own left-hand mark). A shield is still the left hand's alone.
+                    bool leftHandItem = (eInventorySlot) item.Item_Type == slot;
+                    bool oneHanded = (eInventorySlot) item.Item_Type is eInventorySlot.RightHandWeapon &&
+                                     (eObjectType) item.Object_Type is not eObjectType.Shield;
+                    if (!(leftHandItem || oneHanded) ||
                         ((eObjectType) item.Object_Type is not eObjectType.Shield && !m_player.attackComponent.CanUseLefthandedWeapon))
                     {
                         m_player.Out.SendMessage($"{item.GetName(0, true)} can't go there!", eChatType.CT_System, eChatLoc.CL_SystemWindow);
@@ -949,9 +961,7 @@ namespace DOL.GS
         /// <returns>true if items combined successfully</returns>
         protected override bool CombineItems(DbInventoryItem fromItem, DbInventoryItem toItem)
         {
-            if (toItem == null ||
-                fromItem.SlotPosition < (int) eInventorySlot.FirstBackpack ||
-                fromItem.SlotPosition > (int) eInventorySlot.LastBackpack)
+            if (toItem == null || !Backpack.IsBackpack(fromItem.SlotPosition))
                 return false;
 
             if (fromItem is IGameInventoryItem gameInventoryItem && gameInventoryItem.Combine(m_player, toItem))
@@ -1129,6 +1139,7 @@ namespace DOL.GS
             {
                 return slot is
                     (>= eInventorySlot.FirstBackpack and <= eInventorySlot.LastBackpack) or
+                    (>= eInventorySlot.FirstBackpackExtra and <= eInventorySlot.LastBackpackExtra) or
                     (>= eInventorySlot.MinEquipable and <= eInventorySlot.MaxEquipable);
             }
         }
@@ -1224,7 +1235,7 @@ namespace DOL.GS
                 foreach (eInventorySlot s in m_changedSlots)        // what kind of thing each is, for the new client's icons
                     tagged.Add(((int) s, m_items.TryGetValue(s, out DbInventoryItem ti) ? ti : null));
                 foreach (eInventorySlot s in m_changedSlots)        // a currency come into the backpack: to the wallet
-                    if (s >= eInventorySlot.FirstBackpack && s <= eInventorySlot.LastBackpack && m_items.TryGetValue(s, out DbInventoryItem it) &&
+                    if (Backpack.IsBackpack(s) && m_items.TryGetValue(s, out DbInventoryItem it) &&
                         PlayerWallet.IsCurrency(it?.Id_nb))
                         currency = true;
             }

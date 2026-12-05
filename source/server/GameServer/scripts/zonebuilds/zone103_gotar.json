@@ -221,7 +221,8 @@
     50,
     400
    ],
-   "roam": 200
+   "roam": 200,
+   "model": 902
   },
   "skeletal oarsman": {
    "from": "skeletal oarsman",
@@ -346,7 +347,8 @@
     50,
     400
    ],
-   "roam": 80
+   "roam": 80,
+   "model": 966
   },
   "perfidious pook": {
    "from": "perfidious pook",
@@ -462,7 +464,8 @@
    "spawn": {
     "wildling": 5,
     "wolf nipper": 3
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "north_west_woods",
@@ -646,7 +649,8 @@
     "svartalf outcast": 4,
     "svartalf guard": 2,
     "dragon-preacher": 1
-   }
+   },
+   "dress": "caravan"
   },
   {
    "id": "trade_road",
@@ -661,6 +665,28 @@
     "svartalf outcast": 34
    },
    "spacing": 260
+  },
+  {
+   "id": "black_pool_stone",
+   "kind": "scene",
+   "note": "The Nacken's Tune: the stones on the bank of the black pool",
+   "at": [
+    15920,
+    49840
+   ],
+   "r": 160,
+   "dress": "stone_group"
+  },
+  {
+   "id": "astrid_camp",
+   "kind": "scene",
+   "note": "Letters from Home (Midgard companion story): Astrid Stonebrow's torn camp",
+   "at": [
+    28960,
+    42280
+   ],
+   "r": 200,
+   "dress": "hermit"
   }
  ]
 }

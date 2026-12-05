@@ -6,35 +6,37 @@
       "zone": 101,
       "realm": 2,
       "name": "Gunnhild the Freewoman",
-      "model": 168,
+      "model": 162,
       "level": 10,
       "pos": [
         1310,
         430,
         115.0
       ],
-      "idle": "I wore a collar eleven years. I don't wear anything round my neck now. Not even beads."
+      "idle": "I wore a collar eleven years. I don't wear anything round my neck now. Not even beads.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "orm_thrallmaster",
       "zone": 101,
       "realm": 2,
       "name": "Orm the Thrall-Master",
-      "model": 213,
+      "model": 158,
       "level": 14,
       "pos": [
         1066,
         203,
         113.7
       ],
-      "idle": "A thrall's a thrall. Gods made them so. Ask me about their prices, not their feelings."
+      "idle": "A thrall's a thrall. Gods made them so. Ask me about their prices, not their feelings.",
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     },
     {
       "id": "ketil",
       "zone": 101,
       "realm": 2,
       "name": "Ketil",
-      "model": 213,
+      "model": 153,
       "level": 6,
       "pos": [
         508,
@@ -44,28 +46,30 @@
       "during": [
         "thrall_price/s5",
         "thrall_price/s6"
-      ]
+      ],
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "ragna",
       "zone": 101,
       "realm": 2,
       "name": "Ragna Farmwife",
-      "model": 168,
+      "model": 161,
       "level": 8,
       "pos": [
         240,
         578,
         114.7
       ],
-      "idle": "We forgot. That's all. One winter we forgot to leave the porridge."
+      "idle": "We forgot. That's all. One winter we forgot to leave the porridge.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "granny_tomte",
       "zone": 101,
       "realm": 2,
       "name": "Granny Tomte",
-      "model": 213,
+      "model": 671,
       "level": 10,
       "pos": [
         760,
@@ -75,14 +79,15 @@
       "during": [
         "tomte_due/s6"
       ],
-      "size": 25
+      "size": 35,
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "es_hallgerd",
       "zone": 101,
       "realm": 2,
       "name": "Steading-Reeve Hallgerd",
-      "model": 168,
+      "model": 165,
       "level": 34,
       "pos": [
         150,
@@ -90,14 +95,15 @@
         113.2
       ],
       "guild": "the Steading-League",
-      "idle": "Every farm from here to the Gotar road pays into the League. The League keeps the wolves off. Lately the League is failing."
+      "idle": "Every farm from here to the Gotar road pays into the League. The League keeps the wolves off. Lately the League is failing.",
+      "equipment": "Lysagh"
     },
     {
       "id": "es_brand",
       "zone": 101,
       "realm": 2,
       "name": "Huscarl Brand",
-      "model": 213,
+      "model": 159,
       "level": 36,
       "pos": [
         1338,
@@ -105,14 +111,15 @@
         115.0
       ],
       "guild": "King Eirik's Huscarls",
-      "idle": "Vasudheim is the King's town. I'd like it to stay that way."
+      "idle": "Vasudheim is the King's town. I'd like it to stay that way.",
+      "equipment": "MidTownGuard"
     },
     {
       "id": "es_ketilbjorn",
       "zone": 101,
       "realm": 2,
       "name": "Old Ketilbjorn",
-      "model": 157,
+      "model": 964,
       "level": 20,
       "pos": [
         560,
@@ -120,7 +127,8 @@
         114.1
       ],
       "guild": "the Steading-League",
-      "idle": "Forty years a shepherd on this moor. Never seen wolves walk with men. Never wanted to."
+      "idle": "Forty years a shepherd on this moor. Never seen wolves walk with men. Never wanted to.",
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     }
   ],
   "quests": [
@@ -522,7 +530,8 @@
           "goal": "Clear the rock crabs from the shallows about 360 m south-east of Steading-Reeve Hallgerd",
           "target": "rock crab",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The crabs scuttle back into the shallows. The nets are safe - for now."
         },
         {
           "type": "talk",
@@ -573,7 +582,8 @@
           "goal": "Break the army ants' march about 710 m south-east of Steading-Reeve Hallgerd",
           "target": "army ant worker",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The march breaks up. South of Dvalin, the mound is still crawling."
         },
         {
           "type": "talk",
@@ -625,7 +635,8 @@
           "goal": "Kill the army ant soldiers at the mound about 800 m south-east of Steading-Reeve Hallgerd",
           "target": "army ant soldier",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The soldiers fall at the mound, and the workers scatter."
         },
         {
           "type": "talk",
@@ -677,7 +688,8 @@
           "goal": "Quiet the nordic dirges about 840 m west of Huscarl Brand",
           "target": "nordic dirge",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The dirges' song breaks off. In the quiet, you can almost hear the tune they were singing - a winter song."
         },
         {
           "type": "talk",
@@ -729,7 +741,8 @@
           "goal": "Stop the wayward ghouls about 820 m west of Huscarl Brand",
           "target": "wayward ghoul",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The ghouls fall in their trenches, dug toward the old dwarf barrow."
         },
         {
           "type": "talk",
@@ -781,7 +794,8 @@
           "goal": "Put down the dwarf bone skeletons about 680 m west of Huscarl Brand",
           "target": "dwarf bone skeleton",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The dwarven bones fall apart. Inside the barrow, a runestone stands by the door."
         },
         {
           "type": "search",
@@ -851,7 +865,8 @@
           "goal": "Drive off the tomte pillagers about 800 m south-east of Ragna Farmwife",
           "target": "tomte pillager",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The tomte drop their loot and run, looking back over their shoulders."
         },
         {
           "type": "talk",
@@ -903,7 +918,8 @@
           "goal": "Break the tomte aggressors about 910 m south-east of Ragna Farmwife",
           "target": "tomte aggressor",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The aggressors fall. One of them clutches a silver scale."
         },
         {
           "type": "talk",
@@ -955,7 +971,8 @@
           "goal": "Teach the sveawolf mothers fear about 160 m south of Old Ketilbjorn",
           "target": "sveawolf mother",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The sveawolf mothers slink back from the folds."
         },
         {
           "type": "talk",
@@ -1007,7 +1024,8 @@
           "goal": "Hunt the lupine snarlers about 440 m east of Old Ketilbjorn",
           "target": "lupine snarler",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The lupines fall - and one of them was walking on two legs."
         },
         {
           "type": "talk",
@@ -1059,7 +1077,8 @@
           "goal": "Kill the Grey Hame scouts about 1.0 km east of Steading-Reeve Hallgerd",
           "target": "wildling scout",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The scouts fall in their wolf-skins, the heads still on."
         },
         {
           "type": "talk",
@@ -1109,7 +1128,7 @@
           ],
           "radius": 25,
           "goal": "Climb the ridge above Ulfrstead",
-          "text": "Smoke from the hall, wolves in the yard, and men in wolf-hames on the walls. Too many to count.",
+          "text": "Smoke from what's left of Ulfrstead, wolves in the yard, and men in wolf-hames round its fires. Too many to count.",
           "id": "s1"
         },
         {
@@ -1120,7 +1139,7 @@
             610,
             116.7
           ],
-          "goal": "Search below Ulfrstead's walls",
+          "goal": "Search the edge of Ulfrstead",
           "clue": {
             "name": "a wolf-hame nailed over the gate",
             "model": 1347
@@ -1179,7 +1198,8 @@
           "goal": "Thin out the envy drakelings about 840 m south-west of Huscarl Brand",
           "target": "envy drakeling",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The drakelings scatter. Somewhere near the lair, someone whistles."
         },
         {
           "type": "talk",
@@ -1231,7 +1251,8 @@
           "goal": "Kill the silverscale drakelings about 770 m south-west of Huscarl Brand",
           "target": "silverscale drakeling",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The silverscales fall. Behind them, the nest - and a trough full of meat."
         },
         {
           "type": "search",

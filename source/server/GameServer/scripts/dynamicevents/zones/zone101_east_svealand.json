@@ -63,9 +63,9 @@
         143.2
        ],
        [
-        269,
+        265,
         190,
-        175.1
+        174.2
        ]
       ],
       "mobs": [
@@ -85,7 +85,19 @@
          8
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60166676,
+        "level": [
+         5,
+         5
+        ],
+        "name": "sveawolf pup"
+       },
+       "say": "Sveawolf pups come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Hrolf the Trapper. \"They came from over there - let's finish this.\"",
      "fail": "Hrolf the Trapper falls. The attackers are left to do as they please - for now.",
@@ -154,14 +166,14 @@
      "boss": {
       "template": 60166676,
       "name": "Grimfang",
-      "level": 10,
+      "level": 9,
       "size": 70,
       "pos": [
        515,
        287,
        119.2
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -200,9 +212,9 @@
      "objective": "Drive the sveawolf mothers off the road to Dvalin",
      "announce": "With Wolves of Svealand lost, the sveawolf mothers have spread down onto the road to Dvalin and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      534,
-      727,
-      116.4
+      440,
+      830,
+      114.1
      ],
      "radius": 70,
      "count": 10,
@@ -230,9 +242,9 @@
       "name": "Sveawolf mother warleader",
       "level": 9,
       "pos": [
-       534,
-       727,
-       116.4
+       440,
+       830,
+       114.1
       ],
       "health_mult": 2
      },
@@ -253,9 +265,9 @@
      "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Hild has come out to set the road to Dvalin right. The sveawolf mothers are coming back for it!",
      "center": [
-      534,
-      727,
-      116.4
+      440,
+      830,
+      114.1
      ],
      "radius": 70,
      "duration_s": 120,
@@ -263,9 +275,9 @@
       "name": "Roadwarden Hild",
       "level": 8,
       "pos": [
-       534,
-       727,
-       116.4
+       440,
+       830,
+       114.1
       ],
       "health_mult": 10,
       "model": 159,
@@ -276,19 +288,19 @@
       "count": 2,
       "from": [
        [
-        471,
-        670,
-        114.8
-       ],
-       [
-        530,
-        642,
+        485,
+        830,
         113.2
        ],
        [
-        592,
-        665,
-        115.3
+        440,
+        875,
+        113.9
+       ],
+       [
+        395,
+        830,
+        114.7
        ]
       ],
       "mobs": [
@@ -349,9 +361,9 @@
      "objective": "Clear the old road",
      "announce": "A draugr has risen from its barrow, and the dirges sing for it. Send it back.",
      "center": [
-      772,
-      627,
-      118.8
+      690,
+      310,
+      117.4
      ],
      "radius": 60,
      "time_s": 1200,
@@ -364,7 +376,8 @@
        "level": [
         6,
         6
-       ]
+       ],
+       "model": 902
       },
       {
        "template": 20003,
@@ -372,7 +385,8 @@
        "level": [
         8,
         8
-       ]
+       ],
+       "model": 902
       },
       {
        "template": 60160248,
@@ -399,23 +413,24 @@
      "objective": "Defeat the Barrow Draugr",
      "announce": "The Barrow Draugr stands at the old road. Bring friends.",
      "center": [
-      772,
-      627,
-      118.8
+      690,
+      310,
+      117.4
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 20001,
       "name": "The Barrow Draugr",
-      "level": 10,
+      "level": 9,
       "size": 65,
       "pos": [
-       772,
-       627,
-       118.8
+       690,
+       310,
+       117.4
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8,
+      "model": 442
      },
      "adds": {
       "every_s": 60,
@@ -427,7 +442,8 @@
         "level": [
          6,
          6
-        ]
+        ],
+        "model": 902
        }
       ]
      },
@@ -468,7 +484,8 @@
        "level": [
         6,
         6
-       ]
+       ],
+       "model": 902
       },
       {
        "template": 20003,
@@ -476,7 +493,8 @@
        "level": [
         8,
         8
-       ]
+       ],
+       "model": 902
       },
       {
        "template": 60160248,
@@ -496,7 +514,8 @@
        869,
        116.9
       ],
-      "health_mult": 2
+      "health_mult": 2,
+      "model": 902
      },
      "success": "The nordic dirges are gone from the road to Dvalin. It will need setting right.",
      "fail": "",
@@ -558,7 +577,8 @@
         "level": [
          6,
          6
-        ]
+        ],
+        "model": 902
        },
        {
         "template": 20003,
@@ -566,7 +586,8 @@
         "level": [
          8,
          8
-        ]
+        ],
+        "model": 902
        },
        {
         "template": 60160248,
@@ -756,14 +777,14 @@
      "boss": {
       "template": 60167116,
       "name": "Tomte King Nisse",
-      "level": 10,
+      "level": 9,
       "size": 50,
       "pos": [
        647,
        1319,
        116.6
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -1018,14 +1039,14 @@
      "boss": {
       "template": 60158058,
       "name": "The Ant Queen",
-      "level": 10,
+      "level": 9,
       "size": 53,
       "pos": [
        211,
        1499,
        118.9
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -1039,7 +1060,20 @@
          6
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 60158059,
+        "name": "army ant worker",
+        "level": [
+         6,
+         6
+        ]
+       },
+       "say": "The Queen calls - the whole colony comes marching!"
+      }
      },
      "success": "The Ant Queen falls. The way is safe again.",
      "fail": "The Ant Queen slips away - for now.",
@@ -1278,7 +1312,19 @@
         ],
         "guild": "running with the Grey Hames"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60163487,
+        "level": [
+         9,
+         11
+        ],
+        "name": "lupine pup"
+       },
+       "say": "Lupine pups come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"My father built this steading. The wolves can build their own.\"",
      "success": "The raiders break - all but their leader, who pulls his wolf-hame over his face and comes on alone.",
@@ -1314,7 +1360,7 @@
        700,
        113.6
       ],
-      "health_mult": 3,
+      "health_mult": 1.8,
       "guild": "of the Grey Hames"
      },
      "adds": {
@@ -1448,7 +1494,7 @@
        1150,
        116.3
       ],
-      "health_mult": 3.5,
+      "health_mult": 1.8,
       "guild": "of Nisse's Lair"
      },
      "adds": {
@@ -1464,7 +1510,20 @@
         ],
         "guild": "the Brood of Nisse's Lair"
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 60160533,
+        "name": "drakeling hatchling",
+        "level": [
+         11,
+         13
+        ]
+       },
+       "say": "The Brood-Mother screeches, and her hatchlings answer!"
+      }
      },
      "success": "The brood-mother falls, and the drakelings scatter into the dark of the lair.",
      "fail": "The brood-mother takes the south road.",
@@ -1835,7 +1894,19 @@
         ],
         "guild": "the Grey Hames"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60163487,
+        "level": [
+         9,
+         11
+        ],
+        "name": "lupine pup"
+       },
+       "say": "Lupine pups come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first rush breaks - and the Hame-Mother comes over the wall.",
      "fail": "Reeve Halldor falls at the door.",

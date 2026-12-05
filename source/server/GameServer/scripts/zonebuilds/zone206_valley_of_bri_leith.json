@@ -21,18 +21,18 @@
   "The Blademaster": "yellow",
   "Keeper Rasa": "orange",
   "Niy the Overseer": "red",
-  "Guardian Hru": "orange",
+  "Guardian Hru": "yellow",
   "Tric": "yellow",
   "Nymir": "yellow",
   "Erhael": "yellow",
-  "Riocard": "orange",
-  "Lusmorebane": "orange",
+  "Riocard": "yellow",
+  "Lusmorebane": "yellow",
   "Watcher Rylie": "yellow",
   "Lashold": "orange",
   "Wilde": "yellow",
   "Glare": "blue",
   "Fearan": "blue",
-  "Sloithi": "orange",
+  "Sloithi": "yellow",
   "Miner Cucugar": "blue"
  },
  "factions": {
@@ -203,7 +203,7 @@
   "siog fence": {
    "from": "siog seeker",
    "name": "siog fence",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "siog",
    "aggro": [
     80,
@@ -264,7 +264,7 @@
    "tier": "yellow",
    "faction": "host",
    "aggro": [
-    40,
+    0,
     400
    ],
    "roam": 450
@@ -291,7 +291,7 @@
   },
   "rage wolf": {
    "from": "rage wolf",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "host",
    "aggro": [
     80,
@@ -308,11 +308,12 @@
     70,
     550
    ],
-   "model": 326,
+   "model": 339,
    "roam": 300,
    "guards": {
     "faerie steed": 1
-   }
+   },
+   "equipment": "RangerTrainer"
   },
   "merman": {
    "from": "merman",
@@ -619,21 +620,23 @@
     "siog footpad": 5,
     "siog piller": 3,
     "siog fence": 1
-   }
+   },
+   "dress": "outlaws"
   },
   {
    "id": "mine_mouth",
    "kind": "camp",
    "at": [
-    12000,
-    7000
+    12400,
+    6400
    ],
    "r": 400,
    "respawn": 300,
    "spawn": {
     "siog piller": 4,
     "siog footpad": 2
-   }
+   },
+   "dress": "miners"
   },
   {
    "id": "ore_carts",
@@ -646,7 +649,8 @@
    "respawn": 300,
    "spawn": {
     "siog footpad": 4
-   }
+   },
+   "dress": "diggings"
   },
   {
    "id": "caille_rings",
@@ -755,7 +759,8 @@
    "spawn": {
     "siog seeker": 4,
     "siog waylayer": 2
-   }
+   },
+   "dress": "sheepfold"
   },
   {
    "id": "collory_road",
@@ -803,7 +808,8 @@
    "spawn": {
     "siog waylayer": 3,
     "siog seeker": 1
-   }
+   },
+   "dress": "lookouts"
   },
   {
    "id": "heights_low",
@@ -903,7 +909,8 @@
    "respawn": 3600,
    "spawn": {
     "Fuamnach": 1
-   }
+   },
+   "dress": "stone_ring"
   },
   {
    "id": "pastures_west",
@@ -952,7 +959,8 @@
    "spawn": {
     "sidhe rider": 2,
     "faerie steed": 3
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "wolf_run",
@@ -1034,7 +1042,8 @@
    "respawn": 300,
    "spawn": {
     "wrath sprite": 4
-   }
+   },
+   "dress": "stone_group"
   },
   {
    "id": "hollow",
@@ -1137,6 +1146,39 @@
     "pooka": 1
    },
    "time": "night"
+  },
+  {
+   "id": "circle_ore_cart",
+   "kind": "scene",
+   "note": "Where the Ore Goes: the ore cart half-unloaded at the foot of the Druid Circle",
+   "at": [
+    16400,
+    16200
+   ],
+   "r": 200,
+   "dress": "diggings"
+  },
+  {
+   "id": "holed_stone",
+   "kind": "scene",
+   "note": "Aideen's Dreams: the holed stone on Moon Lake's shore",
+   "at": [
+    43320,
+    53880
+   ],
+   "r": 120,
+   "dress": "stone_group"
+  },
+  {
+   "id": "aodhan_camp",
+   "kind": "scene",
+   "note": "Letters from Home (companion story): Aodhan of the Grey Branch's camp",
+   "at": [
+    2440,
+    18560
+   ],
+   "r": 240,
+   "dress": "lookouts"
   }
  ]
 }

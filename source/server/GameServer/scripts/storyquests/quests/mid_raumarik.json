@@ -6,7 +6,7 @@
       "zone": 108,
       "realm": 2,
       "name": "Einar the Trapper",
-      "model": 157,
+      "model": 964,
       "level": 48,
       "pos": [
         1100,
@@ -14,14 +14,15 @@
         112.0
       ],
       "guild": "Trapper's Camp",
-      "idle": "I've trapped this valley forty years. Never caught anything like her."
+      "idle": "I've trapped this valley forty years. Never caught anything like her.",
+      "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
     },
     {
       "id": "sigrid",
       "zone": 108,
       "realm": 2,
       "name": "Sigrid",
-      "model": 168,
+      "model": 161,
       "level": 48,
       "pos": [
         1106,
@@ -29,14 +30,15 @@
         112.0
       ],
       "guild": "Red Dagger",
-      "idle": "Don't stand between me and the door. Habit."
+      "idle": "Don't stand between me and the door. Habit.",
+      "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
     },
     {
       "id": "hroald",
       "zone": 108,
       "realm": 2,
       "name": "Hroald Horse-Breeder",
-      "model": 213,
+      "model": 156,
       "level": 52,
       "pos": [
         1094,
@@ -44,30 +46,32 @@
         112.0
       ],
       "guild": "Trapper's Camp",
-      "idle": "Sleipnir's get still run wild in the west. Eight legs, and the gods' own blood."
+      "idle": "Sleipnir's get still run wild in the west. Eight legs, and the gods' own blood.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "hroald_plain",
       "zone": 108,
       "realm": 2,
       "name": "Hroald Horse-Breeder",
-      "model": 213,
+      "model": 156,
       "level": 52,
       "pos": [
-        404,
-        622,
-        175.4
+        413,
+        360,
+        132.2
       ],
       "during": [
         "grani/s5"
-      ]
+      ],
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "rk_steinar",
       "zone": 108,
       "realm": 2,
       "name": "Huscarl Steinar",
-      "model": 213,
+      "model": 159,
       "level": 52,
       "pos": [
         1120,
@@ -75,14 +79,15 @@
         112.0
       ],
       "guild": "King Eirik's Host",
-      "idle": "The King's Host is coming north. Every one of us who got here first is a scout now."
+      "idle": "The King's Host is coming north. Every one of us who got here first is a scout now.",
+      "equipment": "MidTownGuard"
     },
     {
       "id": "rk_ylva",
       "zone": 108,
       "realm": 2,
       "name": "Seithkona Ylva",
-      "model": 168,
+      "model": 163,
       "level": 50,
       "pos": [
         1090,
@@ -90,14 +95,15 @@
         112.0
       ],
       "guild": "the Seithkona Circle",
-      "idle": "Saga sent me north from the Circle to watch the moon from closer. It's closer than I'd like."
+      "idle": "Saga sent me north from the Circle to watch the moon from closer. It's closer than I'd like.",
+      "equipment": "ShamanTrainer"
     },
     {
       "id": "rk_gudrun",
       "zone": 108,
       "realm": 2,
       "name": "Trapper Gudrun",
-      "model": 168,
+      "model": 965,
       "level": 46,
       "pos": [
         1106,
@@ -105,7 +111,8 @@
         112.0
       ],
       "guild": "Trapper's Camp",
-      "idle": "Forty winters trapping, and I've never seen a bear that doesn't sleep."
+      "idle": "Forty winters trapping, and I've never seen a bear that doesn't sleep.",
+      "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
     }
   ],
   "quests": [
@@ -140,7 +147,8 @@
           "mob": {
             "template": 60158666,
             "name": "bounty hunter",
-            "level": 51
+            "level": 51,
+            "model": 158
           },
           "count": 4,
           "text": "Hard men, well paid. The last one carries a bounty notice.",
@@ -194,7 +202,8 @@
                 "template": 60165226,
                 "name": "Sigrid",
                 "level": 48,
-                "model": 168
+                "model": 161,
+                "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
               },
               "waves": {
                 "every_s": 22,
@@ -324,12 +333,12 @@
           "type": "reach",
           "zone": 108,
           "at": [
-            420,
-            640,
-            171.5
+            404,
+            360,
+            138.0
           ],
           "radius": 20,
-          "goal": "Go to the western plain",
+          "goal": "Go to the Sleipnir plain in the north-west",
           "text": "Eight-legged horses graze in the snow, wary. The foal is easy to spot: smaller, greyer, and never far from its mother.",
           "id": "s1"
         },
@@ -337,9 +346,9 @@
           "type": "kill",
           "zone": 108,
           "at": [
-            575,
-            815,
-            112.1
+            508,
+            488,
+            109.6
           ],
           "radius": 25,
           "goal": "Kill the fenrir soldiers stalking the herd",
@@ -349,31 +358,32 @@
             "level": 53
           },
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The fenrir fall. Their tracks lead back to a hunting camp at the plain's edge."
         },
         {
           "type": "search",
           "zone": 108,
           "at": [
-            520,
-            700,
-            143.5
+            505,
+            485,
+            109.6
           ],
           "goal": "Search the fenrir hunting camp",
           "clue": {
             "name": "a fenrir blood-bowl",
             "model": 1347
           },
-          "text": "A great bowl of black iron, carved with wolves. Runes round the rim: 'The blood of the eight-legged makes the wolf a god.'",
+          "text": "A great bowl of black iron, carved with wolves. Runes round the rim: 'The blood of the eight-legged makes the wolf a god.' The foal's blood is what they want - and the herd is back out on the plain, north of here.",
           "id": "s3"
         },
         {
           "type": "encounter",
           "zone": 108,
           "at": [
-            400,
-            630,
-            175.5
+            404,
+            360,
+            138.0
           ],
           "wake_m": 30,
           "goal": "Protect the foal",
@@ -384,9 +394,9 @@
               "type": "defend",
               "name": "Keep the foal alive",
               "center": [
-                400,
-                630,
-                175.5
+                404,
+                360,
+                138.0
               ],
               "radius": 30,
               "duration_s": 110,
@@ -402,14 +412,14 @@
                 "count": 2,
                 "from": [
                   [
-                    412,
-                    636,
-                    173.0
+                    416,
+                    366,
+                    127.1
                   ],
                   [
-                    390,
-                    620,
-                    177.2
+                    394,
+                    350,
+                    149.6
                   ]
                 ],
                 "mobs": [
@@ -434,9 +444,9 @@
               "type": "boss",
               "name": "Fenrir Bloodseer",
               "center": [
-                400,
-                630,
-                175.5
+                404,
+                360,
+                138.0
               ],
               "radius": 30,
               "time_s": 480,
@@ -536,7 +546,8 @@
           "goal": "Thin the icestrider chillers about 540 m north-east of Huscarl Steinar",
           "target": "icestrider chiller",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The chillers break up. Hati's soldiers will have to herd them in again."
         },
         {
           "type": "talk",
@@ -580,29 +591,31 @@
           "type": "kill",
           "zone": 108,
           "at": [
-            1300,
-            520,
-            143.5
+            1268,
+            556,
+            195.8
           ],
           "radius": 50,
-          "goal": "Break the icestrider frostweavers about 410 m north-east of Huscarl Steinar",
+          "goal": "Break the icestrider frostweavers about 370 m north of Huscarl Steinar",
           "target": "icestrider frostweaver",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The frostweavers fall, and their ice cracks on the paths. The winter wolves come running."
         },
         {
           "type": "kill",
           "zone": 108,
           "at": [
-            1250,
-            590,
-            165.7
+            1270,
+            586,
+            185.1
           ],
           "radius": 50,
           "goal": "Kill the winter wolves",
           "target": "winter wolf",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The winter wolves fall on the broken ice."
         },
         {
           "type": "talk",
@@ -654,7 +667,8 @@
           "goal": "Lay down the windswept wraiths about 400 m north-west of Seithkona Ylva",
           "target": "windswept wraith",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wraiths lie down in the snow and are still."
         },
         {
           "type": "talk",
@@ -706,7 +720,8 @@
           "goal": "Break the chillsome wights about 270 m north-west of Seithkona Ylva",
           "target": "chillsome wight",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wights fall. Their master, the frore lich, comes out to see why."
         },
         {
           "type": "kill",
@@ -720,15 +735,16 @@
           "goal": "Break the frore lich",
           "target": "frore lich",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "The lich falls. West of the garrison, a frost-stone hums on its own."
         },
         {
           "type": "search",
           "zone": 108,
           "at": [
-            855,
-            660,
-            128.8
+            760,
+            600,
+            119.3
           ],
           "goal": "Search the frost-stone",
           "clue": {
@@ -790,7 +806,8 @@
           "goal": "Thin the savage winterwolves about 460 m west of Einar the Trapper",
           "target": "savage winterwolf",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The packs scatter. Somewhere south, a much bigger wolf howls."
         },
         {
           "type": "talk",
@@ -842,7 +859,8 @@
           "goal": "Drive off the frost bound bears about 200 m south of Trapper Gudrun",
           "target": "frost bound bear",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The bears lumber back into the wood. They still don't sleep."
         },
         {
           "type": "talk",
@@ -893,7 +911,8 @@
           "goal": "Thin the fenrir soldiers about 740 m west of Huscarl Steinar",
           "target": "fenrir soldier",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The soldiers fall back to their camp."
         },
         {
           "type": "talk",
@@ -945,15 +964,16 @@
           "goal": "Break the fenrir mystics about 650 m west of Seithkona Ylva",
           "target": "fenrir mystic",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The mystics fall. South of their camp, their reading-fire still burns."
         },
         {
           "type": "search",
           "zone": 108,
           "at": [
-            455,
-            805,
-            119.5
+            392,
+            888,
+            119.6
           ],
           "goal": "Search the mystics' fire",
           "clue": {
@@ -1007,13 +1027,13 @@
           "type": "reach",
           "zone": 108,
           "at": [
-            400,
-            560,
-            176.7
+            398,
+            628,
+            176.2
           ],
           "radius": 25,
           "goal": "Climb to the ridge above Hati's Howe",
-          "text": "A barrow the size of a hill, snow streaming off it. Wolves sleep in rings round it. And in the mouth of the howe, two eyes, watching the moon.",
+          "text": "Below you, Hati's Howe: a hill of snow with a black mouth in it, the snow streaming off its top. Wolves sleep in rings round it. And in the mouth of the howe, two eyes, watching the moon.",
           "id": "s1"
         },
         {
@@ -1043,6 +1063,113 @@
       },
       "requires": "rk_mystics",
       "recap": "You climbed the ridge above Hati's Howe: a barrow the size of a hill, wolves sleeping in rings round it, and two eyes watching the moon. Huscarl Steinar sent you to Huscarl-Marshal Hallvard to give the word: the King's Host marches."
+    },
+    {
+      "id": "rk_winter_wolves",
+      "title": "Winter Wolves",
+      "level": 44,
+      "giver": "rk_gudrun",
+      "offer": "The winter wolves on the fells north of the camp have stopped running from us. Hati's soldiers feed them, and now they follow our trap-lines and eat what's in the traps.\n\nWill you [hunt the winter wolves]?",
+      "accept": "hunt the winter wolves",
+      "topics": {},
+      "summary": "Winter wolves, fed by Hati's soldiers, rob the trappers' lines on Raumarik's fells.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 108,
+          "at": [
+            1140,
+            500,
+            202.1
+          ],
+          "radius": 50,
+          "goal": "Hunt the winter wolves on the fells about 410 m north of Trapper Gudrun",
+          "target": "winter wolf",
+          "count": 5,
+          "text": "The last winter wolf lies in the snow. The trap-lines are yours again.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "rk_gudrun",
+          "goal": "Tell Trapper Gudrun",
+          "say": "Good pelts, too. The camp will eat this winter.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Trapper's Camp.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq108_winter_wolf_pelt_cloak",
+              "sq108_trapper_s_snare_ring"
+            ]
+          }
+        }
+      },
+      "recap": "I hunted the winter wolves that robbed the trappers' lines on Raumarik's fells.",
+      "chain": "The Trap-Lines"
+    },
+    {
+      "id": "rk_interceptors",
+      "title": "The Interceptors",
+      "level": 48,
+      "giver": "rk_steinar",
+      "offer": "The chillers were the pack. The interceptors are the hunters - bigger, faster, and Hati's soldiers send them after our runners. They hunt the high fells north-east of here, past where you fought the chillers.\n\nWill you [hunt the interceptors]?",
+      "accept": "hunt the interceptors",
+      "topics": {},
+      "summary": "Icestrider interceptors hunt the King's runners on Raumarik's high fells for Hati's soldiers.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 108,
+          "at": [
+            1396,
+            454,
+            114.5
+          ],
+          "radius": 50,
+          "goal": "Hunt the icestrider interceptors on the high fells about 520 m north-east of Huscarl Steinar",
+          "target": "icestrider interceptor",
+          "count": 4,
+          "text": "The interceptors are down. The runners can cross the fells again.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "rk_steinar",
+          "goal": "Tell Huscarl Steinar",
+          "say": "Our runners will get through now. That matters more than you'd think.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From King Eirik's Host.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq108_interceptor_s_ice_fang",
+              "sq108_fell_walker_s_bracer",
+              "sq108_frost_rune_stone"
+            ]
+          }
+        }
+      },
+      "requires": "rk_chillers",
+      "recap": "I hunted the icestrider interceptors that chased the King's runners on Raumarik's high fells."
     }
   ]
 }

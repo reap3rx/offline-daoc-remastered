@@ -3,7 +3,7 @@
  "name": "Skona Ravine",
  "levels": [
   28,
-  38
+  39
  ],
  "realm": 2,
  "factions": [
@@ -165,7 +165,12 @@
   "sk_orms": "wolfsbane_rangers",
   "sk_sidhe": "wolfsbane_rangers",
   "sk_dryads": "wolfsbane_rangers",
-  "sk_drakes": "wolfsbane_rangers"
+  "sk_drakes": "wolfsbane_rangers",
+  "sk_timber_badgers": "wolfsbane_rangers",
+  "sk_maulers": "wolfsbane_rangers",
+  "sk_skogsfru": "wolfsbane_rangers",
+  "sk_orm_mother": "wolfsbane_rangers",
+  "sk_old_gluttons": "wolfsbane_rangers"
  },
  "events": {
   "sk_red_moon": "seithkona_circle",

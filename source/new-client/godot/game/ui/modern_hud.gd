@@ -18,7 +18,7 @@ const ARC_R := 52.0
 const ARC_W := 7.0
 const MINI := 168.0
 const PARTY_W := 190.0
-const QUEST_W := 214.0
+const QUEST_W := 236.0
 const RED := Color(0.78, 0.14, 0.12)
 const RED_DARK := Color(0.28, 0.04, 0.04)
 const GREEN := Color(0.35, 0.78, 0.3)
@@ -27,6 +27,7 @@ const BLUE := Color(0.3, 0.55, 0.95)
 const STONE := Color(0.09, 0.085, 0.08, 0.86)
 const RIM := Color(0.62, 0.5, 0.28)
 const RIM_HI := Color(0.86, 0.71, 0.38)
+const PSkin := preload("res://game/ui/parchment_skin.gd")
 
 var ui: GameUI
 var player: Node3D
@@ -36,7 +37,6 @@ var minimap: Minimap
 var quests: QuestLog
 var loot: LootFeed
 var pet: PetPanel
-var burden: Burden
 var calendar: Calendar
 var menu: Control
 var _zone_label: Label
@@ -113,9 +113,6 @@ func _ready() -> void:
 	pet = PetPanel.new()
 	pet.hud = self
 	add_child(pet)
-	burden = Burden.new()
-	burden.hud = self
-	add_child(burden)
 	calendar = Calendar.new()
 	calendar.hud = self
 	calendar.visible = Calendar.shown()
@@ -130,6 +127,12 @@ func _ready() -> void:
 	_clock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_clock)
 	_build_menu()
+	# the group, the calendar and the menu buttons on parchment like every window (owner 2026-12-04: "pull the event
+	# tracker, quest tracker, group UI, weather window, and menu buttons in the top left into it for consistency");
+	# the quest log and the event tracker dress themselves once they have something to show
+	PSkin.dress_panel(party, "party")
+	PSkin.dress_panel(calendar, "calendar")
+	PSkin.dress_panel(menu, "menu")
 	layout()
 
 
@@ -152,7 +155,7 @@ func layout() -> void:
 	menu.position = Vector2(6, 4)
 	menu.size = Vector2(HudMenu.ITEMS.size() * (HudMenu.ICON + HudMenu.GAP), HudMenu.ICON)
 	party.position = Vector2(8, menu.position.y + HudMenu.ICON + 8)
-	party.size = Vector2(PARTY_W, 8 * 24 + 4)
+	party.size = Vector2(PARTY_W, 8 * Party.ROW + 4)
 	minimap.position = Vector2(a.x - mini - 8, a.y - mini - 8)
 	minimap.size = Vector2(mini, mini)
 	loot.size = Vector2(LootFeed.W, LootFeed.ROW * LootFeed.MAX_ROWS)
@@ -211,19 +214,13 @@ func layout() -> void:
 	# the calendar over the minimap, its right edge on the minimap's (EDIT UI can move it)
 	if not custom.has("calendar"):
 		calendar.position = Vector2(minimap.position.x + mini - Calendar.W, minimap.position.y - 16 - Calendar.H)
-	# the encumbered bag beside the minimap, wherever that is - unless EDIT UI put the bag somewhere (owner 2026-11-13)
-	if not custom.has("burden"):
-		var bx := minimap.position.x - Burden.W - 6
-		if bx < 4.0:
-			bx = minimap.position.x + minimap.size.x + 6     # (a minimap moved to the left edge: the bag on its right)
-		burden.position = Vector2(bx, minimap.position.y + minimap.size.y - Burden.H)
 
 
 ## Every piece EDIT UI can move: [id, name, Control].
 func movable() -> Array:
 	var out: Array = [["orb", "HEALTH ORB AND TARGET", orb], ["menu", "MENU BAR", menu], ["party", "PARTY", party],
 			["minimap", "MINIMAP", minimap], ["quests", "QUEST LOG", quests], ["loot", "LOOT FEED", loot],
-			["pet", "PET WINDOW", pet], ["burden", "ENCUMBERED BAG", burden]]
+			["pet", "PET WINDOW", pet]]
 	if calendar.visible:
 		out.append(["calendar", "CALENDAR", calendar])
 	if ui == null:
@@ -291,7 +288,6 @@ func _process_timed(_delta: float) -> void:
 		minimap.queue_redraw()
 	if Engine.get_process_frames() % 10 == 0:
 		calendar.queue_redraw()
-		burden.refresh()
 		party.queue_redraw()
 		pet.queue_redraw()
 		menu.queue_redraw()
@@ -312,13 +308,34 @@ func _process_timed(_delta: float) -> void:
 class Part extends Control:
 	var hud: Control
 
+	## On a sheet of parchment (ParchmentSkin.dress_panel): its writing in ink, its plates a tan wash.
+	func paper_on() -> bool:
+		return has_meta("parchment")
+
 	func text(f: Font, at: Vector2, s: String, fs: int, col: Color, align := HORIZONTAL_ALIGNMENT_LEFT, w := -1.0) -> void:
+		if paper_on():
+			draw_string(f, at, s, align, w, fs, PSkin.ink_of(col))
+			return
 		draw_string_outline(f, at, s, align, w, fs, 2, Color(0, 0, 0, 0.85))
 		draw_string(f, at, s, align, w, fs, col)
 
 	func plate(r: Rect2) -> void:
+		if paper_on():
+			draw_rect(r, Color(PSkin.TAN, 0.18))
+			draw_rect(r, Color(PSkin.INK, 0.35), false, 1.0)
+			return
 		draw_rect(r, STONE)
 		draw_rect(r, RIM, false, 1.0)
+
+	## A line colour for the drawing: ink on parchment.
+	func line_col(c: Color) -> Color:
+		return Color(PSkin.INK, c.a) if paper_on() else c
+
+	## Its sheet shown only while it has something on it.
+	func sheet(on: bool) -> void:
+		var r := get_node_or_null("Paper") as CanvasItem
+		if r and r.visible != on:
+			r.visible = on
 
 
 ## The calendar (owner 2026-11-29: "Something above and tied to the minimap, stylized, that shows the date and time in
@@ -360,8 +377,10 @@ class Calendar extends Part:
 			return
 		var cal: Dictionary = sky.calendar()
 		var r := Rect2(Vector2.ZERO, size)
-		draw_rect(r, BG)
-		draw_rect(r, LINE * Color(1, 1, 1, 0.55), false, 1.0)
+		var ln := line_col(LINE)
+		if not paper_on():
+			draw_rect(r, BG)
+			draw_rect(r, LINE * Color(1, 1, 1, 0.55), false, 1.0)
 		var f := UiArt.font(true)
 		var thin := UiArt.font(false)
 		# the arc of the sky: dotted horizon to horizon, the sun on it by day, the moon by night
@@ -371,8 +390,8 @@ class Calendar extends Part:
 		for i in 25:
 			var a := PI * float(i) / 24.0
 			pts.append(c + Vector2(-cos(a) * rad, -sin(a) * rad))
-		draw_polyline(pts, LINE * Color(1, 1, 1, 0.7), 1.2, true)
-		draw_line(Vector2(8, c.y), Vector2(64, c.y), LINE * Color(1, 1, 1, 0.5), 1.0)
+		draw_polyline(pts, ln * Color(1, 1, 1, 0.7), 1.2, true)
+		draw_line(Vector2(8, c.y), Vector2(64, c.y), ln * Color(1, 1, 1, 0.5), 1.0)
 		var hour := float(cal.hour)
 		var rise := float(cal.rise)
 		var set_ := float(cal.set)
@@ -395,9 +414,9 @@ class Calendar extends Part:
 		var feast := String(cal.feast)
 		# the rule and its jewel
 		var ry := 53.0
-		draw_line(Vector2(8, ry), Vector2(W - 8, ry), LINE * Color(1, 1, 1, 0.55), 1.0)
+		draw_line(Vector2(8, ry), Vector2(W - 8, ry), ln * Color(1, 1, 1, 0.55), 1.0)
 		var dm := Vector2(W * 0.5, ry)
-		draw_colored_polygon(PackedVector2Array([dm + Vector2(0, -3), dm + Vector2(3, 0), dm + Vector2(0, 3), dm + Vector2(-3, 0)]), LINE)
+		draw_colored_polygon(PackedVector2Array([dm + Vector2(0, -3), dm + Vector2(3, 0), dm + Vector2(0, 3), dm + Vector2(-3, 0)]), ln)
 		if feast != "":
 			text(f, Vector2(8, 50), feast.to_upper(), 8, UiArt.GOLD_HI)
 		# the weather: before, now, coming
@@ -499,70 +518,6 @@ class Calendar extends Part:
 		draw_circle(p + Vector2(0, -s * 0.12), s * 0.5, col)
 		draw_circle(p + Vector2(s * 0.45, s * 0.12), s * 0.36, col)
 		draw_rect(Rect2(p + Vector2(-s * 0.8, s * 0.1), Vector2(s * 1.6, s * 0.36)), col)
-
-
-## Over your carrying capacity (owner 2026-11-12: "a red bag icon with a weight, near the map or bags, instead of the
-## 'You are encumbered' chat spam"): what you carry / can carry, beside the minimap while it lasts.
-class Burden extends Part:
-	const W := 50.0
-	const H := 44.0
-	var now := -1
-	var most := -1
-	var preview := false                     # EDIT UI: shown (as an example) to be moved
-
-	func _init() -> void:
-		mouse_filter = Control.MOUSE_FILTER_PASS
-		size = Vector2(W, H)
-		visible = false
-
-	## What you carry and can carry: the server's Encumberance packet, or the game's own sums offline.
-	func refresh() -> void:
-		var n := -1
-		var m := -1
-		if Server.weight_max >= 0:
-			n = Server.weight_now
-			m = Server.weight_max
-		elif PlayerData.stats.size() >= 8:
-			n = PlayerData.inventory_weight()
-			m = maxi(int(PlayerData.effective_stats()[0]), int(PlayerData.stats[0]))
-		var over := m > 0 and n > m
-		if (over or preview) != visible or n != now or m != most:
-			now = n
-			most = m
-			visible = over or preview
-			tooltip_text = ("ENCUMBERED: YOU CARRY %d OF %d LBS AND MOVE MORE SLOWLY" % [n, m]) if over else ""
-			queue_redraw()
-
-	func _draw() -> void:
-		var t_draw := Time.get_ticks_usec()
-		_draw_timed()
-		Perf.note("drawing: Burden modern_hud", t_draw)
-
-
-	func _draw_timed() -> void:
-		if (now < 0 or most <= 0) and not preview:
-			return
-		var c := Vector2(W * 0.5, 17.0)
-		var red := Color(0.86, 0.16, 0.12)
-		# the sack: a round body, a gathered neck and its tie
-		var body := PackedVector2Array()
-		var rim := PackedVector2Array()
-		for i in 24:
-			var a := TAU * i / 24.0
-			var p := Vector2(cos(a) * 12.0, sin(a) * 10.5)
-			if p.y > 6.0:
-				p.y = 6.0 + (p.y - 6.0) * 0.4                # a flatter bottom: it sits
-			body.append(c + Vector2(0, 5) + p)
-			rim.append(c + Vector2(0, 5) + p * 1.12)
-		draw_colored_polygon(rim, Color(0.05, 0.02, 0.01))
-		draw_colored_polygon(body, red)
-		var neck := PackedVector2Array([c + Vector2(-5, -11), c + Vector2(5, -11), c + Vector2(3.5, -5), c + Vector2(-3.5, -5)])
-		draw_colored_polygon(neck, red.darkened(0.15))
-		draw_line(c + Vector2(-6, -5), c + Vector2(6, -5), Color(0.95, 0.8, 0.45), 2.0)
-		draw_line(c + Vector2(-5, -11), c + Vector2(5, -11), Color(0.05, 0.02, 0.01), 1.5)
-		text(UiArt.font(true), c + Vector2(-4, 9), "!", 12, UiArt.CREAM)
-		text(UiArt.font(false), Vector2(0, H - 2), ("%d/%d" % [now, most]) if most > 0 else "LBS", 9, Color(1.0, 0.45, 0.4),
-				HORIZONTAL_ALIGNMENT_CENTER, W)
 
 
 ## The health orb with its arcs, the target plate above, the name and level under.
@@ -693,7 +648,8 @@ class Orb extends Part:
 ## you have selected (your target) is framed; while you lead the group, its row shows KICK (owner 2026-11-11:
 ## "highlight the group member ... little buttons that appear that let you kick them if you're the group leader").
 class Party extends Part:
-	const ROW := 24.0
+	const GAP := 7.0                                       # between two members (owner 2026-12-04: "More spacing")
+	const ROW := 22.0 + GAP
 	const BTNS := [["KICK", "/disband %s"]]                  # (no LEAD: the bots can't lead a group)
 	const BTN_W := 34.0
 
@@ -733,6 +689,15 @@ class Party extends Part:
 		Perf.note("drawing: Party modern_hud", t_draw)
 
 
+	func _process(_d: float) -> void:
+		if Engine.get_process_frames() % 10 != 0:
+			return
+		var n: int = PlayerData.group_rows().size()
+		sheet(n > 0)
+		var want := Vector2(PARTY_W, maxf(n, 1) * ROW - GAP + 2.0)
+		if size != want:
+			size = want
+
 	func _draw_timed() -> void:
 		var rows: Array = PlayerData.group_rows()
 		if rows.is_empty():
@@ -744,7 +709,7 @@ class Party extends Part:
 		for i in rows.size():
 			var m: Dictionary = rows[i]
 			var y := i * ROW
-			var r := Rect2(0, y, PARTY_W, ROW - 2)
+			var r := Rect2(0, y, PARTY_W, ROW - GAP)
 			plate(r)
 			var sel := selected(m)
 			if sel:
@@ -768,85 +733,165 @@ class Party extends Part:
 			else:
 				text(thin, Vector2(PARTY_W - 6 - 90, y + 10), tag, 7, UiArt.DIM, HORIZONTAL_ALIGNMENT_RIGHT, 90)
 			var hb := Rect2(6, y + 13, PARTY_W - 12, 5)
-			draw_rect(hb, RED_DARK)
+			draw_rect(hb, Color(PSkin.TAN, 0.45) if paper_on() else RED_DARK)
 			draw_rect(Rect2(hb.position, Vector2(hb.size.x * clampf(float(m.get("hp", 0.0)), 0.0, 1.0), hb.size.y)), RED)
 			var pb := Rect2(6, y + 19, PARTY_W - 12, 2)
-			draw_rect(pb, YELLOW.darkened(0.75))
+			draw_rect(pb, Color(PSkin.TAN, 0.45) if paper_on() else YELLOW.darkened(0.75))
 			draw_rect(Rect2(pb.position, Vector2(pb.size.x * clampf(float(m.get("power", 0.0)), 0.0, 1.0), pb.size.y)), YELLOW)
 
 
-## The quest log under the event tracker: each quest's name and its current objective.
+## The quest log under the event tracker, on parchment (owner 2026-12-04: "making the two trackers easier to read and
+## more organized"): each quest's name with its level, and under it what's left to do - every open goal, each on as
+## many lines as it needs - nearest-level quests first; a quest with nothing to do (the server's empty personal-task
+## line) never shows (Server drops it).
 class QuestLog extends Part:
+	const PAD := 10.0
+	const MAX := 6
+	var _height := 0.0
+	var _dressed := false
+	var _ask_at := 0                                      # when to ask the server for the book's list again (ms; 0 never)
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	## [[title, objective], ...] for up to six quests.
+	func _ready() -> void:
+		PlayerData.quests_changed.connect(func(): _ask_at = Time.get_ticks_msec() + 400)
+		_ask_at = Time.get_ticks_msec() + 3000
+
+	## [[title, [what to do now], level], ...] for up to six TRACKED quests (JournalWindow.is_tracked: the book's TRACK
+	## button), the ones nearest your level first. What to do now is the quest's step as the book's left page has it
+	## (owner 2026-12-04: the tracker showed the quest's story - "Fergal hid his selkie wife's skin ..." - where the
+	## book says "Return to Fergal."): the server's list (JournalWindow.book_active); until that has come, its goals.
 	func entries() -> Array:
 		var out: Array = []
 		if Server.active:
-			var ids := Server.quests.keys()
-			ids.sort()
-			for i in ids:
+			for i in Server.quests.keys():
 				var q: Dictionary = Server.quests[i]
-				var obj := ""
-				for g in q.get("goals", []):
-					if not bool(g.get("done", false)):
-						obj = String(g.get("text", ""))
-						break
-				if obj == "":
-					obj = String(q.get("text", "")).split("\n")[0]
 				var qn := String(q.get("name", ""))
-				out.append([JournalWindow.LEVEL_TAIL.sub(qn, ""), obj, JournalWindow.quest_level(qn)])
+				if not JournalWindow.is_tracked(qn):
+					continue
+				var goals: Array = []
+				# (by its name: the journal packet's index is one past the book's - its line 0 is the personal task)
+				for be in JournalWindow.book_active.values():
+					if JournalWindow.track_name(String(be.get("title", ""))) == JournalWindow.track_name(qn):
+						for l in String(be.get("goal", "")).split("\n", false):
+							if l.strip_edges() != "":
+								goals.append(l.strip_edges())
+						break
+				if goals.is_empty():
+					for g in q.get("goals", []):
+						if not bool(g.get("done", false)) and String(g.get("text", "")) != "":
+							goals.append(String(g.get("text", "")))
+				out.append([JournalWindow.track_name(qn), goals.slice(0, 3), JournalWindow.quest_level(qn)])
 		else:
 			for id in PlayerData.quests.keys():
 				var q := QuestDb.quest(String(id))
+				if not JournalWindow.is_tracked(String(q.get("name", id))):
+					continue
 				var steps: Array = q.get("steps", [])
 				var n := int(PlayerData.quests[id].get("step", 1))
 				var st: Dictionary = steps[n - 1] if n >= 1 and n <= steps.size() else {}
-				out.append([String(q.get("name", id)), String(st.get("text", "")), 0])
-		return out.slice(0, 6)
+				var t := String(st.get("text", ""))
+				out.append([String(q.get("name", id)), [t] if t != "" else [], 0])
+		var me := PlayerData.level
+		out.sort_custom(func(x, y):
+			var dx := absi(int(x[2]) - me) if int(x[2]) > 0 else 99
+			var dy := absi(int(y[2]) - me) if int(y[2]) > 0 else 99
+			return dx < dy if dx != dy else String(x[0]) < String(y[0]))
+		return out
+
+	func _process(_d: float) -> void:
+		if Engine.get_process_frames() % 10 != 0:
+			return
+		# the book's list, for each quest's step: asked for when your quests change, and now and then
+		var now := Time.get_ticks_msec()
+		if Server.active and Server.playing and _ask_at > 0 and now >= _ask_at and not Server.quests.is_empty():
+			_ask_at = now + 45000
+			Server.command("/journal list")
+		var h := _lay(false)
+		_height = h
+		if h > 0.0 and size != Vector2(QUEST_W, h):
+			size = Vector2(QUEST_W, h)
+		if h > 0.0 and not _dressed:
+			_dressed = true
+			PSkin.dress_panel(self, "quests")
+		var r := get_node_or_null("Paper") as CanvasItem
+		if r:
+			r.visible = h > 0.0
+		queue_redraw()
 
 	func _draw() -> void:
 		var t_draw := Time.get_ticks_usec()
 		_draw_timed()
 		Perf.note("drawing: QuestLog modern_hud", t_draw)
 
-
 	func _draw_timed() -> void:
-		var list := entries()
-		if list.is_empty():
-			return
+		if _height > 0.0:
+			_lay(true)
+
+	## One pass: measures (drawing false) or draws; the height either way. Bold throughout, nothing cut short: a title
+	## or a step too long for its line goes on to the next (owner 2026-12-04: "Bolder text, better spacing ... Make sure
+	## the text isn't truncated, and instead wraps").
+	func _lay(drawing: bool) -> float:
+		var all := entries()
+		if all.is_empty():
+			return 0.0
+		var list := all.slice(0, MAX)
 		var f := UiArt.font(true, "quests")
-		var thin := UiArt.font(false, "quests")
 		var k := UiArt.text_scale("quests")               # (its text size: the log drawn bigger from its top right)
 		if not is_equal_approx(scale.x, k):
 			pivot_offset = Vector2(QUEST_W, 0.0)
 			scale = Vector2(k, k)
-		var y := 4.0
-		var h := 16.0
+		var ink := Color(0.30, 0.15, 0.08)
+		var soft := Color(0.42, 0.28, 0.16)
+		var y := PAD
+		if drawing:
+			draw_string(f, Vector2(PAD, y + 10), "QUESTS", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, soft)
+			draw_line(Vector2(PAD, y + 15), Vector2(QUEST_W - PAD, y + 15), Color(ink, 0.45), 1.0)
+		y += 21.0
+		var first := true
 		for e in list:
-			h += 13.0 + (12.0 if String(e[1]) != "" else 0.0) + 3.0
-		draw_rect(Rect2(0, 0, QUEST_W, h), Color(0.02, 0.02, 0.03, 0.62))
-		draw_rect(Rect2(0, 0, QUEST_W, h), Color(0.55, 0.45, 0.25, 0.7), false, 1.0)
-		text(f, Vector2(8, y + 10), "QUESTS", 8, UiArt.DIM)
-		y += 16.0
-		for e in list:
-			# (the recommended level, con-coloured when it's above you - JournalWindow.level_color)
+			if not first:
+				if drawing:
+					draw_line(Vector2(PAD, y), Vector2(QUEST_W - PAD, y), Color(ink, 0.22), 1.0)
+				y += 7.0
+			first = false
+			# (the recommended level, con-coloured when it's above you - JournalWindow.level_color - in ink)
 			var rec := int(e[2]) if e.size() > 2 else 0
-			var col := JournalWindow.level_color(rec, UiArt.GOLD_HI)
+			var col: Color = Color(0.55, 0.12, 0.06)
+			var lw := 0.0
 			if rec > 0:
+				var lc := JournalWindow.level_color(rec, UiArt.GOLD_HI)
 				var lv := "LV %d" % rec
-				var lw := f.get_string_size(lv, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
-				text(f, Vector2(QUEST_W - 8 - lw, y + 10), lv, 8, col if col != UiArt.GOLD_HI else UiArt.DIM)
-				text(f, Vector2(8, y + 10), _fit(f, String(e[0]).to_upper(), 9, QUEST_W - 24 - lw), 9, col)
-			else:
-				text(f, Vector2(8, y + 10), _fit(f, String(e[0]).to_upper(), 9, QUEST_W - 16), 9, col)
-			y += 13.0
-			if String(e[1]) != "":
-				text(thin, Vector2(14, y + 9), _fit(thin, String(e[1]), 8, QUEST_W - 22), 8, UiArt.CREAM)
-				y += 12.0
-			y += 3.0
+				lw = f.get_string_size(lv, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
+				if drawing:
+					var pc: Color = soft if lc == UiArt.GOLD_HI else PSkin.ink_of(lc)
+					draw_string(f, Vector2(QUEST_W - PAD - lw, y + 11), lv, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, pc)
+			var tl: Array = UiArt.wrap(f, String(e[0]), 12, QUEST_W - 2 * PAD - lw - 6, 2)
+			for i in tl.size():
+				if drawing:
+					draw_string(f, Vector2(PAD, y + 11), String(tl[i]), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, col)
+				y += 15.0
+			y += 2.0
+			for g in e[1]:
+				var lines: Array = UiArt.wrap(f, String(g), 10, QUEST_W - 2 * PAD - 12, 6)
+				for i in lines.size():
+					if drawing:
+						if i == 0:
+							draw_circle(Vector2(PAD + 4, y + 7), 1.8, ink)
+						draw_string(f, Vector2(PAD + 11, y + 10), String(lines[i]), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, ink)
+					y += 13.0
+				y += 2.0
+			y += 5.0
+		var more := all.size() - list.size()
+		if more > 0:
+			if drawing:
+				draw_string(f, Vector2(PAD, y + 8), "and %d more tracked" % more, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, soft)
+			y += 12.0
+		return y + PAD - 5.0
+
+	func height() -> float:
+		return _height * scale.y
 
 	static func _fit(f: Font, s: String, fs: int, w: float) -> String:
 		return UiArt.fit(f, s, fs, w)
@@ -1461,36 +1506,49 @@ class HudMenu extends Part:
 	func _draw_timed() -> void:
 		for i in ITEMS.size():
 			var r := Rect2(i * (ICON + GAP), 0, ICON, ICON)
-			var c := r.get_center()
-			var lit := _is_open(String(ITEMS[i][0]))
-			draw_circle(c, ICON * 0.52, Color(0, 0, 0, 0.45))     # a soft shadow so the orbs read on bright sky
-			var tab := int(ITEMS[i][3])
-			if tab >= 0:
-				# control.bmp: the normal row at y 3, the hover row 32 below; 25 x 24 art px per orb
-				var src := Rect2(TAB_X[tab], 3 + (32 if i == _hover else (96 if lit else 0)), 25, 24)
-				draw_texture_rect_region(UiArt.tex("control"), r, Rect2(src.position * UiArt.K, src.size * UiArt.K))
-			else:
-				_orb(c, ICON * 0.46, String(ITEMS[i][0]), i == _hover, lit)
+			_orb(r.get_center(), ICON * 0.46, String(ITEMS[i][0]), i == _hover, _is_open(String(ITEMS[i][0])))
 
-	## A drawn orb as control.bmp paints them: a grey stone disc, the glyph cut into it - bright cyan on hover, teal
-	## while its window is open.
+	## A button of ours (owner 2026-12-04: none of the old art - the control.bmp orbs are gone): an inked ring on the
+	## parchment strip with the glyph drawn in it - red under the pointer, deep gold while its window is open.
 	func _orb(c: Vector2, rad: float, id: String, hover: bool, lit := false) -> void:
-		draw_circle(c, rad + 1.0, Color(0.16, 0.16, 0.17))
-		draw_circle(c, rad, Color(0.42, 0.42, 0.43))
-		draw_arc(c, rad - 1.2, deg_to_rad(200), deg_to_rad(340), 16, Color(0.6, 0.6, 0.62), 1.2, true)   # lit top edge
-		draw_arc(c, rad - 1.2, deg_to_rad(20), deg_to_rad(160), 16, Color(0.25, 0.25, 0.26), 1.2, true)   # shaded foot
-		var g := Color(0.15, 0.95, 1.0) if hover else (Color(0.1, 0.7, 0.75) if lit else Color(0.3, 0.3, 0.31))
+		var ink := PSkin.INK
+		var bg := Color(0.93, 0.85, 0.66) if not lit else Color(0.98, 0.88, 0.58)
+		draw_circle(c, rad + 1.0, Color(ink, 0.65))
+		draw_circle(c, rad, bg)
+		draw_arc(c, rad - 2.0, 0.0, TAU, 28, Color(ink, 0.25), 1.0, true)
+		var g := PSkin.LINK if hover else (Color(0.55, 0.36, 0.05) if lit else ink)
+		var paper := bg
 		var k := rad * 0.55
 		match id:
+			"hero":                                          # a helm: a dome with a nasal and a brim
+				draw_circle(c + Vector2(0, -k * 0.1), k * 0.75, g)
+				draw_rect(Rect2(c + Vector2(-k * 0.75, -k * 0.1), Vector2(k * 1.5, k * 0.7)), g)
+				draw_rect(Rect2(c + Vector2(-k * 0.55, k * 0.05), Vector2(k * 0.4, k * 0.25)), paper)
+				draw_rect(Rect2(c + Vector2(k * 0.15, k * 0.05), Vector2(k * 0.4, k * 0.25)), paper)
+				draw_line(c + Vector2(-k * 0.95, k * 0.62), c + Vector2(k * 0.95, k * 0.62), g, 1.6)
+			"skills":                                        # an open book
+				draw_colored_polygon(PackedVector2Array([c + Vector2(-k, -k * 0.7), c + Vector2(-k * 0.05, -k * 0.5),
+						c + Vector2(-k * 0.05, k * 0.8), c + Vector2(-k, k * 0.6)]), g)
+				draw_colored_polygon(PackedVector2Array([c + Vector2(k, -k * 0.7), c + Vector2(k * 0.05, -k * 0.5),
+						c + Vector2(k * 0.05, k * 0.8), c + Vector2(k, k * 0.6)]), g)
+				for j in 2:
+					var y := -k * 0.15 + j * k * 0.35
+					draw_line(c + Vector2(-k * 0.8, y), c + Vector2(-k * 0.25, y + k * 0.08), paper, 1.0)
+					draw_line(c + Vector2(k * 0.8, y), c + Vector2(k * 0.25, y + k * 0.08), paper, 1.0)
+			"group":                                         # two heads and shoulders
+				for dx in [-0.45, 0.45]:
+					draw_circle(c + Vector2(k * dx, -k * 0.35), k * 0.32, g)
+					draw_colored_polygon(PackedVector2Array([c + Vector2(k * (dx - 0.5), k * 0.8), c + Vector2(k * (dx - 0.35), k * 0.15),
+							c + Vector2(k * (dx + 0.35), k * 0.15), c + Vector2(k * (dx + 0.5), k * 0.8)]), g)
 			"bags":                                          # a pouch: a round sack with a tied neck
 				draw_circle(c + Vector2(0, k * 0.25), k * 0.8, g)
 				draw_rect(Rect2(c + Vector2(-k * 0.35, -k * 0.85), Vector2(k * 0.7, k * 0.45)), g)
-				draw_line(c + Vector2(-k * 0.5, -k * 0.4), c + Vector2(k * 0.5, -k * 0.4), Color(0.42, 0.42, 0.43), 1.2)
+				draw_line(c + Vector2(-k * 0.5, -k * 0.4), c + Vector2(k * 0.5, -k * 0.4), paper, 1.2)
 			"quests":                                        # a scroll
 				draw_rect(Rect2(c + Vector2(-k * 0.6, -k * 0.8), Vector2(k * 1.2, k * 1.6)), g)
 				for j in 3:
 					var y := -k * 0.4 + j * k * 0.4
-					draw_line(c + Vector2(-k * 0.35, y), c + Vector2(k * 0.35, y), Color(0.42, 0.42, 0.43), 1.0)
+					draw_line(c + Vector2(-k * 0.35, y), c + Vector2(k * 0.35, y), paper, 1.0)
 				draw_circle(c + Vector2(0, -k * 0.85), k * 0.3, g)
 				draw_circle(c + Vector2(0, k * 0.85), k * 0.3, g)
 			"map":                                           # a folded map
@@ -1498,11 +1556,11 @@ class HudMenu extends Part:
 						c + Vector2(k, -k * 0.9), c + Vector2(k, k * 0.7), c + Vector2(k * 0.33, k * 0.9), c + Vector2(-k * 0.33, k * 0.7),
 						c + Vector2(-k, k * 0.9)])
 				draw_colored_polygon(pts, g)
-				draw_line(c + Vector2(-k * 0.33, -k * 0.9), c + Vector2(-k * 0.33, k * 0.7), Color(0.42, 0.42, 0.43), 1.0)
-				draw_line(c + Vector2(k * 0.33, -k * 0.7), c + Vector2(k * 0.33, k * 0.9), Color(0.42, 0.42, 0.43), 1.0)
+				draw_line(c + Vector2(-k * 0.33, -k * 0.9), c + Vector2(-k * 0.33, k * 0.7), paper, 1.0)
+				draw_line(c + Vector2(k * 0.33, -k * 0.7), c + Vector2(k * 0.33, k * 0.9), paper, 1.0)
 			"options":                                       # a cog
 				for j in 8:
 					var a := j * TAU / 8.0
 					draw_line(c + Vector2(cos(a), sin(a)) * k * 0.6, c + Vector2(cos(a), sin(a)) * k * 1.05, g, 2.2)
 				draw_circle(c, k * 0.7, g)
-				draw_circle(c, k * 0.3, Color(0.42, 0.42, 0.43))
+				draw_circle(c, k * 0.3, paper)

@@ -999,6 +999,38 @@ func _rest_fade(offset: float, which: String) -> void:
 			layer.queue_free())
 
 
+## A ferry crossing (owner 2026-12-04: "a nice fade to black and then reappearance at the other dock"): black with the
+## crossing's words while the server moves you (StoryQuestManager.Ferry: 1.7 s in), then the far shore.
+func _crossing_fade(words: String) -> void:
+	if _rest_layer and is_instance_valid(_rest_layer):
+		_rest_layer.queue_free()
+	_rest_layer = CanvasLayer.new()
+	_rest_layer.layer = 120
+	add_child(_rest_layer)
+	var black := ColorRect.new()
+	black.color = Color(0, 0, 0, 0)
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rest_layer.add_child(black)
+	var label := UiArt.label(words, 14, UiArt.CREAM)
+	label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.modulate.a = 0.0
+	_rest_layer.add_child(label)
+	var layer := _rest_layer
+	var tw := create_tween()
+	tw.tween_property(black, "color:a", 1.0, 1.2)
+	tw.parallel().tween_property(label, "modulate:a", 1.0, 1.2)
+	tw.tween_interval(2.6)                                   # (the move lands under the black, and the world loads)
+	tw.tween_property(label, "modulate:a", 0.0, 0.5)
+	tw.tween_property(black, "color:a", 0.0, 1.4)
+	tw.tween_callback(func():
+		if is_instance_valid(layer):
+			layer.queue_free())
+
+
 func interact(n: Npc) -> void:
 	if n == null or Server.client == null:
 		return
@@ -1006,9 +1038,21 @@ func interact(n: Npc) -> void:
 	Server.client.call("Interact", int(n.spawn.get("oid", 0)), int(r.x), int(r.y))
 
 
+var _poses := {}                         # oid -> [a story person's pose (#POSE), when]: put on its view whenever one is built
+
+
 func update_views(max_build: int) -> void:
 	super.update_views(max_build)
 	_objects_ready()
+	for oid in _poses.keys():
+		var pst: NpcState = by_oid.get(oid)
+		if pst == null:
+			if not _parked.has(oid) and Time.get_ticks_msec() - int(_poses[oid][1]) > 60000:
+				_poses.erase(oid)                         # (long gone: its object id may be someone else's next)
+			continue
+		_poses[oid][1] = Time.get_ticks_msec()
+		if pst.view is Npc and (pst.view as Npc).pose != String(_poses[oid][0]):
+			(pst.view as Npc).set_pose(String(_poses[oid][0]))
 	var now := Time.get_ticks_msec()
 	for oid in _parked.keys():                                   # parked too long: let go
 		if now - int(_parked[oid][6]) > PARK_S * 1000.0:
@@ -1041,6 +1085,15 @@ func _message(d: Dictionary) -> void:
 		var whole := d.duplicate()
 		whole.text = "".join(PackedStringArray(arr))
 		_message(whole)
+		return
+	if String(d.text).begins_with("#CSELL|"):             # selling to your companion (PersonalCompanions.Sell.cs)
+		var cs = JSON.parse_string(String(d.text).substr(7))
+		if cs is Dictionary and viewer and viewer.ui:
+			viewer.ui.open_companion_sell(cs)
+		return
+	if String(d.text).begins_with("#BAG|"):               # backpack places bought (Backpack.cs): the bags grow
+		PlayerData.bag_extra = clampi(int(String(d.text).substr(5)), 0, PlayerData.MAX_EXTRA)
+		PlayerData.inventory_changed.emit()
 		return
 	if String(d.text).begins_with("#WAL|"):               # your wallet (PlayerWallet.cs): the modern inventory shows it
 		preload("res://game/ui/modern_bags.gd").receive_wallet(String(d.text).substr(5))
@@ -1109,6 +1162,21 @@ func _message(d: Dictionary) -> void:
 	if String(d.text).begins_with("#STYLE|"):             # the STYLE page's state (CharacterStyle.cs)
 		Server.style_line(String(d.text).split("|"))
 		return
+	if String(d.text).begins_with("#CRAFT|"):             # a crafter's commissions (Commissions.cs): the parchment page's order
+		var cf := String(d.text).split("|", true, 2)
+		var pp = preload("res://game/ui/parchment_page.gd").of(self)
+		if pp == null or cf.size() < 3:
+			return
+		if cf[1] == "svc":
+			var sf := String(d.text).split("|")
+			if sf.size() >= 7:
+				var coid := int(sf[2])
+				var ckey := String(sf[3])
+				pp.npc_service(coid, String(sf[5]), String(sf[6]), "craft_" + ckey, String(sf[4]),
+						func(): Server.command("/commission open %d %s" % [coid, ckey]))
+		else:
+			pp.craft(String(cf[1]), String(cf[2]))
+		return
 	if String(d.text).begins_with("#CSTYLE|"):            # your companion's gear and looks (CharacterStyle.cs)
 		Server.cstyle_line(String(d.text).split("|"))
 		return
@@ -1152,6 +1220,17 @@ func _message(d: Dictionary) -> void:
 	if String(d.text).begins_with("#REST|"):              # resting at a campfire (WorldRest.cs): offset|dawn/noon/dusk/midnight
 		var rf := String(d.text).substr(6).split("|")
 		_rest_fade(float(rf[0]), String(rf[1]) if rf.size() > 1 else "")
+		return
+	if String(d.text).begins_with("#POSE|"):              # how a story person holds itself (StoryQuestManager): oid|pose
+		var pf := String(d.text).substr(6).split("|")
+		if pf.size() >= 2:
+			_poses[int(pf[0])] = [pf[1], Time.get_ticks_msec()]   # (often before the living itself arrives)
+			var pst: NpcState = by_oid.get(int(pf[0]))
+			if pst and pst.view is Npc:
+				(pst.view as Npc).set_pose(pf[1])
+		return
+	if String(d.text).begins_with("#FADE|"):              # a ferry crossing (StoryQuestManager.Ferry): words on the black
+		_crossing_fade(String(d.text).substr(6))
 		return
 	if String(d.text).begins_with("#SIT|"):               # a bot sitting at a campfire (AutonomousCampfireVisits): oid|1/0
 		var sf := String(d.text).substr(5).split("|")

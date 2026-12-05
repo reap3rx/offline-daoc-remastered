@@ -59,7 +59,7 @@ namespace DOL.GS.Quests
             if (ids.Count == 0)
                 return [];
             var out_ = new List<DbInventoryItem>();
-            for (eInventorySlot s = eInventorySlot.FirstBackpack; s <= eInventorySlot.LastBackpack; s++)
+            foreach (eInventorySlot s in Backpack.Slots(player))
             {
                 DbInventoryItem it = player.Inventory.GetItem(s);
                 if (it != null && ids.Any(id => it.Id_nb.Contains(id, StringComparison.OrdinalIgnoreCase)))

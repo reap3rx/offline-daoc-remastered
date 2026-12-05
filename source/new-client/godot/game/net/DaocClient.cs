@@ -459,8 +459,10 @@ public partial class DaocClient : Node
 	{
 		var w = new Writer();
 		UseHeader(w, x, y, z, speed, heading, targetInView);
-		w.Byte((byte)slot);
+		w.Byte((byte)(slot < 0xFE ? slot : 0xFE));    // a bought backpack place (3000 and up): 0xFE, its number after
 		w.Byte((byte)type);
+		if (slot >= 0xFE)
+			w.Short((ushort)slot);
 		Send(0x71, w);
 	}
 
@@ -1642,7 +1644,10 @@ public partial class DaocClient : Node
 	static Godot.Collections.Dictionary ReadItem(Reader r)
 	{
 		var it = new Godot.Collections.Dictionary();
-		it["slot"] = (int)r.Byte();
+		int slot = r.Byte();
+		if (slot == 0xFE)                             // a bought backpack place (Backpack.cs, 3000 and up): its number follows
+			slot = r.Short();
+		it["slot"] = slot;
 		r.Short();                                    // unique id
 		it["level"] = (int)r.Byte();
 		it["value1"] = (int)r.Byte();

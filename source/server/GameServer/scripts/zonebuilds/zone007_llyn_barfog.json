@@ -392,7 +392,8 @@
     "crimson gatekeeper": 1,
     "crimson acolyte": 4,
     "hound of Annwn": 3
-   }
+   },
+   "dress": "order_camp"
   },
   {
    "id": "cp1_shore",
@@ -440,7 +441,8 @@
     "crimson acolyte": 3,
     "cythraul": 3,
     "necromancer": 1
-   }
+   },
+   "dress": "order_camp"
   },
   {
    "id": "cp2_hills",
@@ -471,7 +473,8 @@
    "spawn": {
     "bwgan": 4,
     "bwgan hunter": 2
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "cp3_garrison",
@@ -486,7 +489,8 @@
     "guardian of Morgana": 2,
     "crimson acolyte": 3,
     "wicked cythraul": 2
-   }
+   },
+   "dress": "order_camp"
   },
   {
    "id": "cp3_shore",
@@ -546,7 +550,8 @@
     "guardian of Morgana": 2,
     "fay knight": 2,
     "wicked cythraul": 2
-   }
+   },
+   "dress": "order_camp"
   },
   {
    "id": "cp4_wood",
@@ -685,6 +690,39 @@
     "huge boar"
    ],
    "block": "all"
+  },
+  {
+   "id": "carn_march_arthur",
+   "kind": "scene",
+   "note": "The Afanc's Brood: Carn March Arthur, the hoof-stone, with the Crimson's ward-stones",
+   "at": [
+    42400,
+    13600
+   ],
+   "r": 160,
+   "dress": "stone_group"
+  },
+  {
+   "id": "bwgan_pens",
+   "kind": "scene",
+   "note": "The Lady's Cattle: the bwgan's empty cattle pens",
+   "at": [
+    17600,
+    16800
+   ],
+   "r": 200,
+   "dress": "sheepfold"
+  },
+  {
+   "id": "crimson_letter_post",
+   "kind": "scene",
+   "note": "The Still Night: the Crimson's letter-post on the hill above their camp",
+   "at": [
+    24800,
+    15200
+   ],
+   "r": 200,
+   "dress": "order_camp"
   }
  ]
 }

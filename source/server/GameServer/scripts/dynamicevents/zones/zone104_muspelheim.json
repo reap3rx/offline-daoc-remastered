@@ -210,26 +210,28 @@
        253,
        128.4
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 163,
+      "equipment": "MidTownGuard"
      },
      "waves": {
       "every_s": 30,
       "count": 2,
       "from": [
        [
-        1378,
-        197,
-        174.5
+        1321,
+        323,
+        116.5
        ],
        [
-        1398,
-        260,
-        186.3
+        1244,
+        246,
+        126.1
        ],
        [
-        1368,
-        318,
-        148.5
+        1279,
+        192,
+        128.7
        ]
       ],
       "mobs": [
@@ -354,7 +356,19 @@
          25
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60158804,
+        "level": [
+         21,
+         21
+        ],
+        "name": "charred skeleton"
+       },
+       "say": "Charred skeletons come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Runecaster Hafr. \"They came from over there - let's finish this.\"",
      "fail": "Runecaster Hafr falls. The attackers are left to do as they please - for now.",
@@ -373,8 +387,8 @@
      "announce": "They came from the runecaster's circle. Follow them back and clear it out.",
      "center": [
       394,
-      460,
-      145.9
+      468,
+      146.0
      ],
      "radius": 60,
      "time_s": 1200,
@@ -415,8 +429,8 @@
      "announce": "The Ember Marshal stands at the runecaster's circle. Bring friends.",
      "center": [
       394,
-      460,
-      145.9
+      468,
+      146.0
      ],
      "radius": 70,
      "time_s": 1200,
@@ -427,8 +441,8 @@
       "size": 68,
       "pos": [
        394,
-       460,
-       145.9
+       468,
+       146.0
       ],
       "health_mult": 2.5
      },
@@ -469,9 +483,9 @@
      "objective": "Drive the burnt skeletal sentrys off the road",
      "announce": "With The Burnt Sentries lost, the burnt skeletal sentrys have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      519,
-      771,
-      63.7
+      532,
+      760,
+      62.8
      ],
      "radius": 70,
      "count": 10,
@@ -499,9 +513,9 @@
       "name": "Burnt skeletal sentry warleader",
       "level": 26,
       "pos": [
-       519,
-       771,
-       63.7
+       532,
+       760,
+       62.8
       ],
       "health_mult": 2
      },
@@ -522,9 +536,9 @@
      "objective": "Protect Roadwarden Gunnar, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Gunnar has come out to set the road right. The burnt skeletal sentrys are coming back for it!",
      "center": [
-      519,
-      771,
-      63.7
+      532,
+      760,
+      62.8
      ],
      "radius": 70,
      "duration_s": 120,
@@ -532,9 +546,9 @@
       "name": "Roadwarden Gunnar",
       "level": 25,
       "pos": [
-       519,
-       771,
-       63.7
+       532,
+       760,
+       62.8
       ],
       "health_mult": 10,
       "template": 60167667,
@@ -546,19 +560,19 @@
       "count": 2,
       "from": [
        [
-        440,
-        739,
-        114.8
+        532,
+        830,
+        70.2
        ],
        [
-        487,
-        692,
-        78.7
+        465,
+        782,
+        66.4
        ],
        [
-        553,
-        693,
-        129.6
+        600,
+        745,
+        64.3
        ]
       ],
       "mobs": [
@@ -716,9 +730,9 @@
      "objective": "Drive the young fire wyrms off the road",
      "announce": "With The Wyrm's Nest lost, the young fire wyrms have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      862,
-      357,
-      158.2
+      866,
+      350,
+      160.5
      ],
      "radius": 70,
      "count": 10,
@@ -746,9 +760,9 @@
       "name": "Young fire wyrm warleader",
       "level": 29,
       "pos": [
-       862,
-       357,
-       158.2
+       866,
+       350,
+       160.5
       ],
       "health_mult": 2
      },
@@ -769,9 +783,9 @@
      "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Hild has come out to set the road right. The young fire wyrms are coming back for it!",
      "center": [
-      862,
-      357,
-      158.2
+      866,
+      350,
+      160.5
      ],
      "radius": 70,
      "duration_s": 120,
@@ -779,30 +793,32 @@
       "name": "Roadwarden Hild",
       "level": 28,
       "pos": [
-       862,
-       357,
-       158.2
+       866,
+       350,
+       160.5
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 163,
+      "equipment": "MidTownGuard"
      },
      "waves": {
       "every_s": 30,
       "count": 2,
       "from": [
        [
-        789,
-        401,
-        163.3
+        849,
+        428,
+        234.2
        ],
        [
-        779,
-        335,
-        196.6
+        796,
+        357,
+        160.9
        ],
        [
-        820,
-        283,
-        175.8
+        877,
+        296,
+        141.9
        ]
       ],
       "mobs": [
@@ -873,7 +889,7 @@
       "name": "Dverge Brokk",
       "template": 60167667,
       "level": 22,
-      "model": 158,
+      "model": 190,
       "equipment": "625ff360-c1cf-4560-854a-c3679ec98d55",
       "health_mult": 10,
       "pos": [
@@ -927,7 +943,19 @@
          20
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160873,
+        "level": [
+         20,
+         20
+        ],
+        "name": "fire ant worker"
+       },
+       "say": "Fire ant workers come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Dverge Brokk. \"They came from over there - let's finish this.\"",
      "fail": "Dverge Brokk falls. The attackers are left to do as they please - for now.",
@@ -945,9 +973,9 @@
      "objective": "Clear the fire ant mound",
      "announce": "They came from the fire ant mound. Follow them back and clear it out.",
      "center": [
-      499,
-      1117,
-      64.3
+      432,
+      1044,
+      125.4
      ],
      "radius": 60,
      "time_s": 1200,
@@ -995,9 +1023,9 @@
      "objective": "Defeat the Ember Queen",
      "announce": "The Ember Queen stands at the fire ant mound. Bring friends.",
      "center": [
-      499,
-      1117,
-      64.3
+      432,
+      1044,
+      125.4
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1007,9 +1035,9 @@
       "level": 24,
       "size": 65,
       "pos": [
-       499,
-       1117,
-       64.3
+       432,
+       1044,
+       125.4
       ],
       "health_mult": 2.5
      },
@@ -1025,7 +1053,20 @@
          21
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 20021,
+        "name": "fire ant worker",
+        "level": [
+         21,
+         21
+        ]
+       },
+       "say": "The Ember Queen calls her workers up out of the burning tunnels!"
+      }
      },
      "success": "The Ember Queen falls. The way is safe again.",
      "fail": "The Ember Queen slips away - for now.",
@@ -1050,9 +1091,9 @@
      "objective": "Drive the fire ant gatherers off the old road",
      "announce": "With The Fire Ant Swarm lost, the fire ant gatherers have spread down onto the old road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      321,
+      317,
       1208,
-      112.7
+      112.4
      ],
      "radius": 70,
      "count": 10,
@@ -1088,9 +1129,9 @@
       "name": "Fire ant gatherer warleader",
       "level": 23,
       "pos": [
-       321,
+       317,
        1208,
-       112.7
+       112.4
       ],
       "health_mult": 2
      },
@@ -1111,9 +1152,9 @@
      "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Hild has come out to set the old road right. The fire ant gatherers are coming back for it!",
      "center": [
-      321,
+      317,
       1208,
-      112.7
+      112.4
      ],
      "radius": 70,
      "duration_s": 120,
@@ -1121,33 +1162,33 @@
       "name": "Roadwarden Hild",
       "level": 22,
       "pos": [
-       321,
+       317,
        1208,
-       112.7
+       112.4
       ],
       "health_mult": 10,
       "template": 60167667,
-      "model": 158,
-      "equipment": "625ff360-c1cf-4560-854a-c3679ec98d55"
+      "model": 163,
+      "equipment": "MidTownGuard"
      },
      "waves": {
       "every_s": 30,
       "count": 2,
       "from": [
        [
-        346,
-        1127,
-        82.8
+        289,
+        1272,
+        116.2
        ],
        [
-        397,
-        1170,
-        131.6
+        256,
+        1243,
+        124.5
        ],
        [
-        402,
-        1236,
-        173.0
+        282,
+        1147,
+        124.8
        ]
       ],
       "mobs": [
@@ -1216,9 +1257,9 @@
      "objective": "Break the swarm of hatchlings boiling out of the wyrm hills",
      "announce": "The hatchery's brood is loose in the wyrm hills! Break the hatchlings before they reach Brika's camp!",
      "center": [
-      600,
-      300,
-      87.9
+      570,
+      256,
+      96.0
      ],
      "radius": 90,
      "time_s": 900,
@@ -1279,9 +1320,9 @@
      "objective": "Hunt down the Brood-Sire",
      "announce": "The Brood-Sire: a fire wyrm the size of a longhouse, the brood's father, lava dripping from its jaws. It ranges the wyrm hills - hunt it down. A fight for many: bring friends.",
      "center": [
-      600,
-      300,
-      87.9
+      570,
+      256,
+      96.0
      ],
      "radius": 130,
      "time_s": 1500,
@@ -1333,11 +1374,11 @@
       "level": 29,
       "size": 95,
       "pos": [
-       600,
-       300,
-       87.9
+       570,
+       256,
+       96.0
       ],
-      "health_mult": 4,
+      "health_mult": 2.6,
       "guild": "Father of the Brood"
      },
      "adds": {
@@ -1362,7 +1403,20 @@
         ],
         "guild": "of the Brood"
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 20022,
+        "name": "fire-wyrm hatchling",
+        "level": [
+         22,
+         24
+        ]
+       },
+       "say": "The Brood-Sire roars - hatchlings crawl up out of the warm ash!"
+      }
      },
      "success": "The Brood-Sire falls in the ash, and its fire goes out. In the hatchery, the eggs go quiet.",
      "fail": "The Brood-Sire flies back to the hatchery, and the hills burn.",
@@ -1414,8 +1468,8 @@
      "objective": "Keep Bellows-Master Durin alive at Khizil's forge",
      "announce": "The fire giants have come down on Khizil's forge - they blame every dverge for the fire sold to the brood! Bellows-Master Durin won't leave the bellows - keep him alive!",
      "center": [
-      560,
-      1360,
+      538,
+      1378,
       65.4
      ],
      "radius": 70,
@@ -1427,30 +1481,31 @@
       "name": "Bellows-Master Durin",
       "level": 25,
       "pos": [
-       560,
-       1360,
+       538,
+       1378,
        65.4
       ],
-      "health_mult": 8
+      "health_mult": 8,
+      "equipment": "MidSmith"
      },
      "waves": {
       "every_s": 24,
       "count": 3,
       "from": [
        [
-        688,
-        1378,
-        106.4
+        578,
+        1447,
+        29.9
        ],
        [
-        642,
-        1225,
-        55.7
+        468,
+        1371,
+        33.5
        ],
        [
-        672,
-        1406,
-        115.3
+        503,
+        1317,
+        25.2
        ]
       ],
       "mobs": [
@@ -1472,7 +1527,19 @@
         ],
         "guild": "of the fire giants"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160878,
+        "level": [
+         25,
+         27
+        ],
+        "name": "fire giant whelp"
+       },
+       "say": "Fire giant whelps come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"The giants think we're all fire-sellers. We're not. But they don't ask.\"",
      "success": "The giants fall back - all but one, in a crown of black iron, who strides up to the forge himself.",
@@ -1492,8 +1559,8 @@
      "objective": "Defeat Jarl Surtling of the fire giants",
      "announce": "Jarl Surtling, a fire giant in a crown of black iron: 'The dragon's brood is warmed by your fire, little smiths. We'll put it out.'",
      "center": [
-      560,
-      1360,
+      538,
+      1378,
       65.4
      ],
      "radius": 80,
@@ -1504,11 +1571,11 @@
       "level": 28,
       "size": 70,
       "pos": [
-       560,
-       1360,
+       538,
+       1378,
        65.4
       ],
-      "health_mult": 3,
+      "health_mult": 2.6,
       "guild": "of the fire giants"
      },
      "adds": {

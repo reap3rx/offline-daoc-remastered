@@ -17,6 +17,10 @@ extends RefCounted
 ## Kinds: 0 clear, 1 fair, 2 overcast, 3 mist, 4 drizzle, 5 showers, 6 rain, 7 thunder, 8 flurries, 9 snow,
 ## 10 blizzard, 11 gale, 12 severe storm, 13 storm gale.
 
+## The day a brand new world begins: the first day of spring, Year 1 (the server's WorldCalendar.FirstDay;
+## owner 2026-12-02). That day and the week before it are clear.
+const FIRST_DAY := 78
+
 const Clock := preload("res://game/world_clock.gd")
 const KINDS := ["clear", "fair", "overcast", "mist", "drizzle", "showers", "rain", "thunder", "flurries", "snow",
 		"blizzard", "gale", "severe storm", "storm gale"]
@@ -162,9 +166,13 @@ static func _wet(s: int) -> bool:
 	return s >= 4 and s <= 7
 
 
-static func _step(prev: int, pi: Array, hour: float, warm: float, u_stay: float, u_prop: float, u_acc: float, dry: int = 99) -> int:
+static func _step(prev: int, pi: Array, hour: float, warm: float, u_stay: float, u_prop: float, u_acc: float, dry: int = 99, run: int = 0) -> int:
 	var ch: Dictionary = data().chain
-	if u_stay < float(ch.stay[prev]):
+	var tp0: Dictionary = ch.get("taper", {})
+	# a spell wears out: past its second step it holds a little less each step, clear and fair the slowest (owner 2026-12-03)
+	var fade := float(tp0.get("fade_good", 0.92)) if prev == 0 or prev == 1 else float(tp0.get("fade", 0.8))
+	var stay := float(ch.stay[prev]) * pow(fade, float(maxi(0, run - int(tp0.get("fade_after", 2)))))
+	if u_stay < stay:
 		return prev
 	var q: Array = ch.next[prev]
 	var qs := 0.0
@@ -185,7 +193,10 @@ static func _step(prev: int, pi: Array, hour: float, warm: float, u_stay: float,
 	if _wet(j) and not _wet(prev):      # (owner 2026-11-30: rain comes back slowly after a dry spell)
 		var tp: Dictionary = ch.get("taper", {})
 		var fl := float(tp.get("dry_floor", 0.2))
-		a *= minf(1.0, fl + (1.0 - fl) * float(dry) / float(tp.get("dry_steps", 12)))
+		a *= minf(1.0, fl + (1.0 - fl) * float(dry) / float(tp.get("dry_steps", 3)))
+		var th := int(tp.get("thirst_after", 18))
+		if dry > th:                     # (owner 2026-12-03: after a long dry spell, rain is owed)
+			a *= minf(float(tp.get("thirst_max", 3.0)), 1.0 + float(tp.get("thirst_gain", 0.06)) * float(dry - th))
 	return j if u_acc < a else prev
 
 
@@ -206,7 +217,9 @@ static func _run(reg: int, k_to: int) -> Dictionary:
 	var severe_left := 0
 	var wet_run := 0
 	var dry := 99
-	var tp: Dictionary = ch.get("taper", {"after_wet_steps": 2, "chance": 0.6, "clearing": [0.5, 0.35, 0.1, 0.05, 0, 0, 0, 0]})
+	var run := 0
+	var last := -1
+	var tp: Dictionary = ch.get("taper", {"after_wet_steps": 4, "chance": 0.45, "clearing": [0.5, 0.35, 0.1, 0.05, 0, 0, 0, 0]})
 	var clearing := []
 	for v in tp.clearing:
 		clearing.append(float(v))
@@ -219,7 +232,7 @@ static func _run(reg: int, k_to: int) -> Dictionary:
 			pi.append(float(p) / 100.0)
 		var warm := maxf(0.0, cos(TAU * (doy_f - 200.0) / 365.0))
 		var dno := int(d.dayno)
-		if (dno >= -7 and dno <= 0) or (dno == 1 and float(d.hour) < 3.0):
+		if (dno >= FIRST_DAY - 7 and dno <= FIRST_DAY) or (dno == FIRST_DAY + 1 and float(d.hour) < 3.0):
 			s = 0           # (owner 2026-11-30: a new world's first day is clear - and the days before it, which the far east still sees)
 			severe_left = 0
 			wet_run = 0
@@ -232,7 +245,7 @@ static func _run(reg: int, k_to: int) -> Dictionary:
 		elif _wet(s) and wet_run >= int(tp.after_wet_steps) and u01(reg, k, 25) < float(tp.chance):
 			s = 9                                        # a long rain tapers off to drizzle
 		else:
-			s = _step(s, pi, float(d.hour), warm, u01(reg, k, 13), u01(reg, k, 17), u01(reg, k, 18), dry)
+			s = _step(s, pi, float(d.hour), warm, u01(reg, k, 13), u01(reg, k, 17), u01(reg, k, 18), dry, run)
 			if posmod(k, int(sev.cycle)) == 0:
 				if u01(reg, k, 14) < pressure * float(sev.month[int(d.month)]):
 					s = 8
@@ -246,6 +259,8 @@ static func _run(reg: int, k_to: int) -> Dictionary:
 		else:
 			wet_run = 0
 			dry = 0 if s == 8 or s == 9 else dry + 1
+		run = run + 1 if s == last else 1          # (how many steps this kind has held)
+		last = s
 		states.append(s)
 	return {"k0": k0, "states": states}
 

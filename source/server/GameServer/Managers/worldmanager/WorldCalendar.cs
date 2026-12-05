@@ -35,6 +35,12 @@ public static class WorldCalendar
     private const string OffsetKey = "world_clock_offset";
     private const string FreshKey = "world_fresh";
 
+    /// <summary>The day a brand new world begins (owner 2026-12-02: "when they're reset (or a brand new install) I'd like
+    /// them to start an early Spring month in game ... a good first impression, and winter isn't that"): the first day of
+    /// spring, the equinox (world_clock.gd SEASON_DAYS), 21 March of Year 1. The weather keeps that day and the week
+    /// before it clear (WeatherModel / weather_model.gd).</summary>
+    public const int FirstDay = 78;
+
     public readonly record struct Date(int Year, int Doy, int Month, int Day, double Hour, long DayNo, int Weekday);
 
     internal static JsonDocument Table { get; private set; }
@@ -103,11 +109,11 @@ public static class WorldCalendar
             if (double.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double off))
                 OffsetS = off;
             // a brand new world (the launcher's RESET SERVER, a new Hardcore world, a new install): its first start is noon
-            // on the first day of Year 1, and the weather model keeps that first day clear (owner 2026-11-30)
+            // on the first day of spring, Year 1, and the weather model keeps that first day clear (owner 2026-11-30, 2026-12-02)
             DbServerProperty fresh = DOLDB<DbServerProperty>.SelectObject(DB.Column("Key").IsEqualTo(FreshKey));
             if (fresh != null && fresh.Value == "1")
             {
-                OffsetS = UnixAt(0, 12.0) - RealNow;
+                OffsetS = UnixAt(FirstDay, 12.0) - RealNow;
                 Save();
                 fresh.Value = "0";
                 GameServer.Database.SaveObject(fresh);

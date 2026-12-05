@@ -77,7 +77,8 @@
     95,
     600
    ],
-   "roam": 250
+   "roam": 250,
+   "model": 2389
   },
   "glimmer ward": {
    "from": "glimmer ward",
@@ -195,7 +196,8 @@
     100,
     650
    ],
-   "roam": 200
+   "roam": 200,
+   "model": 2388
   },
   "glimmer geist": {
    "from": "glimmer geist",
@@ -318,7 +320,8 @@
     "glimmer ward": 4,
     "glimmer ghoul": 3,
     "glimmer warshade": 1
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "cp1_upland",
@@ -350,7 +353,8 @@
     "azure banisher": 2,
     "azure cleanser": 4,
     "azure avenger": 2
-   }
+   },
+   "dress": "order_camp"
   },
   {
    "id": "cp2_march",
@@ -380,7 +384,8 @@
    "spawn": {
     "azure banisher": 2,
     "azure cleanser": 3
-   }
+   },
+   "dress": "woodcutter"
   },
   {
    "id": "azure_east",
@@ -417,8 +422,8 @@
    "id": "cp3_garrison",
    "kind": "camp",
    "at": [
-    40000,
-    31200
+    41560,
+    31520
    ],
    "r": 640,
    "respawn": 420,
@@ -427,7 +432,8 @@
     "glimmer striker": 3,
     "glimmer griever": 3,
     "glimmer warshade": 1
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "cp3_valleys",
@@ -475,7 +481,7 @@
    "id": "cp4_garrison",
    "kind": "camp",
    "at": [
-    56800,
+    57600,
     40000
    ],
    "r": 640,
@@ -485,7 +491,8 @@
     "glimmer knight": 3,
     "glimmer deathwatcher": 2,
     "glimmer geist": 1
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "cp4_valley",
@@ -561,6 +568,39 @@
     "glimmer geist",
     "glimmer knight"
    ]
+  },
+  {
+   "id": "madmens_camp",
+   "kind": "scene",
+   "note": "Elfshot: the elfshot madmen's camp north of the Healers' Camp",
+   "at": [
+    6600,
+    28480
+   ],
+   "r": 240,
+   "dress": "hermit"
+  },
+  {
+   "id": "pitch_carts",
+   "kind": "scene",
+   "note": "The Young Captain: the Azure pitch-carts on the ridge road",
+   "at": [
+    22600,
+    22600
+   ],
+   "r": 240,
+   "dress": "caravan"
+  },
+  {
+   "id": "niamh_camp",
+   "kind": "scene",
+   "note": "Old Debts (companion story): Niamh Brightspear's camp on the upland",
+   "at": [
+    8000,
+    8600
+   ],
+   "r": 240,
+   "dress": "lookouts"
   }
  ]
 }

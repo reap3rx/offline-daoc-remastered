@@ -18,6 +18,8 @@ signal bought(id: String)                         # an item bought from a mercha
 
 const BACKPACK := 40
 const BACKPACK_END := 79
+const BACKPACK_EXTRA := 3000             # the places bought from the Valor Quartermaster (Backpack.cs: 3000 .. 3059)
+const MAX_EXTRA := 60                    # (100 places in all: owner 2026-12-04)
 const SACK := 8
 const FIRST_VAULT := 110                 # the old server's vault slots (eInventorySlot FirstVault .. LastVault)
 const VAULT_SLOTS := 40
@@ -57,7 +59,8 @@ var quests_done := {}                    # finished quests: quest id (String) ->
 var stats := []                          # STR CON DEX QUI INT PIE EMP CHA (the client's order)
 var class_stats := []                    # the stat indices the class lists (drawn highlighted, as on the client's screen)
 var active_weapon := "standard"          # standard / twohand / ranged
-var encumbered := false
+var encumbered := false                  # (always: no encumbrance any more - owner 2026-12-04)
+var bag_extra := 0                       # backpack places bought (the server's "#BAG|n" line; per character)
 var bonus_max_hp := 0                        # Stag's burst (Abilities)
 var is_bot := false                      # a gamebot's sheet: the bots' experience rate, no item wear, no saving here
 var is_companion := false                # a companion's: the player-and-companion experience rate (owner)
@@ -613,19 +616,11 @@ func inventory_weight() -> int:
 	return w / 10
 
 
-## The speed share left: over the carrying capacity (strength, never below the unbuffed value) the speed drops by
-## (weight - capacity) / (35% of capacity), to standing still. Says so when it changes.
+## The speed share left: always all of it (owner 2026-12-04: "I want to remove the encumbrance mechanic, and offer bag
+## upgrades" - what you carry never slows you; the backpack's places are the only limit).
 func encumbrance_mult() -> float:
-	if stats.size() < 8:
-		return 1.0                                          # no character loaded yet
-	var cap := maxi(int(effective_stats()[0]), int(stats[0]))
-	var w := inventory_weight()
-	var now := w > cap
-	var m := 1.0
-	if now:
-		m = maxf(0.0, 1.0 - (w - cap) / (cap * 0.35))
-	encumbered = now                                        # (the HUD's red bag says so, not the chat: owner 2026-11-12)
-	return m
+	encumbered = false
+	return 1.0
 
 
 func is_equip_slot(slot: int) -> bool:
@@ -633,7 +628,15 @@ func is_equip_slot(slot: int) -> bool:
 
 
 func is_backpack(slot: int) -> bool:
-	return slot >= BACKPACK and slot <= BACKPACK_END
+	return (slot >= BACKPACK and slot <= BACKPACK_END) or (slot >= BACKPACK_EXTRA and slot < BACKPACK_EXTRA + mini(bag_extra, MAX_EXTRA))
+
+
+## The backpack's places in order: the 40, then the ones bought (Backpack.cs).
+func backpack_slots() -> Array:
+	var out: Array = range(BACKPACK, BACKPACK_END + 1)
+	for i in mini(bag_extra, MAX_EXTRA):
+		out.append(BACKPACK_EXTRA + i)
+	return out
 
 
 func is_vault(slot: int) -> bool:
@@ -821,14 +824,14 @@ func take_one(slot: int) -> void:
 
 func free_slots() -> int:
 	var n := 0
-	for s in range(BACKPACK, BACKPACK_END + 1):
+	for s in backpack_slots():
 		if not inventory.has(s):
 			n += 1
 	return n
 
 
 func first_free() -> int:
-	for s in range(BACKPACK, BACKPACK_END + 1):
+	for s in backpack_slots():
 		if not inventory.has(s):
 			return s
 	return -1

@@ -6,35 +6,37 @@
       "zone": 9,
       "realm": 1,
       "name": "Tilda Hael",
-      "model": 38,
+      "model": 36,
       "level": 8,
       "pos": [
         471,
         921,
         61.2
       ],
-      "idle": "If you see a fisherman with a mole shaped like a crown, kindly drag him home by the ear."
+      "idle": "If you see a fisherman with a mole shaped like a crown, kindly drag him home by the ear.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "warden_brec",
       "zone": 9,
       "realm": 1,
       "name": "Marsh-Warden Brec",
-      "model": 9,
+      "model": 34,
       "level": 15,
       "pos": [
         492,
         932,
         61.1
       ],
-      "idle": "Bogmen don't hurt you if you don't hurt them. Mostly."
+      "idle": "Bogmen don't hurt you if you don't hurt them. Mostly.",
+      "equipment": "ScoutTrainer"
     },
     {
       "id": "dai_morrow",
       "zone": 9,
       "realm": 1,
       "name": "Dai Morrow",
-      "model": 9,
+      "model": 33,
       "level": 8,
       "pos": [
         806,
@@ -44,42 +46,45 @@
       "during": [
         "bog_king/s4",
         "bog_king/s5"
-      ]
+      ],
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "squire_hamon",
       "zone": 9,
       "realm": 1,
       "name": "Squire Hamon",
-      "model": 9,
+      "model": 255,
       "level": 15,
       "pos": [
         946,
         481,
         39.5
       ],
-      "idle": "My knight died in the north marsh. A squire without a knight is just a boy with a sword."
+      "idle": "My knight died in the north marsh. A squire without a knight is just a boy with a sword.",
+      "equipment": "ArmsmanTrainer"
     },
     {
       "id": "sir_baldwin",
       "zone": 9,
       "realm": 1,
       "name": "Sir Baldwin the Elder",
-      "model": 9,
+      "model": 960,
       "level": 30,
       "pos": [
         1376,
         344,
         47.3
       ],
-      "idle": "I was a knight of the Vigil once. Long before they drowned."
+      "idle": "I was a knight of the Vigil once. Long before they drowned.",
+      "equipment": "PaladinTrainer"
     },
     {
       "id": "last_vigil",
       "zone": 9,
       "realm": 1,
       "name": "Sir Edric of the Vigil",
-      "model": 9,
+      "model": 902,
       "level": 20,
       "pos": [
         356,
@@ -95,7 +100,7 @@
       "zone": 9,
       "realm": 1,
       "name": "Warden-Captain Maelor",
-      "model": 28,
+      "model": 490,
       "level": 36,
       "pos": [
         1376,
@@ -103,14 +108,15 @@
         45.1
       ],
       "guild": "the Marsh Wardens",
-      "idle": "Adribard's Retreat is dry, mostly. That's the best I can say for it."
+      "idle": "Adribard's Retreat is dry, mostly. That's the best I can say for it.",
+      "equipment": "AlbCamelotGuard"
     },
     {
       "id": "am_argante",
       "zone": 9,
       "realm": 1,
       "name": "Lady Argante",
-      "model": 38,
+      "model": 478,
       "level": 44,
       "pos": [
         955,
@@ -118,7 +124,8 @@
         41.0
       ],
       "guild": "the Keepers of the Isle",
-      "idle": "Three queens carried the King across that water. I was there. I keep the shore."
+      "idle": "Three queens carried the King across that water. I was there. I keep the shore.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     }
   ],
   "quests": [
@@ -184,7 +191,7 @@
           "type": "choice",
           "npc": "dai_morrow",
           "goal": "Decide what Dai should do",
-          "say": "Tilda's a good woman. Too good for me, everybody said so. Maybe she'd be better off.\n\nI don't know. You tell me. [Come home], or [stay] here and be a king of frogs and mud. I'll do whatever you say. I always do whatever people say. Except here.",
+          "say": "Tilda's a good woman. Too good for me, everybody said so. Maybe she'd be better off.\n\nI don't know. You tell me. [Come home], or [stay] here and be a king of frogs and mud. I'll do whatever you say. I always do whatever people say. Except here. If it's home, mind - the only way out is south, past the lily-pools, and they won't like it.",
           "options": [
             {
               "keyword": "come home",
@@ -208,7 +215,7 @@
             38.6
           ],
           "wake_m": 30,
-          "goal": "Get Dai out of the bog",
+          "goal": "Get Dai out of the bog, past the lily-pools south of the towers",
           "text": "The bogmen fall back into the water. Dai takes his crown off, looks at it, and puts it in his pocket.",
           "stages": [
             {
@@ -228,7 +235,8 @@
                 "template": 12008,
                 "name": "Dai Morrow",
                 "level": 8,
-                "model": 9
+                "model": 33,
+                "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
               },
               "waves": {
                 "every_s": 20,
@@ -390,7 +398,8 @@
             "level": 17
           },
           "count": 6,
-          "id": "s3"
+          "id": "s3",
+          "text": "The footmen fall in the water. Past their posts, something glints - a knight's sword, still held."
         },
         {
           "type": "search",
@@ -558,7 +567,8 @@
           "goal": "Drive off the bogmen in the channels about 160 m south-west of Warden-Captain Maelor",
           "target": "bogman",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The bogmen splash off into the reeds. Their nets still hang across the channel."
         },
         {
           "type": "search",
@@ -625,7 +635,8 @@
           "goal": "Put down the bloody-bones about 630 m south-west of Warden-Captain Maelor",
           "target": "bloody-bones",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The bloody-bones fall apart in the mud. To the east, more of the church's dead are walking."
         },
         {
           "type": "kill",
@@ -639,7 +650,8 @@
           "goal": "Lay the decayed dead to rest",
           "target": "decayed zombie",
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The decayed dead lie down. The marsh goes quiet - for now."
         },
         {
           "type": "talk",
@@ -690,7 +702,8 @@
           "goal": "Put out the will o' wisps about 590 m south of Marsh-Warden Brec",
           "target": "will o' wisp",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The lights go out one by one over the south pools."
         },
         {
           "type": "talk",
@@ -741,7 +754,8 @@
           "goal": "Clear the scrags in the southern reeds about 790 m south-east of Marsh-Warden Brec",
           "target": "scrag",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The scrags flee north into the middle marsh, to their leader."
         },
         {
           "type": "kill",
@@ -755,7 +769,8 @@
           "goal": "Kill Scraek",
           "target": "Scraek",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Scraek falls in the reeds. The fishing huts are safe."
         },
         {
           "type": "talk",
@@ -789,7 +804,7 @@
       "title": "The Thickening Mist",
       "level": 11,
       "giver": "am_argante",
-      "offer": "The mist round the Isle has thickened, and the sprites in it have turned sharp. The mist is the Isle's guard - it only thickens when someone tries to cross who shouldn't.\n\nWill you [walk the shore]? Thin the sprites, and look at the landing.",
+      "offer": "The mist round the Isle has thickened, and the sprites in it have turned sharp. The mist is the Isle's guard - it only thickens when someone tries to cross who shouldn't. It hasn't been this thick since the three [queens] crossed.\n\nWill you [walk the shore]? Thin the sprites, and look at the landing.",
       "accept": "walk the shore",
       "topics": {
         "queens": "Three queens took Arthur to Avalon in the black barge: the Queen of Northgales, the Queen of the Waste Lands - and Morgan le Fay. Yes. She was one of them. That is what frightens me."
@@ -808,7 +823,8 @@
           "goal": "Thin the mist sprites about 160 m west of Lady Argante",
           "target": "mist sprite",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The sprites thin out. Along the shore to the east, the Isle's landing shows through the mist."
         },
         {
           "type": "search",
@@ -876,17 +892,18 @@
           "goal": "Get past the phantom pages about 610 m south-east of Lady Argante",
           "target": "phantom page",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The pages fade. Down the shore, the chapel's ruined porch stands open."
         },
         {
           "type": "search",
           "zone": 9,
           "at": [
-            1040,
-            1205,
-            42.8
+            1008,
+            1196,
+            44.0
           ],
-          "goal": "Read the shore chapel's register",
+          "goal": "Read the register in the shore chapel's ruined porch - mind the phantom squires",
           "clue": {
             "name": "a register in the chapel's ruin",
             "model": 1347
@@ -948,7 +965,8 @@
           "goal": "Cut through the ghostly knights at the shore chapel about 730 m south of Lady Argante",
           "target": "ghostly knight",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The ghostly knights fall. Inside the chapel's ruin, their captain draws his sword."
         },
         {
           "type": "kill",
@@ -962,7 +980,8 @@
           "goal": "Defeat Undead Knight Fiedel",
           "target": "Undead Knight Fiedel",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Fiedel falls. Behind the chapel, the Dread Lord Aryon rises out of the water."
         },
         {
           "type": "kill",
@@ -1031,7 +1050,8 @@
           "goal": "Break up the shambler lines about 230 m south-west of Marsh-Warden Brec",
           "target": "shambler",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The shamblers collapse into heaps of weed and mud. One dropped what it was carrying."
         },
         {
           "type": "search",
@@ -1099,7 +1119,8 @@
           "goal": "Hunt the giant wolves about 310 m north-west of Marsh-Warden Brec",
           "target": "giant wolf",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wolves lie still in the heather. Whatever drove them here is still out west."
         },
         {
           "type": "talk",
@@ -1150,7 +1171,8 @@
           "goal": "Kill the mist monsters about 1.2 km west of Warden-Captain Maelor",
           "target": "mist monster",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The mist monsters fall apart into fog. In the mud, footprints - huge ones - lead east."
         },
         {
           "type": "talk",
@@ -1185,7 +1207,7 @@
       "title": "The Giants' Causeway",
       "level": 20,
       "giver": "warden_brec",
-      "offer": "My wardens found it in the south-west: a road, of dressed granite, laid across the marsh. Built by giants - Cornish giants, out of the west. And it points at the Isle.\n\nWill you [break the causeway]? Kill the builders. Tip the stones into the mire.",
+      "offer": "My wardens found it in the south-west: a road, of dressed granite, laid across the marsh. Built by giants - Cornish giants, out of the west. And it points at the Isle.\n\nTake friends - a Cornish giant is worth five men. Will you [break the causeway]? Kill the builders. Tip the stones into the mire.",
       "accept": "break the causeway",
       "topics": {},
       "summary": "Cornish giants are laying a granite causeway across the south-west marsh toward the Isle.",
@@ -1202,7 +1224,8 @@
           "goal": "Kill the giants building the causeway about 280 m south-west of Marsh-Warden Brec",
           "target": "Cornish giant",
           "count": 2,
-          "id": "s1"
+          "id": "s1",
+          "text": "The builders fall. Their causeway lies unfinished across the mire."
         },
         {
           "type": "search",
@@ -1247,7 +1270,8 @@
         }
       },
       "requires": "am_shamblers",
-      "recap": "Cornish giants were laying a granite causeway across the south-west marsh, straight at the Isle. You killed the builders and tipped its kerb-stones into the mire; under one was carved a dragon's claw and 'For the Sleeper'."
+      "recap": "Cornish giants were laying a granite causeway across the south-west marsh, straight at the Isle. You killed the builders and tipped its kerb-stones into the mire; under one was carved a dragon's claw and 'For the Sleeper'.",
+      "group": true
     },
     {
       "id": "am_marsh_lord",
@@ -1271,7 +1295,8 @@
           "goal": "Break the mud golems that guard the mire road about 160 m east of Marsh-Warden Brec",
           "target": "mud golem",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The golems slump back into mud. The mire road lies open, south-west to the deep bog."
         },
         {
           "type": "kill",
@@ -1340,7 +1365,8 @@
           "goal": "Fight through the ghoul footmen about 580 m west of Squire Hamon",
           "target": "ghoul footman",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The footmen fall at their drill. Past them stands what's left of the Vigil's walls."
         },
         {
           "type": "search",
@@ -1391,7 +1417,7 @@
       "title": "The Vigil's Banner",
       "level": 21,
       "giver": "squire_hamon",
-      "offer": "The footmen won't take the words from a stranger - they never heard them from their own Lord-Commander. But a soldier knows his colours. Bring down the keep's banner, and every one of them will know they've been relieved.\n\nWill you [bring down the banner]? The keep is full of them. You'll need a group.",
+      "offer": "The footmen won't take the words from a stranger - they never heard them from their own Lord-Commander. But a soldier knows his colours. Bring down their banner - it still flies over the Vigil's ground in the north-west marsh - and every one of them will know they've been relieved.\n\nWill you [bring down the banner]? The keep is full of them. You'll need a group.",
       "accept": "bring down the banner",
       "topics": {},
       "summary": "Squire Hamon wants the Drowned Vigil's banner brought down from their keep, so they know they've been relieved.",
@@ -1405,10 +1431,11 @@
             72.8
           ],
           "radius": 50,
-          "goal": "Cut through the ghoul knights in the keep about 580 m west of Squire Hamon",
+          "goal": "Cut through the ghoul knights on the Vigil's ground about 580 m west of Squire Hamon",
           "target": "ghoul knight",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The knights fall. Deeper in, under the banner, a ghoul lord turns toward you."
         },
         {
           "type": "kill",
@@ -1422,7 +1449,8 @@
           "goal": "Defeat a ghoul lord of the Vigil",
           "target": "ghoul lord",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "The ghoul lord falls. Above you, the Vigil's banner hangs heavy on its pole."
         },
         {
           "type": "search",
@@ -1432,7 +1460,7 @@
             232,
             68.1
           ],
-          "goal": "Bring down the banner from the tower",
+          "goal": "Bring down the Vigil's banner",
           "clue": {
             "name": "the Vigil's banner, still flying",
             "model": 1347
@@ -1525,7 +1553,8 @@
                 "template": 60167630,
                 "name": "Lady Argante",
                 "level": 24,
-                "model": 38
+                "model": 478,
+                "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
               },
               "waves": {
                 "every_s": 20,

@@ -39,9 +39,6 @@ func open(game_ui: GameUI) -> void:
 	if ac:
 		ac._editing = true                                  # (draws its movable parts, frees the cursor, no fighting)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if ui.modern and ui.modern.burden:                      # (the encumbered bag shows while you place it)
-		ui.modern.burden.preview = true
-		ui.modern.burden.refresh()
 	if ui._channel_bar:                                     # (the spell charge shows a sample while you place it)
 		ui._channel_bar.preview = true
 		ui._channel_bar.visible = true
@@ -106,6 +103,8 @@ func _input_on_view(event: InputEvent) -> void:
 		if event.pressed:
 			_drag = _at(event.position)
 			_from = event.position
+			if _drag >= 0 and not _pad_held:
+				_pad_sel = _drag
 		elif _drag >= 0:
 			_let_go(_items[_drag])
 			_drag = -1
@@ -117,6 +116,12 @@ func _input_on_view(event: InputEvent) -> void:
 			_from = event.position
 		else:
 			_hover = _at(event.position)
+			# one piece is picked, however you got to it (owner 2026-12-04: "Two elements can be highlighted, one by
+			# the mouse, and one ... by using the d-pad ... I'll have the mouse over one, hit A on it, and it won't
+			# select that UI element"): the pointer - the mouse's, or the controller's stick - over a piece picks it,
+			# as the d-pad does; A takes hold of the one picked. (Not while one is held: the stick is moving it.)
+			if _hover >= 0 and not _pad_held:
+				_pad_sel = _hover
 		_view.accept_event()
 		_view.queue_redraw()
 
@@ -176,7 +181,6 @@ func _pad_button(e: InputEventJoypadButton) -> void:
 					_move(_items[_pad_sel], d * PAD_NUDGE)
 				else:
 					_pad_pick(d)
-	_hover = _pad_sel
 	_view.queue_redraw()
 
 
@@ -252,7 +256,7 @@ func _draw_frames() -> void:
 		var r := _rect(_items[i])
 		if r.size == Vector2.ZERO:
 			continue
-		var hot := i == _drag or i == _hover or i == _pad_sel
+		var hot := i == _drag or i == _pad_sel               # (the one picked - by the pointer or the d-pad - and no other)
 		if i == _pad_sel and _pad_held:
 			_view.draw_rect(r.grow(3.0), Color(0.45, 0.85, 1.0, 1.0), false, 2.0)   # (held by the controller)
 		_view.draw_rect(r, Color(1.0, 0.82, 0.35, 0.16 if hot else 0.07))
@@ -275,8 +279,8 @@ func _build_panel() -> void:
 	box.add_theme_constant_override("separation", 6)
 	_panel.add_child(box)
 	box.add_child(UiArt.label("EDIT UI", 12, UiArt.GOLD_HI))
-	var hint := UiArt.label("Drag any framed piece to move it. Windows move by their title bars. Controller: the d-pad "
-			+ "picks a piece, A takes hold of it (move it with the left stick), A puts it down, Y switches the layout, B ends.",
+	var hint := UiArt.label("Drag any framed piece to move it. Windows move by their title bars. Controller: point at a "
+			+ "piece with the stick or step to it with the d-pad, A takes hold of it (move it with the left stick), A puts it down, Y switches the layout, B ends.",
 			9, UiArt.CREAM)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD
 	hint.custom_minimum_size = Vector2(250, 0)
@@ -365,9 +369,6 @@ func close() -> void:
 		ui.modern.set_pad_mode(pb != null and bool(pb.shown()))
 	if ui and is_instance_valid(ui._channel_bar):
 		ui._channel_bar.preview = false
-	if ui and ui.modern and is_instance_valid(ui.modern) and ui.modern.burden:
-		ui.modern.burden.preview = false
-		ui.modern.burden.refresh()
 	var ac = _ac()
 	if ac:
 		ac._editing = false

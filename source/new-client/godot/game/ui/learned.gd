@@ -44,7 +44,7 @@ func _ready() -> void:
 
 ## A look unlocked (owner 2026-11-30: "Tie "new style unlocked" or new dye unlocked into the ability announcement").
 func _on_unlock(kind: String, model: int, name: String) -> void:
-	var caption: String = {"look": "NEW LOOK", "dye": "NEW DYE", "mount": "NEW MOUNT", "ach": "ACHIEVEMENT"}.get(kind, "UNLOCKED")
+	var caption: String = {"look": "NEW LOOK", "glow": "NEW GLOW", "dye": "NEW DYE", "mount": "NEW MOUNT", "ach": "ACHIEVEMENT"}.get(kind, "UNLOCKED")
 	var what: String = {"look": "The look of %s is yours to use on the Style page.", "dye": "%s is yours to use on the Style page.",
 			"mount": "The %s is yours to ride.", "ach": "%s"}.get(kind, "%s")
 	_queue.append({"icon": Server.item_icon(model) if model > 0 else 0, "border": -1, "caption": caption,

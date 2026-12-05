@@ -143,7 +143,7 @@ namespace DOL.GS.PacketHandler
 
 				foreach (var entry in items)
 				{
-					pak.WriteByte((byte)(entry.Key));
+					WriteSlot(pak, entry.Key);
 					WriteItemData(pak, entry.Value);
 				}
 
@@ -188,7 +188,7 @@ namespace DOL.GS.PacketHandler
 						}
 						else
 						{
-							pak.WriteByte((byte)(updatedSlot));
+							WriteSlot(pak, updatedSlot);
 						}
 
 						WriteItemData(pak, m_gameClient.Player.Inventory.GetItem((eInventorySlot)(updatedSlot)));
@@ -197,6 +197,19 @@ namespace DOL.GS.PacketHandler
 				}
 
 				SendTCP(pak);
+			}
+		}
+
+		/// <summary>An inventory slot's number: a byte, or for the backpack places bought from the Valor Quartermaster
+		/// (Backpack.cs, 3000 and up) 0xFE and then the number as a short - the new client reads both.</summary>
+		protected static void WriteSlot(GSTCPPacketOut pak, int slot)
+		{
+			if (slot is >= 0 and < 0xFE)
+				pak.WriteByte((byte) slot);
+			else
+			{
+				pak.WriteByte(0xFE);
+				pak.WriteShort((ushort) slot);
 			}
 		}
 

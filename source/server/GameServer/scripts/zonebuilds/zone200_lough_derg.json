@@ -254,7 +254,8 @@
     "grass spirit": {
       "from": "grass spirit",
       "tier": "grey",
-      "roam": 300
+      "roam": 300,
+      "model": 136
     },
     "eirebug": {
       "from": "eirebug",
@@ -490,27 +491,32 @@
     "ghostly siabra": {
       "from": "ghostly siabra",
       "tier": "yellow",
-      "roam": 600
+      "roam": 600,
+      "model": 446
     },
     "ghastly siabra": {
       "from": "ghastly siabra",
       "tier": "yellow",
-      "roam": 500
+      "roam": 500,
+      "model": 446
     },
     "mist wraith": {
       "from": "mist wraith",
       "tier": "blue",
-      "roam": 500
+      "roam": 500,
+      "model": 929
     },
     "fog wraith": {
       "from": "fog wraith",
       "tier": "yellow",
-      "roam": 500
+      "roam": 500,
+      "model": 655
     },
     "empyrean orb": {
       "from": "empyrean orb",
       "tier": "blue",
-      "roam": 400
+      "roam": 400,
+      "model": 966
     },
     "dergan fury": {
       "from": "dergan fury",
@@ -542,7 +548,8 @@
       "aggro": [
         60,
         450
-      ]
+      ],
+      "model": 336
     },
     "siabra archer": {
       "from": "siabra archer",
@@ -598,7 +605,9 @@
       "size": 1.3,
       "guards": {
         "melancholic fairy": 2
-      }
+      },
+      "model": 2111,
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     "mere guardian": {
       "from": "lunantishee",
@@ -630,7 +639,8 @@
       "name": "wailing wraith",
       "tier": "orange",
       "roam": 500,
-      "size": 1.15
+      "size": 1.15,
+      "model": 655
     },
     "siabra revenant": {
       "from": "ghostly siabra",
@@ -640,7 +650,8 @@
       "size": 1.25,
       "guards": {
         "ghastly siabra": 2
-      }
+      },
+      "model": 446
     },
     "dergan recruit": {
       "from": "dergan fury",
@@ -699,7 +710,8 @@
       "drop": {
         "name": "Shroud of Ceo Dubh",
         "slot": "cloak"
-      }
+      },
+      "model": 656
     },
     "finliath mistwalker": {
       "from": "finliath",
@@ -711,7 +723,8 @@
       "from": "mist wraith",
       "name": "mourning shade",
       "tier": "yellow",
-      "roam": 400
+      "roam": 400,
+      "model": 929
     },
     "dergan sergeant": {
       "from": "dergan fury",
@@ -956,7 +969,8 @@
         "thug": 2,
         "lieutenant": 1,
         "gang hound": 1
-      }
+      },
+      "dress": "outlaws"
     },
     {
       "id": "youth_camp_east",
@@ -972,7 +986,8 @@
         "thug": 2,
         "gang hound": 1,
         "lieutenant": 1
-      }
+      },
+      "dress": "bandits"
     },
     {
       "id": "youth_group_nw",
@@ -986,7 +1001,8 @@
       "spawn": {
         "recruit": 3,
         "thug": 1
-      }
+      },
+      "dress": "lookouts"
     },
     {
       "id": "youth_group_w",
@@ -1001,7 +1017,8 @@
         "recruit": 2,
         "thug": 1,
         "gang hound": 1
-      }
+      },
+      "dress": "lookouts"
     },
     {
       "id": "youth_group_sw",
@@ -1015,7 +1032,8 @@
       "spawn": {
         "recruit": 3,
         "thug": 1
-      }
+      },
+      "dress": "lookouts"
     },
     {
       "id": "youth_group_n",
@@ -1030,7 +1048,8 @@
         "recruit": 2,
         "thug": 1,
         "gang hound": 1
-      }
+      },
+      "dress": "lookouts"
     },
     {
       "id": "youth_group_s",
@@ -1044,7 +1063,8 @@
       "spawn": {
         "recruit": 3,
         "thug": 1
-      }
+      },
+      "dress": "lookouts"
     },
     {
       "id": "youth_group_e",
@@ -1059,7 +1079,8 @@
         "recruit": 2,
         "thug": 1,
         "gang hound": 1
-      }
+      },
+      "dress": "lookouts"
     },
     {
       "id": "youth_road_patrol",
@@ -1116,7 +1137,8 @@
         "recruit": 3,
         "gang hound": 1,
         "ringleader": 1
-      }
+      },
+      "dress": "outlaws"
     },
     {
       "id": "youth_camp_south",
@@ -1131,7 +1153,8 @@
         "recruit": 3,
         "thug": 2,
         "gang hound": 2
-      }
+      },
+      "dress": "bandits"
     },
     {
       "id": "south_road_patrol",
@@ -1189,7 +1212,8 @@
         "annoying lucradan": 4,
         "feckless lucragan": 4,
         "wild lucradan": 3
-      }
+      },
+      "dress": "pests"
     },
     {
       "id": "spraggon_den",
@@ -1204,7 +1228,8 @@
         "spraggon": 5,
         "spraggonite": 2,
         "spraggonoll": 3
-      }
+      },
+      "dress": "pests"
     },
     {
       "id": "rat_boy_hideout",
@@ -1218,7 +1243,8 @@
       "spawn": {
         "rat boy": 6,
         "rat boy bully": 2
-      }
+      },
+      "dress": "pests"
     },
     {
       "id": "lucradan_patrol",
@@ -1285,8 +1311,8 @@
           4500
         ],
         [
-          30000,
-          9000
+          31500,
+          6000
         ],
         [
           33500,
@@ -1338,7 +1364,8 @@
         "druid": 3,
         "druid acolyte": 3,
         "veil wisp": 3
-      }
+      },
+      "dress": "druids"
     },
     {
       "id": "fairy_glade",
@@ -1537,7 +1564,8 @@
         "courier": 2,
         "fighter": 1,
         "mudman": 3
-      }
+      },
+      "dress": "curmudgeons"
     },
     {
       "id": "curmudgeon_valley_camp",
@@ -1555,7 +1583,8 @@
         "skinner": 2,
         "singer": 1,
         "mudman": 2
-      }
+      },
+      "dress": "trappers"
     },
     {
       "id": "east_wolf_wood",
@@ -1635,7 +1664,8 @@
         "dergan tussler": 1,
         "changeling": 2,
         "anger sprite": 2
-      }
+      },
+      "dress": "dergans"
     },
     {
       "id": "dergan_outpost",
@@ -1651,7 +1681,8 @@
         "siabra": 3,
         "whistler": 2,
         "changeling": 2
-      }
+      },
+      "dress": "dergans"
     },
     {
       "id": "dergan_patrol",
@@ -1694,7 +1725,8 @@
         "dergan fury": 8,
         "dergan recruit": 10,
         "changeling": 4
-      }
+      },
+      "dress": "drill_ground"
     },
     {
       "id": "dergan_squad_1",
@@ -1708,7 +1740,8 @@
       "spawn": {
         "dergan recruit": 3,
         "dergan fury": 1
-      }
+      },
+      "dress": "war_squad"
     },
     {
       "id": "dergan_squad_2",
@@ -1722,7 +1755,8 @@
       "spawn": {
         "dergan recruit": 3,
         "dergan fury": 1
-      }
+      },
+      "dress": "war_squad"
     },
     {
       "id": "dergan_squad_3",
@@ -1736,7 +1770,8 @@
       "spawn": {
         "dergan recruit": 3,
         "dergan fury": 1
-      }
+      },
+      "dress": "war_squad"
     },
     {
       "id": "dergan_woods",
@@ -2289,7 +2324,14 @@
       "spawn": {
         "dergan drill sergeant": 1,
         "dergan fury": 2
-      }
+      },
+      "props": [
+        [
+          4276,
+          0,
+          0
+        ]
+      ]
     },
     {
       "id": "pond_squad_2",
@@ -2304,7 +2346,14 @@
       "spawn": {
         "dergan drill sergeant": 1,
         "dergan fury": 2
-      }
+      },
+      "props": [
+        [
+          4276,
+          0,
+          0
+        ]
+      ]
     },
     {
       "id": "pond_squad_3",
@@ -2319,7 +2368,14 @@
       "spawn": {
         "dergan drill sergeant": 1,
         "dergan fury": 2
-      }
+      },
+      "props": [
+        [
+          4276,
+          0,
+          0
+        ]
+      ]
     },
     {
       "id": "pond_squad_4",
@@ -2334,7 +2390,14 @@
       "spawn": {
         "dergan drill sergeant": 1,
         "dergan fury": 2
-      }
+      },
+      "props": [
+        [
+          4276,
+          0,
+          0
+        ]
+      ]
     },
     {
       "id": "pond_squad_5",
@@ -2349,7 +2412,14 @@
       "spawn": {
         "dergan drill sergeant": 1,
         "dergan fury": 2
-      }
+      },
+      "props": [
+        [
+          4276,
+          0,
+          0
+        ]
+      ]
     },
     {
       "id": "pond_squad_6",
@@ -2364,7 +2434,14 @@
       "spawn": {
         "dergan drill sergeant": 1,
         "dergan fury": 2
-      }
+      },
+      "props": [
+        [
+          4276,
+          0,
+          0
+        ]
+      ]
     },
     {
       "id": "pond_squad_7",
@@ -2379,7 +2456,14 @@
       "spawn": {
         "dergan drill sergeant": 1,
         "dergan fury": 2
-      }
+      },
+      "props": [
+        [
+          4276,
+          0,
+          0
+        ]
+      ]
     },
     {
       "id": "pond_squad_8",
@@ -2394,7 +2478,14 @@
       "spawn": {
         "dergan drill sergeant": 1,
         "dergan fury": 2
-      }
+      },
+      "props": [
+        [
+          4276,
+          0,
+          0
+        ]
+      ]
     },
     {
       "id": "pond_patrol_a",
@@ -2504,7 +2595,8 @@
       "spawn": {
         "dergan lieutenant": 2,
         "dergan sergeant": 3
-      }
+      },
+      "dress": "dergans"
     },
     {
       "id": "island_sergeants_mid",
@@ -2518,7 +2610,8 @@
       "spawn": {
         "dergan lieutenant": 3,
         "dergan sergeant": 5
-      }
+      },
+      "dress": "dergans"
     },
     {
       "id": "clear_island_roane",
@@ -2679,7 +2772,8 @@
         "spraggonoll": 4,
         "spraggon": 2
       },
-      "even": true
+      "even": true,
+      "dress": "pests"
     },
     {
       "id": "rat_boy_camp_west",
@@ -2697,7 +2791,8 @@
         "rat boy bully": 4,
         "rat boy": 3
       },
-      "even": true
+      "even": true,
+      "dress": "pests"
     },
     {
       "id": "pest_battle",
@@ -2778,6 +2873,97 @@
       "r": 1800,
       "names": [
         "water beetle collector"
+      ]
+    },
+    {
+      "id": "fairy_fort",
+      "kind": "scene",
+      "note": "The Changeling: the blackthorn folk's fort, south of Mag Mell - a ring of stones and blackthorn",
+      "at": [
+        27000,
+        29700
+      ],
+      "r": 760,
+      "dress": "fairy_fort"
+    },
+    {
+      "id": "skinners_camp",
+      "kind": "scene",
+      "note": "The Roane Wife: the Dergan skin-hunters' camp, on the rise east of the wolf wood",
+      "at": [
+        54080,
+        36200
+      ],
+      "r": 420,
+      "dress": "skinners"
+    },
+    {
+      "id": "clear_north_shore_roane",
+      "kind": "clear",
+      "note": "The Roane Wife (owner 2026-12-04): the north shore below the skinners' camp is where the skinned roane lie - its roane maiden camp moves to the drill ground's pond",
+      "at": [
+        48200,
+        34400
+      ],
+      "r": 1300,
+      "names": [
+        "roane maiden"
+      ]
+    },
+    {
+      "id": "pond_roane",
+      "kind": "camp",
+      "note": "The Roane Wife (owner 2026-12-04): roane maidens in the drill ground's pond, ringed by Dergan squads - their skins held by the Dergans (Ronnat: 'Ruadhan's men hold their skins')",
+      "at": [
+        61427,
+        53743
+      ],
+      "r": 800,
+      "spacing": 300,
+      "respawn": 300,
+      "spawn": {
+        "roane maiden": 6,
+        "roane companion": 2
+      }
+    },
+    {
+      "id": "granary_mag_mell",
+      "kind": "scene",
+      "note": "Short Measures: Mag Mell's granary floor - barley sacks, a cart",
+      "at": [
+        28880,
+        9040
+      ],
+      "r": 260,
+      "dress": "granary"
+    },
+    {
+      "id": "grey_wood_torches",
+      "kind": "scene",
+      "note": "Lights in the Grey Wood: the ring of burned-down torches at the wood's edge",
+      "at": [
+        55760,
+        11680
+      ],
+      "r": 300,
+      "dress": "torch_ring"
+    },
+    {
+      "id": "rowdies_lookout",
+      "kind": "scene",
+      "note": "A Friend for the Road: the rowdies' camp south of Mag Mell, by its standing stone",
+      "at": [
+        22400,
+        15200
+      ],
+      "r": 420,
+      "dress": "bandits",
+      "props": [
+        [
+          1470,
+          160,
+          -120
+        ]
       ]
     }
   ]

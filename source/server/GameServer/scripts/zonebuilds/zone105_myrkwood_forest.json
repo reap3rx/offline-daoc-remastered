@@ -733,7 +733,63 @@
    "spawn": {
     "Wyrm-Deacon Bersi": 1,
     "svartalf watcher": 3
-   }
+   },
+   "dress": "order_camp"
+  },
+  {
+   "id": "ottar_felling",
+   "kind": "scene",
+   "note": "The Willow's Voice: Ottar's felling site at the willow's stump",
+   "at": [
+    27920,
+    26320
+   ],
+   "r": 200,
+   "dress": "woodcutter"
+  },
+  {
+   "id": "mora_ring",
+   "kind": "scene",
+   "note": "Hoofbeats in the Night: the moras' dancing ring by the old shrine",
+   "at": [
+    33800,
+    54080
+   ],
+   "r": 240,
+   "dress": "stone_ring"
+  },
+  {
+   "id": "warm_barrow",
+   "kind": "scene",
+   "note": "Warm Barrows: an opened barrow mound among the troll barrows",
+   "at": [
+    47600,
+    42720
+   ],
+   "r": 160,
+   "dress": "cairn"
+  },
+  {
+   "id": "volva_hearth",
+   "kind": "scene",
+   "note": "The Willow Road: Groa's hearth outside her hut",
+   "at": [
+    25600,
+    21200
+   ],
+   "r": 160,
+   "dress": "hermit"
+  },
+  {
+   "id": "unsworn_fire",
+   "kind": "scene",
+   "note": "The Unsworn (Midgard companion story): the Unsworn's meeting fire",
+   "at": [
+    26480,
+    5680
+   ],
+   "r": 200,
+   "dress": "lookouts"
   }
  ]
 }

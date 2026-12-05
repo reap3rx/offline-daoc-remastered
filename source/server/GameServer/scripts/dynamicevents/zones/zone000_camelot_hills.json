@@ -89,14 +89,15 @@
      "boss": {
       "template": 12310,
       "name": "Ranulf Blackhand",
-      "level": 11,
+      "level": 10,
       "size": 70,
       "pos": [
        850,
        1010,
        62.0
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8,
+      "model": 78
      },
      "adds": {
       "every_s": 60,
@@ -177,7 +178,8 @@
        830,
        53.1
       ],
-      "health_mult": 2
+      "health_mult": 2,
+      "model": 61
      },
      "success": "The bandits are gone from the road. The watch will want their toll gate down.",
      "fail": "",
@@ -210,7 +212,9 @@
        830,
        53.1
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 33,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
      },
      "waves": {
       "every_s": 30,
@@ -362,7 +366,19 @@
          10
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12368,
+        "level": [
+         9,
+         9
+        ],
+        "name": "small skeleton"
+       },
+       "say": "Small skeletons come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Brother Aelred. \"They came from over there - let's finish this.\"",
      "fail": "Brother Aelred falls. The attackers are left to do as they please - for now.",
@@ -439,14 +455,14 @@
      "boss": {
       "template": 12128,
       "name": "The Barrow-Wight",
-      "level": 13,
+      "level": 12,
       "size": 71,
       "pos": [
        1100,
        1150,
        57.8
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -562,8 +578,8 @@
       ],
       "health_mult": 10,
       "template": 60167630,
-      "model": 28,
-      "equipment": "eab1762c-33e7-4620-9e02-985d820d0369"
+      "model": 36,
+      "equipment": "GuardsmanExeter"
      },
      "waves": {
       "every_s": 30,
@@ -827,14 +843,14 @@
      "boss": {
       "template": 12337,
       "name": "The Hive Champion",
-      "level": 10,
+      "level": 9,
       "size": 45,
       "pos": [
        1110,
        560,
        60.9
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -848,7 +864,20 @@
          5
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 12082,
+        "name": "dragon ant worker",
+        "level": [
+         5,
+         5
+        ]
+       },
+       "say": "The nest boils over - workers pour out to defend their champion!"
+      }
      },
      "success": "The Hive Champion falls. Cotswold will hear of this in the taverns tonight.",
      "fail": "The Hive Champion slips away - for now.",
@@ -950,8 +979,8 @@
       ],
       "health_mult": 10,
       "template": 60167630,
-      "model": 28,
-      "equipment": "38762ab0-5f99-47cd-85b0-0bfaa37d71f9"
+      "model": 37,
+      "equipment": "GuardsmanExeter"
      },
      "waves": {
       "every_s": 30,
@@ -1172,14 +1201,14 @@
      "boss": {
       "template": 12226,
       "name": "Old Knotbark",
-      "level": 5,
+      "level": 4,
       "size": 67,
       "pos": [
        648,
        701,
        55.0
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -1287,8 +1316,8 @@
       ],
       "health_mult": 10,
       "template": 60167630,
-      "model": 28,
-      "equipment": "38762ab0-5f99-47cd-85b0-0bfaa37d71f9"
+      "model": 37,
+      "equipment": "GuardsmanExeter"
      },
      "waves": {
       "every_s": 30,
@@ -1432,9 +1461,23 @@
          11,
          13
         ],
-        "guild": "the Crimson"
+        "guild": "the Crimson",
+        "model": 479,
+        "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12620,
+        "level": [
+         11,
+         12
+        ],
+        "name": "dead apprentice"
+       },
+       "say": "Dead apprentices come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"It's broken! Now - the tomb. Whoever leads the rite is still chanting.\"",
      "success": "The rite stone cracks. In the tomb mouth the chanting falters, then starts again, louder.",
@@ -1470,7 +1513,9 @@
         11,
         13
        ],
-       "guild": "the Crimson"
+       "guild": "the Crimson",
+       "model": 479,
+       "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
       },
       {
        "template": 12284,
@@ -1479,7 +1524,9 @@
         11,
         13
        ],
-       "guild": "the Crimson"
+       "guild": "the Crimson",
+       "model": 479,
+       "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
       },
       {
        "template": 12075,
@@ -1524,8 +1571,9 @@
        995,
        76.1
       ],
-      "health_mult": 3,
-      "guild": "Hierophant of the Crimson"
+      "health_mult": 1.8,
+      "guild": "Hierophant of the Crimson",
+      "model": 48
      },
      "adds": {
       "every_s": 40,
@@ -1538,7 +1586,9 @@
          11,
          13
         ],
-        "guild": "the Crimson"
+        "guild": "the Crimson",
+        "model": 479,
+        "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
        },
        {
         "template": 12620,
@@ -1589,7 +1639,9 @@
         11,
         13
        ],
-       "guild": "the Crimson"
+       "guild": "the Crimson",
+       "model": 479,
+       "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
       },
       {
        "template": 12620,
@@ -1728,7 +1780,7 @@
        520,
        53.8
       ],
-      "health_mult": 3
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 45,
@@ -1861,8 +1913,8 @@
      "duration_s": 180,
      "protect": {
       "template": 60167630,
-      "model": 28,
-      "equipment": "38762ab0-5f99-47cd-85b0-0bfaa37d71f9",
+      "model": 259,
+      "equipment": "AlbCamelotGuard",
       "guild": "the Pendragon's Watch",
       "name": "Sergeant Ffion",
       "level": 14,
@@ -1918,7 +1970,19 @@
          13
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12370,
+        "level": [
+         11,
+         13
+        ],
+        "name": "lesser manes"
+       },
+       "say": "Lesser manes come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Sir Barwick will want to hear of this. Barwick, mind. Not Berwick.\"",
      "success": "The masons are done - and the thing that was pushing hardest comes through before the door closes.",
@@ -1954,7 +2018,7 @@
        1300,
        70.0
       ],
-      "health_mult": 3
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 40,

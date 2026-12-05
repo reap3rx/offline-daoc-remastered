@@ -512,6 +512,94 @@
     "Hits": 46
    },
    "lore": "Huscarl's leather, the King's hammer on the buckle."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Winter-Wolf Pelt Cloak",
+   "base": [
+    41,
+    26
+   ],
+   "level": 44,
+   "bonuses": {
+    "Con": 15,
+    "Hits": 44,
+    "Body": 6,
+    "Crush": 6,
+    "Slash": 6
+   },
+   "lore": "White fur, thick enough to sleep in the snow."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Trapper's Snare-Ring",
+   "base": [
+    41,
+    35
+   ],
+   "level": 44,
+   "bonuses": {
+    "Dex": 15,
+    "Qui": 15,
+    "Str": 7,
+    "Hits": 37
+   },
+   "lore": "A loop of snare-wire, twisted into a ring."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Interceptor's Ice-Fang",
+   "base": [
+    41,
+    29
+   ],
+   "level": 48,
+   "bonuses": {
+    "Str": 16,
+    "Con": 16,
+    "Dex": 8,
+    "Hits": 41
+   },
+   "lore": "An icestrider's fang. It never melts."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Fell-Walker's Bracer",
+   "base": [
+    41,
+    33
+   ],
+   "level": 48,
+   "bonuses": {
+    "Qui": 16,
+    "Con": 8,
+    "Dex": 8,
+    "Hits": 29,
+    "Power": 5
+   },
+   "lore": "Fur-lined, a huscarl's, for the high fells."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Frost-Rune Stone",
+   "base": [
+    41,
+    24
+   ],
+   "level": 48,
+   "bonuses": {
+    "Pie": 16,
+    "Int": 8,
+    "Dex": 8,
+    "Power": 7,
+    "Hits": 29
+   },
+   "lore": "A stone carved with a frost-rune. It's always cold."
   }
  ]
 }

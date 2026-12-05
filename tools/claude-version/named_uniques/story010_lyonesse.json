@@ -846,6 +846,164 @@
     "Hits": 30
    },
    "lore": "A holed stone. Look through it and you see true."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Drowned Market Token",
+   "base": [
+    41,
+    24
+   ],
+   "level": 30,
+   "bonuses": {
+    "Qui": 10,
+    "Con": 5,
+    "Dex": 5,
+    "Hits": 18,
+    "Power": 3
+   },
+   "lore": "A brass market token, green with sea-rot. It still says 'one loaf'."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Townsman's Salt-Stained Belt",
+   "base": [
+    41,
+    32
+   ],
+   "level": 30,
+   "bonuses": {
+    "Con": 10,
+    "Hits": 30,
+    "Body": 4,
+    "Crush": 4,
+    "Slash": 4
+   },
+   "lore": "Good leather once. The salt has made it hard as wood."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Redcap's Iron Cap-Pin",
+   "base": [
+    41,
+    35
+   ],
+   "level": 33,
+   "bonuses": {
+    "Str": 11,
+    "Con": 11,
+    "Dex": 6,
+    "Hits": 28
+   },
+   "lore": "A dunter's iron pin, bent into a ring. Still sharp."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Fort-Stone Amulet",
+   "base": [
+    41,
+    29
+   ],
+   "level": 33,
+   "bonuses": {
+    "Pie": 11,
+    "Con": 6,
+    "Power": 5,
+    "Hits": 20
+   },
+   "lore": "A chip of Roman stone on a cord. Someone carved a cross in it."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Black-Dog Collar",
+   "base": [
+    41,
+    29
+   ],
+   "level": 36,
+   "bonuses": {
+    "Dex": 12,
+    "Qui": 12,
+    "Str": 6,
+    "Hits": 31
+   },
+   "lore": "A freybug's collar of black iron links. It hums when dogs are near."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Sea-Watch Bracer",
+   "base": [
+    41,
+    33
+   ],
+   "level": 36,
+   "bonuses": {
+    "Qui": 12,
+    "Con": 6,
+    "Dex": 6,
+    "Hits": 22,
+    "Power": 4
+   },
+   "lore": "Salt-white leather, a sea-watcher's."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Lizard-Scale Mantle",
+   "base": [
+    41,
+    26
+   ],
+   "level": 38,
+   "bonuses": {
+    "Con": 13,
+    "Hits": 38,
+    "Body": 5,
+    "Crush": 5,
+    "Slash": 5
+   },
+   "lore": "Green-gold scales, overlapping like a fish's."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Ysella's Spare Bowstring",
+   "base": [
+    41,
+    33
+   ],
+   "level": 38,
+   "bonuses": {
+    "Dex": 13,
+    "Qui": 13,
+    "Str": 6,
+    "Hits": 32
+   },
+   "lore": "Wound round the wrist, as watchers carry them."
+  },
+  {
+   "story_reward": true,
+   "scaled": true,
+   "name": "Lookout's Lantern-Glass",
+   "base": [
+    41,
+    24
+   ],
+   "level": 38,
+   "bonuses": {
+    "Int": 13,
+    "Pie": 6,
+    "Dex": 6,
+    "Power": 5,
+    "Hits": 23
+   },
+   "lore": "A lens from a signal lantern. Look through it and the mist thins."
   }
  ]
 }

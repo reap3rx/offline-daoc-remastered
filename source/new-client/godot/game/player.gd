@@ -2077,7 +2077,24 @@ func _animate(ahead: float, strafe: float, speed: float, delta: float) -> void:
 
 func _register_torch() -> void:
 	if zone:
-		zone.add_dynamic_light(torch, TORCH_ENERGY)
+		zone.add_dynamic_light(torch, float(torch.get_meta("base_energy", TORCH_ENERGY * torch_brightness())))
+
+
+## How bright your torch (or the remastered belt lantern) burns, 0.2 - 1.0 of what it was (owner 2026-12-04: "Make a
+## torch brightness setting. Current brightness would be max brightness, allow for it go lower"): Options > Video,
+## settings.cfg [display] torch_brightness.
+static var _torch_k := -1.0
+
+
+static func torch_brightness() -> float:
+	if _torch_k < 0.0:
+		_torch_k = clampf(float(UiArt.load_settings().get_value("display", "torch_brightness", 1.0)), 0.2, 1.0)
+	return _torch_k
+
+
+func set_torch_brightness(k: float) -> void:
+	_torch_k = clampf(k, 0.2, 1.0)
+	set_lantern(lantern)                                  # (its energy again, and the zone's night scaling of it)
 
 
 ## REMASTERED LIGHTING (SkySystem._set_extras, owner 2026-10-28: "a softer, yellow light, maybe originating at the
@@ -2112,7 +2129,7 @@ func set_lantern(on: bool) -> void:
 		torch.light_cull_mask = 0xFFFFF & ~BELT_LAYER         # (not the lantern itself: the light is inside it)
 		torch.light_volumetric_fog_energy = 0.04         # (no ball of glowing haze round you)
 		torch.light_size = 0.3                           # a lamp's flame, not a point: soft shadow edges
-		torch.set_meta("base_energy", SkySystem._t("lantern", LANTERN_ENERGY))
+		torch.set_meta("base_energy", SkySystem._t("lantern", LANTERN_ENERGY) * torch_brightness())
 		torch.set_meta("flicker", 0.06)
 		torch.set_meta("flicker_seed", 3.0)
 		torch.position = LANTERN_AT.rotated(Vector3.UP, char_yaw + PI)
@@ -2123,7 +2140,7 @@ func set_lantern(on: bool) -> void:
 		torch.shadow_enabled = false
 		torch.light_volumetric_fog_energy = 0.25
 		torch.light_size = 0.0
-		torch.set_meta("base_energy", TORCH_ENERGY)
+		torch.set_meta("base_energy", TORCH_ENERGY * torch_brightness())
 		if torch.has_meta("flicker"):
 			torch.remove_meta("flicker")
 		torch.position = Vector3(0.0, TORCH_HEIGHT, 0.0)

@@ -1068,6 +1068,7 @@ namespace DOL.GS
                 !(owner.IsObjectInFront(ad.Target, 120) && owner.TargetInView))
             {
                 ad.AttackResult = eAttackResult.TargetNotVisible;
+                MeleeRefusalLog.Note(owner, ad.Target, attackRange, "NotVisible");
                 SendAttackingCombatMessages(action, ad);
                 return ad;
             }
@@ -1083,9 +1084,11 @@ namespace DOL.GS
             // Melee range check (ranged is already done at this point).
             if (ad.AttackType is not AttackData.eAttackType.Ranged)
             {
-                if (!owner.IsWithinRadius(ad.Target, attackRange))
+                // (within reach on the flat with a little height between them counts: GroundSnap.InReach)
+                if (!GroundSnap.InReach(owner, ad.Target, attackRange))
                 {
                     ad.AttackResult = eAttackResult.OutOfRange;
+                    MeleeRefusalLog.Note(owner, ad.Target, attackRange, "OutOfRange");
                     SendAttackingCombatMessages(action, ad);
                     return ad;
                 }

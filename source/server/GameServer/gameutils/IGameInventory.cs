@@ -87,6 +87,9 @@ namespace DOL.GS
         AccountVault_First  = 2500, // See `AccountVaultKeeper.LastDbSlot`.
         AccountVault_Last   = 2699, // Unused. Just here so that people don't add anything in between. See `AccountVaultKeeper.LastDbSlot`.
 
+        FirstBackpackExtra  = 3000, // The backpack places bought from the Valor Quartermaster (Backpack.cs): after LastBackpack in every backpack search.
+        LastBackpackExtra   = 3059, // (60 of them: 100 places in all)
+
         //FirstFixLoot      = 256, //You can define drops that will ALWAYS occur (eg quest drops etc.)
         //LastFixLoot       = 356, //100 drops should be enough ... if not, just raise this var, we have thousands free
         //LootPagesStart    = 500, //Let's say each loot page is 100 slots in size, lots of space for random drops

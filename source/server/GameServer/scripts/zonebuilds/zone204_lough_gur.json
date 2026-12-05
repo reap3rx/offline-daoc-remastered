@@ -27,13 +27,13 @@
   "Tiomoid": "orange",
   "Trefor": "orange",
   "Sarsoureh": "orange",
-  "Lhia": "red",
+  "Lhia": "orange",
   "Ailbe": "orange",
   "Smirky": "yellow",
   "Smidget": "yellow",
   "Curmie": "yellow",
   "Brannigan": "yellow",
-  "unseelie envoy": "red",
+  "unseelie envoy": "orange",
   "little unicorn": "grey",
   "scanradh": "yellow"
  },
@@ -246,7 +246,7 @@
   },
   "lhiannan-sidhe": {
    "from": "lhiannan-sidhe",
-   "tier": "red",
+   "tier": "orange",
    "faction": "touched",
    "aggro": [
     85,
@@ -288,7 +288,7 @@
   },
   "militant melancholic fairy": {
    "from": "militant melancholic fairy",
-   "tier": "red",
+   "tier": "orange",
    "faction": "fairies",
    "aggro": [
     90,
@@ -298,7 +298,7 @@
   },
   "far liath": {
    "from": "far liath",
-   "tier": "red",
+   "tier": "orange",
    "aggro": [
     80,
     500
@@ -389,7 +389,8 @@
     90,
     550
    ],
-   "roam": 250
+   "roam": 250,
+   "model": 2495
   },
   "black wraith": {
    "from": "black wraith",
@@ -424,7 +425,7 @@
   "glimmer wisp": {
    "from": "glimmer ward",
    "name": "glimmer wisp",
-   "tier": "red",
+   "tier": "orange",
    "faction": "glimmer",
    "aggro": [
     95,
@@ -847,7 +848,8 @@
    "spawn": {
     "luch hunter": 2,
     "greater luch": 4
-   }
+   },
+   "dress": "pests"
   },
   {
    "id": "cluricaun_camp",
@@ -861,7 +863,8 @@
    "spawn": {
     "cluricaun brawler": 1,
     "cluricaun": 4
-   }
+   },
+   "dress": "thorn_court"
   },
   {
    "id": "north_road_post",
@@ -875,7 +878,8 @@
    "spawn": {
     "gurite footpad": 4,
     "gurite waylayer": 1
-   }
+   },
+   "dress": "bandits"
   },
   {
    "id": "dara_mill_burrow",
@@ -889,7 +893,8 @@
    "spawn": {
     "luch hunter": 1,
     "greater luch": 3
-   }
+   },
+   "dress": "pests"
   },
   {
    "id": "north_shore",
@@ -990,7 +995,8 @@
    "respawn": 300,
    "spawn": {
     "amadan touched": 3
-   }
+   },
+   "dress": "hermit"
   },
   {
    "id": "earls_shore",
@@ -1018,9 +1024,9 @@
    "r": 480,
    "respawn": 420,
    "spawn": {
-    "dullahan": 3,
-    "black wraith": 1
-   }
+    "dullahan": 4
+   },
+   "dress": "cairn"
   },
   {
    "id": "south_shore",
@@ -1113,7 +1119,8 @@
     "gurite seeker": 1,
     "gurite raider": 3,
     "gurite lookout": 2
-   }
+   },
+   "dress": "bandits"
   },
   {
    "id": "gurite_watch",
@@ -1133,7 +1140,7 @@
    "id": "south_road_post",
    "kind": "camp",
    "at": [
-    17600,
+    17920,
     37600
    ],
    "r": 400,
@@ -1141,7 +1148,8 @@
    "spawn": {
     "gurite waylayer": 3,
     "gurite lookout": 1
-   }
+   },
+   "dress": "wreckage"
   },
   {
    "id": "gurite_road",
@@ -1314,7 +1322,8 @@
     "gurite templar": 1,
     "gurite assailer": 3,
     "gurite ambusher": 1
-   }
+   },
+   "dress": "bandits"
   },
   {
    "id": "chipstone_ring",
@@ -1342,7 +1351,8 @@
     "azure banisher": 1,
     "azure crusader": 4,
     "azure cleanser": 3
-   }
+   },
+   "dress": "order_camp"
   },
   {
    "id": "azure_road",
@@ -1417,7 +1427,8 @@
     "ursine warrior": 3,
     "ursine sorcerer": 1,
     "ursine thrall": 2
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "ursine_lodge",
@@ -1447,7 +1458,8 @@
     "ursine sorcerer": 1,
     "ursine dweller": 3,
     "ursine thrall": 2
-   }
+   },
+   "dress": "trappers"
   },
   {
    "id": "ursine_cave",
@@ -1604,6 +1616,17 @@
     "ursine dweller",
     "ursine warrior"
    ]
+  },
+  {
+   "id": "hollow_court_cage",
+   "kind": "scene",
+   "note": "The Empty Cage (companion story): the Hollow Court's prison in the hills",
+   "at": [
+    24960,
+    58520
+   ],
+   "r": 300,
+   "dress": "thorn_court"
   }
  ]
 }

@@ -100,6 +100,9 @@ namespace DOL.GS
 		#region First call function and callback
 		public virtual void CraftItem(GamePlayer player, Recipe recipe)
 		{
+			if (Commissions.CraftingClosed(player))      // (owner 2026-12-03: crafters take commissions; players don't craft)
+				return;
+
 			if (!CanPlayerStartToCraftItem(player, recipe))
 			{
 				return;

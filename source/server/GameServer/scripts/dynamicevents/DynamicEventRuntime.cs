@@ -20,6 +20,7 @@ namespace DOL.GS.DynamicEvents
         public double HealthMult = 1;
         public double ConHealth = 1;                 // a boss's health within its con, by head count (EventCons)
         public bool ConLocked;                       // its con settled as its fight started
+        public bool Swarmling;                       // one of a swarm wave: many, weak (StageRuntime.SpawnSwarm)
 
         public bool IsEnemy => Role is EventRole.Hostile or EventRole.Boss;
         public override int MaxHealth => (int) Math.Max(1, base.MaxHealth * HealthMult);
@@ -120,13 +121,31 @@ namespace DOL.GS.DynamicEvents
             {
                 if (Body.IsWithinRadius(Goal, 500))
                 {
-                    AddToAggroList(Goal, 100);
+                    AddToAggroList(Goal, GoalAggro);
                     FSM.SetCurrentState(eFSMStateType.AGGRO);
                 }
                 else if (!Body.IsMoving)
                     Body.PathTo(new Vector3(Goal.X, Goal.Y, Goal.Z), Body.MaxSpeed);
             }
             base.Think();
+        }
+
+        /// <summary>The aggro a monster starts with on the one it was sent after: a light mark, so whoever hits it next is
+        /// the bigger threat (owner 2026-12-03: "the mobs stay locked in on the NPC you're supposed to defend and you can't
+        /// pull aggro off of them").</summary>
+        public const int GoalAggro = 1;
+
+        /// <summary>A defender's blow on a monster that is on the one they protect takes it off them, there and then: the
+        /// blow counts as at least the one they protect's threat and a little more (owner 2026-12-03: "I will hit a mob
+        /// many times and they will never turn their attention to me").</summary>
+        public override void OnAttackedByEnemy(AttackData ad)
+        {
+            base.OnAttackedByEnemy(ad);
+            if (Goal == null || ad?.Attacker is not GameLiving a || a == Goal || !a.IsAlive || !Body.IsAlive || !ad.GeneratesAggro)
+                return;
+            long onGoal = GetBaseAggroAmount(Goal), onThem = GetBaseAggroAmount(a);
+            if (onThem <= onGoal)
+                AddToAggroList(a, onGoal - onThem + 25);
         }
     }
 
@@ -146,6 +165,18 @@ namespace DOL.GS.DynamicEvents
                 return;
             }
             Body.SpawnPoint = new Point3D(Body.X, Body.Y, Body.Z);
+            if (me.Role == EventRole.Protect)
+            {
+                // the one a defend stage protects doesn't join the fight (owner 2026-12-03: her blows held every monster
+                // on her): she gets on with what she came to do, and her defenders hold them off her
+                if (HasAggro)
+                {
+                    ClearAggroList();
+                    Body.StopAttack();
+                }
+                base.Think();
+                return;
+            }
             if (!HasAggro && me.Chain != null)
             {
                 // the chain's monsters near them, or near the one they follow (a guard runs to the giver's aid)
@@ -179,6 +210,14 @@ namespace DOL.GS.DynamicEvents
         /// <summary>(owner 2026-11-23, Bugs & Fixes: "Event NPCs should help you if you end up in a fight with non
         /// event-related NPCs if they're close by") - a monster fighting one of the people near them (a player or a bot
         /// in combat with it targeted): they go to help.</summary>
+        /// <summary>The one a defend stage protects takes the blows and doesn't answer them (see Think).</summary>
+        public override void OnAttackedByEnemy(AttackData ad)
+        {
+            if (Body is EventNpc { Role: EventRole.Protect })
+                return;
+            base.OnAttackedByEnemy(ad);
+        }
+
         static GameLiving HelpFoe(EventNpc me)
         {
             static bool Foe(GameObject o, EventNpc me) => o is GameNPC t && t.IsAlive && t.Realm == eRealm.None && t is not GameBot &&
@@ -234,6 +273,12 @@ namespace DOL.GS.DynamicEvents
         bool _running;
         public readonly List<(GameObject obj, long until)> Lingering = new();   // gone after a while (a thank-you, a banner)
         public readonly List<GameNPC> Displaced = new();   // the realm's NPCs an occupation drove off (back when it's won)
+        public readonly List<GameNPC> Held = new();        // the place's own monsters, off the event's ground while it runs
+        /// <summary>Who has a share of the reward chest (owner 2026-12-03: "when an event completes successfully, a chest
+        /// spawns, so the player can loot it for the reward"): their best medal and the event items they won, gathered stage
+        /// by stage and set out in a chest where the last stage was won (TreasureChests.PlaceReward).</summary>
+        public readonly Dictionary<GameLiving, TreasureChests.Share> Shares = new();
+        public Vector3? SpoilsAt;
         public EventTokenMerchant Merchant;
         public string ResumeStage;                   // an occupation that was running when the server stopped
         public long DormantSince;
@@ -412,6 +457,8 @@ namespace DOL.GS.DynamicEvents
             if (!_running)
             {
                 _running = true;
+                Shares.Clear();
+                SpoilsAt = null;
                 if (Def.Giver != null)
                     SetOut();
             }
@@ -432,11 +479,16 @@ namespace DOL.GS.DynamicEvents
             Stage = null;
             PendingId = null;
             RestoreDisplaced();
+            RestoreHeld();
             if (!Private)
                 DynamicEventManager.SaveState();
             Dormant = false;
             _running = false;
             OnEnded?.Invoke(outcome);
+            if (outcome == "success" && Shares.Count > 0 && SpoilsAt is Vector3 spoils)
+                TreasureChests.PlaceReward(Zone, spoils, Def.Title, Shares);
+            Shares.Clear();
+            SpoilsAt = null;
             LastOutcome = outcome;
             LastOutcomeUntil = now + 30_000;
             NextStart = now + (long) (1000L * Util.Random(Def.IntervalS[0], Def.IntervalS[Math.Min(1, Def.IntervalS.Length - 1)]) * Math.Clamp(IntervalMult, 0.2, 1.0) * WorldDifficulty.EventSooner);
@@ -623,6 +675,44 @@ namespace DOL.GS.DynamicEvents
             }
         }
 
+        /// <summary>The place's own monsters off the event's ground while it runs (owner 2026-12-03: the Dergan Island
+        /// assault's last stage "There were so many that came along with the island's usual spawns" - a camp of eight
+        /// stood inside the circle being held, two more beside it and one wave came out of the middle of a third, all
+        /// respawning every ten minutes; "make sure that each event ... pass the 'challenging but fair' for their event
+        /// type and level, where we consider things like if the event happens in a place where non-event mobs spawn").
+        /// Monsters of the world - not the event's, nobody's pet, not already fighting - within the stage's ground go,
+        /// and come back where they were when the chain ends; one that respawns there meanwhile goes too.</summary>
+        public void HoldResidents(IEnumerable<(Vector3 at, double units)> areas)
+        {
+            if (Def.KeepResidents || Private || Region == null)
+                return;                                      // (a story quest's encounter: its camp is its scene)
+            foreach (var (at, units) in areas)
+                foreach (GameNPC n in Region.GetNPCsInRadius(new Point3D((int) at.X, (int) at.Y, (int) at.Z), (ushort) Math.Min(65000, units)).ToList())
+                {
+                    if (!Holdable(n))
+                        continue;
+                    n.RemoveFromWorld();
+                    if (!Held.Contains(n))
+                        Held.Add(n);
+                }
+        }
+
+        static bool Holdable(GameNPC n) =>
+            n != null && n is not EventNpc && n is not GameBot && n is not GameMovingObject && n.Realm == eRealm.None &&
+            n.IsAlive && !n.InCombat && n.ObjectState == GameObject.eObjectState.Active && n.Brain is not IControlledBrain &&
+            (n.Flags & GameNPC.eFlags.PEACE) == 0 && n.HouseNumber == 0;
+
+        public void RestoreHeld()
+        {
+            foreach (GameNPC n in Held)
+                if (n.ObjectState != GameObject.eObjectState.Active)
+                {
+                    n.Health = n.MaxHealth;
+                    n.AddToWorld();
+                }
+            Held.Clear();
+        }
+
         public void RestoreDisplaced()
         {
             foreach (GameNPC n in Displaced)
@@ -736,7 +826,13 @@ namespace DOL.GS.DynamicEvents
                 }
             // an upper floor the navmesh doesn't have (Mag Mell's town hall): the place's own height, not the ground under it
             // (owner 2026-11-30, Bugs & Fixes: the hall's floor is only 2.3 m over the ground - a metre is enough to tell)
-            return p.Length > 2 && s.Z < v.Z - 40 ? v : s;
+            if (p.Length > 2 && s.Z < v.Z - 40)
+                return v;
+            // a roof over the place (owner 2026-12-03: the curmudgeons stood in the air over their camp): the file's height
+            // is the ground's, so the walkable floor at that height, not the roof the navmesh found nearer
+            if (p.Length > 2 && s.Z > v.Z + PerchDrop && Lowest(v.X, v.Y, s.Z) is Vector3 low && Math.Abs(low.Z - v.Z) <= PerchDrop)
+                return low;
+            return s;
         }
 
         public Vector3 Snap(Vector3 v)
@@ -754,11 +850,85 @@ namespace DOL.GS.DynamicEvents
         /// <summary>A spot on the ground within r units of c.</summary>
         public Vector3 Around(Vector3 c, double r)
         {
-            double a = Util.RandomDouble() * Math.PI * 2, d = Math.Sqrt(Util.RandomDouble()) * r;
-            var p = new Vector3(c.X + (float) (Math.Cos(a) * d), c.Y + (float) (Math.Sin(a) * d), c.Z);
-            Vector3 s = Snap(p);
-            // around a spot on a floor the navmesh doesn't have (Mag Mell's town hall): on that floor too
-            return s.Z < c.Z - 40 && s.Z > c.Z - 400 ? p : s;
+            var nav = PathfindingProvider.Instance;
+            bool mesh = nav != null && nav.IsAvailable && nav.HasNavmesh(Zone);
+            return AroundOn(c, r, Snap, Util.RandomDouble, mesh, Perched);
+        }
+
+        /// <summary>How far under a spot walkable ground may lie, in its own place or a step beside it, before the spot is
+        /// a perch - a roof, a wall top, a rock - rather than the ground (2 m: the navmesh at the Bri Leith edge camp put
+        /// the curmudgeons on the lean-to's and the barracks' roofs, 2.1 to 5.6 m over the ground; nowhere on the open
+        /// ground round it did a step of 3 m fall more than 1.9 m).</summary>
+        public const float PerchDrop = 80f;
+        public const float PerchStep = 120f;
+
+        /// <summary>Whether a spot found on the navmesh is a perch (owner 2026-12-03: event monsters "floating" - the
+        /// Dergan War Bands' curmudgeons were put on the roofs of their own camp, nearer the centre's height than the
+        /// ground under them, and the roofs aren't drawn): walkable ground more than PerchDrop under it, in its own
+        /// column or a step to any side.</summary>
+        public static bool IsPerched(float z, float? own, IEnumerable<float?> beside)
+        {
+            if (own is float o && o < z - PerchDrop)
+                return true;
+            foreach (float? b in beside)
+                if (b is float f && f < z - PerchDrop)
+                    return true;
+            return false;
+        }
+
+        public bool Perched(Vector3 s)
+        {
+            var nav = PathfindingProvider.Instance;
+            if (nav == null || !nav.IsAvailable || !nav.HasNavmesh(Zone))
+                return false;
+            float? own = Lowest(s.X, s.Y, s.Z)?.Z;
+            var beside = new float?[4];
+            for (int k = 0; k < 4; k++)
+            {
+                double a = k * Math.PI / 2;
+                beside[k] = Lowest(s.X + (float) (Math.Cos(a) * PerchStep), s.Y + (float) (Math.Sin(a) * PerchStep), s.Z)?.Z;
+            }
+            return IsPerched(s.Z, own, beside);
+        }
+
+        /// <summary>The lowest walkable surface in a narrow column from 20 m under top up to just over it.</summary>
+        Vector3? Lowest(float x, float y, float top)
+        {
+            var nav = PathfindingProvider.Instance;
+            if (nav == null || !nav.IsAvailable || !nav.HasNavmesh(Zone))
+                return null;
+            return nav.GetClosestPointInBounds(Zone, new Vector3(x, y, top - 800), new Vector3(-16, -16, 0), new Vector3(16, 16, 840),
+                nav.DefaultFilters);
+        }
+
+        /// <summary>A spot on the ground within r units of c (owner 2026-12-03: the Dergan Island landing's siabra
+        /// marksmen "still spawned in the air and not coming down"; and the curmudgeons on their camp's roofs - a spot
+        /// the navmesh finds on a perch is tried again). A spot round a centre on a floor the navmesh hasn't
+        /// got (Mag Mell's town hall) stays on that floor - but only when the centre itself is on such a floor: round a
+        /// centre on the ground, lower ground is just lower ground (a beach sloping down to the lake), and a spot over
+        /// open water or off a cliff, with no ground under it at all, is tried again rather than left hanging in the air.</summary>
+        public static Vector3 AroundOn(Vector3 c, double r, Func<Vector3, Vector3> snap, Func<double> random, bool mesh,
+            Func<Vector3, bool> perched = null)
+        {
+            Vector3 Pick()
+            {
+                double a = random() * Math.PI * 2, d = Math.Sqrt(random()) * r;
+                return new Vector3(c.X + (float) (Math.Cos(a) * d), c.Y + (float) (Math.Sin(a) * d), c.Z);
+            }
+            if (!mesh)
+                return Pick();                              // (no navmesh: nothing to put it on)
+            Vector3 cs = snap(c);
+            bool upper = cs.Z < c.Z - 40 && cs.Z > c.Z - 400;   // the centre is on a floor over the navmesh's ground
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 p = Pick();
+                Vector3 s = snap(p);
+                if (upper && s.Z < c.Z - 40 && s.Z > c.Z - 400)
+                    return p;                               // on the upper floor with the centre
+                if (s != p && (perched == null || !perched(s)))
+                    return s;                               // on the ground found under (or over) it - not a roof's top
+            }
+            return upper ? c : cs;                          // nothing found round it: the centre's own spot
         }
 
         public double ZoneMetresX(float x) => (x - Zone.XOffset) / 40.0;
@@ -785,7 +955,9 @@ namespace DOL.GS.DynamicEvents
         /// <summary>What this player carries for a gather-and-deliver stage (0 for anything else).</summary>
         public int Carried(GamePlayer p) => Def.Deliver && p != null && _carried.TryGetValue(p, out int n) ? n : 0;
         readonly Dictionary<GameLiving, int> _presence = new();
-        long _nextWave, _nextAdds, _bossFightFrom;
+        long _nextWave, _nextAdds, _bossFightFrom, _nextBrood;
+        long _nextHold;
+        int _waveNo;
         long _now;
         int _pathIndex;
         long _rideHoldUntil;                                 // intercept with stops: halted until then
@@ -815,6 +987,8 @@ namespace DOL.GS.DynamicEvents
                 : Def.Center != null ? Chain.ToWorld(Def.Center)
                 : Chain.Leader != null ? LeaderSpot : Vector3.Zero;
             Scale = ComputeScale();
+            Chain.HoldResidents(HoldAreas(Def, Center, p => Chain.ToWorld(p)));
+            _nextHold = _now + 5000;
             switch (Def.Type)
             {
                 case "cull":
@@ -914,6 +1088,11 @@ namespace DOL.GS.DynamicEvents
                 _presence[p] = _presence.TryGetValue(p, out int s) ? s + 1 : 1;
             Spawned.RemoveAll(n => n == null || n.ObjectState == GameObject.eObjectState.Deleted);
             KeepLeading();
+            if (now >= _nextHold)
+            {
+                _nextHold = now + 5000;                      // (one of the place's own come back meanwhile: off again)
+                Chain.HoldResidents(HoldAreas(Def, Center, p => Chain.ToWorld(p)));
+            }
             switch (Def.Type)
             {
                 case "cull":
@@ -943,14 +1122,21 @@ namespace DOL.GS.DynamicEvents
                         _nextWave = now + 1000L * Def.Waves.EveryS;
                         var from = Def.Waves.NearM > 0 ? AroundAt(Protect, Def.Waves.NearM * 40)
                             : Def.Waves.From.Count > 0 ? Chain.ToWorld(Def.Waves.From[Util.Random(Def.Waves.From.Count - 1)]) : Center;
-                        int n = Math.Max(1, Def.Waves.Count + AddsFor(PeopleHere));
                         // a wave waits while the last two are still mostly up: they don't pile up on a group that is
-                        // holding but not winning fast (owner 2026-11-02: the siege's second stage overwhelmed a full group)
-                        int standing = Spawned.Count(x => x.IsAlive && x.Role == EventRole.Hostile);
-                        if (standing >= n * 2)
-                            n = 0;
-                        for (int i = 0; i < n; i++)
-                            SpawnHostile(Pick(Def.Waves.Mobs), Chain.Around(from, 300), Protect);
+                        // holding but not winning fast (owner 2026-11-02: the siege's second stage overwhelmed a full group;
+                        // 2026-12-03: "way too many mobs show up ... maybe 6 to 9 spraggons" on one water-bearer)
+                        int standing = Spawned.Count(x => x.IsAlive && x.Role == EventRole.Hostile && !x.Swarmling) +
+                            Chain.EnemiesNear(Protect, 3000).Count(x => !Spawned.Contains(x)) +
+                            ResidentsFighting(CenterPoint, RadiusUnits * 1.3);
+                        _waveNo++;
+                        if (Def.Waves.Swarm is SwarmDef sw && sw.Mob != null && _waveNo % Math.Max(2, sw.EveryN) == 0)
+                            SpawnSwarm(sw, from);
+                        else
+                        {
+                            int n = WaveSize(Def.Waves.Count, PeopleHere, standing);
+                            for (int i = 0; i < n; i++)
+                                SpawnHostile(Pick(Def.Waves.Mobs), Chain.Around(from, 300), Protect);
+                        }
                     }
                     break;
                 case "boss":
@@ -970,7 +1156,7 @@ namespace DOL.GS.DynamicEvents
                         }
                         var engaged = Chain.PeopleNear(CenterPoint, RadiusUnits * 1.5).ToList();
                         int cap = AddsFor(engaged.Count);
-                        int up = Spawned.Count(x => x.IsAlive && x.Role == EventRole.Hostile);
+                        int up = Spawned.Count(x => x.IsAlive && x.Role == EventRole.Hostile && !x.Swarmling);
                         if (now >= _nextAdds && up < cap)
                         {
                             _nextAdds = now + 1000L * Math.Max(60, Def.Adds.EveryS);
@@ -978,6 +1164,20 @@ namespace DOL.GS.DynamicEvents
                             var at = new Vector3(Boss.X, Boss.Y, Boss.Z);
                             for (int i = up; i < cap; i++)
                                 SpawnHostile(Pick(Def.Adds.Mobs), Chain.Around(at, 350), marks.Count > 0 ? marks[(i - up) % marks.Count] : null);
+                        }
+                    }
+                    // a brood (owner 2026-12-04: no swarms in boss fights in general - "but if you think any particular boss
+                    // should have swarms because of what they are and it makes sense for them ... just where it makes
+                    // sense"): the brood-mothers, hive queens and nest-keepers whose files give their adds a swarm call
+                    // their young while they fight - weak, many, after anyone in the fight - every so often, from the start.
+                    if (Def.Adds?.Swarm is SwarmDef brood && brood.Mob != null && Boss.InCombat)
+                    {
+                        if (_nextBrood == 0)
+                            _nextBrood = now + 1000L * Math.Max(15, brood.EveryS / 2);
+                        else if (now >= _nextBrood)
+                        {
+                            _nextBrood = now + 1000L * Math.Max(30, brood.EveryS);
+                            SpawnSwarm(brood, new Vector3(Boss.X, Boss.Y, Boss.Z));
                         }
                     }
                     break;
@@ -1376,6 +1576,60 @@ namespace DOL.GS.DynamicEvents
             }
         }
 
+        /// <summary>A swarm wave: a crowd of weak ones - green, in a siege or not, a tenth of an ordinary green's health and
+        /// a tenth of its blow (owner 2026-12-04, the Dergan Island hold: "at least 30 to 40 blues showed up ... we did not
+        /// stand a chance ... They need to be green only ... 10% the health of a normal green, and do 10% of the damage"),
+        /// smaller, short sight - each sent after
+        /// someone in the fight picked at random (owner 2026-12-03: "undisciplined and going for random targets in the
+        /// event would be fun and chaotic ... which gives the taunters something to do"): for the classes that hit many
+        /// at once, and the groups that keep their healers and casters covered.</summary>
+        void SpawnSwarm(SwarmDef sw, Vector3 from)
+        {
+            List<GameLiving> targets = InTheFight();
+            int standing = Spawned.Count(x => x.IsAlive && x.Swarmling);
+            int n = SwarmSize(targets.Count, Chain.Def.Manual, sw.Min, standing);
+            if (n <= 0)
+                return;
+            if (!string.IsNullOrEmpty(sw.Say))
+                Announce(sw.Say, false);
+            sbyte tier = MonsterTiers.Green;
+            for (int i = 0; i < n; i++)
+            {
+                GameLiving goal = targets.Count > 0 ? targets[Util.Random(targets.Count - 1)] : Protect;
+                EventNpc npc = SpawnHostile(sw.Mob, Chain.Around(from, 500), goal);
+                if (npc == null)
+                    continue;
+                npc.Swarmling = true;
+                MonsterTiers.SetTier(npc, tier);
+                npc.HealthMult = SwarmHealth;            // (not the siege's toughness, nor the world's: a tenth of a green)
+                npc.Health = npc.MaxHealth;
+                npc.DamageFactor = SwarmDamage;
+                npc.Size = (byte) Math.Max(10, Math.Round(npc.Size * SwarmSize3D));
+                if (npc.Brain is EventMobBrain b)
+                    b.AggroRange = SwarmAggro;
+            }
+        }
+
+        /// <summary>Everyone in the fight: the players and bots there, and the event's own people (the one kept alive, the
+        /// giver and their guards).</summary>
+        List<GameLiving> InTheFight()
+        {
+            var list = Chain.PeopleNear(CenterPoint, RadiusUnits * 1.5).ToList();
+            if (Protect != null && Protect.IsAlive && !list.Contains(Protect))
+                list.Add(Protect);
+            if (Chain.Leader is EventNpc l && !list.Contains(l))
+                list.Add(l);
+            foreach (EventNpc g in Chain.Guards)
+                if (g.IsAlive && g.ObjectState == GameObject.eObjectState.Active && !list.Contains(g))
+                    list.Add(g);
+            return list;
+        }
+
+        /// <summary>The place's own monsters fighting on the event's ground (one that came in while the fight was on).</summary>
+        int ResidentsFighting(Point3D at, double units) =>
+            Chain.Region == null ? 0 : Chain.Region.GetNPCsInRadius(at, (ushort) Math.Min(65000, units))
+                .Count(n => n is not EventNpc && n.Realm == eRealm.None && n.IsAlive && n.InCombat && n.Brain is not IControlledBrain);
+
         EventNpc SpawnHostile(MobDef m, Vector3 at, GameLiving target)
         {
             if (m == null)
@@ -1408,7 +1662,7 @@ namespace DOL.GS.DynamicEvents
             Spawned.Add(npc);
             // a boss's toughness is its con now, by head count (EventCons, owner 2026-11-22) - the file's health_mult
             // was tuned against the old levels, so it counts only for the people an event keeps alive
-            npc.HealthMult = role == EventRole.Boss ? npc.ConHealth : Math.Max(1, Math.Min(3.0, d.HealthMult));
+            npc.HealthMult = role == EventRole.Boss ? npc.ConHealth : ProtectHealth(d.HealthMult, Chain.Def.Manual);
             if (npc.IsEnemy && Chain.Toughness > 1.001)
                 npc.HealthMult *= Chain.Toughness;
             npc.Health = npc.MaxHealth;
@@ -1703,6 +1957,53 @@ namespace DOL.GS.DynamicEvents
         /// if there are 5 fighting the boss, he spawns 1 add. If there are 6, he spawns 2. 7, 3, and 3 is the cap").</summary>
         public static int AddsFor(int engaged) => Math.Clamp(engaged - 4, 0, 3);
 
+        /// <summary>How many a defend stage's next wave brings (owner 2026-12-03: "make sure that parameters are fair and
+        /// winnable, even if it's challenging"): the file's count and the crowd's adds, but never so many that more than a
+        /// wave and a half stand at once - with the leftovers of the stage before counted as standing.</summary>
+        /// <summary>Someone an event keeps alive: the file's health, up to three times - five for a siege's (a manual
+        /// chain's), whose waves are a war band's (owner 2026-12-03: the Dergan Island hold).</summary>
+        public static double ProtectHealth(double file, bool siege) => Math.Max(1, Math.Min(siege ? 5.0 : 3.0, file));
+
+        /// <summary>Where a stage is fought: its circle and a margin, each wave's spot and the wards - the ground the
+        /// place's own monsters are held off while it runs (ChainRuntime.HoldResidents). Not a moving fight (an escort,
+        /// a convoy, a hunt) or an occupation, which hold a road for as long as nobody comes.</summary>
+        public static List<(Vector3 at, double units)> HoldAreas(StageDef def, Vector3 center, Func<double[], Vector3> toWorld)
+        {
+            var list = new List<(Vector3, double)>();
+            if (def == null || def.Type is "escort" or "intercept" or "occupy" || def.Path.Count > 1)
+                return list;
+            if (center != Vector3.Zero)
+                list.Add((center, def.Radius * 40 + 600));
+            foreach (double[] f in (def.Waves?.From ?? new()).Concat(def.Adds?.From ?? new()))
+                list.Add((toWorld(f), 1400));
+            foreach (double[] w in def.Wards)
+                list.Add((toWorld(w), def.WardRadius * 40 + 600));
+            return list;
+        }
+
+        /// <summary>How many a swarm wave brings (owner 2026-12-03: "'zerg' type spawns, where there are a lot of mobs that
+        /// are meant to overwhelm due to numbers, but they have to be weak ... 2 per person/bot/npc seems fair to me, and
+        /// maybe for the sieges, 3 per"): two for everyone in the fight - players, bots, the event's own people - three in a
+        /// siege, at least the file's minimum; never more than forty of them standing at once.</summary>
+        public static int SwarmSize(int heads, bool siege, int min, int standing)
+        {
+            int n = Math.Max(Math.Max(1, min), Math.Max(0, heads) * (siege ? 3 : 2));
+            return Math.Clamp(Math.Min(n, SwarmCap) - standing, 0, n);
+        }
+
+        public const int SwarmCap = 40;              // swarmlings standing at once, at most
+        public const double SwarmHealth = 0.1;       // a swarmling's health against an ordinary green (owner 2026-12-04)
+        public const double SwarmDamage = 0.1;       // and its blows: a tenth of a green's
+        public const double SwarmSize3D = 0.8;       // and its size: the young, the raw, the runts
+        public const int SwarmAggro = 450;           // and how far it notices anyone (11 m): it goes where it is sent
+
+        public static int WaveSize(int count, int people, int standing)
+        {
+            int n = Math.Max(1, count + AddsFor(people));
+            int most = n + (n + 1) / 2;
+            return Math.Clamp(most - standing, 0, n);
+        }
+
         /// <summary>How exposed someone is to an add: healers first, then casters, then the rest.</summary>
         public static int Frailty(GameLiving l)
         {
@@ -1749,12 +2050,23 @@ namespace DOL.GS.DynamicEvents
                 double mult = tier == 3 ? 1.0 : tier == 2 ? 0.7 : 0.4;
                 string medal = tier == 3 ? "Gold" : tier == 2 ? "Silver" : "Bronze";
                 DOL.GS.Reputation.ReputationService.OnEventStage(who, Chain, tier);   // the event's faction (scripts/reputation)
-                long levelXp = who.Level > 1
-                    ? GamePlayer.GetExperienceAmountForLevel(who.Level) - GamePlayer.GetExperienceAmountForLevel(who.Level - 1)
-                    : GamePlayer.GetExperienceAmountForLevel(1);
-                long xp = (long) (Math.Max(0, levelXp) * r.XpPct / 100.0 * mult);
+                // a share of a level, and at least twice what the same time spent grinding would pay (ContentXp,
+                // owner 2026-12-03: "the time spent doing events [should] reward you better than the time spent grinding")
+                long xp = (long) (ContentXp.EventStage(who.Level, r.XpPct) * ContentXp.Rate * mult);
                 xp = (long) (xp * ZoneRates.EventFactor(who, $"{Chain.Def.Title}/{Def.Name}"));   // first time today: 1.5x (ZoneRates)
                 long copper = (long) (r.CopperPerLevel * who.Level * mult);
+                // the reward chest's share: the best medal so far, and the items won (rolled here, handed over at the chest)
+                if (!Chain.Shares.TryGetValue(who, out TreasureChests.Share share))
+                    Chain.Shares[who] = share = new TreasureChests.Share();
+                share.Tier = Math.Max(share.Tier, tier);
+                if (who is GamePlayer)
+                    foreach (ItemRewardDef it in items)
+                    {
+                        int chance = string.IsNullOrEmpty(it.Id) ? 0 : tier == 3 ? it.GoldChance : tier == 2 ? it.SilverChance : 0;
+                        if (chance > 0 && Util.Chance(chance))
+                            share.Items.Add(it.Id);
+                    }
+                Chain.SpoilsAt = Center;
                 if (who is GameBot bot)
                 {
                     if (xp > 0 && bot.Level < 50)
@@ -1784,20 +2096,6 @@ namespace DOL.GS.DynamicEvents
                 {
                     p.AddMoney(copper, "You are rewarded {0}.");
                     LootFeed.Money(p, copper);
-                }
-                foreach (ItemRewardDef it in items)
-                {
-                    if (string.IsNullOrEmpty(it.Id))
-                        continue;
-                    int chance = tier == 3 ? it.GoldChance : tier == 2 ? it.SilverChance : 0;
-                    if (chance <= 0 || !Util.Chance(chance) || ItemAtLevel(it.Id, p.Level) is not DbItemTemplate tpl)
-                        continue;
-                    tpl = SpecialLoot.Enrich(tpl, p, $"{Chain.Def.Title}: {Def.Name}");   // ToA stats, a proc, a glow, for their class
-                    DbInventoryItem item = GameInventoryItem.Create(tpl);
-                    if (!p.Inventory.AddTemplate(item, 1, eInventorySlot.FirstBackpack, eInventorySlot.LastBackpack))
-                        p.CreateItemOnTheGround(item);
-                    p.Out.SendMessage($"You receive {tpl.Name}!", eChatType.CT_Loot, eChatLoc.CL_SystemWindow);
-                    LootFeed.Item(p, tpl, 1);
                 }
             }
         }

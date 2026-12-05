@@ -64,6 +64,7 @@ func _ready() -> void:
 	var cancel := UiArt.button("CANCEL", Vector2(300, 18), 9)
 	cancel.pressed.connect(_close)
 	box.add_child(cancel)
+	load("res://game/ui/parchment_skin.gd").dress_panel(_panel, "tooltips")   # (on parchment: owner 2026-12-04)
 	_ask()
 	_place.call_deferred()
 

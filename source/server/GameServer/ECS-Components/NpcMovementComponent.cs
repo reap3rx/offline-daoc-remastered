@@ -548,6 +548,23 @@ namespace DOL.GS
             _lastPositionUpdateTick = GameLoop.GameLoopTime;
         }
 
+        /// <summary>Put somewhere as it stands (GroundSnap.Watch: onto the floor it was found off): its place here and
+        /// on the owner, its path thrown away, and everyone who sees it told at once (reliably).</summary>
+        public void PlaceAt(Vector3 position)
+        {
+            _seamContinuation = null;
+            _fallContinuation = null;
+            _ownerPosition = position;
+            _positionForClient = position;
+            _lastPositionUpdateTick = GameLoop.GameLoopTime;
+            Owner.X = (int) Math.Round(position.X);
+            Owner.Y = (int) Math.Round(position.Y);
+            Owner.Z = (int) Math.Round(position.Z);
+            _pathfinder.ForceReplot = true;
+            _needsBroadcastUpdate = false;
+            ClientService.UpdateNpcForPlayers(Owner, false);
+        }
+
         protected override void UpdatePosition()
         {
             if (_lastPositionUpdateTick == GameLoop.GameLoopTime)
@@ -1244,7 +1261,10 @@ namespace DOL.GS
         private void UpdateMovement(short speed)
         {
             if (speed == 0)
+            {
                 SnapAutonomousBotToGround();
+                SettleOntoFloor();
+            }
 
             // Save current position.
             Owner.X = (int) Math.Round(_ownerPosition.X);
@@ -1308,6 +1328,51 @@ namespace DOL.GS
 
             _ownerPosition = snapped;
             _pathfinder.ForceReplot = true;
+        }
+
+        /// <summary>How far over the walkable floor under it a stopped walker may be before it is put down on it: 3 m (the
+        /// client draws anyone it has within 4 m of its drawn ground on that ground; an upper floor the navmesh hasn't got
+        /// - Mag Mell's town hall - is 2.3 m up, and stays).</summary>
+        public const float SettleDrop = 120f;
+
+        /// <summary>Where a walker that stopped goes (owner 2026-12-03: event monsters and bots "floating" where they stopped
+        /// to fight). Between its path's points the server moves a walker in a straight line - its height too - so one that
+        /// stops partway across a dip stops in the air over it; the client draws a walker on its ground but one standing
+        /// still at the server's height when that is 4 m or more off (an upper floor the drawn world has no floor for).
+        /// Not on any floor (none within a little over a metre of it) and the floor under it SettleDrop or more down, it is
+        /// put on that floor; on a floor, or over nothing, it stays.</summary>
+        public static float? Settle(float z, bool onFloor, float? beneath)
+        {
+            if (onFloor || beneath is not float b || z - b < SettleDrop)
+                return null;
+            return b;
+        }
+
+        private void SettleOntoFloor()
+        {
+            if (Owner is GameBot { IsOnStableMasterRoute: true } || _fallContinuation != null || Owner.CurrentZone == null)
+                return;
+            if ((Owner.Flags & (GameNPC.eFlags.FLYING | GameNPC.eFlags.SWIMMING)) != 0 || Owner is Keeps.GameKeepGuard || Owner is GameMovingObject)
+                return;
+            IPathfindingMgr nav = PathfindingProvider.Instance;
+            Zone zone = Owner.CurrentZone;
+            if (nav == null || !nav.IsAvailable || !nav.HasNavmesh(zone))
+                return;
+            try
+            {
+                bool onFloor = nav.GetClosestPoint(zone, _ownerPosition, 32, 32, 56, nav.DefaultFilters).HasValue;
+                if (onFloor)
+                    return;
+                Vector3? beneath = nav.GetFloorBeneath(zone, _ownerPosition, 1200, nav.DefaultFilters);
+                if (Settle(_ownerPosition.Z, false, beneath?.Z) is not float z)
+                    return;
+                _ownerPosition = new Vector3(_ownerPosition.X, _ownerPosition.Y, z);
+                _pathfinder.ForceReplot = true;
+            }
+            catch (Exception e)
+            {
+                log.Debug($"SettleOntoFloor {Owner.Name}: {e.Message}");
+            }
         }
 
         private ResetHeadingAction CreateResetHeadingAction()

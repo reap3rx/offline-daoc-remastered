@@ -10,7 +10,7 @@ extends ClassicWindow
 
 const HEALTH_PLATES := preload("res://game/npcs/health_plates.gd")
 const FLOAT_TEXT := preload("res://game/ui/float_text.gd")
-const PAGES := ["video", "audio", "controls", "interface", "chat", "tools", "controller", "text"]
+const PAGES := ["video", "audio", "controls", "interface", "chat", "tools", "controller", "text", "opacity"]
 const PAGE_NAMES := ["VIDEO", "AUDIO", "CONTROLS", "INTERFACE", "CHAT", "TOOLS"]
 ## TOOLS (owner 2026-11-21: "Instead of those windows, I'd like that to be a Tools tab. It will have a button for all of
 ## the tools you've made for me ... The ones that are behind the GM wall can be greyed out unless GM mode is
@@ -161,7 +161,7 @@ func show_page(p: String) -> void:
 	_status.text = ""
 	Pad.cancel_capture()
 	for k in _tabs:
-		var lit: bool = k == p or (k == "controls" and p == "controller") or (k == "interface" and p == "text")
+		var lit: bool = k == p or (k == "controls" and p == "controller") or (k == "interface" and p in ["text", "opacity"])
 		_tabs[k].add_theme_color_override("font_color", Color(1, 0.8, 0.2) if lit else UiArt.CREAM)
 	for c in _list.get_children():
 		c.queue_free()
@@ -175,6 +175,7 @@ func show_page(p: String) -> void:
 		"windows": _tools()
 		"controller": _controller()
 		"text": _text_page()
+		"opacity": _opacity_page()
 	_scroll.scroll_vertical = 0
 	_fit_rows.call_deferred()
 
@@ -460,6 +461,19 @@ func _quality() -> void:
 	_gfx_choice("SHADOW SOFTNESS", "shadow_filter", [0, 1, 2, 3, 4, 5],
 			["0 - HARD", "1 - VERY LOW", "2 - LOW", "3 - MEDIUM", "4 - HIGH", "5 - ULTRA"])
 
+	# your torch (owner 2026-12-04: a brightness setting - what it was is the most, and it goes lower)
+	_heading("YOUR TORCH")
+	var torch_slider := _slider(float(settings.get_value("display", "torch_brightness", 1.0)), 0.2, 1.0, 0.05, func(_v: float): pass)
+	_row("TORCH BRIGHTNESS", torch_slider)
+	var torch_label := (torch_slider.get_parent() as HBoxContainer).get_child(0) as Label
+	torch_label.text = "TORCH BRIGHTNESS  %d%%" % roundi(torch_slider.value * 100.0)
+	torch_slider.value_changed.connect(func(x: float):
+		torch_label.text = "TORCH BRIGHTNESS  %d%%" % roundi(x * 100.0)
+		_save("display", "torch_brightness", x)
+		if ui and ui.player and ui.player.has_method("set_torch_brightness"):
+			ui.player.set_torch_brightness(x))
+	_hint("HOW BRIGHT YOUR TORCH (THE BELT LANTERN WITH REMASTERED LIGHTING) BURNS. 100% IS AS IT WAS.")
+
 	_heading("REMASTERED LIGHTING")
 	_gfx_toggle("REMASTERED LIGHTING", "remastered")
 	_gfx_toggle("REAL-TIME BOUNCE LIGHT (SDFGI)", "gi")
@@ -683,6 +697,9 @@ func _interface() -> void:
 	var txt := UiArt.button("TEXT AND FONTS", Vector2(344, 20), 9)
 	txt.pressed.connect(show_page.bind("text"))
 	_list.add_child(txt)
+	var op := UiArt.button("UI TRANSPARENCY", Vector2(344, 20), 9)
+	op.pressed.connect(show_page.bind("opacity"))
+	_list.add_child(op)
 	_heading("INTERFACE")
 	# the modern HUD (owner 2026-11-02: a GW2-style layout with a DAoC feel) or the 1.65 windows
 	var style := String(settings.get_value("interface", "style", "classic"))
@@ -710,6 +727,26 @@ func _interface() -> void:
 			int(HEALTH_PLATES.opt("show")), func(i: int): _plate_opt("show", i)))
 	_hint("A SLIM HEALTH BAR OVER THE HEAD WITH THE NAME, A FRAME IN ITS CON COLOUR (HOW STRONG IT IS AGAINST YOU) AND A CAST BAR - RED HOSTILE, YELLOW NEUTRAL, GREEN FRIENDLY. YOUR TARGET'S IS BIGGER WITH A WHITE FRAME.")
 	_row("FRIENDLY TOO", _toggle(bool(HEALTH_PLATES.opt("friendly")), func(on: bool): _plate_opt("friendly", on)))
+	# mini plates for your own side (owner 2026-12-04); their own rows show only while it is on
+	var mini_rows: Array = []
+	var mini_show := func(on: bool):
+		for r in mini_rows:
+			if is_instance_valid(r):
+				(r as Control).visible = on
+	var mini_on := bool(HEALTH_PLATES.opt("friendly_mini"))
+	_row("MINI FRIENDLY PLATES", _toggle(mini_on, func(on: bool):
+		_plate_opt("friendly_mini", on)
+		mini_show.call(on)))
+	var mini_from := _list.get_child_count()
+	_row("   MINI: STACK", _toggle(bool(HEALTH_PLATES.opt("mini_stack")), func(on: bool): _plate_opt("mini_stack", on)))
+	_row("   MINI: LENGTH", _slider(float(HEALTH_PLATES.opt("mini_width")), 24.0, 120.0, 2.0, func(x: float): _plate_opt("mini_width", x)))
+	_row("   MINI: THICKNESS", _slider(float(HEALTH_PLATES.opt("mini_thick")), 2.0, 12.0, 0.5, func(x: float): _plate_opt("mini_thick", x)))
+	_row("   MINI: NAMES", _toggle(bool(HEALTH_PLATES.opt("mini_name")), func(on: bool): _plate_opt("mini_name", on)))
+	_row("   MINI: PERCENT", _toggle(bool(HEALTH_PLATES.opt("mini_pct")), func(on: bool): _plate_opt("mini_pct", on)))
+	_hint("MINI: WITH FRIENDLY TOO ON, YOUR SIDE GETS ONLY A THIN HEALTH BAR - GREEN, YELLOW UNDER HALF, ORANGE UNDER A QUARTER. WHOEVER YOU HAVE TARGETED KEEPS THE FULL PLATE.")
+	for k in range(mini_from, _list.get_child_count()):
+		mini_rows.append(_list.get_child(k))
+	mini_show.call(mini_on)
 	_row("HEALTH NUMBER", _choice(["None", "Percent"], int(HEALTH_PLATES.opt("health_text")), func(i: int): _plate_opt("health_text", i)))
 	_row("SIZE", _slider(float(HEALTH_PLATES.opt("scale")), 0.7, 1.6, 0.05, func(x: float): _plate_opt("scale", x)))
 	_row("STACK", _toggle(bool(HEALTH_PLATES.opt("stack")), func(on: bool): _plate_opt("stack", on)))
@@ -752,6 +789,46 @@ func _interface() -> void:
 	_row("REALM BOTS ON MAP", _toggle(UiArt.bot_option("map_dots"), func(on: bool): _save("bots", "map_dots", on)))
 	_hint("YOUR REALM'S GAMEBOTS AND COMPANIONS AS GREEN DOTS ON YOUR MAP (ALSO IN DUNGEONS). ENEMY BOTS NEVER SHOW.")
 	_hint("THE BOT ROSTER AND THE SERVER SETTINGS (XP RATES, BOT GOALS AND THE REST) ARE IN THE OFFLINE DAOC REBUILT LAUNCHER.")
+
+
+## UI TRANSPARENCY (owner 2026-12-04: "a submenu for UI transparency, and when you click on it, it brings up sliders
+## to adjust the transparency on every window"): a slider per window and panel (UiOpacity) - how solid its parchment
+## is, the writing on it unchanged. Each shows at once on the window if it is open.
+func _opacity_page() -> void:
+	var UiOpacity := load("res://game/ui/ui_opacity.gd")
+	var back := UiArt.button("BACK TO INTERFACE", Vector2(344, 20), 9)
+	back.pressed.connect(show_page.bind("interface"))
+	_list.add_child(back)
+	_heading("UI TRANSPARENCY")
+	_hint("HOW SOLID EACH WINDOW'S PARCHMENT IS: 100% YOU CAN'T SEE THROUGH IT, LOWER LETS THE WORLD SHOW BEHIND. THE WRITING STAYS AS IT IS.")
+	var all := _slider(1.0, UiOpacity.LOWEST, 1.0, 0.05, func(_x: float): pass)
+	_row("ALL WINDOWS", all)
+	var sliders := []
+	for w in UiOpacity.WINDOWS:
+		var id := String(w[0])
+		var s := _slider(UiOpacity.value(id), UiOpacity.LOWEST, 1.0, 0.05, func(x: float):
+			UiOpacity.set_value(id, x, get_tree()))
+		s.tooltip_text = "%d%%" % roundi(UiOpacity.value(id) * 100.0)
+		s.value_changed.connect(func(x: float): s.tooltip_text = "%d%%" % roundi(x * 100.0))
+		sliders.append(s)
+		_row(String(w[1]), s)
+	var dragging := [false]
+	var spread := func():
+		for s in sliders:
+			(s as HSlider).value = all.value
+	all.drag_started.connect(func(): dragging[0] = true)
+	all.drag_ended.connect(func(_c: bool):
+		dragging[0] = false
+		spread.call())
+	all.value_changed.connect(func(_x: float):            # (a wheel, a key or the pad's step: at once)
+		if not dragging[0]:
+			spread.call())
+	var reset := UiArt.button("ALL BACK TO 100%", Vector2(344, 20), 9)
+	reset.pressed.connect(func():
+		for s in sliders:
+			(s as HSlider).value = 1.0
+		all.value = 1.0)
+	_list.add_child(reset)
 
 
 ## TEXT AND FONTS (owner 2026-11-16: "text scale/style/weight options in the UI ... The more customization, the
@@ -819,19 +896,21 @@ func _text_set(key: String, value) -> void:
 		ui.text_changed()
 
 
-## CHAT: which message types the chat block's two boxes show (top = chat, bottom = system), one ON / OFF per box.
+## CHAT: which message types each of the chat's tabs shows (ChatWindow: GENERAL, LOCAL, LOOT, COMBAT), one ON / OFF
+## per tab - wherever the tab is, in the chat or pulled out into its own window.
 func _chat() -> void:
-	_heading("CHAT BOXES")
-	_hint("TWO SEPARATE BOXES: COMBAT (ON TOP) AND CHAT (BELOW, WITH THE TYPING LINE). EACH MOVES AND RESIZES ON ITS OWN. CHOOSE WHAT EACH BOX SHOWS.")
+	_heading("CHAT TABS")
+	_hint("THE CHAT HAS FOUR TABS. DRAG A TAB OUT OF THE CHAT (OR PRESS ITS ^) TO GIVE IT A WINDOW OF ITS OWN; DRAG IT BACK ONTO THE CHAT'S TABS (OR PRESS V) TO PUT IT BACK. A- AND A+ CHANGE THE TEXT SIZE. CHOOSE WHAT EACH TAB SHOWS.")
 	if ui == null or ui.chat == null or ui.chat_combat == null:
 		return
 	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 4)
 	var hl := UiArt.label("MESSAGES", 9, UiArt.GOLD_HI)
 	hl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(hl)
-	for t in ["COMBAT", "CHAT"]:
-		var l := UiArt.label(t, 9, UiArt.GOLD_HI)
-		l.custom_minimum_size = Vector2(74, 16)
+	for t in ChatWindow.TABS:
+		var l := UiArt.label(String(t[1]), 8, UiArt.GOLD_HI)
+		l.custom_minimum_size = Vector2(52, 16)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		head.add_child(l)
 	_list.add_child(head)
@@ -844,15 +923,20 @@ func _chat() -> void:
 		l.custom_minimum_size.y = 18
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		row.add_child(l)
-		for box in [ui.chat_combat, ui.chat]:
-			var cw: ChatWindow = box
-			row.add_child(_toggle(kind in cw.types, func(v: bool):
-				var lst: Array = cw.types.duplicate()
+		for t in ChatWindow.TABS:
+			var tid := String(t[0])
+			var cw: ChatWindow = ui.chat if not ui.chat.find_tab(tid).is_empty() else ui.chat_combat
+			var tab: Dictionary = cw.find_tab(tid)
+			var tg := _toggle(kind in (tab.get("types", []) as Array), func(v: bool):
+				var home: ChatWindow = ui.chat if not ui.chat.find_tab(tid).is_empty() else ui.chat_combat
+				var lst: Array = (home.find_tab(tid).get("types", []) as Array).duplicate()
 				if v and not lst.has(kind):
 					lst.append(kind)
 				elif not v:
 					lst.erase(kind)
-				cw.set_types(lst)))
+				home.set_tab_types(tid, lst))
+			tg.custom_minimum_size = Vector2(52, 18)
+			row.add_child(tg)
 		_list.add_child(row)
 
 

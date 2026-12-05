@@ -23,7 +23,7 @@
   "Kedalinde Teanidd": "blue",
   "Berik Liglim": "red",
   "Celain Elrich": "red",
-  "Cynewulf the Ghostwalker": "orange",
+  "Cynewulf the Ghostwalker": "yellow",
   "Halena Edulan": "yellow",
   "Kearcs": "yellow",
   "Lonry Aetheoc": "yellow",
@@ -337,7 +337,7 @@
   },
   "bandit leader": {
    "from": "bandit leader",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "bandits",
    "guild": "the Downs Riders",
    "aggro": [
@@ -394,7 +394,7 @@
   },
   "mercenary tomb raider": {
    "from": "mercenary tomb raider",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "raiders",
    "aggro": [
     85,
@@ -433,7 +433,7 @@
   },
   "Salisbury giant": {
    "from": "Salisbury giant",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "giants",
    "guild": "the March of Golestandt",
    "aggro": [
@@ -754,7 +754,8 @@
    "spawn": {
     "tomb raider digger": 6,
     "tomb raider scout": 2
-   }
+   },
+   "dress": "diggings"
   },
   {
    "id": "middle_plain",
@@ -833,7 +834,8 @@
    "spawn": {
     "tomb raider": 5,
     "tomb raider scout": 3
-   }
+   },
+   "dress": "bandits"
   },
   {
    "id": "mephit_downs",
@@ -896,7 +898,8 @@
    "spawn": {
     "Salisbury giant": 3,
     "huge boar": 2
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "giant_camp_1",
@@ -910,7 +913,8 @@
    "spawn": {
     "Salisbury giant": 3,
     "huge boar": 2
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "giant_camp_2",
@@ -924,7 +928,8 @@
    "spawn": {
     "Salisbury giant": 3,
     "huge boar": 2
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "giant_camp_3",
@@ -938,7 +943,8 @@
    "spawn": {
     "Salisbury giant": 3,
     "huge boar": 2
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "dance_approach",
@@ -1055,7 +1061,8 @@
    "spawn": {
     "mercenary tomb raider": 6,
     "tomb raider": 3
-   }
+   },
+   "dress": "diggings"
   },
   {
    "id": "spriggarn_hollow",
@@ -1084,7 +1091,30 @@
    "spawn": {
     "escaped bandit leader": 1,
     "escaped bandit": 3
-   }
+   },
+   "dress": "lookouts"
+  },
+  {
+   "id": "fallen_outliers",
+   "kind": "scene",
+   "note": "Under the Stones: the fallen stones west of the Giants' Dance, where the diggers held Aled",
+   "at": [
+    31600,
+    35200
+   ],
+   "r": 240,
+   "dress": "stone_group"
+  },
+  {
+   "id": "barrow_kings_grave",
+   "kind": "scene",
+   "note": "Under the Stones: the barrow-king's grave on the eastern barrows",
+   "at": [
+    52400,
+    29600
+   ],
+   "r": 160,
+   "dress": "cairn"
   }
  ]
 }

@@ -64,7 +64,7 @@
        ]
       }
      ],
-     "success": "You have cleared the sheevra camp. Dubhan the Sheevra Chief comes out to fight.",
+     "success": "You have cleared the sheevra camp. Fergna the War-Leader comes out to fight.",
      "fail": "They hold the sheevra camp. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -76,9 +76,9 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Dubhan the Sheevra Chief",
-     "objective": "Defeat Dubhan the Sheevra Chief",
-     "announce": "Dubhan the Sheevra Chief stands at the sheevra camp. Bring friends.",
+     "name": "Fergna the War-Leader",
+     "objective": "Defeat Fergna the War-Leader",
+     "announce": "Fergna, Dergal's war-leader, stands at the lake camp in silver mail. Bring friends.",
      "center": [
       1134,
       1020,
@@ -88,7 +88,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60165946,
-      "name": "Dubhan the Sheevra Chief",
+      "name": "Fergna the War-Leader",
       "level": 24,
       "size": 70,
       "pos": [
@@ -96,7 +96,7 @@
        1020,
        185.6
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -112,8 +112,8 @@
        }
       ]
      },
-     "success": "Dubhan the Sheevra Chief falls. The way is safe again.",
-     "fail": "Dubhan the Sheevra Chief slips away - for now.",
+     "success": "Fergna the War-Leader falls. The way is safe again.",
+     "fail": "Fergna the War-Leader slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -131,9 +131,9 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Sheevra Swordsmans Hold the Road to Howth",
-     "objective": "Drive the sheevra swordsmans off the road to Howth",
-     "announce": "With The Sheevra Warband lost, the sheevra swordsmans have spread down onto the road to Howth and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "The Sheevra Swordsmen Hold the Road to Howth",
+     "objective": "Drive the sheevra swordsmen off the road to Howth",
+     "announce": "With The Sheevra Warband lost, the sheevra swordsmen have spread down onto the road to Howth and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
       663,
       906,
@@ -179,7 +179,7 @@
       ],
       "health_mult": 2
      },
-     "success": "The sheevra swordsmans are gone from the road to Howth. It will need setting right.",
+     "success": "The sheevra swordsmen are gone from the road to Howth. It will need setting right.",
      "fail": "",
      "on_success": "o2",
      "on_fail": "o1",
@@ -194,7 +194,7 @@
      "type": "defend",
      "name": "Set It Right",
      "objective": "Protect Roadwarden Aine, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Aine has come out to set the road to Howth right. The sheevra swordsmans are coming back for it!",
+     "announce": "Roadwarden Aine has come out to set the road to Howth right. The sheevra swordsmen are coming back for it!",
      "center": [
       663,
       906,
@@ -210,7 +210,9 @@
        906,
        128.0
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 314,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "waves": {
       "every_s": 30,
@@ -260,8 +262,8 @@
       ]
      },
      "thanks": "\"That's done - the road to Howth is safe again. Thank you.\"",
-     "success": "The sheevra swordsmans break and scatter. The road to Howth is open again.",
-     "fail": "Roadwarden Aine falls, and the sheevra swordsmans take the road back.",
+     "success": "The sheevra swordsmen break and scatter. The road to Howth is open again.",
+     "fail": "Roadwarden Aine falls, and the sheevra swordsmen take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -308,8 +310,8 @@
       "name": "Brother Cillian",
       "template": 60165767,
       "level": 27,
-      "model": 365,
-      "equipment": "12fdc433-8617-4016-848a-b2bdd3508a64",
+      "model": 361,
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9",
       "health_mult": 10,
       "pos": [
        1250,
@@ -354,7 +356,19 @@
          21
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60159811,
+        "level": [
+         20,
+         21
+        ],
+        "name": "pebble deamhan"
+       },
+       "say": "Pebble deamhan come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Brother Cillian. \"They came from over there - let's finish this.\"",
      "fail": "Brother Cillian falls. The attackers are left to do as they please - for now.",
@@ -430,7 +444,7 @@
        1500,
        261.5
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -606,7 +620,7 @@
     "name": "Sentinel Aodh",
     "template": 60165767,
     "level": 18,
-    "model": 365,
+    "model": 303,
     "equipment": "12fdc433-8617-4016-848a-b2bdd3508a64",
     "guild": "Sentinels of Ardagh",
     "health_mult": 4,
@@ -746,14 +760,14 @@
      "boss": {
       "template": 60166484,
       "name": "Spraggon Chief Nuadh",
-      "level": 19,
+      "level": 18,
       "size": 44,
       "pos": [
        451,
        142,
        130.3
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -936,8 +950,8 @@
       "name": "Miner Fiach",
       "template": 60165767,
       "level": 7,
-      "model": 365,
-      "equipment": "12fdc433-8617-4016-848a-b2bdd3508a64",
+      "model": 306,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca",
       "health_mult": 10,
       "pos": [
        323,
@@ -982,7 +996,19 @@
          7
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60166253,
+        "level": [
+         6,
+         7
+        ],
+        "name": "walking pebble"
+       },
+       "say": "Walking pebbles come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Miner Fiach. \"They came from over there - let's finish this.\"",
      "fail": "Miner Fiach falls. The attackers are left to do as they please - for now.",
@@ -1000,9 +1026,9 @@
      "objective": "Clear the rockfall",
      "announce": "They came from the rockfall. Follow them back and clear it out.",
      "center": [
-      162,
-      694,
-      129.0
+      190,
+      700,
+      129.8
      ],
      "radius": 60,
      "time_s": 1200,
@@ -1042,9 +1068,9 @@
      "objective": "Defeat the Grinding Stone",
      "announce": "The Grinding Stone stands at the rockfall. Bring friends.",
      "center": [
-      162,
-      694,
-      129.0
+      190,
+      700,
+      129.8
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1054,11 +1080,11 @@
       "level": 9,
       "size": 70,
       "pos": [
-       162,
-       694,
-       129.0
+       190,
+       700,
+       129.8
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -1174,9 +1200,9 @@
       "count": 2,
       "from": [
        [
-        145,
-        860,
-        139.2
+        180,
+        850,
+        129.9
        ],
        [
         197,
@@ -1258,13 +1284,14 @@
       "template": 0,
       "name": "Farmer Lasair",
       "level": 8,
-      "model": 365,
+      "model": 299,
       "pos": [
        600,
        980,
        130.5
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
      },
      "waves": {
       "every_s": 25,
@@ -1303,7 +1330,19 @@
          9
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60166253,
+        "level": [
+         6,
+         8
+        ],
+        "name": "walking pebble"
+       },
+       "say": "Walking pebbles come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"My spuds! You saved my spuds!\"",
      "success": "The stones stop - and one, bigger than the rest, rolls out of the dark.",
@@ -1612,13 +1651,14 @@
       "template": 0,
       "name": "Herder Dunlang",
       "level": 20,
-      "model": 337,
+      "model": 292,
       "pos": [
        1300,
        300,
        126.7
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
      },
      "waves": {
       "every_s": 25,
@@ -1649,10 +1689,22 @@
          21
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60166045,
+        "level": [
+         19,
+         21
+        ],
+        "name": "badger kit"
+       },
+       "say": "Badger kits come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Every cow home. Every one!\"",
-     "success": "The badgers fall back to their sett - all but one, grey and huge.",
+     "success": "The badgers fall back. Dunlang gets the herd turned for home - for the pasture gate below.",
      "fail": "Herder Dunlang falls, and the herd scatters over the pastures.",
      "on_success": "b2",
      "on_fail": "end",
@@ -1662,44 +1714,6 @@
      }
     },
     {
-     "id": "b2",
-     "type": "boss",
-     "name": "Old Greyback",
-     "objective": "Defeat Old Greyback",
-     "announce": "Old Greyback, the oldest boar of the High Pastures, comes for the herd himself. Bring friends.",
-     "center": [
-      1300,
-      300,
-      126.7
-     ],
-     "radius": 80,
-     "time_s": 900,
-     "boss": {
-      "template": 60166045,
-      "name": "Old Greyback",
-      "level": 25,
-      "size": 72,
-      "health_mult": 2.0,
-      "guild": "of the High Pastures"
-     },
-     "adds": {
-      "every_s": 45,
-      "count": 2,
-      "mobs": [
-       {
-        "template": 60166045,
-        "name": "silvermine badger",
-        "level": [
-         19,
-         21
-        ]
-       }
-      ]
-     },
-     "success": "Old Greyback lumbers off, beaten. Ardagh eats this winter.",
-     "fail": "Old Greyback scatters the herd.",
-     "on_success": "end",
-     "on_fail": "end",
      "reward": {
       "xp_pct": 20,
       "copper_per_level": 140,
@@ -1710,7 +1724,86 @@
         "silver_chance": 20
        }
       ]
-     }
+     },
+     "id": "b2",
+     "type": "defend",
+     "name": "The Pasture Gate",
+     "objective": "Keep Herder Dunlang alive while he gets the herd through the pasture gate",
+     "announce": "Dunlang gets the herd moving for Ardagh's pasture gate - and Old Greyback, the oldest boar of the High Pastures, comes down with his sons to cut it off.",
+     "center": [
+      1260,
+      260,
+      130.8
+     ],
+     "radius": 60,
+     "duration_s": 120,
+     "protect": {
+      "template": 0,
+      "name": "Herder Dunlang",
+      "level": 20,
+      "model": 292,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+      "pos": [
+       1260,
+       260,
+       130.8
+      ],
+      "health_mult": 10
+     },
+     "waves": {
+      "every_s": 25,
+      "count": 3,
+      "from": [
+       [
+        1300,
+        300,
+        126.7
+       ],
+       [
+        1220,
+        230,
+        130.8
+       ],
+       [
+        1290,
+        230,
+        130.8
+       ]
+      ],
+      "mobs": [
+       {
+        "template": 60166045,
+        "name": "silvermine badger",
+        "level": [
+         19,
+         21
+        ]
+       },
+       {
+        "template": 60166045,
+        "name": "badger boar",
+        "level": [
+         21,
+         22
+        ],
+        "size": 60
+       },
+       {
+        "template": 60166045,
+        "name": "Old Greyback",
+        "level": [
+         23,
+         23
+        ],
+        "size": 72
+       }
+      ]
+     },
+     "thanks": "Every last one, and the gate shut behind them. Greyback can sulk on his side of it.",
+     "success": "The last cow trots through the gate and Dunlang drops the bar behind it. Old Greyback snorts at the fence, and lumbers off.",
+     "fail": "Dunlang goes down, and the herd scatters across the High Pastures. The badgers eat well tonight.",
+     "on_success": "end",
+     "on_fail": "end"
     }
    ]
   },
@@ -1741,9 +1834,9 @@
      "objective": "Hunt down the Storm's Heart on the Heights",
      "announce": "A cold storm pours off the Heights, and the deamhan aeir ride it. At its heart is something that wants out of the valley. Hunt it down!",
      "center": [
-      1150,
-      1350,
-      181.4
+      1250,
+      1300,
+      130.5
      ],
      "radius": 90,
      "time_s": 1500,
@@ -1764,14 +1857,14 @@
        175.6
       ],
       [
-       1250,
-       1300,
-       130.4
+       1230,
+       1330,
+       131.4
       ],
       [
-       1150,
-       1350,
-       181.4
+       1250,
+       1300,
+       130.5
       ]
      ],
      "boss": {
@@ -2028,7 +2121,7 @@
      "duration_s": 200,
      "protect": {
       "template": 60165767,
-      "model": 365,
+      "model": 307,
       "equipment": "12fdc433-8617-4016-848a-b2bdd3508a64",
       "guild": "Mine-Wardens of Howth",
       "name": "Mine-Steward Eoin",
@@ -2045,9 +2138,9 @@
       "count": 4,
       "from": [
        [
-        1500,
-        740,
-        143.9
+        1490,
+        700,
+        128.0
        ],
        [
         1470,
@@ -2085,7 +2178,19 @@
          24
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60165949,
+        "level": [
+         21,
+         23
+        ],
+        "name": "sheevra levy"
+       },
+       "say": "Sheevra levies come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first rush breaks - and their war-chief comes up the slope.",
      "fail": "The mine is overrun.",

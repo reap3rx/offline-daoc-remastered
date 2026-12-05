@@ -6,21 +6,22 @@
       "zone": 205,
       "realm": 3,
       "name": "Fiona the Harper",
-      "model": 365,
+      "model": 312,
       "level": 40,
       "pos": [
         232,
         945,
         123.6
       ],
-      "idle": "Lorcan wrote me a poem every day for a year. Then he wrote them for someone else."
+      "idle": "Lorcan wrote me a poem every day for a year. Then he wrote them for someone else.",
+      "equipment": "BardTrainer"
     },
     {
       "id": "bc_fergal",
       "zone": 205,
       "realm": 3,
       "name": "Turf-Reeve Fergal",
-      "model": 337,
+      "model": 361,
       "level": 40,
       "pos": [
         238,
@@ -28,14 +29,15 @@
         123.6
       ],
       "guild": "Siopa",
-      "idle": "Siopa's a fort and a turf-yard. The turf keeps Alainn Bin warm. The road keeps the turf moving. The road is my whole job."
+      "idle": "Siopa's a fort and a turf-yard. The turf keeps Alainn Bin warm. The road keeps the turf moving. The road is my whole job.",
+      "equipment": "Lysagh"
     },
     {
       "id": "bc_tomas",
       "zone": 205,
       "realm": 3,
       "name": "Tomas the Peat-Cutter",
-      "model": 337,
+      "model": 305,
       "level": 36,
       "pos": [
         480,
@@ -43,14 +45,15 @@
         122.2
       ],
       "guild": "the Turf-Cutters",
-      "idle": "Thirty years cutting turf. You find things. Bog butter. A boot. Last week, a gold collar the size of my head."
+      "idle": "Thirty years cutting turf. You find things. Bog butter. A boot. Last week, a gold collar the size of my head.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "sadhbh",
       "zone": 205,
       "realm": 3,
       "name": "Old Sadhbh",
-      "model": 365,
+      "model": 957,
       "level": 48,
       "pos": [
         1300,
@@ -58,28 +61,30 @@
         123.6
       ],
       "guild": "Keener",
-      "idle": "I've keened for three chieftains. The banshee keened first, every time."
+      "idle": "I've keened for three chieftains. The banshee keened first, every time.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "steward_conn",
       "zone": 205,
       "realm": 3,
       "name": "Steward Conn",
-      "model": 337,
+      "model": 360,
       "level": 46,
       "pos": [
         1318,
         1334,
         123.6
       ],
-      "idle": "The Chieftess is well. Perfectly well. Please don't trouble her."
+      "idle": "The Chieftess is well. Perfectly well. Please don't trouble her.",
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     },
     {
       "id": "bc_ruairc",
       "zone": 205,
       "realm": 3,
       "name": "Captain Ruairc",
-      "model": 337,
+      "model": 537,
       "level": 48,
       "pos": [
         1272,
@@ -87,14 +92,15 @@
         123.6
       ],
       "guild": "the Clann of Alainn Bin",
-      "idle": "The Chieftess holds Alainn Bin. I hold everything she can see from her window. Lately, that's less."
+      "idle": "The Chieftess holds Alainn Bin. I hold everything she can see from her window. Lately, that's less.",
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
     },
     {
       "id": "bc_brid",
       "zone": 205,
       "realm": 3,
       "name": "Keener Brid",
-      "model": 365,
+      "model": 314,
       "level": 44,
       "pos": [
         1240,
@@ -102,14 +108,15 @@
         122.2
       ],
       "guild": "the Keeners of Cullen",
-      "idle": "We keen for the dead. Lately we read the lights too. A Keener has to know which lights mean a death."
+      "idle": "We keen for the dead. Lately we read the lights too. A Keener has to know which lights mean a death.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "lorcan_poet",
       "zone": 205,
       "realm": 3,
       "name": "Lorcan the Poet",
-      "model": 337,
+      "model": 956,
       "level": 40,
       "pos": [
         802,
@@ -119,14 +126,15 @@
       "during": [
         "lhiannan/s5",
         "lhiannan/s7"
-      ]
+      ],
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     },
     {
       "id": "banshee_npc",
       "zone": 205,
       "realm": 3,
       "name": "the Banshee of Cullen",
-      "model": 365,
+      "model": 1885,
       "level": 55,
       "pos": [
         1000,
@@ -165,7 +173,8 @@
             "level": 37
           },
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wayguards and their hounds are down. The Siopa road is open - and something glows in the post."
         },
         {
           "type": "search",
@@ -250,7 +259,8 @@
                 "template": 60161797,
                 "name": "Tomas the Peat-Cutter",
                 "level": 38,
-                "model": 337
+                "model": 305,
+                "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
               },
               "waves": {
                 "every_s": 20,
@@ -344,7 +354,8 @@
           "goal": "Kill Muroi, who holds the western siabra post about 1.4 km north-west of Captain Ruairc",
           "target": "Muroi",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Muroi falls at his post. His seal, when you prise it from his hand, is warm."
         },
         {
           "type": "kill",
@@ -415,7 +426,8 @@
             "level": 39
           },
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The waterwalkers sink back into the bog. At the causeway's head, Saemus watches you come."
         },
         {
           "type": "kill",
@@ -429,7 +441,8 @@
           "goal": "Kill Saemus at the head of the causeway",
           "target": "Saemus",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Saemus goes down on the causeway stones. Behind him the poles run on into the mist, every one lit."
         },
         {
           "type": "search",
@@ -444,7 +457,7 @@
             "name": "a lantern-pole, hung with a glowing bead",
             "model": 1347
           },
-          "text": "Each pole carries a bead of glass with a light in it, and the lights lean toward the tower like flowers toward the sun. A road of lights, for walking on the bog at night.",
+          "text": "Each pole carries a bead of glass with a light in it, and the lights lean toward the middle of the bog like flowers toward the sun. A road of lights, for walking on the bog at night.",
           "id": "s3"
         },
         {
@@ -489,11 +502,11 @@
           "type": "search",
           "zone": 205,
           "at": [
-            560,
-            800,
+            540,
+            760,
             123.6
           ],
-          "goal": "Gather the glowing pages from the reeds by the causeway about 360 m north-east of Fiona the Harper",
+          "goal": "Gather the glowing pages from the reeds by the causeway about 330 m north-east of Fiona the Harper",
           "clue": {
             "name": "pages of verse, faintly glowing",
             "model": 1347
@@ -521,7 +534,8 @@
             "model": 966
           },
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The last light goes out. The pages hang on the reeds, dark now, the ink still wet."
         },
         {
           "type": "talk",
@@ -565,8 +579,8 @@
           "type": "reach",
           "zone": 205,
           "at": [
-            570,
-            810,
+            535,
+            755,
             123.6
           ],
           "radius": 20,
@@ -590,14 +604,15 @@
             "level": 40
           },
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The wayguards break. Beyond the post, pages of verse flutter on the reeds."
         },
         {
           "type": "search",
           "zone": 205,
           "at": [
-            560,
-            800,
+            540,
+            760,
             123.6
           ],
           "goal": "Gather the scattered verses",
@@ -615,19 +630,20 @@
           "type": "kill",
           "zone": 205,
           "at": [
-            555,
-            918,
+            640,
+            1000,
             122.2
           ],
           "radius": 25,
-          "goal": "Cut through the bog creepers to the east",
+          "goal": "Cut through the bog creepers in the cuttings to the east",
           "mob": {
             "template": 60158591,
             "name": "bog creeper",
             "level": 40
           },
           "count": 5,
-          "id": "s4"
+          "id": "s4",
+          "text": "The creepers fall back into the cuttings. East, on a hummock in the bog, a thin man sits writing."
         },
         {
           "type": "talk",
@@ -788,7 +804,8 @@
             "level": 41
           },
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The muse in the reeds falls silent mid-song. Out in the bog, another voice takes up the same tune."
         },
         {
           "type": "kill",
@@ -863,7 +880,8 @@
             "level": 41
           },
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The black wraiths come apart like smoke. The keening stones stand clear, and the bog is very quiet."
         },
         {
           "type": "reach",
@@ -1233,7 +1251,8 @@
             "level": 42
           },
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The crusaders break on the road. Their torches hiss out in the ditch water."
         },
         {
           "type": "talk",
@@ -1289,7 +1308,8 @@
             "level": 43
           },
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The banishers fall among the pitch barrels. Their prayers stop, and the pyre stands unlit."
         },
         {
           "type": "search",
@@ -1361,7 +1381,8 @@
             "level": 43
           },
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The cleansers are down. The reeds smoulder, but the fire hasn't caught the peat."
         },
         {
           "type": "kill",
@@ -1424,12 +1445,12 @@
           "type": "reach",
           "zone": 205,
           "at": [
-            1080,
-            260,
-            123.6
+            1100,
+            190,
+            130.0
           ],
           "radius": 25,
-          "goal": "Gather below the Azure camp on the north road about 1.0 km north of Captain Ruairc",
+          "goal": "Gather under the Azure camp on the north road about 1.1 km north of Captain Ruairc",
           "text": "Blue banners with the crown crossed out. Somewhere a man is preaching about fire.",
           "id": "s1"
         },
@@ -1462,7 +1483,8 @@
                 "template": 60158172,
                 "name": "Marshal Cathbarr",
                 "level": 50,
-                "health_mult": 4.5
+                "health_mult": 4.5,
+                "model": 290
               },
               "success": "Marshal Cathbarr falls.",
               "fail": "You fall back.",
@@ -1565,12 +1587,12 @@
           "type": "kill",
           "zone": 205,
           "at": [
-            700,
-            900,
-            123.5
+            765,
+            935,
+            123.6
           ],
           "radius": 25,
-          "goal": "Put out the bog-lights near the tower, at night about 640 m north-west of Keener Brid",
+          "goal": "Put out the bog-lights by the siabra watch-tower west of the Gemstone Tower, at night - about 590 m north-west of Keener Brid",
           "mob": {
             "template": 60161430,
             "name": "bog light",
@@ -1623,19 +1645,20 @@
           "type": "kill",
           "zone": 205,
           "at": [
-            820,
-            1040,
-            123.0
+            885,
+            1012,
+            124.6
           ],
           "radius": 25,
-          "goal": "Kill the glimmer wards at the tower gate about 470 m north-west of Keener Brid",
+          "goal": "Kill the glimmer wards at the tower gate about 410 m north-west of Keener Brid",
           "mob": {
             "template": 60161424,
             "name": "glimmer ward",
             "level": 44
           },
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wards break apart at the gate. Above you the tower's walls blaze - green, white and red."
         },
         {
           "type": "search",

@@ -1,18 +1,16 @@
 class_name ChatWindow
 extends ClassicWindow
-## One chat box. The game has two, as separate windows (owner 2026-10-09: "two separate boxes like the new
-## version" - default.ini ChatWindow0 "Main" and ChatWindow1 "Combat"):
-##   Main   - chat (say, group, guild, zone, realm defense ...) with the typing line at its bottom. No tells: since
-##            2026-11-16 all talk is aloud (/say - bubbles over heads) but for the zone (/z) and realm defense (/rvr)
-##            channels, where your realm asks for and answers help
-##   Combat - combat, spells, loot and system messages (the client's "PageUpSys / PageDownSys" box; patch 1.65 added
-##            a toggleable "Resists Changed" channel to it)
-## Each box moves by its corner handle, resizes by its top or right edge, and shows the message types chosen for it
-## in Options > CHAT (saved in settings [chat_<id>]). The client keeps 65 per-channel switches per chat window
-## (default.ini ChatChannels0 / 1, SystemMessages0 / 1); its names for them are in its text tables (not decoded
-## yet), so the type names below are ours, grouped like the client's chat tabs.
-## Placement (owner 2026-10-09): the combat box on top, the chat box below it at the bottom left. Frame: chatext.bmp
-## holds two stacked 512x64 boxes; Combat uses the upper one, Main the lower, each as a nine-patch.
+## The chat, ours (owner 2026-12-04: "update and modernize the chat windows (getting rid of the default ones) with tabs,
+## clear scale buttons, etc. I want the combat window to be able to be put in as a tab with the chat"; the tabs
+## "General (all chat, as it is now) / Local (/say and /yell only) / Loot / Combat"). One parchment window with a row
+## of tabs, each tab its own log of the message types chosen for it (Options > CHAT); a tab with new lines you
+## haven't seen is marked. A- / A+ make this window's text smaller or bigger. Any tab but GENERAL can be pulled out
+## into a window of its own - drag the tab out, or its [^] button - and put back the same way ([v], or drag it onto
+## the chat's tabs); the second window ("chat_combat", the old combat box) holds what is pulled out, and is hidden
+## while it holds nothing. The typing line stays at the bottom of the main window. No tells: since 2026-11-16 all talk
+## is aloud (/say - bubbles over heads) but for the zone (/z) and realm defense (/rvr) channels.
+## Kept in settings.cfg [chat_tabs]: each tab's types ("types_<tab>") and which are pulled out ("out"); each window's
+## text size in [chat_<id>] "text_k".
 
 const TYPES := [
 	["say", "SAY"], ["yell", "YELLS"], ["zone", "ZONE (/Z)"], ["rvr", "REALM DEFENSE (/RVR)"], ["group", "GROUP"], ["guild", "GUILD"],
@@ -22,135 +20,301 @@ const TYPES := [
 	["combat_others", "OTHERS' COMBAT"], ["damage_taken", "DAMAGE TAKEN"], ["spells", "SPELLS"],
 	["resists", "RESISTS CHANGED"], ["loot", "LOOT / MONEY"], ["merchant", "MERCHANTS / TRADE"], ["error", "ERRORS"],
 	["npc", "NPC SPEECH"]]
-const DEFAULTS := {
+## [id, name, the types it shows at first]
+const TABS := [
+	# GENERAL is people talking and nothing else (owner 2026-12-04: it "has the combat and loot logs in it. Should only
+	# be /zone /say /yell" - they came in as system messages, which it showed): the channels people speak on. What the
+	# game says (system, errors, command output) is with the combat log; NPCs and emotes are LOCAL.
+	["general", "GENERAL", ["say", "yell", "zone", "rvr", "group", "guild", "officer", "alliance", "broadcast", "advice",
+			"chatgroup"]],
+	["local", "LOCAL", ["say", "yell", "emote", "npc"]],
+	["loot", "LOOT", ["loot", "merchant"]],
+	["combat", "COMBAT", ["combat", "combat_others", "damage_taken", "spells", "resists", "system", "error", "help"]]]
+const TYPES_VERSION := 2                         # (a tab's kept types from before this are dropped once: the new split)
+const DEFAULTS := {                              # (each window's types as they were: the options' old two columns)
 	"main": ["say", "yell", "zone", "rvr", "group", "guild", "officer", "alliance", "broadcast", "emote", "advice", "chatgroup",
 			"help", "npc"],
 	"combat": ["system", "combat", "combat_others", "damage_taken", "spells", "resists", "loot", "merchant", "error"]}
-const COLORS := {"system": Color(0.95, 0.9, 0.6), "say": Color(1, 1, 1), "help": Color(0.6, 0.85, 1.0),
-		"error": Color(1.0, 0.5, 0.4), "loot": Color(0.6, 1.0, 0.6), "zone": Color(1.0, 0.8, 0.45),
-		"rvr": Color(1.0, 0.5, 0.45), "yell": Color(1.0, 0.42, 0.36),
-		"group": Color(0.55, 0.85, 1.0), "guild": Color(0.5, 1.0, 0.5), "emote": Color(1.0, 0.85, 0.6),
-		"combat": Color(1.0, 0.75, 0.55), "spells": Color(0.75, 0.75, 1.0)}
+## Each message type's ink on the parchment.
+const COLORS := {"system": Color(0.36, 0.26, 0.10), "say": Color(0.22, 0.12, 0.06), "help": Color(0.10, 0.30, 0.50),
+		"error": Color(0.62, 0.12, 0.08), "loot": Color(0.16, 0.40, 0.12), "merchant": Color(0.30, 0.34, 0.10),
+		"zone": Color(0.55, 0.32, 0.04), "rvr": Color(0.62, 0.16, 0.10), "yell": Color(0.66, 0.14, 0.10),
+		"group": Color(0.08, 0.32, 0.55), "guild": Color(0.10, 0.42, 0.14), "emote": Color(0.45, 0.30, 0.18),
+		"combat": Color(0.50, 0.24, 0.06), "combat_others": Color(0.42, 0.34, 0.26), "damage_taken": Color(0.62, 0.12, 0.08),
+		"spells": Color(0.26, 0.20, 0.52), "resists": Color(0.30, 0.22, 0.48), "npc": Color(0.32, 0.18, 0.30)}
+const MAX_LINES := 600
+const TAB_H := 16.0
+const K_MIN := 0.7
+const K_MAX := 1.9
 
-var role := "main"                            # "main" (with the typing line) or "combat"
-var types: Array = []
-var _log: RichTextLabel
+var role := "main"                            # "main" (with the typing line and GENERAL) or "combat" (pulled-out tabs)
+var types: Array = []                         # (every type its tabs show - for whoever asks)
+var tabs: Array = []                          # [{id, name, types, lg (its log), button, unread}]
+var current := ""
+var text_k := 1.0
+var _strip: HBoxContainer
+var _tools: HBoxContainer
+var _pop: Button
 var _input: LineEdit
+var _log: RichTextLabel                       # (the shown tab's log)
 
 
-## The box frame: the upper chatext box for Main, the lower for Combat, stretched as a nine-patch.
-func set_frame(frame_bitmap: String, frame_rect := Rect2()) -> void:
+## Its sheet: parchment, as every window of ours.
+func set_frame(frame_bitmap: String, _frame_rect := Rect2()) -> void:
 	frame_name = frame_bitmap
 	if frame:
 		frame.queue_free()
-	var holder := Control.new()
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.scale = Vector2(0.25, 0.25)
-	var np := NinePatchRect.new()
-	np.texture = UiArt.tex(frame_bitmap)
-	np.region_rect = Rect2(0, (0 if role == "combat" else 64) * UiArt.K, 512 * UiArt.K, 64 * UiArt.K)
-	var sides := [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]
-	var m := [3, 12, 12, 3]
-	for i in 4:
-		np.set_patch_margin(sides[i], int(m[i] * UiArt.K))
-	np.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(np)
-	add_child(holder)
-	move_child(holder, 0)
-	frame = holder
 	if size == Vector2.ZERO:
 		size = Vector2(312, 120)
+	frame = load("res://game/ui/parchment_skin.gd").paper(size)
+	add_child(frame)
+	move_child(frame, 0)
 	_fit_frame()
 
 
 func _fit_frame() -> void:
-	if frame and frame.get_child_count() > 0:
-		frame.size = size * 4.0
-		(frame.get_child(0) as Control).size = size * 4.0
+	if frame and frame.name == "Paper":
+		load("res://game/ui/parchment_skin.gd").fit(frame, size)
 	_layout()
 
 
 func build() -> void:
-	closable = role != "main"
-	min_size = Vector2(160, 50)
-	max_size = Vector2(900, 480)
+	closable = false
+	min_size = Vector2(200, 64)
+	max_size = Vector2(1000, 560)
 	var cfg := UiArt.load_settings()
-	types = cfg.get_value("chat_" + window_id, "types", (DEFAULTS[role] as Array).duplicate())
-	# (2026-11-16: the zone and realm defense channels are new - a chat box saved before them gets them where it had
-	# tells or broadcasts; tells are gone)
-	if not cfg.get_value("chat_" + window_id, "zone_rvr", false):
-		if "send" in types or "broadcast" in types:
-			for k in ["zone", "rvr"]:
-				if not k in types:
-					types.append(k)
-		types.erase("send")
-		cfg.set_value("chat_" + window_id, "types", types)
-		cfg.set_value("chat_" + window_id, "zone_rvr", true)
-		UiArt.save_settings(cfg)
-	# (yells got their own type the same day: a box with say gets them)
-	if not cfg.get_value("chat_" + window_id, "yell_type", false):
-		if "say" in types and not "yell" in types:
-			types.append("yell")
-		cfg.set_value("chat_" + window_id, "types", types)
-		cfg.set_value("chat_" + window_id, "yell_type", true)
-		UiArt.save_settings(cfg)
-	_log = RichTextLabel.new()
-	_log.scroll_following = true
-	_log.bbcode_enabled = true
-	_log.add_theme_font_override("normal_font", UiArt.font(false, "chat"))
-	_log.add_theme_font_override("bold_font", UiArt.font(true, "chat"))
-	_log.add_theme_color_override("default_color", UiArt.CREAM)
-	_log.mouse_filter = Control.MOUSE_FILTER_PASS
-	UiArt.themed(_log)
-	add_child(_log)
+	text_k = clampf(float(cfg.get_value("chat_" + window_id, "text_k", 1.0)), K_MIN, K_MAX)
+	_strip = HBoxContainer.new()
+	_strip.add_theme_constant_override("separation", 2)
+	_strip.mouse_filter = Control.MOUSE_FILTER_PASS
+	add_child(_strip)
+	_tools = HBoxContainer.new()
+	_tools.add_theme_constant_override("separation", 2)
+	add_child(_tools)
+	_pop = _tool_button("^" if role == "main" else "v", "PULL THIS TAB OUT INTO ITS OWN WINDOW" if role == "main" else "PUT THIS TAB BACK IN THE CHAT")
+	_pop.pressed.connect(_pop_pressed)
+	var smaller := _tool_button("A-", "SMALLER TEXT")
+	smaller.pressed.connect(func(): set_text_k(text_k - 0.1))
+	var bigger := _tool_button("A+", "BIGGER TEXT")
+	bigger.pressed.connect(func(): set_text_k(text_k + 0.1))
 	if role == "main":
 		_input = LineEdit.new()
 		_input.add_theme_font_override("font", UiArt.font(true, "chat"))
-		_input.add_theme_color_override("font_color", UiArt.CREAM)
-		var box := StyleBoxFlat.new()
-		box.bg_color = Color(0, 0, 0, 0.6)
-		box.set_content_margin_all(1)
-		_input.add_theme_stylebox_override("normal", box)
-		_input.add_theme_stylebox_override("focus", box)
 		_input.visible = false
+		_input.placeholder_text = "SAY SOMETHING, OR /COMMAND"
 		_input.text_submitted.connect(_send)
 		_input.gui_input.connect(func(e: InputEvent):
 			if e is InputEventKey and e.pressed and e.keycode == KEY_ESCAPE:
 				stop_typing()
 				_input.accept_event())
-		UiArt.themed(_input)
 		add_child(_input)
+		var out: Array = cfg.get_value("chat_tabs", "out", [])
+		for t in TABS:
+			if not String(t[0]) in out or String(t[0]) == "general":
+				_add_tab(_make_tab(t, cfg))
+		_show_tab(String(cfg.get_value("chat_tabs", "current", "general")))
 	resized_by_user.connect(_layout)
+	load("res://game/ui/parchment_skin.gd").dress_panel(self, "chat")
 	apply_text()
 
 
-## Its text size (Options > Interface > TEXT AND FONTS: "chat").
-func apply_text() -> void:
-	if _log == null:
+func _tool_button(t: String, tip: String) -> Button:
+	var b := UiArt.button(t, Vector2(20, TAB_H - 2), 8)
+	b.tooltip_text = tip
+	b.focus_mode = Control.FOCUS_NONE
+	_tools.add_child(b)
+	return b
+
+
+## The main window's pulled-out tabs, into the other window (GameUI calls this once both are built).
+func take_out_saved(main: ChatWindow) -> void:
+	if role != "combat":
 		return
-	_log.add_theme_font_size_override("normal_font_size", UiArt.tsize(10, "chat"))
-	_log.add_theme_font_size_override("bold_font_size", UiArt.tsize(10, "chat"))
+	var cfg := UiArt.load_settings()
+	var out: Array = cfg.get_value("chat_tabs", "out", [])
+	for t in TABS:
+		if String(t[0]) in out and String(t[0]) != "general":
+			_add_tab(_make_tab(t, cfg))
+	_show_tab(String(cfg.get_value("chat_tabs", "current_out", "")))
+	visible = not tabs.is_empty()
+
+
+func _make_tab(t: Array, cfg: ConfigFile) -> Dictionary:
+	var id := String(t[0])
+	var lg := RichTextLabel.new()
+	lg.scroll_following = true
+	lg.bbcode_enabled = true
+	lg.selection_enabled = true
+	lg.mouse_filter = Control.MOUSE_FILTER_PASS
+	lg.set_meta("no_ink", true)                           # (its lines are inked as they come: COLORS)
+	UiArt.themed(lg)
+	var kept = cfg.get_value("chat_tabs", "types_" + id, null) if int(cfg.get_value("chat_tabs", "types_version", 1)) >= TYPES_VERSION else null
+	return {"id": id, "name": String(t[1]), "types": kept if kept is Array else (t[2] as Array).duplicate(),
+			"lg": lg, "button": null, "unread": false}
+
+
+func _add_tab(tab: Dictionary) -> void:
+	var lg: RichTextLabel = tab.lg
+	if lg.get_parent():
+		lg.get_parent().remove_child(lg)
+	add_child(lg)
+	lg.visible = false
+	var b := TabButton.new()
+	b.chat = self
+	b.tab_id = String(tab.id)
+	b.text = String(tab.name)
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, TAB_H)
+	b.add_theme_font_override("font", UiArt.font(true))
+	b.add_theme_font_size_override("font_size", 8)
+	b.pressed.connect(_show_tab.bind(String(tab.id)))
+	_strip.add_child(b)
+	tab.button = b
+	tabs.append(tab)
+	_refresh_types()
+	_style_tabs()
+
+
+func _remove_tab(id: String) -> Dictionary:
+	for i in tabs.size():
+		if String(tabs[i].id) == id:
+			var tab: Dictionary = tabs[i]
+			tabs.remove_at(i)
+			if tab.button:
+				(tab.button as Control).queue_free()
+				tab.button = null
+			if current == id:
+				current = ""
+				_show_tab(String(tabs[0].id) if not tabs.is_empty() else "")
+			_refresh_types()
+			return tab
+	return {}
+
+
+func find_tab(id: String) -> Dictionary:
+	for t in tabs:
+		if String(t.id) == id:
+			return t
+	return {}
+
+
+func _show_tab(id: String) -> void:
+	if find_tab(id).is_empty():
+		id = String(tabs[0].id) if not tabs.is_empty() else ""
+	current = id
+	_log = null
+	for t in tabs:
+		var on := String(t.id) == id
+		(t.lg as Control).visible = on
+		if on:
+			_log = t.lg
+			t.unread = false
+	if _pop:
+		_pop.visible = not tabs.is_empty() and (role != "main" or id != "general")
+	_style_tabs()
+	_layout()
+	if id != "" and is_inside_tree():
+		var cfg := UiArt.load_settings()
+		cfg.set_value("chat_tabs", "current" if role == "main" else "current_out", id)
+		UiArt.save_settings(cfg)
+
+
+## The tabs' look: the shown one red-inked and underlined, one with unseen lines marked.
+func _style_tabs() -> void:
+	for t in tabs:
+		var b: Button = t.button
+		if b == null:
+			continue
+		var on := String(t.id) == current
+		b.text = String(t.name) + (" *" if bool(t.unread) and not on else "")
+		var col := Color(0.55, 0.12, 0.06) if on else (Color(0.62, 0.40, 0.06) if bool(t.unread) else Color(0.30, 0.15, 0.08))
+		b.add_theme_color_override("font_color", col)
+		b.add_theme_color_override("font_hover_color", Color(0.55, 0.12, 0.06))
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.98, 0.92, 0.76, 0.9) if on else Color(0.86, 0.76, 0.56, 0.55)
+		sb.border_color = Color(0.30, 0.15, 0.08, 0.55)
+		sb.set_border_width_all(1)
+		sb.border_width_bottom = 0 if on else 1
+		sb.set_corner_radius_all(2)
+		sb.content_margin_left = 6
+		sb.content_margin_right = 6
+		sb.set_meta("_washed", true)
+		for k in ["normal", "hover", "pressed", "focus"]:
+			b.add_theme_stylebox_override(k, sb)
+
+
+func _refresh_types() -> void:
+	var all: Array = []
+	for t in tabs:
+		for k in t.types:
+			if not k in all:
+				all.append(k)
+	types = all
+
+
+## A tab's types (Options > CHAT), kept.
+func set_tab_types(id: String, t: Array) -> void:
+	var tab := find_tab(id)
+	if tab.is_empty():
+		return
+	tab.types = t
+	_refresh_types()
+	var cfg := UiArt.load_settings()
+	if int(cfg.get_value("chat_tabs", "types_version", 1)) < TYPES_VERSION:      # (the old split's kept lists go)
+		for tb in TABS:
+			if cfg.has_section_key("chat_tabs", "types_" + String(tb[0])):
+				cfg.erase_section_key("chat_tabs", "types_" + String(tb[0]))
+		for tb2 in tabs:
+			if String(tb2.id) != id:
+				cfg.set_value("chat_tabs", "types_" + String(tb2.id), tb2.types)
+		cfg.set_value("chat_tabs", "types_version", TYPES_VERSION)
+	cfg.set_value("chat_tabs", "types_" + id, t)
+	UiArt.save_settings(cfg)
+
+
+## (the old two-box options, kept for anything that still calls it: the shown tab's types)
+func set_types(t: Array) -> void:
+	set_tab_types(current, t)
+
+
+func set_text_k(k: float) -> void:
+	text_k = clampf(snappedf(k, 0.05), K_MIN, K_MAX)
+	var cfg := UiArt.load_settings()
+	cfg.set_value("chat_" + window_id, "text_k", text_k)
+	UiArt.save_settings(cfg)
+	apply_text()
+
+
+## Its text size: Options > Interface > TEXT AND FONTS ("chat"), times this window's A- / A+.
+func apply_text() -> void:
+	var fs := maxi(6, roundi(UiArt.tsize(10, "chat") * text_k))
+	for t in tabs:
+		var lg: RichTextLabel = t.lg
+		lg.add_theme_font_override("normal_font", UiArt.font(false, "chat"))
+		lg.add_theme_font_override("bold_font", UiArt.font(true, "chat"))
+		lg.add_theme_font_size_override("normal_font_size", fs)
+		lg.add_theme_font_size_override("bold_font_size", fs)
+		lg.add_theme_color_override("default_color", Color(0.30, 0.15, 0.08))
 	if _input:
-		_input.add_theme_font_size_override("font_size", UiArt.tsize(9, "chat"))
+		_input.add_theme_font_size_override("font_size", maxi(6, roundi(UiArt.tsize(9, "chat") * text_k)))
 	_layout()
 
 
 func _layout() -> void:
-	if _log == null:
+	if _strip == null:
 		return
-	_log.position = Vector2(8, 12)
-	_log.size = Vector2(size.x - 22, size.y - ((19.0 + maxf(15.0, UiArt.tsize(9, "chat") + 6.0)) if _input else 16.0))
+	_strip.position = Vector2(16, 2)
+	_strip.size = Vector2(size.x - 16 - 72, TAB_H)
+	_tools.position = Vector2(size.x - 70, 2)
+	_tools.size = Vector2(68, TAB_H)
+	var ih := maxf(16.0, UiArt.tsize(9, "chat") * text_k + 7.0) if _input else 0.0
+	for t in tabs:
+		var lg: RichTextLabel = t.lg
+		lg.position = Vector2(8, TAB_H + 8)
+		lg.size = Vector2(size.x - 14, size.y - TAB_H - 12 - (ih + 4.0 if _input else 0.0))
 	if _input:
-		var ih := maxf(15.0, UiArt.tsize(9, "chat") + 6.0)
 		_input.position = Vector2(6, size.y - 4 - ih)
-		_input.size = Vector2(size.x - 20, ih)
-
-
-func set_types(t: Array) -> void:
-	types = t
-	var cfg := UiArt.load_settings()
-	cfg.set_value("chat_" + window_id, "types", types)
-	UiArt.save_settings(cfg)
+		_input.size = Vector2(size.x - 12, ih)
 
 
 func typing() -> bool:
@@ -174,17 +338,140 @@ func stop_typing() -> void:
 	_input.text = ""
 
 
-## A message of one type; shown only if this box has that type switched on (GameUI sends every message to both).
+## A message of one type, into every tab of this window that shows that type (GameUI sends every message to both
+## windows; a tab lives in only one of them).
 func add_line(text: String, kind := "system") -> void:
-	if not kind in types:
-		return
-	var c: Color = COLORS.get(kind, UiArt.CREAM)
-	_log.append_text("[color=#%s]%s[/color]\n" % [c.to_html(false), text.replace("[", "[lb]")])
+	var c: Color = COLORS.get(kind, Color(0.30, 0.15, 0.08))
+	var line := "[color=#%s]%s[/color]\n" % [c.to_html(false), text.replace("[", "[lb]")]
+	var marked := false
+	for t in tabs:
+		if not kind in t.types:
+			continue
+		var lg: RichTextLabel = t.lg
+		lg.append_text(line)
+		if lg.get_paragraph_count() > MAX_LINES:
+			lg.remove_paragraph(0)
+		if String(t.id) != current and not bool(t.unread):
+			t.unread = true
+			marked = true
+	if marked:
+		_style_tabs()
 
 
 func scroll(pages: int) -> void:
+	if _log == null:
+		return
 	var sb := _log.get_v_scroll_bar()
 	sb.value += pages * _log.size.y * 0.9
+
+
+## The other chat window (the main one's pulled-out tabs live there).
+func _other() -> ChatWindow:
+	var ui = get_parent().get_parent() if get_parent() else null
+	if ui == null:
+		return null
+	var o = ui.get("chat_combat") if role == "main" else ui.get("chat")
+	return o as ChatWindow
+
+
+func _pop_pressed() -> void:
+	if role == "main":
+		pull_out(current)
+	else:
+		put_back(current)
+
+
+## A tab out of the main window into the other (shown), or back.
+func pull_out(id: String) -> void:
+	var o := _other()
+	if o == null or role != "main" or id == "general" or find_tab(id).is_empty():
+		return
+	var tab := _remove_tab(id)
+	o._add_tab(tab)
+	o._show_tab(id)
+	o.apply_text()
+	if not o.visible:
+		o.show_window()
+	_save_out()
+
+
+func put_back(id: String) -> void:
+	var o := _other()
+	if o == null or role == "main" or find_tab(id).is_empty():
+		return
+	var tab := _remove_tab(id)
+	o._add_tab(tab)
+	o._show_tab(id)
+	o.apply_text()
+	if tabs.is_empty():
+		hide_window()
+	_save_out()
+
+
+func _save_out() -> void:
+	var main := self if role == "main" else _other()
+	if main == null:
+		return
+	var out: Array = []
+	for t in TABS:
+		if main.find_tab(String(t[0])).is_empty():
+			out.append(String(t[0]))
+	var cfg := UiArt.load_settings()
+	cfg.set_value("chat_tabs", "out", out)
+	UiArt.save_settings(cfg)
+
+
+## A tab dropped on this window's tabs: taken in.
+func take_dropped(id: String) -> void:
+	if not find_tab(id).is_empty():
+		return
+	if role == "main":
+		var o := _other()
+		if o:
+			o.put_back(id)
+	else:
+		var o := _other()
+		if o:
+			o.pull_out(id)
+
+
+## A tab's button: click to show it; drag it out of the window to pull it out, onto the other window's tabs to move
+## it there.
+class TabButton extends Button:
+	var chat: ChatWindow
+	var tab_id := ""
+
+	func _get_drag_data(_p: Vector2) -> Variant:
+		if tab_id == "general":
+			return null
+		var l := Label.new()
+		l.text = text
+		set_drag_preview(l)
+		return {"kind": "chat_tab", "id": tab_id, "from": chat.role}
+
+	func _can_drop_data(_p: Vector2, data: Variant) -> bool:
+		return data is Dictionary and String(data.get("kind", "")) == "chat_tab" and String(data.get("from", "")) != chat.role
+
+	func _drop_data(_p: Vector2, data: Variant) -> void:
+		chat.take_dropped(String(data.id))
+
+	func _notification(what: int) -> void:
+		# dragged off its window and let go anywhere else: pulled out (from the chat) / put back (from the other)
+		if what == NOTIFICATION_DRAG_END and chat and is_instance_valid(chat) and tab_id != "general":
+			var vp := get_viewport()
+			if vp and not vp.gui_is_drag_successful() and _dragging:
+				_dragging = false
+				var mp := chat.get_global_mouse_position()
+				if not chat.get_global_rect().has_point(mp):
+					if chat.role == "main":
+						chat.pull_out(tab_id)
+					else:
+						chat.put_back(tab_id)
+		if what == NOTIFICATION_DRAG_BEGIN:
+			var d = get_viewport().gui_get_drag_data()
+			_dragging = d is Dictionary and String(d.get("kind", "")) == "chat_tab" and String(d.get("id", "")) == tab_id
+
+	var _dragging := false
 
 
 ## /macro <name> <command>: the client's own macro command (owner 2026-10-11: "/macro bard /spawn bard") - a macro

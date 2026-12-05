@@ -89,14 +89,14 @@
      "boss": {
       "template": 60167576,
       "name": "Gnarn Bone-Crown",
-      "level": 15,
+      "level": 14,
       "size": 76,
       "pos": [
        673,
        340,
        119.1
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -227,9 +227,9 @@
         126.5
        ],
        [
-        906,
-        547,
-        141.5
+        928,
+        660,
+        117.6
        ]
       ],
       "mobs": [
@@ -362,7 +362,19 @@
          2
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60162261,
+        "level": [
+         2,
+         2
+        ],
+        "name": "huldu child"
+       },
+       "say": "Huldu children come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Ingrid the Herder. \"They came from over there - let's finish this.\"",
      "fail": "Ingrid the Herder falls. The attackers are left to do as they please - for now.",
@@ -439,14 +451,14 @@
      "boss": {
       "template": 60162266,
       "name": "The Huldu Queen",
-      "level": 7,
+      "level": 6,
       "size": 67,
       "pos": [
        1026,
        1441,
        118.2
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -850,14 +862,14 @@
      "boss": {
       "template": 60168024,
       "name": "The Wood-Eater Matriarch",
-      "level": 8,
+      "level": 7,
       "size": 50,
       "pos": [
        1072,
        1068,
        117.9
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -871,7 +883,20 @@
          3
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 60168015,
+        "name": "wood-eater grub",
+        "level": [
+         3,
+         3
+        ]
+       },
+       "say": "Grubs come squirming out of the rotten wood!"
+      }
      },
      "success": "The Wood-Eater Matriarch falls. The guard post will hear of this in the taverns tonight.",
      "fail": "The Wood-Eater Matriarch slips away - for now.",
@@ -1130,9 +1155,9 @@
         132.4
        ],
        [
-        1097,
-        33,
-        221.9
+        1099,
+        166,
+        134.3
        ]
       ],
       "mobs": [
@@ -1152,7 +1177,19 @@
          13
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60162181,
+        "level": [
+         10,
+         13
+        ],
+        "name": "hobyah whelp"
+       },
+       "say": "Hobyah whelps come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"The tower holds! Drinks are on me when the quartermaster isn't looking.\"",
      "success": "The hobyahs break off the attack. Veldon Watchtower holds.",
@@ -1261,9 +1298,9 @@
         132.4
        ],
        [
-        1097,
-        33,
-        221.9
+        1099,
+        166,
+        134.3
        ]
       ],
       "mobs": [
@@ -1283,7 +1320,19 @@
          13
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60162181,
+        "level": [
+         10,
+         13
+        ],
+        "name": "hobyah whelp"
+       },
+       "say": "Hobyah whelps come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Veldon Watchtower is ours again. The quartermaster will be glad to see you.\"",
      "success": "Veldon Watchtower is held by the realm again. Its garrison and quartermaster are back.",
@@ -1537,14 +1586,14 @@
      "boss": {
       "template": 60162171,
       "name": "Snaggletooth",
-      "level": 5,
+      "level": 4,
       "size": 50,
       "pos": [
        1326,
        566,
        125.1
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -1670,9 +1719,9 @@
         137.1
        ],
        [
-        1263,
-        886,
-        198.7
+        1230,
+        919,
+        125.5
        ]
       ],
       "mobs": [
@@ -1733,9 +1782,9 @@
      "objective": "Turn the hounds running before the Moon-Howler",
      "announce": "Every hound in the vale is running from Darkness Falls tonight - and they'll tear through anyone in the way! Turn them!",
      "center": [
-      260,
-      660,
-      202.6
+      285,
+      672,
+      185.3
      ],
      "radius": 90,
      "time_s": 900,
@@ -1786,9 +1835,9 @@
      "objective": "Bring down the Moon-Howler",
      "announce": "The Moon-Howler: a grey wolf as big as a horse, frost smoking off its fur. It howls at the moon, and the moon seems to flinch. A fight for the whole vale - bring friends.",
      "center": [
-      260,
-      660,
-      202.6
+      285,
+      672,
+      185.3
      ],
      "radius": 110,
      "time_s": 1500,
@@ -1830,11 +1879,11 @@
       "level": 13,
       "size": 85,
       "pos": [
-       260,
-       660,
-       202.6
+       285,
+       672,
+       185.3
       ],
-      "health_mult": 4,
+      "health_mult": 1.8,
       "guild": "out of the endless winter"
      },
      "adds": {
@@ -1911,43 +1960,44 @@
      "objective": "Keep Seeress Asa alive while she breaks the sermon",
      "announce": "The vendo are gathering at the Vendo Caverns to hear a dragon-preacher! Seeress Asa of Haggerfel has gone to break his sermon with the old songs - keep her alive!",
      "center": [
-      690,
-      230,
-      124.0
+      770,
+      270,
+      119.5
      ],
      "radius": 70,
      "duration_s": 180,
      "protect": {
       "template": 60157473,
-      "model": 157,
+      "model": 165,
       "guild": "the Volur of Haggerfel",
       "name": "Seeress Asa",
       "level": 10,
       "pos": [
-       690,
-       230,
-       124.0
+       770,
+       270,
+       119.5
       ],
-      "health_mult": 8
+      "health_mult": 8,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
      },
      "waves": {
       "every_s": 25,
       "count": 3,
       "from": [
        [
-        650,
-        200,
-        164.6
+        731,
+        248,
+        117.0
        ],
        [
-        740,
-        260,
-        117.7
+        792,
+        231,
+        120.0
        ],
        [
-        700,
-        300,
-        118.7
+        815,
+        270,
+        119.9
        ]
       ],
       "mobs": [
@@ -1969,7 +2019,19 @@
         ],
         "guild": "the Red Eye"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60167594,
+        "level": [
+         8,
+         10
+        ],
+        "name": "vendo youngling"
+       },
+       "say": "Vendo younglings come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"The old songs are older than his dragon. They remember.\"",
      "success": "The drums stop. The vendo look at each other - and their red-eyed shaman shrieks and charges.",
@@ -1989,9 +2051,9 @@
      "objective": "Defeat the Red-Eye Shaman",
      "announce": "The Red-Eye Shaman, a dragon's eye painted across his whole face: 'The Mother sees you!'",
      "center": [
-      690,
-      230,
-      124.0
+      770,
+      270,
+      119.5
      ],
      "radius": 70,
      "time_s": 1200,
@@ -2001,11 +2063,11 @@
       "level": 12,
       "size": 60,
       "pos": [
-       690,
-       230,
-       124.0
+       770,
+       270,
+       119.5
       ],
-      "health_mult": 3,
+      "health_mult": 1.8,
       "guild": "of the Red Eye"
      },
      "adds": {

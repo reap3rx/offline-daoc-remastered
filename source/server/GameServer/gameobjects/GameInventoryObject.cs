@@ -632,7 +632,7 @@ namespace DOL.GS
 
         public static bool IsBackpackSlot(eInventorySlot slot)
         {
-            return slot is >= eInventorySlot.FirstBackpack and <= eInventorySlot.LastBackpack;
+            return Backpack.IsBackpack(slot);            // the 40 and the bought places (Backpack.cs)
         }
 
         public static bool IsEquipmentSlot(eInventorySlot slot)

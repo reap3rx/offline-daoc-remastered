@@ -58,7 +58,8 @@
     70,
     450
    ],
-   "roam": 300
+   "roam": 300,
+   "model": 569
   },
   "frigid broadleaf": {
    "from": "frigid broadleaf",
@@ -353,7 +354,8 @@
    "spawn": {
     "bounty hunter leader": 1,
     "bounty hunter": 5
-   }
+   },
+   "dress": "bandits"
   },
   {
    "id": "pocket_cyclops",
@@ -379,7 +381,8 @@
    "respawn": 420,
    "spawn": {
     "undead soldier": 6
-   }
+   },
+   "dress": "cairn"
   },
   {
    "id": "pocket_wolverines",
@@ -399,8 +402,8 @@
    "id": "cp1_garrison",
    "kind": "camp",
    "at": [
-    52000,
-    18840
+    52400,
+    18200
    ],
    "r": 640,
    "respawn": 360,
@@ -408,7 +411,8 @@
     "fenrir mystic": 1,
     "fenrir soldier": 4,
     "winter wolf": 3
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "cp1_fells",
@@ -440,7 +444,8 @@
     "frore lich": 1,
     "fenrir soldier": 3,
     "chillsome wight": 3
-   }
+   },
+   "dress": "totem_stones"
   },
   {
    "id": "cp2_moor",
@@ -471,7 +476,8 @@
     "greater fenrir": 1,
     "savage winterwolf": 4,
     "fenrir soldier": 2
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "cp3_run",
@@ -514,7 +520,8 @@
     "greater fenrir": 1,
     "fenrir mystic": 2,
     "fenrir soldier": 4
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "cp4_camp",
@@ -550,8 +557,8 @@
    "id": "hatis_howe",
    "kind": "clear",
    "at": [
-    12800,
-    24000
+    11600,
+    24200
    ],
    "r": 2400,
    "names": [
@@ -614,6 +621,105 @@
     "Hati's Huntsman"
    ],
    "block": "all"
+  },
+  {
+   "id": "trappers_fire",
+   "kind": "scene",
+   "note": "The trappers' camp: Einar's fire, the trap-lines' hides and the carts",
+   "at": [
+    44000,
+    36000
+   ],
+   "r": 320,
+   "dress": "trappers"
+  },
+  {
+   "id": "bounty_camp",
+   "kind": "scene",
+   "note": "Out of the Red Daggers: the bounty hunters' camp on Sigrid's trail",
+   "at": [
+    31600,
+    41920
+   ],
+   "r": 200,
+   "dress": "bandits"
+  },
+  {
+   "id": "fenrir_hunt_camp",
+   "kind": "scene",
+   "note": "Sleipnir's Get: the fenrir hunting camp at the plain's edge",
+   "at": [
+    20200,
+    19400
+   ],
+   "r": 200,
+   "dress": "skinners"
+  },
+  {
+   "id": "sleipnir_watch",
+   "kind": "scene",
+   "note": "Sleipnir's Get: Hroald's watch-fire over the herd",
+   "at": [
+    16160,
+    14400
+   ],
+   "r": 160,
+   "dress": "lookouts"
+  },
+  {
+   "id": "howe_ridge",
+   "kind": "scene",
+   "note": "The King's March: the King's scouts' cold camp on the ridge above the howe",
+   "at": [
+    15920,
+    25120
+   ],
+   "r": 160,
+   "dress": "lookouts"
+  },
+  {
+   "id": "howe_mouth",
+   "kind": "scene",
+   "note": "Hati's Howe: the stones at the howe's mouth",
+   "at": [
+    11280,
+    24000
+   ],
+   "r": 300,
+   "dress": "cairn"
+  },
+  {
+   "id": "mystic_fire",
+   "kind": "scene",
+   "note": "The Mystics: the fenrir mystics' reading-fire",
+   "at": [
+    15680,
+    35520
+   ],
+   "r": 200,
+   "dress": "wicker_circle"
+  },
+  {
+   "id": "frost_stone",
+   "kind": "scene",
+   "note": "The Frost-Stones: a frost-stone on the Wraith Moor",
+   "at": [
+    30400,
+    24000
+   ],
+   "r": 160,
+   "dress": "totem_stones"
+  },
+  {
+   "id": "kol_camp",
+   "kind": "scene",
+   "note": "Old Debts (Midgard companion story): Kol Oathless's camp",
+   "at": [
+    55800,
+    7400
+   ],
+   "r": 200,
+   "dress": "outlaws"
   }
  ]
 }

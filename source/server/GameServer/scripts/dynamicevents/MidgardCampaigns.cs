@@ -30,7 +30,7 @@ namespace DOL.GS.DynamicEvents
             Names = new[] { "the trappers' camp", "the Icestrider Fells", "the Wraith Moor", "the Winterwolf Run", "the Fenrir Camp" },
             Posts = new[]
             {
-                null, new[] { 1300.0, 471.0, 111.7 }, new[] { 850.0, 650.0, 133.2 }, new[] { 650.0, 1100.0, 127.6 }, new[] { 450.0, 800.0, 119.2 }
+                null, new[] { 1310.0, 455.0, 100.6 }, new[] { 850.0, 650.0, 133.2 }, new[] { 650.0, 1100.0, 127.6 }, new[] { 450.0, 800.0, 119.2 }
             },
             HeldSites = new[]
             {
@@ -40,7 +40,7 @@ namespace DOL.GS.DynamicEvents
                 new[] { "cp3_garrison", "cp3_run", "moon_hunt" },
                 new[] { "cp4_garrison", "cp4_camp" }
             },
-            Seat = new[] { 320.0, 600.0, 124.6 },
+            Seat = new[] { 290.0, 605.0, 122.2 },   // (2026-12-04: the flat floor before the howe's mouth)
             MarshalName = "Huscarl-Marshal Hallvard", MarshalGuild = "Marshal of the King's March", MarshalAt = new[] { 1110.0, 880.0, 112.0, 3072 },
             MarshalModel = 160, SoldierModel = 160,
             MarshalGreet = "Hati waits in his howe in the west, watching the moon run. When it runs close enough, he catches it - and the long winter comes down on " +
@@ -89,7 +89,7 @@ namespace DOL.GS.DynamicEvents
             Names = new[] { "Halla's camp", "the Missionary Road", "the Svartalf Foist", "the Armguard Lines", "the Temple Steps" },
             Posts = new[]
             {
-                null, new[] { 600.0, 300.0, 84.6 }, new[] { 1350.0, 500.0, 104.7 }, new[] { 750.0, 850.0, 100.9 }, new[] { 700.0, 1200.0, 71.4 }
+                null, new[] { 584.0, 276.0, 71.8 }, new[] { 1350.0, 500.0, 104.7 }, new[] { 794.0, 846.0, 69.4 }, new[] { 700.0, 1200.0, 71.4 }
             },
             HeldSites = new[]
             {
@@ -99,9 +99,9 @@ namespace DOL.GS.DynamicEvents
                 new[] { "cp3_garrison", "cp3_lines" },
                 new[] { "cp4_garrison", "cp4_steps", "disciples" }
             },
-            Seat = new[] { 900.0, 1380.0, 133.8 },
+            Seat = new[] { 880.0, 1316.0, 70.6 },   // (2026-12-04: the flat before the temple's mouth)
             MarshalName = "Volva Groa", MarshalGuild = "Keeper of the Dragon-Oath", MarshalAt = new[] { 1010.0, 510.0, 71.3, 2048 },
-            MarshalModel = 157, SoldierModel = 160,
+            MarshalModel = 959, SoldierModel = 160,   // (2026-12-04: Groa, the old volva of Galplen - an old woman)
             MarshalGreet = "The Hierophant has half of Gjalpinulva's true name. I have the other half - that's why they hunted me through Myrkwood. If he gets it, " +
                            "she wakes all the way, and her brood with her. The volur and the King's huscarls have sworn the Oath: we take Malmohus back a road at a " +
                            "time - the missionary road, the svartalf foist, the armguard lines, the temple steps - then his temple. Will you swear it? Say [by the Oath].",

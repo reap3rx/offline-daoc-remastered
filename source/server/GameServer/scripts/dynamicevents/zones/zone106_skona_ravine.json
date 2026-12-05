@@ -194,7 +194,9 @@
        793,
        125.8
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 159,
+      "equipment": "MidTownGuard"
      },
      "waves": {
       "every_s": 30,
@@ -284,8 +286,8 @@
       "name": "Runa the Herbalist",
       "template": 60167667,
       "level": 22,
-      "model": 158,
-      "equipment": "625ff360-c1cf-4560-854a-c3679ec98d55",
+      "model": 163,
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
       "health_mult": 10,
       "pos": [
        1238,
@@ -338,7 +340,19 @@
          22
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160196,
+        "level": [
+         20,
+         20
+        ],
+        "name": "dryad seedling"
+       },
+       "say": "Dryad seedlings come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Runa the Herbalist. \"They came from over there - let's finish this.\"",
      "fail": "Runa the Herbalist falls. The attackers are left to do as they please - for now.",
@@ -538,8 +552,8 @@
       ],
       "health_mult": 10,
       "template": 60167667,
-      "model": 158,
-      "equipment": "625ff360-c1cf-4560-854a-c3679ec98d55"
+      "model": 161,
+      "equipment": "MidTownGuard"
      },
      "waves": {
       "every_s": 30,
@@ -716,9 +730,9 @@
      "objective": "Drive the wolfaur headsmen off the old road",
      "announce": "With The Wolfaur Headsmen lost, the wolfaur headsmen have spread down onto the old road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      705,
-      818,
-      40.3
+      540,
+      905,
+      51.7
      ],
      "radius": 70,
      "count": 10,
@@ -738,9 +752,9 @@
       "name": "Wolfaur headsman warleader",
       "level": 37,
       "pos": [
-       705,
-       818,
-       40.3
+       540,
+       905,
+       51.7
       ],
       "health_mult": 2
      },
@@ -761,9 +775,9 @@
      "objective": "Protect Roadwarden Ylva, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Ylva has come out to set the old road right. The wolfaur headsmen are coming back for it!",
      "center": [
-      705,
-      818,
-      40.3
+      540,
+      905,
+      51.7
      ],
      "radius": 70,
      "duration_s": 120,
@@ -771,30 +785,32 @@
       "name": "Roadwarden Ylva",
       "level": 36,
       "pos": [
-       705,
-       818,
-       40.3
+       540,
+       905,
+       51.7
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 161,
+      "equipment": "MidTownGuard"
      },
      "waves": {
       "every_s": 30,
       "count": 2,
       "from": [
        [
-        680,
-        737,
-        88.6
+        480,
+        890,
+        42.5
        ],
        [
-        746,
-        743,
-        86.4
+        600,
+        870,
+        47.0
        ],
        [
-        787,
-        795,
-        41.7
+        500,
+        950,
+        54.1
        ]
       ],
       "mobs": [
@@ -845,26 +861,27 @@
      "type": "defend",
      "name": "The Moon-Reading",
      "objective": "Keep Seithkona Rannveig alive while she reads the moon",
-     "announce": "A red moon over Skona, and the werewolves are coming for the Seithkona Circle to stop the seers reading the moon's road! Seithkona Rannveig won't leave the stone - keep her alive!",
+     "announce": "A red moon over Skona, and the werewolves are coming for the Seithkona Circle to stop the seers reading the moon's road! Seithkona Rannveig won't leave the south stones - keep her alive!",
      "center": [
       1350,
-      280,
-      146.4
+      345,
+      127.5
      ],
      "radius": 70,
      "duration_s": 200,
      "protect": {
       "template": 60157473,
-      "model": 168,
+      "model": 164,
       "guild": "the Seithkona Circle",
       "name": "Seithkona Rannveig",
       "level": 33,
       "pos": [
        1350,
-       280,
-       146.4
+       345,
+       127.5
       ],
-      "health_mult": 8
+      "health_mult": 8,
+      "equipment": "ShamanTrainer"
      },
      "waves": {
       "every_s": 24,
@@ -872,18 +889,18 @@
       "from": [
        [
         1290,
-        330,
-        126.0
+        390,
+        125.8
        ],
        [
         1410,
-        340,
-        126.2
+        385,
+        125.8
        ],
        [
-        1300,
-        220,
-        141.7
+        1350,
+        415,
+        125.6
        ]
       ],
       "mobs": [
@@ -914,11 +931,23 @@
         ],
         "guild": "Fenrir's Kin"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60167871,
+        "level": [
+         30,
+         32
+        ],
+        "name": "werewolf whelp"
+       },
+       "say": "Werewolf whelps come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"The moon's road runs north-west, to the ice. Hati's waiting there. Tell Jodur.\"",
      "success": "The packs fall back - and a werewolf in a cloak of moon-pale fur walks out of the trees, howling at the red moon.",
-     "fail": "Rannveig falls at the stone, and the moon goes dark.",
+     "fail": "Rannveig falls among the stones, and the moon goes dark.",
      "on_success": "r2",
      "on_fail": "end",
      "reward": {
@@ -935,8 +964,8 @@
      "announce": "The Moon-Caller, a werewolf priest with the moon's phases cut into his hide: 'Hati hunts. The moon runs. Your seers will not warn her.'",
      "center": [
       1350,
-      280,
-      146.4
+      345,
+      127.5
      ],
      "radius": 80,
      "time_s": 1200,
@@ -947,10 +976,10 @@
       "size": 70,
       "pos": [
        1350,
-       280,
-       146.4
+       345,
+       127.5
       ],
-      "health_mult": 3,
+      "health_mult": 2.6,
       "guild": "of Fenrir's Kin"
      },
      "adds": {
@@ -999,12 +1028,12 @@
    "bots": 8,
    "min_people": 4,
    "bot_min_level": 25,
-   "hint": "Ranger-Marshal Hjordis is gathering the Wolfsbane Rangers on the slope north-west of Ulfhamr.",
+   "hint": "Ranger-Marshal Hjordis is gathering the Wolfsbane Rangers on the heights north of Ulfhamr.",
    "rest_s": 15,
    "start": "u1",
    "giver": {
     "template": 60157473,
-    "model": 213,
+    "model": 163,
     "guild": "the Wolfsbane Rangers",
     "name": "Ranger-Marshal Hjordis",
     "level": 37,
@@ -1020,16 +1049,18 @@
     "busy": "Not yet. The Rangers are still coming in from the woods. Rest, and gather.",
     "cooldown_s": 120,
     "thanks": "Ulfhamr is broken! Hati's host will have to gather somewhere else.",
-    "regret": "Back to the slope! We'll come again."
+    "regret": "Back up to the heights! We'll come again.",
+    "equipment": "HunterTrainer"
    },
    "guards": [
     {
      "template": 60157473,
-     "model": 213,
+     "model": 157,
      "guild": "the Wolfsbane Rangers",
      "name": "Wolfsbane ranger",
      "level": 34,
-     "count": 2
+     "count": 2,
+     "equipment": "HunterTrainer"
     },
     {
      "template": 60157473,
@@ -1037,7 +1068,8 @@
      "guild": "the Seithkona Circle",
      "name": "seithkona of the Circle",
      "level": 34,
-     "count": 2
+     "count": 2,
+     "equipment": "ShamanTrainer"
     }
    ],
    "stages": [
@@ -1048,11 +1080,11 @@
      "objective": "Clear the werewolves from the hold's yard",
      "announce": "Into the yard! The guards and the headsmen are coming out to meet us!",
      "center": [
-      860,
-      800,
-      49.0
+      705,
+      815,
+      40.3
      ],
-     "radius": 70,
+     "radius": 45,
      "time_s": 900,
      "kill": 20,
      "alive": 8,
@@ -1111,26 +1143,26 @@
      "objective": "Hold the three moon-stones at once while the seithkona break them",
      "announce": "Three moon-stones feed the hold's wards! Stand at all three at once and the seithkona will break them!",
      "center": [
-      920,
-      720,
-      54.4
+      755,
+      808,
+      40.9
      ],
-     "radius": 80,
+     "radius": 50,
      "wards": [
       [
-       890,
-       690,
-       88.6
+       740,
+       797,
+       41.4
       ],
       [
-       950,
-       700,
-       80.1
+       782,
+       803,
+       41.2
       ],
       [
-       920,
-       760,
-       41.9
+       745,
+       822,
+       40.6
       ]
      ],
      "ward_names": [
@@ -1182,11 +1214,11 @@
      "objective": "Defeat Hold-Jarl Ulfgrim",
      "announce": "Hold-Jarl Ulfgrim, a werewolf in a jarl's mail with a wolf-skull helm: 'When the moon runs red we go north to Hati. You'll be the meat we bring.'",
      "center": [
-      920,
-      720,
-      54.4
+      755,
+      808,
+      40.9
      ],
-     "radius": 80,
+     "radius": 50,
      "time_s": 1200,
      "boss": {
       "template": 60167853,
@@ -1261,11 +1293,11 @@
      "objective": "Keep Ranger Ketilridr alive at the hold gate",
      "announce": "Every pack in the ravine is coming for Ulfhamr! Hold the gate!",
      "center": [
-      920,
-      720,
-      54.4
+      735,
+      810,
+      40.7
      ],
-     "radius": 70,
+     "radius": 50,
      "duration_s": 200,
      "protect": {
       "template": 60157473,
@@ -1274,30 +1306,31 @@
       "name": "Ranger Ketilridr",
       "level": 35,
       "pos": [
-       920,
-       720,
-       54.4
+       735,
+       810,
+       40.7
       ],
-      "health_mult": 5
+      "health_mult": 5,
+      "equipment": "HunterTrainer"
      },
      "waves": {
       "every_s": 22,
       "count": 4,
       "from": [
        [
-        980,
         660,
-        88.6
+        830,
+        43.8
        ],
        [
-        990,
-        800,
-        88.6
+        770,
+        830,
+        42.0
        ],
        [
-        850,
-        680,
-        95.8
+        720,
+        845,
+        41.9
        ]
       ],
       "mobs": [
@@ -1337,7 +1370,19 @@
         ],
         "guild": "Fenrir's Kin"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60167871,
+        "level": [
+         30,
+         32
+        ],
+        "name": "werewolf whelp"
+       },
+       "say": "Werewolf whelps come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first rush breaks - and the Moon-Mother comes over the wall.",
      "fail": "Ranger Ketilridr falls at the gate.",
@@ -1356,11 +1401,11 @@
      "objective": "Defeat the Moon-Mother",
      "announce": "The Moon-Mother - a she-wolf taller than the gate, her fur white as the moon she hunts: 'My cubs were promised this hold, and the north after it.'",
      "center": [
-      920,
-      720,
-      54.4
+      755,
+      808,
+      40.9
      ],
-     "radius": 70,
+     "radius": 50,
      "time_s": 900,
      "boss": {
       "template": 60167849,

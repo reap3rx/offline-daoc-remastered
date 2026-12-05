@@ -238,6 +238,37 @@ static func fit(f: Font, s: String, fs: int, w: float) -> String:
 	return _fit_cache[key]
 
 
+## A text broken into lines that fit a width (word by word; the last line cut with "..." past max_lines) - the
+## trackers' objectives, whole instead of cut off (owner 2026-12-04: "making the two trackers easier to read").
+static var _wrap_cache := {}
+
+static func wrap(f: Font, s: String, fs: int, w: float, max_lines := 3) -> Array:
+	var key := "%d|%d|%d|%d|%s" % [f.get_instance_id(), fs, int(w), max_lines, s]
+	if _wrap_cache.has(key):
+		return _wrap_cache[key]
+	var lines: Array = []
+	var cur := ""
+	for word in s.split(" ", false):
+		var t := word if cur == "" else cur + " " + word
+		if cur != "" and f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > w:
+			lines.append(cur)
+			cur = word
+		else:
+			cur = t
+	if cur != "":
+		lines.append(cur)
+	if lines.size() > max_lines:
+		var rest := " ".join(PackedStringArray(lines.slice(max_lines - 1)))
+		lines = lines.slice(0, max_lines - 1)
+		lines.append(rest)
+	if not lines.is_empty():
+		lines[lines.size() - 1] = fit(f, String(lines[lines.size() - 1]), fs, w)
+	if _wrap_cache.size() > 400:
+		_wrap_cache.clear()
+	_wrap_cache[key] = lines
+	return lines
+
+
 ## Every letter the interface is likely to draw, made ready at start on a worker (2026-11-15: the fonts are drawn from
 ## distance fields, sharp at any size, and each letter's field takes a few milliseconds to work out the first time it
 ## is drawn - the first paragraph in the regular face, an event's hint, held a frame a quarter of a second; so did
@@ -361,20 +392,6 @@ static func confirm(parent: Control, title: String, text: String, ok_text: Strin
 	var area := parent.size if parent.size != Vector2.ZERO else parent.get_viewport_rect().size
 	box.position = ((area - box.size) * 0.5).floor()
 	shade.add_child(box)
-	var holder := Control.new()
-	holder.scale = Vector2(0.25, 0.25)
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var np := NinePatchRect.new()
-	np.texture = tex("chatext")
-	np.region_rect = Rect2(0, 64 * K, 512 * K, 64 * K)
-	var m := [3, 12, 12, 3]
-	var sides := [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]
-	for i in 4:
-		np.set_patch_margin(sides[i], int(m[i] * K))
-	np.size = box.size * 4.0
-	np.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(np)
-	box.add_child(holder)
 	var y := 16.0
 	if title != "":
 		var t := label(title.to_upper(), 11, GOLD_HI)
@@ -405,6 +422,8 @@ static func confirm(parent: Control, title: String, text: String, ok_text: Strin
 	no.position = Vector2(w * 0.5 + 10, h - 30)
 	no.pressed.connect(done.bind(false))
 	box.add_child(no)
+	# on parchment, as every window (owner 2026-12-04: no old art - this was the chat box's chatext.bmp)
+	load("res://game/ui/parchment_skin.gd").dress_panel(box, "tooltips")
 	# a controller can answer it (owner 2026-11-13: group invites, resurrection, the constitution healer "should become
 	# selectable with the controller"): the pointer comes out and sits on the first answer (A), B / Esc is the second;
 	# while one shows, the pointer stays out (action combat) and the d-pad walks only its buttons (Pad._usables)
@@ -468,8 +487,10 @@ static func install_tooltips() -> void:
 static func tooltip_theme() -> Theme:
 	var t := Theme.new()
 	var panel := StyleBoxFlat.new()
-	panel.bg_color = Color(0.03, 0.028, 0.025, 0.98)       # dark, a thin gold rim; room to breathe (owner 2026-11-16:
-	panel.border_color = Color(0.62, 0.5, 0.28, 1.0)       # "too cramped"); solid (owner 2026-12-02: "too transparent,
+	# a card of parchment like every window (owner 2026-12-04: tooltips and small menus "in parchment" too) - solid, an
+	# ink rim; room to breathe (owner 2026-11-16: "too cramped"); solid (owner 2026-12-02: "too transparent,
+	panel.bg_color = Color(0.95, 0.89, 0.74, 0.99)
+	panel.border_color = Color(0.30, 0.15, 0.08, 0.85)
 	panel.shadow_color = Color(0, 0, 0, 0.45)              # hard to see against the new UI elements") with a soft
 	panel.shadow_size = 4                                  # shadow to lift it off the parchment
 	panel.set_border_width_all(1)
@@ -481,8 +502,8 @@ static func tooltip_theme() -> Theme:
 	t.set_stylebox("panel", "TooltipPanel", panel)
 	t.set_font("font", "TooltipLabel", font(true, "tooltips"))
 	t.set_font_size("font_size", "TooltipLabel", tsize(13, "tooltips"))
-	t.set_color("font_color", "TooltipLabel", CREAM)
-	t.set_color("font_shadow_color", "TooltipLabel", SHADOW)
+	t.set_color("font_color", "TooltipLabel", Color(0.30, 0.15, 0.08))
+	t.set_color("font_shadow_color", "TooltipLabel", Color(0, 0, 0, 0))
 	t.set_constant("shadow_offset_x", "TooltipLabel", 1)
 	t.set_constant("shadow_offset_y", "TooltipLabel", 1)
 	return t

@@ -45,7 +45,8 @@
        "level": [
         45,
         45
-       ]
+       ],
+       "model": 473
       },
       {
        "template": 12932,
@@ -53,7 +54,8 @@
        "level": [
         45,
         45
-       ]
+       ],
+       "model": 471
       },
       {
        "template": 50015,
@@ -61,7 +63,8 @@
        "level": [
         49,
         49
-       ]
+       ],
+       "model": 474
       }
      ],
      "success": "You have cleared the sunken keep. The Black Knight of Lyonesse comes out to fight.",
@@ -96,7 +99,8 @@
        1183,
        74.6
       ],
-      "health_mult": 2.5
+      "health_mult": 2.5,
+      "model": 652
      },
      "adds": {
       "every_s": 60,
@@ -108,7 +112,8 @@
         "level": [
          45,
          45
-        ]
+        ],
+        "model": 473
        }
       ]
      },
@@ -149,7 +154,8 @@
        "level": [
         45,
         45
-       ]
+       ],
+       "model": 473
       },
       {
        "template": 12932,
@@ -157,7 +163,8 @@
        "level": [
         45,
         45
-       ]
+       ],
+       "model": 471
       },
       {
        "template": 50015,
@@ -165,7 +172,8 @@
        "level": [
         49,
         49
-       ]
+       ],
+       "model": 474
       }
      ],
      "boss": {
@@ -177,7 +185,8 @@
        1076,
        69.3
       ],
-      "health_mult": 2
+      "health_mult": 2,
+      "model": 32
      },
      "success": "The footmans are gone from the road. It will need setting right.",
      "fail": "",
@@ -239,7 +248,8 @@
         "level": [
          45,
          45
-        ]
+        ],
+        "model": 473
        },
        {
         "template": 12932,
@@ -247,7 +257,8 @@
         "level": [
          45,
          45
-        ]
+        ],
+        "model": 471
        },
        {
         "template": 50015,
@@ -255,7 +266,8 @@
         "level": [
          49,
          49
-        ]
+        ],
+        "model": 474
        }
       ]
      },
@@ -354,7 +366,19 @@
          34
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12965,
+        "level": [
+         30,
+         34
+        ],
+        "name": "dryad seedling"
+       },
+       "say": "Dryad seedlings come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Old Tamsin. \"They came from over there - let's finish this.\"",
      "fail": "Old Tamsin falls. The attackers are left to do as they please - for now.",
@@ -919,7 +943,19 @@
          43
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12959,
+        "level": [
+         40,
+         44
+        ],
+        "name": "gabriel pup"
+       },
+       "say": "Gabriel pups come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Shepherd Elowen. \"They came from over there - let's finish this.\"",
      "fail": "Shepherd Elowen falls. The attackers are left to do as they please - for now.",
@@ -1252,7 +1288,7 @@
        520,
        81.8
       ],
-      "health_mult": 4,
+      "health_mult": 3.0,
       "model": 105,
       "guild": "the White Dragon's Weather"
      },
@@ -1430,7 +1466,8 @@
         "level": [
          44,
          46
-        ]
+        ],
+        "model": 902
        },
        {
         "template": 12952,
@@ -1438,9 +1475,22 @@
         "level": [
          44,
          46
-        ]
+        ],
+        "model": 902
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12952,
+        "level": [
+         44,
+         46
+        ],
+        "name": "drowned cabin boy"
+       },
+       "say": "Drowned cabin boys come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"She's in. She's always in, in the song. Now she's in, in the world.\"",
      "success": "The ship grinds onto the sand - and its drowned captain steps down, still waiting for Tristan.",
@@ -1488,7 +1538,8 @@
         "level": [
          44,
          46
-        ]
+        ],
+        "model": 902
        }
       ]
      },

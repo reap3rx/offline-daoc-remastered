@@ -6,35 +6,37 @@
       "zone": 106,
       "realm": 2,
       "name": "Hallgerd Rindasdottir",
-      "model": 168,
+      "model": 162,
       "level": 26,
       "pos": [
         1170,
         812,
         128.2
       ],
-      "idle": "My husband Bard was bitten at the new moon. The full moon's in nine days."
+      "idle": "My husband Bard was bitten at the new moon. The full moon's in nine days.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "ulfrun",
       "zone": 106,
       "realm": 2,
       "name": "Seithkona Ulfrun",
-      "model": 168,
+      "model": 164,
       "level": 34,
       "pos": [
         1182,
         796,
         126.0
       ],
-      "idle": "Wolfsbane and warder's blood. I've seen it work. Once."
+      "idle": "Wolfsbane and warder's blood. I've seen it work. Once.",
+      "equipment": "ShamanTrainer"
     },
     {
       "id": "bard",
       "zone": 106,
       "realm": 2,
       "name": "Bard",
-      "model": 213,
+      "model": 156,
       "level": 28,
       "pos": [
         632,
@@ -44,28 +46,30 @@
       "during": [
         "moonbound/s9",
         "moonbound/s8"
-      ]
+      ],
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "eyvor",
       "zone": 106,
       "realm": 2,
       "name": "Ranger Eyvor",
-      "model": 168,
+      "model": 166,
       "level": 34,
       "pos": [
         604,
         588,
         126.3
       ],
-      "idle": "Sidhe in Skona. Sidhe! Three days' march from the jarl's hall."
+      "idle": "Sidhe in Skona. Sidhe! Three days' march from the jarl's hall.",
+      "equipment": "HunterTrainer"
     },
     {
       "id": "thorvald",
       "zone": 106,
       "realm": 2,
       "name": "Thorvald",
-      "model": 213,
+      "model": 157,
       "level": 34,
       "pos": [
         162,
@@ -75,14 +79,15 @@
       "during": [
         "sidhe_maps/s5",
         "sidhe_maps/s7"
-      ]
+      ],
+      "equipment": "HunterTrainer"
     },
     {
       "id": "sk_jodur",
       "zone": 106,
       "realm": 2,
       "name": "Ranger-Captain Jodur",
-      "model": 213,
+      "model": 155,
       "level": 42,
       "pos": [
         618,
@@ -90,14 +95,15 @@
         125.8
       ],
       "guild": "the Wolfsbane Rangers",
-      "idle": "The Rangers have watched the ravine since before the werewolves came. We'll watch it after they're gone."
+      "idle": "The Rangers have watched the ravine since before the werewolves came. We'll watch it after they're gone.",
+      "equipment": "HunterTrainer"
     },
     {
       "id": "sk_saga",
       "zone": 106,
       "realm": 2,
       "name": "Seithkona Saga",
-      "model": 168,
+      "model": 167,
       "level": 40,
       "pos": [
         1352,
@@ -105,14 +111,15 @@
         146.4
       ],
       "guild": "the Seithkona Circle",
-      "idle": "The moon's afraid. You can see it, if you know how to look."
+      "idle": "The moon's afraid. You can see it, if you know how to look.",
+      "equipment": "ShamanTrainer"
     },
     {
       "id": "sk_solvi",
       "zone": 106,
       "realm": 2,
       "name": "Ranger Solvi",
-      "model": 213,
+      "model": 158,
       "level": 34,
       "pos": [
         162,
@@ -120,14 +127,15 @@
         42.3
       ],
       "guild": "the Wolfsbane Rangers",
-      "idle": "Everything on this shore is frightened this year. Even the orms."
+      "idle": "Everything on this shore is frightened this year. Even the orms.",
+      "equipment": "HunterTrainer"
     },
     {
       "id": "sk_bersi",
       "zone": 106,
       "realm": 2,
       "name": "Ranger Bersi",
-      "model": 213,
+      "model": 160,
       "level": 36,
       "pos": [
         632,
@@ -135,7 +143,8 @@
         88.6
       ],
       "guild": "the Wolfsbane Rangers",
-      "idle": "Burnt from the inside, every tree. Something's coming north."
+      "idle": "Burnt from the inside, every tree. Something's coming north.",
+      "equipment": "HunterTrainer"
     }
   ],
   "quests": [
@@ -155,7 +164,7 @@
           "type": "talk",
           "npc": "ulfrun",
           "goal": "Ask Seithkona Ulfrun about the cure",
-          "say": "Wolfsbane from the old grove the ra guard, west of here - that's the first part. And the blood of a werewolf warder, for the second. Mix them by moonlight and it's one dose. Only one. I'll not lie to you about that. Bring me the [wolfsbane] and the blood and I'll brew it.",
+          "say": "Wolfsbane from the old grove by the Rangers' camp, away in the north-west - the ra of pine guard it - that's the first part. And the blood of a werewolf warder, for the second. Mix them by moonlight and it's one dose. Only one. I'll not lie to you about that. Bring me the [wolfsbane] and the blood and I'll brew it.",
           "keyword": "wolfsbane",
           "id": "s1"
         },
@@ -163,19 +172,20 @@
           "type": "kill",
           "zone": 106,
           "at": [
-            735,
-            740,
-            87.9
+            680,
+            610,
+            137.5
           ],
           "radius": 25,
-          "goal": "Fight through the ra guarding the wolfsbane grove",
+          "goal": "Fight through the ra of pine guarding the wolfsbane grove",
           "mob": {
             "template": 60165100,
             "name": "ra of pine",
             "level": 29
           },
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The ra of pine fall back into the needles. The wolfsbane grove is open."
         },
         {
           "type": "search",
@@ -265,7 +275,8 @@
                 "template": 60167872,
                 "name": "Bard",
                 "level": 28,
-                "model": 213
+                "model": 156,
+                "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
               },
               "waves": {
                 "every_s": 22,
@@ -436,7 +447,8 @@
             "level": 34
           },
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The timber cats slink off. Thorvald's marks lead on west, toward the strand."
         },
         {
           "type": "search",
@@ -470,7 +482,8 @@
             "level": 35
           },
           "count": 5,
-          "id": "s4"
+          "id": "s4",
+          "text": "The outer guard falls by its fires. Beyond them, the sidhe camp's stones - and a man in a ranger's grey."
         },
         {
           "type": "talk",
@@ -626,7 +639,8 @@
           "goal": "Hunt the werewolf skulkers about 320 m north-east of Ranger-Captain Jodur",
           "target": "werewolf skulker",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The skulkers fall. The hold has lost its eyes in the north woods."
         },
         {
           "type": "talk",
@@ -678,7 +692,8 @@
           "goal": "Clear the young wolverines about 170 m north-east of Ranger Eyvor",
           "target": "young wolverine",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The young wolverines scatter. Brush cats are prowling the trail behind them."
         },
         {
           "type": "kill",
@@ -692,7 +707,8 @@
           "goal": "Kill the brush cats",
           "target": "brush cat",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The brush cats fall. The trail is clear."
         },
         {
           "type": "talk",
@@ -744,7 +760,8 @@
           "goal": "Drive off the great tinglers about 220 m west of Seithkona Saga",
           "target": "great tingler",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The tinglers burst, fat with dreams, and the meadow goes quiet."
         },
         {
           "type": "talk",
@@ -796,7 +813,8 @@
           "goal": "Silence the wind spirits about 530 m south of Seithkona Saga",
           "target": "wind spirit",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wind spirits blow themselves out. The heights are still."
         },
         {
           "type": "talk",
@@ -894,15 +912,16 @@
           "type": "kill",
           "zone": 106,
           "at": [
-            720,
-            760,
-            62.3
+            655,
+            838,
+            45.8
           ],
           "radius": 50,
-          "goal": "Thin the werewolf guards about 220 m south-east of Ranger-Captain Jodur",
+          "goal": "Thin the werewolf guards round Ulfhamr, about 270 m south of Ranger-Captain Jodur",
           "target": "werewolf guard",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The guards fall below the hold. Fewer on the walls, when the Rangers come."
         },
         {
           "type": "talk",
@@ -954,7 +973,8 @@
           "goal": "Break the werewolf warders about 190 m west of Seithkona Ulfrun",
           "target": "werewolf warder",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The warders fall, and something in the air round Ulfhamr gives."
         },
         {
           "type": "talk",
@@ -998,15 +1018,16 @@
           "type": "kill",
           "zone": 106,
           "at": [
-            950,
-            1200,
-            88.1
+            957,
+            1219,
+            68.2
           ],
           "radius": 50,
-          "goal": "Hunt the wolfaur headsmen about 710 m south-east of Ranger-Captain Jodur",
+          "goal": "Hunt the wolfaur headsmen about 730 m south-east of Ranger-Captain Jodur",
           "target": "wolfaur headsman",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The headsmen fall. Their trophies hang from their belts - some of them rangers'."
         },
         {
           "type": "talk",
@@ -1052,29 +1073,29 @@
           "type": "reach",
           "zone": 106,
           "at": [
-            800,
-            640,
-            134.8
+            725,
+            688,
+            125.6
           ],
           "radius": 25,
           "goal": "Creep up to the ridge above Ulfhamr",
-          "text": "A hold of black logs and bones, wolf-skulls on every post. Howling from inside, and the warden on the gate - a werewolf in a captain's mail.",
+          "text": "From the Rangers' cold camp on the ridge you can see down into the ravine: a hold of black logs and bones, wolf-skulls on every post. Howling from inside, and on the hold's gate the warden - a werewolf in a captain's mail.",
           "id": "s1"
         },
         {
           "type": "search",
           "zone": 106,
           "at": [
-            820,
-            660,
-            127.5
+            748,
+            688,
+            125.3
           ],
-          "goal": "Look over the hold's gate",
+          "goal": "Look down on the hold's gate from the head of the path",
           "clue": {
             "name": "a post hung with fresh pelts",
             "model": 1347
           },
-          "text": "Wolf-pelts - and men's cloaks, rangers' grey among them. Scratched in the post: 'WHEN THE MOON RUNS RED, NORTH TO HATI.'",
+          "text": "A post at the head of the path down to the gate, hung with wolf-pelts - and men's cloaks, rangers' grey among them. Scratched in the post: 'WHEN THE MOON RUNS RED, NORTH TO HATI.'",
           "id": "s2"
         },
         {
@@ -1127,7 +1148,8 @@
           "goal": "Drive back the green orms about 400 m north of Ranger Solvi",
           "target": "green orm",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The orms slide back into the water."
         },
         {
           "type": "talk",
@@ -1179,7 +1201,8 @@
           "goal": "Push back the sidhe gaoite about 100 m north of Ranger Solvi",
           "target": "sidhe gaoite",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The sidhe fall back along the strand, still muttering."
         },
         {
           "type": "talk",
@@ -1231,7 +1254,8 @@
           "goal": "Calm the dryad blossoms about 820 m east of Ranger Bersi",
           "target": "dryad blossom",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The blossoms calm, and the wood goes still. Their trees are burnt."
         },
         {
           "type": "talk",
@@ -1275,23 +1299,24 @@
           "type": "kill",
           "zone": 106,
           "at": [
-            1430,
-            1270,
-            137.4
+            1320,
+            1300,
+            149.0
           ],
           "radius": 50,
-          "goal": "Break the young silverscale drakes about 800 m east of Ranger Bersi",
+          "goal": "Break the young silverscale drakes on the hill about 690 m east of Ranger Bersi",
           "target": "young silverscale drake",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The drakes fall on their hill. Something's planted at the top of the trail."
         },
         {
           "type": "search",
           "zone": 106,
           "at": [
-            1440,
-            1280,
-            138.8
+            1312,
+            1308,
+            148.3
           ],
           "goal": "Search the drakes' trail",
           "clue": {
@@ -1330,6 +1355,307 @@
       "group": true,
       "requires": "sk_dryads",
       "recap": "With friends you broke the young silverscale drakes coming north up the trail from Malmohus, and found a drakulv banner: the dragon's eye over a wolf's skull. Let wolves and men kill each other, and the brood takes what's left. Midgard has to win both."
+    },
+    {
+      "id": "sk_timber_badgers",
+      "title": "The Timberland Badgers",
+      "level": 31,
+      "giver": "eyvor",
+      "offer": "The timberland badgers south-west of our camp have gone vicious. They've dug up our cached arrows and they bite through boot leather.\n\nWill you [clear the badgers]? The timberland is the old forest between our camp and the western shore.",
+      "accept": "clear the badgers",
+      "topics": {},
+      "summary": "Vicious timberland badgers dig up the Wolfsbane Rangers' caches in Skona's timberland.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 106,
+          "at": [
+            450,
+            750,
+            61.5
+          ],
+          "radius": 50,
+          "goal": "Clear the timberland badgers about 220 m south-west of Ranger Eyvor",
+          "target": "timberland badger",
+          "count": 6,
+          "text": "The badgers are gone from the trail. Your boots are still whole - just.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "eyvor",
+          "goal": "Tell Ranger Eyvor",
+          "say": "Our caches are safe. But badgers don't go vicious on their own - something's frightened them.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Wolfsbane Rangers.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq106_badger_brush_charm",
+              "sq106_timberland_trail_belt"
+            ]
+          }
+        }
+      },
+      "recap": "Timberland badgers were digging up the Rangers' caches. I cleared them out of Skona's timberland.",
+      "chain": "The Timberland"
+    },
+    {
+      "id": "sk_maulers",
+      "title": "The Battle-Scarred",
+      "level": 34,
+      "giver": "eyvor",
+      "offer": "It's the maulers that frightened the badgers - battle-scarred bears, driven out of the middle of the ravine by the werewolves. They've taken the old goblin cave-mouth in the timberland for a den, south of where you found the badgers.\n\nWill you [drive out the maulers]?",
+      "accept": "drive out the maulers",
+      "topics": {},
+      "summary": "Battle-scarred maulers driven out by the werewolves den at the old goblin cave-mouth in Skona's timberland.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 106,
+          "at": [
+            531,
+            1000,
+            68.6
+          ],
+          "radius": 50,
+          "goal": "Kill the battle-scarred maulers by the old goblin cave-mouth about 420 m south of Ranger Eyvor",
+          "target": "battle-scarred mauler",
+          "count": 4,
+          "text": "The last mauler falls at the cave-mouth. Its scars were all from teeth - werewolf teeth.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "eyvor",
+          "goal": "Tell Ranger Eyvor",
+          "say": "Werewolf teeth. Everything in this ravine is running from Ulfhamr. Tell the Captain I said so.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Wolfsbane Rangers.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq106_mauler_scar_bracer",
+              "sq106_cave_mouth_talisman"
+            ]
+          }
+        }
+      },
+      "requires": "sk_timber_badgers",
+      "recap": "I drove the battle-scarred maulers out of the old goblin cave-mouth in the timberland. Their scars were from werewolf teeth."
+    },
+    {
+      "id": "sk_skogsfru",
+      "title": "The Wood-Wives",
+      "level": 33,
+      "giver": "sk_bersi",
+      "offer": "The skogsfru - wood-wives, hollow at the back like an old tree - walk the whispering grove west of my camp. They lure men off the path with a pretty face, and the willows do the rest.\n\nWill you [hunt the wood-wives]? Don't look at their backs.",
+      "accept": "hunt the wood-wives",
+      "topics": {},
+      "summary": "Elder skogsfru, the hollow-backed wood-wives, lure travellers off the path in Skona's whispering grove.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 106,
+          "at": [
+            446,
+            1396,
+            42.9
+          ],
+          "radius": 50,
+          "goal": "Hunt the elder skogsfru in the whispering grove about 250 m south-west of Ranger Bersi",
+          "target": "elder skogsfru",
+          "count": 5,
+          "text": "The wood-wives crumble like rotten logs. The grove whispers on, but it sounds less hungry.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "sk_bersi",
+          "goal": "Tell Ranger Bersi",
+          "say": "Good. Nobody else goes missing on the grove path this month, then.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Wolfsbane Rangers.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq106_skogsfru_bark_ring",
+              "sq106_willow_weave_cloak"
+            ]
+          }
+        }
+      },
+      "recap": "I hunted the elder skogsfru, the wood-wives of Skona's whispering grove.",
+      "chain": "The Whispering Grove"
+    },
+    {
+      "id": "sk_orm_mother",
+      "title": "The Orm-Mother",
+      "level": 38,
+      "giver": "sk_solvi",
+      "offer": "The green orms you killed on the western shore were her children. The orm-mother has come up out of the water to look for them - on the shore north of my camp, where you hunted them.\n\nWill you [face the orm-mother]? She's older than the ravine.",
+      "accept": "face the orm-mother",
+      "topics": {},
+      "summary": "The orm-mother of Skona's western shore has come up out of the water looking for her young.",
+      "steps": [
+        {
+          "type": "encounter",
+          "zone": 106,
+          "at": [
+            162,
+            702,
+            42.5
+          ],
+          "wake_m": 30,
+          "goal": "Face the orm-mother on the western shore about 400 m north of Ranger Solvi",
+          "text": "The water heaves. Something long and green and very old drags itself up the shore.",
+          "stages": [
+            {
+              "id": "b1",
+              "type": "boss",
+              "name": "the Orm-Mother",
+              "center": [
+                162,
+                702,
+                42.5
+              ],
+              "radius": 30,
+              "time_s": 600,
+              "objective": "Face the orm-mother on the western shore about 400 m north of Ranger Solvi",
+              "announce": "The orm-mother hisses, and her young come to her.",
+              "boss": {
+                "template": 60161622,
+                "name": "the Orm-Mother",
+                "level": 41,
+                "health_mult": 2.4
+              },
+              "success": "The orm-mother sinks into the shallows and doesn't rise.",
+              "fail": "You fall back.",
+              "adds": {
+                "every_s": 30,
+                "count": 1,
+                "mobs": [
+                  {
+                    "template": 60161622,
+                    "name": "green orm",
+                    "level": [
+                      38,
+                      39
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "sk_solvi",
+          "goal": "Tell Ranger Solvi",
+          "say": "The shore's ours again. I'll sleep tonight for the first time in a month.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Wolfsbane Rangers.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq106_orm_mother_s_scale",
+              "sq106_shore_ranger_s_torc",
+              "sq106_green_orm_hide_belt"
+            ]
+          }
+        }
+      },
+      "requires": "sk_orms",
+      "recap": "I killed the orm-mother on Skona's western shore when she came up out of the water for her young."
+    },
+    {
+      "id": "sk_old_gluttons",
+      "title": "The Old Gluttons",
+      "level": 39,
+      "giver": "sk_bersi",
+      "offer": "Old wolverines - gluttons, my grandfather called them - hunt the south of the ravine east of my camp, where the headsmen hunt. They follow the werewolves and eat what they leave. Lately they don't wait for leavings.\n\nWill you [hunt the old gluttons]? They're harder than they look.",
+      "accept": "hunt the old gluttons",
+      "topics": {},
+      "summary": "Old wolverines follow the wolfaur headsmen across Skona's south and have started to hunt men.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 106,
+          "at": [
+            884,
+            1326,
+            58.6
+          ],
+          "radius": 50,
+          "goal": "Hunt the old wolverines in the ravine's south about 270 m east of Ranger Bersi",
+          "target": "wolverine",
+          "count": 3,
+          "text": "The last glutton dies snarling. Nothing in this ravine gives up easily.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "sk_bersi",
+          "goal": "Tell Ranger Bersi",
+          "say": "Three? Gods. I'd have taken one and run.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Wolfsbane Rangers.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq106_glutton_s_claw",
+              "sq106_headsman_hunter_s_wrap"
+            ]
+          }
+        }
+      },
+      "recap": "I hunted the old wolverines, the gluttons that follow the werewolves across Skona's south."
     }
   ]
 }

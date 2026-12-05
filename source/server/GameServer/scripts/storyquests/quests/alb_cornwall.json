@@ -6,35 +6,37 @@
       "zone": 6,
       "realm": 1,
       "name": "Kerra Aldar",
-      "model": 38,
+      "model": 35,
       "level": 15,
       "pos": [
         1399,
         545,
         123.6
       ],
-      "idle": "Thirty sheep last spring. Nine now."
+      "idle": "Thirty sheep last spring. Nine now.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "tregarth",
       "zone": 6,
       "realm": 1,
       "name": "Tregarth the Hunter",
-      "model": 9,
+      "model": 34,
       "level": 24,
       "pos": [
         1252,
         762,
         135.3
       ],
-      "idle": "The moor is wrong this year. Even the wolves know it."
+      "idle": "The moor is wrong this year. Even the wolves know it.",
+      "equipment": "ScoutTrainer"
     },
     {
       "id": "tregarth_den",
       "zone": 6,
       "realm": 1,
       "name": "Tregarth the Hunter",
-      "model": 9,
+      "model": 34,
       "level": 24,
       "pos": [
         902,
@@ -43,42 +45,45 @@
       ],
       "during": [
         "white_wolf/s5"
-      ]
+      ],
+      "equipment": "ScoutTrainer"
     },
     {
       "id": "hywel",
       "zone": 6,
       "realm": 1,
       "name": "Old Hywel",
-      "model": 9,
+      "model": 960,
       "level": 30,
       "pos": [
         1405,
         540,
         123.6
       ],
-      "idle": "My grandfather's grandfather marched with the legion. Some of it, I think, is still marching."
+      "idle": "My grandfather's grandfather marched with the legion. Some of it, I think, is still marching.",
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     },
     {
       "id": "lt_penhale",
       "zone": 6,
       "realm": 1,
       "name": "Lieutenant Penhale",
-      "model": 9,
+      "model": 472,
       "level": 30,
       "pos": [
         1416,
         546,
         123.6
       ],
-      "idle": "Report to the commander if it's official. Report to me if it's strange."
+      "idle": "Report to the commander if it's official. Report to me if it's strange.",
+      "equipment": "AlbCamelotGuard"
     },
     {
       "id": "kit",
       "zone": 6,
       "realm": 1,
       "name": "Kit Hywel",
-      "model": 9,
+      "model": 254,
       "level": 20,
       "pos": [
         554,
@@ -88,14 +93,15 @@
       "during": [
         "drowned_ninth/s7",
         "drowned_ninth/s8"
-      ]
+      ],
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     },
     {
       "id": "cw_gerens",
       "zone": 6,
       "realm": 1,
       "name": "Oath-Keeper Gerens",
-      "model": 9,
+      "model": 489,
       "level": 46,
       "pos": [
         1392,
@@ -103,7 +109,8 @@
         123.6
       ],
       "guild": "the Oath of Corineus",
-      "idle": "Corineus wrestled the last giant off these cliffs. We swore we'd do it again if we had to. We have to."
+      "idle": "Corineus wrestled the last giant off these cliffs. We swore we'd do it again if we had to. We have to.",
+      "equipment": "ArmsmanTrainer"
     },
     {
       "id": "cw_jory",
@@ -118,7 +125,40 @@
         123.6
       ],
       "guild": "the Men of Tintagel",
-      "idle": "New to Cornwall? Stay on the moor till you can hold a sword. Then stay on the moor anyway."
+      "idle": "New to Cornwall? Stay on the moor till you can hold a sword. Then stay on the moor anyway.",
+      "equipment": "AlbCamelotGuard"
+    },
+    {
+      "id": "cw_tamsin",
+      "zone": 6,
+      "realm": 1,
+      "name": "Tamsin Polglaze",
+      "model": 259,
+      "level": 30,
+      "pos": [
+        993.0,
+        1370.0,
+        136.4
+      ],
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca",
+      "guild": "the Polglaze Stream-Works",
+      "idle": "Four generations of Polglazes have streamed tin under this tower. I'm not leaving for a few boogeys."
+    },
+    {
+      "id": "cw_jago",
+      "zone": 6,
+      "realm": 1,
+      "name": "Jago Polglaze",
+      "model": 255,
+      "level": 28,
+      "pos": [
+        999.0,
+        1375.0,
+        137.8
+      ],
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca",
+      "guild": "the Polglaze Stream-Works",
+      "idle": "Tamsin's my sister. She's the brave one. I'm the one who can find tin."
     }
   ],
   "quests": [
@@ -331,17 +371,18 @@
             "level": 21
           },
           "count": 6,
-          "id": "s3"
+          "id": "s3",
+          "text": "The rearguard falls in its ranks. Below the old temple, the legion's camp stands empty."
         },
         {
           "type": "search",
           "zone": 6,
           "at": [
-            1366,
-            1292,
-            126.2
+            1390,
+            1320,
+            126.3
           ],
-          "goal": "Search the legion's camp",
+          "goal": "Search the legion's camp south of the Roman ruins",
           "clue": {
             "name": "a trampled heather wreath",
             "model": 1347
@@ -520,7 +561,8 @@
           "goal": "Chase off the young brown bears near the Station about 70 m north of Sergeant Jory",
           "target": "young brown bear",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The young bears lumber off into the heather. The Station's bins are safe tonight."
         },
         {
           "type": "talk",
@@ -572,7 +614,8 @@
           "goal": "Clear the cliff spiderlings about 220 m north-west of Sergeant Jory",
           "target": "cliff spiderling",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The spiderlings shrivel on their threads. Further west, bigger webs glint on the cliffs."
         },
         {
           "type": "talk",
@@ -624,7 +667,8 @@
           "goal": "Drive off the moor wolves about 80 m north-west of Lieutenant Penhale",
           "target": "moor wolf",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wolves slink off into the dusk. They'll think twice about the Station now."
         },
         {
           "type": "talk",
@@ -678,7 +722,8 @@
           "goal": "Kill the cliff spiders about 480 m west of Sergeant Jory",
           "target": "cliff spider",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The spider mothers curl up on the cliff tops. Their nests are broken."
         },
         {
           "type": "talk",
@@ -730,7 +775,8 @@
           "goal": "Get past the ghostly clerics about 280 m north-west of Lieutenant Penhale",
           "target": "ghostly cleric",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The clerics fade back into the church. At the altar, a dead priest is waiting."
         },
         {
           "type": "kill",
@@ -798,7 +844,8 @@
           "goal": "Break the muryans at their mound about 520 m south-west of Oath-Keeper Gerens",
           "target": "muryan",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The muryans scatter into the heather, smaller than ever. Their trickster ran east."
         },
         {
           "type": "kill",
@@ -865,7 +912,8 @@
           "goal": "Beat the buccas into listening about 480 m south-west of Oath-Keeper Gerens",
           "target": "bucca",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The buccas sit down in the mud, sulking. Now they'll listen."
         },
         {
           "type": "talk",
@@ -916,7 +964,8 @@
           "goal": "Kill the moor den mothers about 600 m south-west of Kerra Aldar",
           "target": "moor den mother",
           "count": 2,
-          "id": "s1"
+          "id": "s1",
+          "text": "The den mothers are dead. North, up the moor, the pack leaders howl."
         },
         {
           "type": "kill",
@@ -930,7 +979,8 @@
           "goal": "Kill the moor pack leaders",
           "target": "moor pack leader",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The pack leaders fall. The dens are quiet."
         },
         {
           "type": "talk",
@@ -982,7 +1032,8 @@
           "goal": "Fell the aged beeches about 460 m south of Oath-Keeper Gerens",
           "target": "aged beech",
           "count": 2,
-          "id": "s1"
+          "id": "s1",
+          "text": "The aged beeches crash down. West across the moor, younger ones are still walking."
         },
         {
           "type": "kill",
@@ -996,7 +1047,8 @@
           "goal": "Fell the elder beeches walking west",
           "target": "elder beech",
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The elder beeches fall in a line across the moor, pointing west."
         },
         {
           "type": "talk",
@@ -1048,7 +1100,8 @@
           "goal": "Kill the giant rooters about 1.0 km south-west of Oath-Keeper Gerens",
           "target": "giant rooter",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The rooters lie in their own furrows. The lines they dug run south-west, toward Dartmoor."
         },
         {
           "type": "talk",
@@ -1099,7 +1152,8 @@
           "goal": "Fight the legionnaires on the marching road about 830 m south-west of Old Hywel",
           "target": "skeletal legionnaire",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The legionnaires fall. One lies with his breastplate half torn away."
         },
         {
           "type": "search",
@@ -1165,10 +1219,11 @@
             126.2
           ],
           "radius": 50,
-          "goal": "Fight into the old Roman fort about 720 m south of Old Hywel",
+          "goal": "Fight into the old Roman temple about 720 m south of Old Hywel",
           "target": "skeletal legionnaire",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The legionnaires fall inside the temple's ring. Their centurion steps forward."
         },
         {
           "type": "kill",
@@ -1340,7 +1395,8 @@
           "goal": "Break the giant skeletons about 1.0 km south-west of Oath-Keeper Gerens",
           "target": "giant skeleton",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The giant skeletons crumble. West of the graves, their keeper rattles his cages."
         },
         {
           "type": "kill",
@@ -1354,7 +1410,8 @@
           "goal": "Defeat Aricoer, keeper of the souls",
           "target": "Aricoer",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Aricoer falls, and the cages spring open. The souls go up like smoke."
         },
         {
           "type": "talk",
@@ -1407,7 +1464,8 @@
           "goal": "Fight the quarry-giants on the road about 1.5 km south-west of Oath-Keeper Gerens",
           "target": "Cornish quarry-giant",
           "count": 2,
-          "id": "s1"
+          "id": "s1",
+          "text": "The quarry-giants fall on their road. Their stoneshaper is still working."
         },
         {
           "type": "kill",
@@ -1421,7 +1479,8 @@
           "goal": "Defeat the granite giant stoneshapers",
           "target": "granite giant stoneshaper",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "The stoneshaper falls. Beside the road, the giants' camp lies open."
         },
         {
           "type": "search",
@@ -1554,6 +1613,274 @@
       },
       "group": true,
       "requires": "cw_quarry_road"
+    },
+    {
+      "id": "cw_boogeys",
+      "title": "Boogeys at the Door",
+      "level": 29,
+      "giver": "cw_tamsin",
+      "offer": "The moor boogeys come right up to the tower door at dusk now, giggling. They've learned we're frightened of them. They're out on the downs west of here, between the tower and the far edge of the moor.\n\nWill you [chase them off]? A few dead boogeys teach the rest.",
+      "accept": "chase them off",
+      "topics": {},
+      "summary": "The moor boogeys come up to the Polglazes' round tower on Cornwall's rooter downs every dusk.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 6,
+          "at": [
+            850,
+            1400,
+            156.3
+          ],
+          "radius": 50,
+          "goal": "Kill the moor boogeys on the downs about 150 m west of Tamsin Polglaze",
+          "target": "moor boogey",
+          "count": 5,
+          "text": "The boogeys scatter, shrieking. They won't giggle at the door tonight.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "cw_tamsin",
+          "goal": "Tell Tamsin Polglaze",
+          "say": "Quiet. Listen to that - nothing. Jago, come and thank them.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Polglaze Stream-Works.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq6_stream_tin_ring",
+              "sq6_tinner_s_leather_belt"
+            ]
+          }
+        }
+      },
+      "recap": "The moor boogeys came up to the Polglazes' tower every dusk. I killed enough of them out on the downs to stop it.",
+      "chain": "The Round Tower"
+    },
+    {
+      "id": "cw_stream_works",
+      "title": "The Stream-Works",
+      "level": 32,
+      "giver": "cw_jago",
+      "offer": "The rooters have been at our stream-works east of the tower - rooting for the tin, I swear it, they dig in lines like miners. They've turned the carts over and buried my grandfather's pick somewhere in the spoil.\n\nWill you [clear the works]? Kill the rooters there and look for the pick - it has a silver tin-mark on the handle.",
+      "accept": "clear the works",
+      "topics": {},
+      "summary": "Giant rooters dig through the Polglazes' tin stream-works east of the round tower.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 6,
+          "at": [
+            1060,
+            1340,
+            139.6
+          ],
+          "radius": 50,
+          "goal": "Kill the giant rooters at the stream-works about 70 m north-east of Jago Polglaze",
+          "target": "giant rooter",
+          "count": 6,
+          "text": "The rooters lie in their own furrows. The works are a mess, but they're yours again.",
+          "id": "s1"
+        },
+        {
+          "type": "search",
+          "zone": 6,
+          "at": [
+            1060,
+            1340,
+            139.6
+          ],
+          "goal": "Search the stream-works for Jago's grandfather's pick",
+          "clue": {
+            "name": "a tin-pick with a silver mark",
+            "model": 32031
+          },
+          "text": "Half-buried by an overturned cart: a small pick, its handle worn black, a silver tin-mark set in the wood.",
+          "give": {
+            "name": "Old Polglaze's Tin-Pick"
+          },
+          "id": "s2"
+        },
+        {
+          "type": "talk",
+          "npc": "cw_jago",
+          "goal": "Bring the pick back to Jago Polglaze",
+          "say": "That's it. That's his. The giants want the tin out of the ground, and the rooters do their digging - I'd stake the works on it. Thank you.",
+          "ending": "default",
+          "id": "s3"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Polglaze Stream-Works.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 70,
+            "copper_per_level": 59,
+            "marks": 7,
+            "items": [],
+            "choice": [
+              "sq6_tin_pick_pendant",
+              "sq6_stream_wader_s_cloak"
+            ]
+          }
+        }
+      },
+      "recap": "Giant rooters were digging through the Polglaze stream-works. I killed them and found Jago's grandfather's tin-pick in the spoil.",
+      "chain": "The Stream-Works"
+    },
+    {
+      "id": "cw_greater_boogeys",
+      "title": "The Big Ones",
+      "level": 35,
+      "giver": "cw_tamsin",
+      "offer": "The little boogeys have gone. The big ones haven't. They live at the far west edge of the downs, where the moor drops away - greater boogeys, as tall as a man and twice as cruel. The little ones serve them.\n\nWill you [hunt the greater boogeys]?",
+      "accept": "hunt the greater boogeys",
+      "topics": {},
+      "summary": "Greater boogeys rule the moor boogeys from the west edge of Cornwall's rooter downs.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 6,
+          "at": [
+            696,
+            1426,
+            177.3
+          ],
+          "radius": 50,
+          "goal": "Kill the greater boogeys at the west edge of the downs about 300 m west of Tamsin Polglaze",
+          "target": "greater boogey",
+          "count": 3,
+          "text": "The last greater boogey falls - and out on the moor, something much bigger laughs.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "cw_tamsin",
+          "goal": "Tell Tamsin Polglaze",
+          "say": "Laughed? Like the wind in the chimney? ...That'll be the Bucca Dhu. The black bucca. My grandmother said it used to steal the miners' pasties. It does worse than that now.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Polglaze Stream-Works.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq6_boogey_bane_bracer",
+              "sq6_polglaze_hearth_stone"
+            ]
+          }
+        }
+      },
+      "requires": "cw_boogeys",
+      "recap": "I killed the greater boogeys at the west edge of the rooter downs. Something bigger laughed out on the moor - Tamsin called it the Bucca Dhu."
+    },
+    {
+      "id": "cw_bucca_dhu",
+      "title": "The Bucca Dhu",
+      "level": 37,
+      "giver": "cw_tamsin",
+      "offer": "The Bucca Dhu drives the boogeys. Kill it and they'll go back to stealing pasties. It comes out at the very west edge of the downs, past where the greater boogeys were, where the moor falls away to the sea.\n\nWill you [face the Bucca Dhu]? Don't go alone if you can help it.",
+      "accept": "face the bucca dhu",
+      "topics": {},
+      "summary": "The Bucca Dhu, the black bucca of the miners' stories, drives Cornwall's boogeys from the west edge of the rooter downs.",
+      "steps": [
+        {
+          "type": "encounter",
+          "zone": 6,
+          "at": [
+            640,
+            1440,
+            170.2
+          ],
+          "wake_m": 30,
+          "goal": "Face the Bucca Dhu at the far west edge of the downs about 360 m west of Tamsin Polglaze",
+          "text": "The moor goes quiet. Then something black and grinning unfolds from the heather.",
+          "stages": [
+            {
+              "id": "b1",
+              "type": "boss",
+              "name": "the Bucca Dhu",
+              "center": [
+                640,
+                1440,
+                170.2
+              ],
+              "radius": 30,
+              "time_s": 600,
+              "objective": "Face the Bucca Dhu at the far west edge of the downs about 360 m west of Tamsin Polglaze",
+              "announce": "The Bucca Dhu laughs, and the boogeys come running.",
+              "boss": {
+                "template": 12846,
+                "name": "the Bucca Dhu",
+                "level": 39,
+                "health_mult": 2.4
+              },
+              "success": "The Bucca Dhu comes apart like smoke in the wind. The boogeys flee.",
+              "fail": "You fall back.",
+              "adds": {
+                "every_s": 30,
+                "count": 1,
+                "mobs": [
+                  {
+                    "template": 12848,
+                    "name": "moor boogey",
+                    "level": [
+                      28,
+                      30
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "cw_tamsin",
+          "goal": "Tell Tamsin Polglaze",
+          "say": "Gone? Really gone? Then we'll stream tin under this tower for four more generations. Take something from the works - you've earned more than that.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Polglaze Stream-Works.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq6_black_bucca_s_tooth",
+              "sq6_tinner_s_luck",
+              "sq6_moor_night_mantle"
+            ]
+          }
+        }
+      },
+      "requires": "cw_greater_boogeys",
+      "recap": "I killed the Bucca Dhu at the west edge of the rooter downs, and the boogeys fled back onto the moor."
     }
   ]
 }

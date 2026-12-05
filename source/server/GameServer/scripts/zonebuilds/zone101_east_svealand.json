@@ -87,7 +87,8 @@
     50,
     400
    ],
-   "roam": 250
+   "roam": 250,
+   "model": 902
   },
   "roaming dirge": {
    "from": "roaming dirge",
@@ -97,7 +98,8 @@
     50,
     400
    ],
-   "roam": 400
+   "roam": 400,
+   "model": 902
   },
   "fragile skeleton": {
    "from": "fragile skeleton",
@@ -555,7 +557,8 @@
     "Grey-Hame Warden": 1,
     "wildling": 4,
     "lupine snarler": 4
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "ulfrstead_yard",
@@ -569,7 +572,8 @@
    "spawn": {
     "wildling": 3,
     "lupine gnawer": 3
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "thrall_road",
@@ -632,6 +636,39 @@
     "spindly rock crab": 20
    },
    "spacing": 260
+  },
+  {
+   "id": "runaways_hideout",
+   "kind": "scene",
+   "note": "A Thrall's Price: the runaways' old hideout by the strider pools",
+   "at": [
+    36720,
+    20480
+   ],
+   "r": 160,
+   "dress": "lookouts"
+  },
+  {
+   "id": "roaming_thralls",
+   "kind": "scene",
+   "note": "A Thrall's Price: the roaming thralls' ragged camp",
+   "at": [
+    20600,
+    39600
+   ],
+   "r": 240,
+   "dress": "outlaws"
+  },
+  {
+   "id": "tomte_court",
+   "kind": "scene",
+   "note": "The Tomte's Due: the tomte king's driftwood court on the south shore",
+   "at": [
+    30000,
+    54000
+   ],
+   "r": 160,
+   "dress": "thorn_court"
   }
  ]
 }

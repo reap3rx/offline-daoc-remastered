@@ -126,14 +126,14 @@ namespace DOL.GS.DynamicEvents
             Names = new[] { "Grimspound", "the Stonecrush Diggings", "the Pony Moor", "the Stonecallers' Ring", "the Pounders' Road" },
             Posts = new[]
             {
-                null, new[] { 230.0, 720.0, 91.0 }, new[] { 960.0, 380.0, 26.5 }, new[] { 760.0, 800.0, 14.2 }, new[] { 1060.0, 1180.0, 11.1 }
+                null, new[] { 256.0, 670.0, 7.2 }, new[] { 960.0, 380.0, 26.5 }, new[] { 740.0, 800.0, 14.2 }, new[] { 1060.0, 1180.0, 11.1 }   // (2026-12-04) posts 1 and 3 down on their valley floors, with their events
             },
             HeldSites = new[]
             {
                 new string[0],
                 new[] { "cp1_garrison", "cp1_diggings" },
                 new[] { "cp2_garrison", "cp2_moor" },
-                new[] { "cp3_garrison", "cp3_ring", "middle_giants" },
+                new[] { "cp3_garrison", "cp3_ring", "middle_giants", "herald_stones" },
                 new[] { "cp4_garrison", "cp4_road" }
             },
             Seat = new[] { 1240.0, 1420.0, 5.6 },

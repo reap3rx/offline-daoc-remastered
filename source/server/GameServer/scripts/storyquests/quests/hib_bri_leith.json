@@ -6,108 +6,116 @@
       "zone": 206,
       "realm": 3,
       "name": "Herder-Chief Maelan",
-      "model": 337,
+      "model": 305,
       "level": 24,
       "pos": [
         628,
         1098
       ],
       "guild": "Brynach",
-      "idle": "Brynach's been a herders' town since before there were kings. We know the host rides. We just keep the cows in."
+      "idle": "Brynach's been a herders' town since before there were kings. We know the host rides. We just keep the cows in.",
+      "equipment": "Lysagh"
     },
     {
       "id": "bl_fiona",
       "zone": 206,
       "realm": 3,
       "name": "Roadwarden Fiona",
-      "model": 365,
+      "model": 541,
       "level": 26,
       "pos": [
         600,
         1120
       ],
       "guild": "Rangers of Druim Cain",
-      "idle": "The road from Lough Derg to Druim Cain is mine to keep. Lately it's keeping me."
+      "idle": "The road from Lough Derg to Druim Cain is mine to keep. Lately it's keeping me.",
+      "equipment": "RangerTrainer"
     },
     {
       "id": "bl_nessa",
       "zone": 206,
       "realm": 3,
       "name": "Nessa the Weaver",
-      "model": 365,
+      "model": 311,
       "level": 18,
       "pos": [
         612,
         1125
       ],
-      "idle": "Aideen's sixteen and dreams of a golden hall every night. I wish she'd dream of weaving."
+      "idle": "Aideen's sixteen and dreams of a golden hall every night. I wish she'd dream of weaving.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "bl_aideen",
       "zone": 206,
       "realm": 3,
       "name": "Aideen",
-      "model": 365,
+      "model": 313,
       "level": 14,
       "pos": [
         615,
         1132
       ],
-      "idle": "Do you ever dream of a place so clearly you could find your way round it awake?"
+      "idle": "Do you ever dream of a place so clearly you could find your way round it awake?",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "bl_sarnat",
       "zone": 206,
       "realm": 3,
       "name": "Sarnat of Caille",
-      "model": 365,
+      "model": 343,
       "level": 34,
       "pos": [
         912,
         818
       ],
       "guild": "Muintir Etaine",
-      "idle": "Caille has kept the bargain with the hill for a thousand years. We don't break it. We don't let it be broken."
+      "idle": "Caille has kept the bargain with the hill for a thousand years. We don't break it. We don't let it be broken.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "bl_fearghal",
       "zone": 206,
       "realm": 3,
       "name": "Ranger-Commander Fearghal",
-      "model": 337,
+      "model": 339,
       "level": 36,
       "pos": [
         892,
         100
       ],
       "guild": "Rangers of Druim Cain",
-      "idle": "Druim Cain holds the frontier. The Rangers hold everything between it and Lough Derg. Mostly."
+      "idle": "Druim Cain holds the frontier. The Rangers hold everything between it and Lough Derg. Mostly.",
+      "equipment": "RangerTrainer"
     },
     {
       "id": "muirenn",
       "zone": 206,
       "realm": 3,
       "name": "Grandmother Muirenn",
-      "model": 365,
+      "model": 957,
       "level": 14,
       "pos": [
         905,
         95
       ],
-      "idle": "Rian went through the veil at Samhain. He was ten. He's still ten, there."
+      "idle": "Rian went through the veil at Samhain. He was ten. He's still ten, there.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "druid_ennis",
       "zone": 206,
       "realm": 3,
       "name": "Druid Ennis",
-      "model": 362,
+      "model": 956,
       "level": 30,
       "pos": [
         918,
         82
       ],
-      "idle": "The grove's oaks are dying. Their heart was stolen."
+      "idle": "The grove's oaks are dying. Their heart was stolen.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "bl_brogan",
@@ -121,82 +129,88 @@
         240
       ],
       "guild": "Coruscating Mine",
-      "idle": "Forty years I dug that mine. Forty days the siog have had it. They don't even dig properly."
+      "idle": "Forty years I dug that mine. Forty days the siog have had it. They don't even dig properly.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "bl_tuathal",
       "zone": 206,
       "realm": 3,
       "name": "Herder Tuathal",
-      "model": 337,
+      "model": 306,
       "level": 20,
       "pos": [
         560,
         1300
       ],
-      "idle": "Don't graze the south pasture after dusk. That's not a rule. That's advice from a man with nine fewer cows."
+      "idle": "Don't graze the south pasture after dusk. That's not a rule. That's advice from a man with nine fewer cows.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "bl_caoimhe",
       "zone": 206,
       "realm": 3,
       "name": "Fisher Caoimhe",
-      "model": 365,
+      "model": 315,
       "level": 22,
       "pos": [
         1080,
         1350
       ],
-      "idle": "The fish in Moon Lake come up to look at the moon. So do other things."
+      "idle": "The fish in Moon Lake come up to look at the moon. So do other things.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "bl_maudalin",
       "zone": 206,
       "realm": 3,
       "name": "Watch-Sergeant Maudalin",
-      "model": 365,
+      "model": 540,
       "level": 28,
       "pos": [
         140,
         1300
       ],
       "guild": "Rangers of Druim Cain",
-      "idle": "Giolladhe's Tower watches the west road. The west road watches back."
+      "idle": "Giolladhe's Tower watches the west road. The west road watches back.",
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
     },
     {
       "id": "bl_rasa",
       "zone": 206,
       "realm": 3,
       "name": "Keeper Rasa",
-      "model": 365,
+      "model": 957,
       "level": 34,
       "pos": [
         1281,
         357
       ],
       "guild": "Keeper of the Heights",
-      "idle": "I kept the empyreans for forty years. They were the sky's own children. Then the wind changed."
+      "idle": "I kept the empyreans for forty years. They were the sky's own children. Then the wind changed.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "bl_fionnuala",
       "zone": 206,
       "realm": 3,
       "name": "Ranger-Scout Fionnuala",
-      "model": 365,
+      "model": 344,
       "level": 30,
       "pos": [
         1420,
         1000
       ],
       "guild": "Rangers of Druim Cain",
-      "idle": "Past those stones is the Cursed Forest. I've been in. Once. I don't talk about it."
+      "idle": "Past those stones is the Cursed Forest. I've been in. Once. I don't talk about it.",
+      "equipment": "RangerTrainer"
     },
     {
       "id": "rian",
       "zone": 206,
       "realm": 3,
       "name": "Rian",
-      "model": 337,
+      "model": 304,
       "level": 10,
       "pos": [
         266,
@@ -205,14 +219,15 @@
       "during": [
         "veil/s6"
       ],
-      "size": 40
+      "size": 30,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "aoibheann",
       "zone": 206,
       "realm": 3,
       "name": "Aoibheann",
-      "model": 365,
+      "model": 346,
       "level": 24,
       "pos": [
         448,
@@ -220,7 +235,8 @@
       ],
       "during": [
         "oak_heart/s6"
-      ]
+      ],
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     }
   ],
   "quests": [
@@ -280,7 +296,8 @@
           "goal": "Kill 5 siog footpads round the ore carts, about 240 m west of Brogan",
           "target": "siog footpad",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The footpads scatter into the trees. The ore carts stand unguarded, the tarps half off."
         },
         {
           "type": "search",
@@ -342,24 +359,25 @@
           "type": "kill",
           "zone": 206,
           "at": [
-            300,
-            175
+            310,
+            160
           ],
           "radius": 40,
           "goal": "Kill 4 siog pillers at the mine mouth, about 150 m north-west of Brogan",
           "target": "siog piller",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The pillers fall at the mine mouth. Down the slope, a big man with glazed eyes keeps digging."
         },
         {
           "type": "kill",
           "zone": 206,
           "at": [
-            218,
-            262
+            235,
+            285
           ],
           "radius": 40,
-          "goal": "Subdue Miner Cucugar near the siog camp",
+          "goal": "Subdue Miner Cucugar by the siog camp",
           "target": "Miner Cucugar",
           "count": 1,
           "text": "Cucugar sits down hard. The ring slides off his finger and the glaze goes out of his eyes. 'Brogan? Is it Tuesday? Why am I so TIRED?'",
@@ -417,7 +435,8 @@
           "goal": "Defeat the siog fence at the siog camp, about 190 m south-west of Brogan",
           "target": "siog fence",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The fence goes down clutching his ledger to his chest. It's still open at the last page."
         },
         {
           "type": "search",
@@ -591,7 +610,8 @@
           "goal": "Drive off 5 moss sheeries gnawing the grove's roots",
           "target": "moss sheerie",
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The sheeries scatter, squealing. The roots are gnawed raw, and the oldest oak's hollow gapes."
         },
         {
           "type": "search",
@@ -655,7 +675,7 @@
           ],
           "radius": 20,
           "goal": "Find the siog camp below the Coruscating Mine, about 700 m south-west of Druim Cain",
-          "text": "A camp of stolen things - pots, boots, a church bell, a chicken. Siog everywhere, counting.",
+          "text": "A camp of stolen things - pots, boots, a cow's bell, a chicken. Siog everywhere, counting.",
           "id": "s1"
         },
         {
@@ -669,7 +689,8 @@
           "goal": "Fight through 5 siog footpads at the camp",
           "target": "siog footpad",
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The footpads break and run. Their stolen goods lie in heaps - somewhere among them, a ledger."
         },
         {
           "type": "search",
@@ -700,7 +721,8 @@
           "goal": "Fight 4 renegade druids at the Druid Circle",
           "target": "renegade druid",
           "count": 4,
-          "id": "s4"
+          "id": "s4",
+          "text": "The druids fall back among the stones. At the heart of the circle, someone in black feathers waits."
         },
         {
           "type": "encounter",
@@ -857,7 +879,8 @@
                 "template": 60163820,
                 "name": "the grove-singer",
                 "level": 18,
-                "model": 365
+                "model": 346,
+                "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
               },
               "waves": {
                 "every_s": 25,
@@ -940,7 +963,8 @@
           "goal": "Kill 4 renegade druids at the Druid Circle",
           "target": "renegade druid",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The renegades are down. Ruadh's satchel still hangs on a stone at the circle's edge."
         },
         {
           "type": "search",
@@ -1051,7 +1075,8 @@
           "goal": "Break 2 empyrean orbs that hold the veil open",
           "target": "empyrean orb",
           "count": 2,
-          "id": "s4"
+          "id": "s4",
+          "text": "The orbs crack and go dark. The veil shivers, and something on the other side of it notices you."
         },
         {
           "type": "encounter",
@@ -1189,7 +1214,8 @@
           "goal": "Drive off 5 faerie horses on Tuathal's grazing, about 160 m south of Tuathal",
           "target": "faerie horse",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The faerie horses bolt over the hill. The fence they broke is hung with scarlet threads."
         },
         {
           "type": "search",
@@ -1254,7 +1280,7 @@
       "title": "Midir's Rider",
       "level": 22,
       "giver": "bl_tuathal",
-      "offer": "The riders of Bri Leith carry messages between them in hollow rings. Take one, and we'll know what they know.\n\nWill you [take a rider's ring]? Mind - they don't go down easy, and they don't ride alone. Then take what you find to Sarnat in Caille; she reads their tongue.",
+      "offer": "The riders of Bri Leith carry messages between them in hollow rings. Take one, and we'll know what they know.\n\nWill you [take a rider's ring]? Mind - they don't go down easy, and they don't ride alone. Take friends. Then take what you find to Sarnat in Caille; she reads their tongue.",
       "accept": "take a rider's ring",
       "topics": {},
       "summary": "Midir's riders carry messages in hollow rings.",
@@ -1303,7 +1329,8 @@
         }
       },
       "requires": "bl_host_searching",
-      "recap": "You beat two riders of Bri Leith and took one of the hollow rings they carry messages in. Sarnat read it: 'Seek her where the scarlet fly rests. The wind is rising - Fuamnach is awake.'"
+      "recap": "You beat two riders of Bri Leith and took one of the hollow rings they carry messages in. Sarnat read it: 'Seek her where the scarlet fly rests. The wind is rising - Fuamnach is awake.'",
+      "group": true
     },
     {
       "id": "bl_blademaster",
@@ -1454,7 +1481,8 @@
           "goal": "Kill 5 wrath sprites by the lake menhir, about 140 m north-east of Fisher Caoimhe",
           "target": "wrath sprite",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The sprites burst like soap. On the menhir, something small and scarlet stirs its wings."
         },
         {
           "type": "reach",
@@ -1518,7 +1546,8 @@
           "goal": "Kill 6 mad changelings at the changeling den, about 950 m east of Brynach",
           "target": "mad changeling",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The changelings fall, cackling to the last. Deeper in the den, a crowned one gets up off a heap of cradles."
         },
         {
           "type": "kill",
@@ -1602,7 +1631,8 @@
           "goal": "Kill 6 renegade druids at the Druid Circle",
           "target": "renegade druid",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The renegade druids are down. Riocard stands alone in the circle, his hands full of scarlet thread."
         },
         {
           "type": "kill",
@@ -1793,7 +1823,8 @@
           "goal": "Kill 6 siog waylayers at the rocks west of the Collory road, about 220 m south-west of Druim Cain",
           "target": "siog waylayer",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The waylayers break from the rocks and run. Behind the rocks, the ground is thick with spent arrows."
         },
         {
           "type": "search",
@@ -1862,7 +1893,8 @@
           "goal": "Kill 3 rage wolves at their run, about 260 m south-east of the tower",
           "target": "rage wolf",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The rage wolves are down. Out on the grass beyond their run, faerie steeds lift their heads."
         },
         {
           "type": "kill",
@@ -1872,10 +1904,11 @@
             1450
           ],
           "radius": 40,
-          "goal": "Kill 4 faerie steeds near the run",
+          "goal": "Kill 4 faerie steeds grazing just north of the wolves' run",
           "target": "faerie steed",
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The steeds fall or flee. Far off, a horn sounds once and stops."
         },
         {
           "type": "talk",
@@ -1989,7 +2022,8 @@
           "goal": "Kill 4 black wraiths among the gate stones, about 120 m east of Fionnuala",
           "target": "black wraith",
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The wraiths come apart among the gate stones. In the trees beyond, the Dark Man watches, and doesn't move."
         },
         {
           "type": "talk",
@@ -2041,7 +2075,8 @@
           "goal": "Kill 6 empyrean sentinels on the lower Heights, about 350 m east of Caille",
           "target": "empyrean sentinel",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The sentinels fall from the air. The wind on the Heights is cold, and it's blowing the wrong way."
         },
         {
           "type": "search",
@@ -2115,14 +2150,15 @@
           "type": "kill",
           "zone": 206,
           "at": [
-            1320,
-            420
+            1280,
+            390
           ],
           "radius": 40,
           "goal": "Kill 5 empyrean keepers circling the hut",
           "target": "empyrean keeper",
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The last keeper falls. Inside the hut, the singing stops, and a bar scrapes back."
         },
         {
           "type": "talk",

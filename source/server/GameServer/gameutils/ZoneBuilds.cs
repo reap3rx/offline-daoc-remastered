@@ -48,6 +48,7 @@ namespace DOL.GS
             public int? Realm;                                // another realm's soldier fighting as a monster (0: a monster)
             public string Guild;                              // the line under the name (the Norse: "the Saltwolves")
             public int? Model;
+            public string Equipment;                          // an equipment template: a fae lady in a robe, not the bare model
         }
 
         sealed class SiteDef
@@ -67,6 +68,9 @@ namespace DOL.GS
             public int? Respawn;
             public List<int[]> Route, Points;
             public Dictionary<string, int> Spawn = new(), Each = new();
+            public string Dress;                               // a set of props round the centre (ZoneProps: "bandits", "druids" ...)
+            public List<ZoneProps.Prop> Props = new();         // and props by hand: [model, dx, dy(, heading)] from the centre
+            public int[] Centre;                               // a dressed camp's centre on level dry ground (ChooseCentre)
         }
 
         sealed class FactionDef
@@ -99,7 +103,7 @@ namespace DOL.GS
         public sealed class Report
         {
             public string Zone;
-            public int Removed, Spawned, Missing, Blocked;
+            public int Removed, Spawned, Missing, Blocked, Props;
             public int ZoneId;
             public HashSet<GameNPC> Placed = new();
             public List<(GameNPC Npc, bool AtNight)> Timed = new();
@@ -171,6 +175,7 @@ namespace DOL.GS
                     if (v.TryGetProperty("guard_r", out JsonElement gr)) md.GuardR = gr.GetInt32();
                     if (v.TryGetProperty("guards_follow", out JsonElement gf)) md.GuardsFollow = gf.GetBoolean();
                     if (v.TryGetProperty("model", out JsonElement mo)) md.Model = mo.GetInt32();
+                    md.Equipment = Str(v, "equipment");
                     if (v.TryGetProperty("realm", out JsonElement rl)) md.Realm = rl.GetInt32();
                     if (v.TryGetProperty("guild", out JsonElement gd)) md.Guild = gd.GetString();
                     if (v.TryGetProperty("drop", out JsonElement dr))
@@ -208,6 +213,14 @@ namespace DOL.GS
                         foreach (JsonProperty p in sp.EnumerateObject()) sd.Spawn[p.Name] = p.Value.GetInt32();
                     if (s.TryGetProperty("each", out JsonElement ea))
                         foreach (JsonProperty p in ea.EnumerateObject()) sd.Each[p.Name] = p.Value.GetInt32();
+                    sd.Dress = Str(s, "dress");
+                    if (s.TryGetProperty("props", out JsonElement pr))
+                        foreach (JsonElement x in pr.EnumerateArray())
+                        {
+                            int[] v = Ints(x);
+                            if (v.Length >= 3)
+                                sd.Props.Add(new ZoneProps.Prop((ushort) v[0], ZoneProps.NameOf((ushort) v[0]), v[1], v[2], (ushort) (v.Length > 3 ? v[3] : 0)));
+                        }
                     d.Sites.Add(sd);
                 }
                 return d;
@@ -228,7 +241,10 @@ namespace DOL.GS
         public static void OnServerStarted(DOLEvent e, object sender, EventArgs args)
         {
             if (!Enabled)
+            {
+                Done = true;
                 return;
+            }
             List<ZoneDef> defs = Load();
             foreach (ZoneDef d in defs)
                 if (d.Themes.Count > 0)
@@ -240,13 +256,14 @@ namespace DOL.GS
                     Report r = Build(d);
                     Reports.Add(r);
                     Console.WriteLine($"[ZoneBuilds] {r.Zone}: {r.Removed} monsters taken out, {r.Spawned} placed" +
-                        (r.Missing > 0 ? $", {r.Missing} not placed" : "") + (r.Blocked > 0 ? $", {r.Blocked} kept out by clear sites" : "") + (r.Notes.Count > 0 ? " - " + string.Join("; ", r.Notes.Take(8)) : ""));
+                        (r.Missing > 0 ? $", {r.Missing} not placed" : "") + (r.Props > 0 ? $", {r.Props} props" : "") + (r.Blocked > 0 ? $", {r.Blocked} kept out by clear sites" : "") + (r.Notes.Count > 0 ? " - " + string.Join("; ", r.Notes.Take(8)) : ""));
                 }
                 catch (Exception ex)
                 {
                     Console.WriteLine($"[ZoneBuilds] zone {d.Zone}: {ex}");
                 }
             }
+            Done = true;
         }
 
         /// <summary>Whether an NPC is one of the zone's ordinary monsters, for the rebuild to take out.</summary>
@@ -384,8 +401,18 @@ namespace DOL.GS
                 try
                 {
                     var placedBefore = new HashSet<GameNPC>(rep.Placed);
+                    ChooseCentre(s, zone, pool, rep);
                     BuildSite(d, s, zone, region, pool, templates, factions, rng, rep);
+                    PlaceProps(s, zone, region, pool, rep);
                     _bySite[$"{d.Zone}:{s.Id}"] = rep.Placed.Where(n => !placedBefore.Contains(n)).ToList();
+                    // where the treasure chests look first (owner 2026-12-03: "weigh spawning in monster camps highest ...
+                    // maybe near other features"): its camps and its scenes, at their centres
+                    if (s.At != null && s.Kind is null or "camp" or "scene" && (s.Kind == "scene" || s.Spawn.Count > 0))
+                    {
+                        int[] at = s.Centre ?? s.At;
+                        Vector3 g = Ground(zone, pool, zone.XOffset + at[0], zone.YOffset + at[1]);
+                        _places.GetOrAdd(d.Zone, _ => new List<BuiltPlace>()).Add(new BuiltPlace(s.Id, g, s.R, s.Kind == "scene"));
+                    }
                     if (s.Time is "night" or "day")
                         foreach (GameNPC n in rep.Placed)
                             if (!placedBefore.Contains(n))
@@ -638,7 +665,8 @@ namespace DOL.GS
                     // pull one or two at a time ... Stronger monsters can keep lower-con bodyguards near them, but leave
                     // room to pick the weaker ones off first." The strongest are placed first and deepest in, the weak
                     // round the edge, everyone at least Spacing apart; a member's guards stand a short way from it.
-                    Vector3 c = W(s.At[0], s.At[1]);
+                    int[] at0 = s.Centre ?? s.At;                // (a dressed camp: its level ground - its people with its tents)
+                    Vector3 c = W(at0[0], at0[1]);
                     var taken = new List<Vector3>();
                     foreach (var kv in s.Spawn.OrderByDescending(kv => TierIndex(d, kv.Key)))
                     {
@@ -678,6 +706,94 @@ namespace DOL.GS
                 }
             }
         }
+
+        /// <summary>A site's props (ZoneProps): its set, laid out round its centre, and any placed by hand - each on the
+        /// ground, facing the centre. Objects only: no monster is moved, and the database keeps nothing.</summary>
+        static void PlaceProps(SiteDef s, Zone zone, Region region, List<Vector3> pool, Report rep)
+        {
+            if (s.At == null || s.Dress == null && s.Props.Count == 0)
+                return;
+            Vector3 c0 = Ground(zone, pool, zone.XOffset + s.At[0], zone.YOffset + s.At[1]);
+            ZoneProps.GroundAt g = LevelGround(zone, c0.Z);
+            int[] at = s.Centre ?? s.At;
+            double cx = at[0], cy = at[1];
+            var list = new List<ZoneProps.Prop>();
+            if (s.Dress != null)
+            {
+                if (!ZoneProps.IsSet(s.Dress))
+                    rep.Notes.Add($"{s.Id}: no prop set '{s.Dress}'");
+                list.AddRange(ZoneProps.Layout(s.Dress, s.R, ZoneProps.Seed(s.Id)));
+            }
+            list.AddRange(s.Props);
+            int dropped = 0;
+            foreach (ZoneProps.Prop p in list)
+            {
+                // each piece on level, dry ground of its own: where the set put it, or a step or two off; never on a slope
+                var (foot, max) = ZoneProps.Fit(p.Model);
+                var spot = ZoneProps.LevelSpot(g, cx + p.Dx, cy + p.Dy, foot, max, 240, 60);
+                double? h = spot == null ? null : g(spot.Value.X, spot.Value.Y);
+                if (spot == null || h == null)
+                {
+                    dropped++;
+                    continue;
+                }
+                var o = new GameStaticItem
+                {
+                    Model = p.Model, Name = p.Name, X = zone.XOffset + (int) spot.Value.X, Y = zone.YOffset + (int) spot.Value.Y,
+                    Z = (int) h.Value, Heading = p.Heading, CurrentRegion = region, Realm = eRealm.None, LoadedFromScript = true,
+                };
+                if (o.AddToWorld())
+                {
+                    rep.Props++;
+                    _props.Add(o);
+                }
+            }
+            if (dropped > 0)
+                rep.Notes.Add($"{s.Id}: {dropped} props left out (no level ground near)");
+        }
+
+        /// <summary>A dressed site's camp on the most level dry ground of its site (owner 2026-12-03: "some of them are on
+        /// the sides of hill ... Right at the top of that hill ... would be a better place"; "the mobs that are supposed to
+        /// occupy those camps would also move to be in that area, otherwise they'd just be empty camps"): chosen once,
+        /// before anything is placed - its monsters spread round it and its props stand round it.</summary>
+        static void ChooseCentre(SiteDef s, Zone zone, List<Vector3> pool, Report rep)
+        {
+            if (s.At == null || s.Dress == null && s.Props.Count == 0)
+                return;
+            Vector3 c0 = Ground(zone, pool, zone.XOffset + s.At[0], zone.YOffset + s.At[1]);
+            var (cx, cy, moved, level) = ZoneProps.CampCentre(LevelGround(zone, c0.Z), s.At[0], s.At[1], s.R, s.Dress);
+            s.Centre = new[] { (int) cx, (int) cy };
+            if (moved)
+                rep.Notes.Add($"{s.Id}: camp moved {Math.Sqrt((cx - s.At[0]) * (cx - s.At[0]) + (cy - s.At[1]) * (cy - s.At[1])) / 40:0} m to level ground");
+            else if (!level)
+                rep.Notes.Add($"{s.Id}: no level ground for its camp");
+        }
+
+        /// <summary>The ground under a zone-local point for props: the navmesh's walkable floor (not water, nothing
+        /// disabled) below it, and null under water (the zone's own water) or where there is no floor at all.</summary>
+        static ZoneProps.GroundAt LevelGround(Zone zone, float nearZ)
+        {
+            var nav = PathfindingProvider.Instance;
+            bool mesh = nav.IsAvailable && nav.HasNavmesh(zone);
+            EDtPolyFlags[] walk = { EDtPolyFlags.Walk, EDtPolyFlags.Swim | EDtPolyFlags.Disabled };
+            return (x, y) =>
+            {
+                int wx = zone.XOffset + (int) x, wy = zone.YOffset + (int) y;
+                if (!mesh)
+                    return nearZ;                                    // (no navmesh: as before - the site's own height)
+                Vector3? f = nav.GetFloorBeneath(zone, new Vector3(wx, wy, nearZ + 2000f), 6000f, walk);
+                if (f == null || Math.Abs(f.Value.X - wx) > 24 || Math.Abs(f.Value.Y - wy) > 24)
+                    return null;
+                if (zone.IsUnderwater(wx, wy, (int) f.Value.Z + 16))
+                    return null;
+                return f.Value.Z;
+            };
+        }
+
+        static readonly List<GameStaticItem> _props = new();
+
+        /// <summary>The props the builds placed (the zone builds command counts them).</summary>
+        public static IReadOnlyList<GameStaticItem> PlacedProps => _props;
 
         /// <summary>The ground near a spot: the height of the nearest monster that stood near it, then the navmesh.</summary>
         static Vector3 Ground(Zone zone, List<Vector3> pool, int x, int y)
@@ -798,6 +914,8 @@ namespace DOL.GS
                 row.ClassType = DbMob.DEFAULT_NPC_CLASSTYPE;
             if (m.Model.HasValue)
                 row.Model = (ushort) m.Model.Value;
+            if (m.Equipment != null)
+                row.EquipmentTemplateID = m.Equipment;
             row.X = (int) at.X;
             row.Y = (int) at.Y;
             row.Z = (int) at.Z;
@@ -862,6 +980,22 @@ namespace DOL.GS
         }
 
         static readonly ConcurrentDictionary<string, List<GameNPC>> _bySite = new();
+
+        /// <summary>A built camp or scene: its id, its centre (world units, on the ground) and its radius.</summary>
+        public readonly record struct BuiltPlace(string Id, Vector3 At, int R, bool Scene);
+
+        static readonly ConcurrentDictionary<int, List<BuiltPlace>> _places = new();
+
+        /// <summary>Set once every zone is built (the treasure chests wait for it).</summary>
+        public static volatile bool Done;
+
+        /// <summary>A zone's built camps (monsters at a spot: not wildlife, routes or lines).</summary>
+        public static IReadOnlyList<BuiltPlace> Camps(int zone) =>
+            _places.TryGetValue(zone, out var l) ? l.Where(p => !p.Scene).ToList() : (IReadOnlyList<BuiltPlace>) Array.Empty<BuiltPlace>();
+
+        /// <summary>A zone's scenes: places its stories name (a fairy fort, a skinners' camp), props and nobody in them.</summary>
+        public static IReadOnlyList<BuiltPlace> Scenes(int zone) =>
+            _places.TryGetValue(zone, out var l) ? l.Where(p => p.Scene).ToList() : (IReadOnlyList<BuiltPlace>) Array.Empty<BuiltPlace>();
 
         /// <summary>The monsters a site placed (a zone's siege sends an island's garrison away while it is held).</summary>
         public static IReadOnlyList<GameNPC> SiteNpcs(int zone, string site) =>
@@ -963,7 +1097,7 @@ namespace DOL.GS.Commands
                 return;
             }
             foreach (ZoneBuilds.Report r in ZoneBuilds.Reports)
-                DisplayMessage(client, $"{r.Zone}: {r.Removed} taken out, {r.Spawned} placed, {r.Missing} not placed" +
+                DisplayMessage(client, $"{r.Zone}: {r.Removed} taken out, {r.Spawned} placed, {r.Missing} not placed, {r.Props} props" +
                     (r.Notes.Count > 0 ? " - " + string.Join("; ", r.Notes) : ""));
         }
     }

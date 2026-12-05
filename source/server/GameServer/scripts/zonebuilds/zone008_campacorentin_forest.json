@@ -16,13 +16,13 @@
   "Aonghas Prirerd": "orange",
   "Elithralia Nodith": "red",
   "Oaken Knight": "orange",
-  "Elder Fellwood": "orange",
+  "Elder Fellwood": "yellow",
   "Grizzletooth": "orange",
   "Heretical Hermit": "yellow",
   "Thornpaw": "orange",
   "Pixie Queen": "red",
-  "Green Witch": "orange",
-  "Ciraron Webweaver": "orange",
+  "Green Witch": "yellow",
+  "Ciraron Webweaver": "yellow",
   "Granddaddy Longlegs": "orange",
   "Ormgarth": "yellow",
   "Sirelian": "orange",
@@ -471,7 +471,7 @@
   },
   "wood ogre seer": {
    "from": "wood ogre seer",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "ogres",
    "aggro": [
     80,
@@ -607,7 +607,7 @@
    "faction": "wood",
    "guild": "Keeper of Merlin's Sleep",
    "aggro": [
-    95,
+    0,
     650
    ],
    "size": 1.5,
@@ -757,7 +757,8 @@
     "sylvan goblin warrior": 6,
     "sylvan goblin hunter": 3,
     "sylvan goblin": 3
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "oakwood",
@@ -849,7 +850,8 @@
    "spawn": {
     "pixie scout": 5,
     "pixie": 3
-   }
+   },
+   "dress": "thorn_court"
   },
   {
    "id": "filidh_barrows",
@@ -903,7 +905,8 @@
    "respawn": 300,
    "spawn": {
     "bandit": 6
-   }
+   },
+   "dress": "bandits"
   },
   {
    "id": "restless_dead",
@@ -1049,7 +1052,8 @@
     "druid sacrificer": 5,
     "filidh sacrificer": 3,
     "mindless minion": 2
-   }
+   },
+   "dress": "wicker_circle"
   },
   {
    "id": "fogou_druids",
@@ -1108,6 +1112,50 @@
     200,
     700
    ]
+  },
+  {
+   "id": "robins_sword",
+   "kind": "scene",
+   "note": "A Letter Never Delivered: the stones by the east road where Robin's sword was hidden",
+   "at": [
+    47200,
+    29280
+   ],
+   "r": 120,
+   "dress": "stone_group"
+  },
+  {
+   "id": "ogre_camp",
+   "kind": "scene",
+   "note": "The Heretic of the Wood: the wood ogres' camp by the old towers",
+   "at": [
+    24480,
+    41840
+   ],
+   "r": 240,
+   "dress": "skinners"
+  },
+  {
+   "id": "whelps_den",
+   "kind": "scene",
+   "note": "Sylvan Goblins: the whelps' den on the north road",
+   "at": [
+    30200,
+    16360
+   ],
+   "r": 200,
+   "dress": "pests"
+  },
+  {
+   "id": "crane_camp",
+   "kind": "scene",
+   "note": "Letters from Home (companion story): Master Aldous Crane's torn camp",
+   "at": [
+    18800,
+    13200
+   ],
+   "r": 200,
+   "dress": "hermit"
   }
  ]
 }

@@ -194,7 +194,9 @@
        550,
        121.2
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 159,
+      "equipment": "MidTownGuard"
      },
      "waves": {
       "every_s": 30,
@@ -330,7 +332,19 @@
          52
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60167978,
+        "level": [
+         50,
+         53
+        ],
+        "name": "windswept shade"
+       },
+       "say": "Windswept shades come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Skald Arnbjorn. \"They came from over there - let's finish this.\"",
      "fail": "Skald Arnbjorn falls. The attackers are left to do as they please - for now.",
@@ -514,27 +528,27 @@
       ],
       "health_mult": 10,
       "template": 60167667,
-      "model": 158,
-      "equipment": "625ff360-c1cf-4560-854a-c3679ec98d55"
+      "model": 163,
+      "equipment": "MidTownGuard"
      },
      "waves": {
       "every_s": 30,
       "count": 2,
       "from": [
        [
-        437,
-        269,
-        122.0
+        487,
+        300,
+        106.7
        ],
        [
-        437,
-        202,
-        179.0
+        451,
+        264,
+        111.6
        ],
        [
-        484,
-        156,
-        141.0
+        500,
+        168,
+        119.7
        ]
       ],
       "mobs": [
@@ -610,7 +624,8 @@
        "level": [
         47,
         50
-       ]
+       ],
+       "model": 569
       },
       {
        "template": 60165623,
@@ -653,7 +668,8 @@
        1360,
        118.6
       ],
-      "health_mult": 2.5
+      "health_mult": 2.5,
+      "model": 569
      },
      "adds": {
       "every_s": 60,
@@ -665,7 +681,8 @@
         "level": [
          47,
          50
-        ]
+        ],
+        "model": 569
        }
       ]
      },
@@ -706,7 +723,8 @@
        "level": [
         47,
         50
-       ]
+       ],
+       "model": 569
       },
       {
        "template": 60165623,
@@ -726,7 +744,8 @@
        1270,
        117.9
       ],
-      "health_mult": 2
+      "health_mult": 2,
+      "model": 569
      },
      "success": "The frost bound bears are gone from the old road. It will need setting right.",
      "fail": "",
@@ -759,7 +778,9 @@
        1270,
        117.9
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 159,
+      "equipment": "MidTownGuard"
      },
      "waves": {
       "every_s": 30,
@@ -788,7 +809,8 @@
         "level": [
          47,
          50
-        ]
+        ],
+        "model": 569
        },
        {
         "template": 60165623,
@@ -867,9 +889,9 @@
      "objective": "Break Hati's post on the Icestrider Fells",
      "announce": "The King's Host is on the Icestrider Fells! Break the post!",
      "center": [
-      1300,
-      471,
-      111.7
+      1310,
+      455,
+      100.6
      ],
      "radius": 75,
      "time_s": 1200,
@@ -930,9 +952,9 @@
      "objective": "Defeat Frost-Mystic Hrimgerd",
      "announce": "Frost-Mystic Hrimgerd, ice in her braids, a wolf's skull on her staff: 'The fells are the first thing he'll see when he catches her. He'll want them clean.'",
      "center": [
-      1300,
-      471,
-      111.7
+      1310,
+      455,
+      100.6
      ],
      "radius": 80,
      "time_s": 1200,
@@ -1003,9 +1025,9 @@
     "name": "Huscarl Thorvid",
     "level": 51,
     "pos": [
-     1050,
+     1062,
      600,
-     196.7
+     207.3
     ],
     "health_mult": 5,
     "greet": "The Wraith Moor. The dead of the endless winter walk there, and Hati's soldiers have three frost-stones up to keep them walking. Six at least, and say [forward].",
@@ -1226,7 +1248,7 @@
    "start": "s1",
    "giver": {
     "template": 60157473,
-    "model": 160,
+    "model": 163,
     "equipment": "SvasudGuard",
     "guild": "King Eirik's Host",
     "name": "Shield-Maiden Sigrun",
@@ -1385,7 +1407,19 @@
         ],
         "guild": "Hati's Host"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60167987,
+        "level": [
+         45,
+         47
+        ],
+        "name": "winter wolf pup"
+       },
+       "say": "Winter wolf pups come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"It's up. Let him see it from his howe.\"",
      "success": "They break - and whoever leads them comes out.",
@@ -1708,9 +1742,9 @@
      "objective": "Keep the host's captain alive at the Icestrider Fells",
      "announce": "Hati's host is coming back for the Icestrider Fells! The host will hold as long as it can - help them, or it falls!",
      "center": [
-      1300,
-      471,
-      111.7
+      1310,
+      455,
+      100.6
      ],
      "radius": 80,
      "duration_s": 600,
@@ -1722,9 +1756,9 @@
       "name": "Banner-Huscarl of the King",
       "level": 50,
       "pos": [
-       1300,
-       471,
-       111.7
+       1310,
+       455,
+       100.6
       ],
       "health_mult": 14
      },
@@ -1733,19 +1767,19 @@
       "count": 4,
       "from": [
        [
-        1234,
-        447,
-        114.3
+        1251,
+        431,
+        100.0
        ],
        [
-        1351,
-        510,
-        111.8
+        1278,
+        401,
+        113.2
        ],
        [
-        1300,
-        411,
-        112.9
+        1350,
+        470,
+        100.6
        ]
       ],
       "mobs": [
@@ -1776,7 +1810,19 @@
         ],
         "guild": "of the fells"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60167987,
+        "level": [
+         45,
+         47
+        ],
+        "name": "winter wolf pup"
+       },
+       "say": "Winter wolf pups come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "Hati's host breaks against the line. The Icestrider Fells holds - and the clock starts again.",
@@ -1880,7 +1926,19 @@
         ],
         "guild": "Hati's Host"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60167978,
+        "level": [
+         47,
+         49
+        ],
+        "name": "windswept shade"
+       },
+       "say": "Windswept shades come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "Hati's host breaks against the line. The Wraith Moor holds - and the clock starts again.",
@@ -1984,7 +2042,19 @@
         ],
         "guild": "Hati's Host"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60167987,
+        "level": [
+         45,
+         47
+        ],
+        "name": "winter wolf pup"
+       },
+       "say": "Winter wolf pups come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "Hati's host breaks against the line. The Winterwolf Run holds - and the clock starts again.",
@@ -2089,7 +2159,19 @@
         ],
         "guild": "Hati's Host"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160797,
+        "level": [
+         47,
+         49
+        ],
+        "name": "fenrir pup"
+       },
+       "say": "Fenrir pups come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "Hati's host breaks against the line. The Fenrir Camp holds - and the clock starts again.",
@@ -2167,9 +2249,9 @@
      "objective": "Defeat Hati, Who Hunts the Moon",
      "announce": "Hati comes out of his howe - a wolf the size of a longship, frost pouring off him, his eyes on the moon and then on you: 'She runs closer every night. You can't stop that. You can only be in my way.'",
      "center": [
-      320,
-      600,
-      124.6
+      290,
+      605,
+      122.2
      ],
      "radius": 90,
      "time_s": 2700,

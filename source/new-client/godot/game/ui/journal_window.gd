@@ -57,6 +57,39 @@ var _remove: Button
 var _abandon_armed := 0
 var _asked_at := 0
 static var reading := false              # open: the player's keys are the book's (player.gd _ui_typing)
+var _track: Button
+
+## Tracking (owner 2026-12-04: "In the Quest journal, give buttons to track quests, and only tracked quests will go in
+## the quest tracker"): a quest is tracked from the moment you take it; TRACK / UNTRACK on its page (T, the pad's R3)
+## takes it off the tracker or puts it back. Kept by the quest's name in settings.cfg [quests] untracked.
+## The book's active list as the server last sent it (key "a:<journal index>" -> its entry): the tracker takes each
+## quest's step from it (QuestLog) - the same line the book's left page shows under the title.
+static var book_active := {}
+static var book_ms := 0
+static var _untracked = null
+
+
+static func track_name(title: String) -> String:
+	return LEVEL_TAIL.sub(title, "").strip_edges()
+
+
+static func is_tracked(title: String) -> bool:
+	if _untracked == null:
+		_untracked = UiArt.load_settings().get_value("quests", "untracked", [])
+	return not track_name(title) in (_untracked as Array)
+
+
+static func set_tracked(title: String, on: bool) -> void:
+	is_tracked(title)
+	var n := track_name(title)
+	var l := (_untracked as Array).duplicate()
+	l.erase(n)
+	if not on:
+		l.append(n)
+	_untracked = l
+	var cfg := UiArt.load_settings()
+	cfg.set_value("quests", "untracked", l)
+	UiArt.save_settings(cfg)
 
 
 func build() -> void:
@@ -138,7 +171,9 @@ func build() -> void:
 	_foot.add_theme_constant_override("separation", 10)
 	_foot.alignment = BoxContainer.ALIGNMENT_END
 	rp.add_child(_foot)
-	_guide = _foot_button("Quest Guide", "G", "X", _on_guide)
+	_track = _foot_button("Untrack", "T", "R3", _on_track)
+	_foot.add_child(_track)
+	_guide = _foot_button("Guide", "G", "X", _on_guide)
 	_remove = _foot_button("Abandon", "Del", "Y", _on_abandon)
 	var close := _foot_button("Close", "Esc", "B", hide_window)
 	_foot.add_child(_guide)
@@ -198,7 +233,13 @@ func receive(tag: String, json: String) -> void:
 		return
 	if tag == "#JBOOK":
 		_data = d
-		_fill_list()
+		var m := {}
+		for e in d.get("active", []):
+			m[String(e.get("k", ""))] = e
+		book_active = m
+		book_ms = Time.get_ticks_msec()
+		if visible:                                        # (the tracker asks for the list too: QuestLog)
+			_fill_list()
 	elif tag == "#JPAGE" and String((d as Dictionary).get("k", "")) == selected:
 		_page = d
 		_show_page(d)
@@ -363,6 +404,11 @@ func _row(e: Dictionary, lead: bool, compact := false) -> void:
 	line.add_child(tl)
 	if bool(e.get("sad", false)):
 		line.add_child(_label("a sad end  ", 9, FAINT, false))
+	if not compact and not lead and key.begins_with("a:"):   # (an active quest on the tracker says so)
+		var mk := _label("tracked  ", 9, FAINT, false)
+		mk.visible = is_tracked(String(e.get("title", "")))
+		line.add_child(mk)
+		b.set_meta("track_mark", mk)
 	if lvl > 0:
 		line.add_child(_label("%d" % lvl, 11, _con(lvl, SOFT), true))
 	if not compact and not lead:
@@ -453,6 +499,7 @@ func _blank() -> void:
 	_remove.disabled = true
 	_guide.visible = false
 	_remove.visible = false
+	_track.visible = false
 
 
 ## The quest's page, laid out as its giver's: the header (medallion, title, level - giver - where), then the chain so far,
@@ -536,6 +583,9 @@ func _show_page(d: Dictionary) -> void:
 	_remove.disabled = not active or int(d.get("idx", -1)) < 0 and not String(d.get("k", "")).begins_with("o:")
 	_guide.visible = not _guide.disabled                   # (a finished quest or a lead: Close alone)
 	_remove.visible = not _remove.disabled
+	_track.visible = active
+	_track.set_meta("title", String(d.get("title", "")))
+	(_track.get_meta("label") as Label).text = "Untrack" if is_tracked(String(d.get("title", ""))) else "Track"
 	_remove_text()
 	_body_scroll.scroll_vertical = 0
 
@@ -660,6 +710,22 @@ func _on_guide() -> void:
 		guide_requested.emit(selected.trim_prefix("o:"))
 
 
+## On the tracker or off it.
+func _on_track() -> void:
+	if _track == null or not _track.visible:
+		return
+	var title := String(_track.get_meta("title", ""))
+	if title == "":
+		return
+	var on := not is_tracked(title)
+	set_tracked(title, on)
+	(_track.get_meta("label") as Label).text = "Untrack" if on else "Track"
+	for r in _rows:                                        # (its mark in the list)
+		var mk = (r[1] as Row).get_meta("track_mark", null)
+		if mk != null and is_instance_valid(mk) and String(r[0]) == selected:
+			(mk as Label).visible = on
+
+
 func _on_abandon() -> void:
 	if _remove.disabled:
 		return
@@ -721,6 +787,8 @@ func _input(event: InputEvent) -> void:
 			_step_row(1)
 		KEY_G:
 			_on_guide()
+		KEY_T:
+			_on_track()
 		KEY_DELETE:
 			_on_abandon()
 		_:
@@ -760,6 +828,8 @@ class Row extends Button:
 			acts.append(["x", "GUIDE", book._on_guide])
 		if book and not book._remove.disabled and book.selected == key:
 			acts.append(["y", "ABANDON (TWICE)", book._on_abandon])
+		if book and book._track != null and book._track.visible and book.selected == key:
+			acts.append(["r3", "TRACK / UNTRACK", book._on_track])
 		acts.append(["lb", "LB / RB: TABS"])
 		acts.append(["b", "CLOSE"])
 		return acts

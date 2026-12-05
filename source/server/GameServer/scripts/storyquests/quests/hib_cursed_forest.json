@@ -6,42 +6,45 @@
       "zone": 208,
       "realm": 3,
       "name": "Ranger Teague",
-      "model": 337,
+      "model": 334,
       "level": 52,
       "pos": [
         160,
         700
       ],
       "guild": "Rangers of Druim Cain",
-      "idle": "You can't see twenty paces in this fog. That's the point of it. She doesn't want anyone seeing anything."
+      "idle": "You can't see twenty paces in this fog. That's the point of it. She doesn't want anyone seeing anything.",
+      "equipment": "RangerTrainer"
     },
     {
       "id": "druid_mor",
       "zone": 208,
       "realm": 3,
       "name": "Druid Mor",
-      "model": 365,
+      "model": 314,
       "level": 56,
       "pos": [
         166,
         706
       ],
       "guild": "Rangers of Druim Cain",
-      "idle": "The fog isn't weather. It's a glamour, laid over the whole forest. Somebody very old is holding it up."
+      "idle": "The fog isn't weather. It's a glamour, laid over the whole forest. Somebody very old is holding it up.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "cf_ailbhe",
       "zone": 208,
       "realm": 3,
       "name": "Seer Ailbhe of the Host",
-      "model": 365,
+      "model": 343,
       "level": 54,
       "pos": [
         154,
         694
       ],
       "guild": "the Host of Lug",
-      "idle": "The King sent me to listen. Everything the court whispers, the trees whisper after it. If you know how to hear."
+      "idle": "The King sent me to listen. Everything the court whispers, the trees whisper after it. If you know how to hear.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "cf_cormac",
@@ -54,14 +57,15 @@
         172,
         692
       ],
-      "idle": "I was a miner in Silvermine. Then a lady smiled at me. That's all I remember until the rangers cut me loose."
+      "idle": "I was a miner in Silvermine. Then a lady smiled at me. That's all I remember until the rangers cut me loose.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "seamus",
       "zone": 208,
       "realm": 3,
       "name": "Seamus the Leprechaun",
-      "model": 603,
+      "model": 322,
       "level": 40,
       "pos": [
         300,
@@ -71,14 +75,15 @@
         "leprechaun/s3",
         "leprechaun/s7"
       ],
-      "size": 30
+      "size": 26,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "oisin",
       "zone": 208,
       "realm": 3,
       "name": "Oisin the Druid",
-      "model": 337,
+      "model": 305,
       "level": 50,
       "pos": [
         912,
@@ -86,7 +91,8 @@
       ],
       "during": [
         "goborchend/s6"
-      ]
+      ],
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "cf_niall",
@@ -265,14 +271,15 @@
             860
           ],
           "radius": 25,
-          "goal": "Kill the Queen's trappers",
+          "goal": "Kill the Queen's trappers in the woods below the shelf, about 220 m south-east of Ranger Teague",
           "mob": {
             "template": 60161227,
             "name": "Queen's trapper",
             "level": 48
           },
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The trappers fall among their snares. Behind them, iron cages rattle - something small is shouting."
         },
         {
           "type": "search",
@@ -293,7 +300,7 @@
           "type": "talk",
           "npc": "seamus",
           "goal": "Free the last leprechaun",
-          "say": "OUT. Get me OUT. ...Ahh. Thank you.\n\nSeamus is the name. The others - well. You saw. The trapper-chief has their gold, all five crocks - the Queen pays in it - hidden in the old cave to the west. He'll be back for me. Unless you get there [first].",
+          "say": "OUT. Get me OUT. ...Ahh. Thank you.\n\nSeamus is the name. The others - well. You saw. The trapper-chief has their gold, all five crocks - the Queen pays in it - hidden in a hollow under the rocks to the west. He'll be back for me. Unless you get there [first].",
           "keyword": "first",
           "id": "s3"
         },
@@ -305,14 +312,14 @@
             720
           ],
           "radius": 25,
-          "goal": "Drive the court's hounds from the cave",
+          "goal": "Drive the Queen's hounds from the hollow under the rocks",
           "mob": {
             "template": 60160859,
             "name": "finliath",
             "level": 48
           },
           "count": 4,
-          "text": "In the cave: five crocks of gold, half-buried. And footsteps behind you.",
+          "text": "In the hollow: five crocks of gold, half-buried. And footsteps behind you.",
           "id": "s4"
         },
         {
@@ -456,7 +463,7 @@
             720
           ],
           "wake_m": 30,
-          "goal": "Keep Ranger Teague alive at the hide",
+          "goal": "Keep Ranger Teague alive at the rangers' hide",
           "text": "The riders break off and go back into the fog. Somewhere east, a horn - not a hunting horn. A summons.",
           "stages": [
             {
@@ -475,7 +482,8 @@
                 "template": 60163820,
                 "name": "Ranger Teague",
                 "level": 50,
-                "model": 337
+                "model": 334,
+                "equipment": "RangerTrainer"
               },
               "waves": {
                 "every_s": 20,
@@ -577,10 +585,10 @@
           "type": "search",
           "zone": 208,
           "at": [
-            530,
-            410
+            555,
+            440
           ],
-          "goal": "Search the glade's heart",
+          "goal": "Search the pool at the glade's edge",
           "clue": {
             "name": "a mirror of black water",
             "model": 1876
@@ -641,7 +649,8 @@
             "level": 48
           },
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The hags fall and lie still, wrapped and brown. The biggest barrow's mouth stands open."
         },
         {
           "type": "search",
@@ -694,7 +703,7 @@
       "title": "The Grey Suitor",
       "level": 48,
       "giver": "cf_ailbhe",
-      "offer": "The first suitor - the Grey Suitor - has been courting in that glade for three hundred years, and he keeps the others there. One of them still remembers he's alive: Niall, a lad from Druim Cain. He's half-spirit now.\n\nWill you [go for Niall]?",
+      "offer": "The first suitor - the Grey Suitor - has been courting in that glade for three hundred years, and he keeps the others there. One of them still remembers he's alive: Niall, a lad from Druim Cain. He's half-spirit now.\n\nThis is GROUP work - the Grey Suitor keeps his court round him. Will you [go for Niall]?",
       "accept": "go for Niall",
       "topics": {},
       "summary": "The Grey Suitor keeps the suitor spirits in the glade; one, Niall, is still half alive.",
@@ -775,7 +784,8 @@
           "recap": "The Grey Suitor had courted in the glade for three hundred years and kept the others there with him. You beat him and found Niall, the one suitor who still remembered he was alive. Niall stayed in the trees, to watch for the Host coming to the Seat."
         }
       },
-      "requires": "cf_barrows"
+      "requires": "cf_barrows",
+      "group": true
     },
     {
       "id": "cf_letters",
@@ -802,7 +812,8 @@
             "level": 48
           },
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wraiths come apart. In the middle of the ring, a satchel lies where an envoy fell."
         },
         {
           "type": "search",
@@ -855,7 +866,7 @@
       "title": "The Siabra-Lord",
       "level": 48,
       "giver": "cf_ailbhe",
-      "offer": "The corrupted siabra in the south-east hollow were elves of the King's own court, once. Their lord, Dorchu, went over to Cliodna - and he knows the way to her seat.\n\nWill you [go to the hollow]? Bring me what he carries.",
+      "offer": "The corrupted siabra in the south-east hollow were elves of the King's own court, once. Their lord, Dorchu, went over to Cliodna - and he knows the way to her seat.\n\nThis is GROUP work. Will you [go to the hollow]? Bring me what he carries.",
       "accept": "go to the hollow",
       "topics": {},
       "summary": "Dorchu the Siabra-Lord, once of King Lug's court, went over to the Unseelie Queen.",
@@ -875,7 +886,8 @@
             "level": 48
           },
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The corrupted siabra fall back. In the heart of the hollow, their lord turns to face you."
         },
         {
           "type": "kill",
@@ -935,14 +947,15 @@
         }
       },
       "requires": "cf_letters",
-      "recap": "Dorchu, once a lord of King Lug's own court, went over to Cliodna with his siabra. You beat him in the south-east hollow, and he died saying she's going to win. His map showed the four strongholds the Host must break: the Hollow Road, the Ford, the Hag-Wood and the Thorn."
+      "recap": "Dorchu, once a lord of King Lug's own court, went over to Cliodna with his siabra. You beat him in the south-east hollow, and he died saying she's going to win. His map showed the four strongholds the Host must break: the Hollow Road, the Ford, the Hag-Wood and the Thorn.",
+      "group": true
     },
     {
       "id": "cf_keener",
       "title": "The Keening",
       "level": 49,
       "giver": "cf_ailbhe",
-      "offer": "A bainshee keens for one family's dead before they die. On Cnoc Aine, the hill to the north-east, they're keening every night - all of them, together - and the Keener leads them.\n\nI need to hear whose name they're keening. Will you [take me up the hill]?",
+      "offer": "A bainshee keens for one family's dead before they die. On Cnoc Aine, the hill to the north-east, they're keening every night - all of them, together - and the Keener leads them.\n\nI need to hear whose name they're keening. This is GROUP work. Will you [take me up the hill]?",
       "accept": "take me up the hill",
       "topics": {},
       "summary": "On Cnoc Aine the bainshees keen every night for someone who hasn't died yet.",
@@ -963,7 +976,8 @@
             "model": 1885
           },
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The bainshees' wail breaks off. Up on the hilltop, one voice keeps keening - and Ailbhe starts to climb."
         },
         {
           "type": "encounter",
@@ -992,7 +1006,8 @@
                 "template": 60163820,
                 "name": "Seer Ailbhe",
                 "level": 52,
-                "model": 365
+                "model": 343,
+                "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
               },
               "waves": {
                 "every_s": 20,
@@ -1067,7 +1082,8 @@
         }
       },
       "requires": "cf_siabra",
-      "recap": "Every night the bainshees on Cnoc Aine keened for someone not yet dead. You cleared the hill and kept Seer Ailbhe alive while she listened, then silenced the Keener. The name they keened was Lug Lamfhota, the King."
+      "recap": "Every night the bainshees on Cnoc Aine keened for someone not yet dead. You cleared the hill and kept Seer Ailbhe alive while she listened, then silenced the Keener. The name they keened was Lug Lamfhota, the King.",
+      "group": true
     },
     {
       "id": "cf_lady_aoibhinn",
@@ -1189,7 +1205,8 @@
             "level": 49
           },
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The goborchend fall back to their fort. The carved trees stand open to you, the cuts still wet."
         },
         {
           "type": "search",
@@ -1251,8 +1268,8 @@
           "type": "reach",
           "zone": 208,
           "at": [
-            880,
-            1360
+            890,
+            1375
           ],
           "radius": 20,
           "goal": "Go to the goborchend fort in the south",
@@ -1274,7 +1291,8 @@
             "level": 49
           },
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The gashers fall from the wall. Inside, the chanting goes on - louder now."
         },
         {
           "type": "kill",
@@ -1291,7 +1309,8 @@
             "level": 50
           },
           "count": 4,
-          "id": "s3"
+          "id": "s3",
+          "text": "The wounders are down. Across the yard, Bloodhorn turns from his altar."
         },
         {
           "type": "search",
@@ -1316,7 +1335,7 @@
             1392
           ],
           "wake_m": 30,
-          "goal": "Defeat Bloodhorn before the rite",
+          "goal": "Defeat Bloodhorn, the goborchend chieftain, in his fort before the rite",
           "text": "Bloodhorn falls across his own altar. Under it, something huge and old stops stirring.",
           "stages": [
             {
@@ -1431,7 +1450,7 @@
       "title": "The Black Rider",
       "level": 49,
       "giver": "teague",
-      "offer": "Fear Dubh rides out from the Ford every night and every night he comes closer to the hide. The Host can't march in while he hunts the shelf.\n\nWill you [ride him down]? He keeps to the woods south-east of the Ford. Bring friends - he doesn't hunt alone.",
+      "offer": "Fear Dubh rides out from the Ford every night and every night he comes closer to the hide. The Host can't march in while he hunts the shelf.\n\nThis is GROUP work. Will you [ride him down]? He keeps to the woods south-east of the Ford. Bring friends - he doesn't hunt alone.",
       "accept": "ride him down",
       "topics": {},
       "summary": "Fear Dubh, the court's black huntsman, hunts the Rangers from the Ford of Sorrows.",
@@ -1444,14 +1463,15 @@
             1040
           ],
           "radius": 25,
-          "goal": "Break the court's riders on the way to the Ford, about 710 m south-east of Ranger Teague",
+          "goal": "Break the Queen's riders on the way to the Ford, about 710 m south-east of Ranger Teague",
           "mob": {
             "template": 60160718,
             "name": "far dorocha",
             "level": 49
           },
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The riders go down into black mist. Through the trees beyond, a horn - and a black horse wheeling."
         },
         {
           "type": "kill",
@@ -1493,7 +1513,8 @@
         }
       },
       "requires": "cf_riders",
-      "recap": "Fear Dubh rode out from the Ford of Sorrows every night, closer to the hide each time. You broke his riders and rode him down; his horse went out from under him like smoke. Nothing of the Queen's stays dead long in this forest, but the shelf is clear for now."
+      "recap": "Fear Dubh rode out from the Ford of Sorrows every night, closer to the hide each time. You broke his riders and rode him down; his horse went out from under him like smoke. Nothing of the Queen's stays dead long in this forest, but the shelf is clear for now.",
+      "group": true
     }
   ]
 }

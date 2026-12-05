@@ -190,8 +190,10 @@ public static class WorldDifficulty
     {
         if (body == null || side == null || body is Reinforcement)
             return;
-        FoughtTable.Remove(body);
-        FoughtTable.Add(body, new Fought { Level = Level });
+        // (one step: Remove then Add let two attackers' first blows on one monster land between each other - "An item with
+        // the same key has already been added", 44 times on 2026-12-04, and whoever struck was taken out of the world
+        // by the service's error handler: pets and companions vanishing mid-fight)
+        FoughtTable.AddOrUpdate(body, new Fought { Level = Level });
         if (Level == Story)
             return;
         if (MonsterTiers.IsNamed(body.Name) && Level >= Veteran)

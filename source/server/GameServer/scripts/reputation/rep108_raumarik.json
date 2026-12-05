@@ -141,7 +141,9 @@
   "rk_bears": "kings_host",
   "rk_soldiers": "kings_host",
   "rk_mystics": "seithkona_circle",
-  "rk_kings_march": "kings_host"
+  "rk_kings_march": "kings_host",
+  "rk_winter_wolves": "kings_host",
+  "rk_interceptors": "kings_host"
  },
  "events": {
   "rk_cp1_assault": "kings_host",

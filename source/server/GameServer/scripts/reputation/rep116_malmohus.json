@@ -2,7 +2,7 @@
  "zone": 116,
  "name": "Malmohus",
  "levels": [
-  50,
+  38,
   60
  ],
  "realm": 2,
@@ -131,7 +131,11 @@
   "mh_sacrificers": "volur_oath",
   "mh_protectors": "eiriks_huscarls",
   "mh_disciples": "volur_oath",
-  "mh_oath": "volur_oath"
+  "mh_oath": "volur_oath",
+  "mh_preachers": "eiriks_huscarls",
+  "mh_marodors": "eiriks_huscarls",
+  "mh_forward_camp": "eiriks_huscarls",
+  "mh_svartalf_scouts": "eiriks_huscarls"
  },
  "events": {
   "mh_cp1_assault": "volur_oath",

@@ -4,7 +4,7 @@
   {
    "id": "companion_hesketh",
    "name": "Old Mother Hesketh",
-   "model": 38,
+   "model": 955,
    "pos": [
     294,
     712,
@@ -13,12 +13,13 @@
    "zone": 0,
    "realm": 1,
    "level": 40,
-   "idle": "Mind the cutpurses on the south-east road, dear. And eat something."
+   "idle": "Mind the cutpurses on the south-east road, dear. And eat something.",
+   "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
   },
   {
    "id": "companion_gunnar",
    "name": "Old Gunnar One-Ear",
-   "model": 213,
+   "model": 958,
    "pos": [
     1258,
     1362,
@@ -27,12 +28,13 @@
    "zone": 100,
    "realm": 2,
    "level": 40,
-   "idle": "Raiders on the east shore, I tell everyone. Nobody listens to old Gunnar."
+   "idle": "Raiders on the east shore, I tell everyone. Nobody listens to old Gunnar.",
+   "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
   },
   {
    "id": "companion_tadhg",
    "name": "Old Tadhg",
-   "model": 337,
+   "model": 956,
    "pos": [
     660,
     190,
@@ -41,7 +43,8 @@
    "zone": 200,
    "realm": 3,
    "level": 40,
-   "idle": "Rowdies on the south road. I told the guards. They laughed. Laughed!"
+   "idle": "Rowdies on the south road. I told the guards. They laughed. Laughed!",
+   "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
   }
  ],
  "quests": [

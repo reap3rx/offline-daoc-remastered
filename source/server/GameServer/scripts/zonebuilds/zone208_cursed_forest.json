@@ -454,7 +454,8 @@
     "court thrall": 4,
     "unseelie viewer": 2,
     "unseelie overman": 1
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "cp1_wood",
@@ -516,7 +517,8 @@
     "far dorocha": 3,
     "court thrall": 3,
     "unseelie overman": 1
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "cp2_banks",
@@ -622,7 +624,8 @@
     "mummy hag": 3,
     "mummy hag witch": 2,
     "court thrall": 2
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "cp3_wood",
@@ -652,7 +655,8 @@
    "spawn": {
     "Dorchu the Siabra-Lord": 1,
     "corrupted siabra": 3
-   }
+   },
+   "dress": "sheevra_camp"
   },
   {
    "id": "hollow_wood",
@@ -729,7 +733,8 @@
     "Queen's Maid": 2,
     "unseelie overman": 2,
     "bainshee": 2
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "cp4_wood",
@@ -870,6 +875,28 @@
     "Faerie Queen",
     "Queen's Maid"
    ]
+  },
+  {
+   "id": "trappers_camp",
+   "kind": "scene",
+   "note": "The Leprechauns' Cages: the Queen's trappers' camp below the shelf",
+   "at": [
+    12000,
+    34400
+   ],
+   "r": 240,
+   "dress": "trappers"
+  },
+  {
+   "id": "hollow_queen_court",
+   "kind": "scene",
+   "note": "The Last Lesson (companion story): where the Hollow Court keeps Aodhan",
+   "at": [
+    11800,
+    47800
+   ],
+   "r": 300,
+   "dress": "thorn_court"
   }
  ]
 }

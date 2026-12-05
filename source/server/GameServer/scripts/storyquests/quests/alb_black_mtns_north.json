@@ -6,21 +6,22 @@
       "zone": 3,
       "realm": 1,
       "name": "Tomas Fell",
-      "model": 9,
+      "model": 32,
       "level": 8,
       "pos": [
         692,
         343,
         199.8
       ],
-      "idle": "I'm an apprentice. Apprentices do as they're told. Mostly."
+      "idle": "I'm an apprentice. Apprentices do as they're told. Mostly.",
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     },
     {
       "id": "mabli",
       "zone": 3,
       "realm": 1,
       "name": "Mabli Trewin",
-      "model": 38,
+      "model": 35,
       "level": 9,
       "pos": [
         664,
@@ -31,42 +32,45 @@
         "last_shift/s3",
         "last_shift/s4",
         "last_shift/s5"
-      ]
+      ],
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "hrodda",
       "zone": 3,
       "realm": 1,
       "name": "Hrodda Alreksdottir",
-      "model": 38,
+      "model": 491,
       "level": 14,
       "pos": [
         985,
         1030,
         104.6
       ],
-      "idle": "Your people think mine are animals. Mine think yours are. Both are mostly right, this season."
+      "idle": "Your people think mine are animals. Mine think yours are. Both are mostly right, this season.",
+      "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
     },
     {
       "id": "captain_mardoc",
       "zone": 3,
       "realm": 1,
       "name": "Captain Mardoc",
-      "model": 9,
+      "model": 488,
       "level": 20,
       "pos": [
         1016,
         1011,
         104.6
       ],
-      "idle": "Hill raiders, smugglers, and now red robes. This posting gets better every week."
+      "idle": "Hill raiders, smugglers, and now red robes. This posting gets better every week.",
+      "equipment": "AlbCamelotGuard"
     },
     {
       "id": "hrodda_camp",
       "zone": 3,
       "realm": 1,
       "name": "Hrodda Alreksdottir",
-      "model": 38,
+      "model": 491,
       "level": 14,
       "pos": [
         158,
@@ -75,14 +79,15 @@
       ],
       "during": [
         "crimson_bargain/s6"
-      ]
+      ],
+      "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
     },
     {
       "id": "bn_rhydderch",
       "zone": 3,
       "realm": 1,
       "name": "Castellan Rhydderch",
-      "model": 28,
+      "model": 473,
       "level": 44,
       "pos": [
         700,
@@ -90,14 +95,15 @@
         199.8
       ],
       "guild": "the Snowdonia Garrison",
-      "idle": "Swanton holds the north road. Dinas Emrys holds the west. One of those is ours."
+      "idle": "Swanton holds the north road. Dinas Emrys holds the west. One of those is ours.",
+      "equipment": "ArmsmanTrainer"
     },
     {
       "id": "bn_taliesin",
       "zone": 3,
       "realm": 1,
       "name": "Taliesin the Bard",
-      "model": 9,
+      "model": 954,
       "level": 50,
       "pos": [
         998,
@@ -105,7 +111,8 @@
         104.6
       ],
       "guild": "the Emrys Circle",
-      "idle": "I sang at Arthur's court. I'll sing at his waking, if I live. That's what bards are for."
+      "idle": "I sang at Arthur's court. I'll sing at his waking, if I live. That's what bards are for.",
+      "equipment": "MinstrelTrainer"
     }
   ],
   "quests": [
@@ -127,7 +134,7 @@
             556,
             244.4
           ],
-          "goal": "Search the path to the old mine",
+          "goal": "Search the path up to the old diggings",
           "clue": {
             "name": "a broken ring of salt",
             "model": 1347
@@ -139,12 +146,12 @@
           "type": "kill",
           "zone": 3,
           "at": [
-            622,
+            626,
             585,
-            216.4
+            214.1
           ],
           "radius": 25,
-          "goal": "Clear the cockatrices from the mine mouth",
+          "goal": "Clear the cockatrices from the diggings' mouth",
           "mob": {
             "template": 12086,
             "name": "enraged cockatrice",
@@ -191,7 +198,8 @@
                 "template": 12095,
                 "name": "Foreman Gethin of the Last Shift",
                 "level": 13,
-                "health_mult": 2.2
+                "health_mult": 2.2,
+                "model": 902
               },
               "success": "Foreman Gethin of the Last Shift falls.",
               "fail": "You fall back.",
@@ -205,7 +213,8 @@
                     "level": [
                       10,
                       11
-                    ]
+                    ],
+                    "model": 902
                   }
                 ]
               }
@@ -323,9 +332,9 @@
           "type": "kill",
           "zone": 3,
           "at": [
-            183,
-            600,
-            135.7
+            209,
+            559,
+            142.8
           ],
           "radius": 25,
           "goal": "Break the spell on the hill warriors",
@@ -501,7 +510,8 @@
           "goal": "Thin the gray wargs on the west road about 600 m south-west of Castellan Rhydderch",
           "target": "gray warg",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wargs scatter back up toward the crags. Whatever drove them down is still out west."
         },
         {
           "type": "talk",
@@ -552,7 +562,8 @@
           "goal": "Kill the enraged cockatrices about 250 m south-west of Tomas Fell",
           "target": "enraged cockatrice",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The cockatrices lie in the heather, stiff as stones. Down the hill, a bigger bird is crowing."
         },
         {
           "type": "kill",
@@ -566,7 +577,8 @@
           "goal": "Kill Trimbeak",
           "target": "Trimbeak",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Trimbeak falls in a heap of feathers. Up on the beak rocks, something answers him."
         },
         {
           "type": "talk",
@@ -618,7 +630,8 @@
           "goal": "Kill Glimbeak about 200 m south-east of Tomas Fell",
           "target": "Glimbeak",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Glimbeak falls off his rock. His brothers are watching."
         },
         {
           "type": "kill",
@@ -632,7 +645,8 @@
           "goal": "Kill Slimbeak",
           "target": "Slimbeak",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Slimbeak falls. One brother left."
         },
         {
           "type": "kill",
@@ -646,7 +660,8 @@
           "goal": "Kill Grimbeak",
           "target": "Grimbeak",
           "count": 1,
-          "id": "s3"
+          "id": "s3",
+          "text": "Grimbeak goes down. The beak rocks are quiet at last."
         },
         {
           "type": "talk",
@@ -700,7 +715,8 @@
           "goal": "Fight through the forest smugglers about 330 m north of Captain Mardoc",
           "target": "forest smuggler",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The smugglers run into the trees. One of their carts stands on the road, unguarded."
         },
         {
           "type": "search",
@@ -768,7 +784,8 @@
           "goal": "Hunt the forest trackers about 250 m north of Captain Mardoc",
           "target": "forest tracker",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The trackers fall from the trees. The road's paths are your own again."
         },
         {
           "type": "talk",
@@ -820,7 +837,8 @@
           "goal": "Defeat the Forest Chief about 460 m north of Captain Mardoc",
           "target": "forest chief",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The Forest Chief falls. His den stands open behind him."
         },
         {
           "type": "search",
@@ -890,7 +908,8 @@
           "goal": "Lay the undead druids to rest about 500 m west of Taliesin the Bard",
           "target": "undead druid",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The druids lie back down in their graves. Around them, the prophecy-stones' sockets stand empty."
         },
         {
           "type": "search",
@@ -958,7 +977,8 @@
           "goal": "Kill the filidh sacrificers about 380 m south of Taliesin the Bard",
           "target": "filidh sacrificer",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The sacrificers fall. Their red cords lie in the leaves, cut."
         },
         {
           "type": "talk",
@@ -1083,7 +1103,8 @@
           "goal": "Kill the necromancers at the cairn about 740 m west of Taliesin the Bard",
           "target": "necromancer",
           "count": 2,
-          "id": "s1"
+          "id": "s1",
+          "text": "The necromancers fall. Their cairn stands open, a letter-case among the bones."
         },
         {
           "type": "search",
@@ -1156,7 +1177,8 @@
           "goal": "Quiet the howling maidens about 130 m east of Castellan Rhydderch",
           "target": "howling maiden",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The keening stops. For the first time this year, the crags are silent."
         },
         {
           "type": "talk",
@@ -1208,21 +1230,23 @@
           "goal": "Fight through the red-corded hill warriors about 850 m north-west of Hrodda Alreksdottir",
           "target": "hill warrior",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The warriors fall back. Higher up, the shamans are still tying cords."
         },
         {
           "type": "kill",
           "zone": 3,
           "at": [
-            134,
-            605,
-            191.6
+            118,
+            607,
+            200.2
           ],
           "radius": 50,
           "goal": "Kill the hill shamans who tie the cords",
           "target": "hill shaman",
           "count": 2,
-          "id": "s2"
+          "id": "s2",
+          "text": "The shamans fall, and the warriors stand blinking, pulling at the cords on their arms."
         },
         {
           "type": "talk",
@@ -1350,15 +1374,16 @@
           "type": "kill",
           "zone": 3,
           "at": [
-            230,
+            238,
             420,
-            229.0
+            236.0
           ],
           "radius": 50,
-          "goal": "Break the hill guards at the fort's gate about 480 m west of Castellan Rhydderch",
+          "goal": "Break the hill guards at the pass into Dinas Emrys about 480 m west of Castellan Rhydderch",
           "target": "hill guard",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The hill guards break. Below the pass, the hollow of Dinas Emrys opens out, full of red robes."
         },
         {
           "type": "kill",
@@ -1369,17 +1394,18 @@
             150.6
           ],
           "radius": 50,
-          "goal": "Cut down the crimson acolytes inside the walls",
+          "goal": "Cut down the crimson acolytes down in the hollow",
           "target": "crimson acolyte",
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The acolytes fall. At the hollow's heart, the pit breathes up warm air."
         },
         {
           "type": "search",
           "zone": 3,
           "at": [
-            150,
-            350,
+            175,
+            355,
             150.6
           ],
           "goal": "Look down into the pit",
@@ -1425,7 +1451,7 @@
       "title": "The Dragons' Pit",
       "level": 30,
       "giver": "bn_taliesin",
-      "offer": "The Pit-Warden stands at the edge of the pit, singing it open. When the door opens here, the far end opens at Llyn Barfog, and Annwn walks into Albion.\n\nI'll come with you. Bards don't fight, but they can sing a door shut. Will you [close the pit]? Bring everyone.",
+      "offer": "The Pit-Warden stands at the edge of the pit, down in the hollow of Dinas Emrys in the far west, singing it open. When the door opens here, the far end opens at Llyn Barfog, and Annwn walks into Albion.\n\nI'll come with you. Old [taliesin] doesn't fight, but bards can sing a door shut. Will you [close the pit]? Bring everyone.",
       "accept": "close the pit",
       "topics": {
         "taliesin": "He smiles. 'I was Gwion once, and a grain of wheat, and a salmon, and a wren. Now I'm an old man with a harp. It's been a long life.'"

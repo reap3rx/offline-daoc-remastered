@@ -71,6 +71,7 @@ namespace DOL.AI.Brain
 
         public override void Think()
         {
+            GroundSnap.Watch(Body);                     // (the ground rule, while it stands: owner 2026-12-04)
             FSM.Think();
         }
 

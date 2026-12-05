@@ -18,6 +18,8 @@ var dust: GPUParticles3D
 var _leaf_at := Vector3(INF, 0, INF)        # where the leaves' trees were last gathered
 var _leaf_points := 0
 var _snow_mat: StandardMaterial3D
+var wind_dir := Vector2(1, 0)                 # where the wind blows (SkySystem): the snow drives along it
+var _snow_dir := Vector3(0.25, -1, 0.1)
 
 
 var _leaf_season := -1
@@ -78,7 +80,10 @@ func tick(at: Vector3, zones: Array, zone_id: int, dungeon: bool, night: float, 
 	var lv := 0.0
 	if not dungeon and not snowing and _leaf_points > 0:
 		lv = clampf(0.25 + 0.3 * wind, 0.0, 1.0) * float(tune.call("leaves", 1.0))
-		lv *= [0.25, 0.4, 1.8, 0.05][clampi(season, 0, 3)]
+		# (owner 2026-12-04, in May: "maybe it should be a few. Most should fall in Autumn obviously") - a few in spring
+		# and summer, the most in autumn, a stray one from the bare winter trees; of 160 at most (was 90, and the old
+		# spring 0.25 of it meant five or six leaves at once over a whole wood)
+		lv *= [0.4, 0.3, 1.0, 0.04][clampi(season, 0, 3)]
 	_run(leaves, lv)
 	# snow: the storm's share, as the rain would have been
 	var sn := 0.0
@@ -86,10 +91,21 @@ func tick(at: Vector3, zones: Array, zone_id: int, dungeon: bool, night: float, 
 		sn = (snow_amount if snow_amount >= 0.0 else clampf(storm * 1.3 - 0.1, 0.0, 1.0)) * float(tune.call("snow", 1.0))
 	_run(snow, sn)
 	if sn > 0.0:
-		snow.global_position = at + Vector3(0.0, 5.0, 0.0)
+		# (owner 2026-12-03: blizzards - "heavy snow fall with wind") the flakes driven along the wind, the harder it
+		# blows the flatter and faster, swirling more; from upwind, so they still fill the air round you
+		var drive := clampf(0.12 + 0.24 * wind, 0.12, 1.6)
+		var pm := snow.process_material as ParticleProcessMaterial
+		var want := Vector3(wind_dir.x * drive, -1.0, wind_dir.y * drive)
+		if want.distance_to(_snow_dir) > 0.05:
+			_snow_dir = want
+			pm.direction = want.normalized()
+		pm.initial_velocity_min = 1.1 + wind * 0.55
+		pm.initial_velocity_max = 1.6 + wind * 0.8
+		pm.turbulence_noise_strength = 1.5 + wind * 0.6
+		var speed := 1.35 + wind * 0.65
+		snow.global_position = at + Vector3(0.0, 5.0, 0.0) - Vector3(wind_dir.x, 0.0, wind_dir.y) * drive * speed * 2.5
 		var b := lerpf(0.6, 1.0, daylight)
 		_snow_mat.albedo_color = Color(b, b, b * 1.04, 0.9)
-		(snow.process_material as ParticleProcessMaterial).initial_velocity_max = 1.6 + wind * 0.4
 	# dust underground
 	var du := float(tune.call("dust", 1.0)) if dungeon else 0.0
 	_run(dust, du)
@@ -182,7 +198,7 @@ static func _ramp(points: Array) -> GradientTexture1D:
 func _leaves() -> GPUParticles3D:
 	var p := GPUParticles3D.new()
 	p.name = "FallingLeaves"
-	p.amount = 90
+	p.amount = 160
 	p.lifetime = 11.0
 	p.randomness = 0.5
 	p.local_coords = false

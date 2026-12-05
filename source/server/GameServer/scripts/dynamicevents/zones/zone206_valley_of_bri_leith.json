@@ -37,8 +37,8 @@
      "protect": {
       "name": "Tobar the Miner",
       "level": 16,
-      "model": 346,
-      "equipment": "4348af51-9904-4145-acab-8008e07e7575",
+      "model": 318,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca",
       "pos": [
        318,
        150,
@@ -83,7 +83,19 @@
          18
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60166070,
+        "level": [
+         15,
+         17
+        ],
+        "name": "siog urchin"
+       },
+       "say": "Siog urchins come swarming in - a whole rabble of them!"
+      }
      },
      "success": "Tobar heaves the last cart onto the road. \"Now let's see about that camp of theirs.\"",
      "fail": "Tobar falls and the siog drag the ore away. The mine is lost - for now.",
@@ -167,7 +179,7 @@
        300,
        160.0
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -282,8 +294,8 @@
        186.1
       ],
       "health_mult": 10,
-      "model": 346,
-      "equipment": "4348af51-9904-4145-acab-8008e07e7575"
+      "model": 318,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
      },
      "waves": {
       "every_s": 30,
@@ -373,7 +385,7 @@
      "center": [
       1333,
       1427,
-      150.9
+      120.8
      ],
      "radius": 120,
      "time_s": 1200,
@@ -415,7 +427,7 @@
      "center": [
       1421,
       1443,
-      150.9
+      137.6
      ],
      "radius": 80,
      "duration_s": 210,
@@ -427,7 +439,7 @@
       "pos": [
        1421,
        1443,
-       150.9
+       137.6
       ],
       "health_mult": 8
      },
@@ -476,7 +488,19 @@
          26
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160478,
+        "level": [
+         23,
+         26
+        ],
+        "name": "gale mote"
+       },
+       "say": "Gale motes come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The thralls are scattered - and the wind turns. Fuamnach herself comes to the menhir.",
      "fail": "The wind tears the scarlet fly from the stone and carries her away across Erin.",
@@ -496,21 +520,21 @@
      "center": [
       1421,
       1443,
-      150.9
+      137.6
      ],
      "radius": 90,
      "time_s": 1800,
      "boss": {
       "template": 60163260,
       "name": "the Eye of the Gale",
-      "level": 34,
+      "level": 31,
       "size": 58,
       "pos": [
        1427,
        1449,
-       149.4
+       144.0
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -622,7 +646,8 @@
        156.9
       ],
       "health_mult": 10,
-      "model": 633
+      "model": 541,
+      "equipment": "RangerTrainer"
      },
      "waves": {
       "every_s": 30,
@@ -718,7 +743,9 @@
         24,
         26
        ],
-       "size": 72
+       "size": 72,
+       "model": 339,
+       "equipment": "RangerTrainer"
       },
       {
        "template": 60160468,
@@ -761,7 +788,7 @@
        858,
        156.9
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -820,7 +847,9 @@
         24,
         26
        ],
-       "size": 72
+       "size": 72,
+       "model": 339,
+       "equipment": "RangerTrainer"
       },
       {
        "template": 60160468,
@@ -840,7 +869,9 @@
        581,
        160.0
       ],
-      "health_mult": 2
+      "health_mult": 2,
+      "model": 339,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "success": "The outrider of Bri Leiths are gone from the road to Druim Cain. It will need setting right.",
      "fail": "",
@@ -873,7 +904,9 @@
        581,
        160.0
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 541,
+      "equipment": "RangerTrainer"
      },
      "waves": {
       "every_s": 30,
@@ -903,7 +936,9 @@
          24,
          26
         ],
-        "size": 72
+        "size": 72,
+        "model": 339,
+        "equipment": "RangerTrainer"
        },
        {
         "template": 60160468,
@@ -955,7 +990,9 @@
     "busy": "We've only just come back from the fold. Give my rangers a while to rest, then find me again.",
     "cooldown_s": 900,
     "thanks": "The fold is ours again, and the herders can bring their flocks home. Druim Cain owes you - I won't forget who rode with us today.",
-    "regret": "Back to Druim Cain! We'll come for the fold again when we've licked our wounds."
+    "regret": "Back to Druim Cain! We'll come for the fold again when we've licked our wounds.",
+    "model": 537,
+    "equipment": "RangerTrainer"
    },
    "guards": [
     {
@@ -1109,7 +1146,7 @@
        625,
        96.7
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -1153,9 +1190,9 @@
       "count": 2,
       "from": [
        [
-        1080,
-        600,
-        130.5
+        1069,
+        596,
+        119.2
        ],
        [
         1000,
@@ -1185,7 +1222,19 @@
          20
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60166077,
+        "level": [
+         18,
+         20
+        ],
+        "name": "siog urchin"
+       },
+       "say": "Siog urchins come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The siog break and scatter into the hills. The fold belongs to Hibernia again.",
      "fail": "Captain Ronan falls under the banner. The siog take back the fold.",
@@ -1280,7 +1329,9 @@
        42.0
       ],
       "health_mult": 10,
-      "template": 60163818
+      "template": 60163818,
+      "model": 306,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
      },
      "waves": {
       "every_s": 30,
@@ -1386,8 +1437,8 @@
      "radius": 60,
      "duration_s": 240,
      "protect": {
-      "model": 365,
-      "equipment": "d7bc34fd-68b6-48f4-9b2d-67e30aa46453",
+      "model": 540,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
       "template": 60165768,
       "name": "Sentinel Giolladhe",
       "level": 26,
@@ -1435,7 +1486,19 @@
          24
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160678,
+        "level": [
+         19,
+         24
+        ],
+        "name": "faerie foal"
+       },
+       "say": "Faerie foals come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"The tower holds! Drinks are on me when the quartermaster isn't looking.\"",
      "success": "The Wild Hunt break off the attack. Giolladhe's Tower holds.",
@@ -1491,7 +1554,9 @@
        1299,
        129.8
       ],
-      "health_mult": 6
+      "health_mult": 6,
+      "model": 339,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "success": "The Huntsman of the Sidhe is dead and the tower is ours - for now. They will be back.",
      "fail": "",
@@ -1517,8 +1582,8 @@
      "radius": 60,
      "duration_s": 150,
      "protect": {
-      "model": 365,
-      "equipment": "d7bc34fd-68b6-48f4-9b2d-67e30aa46453",
+      "model": 540,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
       "template": 60165768,
       "name": "Sentinel Giolladhe",
       "level": 26,
@@ -1566,7 +1631,19 @@
          24
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160678,
+        "level": [
+         19,
+         24
+        ],
+        "name": "faerie foal"
+       },
+       "say": "Faerie foals come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Giolladhe's Tower is ours again. The quartermaster will be glad to see you.\"",
      "success": "Giolladhe's Tower is held by the realm again. Its garrison and quartermaster are back.",
@@ -1617,13 +1694,14 @@
       "template": 0,
       "name": "Stall-Keeper Brigh",
       "level": 22,
-      "model": 365,
+      "model": 312,
       "pos": [
        900,
        820,
        45.7
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
      },
      "waves": {
       "every_s": 25,
@@ -1662,7 +1740,19 @@
          28
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160478,
+        "level": [
+         14,
+         16
+        ],
+        "name": "empyrean mote"
+       },
+       "say": "Empyrean motes come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Every bolt of cloth still here! You're a wonder.\"",
      "success": "The gale drops - then gathers itself above the rings into something old and tall.",
@@ -1898,7 +1988,7 @@
      "boss": {
       "template": 60162152,
       "name": "the Cradle-Mother",
-      "level": 28,
+      "level": 27,
       "size": 62,
       "health_mult": 2.0,
       "guild": "of the Hollow"
@@ -1915,7 +2005,20 @@
          26
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 60163540,
+        "name": "mad changeling",
+        "level": [
+         24,
+         26
+        ]
+       },
+       "say": "The Cradle-Mother sings - changelings come tumbling out of the hedges!"
+      }
      },
      "success": "The Cradle-Mother falls. The baby is carried home to Brynach, and its mother sits up the rest of the night with it.",
      "fail": "The Cradle-Mother snatches the child away into the Hollow.",
@@ -2109,9 +2212,9 @@
      "objective": "Clear the Unseelie from the gate stones",
      "announce": "Into the gate stones! The far dorocha are watching from the trees - keep together!",
      "center": [
-      1540,
-      990,
-      197.5
+      1529,
+      986,
+      188.2
      ],
      "radius": 55,
      "time_s": 900,
@@ -2169,9 +2272,9 @@
      "objective": "Keep Ranger-Druid Eithne alive while she plants the rowan ward",
      "announce": "Eithne kneels between the stones and starts to sing the rowan awake. The forest is coming for her!",
      "center": [
-      1540,
-      990,
-      197.5
+      1529,
+      986,
+      188.2
      ],
      "radius": 60,
      "duration_s": 150,
@@ -2180,13 +2283,14 @@
       "guild": "Rangers of Druim Cain",
       "name": "Ranger-Druid Eithne",
       "level": 30,
-      "model": 365,
+      "model": 343,
       "pos": [
        1540,
        990,
        197.5
       ],
-      "health_mult": 6
+      "health_mult": 6,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
      },
      "waves": {
       "every_s": 22,
@@ -2203,9 +2307,9 @@
         161.2
        ],
        [
-        1600,
+        1608,
         900,
-        234.8
+        241.6
        ]
       ],
       "mobs": [
@@ -2234,7 +2338,20 @@
         ],
         "model": 385
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60158463,
+        "level": [
+         27,
+         29
+        ],
+        "model": 385,
+        "name": "poacher's boy"
+       },
+       "say": "Poachers' boys come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"It's taken! Feel that? The rowan's awake.\"",
      "success": "The rowan ward blazes up - and out of the trees steps a tall man in a black cloak, smiling.",
@@ -2254,9 +2371,9 @@
      "objective": "Defeat the Dark Man of the Gate",
      "announce": "The Dark Man - the Faerie Queen's own far dorocha, who carries off mortals for her court - walks out of the Cursed Forest. 'The Queen keeps this gate. Go home.'",
      "center": [
-      1540,
-      990,
-      197.5
+      1529,
+      986,
+      188.2
      ],
      "radius": 70,
      "time_s": 1200,
@@ -2331,9 +2448,9 @@
      "objective": "Keep Ranger-Druid Eithne and the rowan ward alive",
      "announce": "The Faerie Queen's hunt is coming out of the trees! Hold the ward!",
      "center": [
-      1540,
-      990,
-      197.5
+      1529,
+      986,
+      188.2
      ],
      "radius": 70,
      "duration_s": 200,
@@ -2342,13 +2459,14 @@
       "guild": "Rangers of Druim Cain",
       "name": "Ranger-Druid Eithne",
       "level": 30,
-      "model": 365,
+      "model": 343,
       "pos": [
        1540,
        990,
        197.5
       ],
-      "health_mult": 4
+      "health_mult": 4,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
      },
      "waves": {
       "every_s": 22,
@@ -2365,9 +2483,9 @@
         161.2
        ],
        [
-        1600,
+        1608,
         900,
-        234.8
+        241.6
        ]
       ],
       "mobs": [
@@ -2395,7 +2513,19 @@
          32
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60158463,
+        "level": [
+         28,
+         30
+        ],
+        "name": "lesser wraith"
+       },
+       "say": "Lesser wraiths come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first rush breaks - and the hunt's master rides out of the trees.",
      "fail": "The ward is torn up.",
@@ -2414,9 +2544,9 @@
      "objective": "Defeat the Queen's Huntsman",
      "announce": "The Queen's Huntsman, antlered and grinning, on a horse made of night: 'The gate is the Queen's. Every gate is the Queen's.'",
      "center": [
-      1540,
-      990,
-      197.5
+      1529,
+      986,
+      188.2
      ],
      "radius": 70,
      "time_s": 900,

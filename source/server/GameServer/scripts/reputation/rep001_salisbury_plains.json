@@ -3,7 +3,7 @@
  "name": "Salisbury Plains",
  "levels": [
   10,
-  26
+  28
  ],
  "realm": 1,
  "factions": [
@@ -150,7 +150,10 @@
   "sp_cottrel": "pendragons_watch",
   "sp_the_dance": "pendragons_watch",
   "sp_giants_dead": "sisters_of_amesbury",
-  "sp_stonecaller": "sisters_of_amesbury"
+  "sp_stonecaller": "sisters_of_amesbury",
+  "sp_hired_spades": "pendragons_watch",
+  "sp_tin_reeve": "pendragons_watch",
+  "sp_tin_reeve:abbey": "sisters_of_amesbury"
  },
  "events": {
   "sp_dance_assault": "sisters_of_amesbury",

@@ -279,6 +279,7 @@ func _build() -> void:
 			PlayerData.macro_run.connect(c.run_line)        # a /macro on the quickbar types its command
 		else:
 			chat_combat = c
+	chat_combat.take_out_saved(chat)                        # (the tabs pulled out of the chat: ChatWindow)
 	message("Welcome to Dark Age of Camelot.", "system")
 	message("Type /help for a list of commands.", "help")
 
@@ -993,6 +994,26 @@ const QuiverWindow := preload("res://game/ui/quiver_window.gd")
 var quiver: ClassicWindow
 
 
+const CompanionSellWindow := preload("res://game/ui/companion_sell_window.gd")
+var companion_sell: ClassicWindow
+
+
+## Selling to your companion (CompanionSellWindow): made when the server first sends its list.
+func open_companion_sell(d: Dictionary) -> void:
+	if companion_sell == null:
+		companion_sell = CompanionSellWindow.new()
+		companion_sell.resizable = true
+		companion_sell.patch = [6, 19, 13, 33]
+		companion_sell.min_size = CompanionSellWindow.SIZE
+		companion_sell.max_size = CompanionSellWindow.SIZE
+		companion_sell.size = CompanionSellWindow.SIZE
+		var at := Vector2(area().x * 0.5 - CompanionSellWindow.SIZE.x - 20, area().y * 0.5 - 160)
+		companion_sell.setup("companion_sell", "interact", Rect2(), at)
+		_add(companion_sell, at, false)
+		companion_sell.build()
+	companion_sell.receive(d)
+
+
 func _build_quiver() -> void:
 	if not Server.active:
 		return
@@ -1352,18 +1373,16 @@ func _build_minipet() -> void:
 	_pet_buffs.position = Vector2(0, 126)
 	_pet_buffs.size = Vector2(128, 26)
 	_pet_buffs.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var holder := Control.new()
-	holder.scale = Vector2(0.25, 0.25)
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var np := NinePatchRect.new()
-	np.texture = UiArt.tex("chatext")
-	np.region_rect = Rect2(0, 64 * UiArt.K, 512 * UiArt.K, 64 * UiArt.K)
-	for side in [[SIDE_LEFT, 3], [SIDE_TOP, 4], [SIDE_RIGHT, 4], [SIDE_BOTTOM, 3]]:
-		np.set_patch_margin(side[0], int(side[1] * UiArt.K))
-	np.size = _pet_buffs.size * 4.0
-	np.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(np)
-	_pet_buffs.add_child(holder)
+	var strip := Panel.new()                                # (a tan wash on the parchment: no old art - owner 2026-12-04)
+	var ssb := StyleBoxFlat.new()
+	ssb.bg_color = Color(0.62, 0.48, 0.30, 0.22)
+	ssb.border_color = Color(0.30, 0.15, 0.08, 0.45)
+	ssb.set_border_width_all(1)
+	ssb.set_meta("_washed", true)
+	strip.add_theme_stylebox_override("panel", ssb)
+	strip.size = _pet_buffs.size
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_pet_buffs.add_child(strip)
 	_pet_icons = HBoxContainer.new()
 	_pet_icons.position = Vector2(4, 3)
 	_pet_icons.add_theme_constant_override("separation", 1)
@@ -1481,6 +1500,7 @@ func _build_cast_bar() -> void:
 	_cast_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_cast_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_cast_bar.add_child(_cast_name)
+	load("res://game/ui/parchment_skin.gd").dress_panel(_cast_bar, "combat_bits")   # (on parchment: owner 2026-12-04)
 	# the client's spell effect icons: top left (default800.ini SpellEffect=10,4), each with its time left
 	# debuffs, DoTs and bleeds in their own row over the buffs, framed red (owner 2026-11-20: "Make debuffs/bleeds/DoTs
 	# be on a different line above the buffs on the UI, so they stand out")
@@ -2535,7 +2555,7 @@ func handle_input(event: InputEvent) -> bool:
 ## Combat the cursor goes back with them (ActionCombat's window watch: no window open, no cursor).
 const CLOSE_ON_ESC := ["hero", "bags", "journal", "info", "npc_dialog", "story_dialog", "trainer", "merchant",
 		"vault", "exchange", "options", "raid", "benefits", "siege", "emblem", "guild", "poisons", "potions",
-		"ac_styles", "events", "warmap", "guide"]
+		"ac_styles", "events", "warmap", "guide", "companion_sell"]
 # (not the quiver, owner 2026-11-15: "quiver hides when bag closes" - it stays up like a part of the HUD until its own
 #  button, Ctrl+Q or /quiver puts it away, so closing the bags or pressing Esc leaves your arrows in sight)
 

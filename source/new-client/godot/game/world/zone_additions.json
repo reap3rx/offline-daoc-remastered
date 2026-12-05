@@ -1,0 +1,195 @@
+{
+ "_about": "Buildings the zones' own files haven't got (zone_loader.gd _add_buildings): by zone id, each the game's own model from the zone folder that has it ('zone'), stood on the ground at pos [x, z] zone metres, 'sink' metres into it, turned 'yaw' degrees. (claude 2026-12-04, the strongholds the stories name.)",
+ "106": [
+  {
+   "file": "models/nwerefort.gltf",
+   "name": "Ulfhamr",
+   "pos": [
+    810,
+    786
+   ],
+   "yaw": 95,
+   "sink": 0.56,
+   "note": "Ulfhamr: the werewolves' long hall on the ravine floor, east of the hold's camp"
+  }
+ ],
+ "107": [
+  {
+   "file": "models/nruinhalln.gltf",
+   "name": "Hrafnsholm",
+   "pos": [
+    206,
+    238
+   ],
+   "yaw": 135,
+   "sink": 0.65,
+   "note": "Hrafnsholm: the hagbui's hall, beside the hold's camp",
+   "remove": [
+    [
+     224,
+     243
+    ]
+   ]
+  }
+ ],
+ "102": [
+  {
+   "file": "models/n-roundhall1.gltf",
+   "name": "the Blood-Hall",
+   "pos": [
+    438,
+    842
+   ],
+   "yaw": 60,
+   "sink": 0.86,
+   "note": "the Blood-Hall: the blodfelag's round hall, beside their camp",
+   "remove": [
+    [
+     442,
+     838
+    ]
+   ]
+  }
+ ],
+ "101": [
+  {
+   "zone": 105,
+   "file": "models/nrs-ruin.gltf",
+   "name": "Ulfrstead",
+   "pos": [
+    851,
+    640
+   ],
+   "yaw": 0,
+   "sink": 0.0,
+   "note": "Ulfrstead: what's left of the steading"
+  },
+  {
+   "zone": 105,
+   "file": "models/nrs-ruin.gltf",
+   "name": "Ulfrstead",
+   "pos": [
+    825,
+    666
+   ],
+   "yaw": 30,
+   "sink": 0.0,
+   "note": "Ulfrstead: what's left of the steading"
+  }
+ ],
+ "105": [
+  {
+   "file": "models/n-cabin1.gltf",
+   "name": "Groa's hut",
+   "pos": [
+    609,
+    516
+   ],
+   "yaw": 90,
+   "sink": 0.0,
+   "note": "Volva Groa's hut, by her hearth"
+  }
+ ],
+ "108": [
+  {
+   "zone": 105,
+   "file": "models/n_trltuskarch.gltf",
+   "name": "Hati's Howe",
+   "pos": [
+    301,
+    595
+   ],
+   "yaw": 90,
+   "sink": 1.88,
+   "note": "Hati's Howe: the bone gate before the howe's mouth"
+  }
+ ],
+ "116": [
+  {
+   "zone": 105,
+   "file": "models/n_trltuskarch.gltf",
+   "name": "the Wyrm-Temple",
+   "pos": [
+    885,
+    1302
+   ],
+   "yaw": 105,
+   "sink": 0.0,
+   "note": "the Wyrm-Temple: the bone gate at the foot of the temple hill"
+  }
+ ],
+ "203": [
+  {
+   "zone": 101,
+   "file": "models/n-beachedship1.gltf",
+   "name": "the longphort",
+   "pos": [
+    152,
+    290
+   ],
+   "yaw": 300,
+   "sink": 0.12,
+   "note": "the longphort: a longship drawn up on the shingle"
+  },
+  {
+   "zone": 102,
+   "file": "models/lnghse2.gltf",
+   "name": "the longphort",
+   "pos": [
+    181,
+    266
+   ],
+   "yaw": 30,
+   "sink": 0.06,
+   "note": "the longphort: the raiders' longhouse"
+  }
+ ],
+ "9": [
+  {
+   "file": "models/b-rndtw2.gltf",
+   "name": "Vigil Keep",
+   "pos": [
+    385,
+    244
+   ],
+   "yaw": 210,
+   "sink": -0.17,
+   "note": "Vigil Keep: the ghoul-held round tower"
+  }
+ ],
+ "200": [
+  {
+   "file": "models/dock.gltf",
+   "name": "west dock",
+   "pos": [
+    827.5,
+    116.25,
+    1035.4
+   ],
+   "yaw": -66,
+   "note": "The Roane Wife: the west dock east of Tir na mBeo - Aoibhe at the nets, Daithi's ferry (owner's /loc 33102,41416)"
+  },
+  {
+   "file": "models/dock.gltf",
+   "name": "east dock",
+   "pos": [
+    1213.2,
+    116.25,
+    963.2
+   ],
+   "yaw": -260,
+   "note": "The Roane Wife: the east dock under the high ground - Tadhg's ferry back (owner's /loc 48530,38529)"
+  },
+  {
+   "file": "models/hcelthut.gltf",
+   "name": "Fergal's hut",
+   "pos": [
+    665.6,
+    1038.0
+   ],
+   "yaw": -264,
+   "sink": 0.3,
+   "note": "The Roane Wife: Fergal the Fisher's thatched hut north of Tir na mBeo, its door behind him (owner's /loc 26067,41578 dir 264); the town's round huts face -yaw"
+  }
+ ]
+}

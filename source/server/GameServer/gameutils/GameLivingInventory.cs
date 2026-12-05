@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using DOL.Database;
@@ -126,7 +127,7 @@ namespace DOL.GS
 
 			lock (Lock)
 			{
-				for (eInventorySlot i = minSlot; i <= maxSlot; i++)
+				foreach (eInventorySlot i in RangeSlots(minSlot, maxSlot))
 				{
 					if (m_items.ContainsKey(i))
 					{
@@ -167,7 +168,7 @@ namespace DOL.GS
 
 				DbInventoryItem item;
 
-				for (eInventorySlot i = minSlot; i <= maxSlot; i++)
+				foreach (eInventorySlot i in RangeSlots(minSlot, maxSlot))
 				{
 					if (m_items.TryGetValue(i, out item) && item.Id_nb == itemtemplateID)
 					{
@@ -201,7 +202,7 @@ namespace DOL.GS
 
 			lock (Lock)
 			{
-				for (eInventorySlot i = minSlot; i <= maxSlot; i++)
+				foreach (eInventorySlot i in RangeSlots(minSlot, maxSlot))
 				{
 					if (m_items.ContainsKey(i))
 						continue;
@@ -286,6 +287,17 @@ namespace DOL.GS
 		protected eInventorySlot SearchBound(eInventorySlot slot) =>
 			slot < eInventorySlot.Invalid ? GetValidInventorySlot(slot) : slot;
 
+		/// <summary>
+		/// The slots a min..max search walks, in order. Here simply min to max; the player's inventory adds the backpack
+		/// places bought from the Valor Quartermaster (Backpack.cs, owner 2026-12-04) right after the 40th whenever the
+		/// range takes in the whole backpack, so every "search the backpack" call sees them without knowing about them.
+		/// </summary>
+		protected virtual IEnumerable<eInventorySlot> RangeSlots(eInventorySlot minSlot, eInventorySlot maxSlot)
+		{
+			for (eInventorySlot i = minSlot; i <= maxSlot; i++)
+				yield return i;
+		}
+
 		protected virtual eInventorySlot GetValidInventorySlot(eInventorySlot slot)
 		{
 			if ((slot >= eInventorySlot.RightHandWeapon && slot <= eInventorySlot.FourthQuiver)
@@ -333,11 +345,18 @@ namespace DOL.GS
 					return FindPresent();
 			}
 
+			IEnumerable<eInventorySlot> Ordered()
+			{
+				List<eInventorySlot> slots = RangeSlots(first, last).ToList();
+				if (!searchFromFirst)
+					slots.Reverse();
+				return slots;
+			}
+
 			eInventorySlot FindEmpty()
 			{
-				for (int i = 0; i <= last - first; i++)
+				foreach (eInventorySlot slot in Ordered())
 				{
-					eInventorySlot slot = searchFromFirst ? (first + i) : (last - i);
 
 					if (!m_items.ContainsKey(slot))
 						return slot;
@@ -348,9 +367,8 @@ namespace DOL.GS
 
 			eInventorySlot FindPartiallyFull()
 			{
-				for (int i = 0; i <= last - first; i++)
+				foreach (eInventorySlot slot in Ordered())
 				{
-					eInventorySlot slot = searchFromFirst ? (first + i) : (last - i);
 
 					if (m_items.TryGetValue(slot, out DbInventoryItem otherItem))
 					{
@@ -365,9 +383,8 @@ namespace DOL.GS
 
 			eInventorySlot FindPresent()
 			{
-				for (int i = 0; i <= last - first; i++)
+				foreach (eInventorySlot slot in Ordered())
 				{
-					eInventorySlot slot = searchFromFirst ? first + i : last - i;
 
 					if (m_items.ContainsKey(slot))
 						return slot;
@@ -408,7 +425,7 @@ namespace DOL.GS
 			{
 				DbInventoryItem item;
 
-				for (eInventorySlot i = minSlot; i <= maxSlot; i++)
+				foreach (eInventorySlot i in RangeSlots(minSlot, maxSlot))
 				{
 					if (m_items.TryGetValue(i, out item))
 					{
@@ -447,7 +464,7 @@ namespace DOL.GS
 			{
 				DbInventoryItem item;
 
-				for (eInventorySlot i = minSlot; i <= maxSlot; i++)
+				foreach (eInventorySlot i in RangeSlots(minSlot, maxSlot))
 				{
 					if (m_items.TryGetValue(i, out item))
 					{
@@ -487,7 +504,7 @@ namespace DOL.GS
 			{
 				DbInventoryItem item;
 
-				for (eInventorySlot i = minSlot; i <= maxSlot; i++)
+				foreach (eInventorySlot i in RangeSlots(minSlot, maxSlot))
 				{
 					if (m_items.TryGetValue(i, out item))
 					{
@@ -527,7 +544,7 @@ namespace DOL.GS
 			{
 				DbInventoryItem item;
 
-				for (eInventorySlot i = minSlot; i <= maxSlot; i++)
+				foreach (eInventorySlot i in RangeSlots(minSlot, maxSlot))
 				{
 					if (m_items.TryGetValue(i, out item))
 					{
@@ -889,10 +906,8 @@ namespace DOL.GS
 				var changedSlots = new Dictionary<eInventorySlot, int>(); // value: <0 = new item count; >0 = add to old
 				bool fits = false;
 				int itemcount = count;
-				eInventorySlot i = minSlot;
-
 				// Find open slots/existing stacks to fit in these items.
-				do
+				foreach (eInventorySlot i in RangeSlots(minSlot, maxSlot))
 				{
 					// Get the current slot, make sure it's valid.
 					eInventorySlot curSlot = GetValidInventorySlot(i);
@@ -939,13 +954,13 @@ namespace DOL.GS
 					{
 						throw new Exception("Count is less than zero while filling gaps, should never happen!");
 					}
-				} while (++i <= maxSlot);
+				}
 
 				if (!fits)
 				{
 					// We couldn't manage to find existing stacks, or enough existing stacks, to add our items to.
 					// We now need to find totally open slots to put our items in.
-					for (i = minSlot; i <= maxSlot; i++)
+					foreach (eInventorySlot i in RangeSlots(minSlot, maxSlot))
 					{
 						// Get the current slot, make sure it's valid.
 						eInventorySlot curSlot = GetValidInventorySlot(i);
@@ -1067,7 +1082,7 @@ namespace DOL.GS
 				// value: null = remove item completely; >0 = remove count from stack
 				bool remove = false;
 
-				for (eInventorySlot slot = minSlot; slot <= maxSlot; slot++)
+				foreach (eInventorySlot slot in RangeSlots(minSlot, maxSlot))
 				{
 					DbInventoryItem item;
 

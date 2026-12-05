@@ -6,7 +6,7 @@
       "zone": 10,
       "realm": 1,
       "name": "Wenna Trevose",
-      "model": 38,
+      "model": 36,
       "level": 38,
       "pos": [
         1340,
@@ -14,14 +14,15 @@
         73.6
       ],
       "guild": "Castaways' Camp",
-      "idle": "The sea took Lyonesse in a night. It didn't take everyone. It didn't let anyone go, either."
+      "idle": "The sea took Lyonesse in a night. It didn't take everyone. It didn't let anyone go, either.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "morvah",
       "zone": 10,
       "realm": 1,
       "name": "Morvah Trevose",
-      "model": 38,
+      "model": 476,
       "level": 30,
       "pos": [
         403,
@@ -31,14 +32,15 @@
       "during": [
         "last_evening/s4",
         "last_evening/s6"
-      ]
+      ],
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "sir_kendric",
       "zone": 10,
       "realm": 1,
       "name": "Sir Kendric",
-      "model": 9,
+      "model": 473,
       "level": 48,
       "pos": [
         1347,
@@ -46,30 +48,32 @@
         73.1
       ],
       "guild": "Castaways' Camp",
-      "idle": "I watch for the Arawnites. One of us has to."
+      "idle": "I watch for the Arawnites. One of us has to.",
+      "equipment": "PaladinTrainer"
     },
     {
       "id": "tobin",
       "zone": 10,
       "realm": 1,
       "name": "Tobin",
-      "model": 9,
+      "model": 257,
       "level": 30,
       "pos": [
-        928,
-        1046,
-        69.9
+        908,
+        1042,
+        69.6
       ],
       "during": [
         "arawn_sacrament/s7"
-      ]
+      ],
+      "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
     },
     {
       "id": "ly_meliot",
       "zone": 10,
       "realm": 1,
       "name": "Remnant-Captain Meliot",
-      "model": 28,
+      "model": 488,
       "level": 48,
       "pos": [
         1356,
@@ -77,14 +81,15 @@
         72.0
       ],
       "guild": "the Lyonesse Remnant",
-      "idle": "We're what's left of Lyonesse that can still hold a sword. It isn't much. It's enough."
+      "idle": "We're what's left of Lyonesse that can still hold a sword. It isn't much. It's enough.",
+      "equipment": "AlbCamelotGuard"
     },
     {
       "id": "ly_gwennol",
       "zone": 10,
       "realm": 1,
       "name": "Harper Gwennol",
-      "model": 38,
+      "model": 37,
       "level": 46,
       "pos": [
         1332,
@@ -92,7 +97,24 @@
         74.7
       ],
       "guild": "the Harpers of Tristan",
-      "idle": "Tristan was the best harper who ever lived. We keep his songs. Somebody must."
+      "idle": "Tristan was the best harper who ever lived. We keep his songs. Somebody must.",
+      "equipment": "MinstrelTrainer"
+    },
+    {
+      "id": "ly_ysella",
+      "zone": 10,
+      "realm": 1,
+      "name": "Shore-Watch Ysella",
+      "model": 260,
+      "level": 38,
+      "pos": [
+        1302.0,
+        352.0,
+        78.5
+      ],
+      "equipment": "3574f0b0-5b69-4606-8a53-d6a0f6e17d9c",
+      "guild": "the Lyonesse Remnant",
+      "idle": "I watch the sea. Somebody has to - it took everything once."
     }
   ],
   "quests": [
@@ -191,7 +213,8 @@
                 "template": 12952,
                 "name": "Morvah Trevose",
                 "level": 30,
-                "model": 38
+                "model": 476,
+                "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
               },
               "waves": {
                 "every_s": 22,
@@ -242,7 +265,8 @@
                 "template": 12953,
                 "name": "the Drowned Reeve",
                 "level": 45,
-                "health_mult": 2.2
+                "health_mult": 2.2,
+                "model": 902
               },
               "success": "the Drowned Reeve falls.",
               "fail": "You fall back."
@@ -363,7 +387,8 @@
             "level": 45
           },
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The shamanesses scatter from the fire of bones. The scroll still hangs on its stake."
         },
         {
           "type": "search",
@@ -397,7 +422,8 @@
           "mob": {
             "template": 12957,
             "name": "footman",
-            "level": 46
+            "level": 46,
+            "model": 473
           },
           "count": 5,
           "text": "They wear the drowned king's colours, but their eyes are already Arawn's.",
@@ -407,9 +433,9 @@
           "type": "reach",
           "zone": 10,
           "at": [
-            930,
-            1050,
-            69.6
+            905,
+            1035,
+            69.7
           ],
           "radius": 20,
           "goal": "Go to the ruined cathedral",
@@ -420,9 +446,9 @@
           "type": "encounter",
           "zone": 10,
           "at": [
-            930,
-            1050,
-            69.6
+            905,
+            1035,
+            69.7
           ],
           "wake_m": 30,
           "goal": "Stop the sacrament",
@@ -433,9 +459,9 @@
               "type": "boss",
               "name": "Hierophant Morcant of Arawn",
               "center": [
-                930,
-                1050,
-                69.6
+                905,
+                1035,
+                69.7
               ],
               "radius": 30,
               "time_s": 600,
@@ -445,7 +471,9 @@
                 "template": 12977,
                 "name": "Hierophant Morcant of Arawn",
                 "level": 51,
-                "health_mult": 3.0
+                "health_mult": 3.0,
+                "model": 48,
+                "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
               },
               "success": "Hierophant Morcant of Arawn falls.",
               "fail": "You fall back.",
@@ -459,7 +487,9 @@
                     "level": [
                       47,
                       48
-                    ]
+                    ],
+                    "model": 479,
+                    "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
                   }
                 ]
               }
@@ -560,7 +590,8 @@
           "goal": "Push back the peallaidh about 510 m north of Remnant-Captain Meliot",
           "target": "peallaidh",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The peallaidh slide back into the surf. For a tide or two, the shore is yours."
         },
         {
           "type": "talk",
@@ -612,7 +643,8 @@
           "goal": "Kill the bone snappers about 730 m west of Remnant-Captain Meliot",
           "target": "bone snapper",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The bone snappers lie still in the drowned fields."
         },
         {
           "type": "talk",
@@ -663,7 +695,8 @@
           "goal": "Put down the moorlich about 600 m north-west of Sir Kendric",
           "target": "moorlich",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The moorlich sink back into the mire. South, across it, the cathedral's broken stones show."
         },
         {
           "type": "talk",
@@ -714,7 +747,8 @@
           "goal": "Fight through the pygmy goblin tanglers about 290 m west of Harper Gwennol",
           "target": "pygmy goblin tangler",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The tanglers flee south, squealing, to their hoard."
         },
         {
           "type": "search",
@@ -812,10 +846,11 @@
             68.0
           ],
           "radius": 50,
-          "goal": "Get past the drowned sailors in the old harbour about 1.3 km north-west of Harper Gwennol",
+          "goal": "Get past the drowned sailors on the north-west strand about 1.3 km north-west of Harper Gwennol",
           "target": "Danaoin sailor",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The drowned sailors sink into the surf. On the strand, a wreck lies on its side."
         },
         {
           "type": "search",
@@ -825,7 +860,7 @@
             251,
             68.0
           ],
-          "goal": "Search the wreck in the harbour",
+          "goal": "Search the wreck on the strand",
           "clue": {
             "name": "a wreck with a rotted sail",
             "model": 1347
@@ -884,7 +919,8 @@
           "goal": "Quiet the hamadryads about 320 m north-east of Harper Gwennol",
           "target": "hamadryad",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The hamadryads go quiet, and the wood with them."
         },
         {
           "type": "talk",
@@ -935,7 +971,8 @@
           "goal": "Hunt the Gabriel hounds about 890 m north-west of Harper Gwennol",
           "target": "gabriel hound",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The hounds fall on the hill, and the sky goes quiet."
         },
         {
           "type": "talk",
@@ -987,7 +1024,8 @@
           "goal": "Fell the witherwoode about 750 m north-west of Harper Gwennol",
           "target": "witherwoode",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The witherwoode crash down. Further into the mire, the wind smells of salt and old stone."
         },
         {
           "type": "talk",
@@ -1040,7 +1078,8 @@
           "goal": "Calm the drowned shepherds about 400 m north-west of Wenna Trevose",
           "target": "shepherd",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The shepherds stand still at last. Nearby, a drowned farmhouse stands open."
         },
         {
           "type": "search",
@@ -1108,7 +1147,8 @@
           "goal": "Kill the storm-callers on the rock about 670 m north of Remnant-Captain Meliot",
           "target": "storm-caller",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The storm-callers fall on the rock, and their song breaks off."
         },
         {
           "type": "search",
@@ -1232,7 +1272,8 @@
           "goal": "Break the drowned pikemen about 560 m west of Sir Kendric",
           "target": "pikeman",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The pikemen fall in their line. Behind them, the knights watch."
         },
         {
           "type": "talk",
@@ -1284,7 +1325,8 @@
           "goal": "Fight through the drowned footmen about 180 m south-west of Sir Kendric",
           "target": "footman",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The footmen fall. Their knights step forward."
         },
         {
           "type": "kill",
@@ -1298,7 +1340,8 @@
           "goal": "Defeat the drowned knights",
           "target": "knight",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The knights fall in the water round the mound. The king's guard is broken."
         },
         {
           "type": "talk",
@@ -1349,7 +1392,7 @@
             75.1
           ],
           "radius": 30,
-          "goal": "Go to the old castle-mound about 180 m south-west of Sir Kendric",
+          "goal": "Go to the drowned king's mound about 180 m south-west of Sir Kendric",
           "text": "Water runs uphill toward the mound. A tall figure in a sea-green crown steps out of it.",
           "id": "s1"
         },
@@ -1382,7 +1425,8 @@
                 "template": 50015,
                 "name": "King Meliodas of Lyonesse",
                 "level": 51,
-                "health_mult": 2.2
+                "health_mult": 2.2,
+                "model": 256
               },
               "success": "King Meliodas of Lyonesse falls.",
               "fail": "You fall back.",
@@ -1470,7 +1514,7 @@
       "title": "The Cailleach",
       "level": 50,
       "giver": "ly_gwennol",
-      "offer": "In the middle of the mire the cailleach keeps her ring - the old hag of the sea-wind, who was here before Lyonesse and will be here after. She blew the sea in for the white dragon once. She'll do it again for anyone who pays her.\n\nWill you [face the cailleach]? This is the hardest thing in Lyonesse. Bring everyone.",
+      "offer": "In the middle of the mire, north-west of here, the cailleach keeps her ring, with guards and priests round it - the old hag of the sea-wind, who was here before Lyonesse and will be here after. She blew the sea in for the white dragon once. She'll do it again for anyone who pays her.\n\nWill you [face the cailleach]? This is the hardest thing in Lyonesse. Bring everyone.",
       "accept": "face the cailleach",
       "topics": {},
       "summary": "The cailleach, the old hag of the sea-wind, keeps her ring in the heart of the mire.",
@@ -1487,7 +1531,8 @@
           "goal": "Fight through the cailleach's guards about 650 m north-west of Harper Gwennol",
           "target": "cailleach guard",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The guards fall. Deeper in her ring, the cailleach's priests begin to chant."
         },
         {
           "type": "kill",
@@ -1501,7 +1546,8 @@
           "goal": "Fight through the cailleach's priests",
           "target": "cailleach priest",
           "count": 2,
-          "id": "s2"
+          "id": "s2",
+          "text": "The priests fall. In the middle of the ring, the old hag of the sea-wind rises."
         },
         {
           "type": "kill",
@@ -1548,6 +1594,297 @@
       "group": true,
       "requires": "ly_witherwoode",
       "recap": "With friends you fought through her guards and priests and beat Cailleach Uragaig, the old hag of the sea-wind who blew the sea in for the white dragon. She turned to stone laughing that the wind will find another mouth."
+    },
+    {
+      "id": "ly_drowned_market",
+      "title": "The Drowned Market",
+      "level": 30,
+      "giver": "wenna_trevose",
+      "offer": "My grandmother kept a stall in the market at the north end of the farmlands - north-west of here, by the ruined hut. The townsmen still walk there, drowned, haggling with nobody. My grandmother's ledger would be in her stall, if anything is.\n\nWill you [go to the market]? Be kind if you can. Be quick if you can't.",
+      "accept": "go to the market",
+      "topics": {},
+      "summary": "The drowned townsmen of Lyonesse still keep their market at the north end of the farmlands, by a ruined hut.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 10,
+          "at": [
+            1160,
+            640,
+            78.4
+          ],
+          "radius": 50,
+          "goal": "Put the drowned townsmen to rest in the old market about 520 m north of Wenna Trevose",
+          "target": "townsman",
+          "count": 5,
+          "text": "The townsmen sink down into the wet grass. The market is quiet for the first time in a long while.",
+          "id": "s1"
+        },
+        {
+          "type": "search",
+          "zone": 10,
+          "at": [
+            1140,
+            609,
+            79.3
+          ],
+          "goal": "Search the ruined hut by the market for the Trevose stall",
+          "clue": {
+            "name": "a salt-swollen ledger",
+            "model": 32031
+          },
+          "text": "In the corner of a roofless hut, under a fallen beam: a ledger, swollen with salt water. The last page says 'Sea high today. Closing early.'",
+          "give": {
+            "name": "Trevose Market Ledger"
+          },
+          "id": "s2"
+        },
+        {
+          "type": "talk",
+          "npc": "wenna_trevose",
+          "goal": "Bring the ledger to Wenna Trevose",
+          "say": "'Closing early.' She always did. ...Thank you. I'll keep it with my sister's things.",
+          "ending": "default",
+          "id": "s3"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Lyonesse Remnant.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 70,
+            "copper_per_level": 59,
+            "marks": 7,
+            "items": [],
+            "choice": [
+              "sq10_drowned_market_token",
+              "sq10_townsman_s_salt_stained_belt"
+            ]
+          }
+        }
+      },
+      "recap": "I laid the drowned townsmen of Lyonesse's old market to rest and found Wenna Trevose's grandmother's ledger in the ruined hut.",
+      "chain": "The Drowned Market"
+    },
+    {
+      "id": "ly_dunters",
+      "title": "The Redcaps of the Fort",
+      "level": 33,
+      "giver": "ly_meliot",
+      "offer": "There's an old Roman fort just south of our camp - you can see its walls from here. Dunters live in it. Redcaps, the old folk called them: they dye their caps in blood, and when the dye fades they go looking for more. Ours have started to fade.\n\nWill you [clear the fort]? Before they come to us for their dye.",
+      "accept": "clear the fort",
+      "topics": {},
+      "summary": "Dunters - redcaps - live in the Roman fort just south of the Castaways' Camp in Lyonesse, and their caps are fading.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 10,
+          "at": [
+            1351,
+            1191,
+            71.4
+          ],
+          "radius": 50,
+          "goal": "Kill the dunters in the Roman fort about 70 m south of Remnant-Captain Meliot",
+          "target": "dunter",
+          "count": 4,
+          "text": "The dunters' red caps lie scattered through the fort. They won't be dyed again.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "ly_meliot",
+          "goal": "Tell Remnant-Captain Meliot",
+          "say": "Good. I've lost two sentries to that fort since the sea came. I can put men on the south wall again.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Lyonesse Remnant.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq10_redcap_s_iron_cap_pin",
+              "sq10_fort_stone_amulet"
+            ]
+          }
+        }
+      },
+      "recap": "I cleared the dunters - the redcaps - out of the Roman fort south of the Castaways' Camp.",
+      "chain": "The Redcaps"
+    },
+    {
+      "id": "ly_freybugs",
+      "title": "The Black Dogs",
+      "level": 36,
+      "giver": "ly_ysella",
+      "offer": "Freybugs - black dogs as big as ponies - hunt along the shore just south of my lookout, toward the north rock. They come out of the mist and go back into it. They've had two of our fishermen.\n\nWill you [hunt the black dogs]?",
+      "accept": "hunt the black dogs",
+      "topics": {},
+      "summary": "Freybugs, black dogs as big as ponies, hunt the north shore of Lyonesse between the Remnant's lookout and the north rock.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 10,
+          "at": [
+            1304,
+            432,
+            80.8
+          ],
+          "radius": 50,
+          "goal": "Kill the freybugs on the north shore about 80 m south of Shore-Watch Ysella",
+          "target": "freybug",
+          "count": 5,
+          "text": "The last black dog dissolves into the mist it came out of. The shore is quiet.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "ly_ysella",
+          "goal": "Tell Shore-Watch Ysella",
+          "say": "No more dogs in the mist. The fishermen will go out again tomorrow.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Lyonesse Remnant.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq10_black_dog_collar",
+              "sq10_sea_watch_bracer"
+            ]
+          }
+        }
+      },
+      "recap": "I hunted the freybugs, the black dogs of Lyonesse's north shore, between Ysella's lookout and the north rock.",
+      "chain": "The North Shore Watch"
+    },
+    {
+      "id": "ly_lookout",
+      "title": "Hold the Shore",
+      "level": 38,
+      "giver": "ly_ysella",
+      "offer": "With the dogs gone, the giant lizards have come up the shore - and they've found my lookout. I won't leave it: from here I can see the storm on the north rock and anything coming out of the sea.\n\nWill you [stand with me]? When they come, they come all at once.",
+      "accept": "stand with me",
+      "topics": {},
+      "summary": "Giant lizards from the north shore come at the Remnant's lookout in Lyonesse.",
+      "steps": [
+        {
+          "type": "encounter",
+          "zone": 10,
+          "at": [
+            1302,
+            352,
+            78.5
+          ],
+          "wake_m": 30,
+          "goal": "Hold the watch-camp with Shore-Watch Ysella",
+          "text": "Ysella nocks an arrow. 'Here they come - up from the water.'",
+          "stages": [
+            {
+              "id": "d1",
+              "type": "defend",
+              "name": "Keep Harbour-Watch Ysella alive",
+              "center": [
+                1302,
+                352,
+                78.5
+              ],
+              "radius": 30,
+              "duration_s": 90,
+              "objective": "Keep Harbour-Watch Ysella alive",
+              "announce": "Giant lizards come up the shore toward the lookout!",
+              "protect": {
+                "template": 12960,
+                "name": "Shore-Watch Ysella",
+                "level": 38,
+                "model": 260,
+                "equipment": "3574f0b0-5b69-4606-8a53-d6a0f6e17d9c"
+              },
+              "waves": {
+                "every_s": 25,
+                "count": 1,
+                "from": [
+                  [
+                    1272,
+                    377,
+                    78.3
+                  ],
+                  [
+                    1277,
+                    322,
+                    73.9
+                  ]
+                ],
+                "mobs": [
+                  {
+                    "template": 12960,
+                    "name": "giant lizard",
+                    "level": [
+                      36,
+                      37
+                    ]
+                  },
+                  {
+                    "template": 12958,
+                    "name": "freybug",
+                    "level": [
+                      36,
+                      37
+                    ]
+                  }
+                ]
+              },
+              "thanks": "'They're breaking off - back into the water. We held it.'",
+              "success": "They break off.",
+              "fail": "Shore-Watch Ysella falls.",
+              "on_fail": "end"
+            }
+          ],
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "ly_ysella",
+          "goal": "Talk to Shore-Watch Ysella",
+          "say": "We held it. The lookout stays. Take your pick of what the Remnant can spare - it isn't much, but it's honest.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Lyonesse Remnant.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq10_lizard_scale_mantle",
+              "sq10_ysella_s_spare_bowstring",
+              "sq10_lookout_s_lantern_glass"
+            ]
+          }
+        }
+      },
+      "requires": "ly_freybugs",
+      "recap": "Giant lizards came up the shore at the Remnant's lookout. I held it with Shore-Watch Ysella until they broke off."
     }
   ]
 }

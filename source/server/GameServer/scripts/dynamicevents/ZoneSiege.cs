@@ -128,8 +128,9 @@ namespace DOL.GS.DynamicEvents
         /// <summary>How much tougher their side is (the assault's defenders, by the strength they've gathered).</summary>
         public double AssaultToughness => 1 + 0.5 * Enemy / 100.0;
 
-        /// <summary>A raid's monsters: each held-off raid makes the next one harder.</summary>
-        public double RaidToughness => 1 + 0.2 * RaidIndex;
+        /// <summary>A raid's monsters: each held-off raid makes the next one harder - up to the third (owner 2026-12-03:
+        /// "challenging but fair"; it had no end, and every raid after the fifth came at twice the health).</summary>
+        public double RaidToughness => 1 + 0.2 * Math.Min(RaidIndex, 3);
 
         /// <summary>The enemy's own chain comes oftener as they grow: down to half its quiet time at full strength.</summary>
         public double WarInterval => 1 - 0.5 * Enemy / 100.0;

@@ -2,7 +2,7 @@
  "zone": 107,
  "name": "Vanern Swamp",
  "levels": [
-  36,
+  33,
   46
  ],
  "realm": 2,
@@ -137,7 +137,11 @@
   "vn_berserkers": "vanern_wardens",
   "vn_spiritmasters": "vanern_wardens",
   "vn_runemasters": "vanern_wardens",
-  "vn_hrafnsholm": "vanern_wardens"
+  "vn_hrafnsholm": "vanern_wardens",
+  "vn_mud_frogs": "vanern_wardens",
+  "vn_small_orms": "vanern_wardens",
+  "vn_black_orms": "vanern_wardens",
+  "vn_clay_hall": "vanern_wardens"
  },
  "events": {
   "vn_ice_road": "eiriks_huscarls",

@@ -115,7 +115,8 @@
    "from": "water sprite",
    "tier": "blue",
    "faction": "sprites",
-   "roam": 250
+   "roam": 250,
+   "model": 136
   },
   "wind sprite": {
    "from": "wind sprite",
@@ -244,7 +245,7 @@
   },
   "blodfelag windcaller": {
    "from": "blodfelag windcaller",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "blodfelag",
    "guild": "the Blodfelag",
    "aggro": [
@@ -288,7 +289,7 @@
   },
   "frothing sveawolf": {
    "from": "frothing sveawolf",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "wolves",
    "aggro": [
     70,
@@ -364,7 +365,7 @@
   },
   "cold light": {
    "from": "cold light",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "frost",
    "aggro": [
     70,
@@ -493,7 +494,8 @@
     "blodfelag oathbreaker": 5,
     "blodfelag henchman": 3,
     "mindless thrall": 4
-   }
+   },
+   "dress": "outlaws"
   },
   {
    "id": "thrall_road",
@@ -593,7 +595,8 @@
     "blodfelag svard": 3,
     "blodfelag windcaller": 3,
     "blodfelag dreng": 3
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "blood_hall_yard",
@@ -607,7 +610,8 @@
    "spawn": {
     "blodfelag dreng": 3,
     "blodfelag warhound": 4
-   }
+   },
+   "dress": "drill_ground"
   },
   {
    "id": "wolfwarrior_camp",
@@ -621,7 +625,8 @@
    "spawn": {
     "blodfelag wolfwarrior": 5,
     "frothing sveawolf": 3
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "haxa_circle",
@@ -634,7 +639,8 @@
    "respawn": 600,
    "spawn": {
     "blodfelag haxa": 3
-   }
+   },
+   "dress": "wicker_circle"
   },
   {
    "id": "svartalf_road",
@@ -680,6 +686,39 @@
     "cold light": 3,
     "snow imp": 3
    }
+  },
+  {
+   "id": "deserters_hideout",
+   "kind": "scene",
+   "note": "The Oathbreaker: the deserters' hideout in the southern woods",
+   "at": [
+    47040,
+    53520
+   ],
+   "r": 200,
+   "dress": "lookouts"
+  },
+  {
+   "id": "frozen_watering",
+   "kind": "scene",
+   "note": "The Frozen Gully: the sheep-watering at the gully's edge, iced over",
+   "at": [
+    15400,
+    58200
+   ],
+   "r": 160,
+   "dress": "sheepfold"
+  },
+  {
+   "id": "patrol_camp",
+   "kind": "scene",
+   "note": "The Wolf-Cord: the patrol's last camp by the north bridge",
+   "at": [
+    20400,
+    15600
+   ],
+   "r": 160,
+   "dress": "lookouts"
   }
  ]
 }

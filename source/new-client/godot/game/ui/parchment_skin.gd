@@ -9,7 +9,11 @@ extends RefCounted
 ## untouched; its pictures (icons, slots, the paperdoll) stay as they are. The Hero panel gets wooden rods at its ends.
 
 const IDS := ["hero", "bags", "journal", "info", "trainer", "merchant", "vault", "exchange", "options", "raid", "benefits",
-		"siege", "emblem", "guild", "poisons", "potions", "ac_styles", "events", "guide", "companion_sheet", "map"]
+		"siege", "emblem", "guild", "poisons", "potions", "ac_styles", "events", "guide", "companion_sheet", "map",
+		# (owner 2026-12-04: "we don't need ANY of the old UI elements ... if there are any other ones that use the old UI
+		# and have not been updated to our new UI, lets fix those too")
+		"quiver", "reputation", "tiertune", "zonemark", "warmap", "release", "minigroup", "target", "companion_sell",
+		"conc", "minipet"]
 
 const INK := Color(0.30, 0.15, 0.08)
 const INK_SOFT := Color(0.42, 0.28, 0.16)
@@ -30,6 +34,8 @@ static func dress(w: ClassicWindow) -> void:
 	w.set_frame(w.frame_name)                               # (ClassicWindow.set_frame lays paper for a dressed window)
 	if w.window_id == "hero":
 		_rods(w)
+	w.set_meta("ui_id", w.window_id)                       # (its UI TRANSPARENCY slider: UiOpacity)
+	load("res://game/ui/ui_opacity.gd").apply(w)
 	w.resized.connect(func():
 		if w.frame is ColorRect and w.frame.name == "Paper":
 			fit(w.frame, w.size))
@@ -40,6 +46,35 @@ static func dress(w: ClassicWindow) -> void:
 	if not _hooked and w.is_inside_tree():
 		_hooked = true
 		w.get_tree().node_added.connect(_on_added)
+
+
+## Any panel of our own (a menu, a tracker, the chat - not a ClassicWindow) on parchment (owner 2026-12-04: "remember
+## that we don't need ANY of the old UI elements"): a sheet laid behind its children, then inked like a dressed
+## window - what it adds later too. Its transparency follows the UI TRANSPARENCY slider for its id (UiOpacity).
+static func dress_panel(c: Control, id := "") -> ColorRect:
+	var r: ColorRect = c.get_node_or_null("Paper")
+	if r == null:
+		r = paper(c.size)
+		r.show_behind_parent = true                          # (under the panel's own drawing too: the trackers draw theirs)
+		c.add_child(r)
+		c.move_child(r, 0)
+		c.resized.connect(func(): fit(r, c.size))
+	else:
+		fit(r, c.size)
+	c.set_meta("parchment", true)
+	if id != "":
+		c.set_meta("ui_id", id)
+		load("res://game/ui/ui_opacity.gd").apply(c)
+	ink_tree(c)
+	if not _hooked and c.is_inside_tree():
+		_hooked = true
+		c.get_tree().node_added.connect(_on_added)
+	elif not _hooked:
+		c.tree_entered.connect(func():
+			if not _hooked:
+				_hooked = true
+				c.get_tree().node_added.connect(_on_added), CONNECT_ONE_SHOT)
+	return r
 
 
 ## The sheet of parchment a dressed window stands on (ClassicWindow.set_frame / _fit_frame).
@@ -100,8 +135,8 @@ static func _on_added(n: Node) -> void:
 	while p != null:
 		if p is Window:
 			return                                          # (a popup of its own - a tooltip: owner 2026-12-02, "tool tips
-		if p is ClassicWindow:                              # are still transparent": its dark box was washed tan, its
-			if p.has_meta("parchment"):                     # cream text inked brown; it keeps its own look)
+		if p is ClassicWindow or (p is Control and p.has_meta("parchment")):   # are still transparent": its dark box was
+			if p.has_meta("parchment"):                     # washed tan, its cream text inked brown; it keeps its own look)
 				_ink_later.call_deferred(n)
 			return
 		p = p.get_parent()
@@ -142,7 +177,7 @@ static func on_paper(ci: CanvasItem) -> bool:
 	while p != null:
 		if p is Window:
 			return false                                    # (a tooltip's own drawing: not on the paper)
-		if p is ClassicWindow:
+		if p is ClassicWindow or (p is Control and p.has_meta("parchment")):
 			if p.has_meta("parchment"):
 				ci.set_meta("_paper", true)
 				return true

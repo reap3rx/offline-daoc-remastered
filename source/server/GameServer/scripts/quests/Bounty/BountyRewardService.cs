@@ -118,9 +118,10 @@ namespace DOL.GS
             lock (player.Inventory.Lock)
             {
                 var freeSlots = new List<eInventorySlot>(itemCount);
-                for (eInventorySlot slot = eInventorySlot.FirstBackpack;
-                     slot <= eInventorySlot.LastBackpack && freeSlots.Count < itemCount; slot++)
+                foreach (eInventorySlot slot in Backpack.Slots(player))
                 {
+                    if (freeSlots.Count >= itemCount)
+                        break;
                     if (player.Inventory.GetItem(slot) == null)
                         freeSlots.Add(slot);
                 }

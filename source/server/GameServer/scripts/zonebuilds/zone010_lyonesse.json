@@ -114,7 +114,7 @@
   },
   "moorlich": {
    "from": "moorlich",
-   "tier": "red",
+   "tier": "orange",
    "faction": "mire",
    "aggro": [
     85,
@@ -124,7 +124,7 @@
   },
   "bone snapper": {
    "from": "bone snapper",
-   "tier": "red",
+   "tier": "orange",
    "aggro": [
     85,
     550
@@ -241,11 +241,12 @@
     80,
     550
    ],
-   "roam": 200
+   "roam": 200,
+   "model": 471
   },
   "pikeman": {
    "from": "pikeman",
-   "tier": "red",
+   "tier": "orange",
    "faction": "drowned_knights",
    "guild": "of drowned Lyonesse",
    "aggro": [
@@ -263,7 +264,8 @@
     85,
     550
    ],
-   "roam": 150
+   "roam": 150,
+   "model": 473
   },
   "knight": {
    "from": "knight",
@@ -274,11 +276,12 @@
     90,
     600
    ],
-   "roam": 150
+   "roam": 150,
+   "model": 474
   },
   "storm-caller": {
    "from": "Crimson Initiate",
-   "tier": "red",
+   "tier": "orange",
    "name": "storm-caller",
    "faction": "storm",
    "guild": "the White Wind",
@@ -498,6 +501,50 @@
     "archer"
    ],
    "block": "all"
+  },
+  {
+   "id": "remnant_lookout",
+   "kind": "scene",
+   "note": "Shore-Watch Ysella's watch-camp on Lyonesse's north shore: a fire, a bedroll, a sack of rations",
+   "at": [
+    52080,
+    14080
+   ],
+   "r": 280,
+   "dress": "lookouts"
+  },
+  {
+   "id": "arawn_grove",
+   "kind": "scene",
+   "note": "The Sacrament of Arawn: the Arawnites' grove on the eastern cliffs - a fire of bones and a stake",
+   "at": [
+    57280,
+    30200
+   ],
+   "r": 240,
+   "dress": "wicker_circle"
+  },
+  {
+   "id": "goblin_hoard",
+   "kind": "scene",
+   "note": "Tristan's Harp: the pygmy goblins' hoard",
+   "at": [
+    44000,
+    52000
+   ],
+   "r": 160,
+   "dress": "curmudgeons"
+  },
+  {
+   "id": "black_sail_wreck",
+   "kind": "scene",
+   "note": "The Black Sail: Tristan's ship, wrecked on the north-west strand",
+   "at": [
+    16120,
+    10040
+   ],
+   "r": 160,
+   "dress": "wreckage"
   }
  ]
 }

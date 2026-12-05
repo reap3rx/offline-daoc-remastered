@@ -101,9 +101,23 @@ namespace DOL.GS
 
         /// <summary>A random drop made over by its tier: its quality, its word, a bonus line, maybe a proc and its glow,
         /// a better model, a dye; a Legendary one its own name. Returns the tier.</summary>
-        public static Tier Apply(GeneratedUniqueItem g, GamePlayer taker, int con = 0)
+        public static Tier Apply(GeneratedUniqueItem g, GamePlayer taker, int con = 0) =>
+            Apply(g, taker, Tier.Shoddy, LootByCon.ExtraRolls(con));
+
+        /// <summary>The same, with a floor and extra rolls of its own (a treasure chest: owner 2026-12-03, "chests have fine
+        /// quality or greater, never anything shoddy" - the roll is kept, only lifted to the floor).</summary>
+        public static Tier Apply(GeneratedUniqueItem g, GamePlayer taker, Tier floor, int extraRolls)
         {
-            Tier tier = RollTier(LootByCon.ExtraRolls(con) + WorldDifficulty.LootRolls);   // (the world's difficulty: better odds)
+            Tier tier = RollTier(extraRolls + WorldDifficulty.LootRolls);   // (the world's difficulty: better odds)
+            if (tier < floor)
+                tier = floor;
+            return ApplyTier(g, taker, tier);
+        }
+
+        /// <summary>A piece made over as a tier's own (its quality, word, looks); with extras, the tier's extra bonus line and
+        /// its chance of a proc - a commissioned piece (Commissions.cs) comes without them, for a spellcrafter to add.</summary>
+        public static Tier ApplyTier(GeneratedUniqueItem g, GamePlayer taker, Tier tier, bool extras = true)
+        {
             var row = Tiers.First(x => x.Tier == tier);
             g.Quality = Util.Random(row.QLo, row.QHi);
             int level = Math.Clamp(g.Level, 1, 50);
@@ -112,10 +126,10 @@ namespace DOL.GS
             string baseName = g.Name;
             try
             {
-                if (tier >= Tier.Superior && taker != null)
+                if (extras && tier >= Tier.Superior && taker != null)
                     SpecialLoot.AddOneBonus(g, taker, level);
                 string forged = null;
-                int forgeChance = tier switch { Tier.Fine => 3, Tier.Superior => 10, Tier.Legendary => 35, _ => 0 };
+                int forgeChance = !extras ? 0 : tier switch { Tier.Fine => 3, Tier.Superior => 10, Tier.Legendary => 35, _ => 0 };
                 if ((weapon || armor && g.Item_Type == Slot.TORSO) && g.Object_Type != (int) eObjectType.Shield && Util.Chance(forgeChance))
                     forged = Forge(g, level, weapon);
                 if (weapon || armor)
@@ -217,6 +231,14 @@ namespace DOL.GS
         // spweapons.csv rows 1-94 by what they look like (build_weapon_effects.py names): Fire, Cold, Energy (sparks, mana,
         // blue heat), Blood (red, black), Rune (blue / purple / silver / green / gold glows)
         private const string GlowKinds = "FFFFFFFFREFFBCCERBERFFFFCCCBBFRRRBFFFFRRRREEEEFFFFERFRCFFFFCCREERRFFCRBRBCRBFRFBRRCEFFRRRRRRRB";
+        /// <summary>A glow's kind (F flame, C frost, E spark, B blood, R rune; '?' unknown) and its name.</summary>
+        public static char GlowKindOf(int effect) => effect >= 1 && effect <= GlowKinds.Length ? GlowKinds[effect - 1] : '?';
+
+        public static string GlowName(int effect) => GlowKindOf(effect) switch
+        {
+            'F' => "Flame", 'C' => "Frost", 'E' => "Spark", 'B' => "Blood", 'R' => "Rune", _ => "Strange",
+        };
+
         private static readonly Dictionary<char, string> GlowFallback = new()
         {
             ['F'] = "FBR", ['C'] = "CER", ['E'] = "ERC", ['B'] = "BFR", ['R'] = "REC",
@@ -335,7 +357,7 @@ namespace DOL.GS
 
         // ---------------------------------------------------------------- extras on a kill
 
-        /// <summary>What a kill drops besides its loot table: a dye now and then (humanoids more often), a novelty potion,
+        /// <summary>What a kill drops besides its loot table: a dye now and then (humanoids more often), a potion,
         /// a monster trophy, rarely a treasure map. Nothing from a grey monster.</summary>
         public static List<DbItemTemplate> ForKill(GameNPC mob, GameObject killer)
         {
@@ -355,7 +377,9 @@ namespace DOL.GS
                 bool humanoid = mob.BodyType == (ushort) NpcTemplateMgr.eBodyType.Humanoid;
                 if (Util.Random(0, humanoid ? 89 : 149) == 0 && PickDye(0, level) is DbItemTemplate dye)
                     out_.Add(dye);
-                if (Util.Random(0, humanoid ? 89 : 149) == 0 && NoveltyPotions.RandomDrop() is DbItemTemplate potion)
+                // a potion now and then - any of them (owner 2026-12-03: "mobs [should] have a small chance of dropping
+                // potions ... anywhere potions are dropped, it can be any of the potion types")
+                if (Util.Random(0, humanoid ? 59 : 99) == 0 && PotionDrops.Random() is DbItemTemplate potion)
                     out_.Add(potion);
                 bool named = LootUses.IsNamed(mob);
                 if ((named || Util.Chance(22)) && LootUses.Trophy(mob) is DbItemTemplate trophy)

@@ -344,7 +344,8 @@
         "level": [
          28,
          30
-        ]
+        ],
+        "model": 655
        },
        {
         "template": 60164102,
@@ -352,9 +353,23 @@
         "level": [
          27,
          28
-        ]
+        ],
+        "model": 655
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60164102,
+        "level": [
+         27,
+         28
+        ],
+        "name": "mist wisp",
+        "model": 655
+       },
+       "say": "Mist wisps come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Sorcha the Beacon-Keeper. \"They came from over there - let's finish this.\"",
      "fail": "Sorcha the Beacon-Keeper falls. The attackers are left to do as they please - for now.",
@@ -387,7 +402,8 @@
        "level": [
         28,
         30
-       ]
+       ],
+       "model": 655
       },
       {
        "template": 60164102,
@@ -395,7 +411,8 @@
        "level": [
         27,
         28
-       ]
+       ],
+       "model": 655
       }
      ],
      "success": "You have cleared the beacon. The Fog Banshee comes out to fight.",
@@ -430,7 +447,8 @@
        1122,
        130.5
       ],
-      "health_mult": 2.5
+      "health_mult": 2.5,
+      "model": 655
      },
      "adds": {
       "every_s": 60,
@@ -442,7 +460,8 @@
         "level": [
          28,
          30
-        ]
+        ],
+        "model": 655
        }
       ]
      },
@@ -483,7 +502,8 @@
        "level": [
         28,
         30
-       ]
+       ],
+       "model": 655
       },
       {
        "template": 60164102,
@@ -491,7 +511,8 @@
        "level": [
         27,
         28
-       ]
+       ],
+       "model": 655
       }
      ],
      "boss": {
@@ -503,7 +524,8 @@
        1026,
        128.9
       ],
-      "health_mult": 2
+      "health_mult": 2,
+      "model": 655
      },
      "success": "The fog wraiths are gone from the road to Tir Urphost. It will need setting right.",
      "fail": "",
@@ -538,8 +560,8 @@
       ],
       "health_mult": 10,
       "template": 60165764,
-      "model": 328,
-      "equipment": "ca535672-1cb0-4c0f-8c39-cfa0eb1ae470"
+      "model": 303,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "waves": {
       "every_s": 30,
@@ -568,7 +590,8 @@
         "level": [
          28,
          30
-        ]
+        ],
+        "model": 655
        },
        {
         "template": 60164102,
@@ -576,7 +599,8 @@
         "level": [
          27,
          28
-        ]
+        ],
+        "model": 655
        }
       ]
      },
@@ -705,7 +729,8 @@
          "level": [
           28,
           30
-         ]
+         ],
+         "model": 655
         }
        ]
       }
@@ -749,7 +774,8 @@
        "level": [
         28,
         30
-       ]
+       ],
+       "model": 655
       }
      ],
      "success": "You have cleared the distorters' rift. The Great Distorter comes out to fight.",
@@ -845,7 +871,8 @@
        "level": [
         28,
         30
-       ]
+       ],
+       "model": 655
       }
      ],
      "boss": {
@@ -892,7 +919,7 @@
       ],
       "health_mult": 10,
       "template": 60165764,
-      "model": 387,
+      "model": 336,
       "equipment": "8ff82eba-56ee-4e7b-b447-0fb4d488fe42"
      },
      "waves": {
@@ -930,7 +957,8 @@
         "level": [
          28,
          30
-        ]
+        ],
+        "model": 655
        }
       ]
      },
@@ -998,7 +1026,7 @@
      "radius": 60,
      "duration_s": 240,
      "protect": {
-      "model": 328,
+      "model": 321,
       "equipment": "ca535672-1cb0-4c0f-8c39-cfa0eb1ae470",
       "template": 60165764,
       "name": "Sentinel Cinead",
@@ -1058,7 +1086,19 @@
         ],
         "guild": "the Saltwolves"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60167667,
+        "level": [
+         30,
+         32
+        ],
+        "name": "Norse oar-boy"
+       },
+       "say": "Norse oar-boys come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"The tower holds! Drinks are on me when the quartermaster isn't looking.\"",
      "success": "The storm-spirits break off the attack. Moher Watchtower holds.",
@@ -1152,7 +1192,7 @@
      "radius": 60,
      "duration_s": 150,
      "protect": {
-      "model": 328,
+      "model": 321,
       "equipment": "ca535672-1cb0-4c0f-8c39-cfa0eb1ae470",
       "template": 60165764,
       "name": "Sentinel Cinead",
@@ -1212,7 +1252,19 @@
         ],
         "guild": "the Saltwolves"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60167667,
+        "level": [
+         30,
+         32
+        ],
+        "name": "Norse oar-boy"
+       },
+       "say": "Norse oar-boys come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Moher Watchtower is ours again. The quartermaster will be glad to see you.\"",
      "success": "Moher Watchtower is held by the realm again. Its garrison and quartermaster are back.",
@@ -1739,7 +1791,9 @@
        142.8
       ],
       "health_mult": 8,
-      "guild": "the Seers of Moher"
+      "guild": "the Seers of Moher",
+      "model": 343,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
      },
      "waves": {
       "every_s": 22,
@@ -1784,9 +1838,22 @@
         "level": [
          28,
          30
-        ]
+        ],
+        "model": 655
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160819,
+        "level": [
+         26,
+         28
+        ],
+        "name": "faint fetch"
+       },
+       "say": "Faint fetches come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Gone. All of them. I counted my own face three times tonight.\"",
      "success": "The fetches fade - all but one, tall and grey, that doesn't look like anyone in town.",
@@ -1880,7 +1947,8 @@
        "level": [
         28,
         30
-       ]
+       ],
+       "model": 655
       }
      ],
      "boss": {
@@ -2113,7 +2181,8 @@
        "level": [
         28,
         30
-       ]
+       ],
+       "model": 655
       }
      ],
      "success": "The herd scatters - and the herd's stallion comes out of the fog, kelp in its mane.",
@@ -2232,9 +2301,9 @@
      "objective": "Storm the shingle under the bowmen on the stockade",
      "announce": "Onto the shingle! Norse bowmen on the stockade - clear the beach and the gate!",
      "center": [
-      240,
-      320,
-      37.8
+      225,
+      300,
+      38.7
      ],
      "radius": 60,
      "time_s": 900,
@@ -2442,7 +2511,19 @@
         ],
         "guild": "the Saltwolves"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60167667,
+        "level": [
+         30,
+         32
+        ],
+        "name": "Norse oar-boy"
+       },
+       "say": "Norse oar-boys come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first rush breaks - and Ulf Sea-Wolf jumps down onto the shingle.",
      "fail": "The beacon is thrown down.",

@@ -6,35 +6,37 @@
       "zone": 103,
       "realm": 2,
       "name": "Torunn",
-      "model": 168,
+      "model": 167,
       "level": 6,
       "pos": [
         710,
         332,
         110.2
       ],
-      "idle": "My boy Eilif plays the fiddle. He plays it far too well."
+      "idle": "My boy Eilif plays the fiddle. He plays it far too well.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "skald_hrafn",
       "zone": 103,
       "realm": 2,
       "name": "Old Skald Hrafn",
-      "model": 157,
+      "model": 964,
       "level": 20,
       "pos": [
         720,
         300,
         110.2
       ],
-      "idle": "Every tune worth playing was stolen from somewhere. Most of the best from water."
+      "idle": "Every tune worth playing was stolen from somewhere. Most of the best from water.",
+      "equipment": "SkaldTrainer"
     },
     {
       "id": "eilif",
       "zone": 103,
       "realm": 2,
       "name": "Eilif",
-      "model": 213,
+      "model": 153,
       "level": 5,
       "pos": [
         392,
@@ -45,42 +47,45 @@
         "nacken/s6",
         "nacken/s7"
       ],
-      "size": 40
+      "size": 32,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "alfdis",
       "zone": 103,
       "realm": 2,
       "name": "Seeress Alfdis",
-      "model": 168,
+      "model": 965,
       "level": 18,
       "pos": [
         1245,
         870,
         115.6
       ],
-      "idle": "I read futures. I couldn't read my own apprentice's heart."
+      "idle": "I read futures. I couldn't read my own apprentice's heart.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "flayer_kolr",
       "zone": 103,
       "realm": 2,
       "name": "Flayer Kolr",
-      "model": 213,
+      "model": 158,
       "level": 16,
       "pos": [
         1262,
         858,
         115.6
       ],
-      "idle": "Trolls, witches, gotawitches. I flay what needs flaying."
+      "idle": "Trolls, witches, gotawitches. I flay what needs flaying.",
+      "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
     },
     {
       "id": "hild",
       "zone": 103,
       "realm": 2,
       "name": "Hild",
-      "model": 168,
+      "model": 161,
       "level": 11,
       "pos": [
         985,
@@ -89,14 +94,15 @@
       ],
       "during": [
         "rune_stave/s6"
-      ]
+      ],
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "gt_hallbjorn",
       "zone": 103,
       "realm": 2,
       "name": "Huscarl Hallbjorn",
-      "model": 213,
+      "model": 159,
       "level": 32,
       "pos": [
         700,
@@ -104,14 +110,15 @@
         110.2
       ],
       "guild": "King Eirik's Huscarls",
-      "idle": "Fort Atla's the King's. Everything south of it is anybody's."
+      "idle": "Fort Atla's the King's. Everything south of it is anybody's.",
+      "equipment": "MidTownGuard"
     },
     {
       "id": "gt_runa",
       "zone": 103,
       "realm": 2,
       "name": "Runecaster Runa",
-      "model": 168,
+      "model": 163,
       "level": 30,
       "pos": [
         1232,
@@ -119,14 +126,15 @@
         115.6
       ],
       "guild": "the Nalliten Runecasters",
-      "idle": "The staves say the same thing every night. Fire under the ground, in the south."
+      "idle": "The staves say the same thing every night. Fire under the ground, in the south.",
+      "equipment": "RunemasterTrainer"
     },
     {
       "id": "gt_eirny",
       "zone": 103,
       "realm": 2,
       "name": "Runecaster Eirny",
-      "model": 168,
+      "model": 164,
       "level": 28,
       "pos": [
         392,
@@ -134,14 +142,15 @@
         123.7
       ],
       "guild": "the Nalliten Runecasters",
-      "idle": "The hills have always had their hosts. They've never had warm ground."
+      "idle": "The hills have always had their hosts. They've never had warm ground.",
+      "equipment": "RunemasterTrainer"
     },
     {
       "id": "gt_tove",
       "zone": 103,
       "realm": 2,
       "name": "Seithkona Tove",
-      "model": 168,
+      "model": 166,
       "level": 30,
       "pos": [
         985,
@@ -149,7 +158,8 @@
         117.4
       ],
       "guild": "the Nalliten Runecasters",
-      "idle": "Half my sisters sing to something under the ground now. I sing louder."
+      "idle": "Half my sisters sing to something under the ground now. I sing louder.",
+      "equipment": "ShamanTrainer"
     }
   ],
   "quests": [
@@ -400,10 +410,12 @@
           "mob": {
             "template": 60165740,
             "name": "seithr orb",
-            "level": 10
+            "level": 10,
+            "model": 966
           },
           "count": 5,
-          "id": "s3"
+          "id": "s3",
+          "text": "The orbs burst like bubbles. Beyond them, the runestone glows red."
         },
         {
           "type": "search",
@@ -562,7 +574,8 @@
           "goal": "Thin the wolf nipper packs about 80 m south-west of Huscarl Hallbjorn",
           "target": "wolf nipper",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The nippers scatter back toward the west."
         },
         {
           "type": "talk",
@@ -614,7 +627,8 @@
           "goal": "Drive off the hobgoblin fish-catchers about 160 m south of Huscarl Hallbjorn",
           "target": "hobgoblin fish-catcher",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The fish-catchers drop the nets and run for the lakes."
         },
         {
           "type": "talk",
@@ -666,7 +680,8 @@
           "goal": "Break the wildling camp about 230 m south of Huscarl Hallbjorn",
           "target": "wildling",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wildlings break. Their camp is open."
         },
         {
           "type": "search",
@@ -734,7 +749,8 @@
           "goal": "Give the drowned souls rest about 370 m east of Old Skald Hrafn",
           "target": "drowned soul",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The drowned lie down on the beach and are still."
         },
         {
           "type": "talk",
@@ -769,7 +785,7 @@
       "title": "What the Ship Carried",
       "level": 16,
       "giver": "skald_hrafn",
-      "offer": "The ship's oarsmen still row, out there on the wreck, though the ship goes nowhere. I want to know where she was going - and what she carried, that the sea wouldn't let her keep.\n\nBring friends. Will you [board the wreck]?",
+      "offer": "The ship's oarsmen still row, out there on the wreck off the east shore, though the ship goes nowhere. I want to know where she was going - and what she carried, that the sea wouldn't let her keep.\n\nBring friends. Will you [board the wreck]?",
       "accept": "board the wreck",
       "topics": {},
       "summary": "The skeletal crew of a wreck off Gotar's east shore still row; nobody knows what the ship was carrying.",
@@ -786,7 +802,8 @@
           "goal": "Fight through the skeletal crew about 380 m south-east of Old Skald Hrafn",
           "target": "skeletal oarsman",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The oarsmen fall at their benches. Up from below come the ship's skeletal seafarers."
         },
         {
           "type": "kill",
@@ -800,7 +817,8 @@
           "goal": "Bring down the skeletal seafarers",
           "target": "skeletal seafarer",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The seafarers fall. The wreck's hold gapes open."
         },
         {
           "type": "search",
@@ -870,7 +888,8 @@
           "goal": "Clear the svartalf outcasts from the trade road about 640 m west of Runecaster Runa",
           "target": "svartalf outcast",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The outcasts flee up the trade road."
         },
         {
           "type": "talk",
@@ -922,7 +941,8 @@
           "goal": "Break the scale-traders' guards about 720 m west of Runecaster Runa",
           "target": "svartalf guard",
           "count": 2,
-          "id": "s1"
+          "id": "s1",
+          "text": "The guards fall. The scale-traders' camp is unguarded."
         },
         {
           "type": "search",
@@ -990,7 +1010,8 @@
           "goal": "Silence the dragon-preacher about 720 m west of Runecaster Runa",
           "target": "dragon-preacher",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The preacher falls, still talking about the Mother."
         },
         {
           "type": "talk",
@@ -1044,7 +1065,8 @@
           "goal": "Quiet the hosts of the wind about 110 m east of Runecaster Eirny",
           "target": "host of the wind",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wind-hosts blow themselves out. South, the earth-hosts are stirring."
         },
         {
           "type": "kill",
@@ -1058,7 +1080,8 @@
           "goal": "Quiet the hosts of the earth",
           "target": "host of the earth",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The earth-hosts settle back into the hills - and the ground under them is warm."
         },
         {
           "type": "talk",
@@ -1102,15 +1125,16 @@
           "type": "kill",
           "zone": 103,
           "at": [
-            1459,
+            1463,
             844,
-            114.9
+            115.5
           ],
           "radius": 50,
           "goal": "Hunt the perfidious pooks about 190 m east of Flayer Kolr",
           "target": "perfidious pook",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The pooks fall on the cliffs. The coast path is safe again."
         },
         {
           "type": "talk",
@@ -1161,7 +1185,8 @@
           "goal": "Clear the carrion eaters about 820 m east of Runecaster Eirny",
           "target": "carrion eater",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The carrion eaters scatter. Beyond them, the ground is black and glassy."
         },
         {
           "type": "search",
@@ -1229,7 +1254,8 @@
           "goal": "Drive back the envy drakelings about 200 m south-west of Seithkona Tove",
           "target": "envy drakeling",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The drakelings flee south, toward Myrkwood."
         },
         {
           "type": "talk",
@@ -1281,7 +1307,8 @@
           "goal": "Break the gotawitches about 20 m south of Seithkona Tove",
           "target": "gotawitch",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The gotawitches fall. The turned seithkona sing on."
         },
         {
           "type": "kill",
@@ -1295,7 +1322,8 @@
           "goal": "Break the turned seithkona",
           "target": "seithkona",
           "count": 2,
-          "id": "s2"
+          "id": "s2",
+          "text": "The turned seithkona fall. In the circle, the old stone hums on its own."
         },
         {
           "type": "search",

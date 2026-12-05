@@ -89,14 +89,14 @@
      "boss": {
       "template": 12171,
       "name": "Gruk the Net-Master",
-      "level": 8,
+      "level": 7,
       "size": 57,
       "pos": [
        436,
        708,
        42.1
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -352,9 +352,22 @@
         "level": [
          6,
          8
-        ]
+        ],
+        "model": 189
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12205,
+        "level": [
+         5,
+         7
+        ],
+        "name": "red dwarf urchin"
+       },
+       "say": "Red dwarf urchins come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Edwin the Carter. \"They came from over there - let's finish this.\"",
      "fail": "Edwin the Carter falls. The attackers are left to do as they please - for now.",
@@ -395,7 +408,8 @@
        "level": [
         6,
         8
-       ]
+       ],
+       "model": 189
       }
      ],
      "success": "You have cleared the carter's road. Brannoc Redbeard comes out to fight.",
@@ -423,14 +437,15 @@
      "boss": {
       "template": 12199,
       "name": "Brannoc Redbeard",
-      "level": 10,
+      "level": 9,
       "size": 58,
       "pos": [
        1463,
        397,
        49.7
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8,
+      "model": 191
      },
      "adds": {
       "every_s": 60,
@@ -469,9 +484,9 @@
      "objective": "Drive the red dwarf thiefs off the road to Humberton Village",
      "announce": "With The Red Dwarf Raid lost, the red dwarf thiefs have spread down onto the road to Humberton Village and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1216,
-      779,
-      158.5
+      1265,
+      540,
+      49.8
      ],
      "radius": 70,
      "count": 10,
@@ -491,7 +506,8 @@
        "level": [
         6,
         8
-       ]
+       ],
+       "model": 189
       }
      ],
      "boss": {
@@ -503,7 +519,8 @@
        779,
        158.5
       ],
-      "health_mult": 2
+      "health_mult": 2,
+      "model": 188
      },
      "success": "The red dwarf thiefs are gone from the road to Humberton Village. It will need setting right.",
      "fail": "",
@@ -522,9 +539,9 @@
      "objective": "Protect Roadwarden Edith, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Edith has come out to set the road to Humberton Village right. The red dwarf thiefs are coming back for it!",
      "center": [
-      1216,
-      779,
-      158.5
+      1265,
+      540,
+      49.8
      ],
      "radius": 70,
      "duration_s": 120,
@@ -546,19 +563,19 @@
       "count": 2,
       "from": [
        [
-        1197,
-        697,
-        134.5
+        1310,
+        540,
+        47.7
        ],
        [
-        1262,
-        708,
-        92.8
+        1265,
+        495,
+        55.0
        ],
        [
-        1300,
-        763,
-        111.5
+        1220,
+        540,
+        48.9
        ]
       ],
       "mobs": [
@@ -576,7 +593,8 @@
         "level": [
          6,
          8
-        ]
+        ],
+        "model": 189
        }
       ]
      },
@@ -780,14 +798,14 @@
      "boss": {
       "template": 12361,
       "name": "Black Tom the Highwayman",
-      "level": 10,
+      "level": 9,
       "size": 65,
       "pos": [
        1205,
        780,
        158.9
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -1035,14 +1053,14 @@
      "boss": {
       "template": 12097,
       "name": "The Brood-Mother",
-      "level": 10,
+      "level": 9,
       "size": 70,
       "pos": [
        760,
        280,
        66.8
       ],
-      "health_mult": 2.5
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 60,
@@ -1056,7 +1074,20 @@
          8
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 12097,
+        "name": "spiderling",
+        "level": [
+         6,
+         8
+        ]
+       },
+       "say": "Spiderlings boil out of the webs to defend their mother!"
+      }
      },
      "success": "The Brood-Mother falls. The way is safe again.",
      "fail": "The Brood-Mother slips away - for now.",
@@ -1275,7 +1306,19 @@
          11
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12728,
+        "level": [
+         10,
+         12
+        ],
+        "name": "drowned levy of Badon"
+       },
+       "say": "Drowned levies of Badon come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Thirty years married to a ferryman and I never once had to fight the river.\"",
      "success": "The drowned fall back into the river - all but one, who wades out with a captain's plume rotting on his helm.",
@@ -1311,7 +1354,7 @@
        790,
        58.0
       ],
-      "health_mult": 3
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 40,
@@ -1352,9 +1395,9 @@
      "objective": "Drive the drowned spearmen off the river road",
      "announce": "The drowned of Badon have formed a shield-wall on the river road, and turn back anyone who passes.",
      "center": [
-      700,
-      860,
-      85.2
+      705,
+      837,
+      65.5
      ],
      "radius": 70,
      "count": 10,
@@ -1480,7 +1523,9 @@
         13,
         15
        ],
-       "guild": "the Brethren of Vetusta"
+       "guild": "the Brethren of Vetusta",
+       "model": 479,
+       "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
       },
       {
        "template": 12284,
@@ -1489,7 +1534,9 @@
         13,
         15
        ],
-       "guild": "the Brethren of Vetusta"
+       "guild": "the Brethren of Vetusta",
+       "model": 479,
+       "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
       },
       {
        "template": 12328,
@@ -1566,7 +1613,9 @@
         13,
         15
        ],
-       "guild": "the Brethren of Vetusta"
+       "guild": "the Brethren of Vetusta",
+       "model": 479,
+       "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
       },
       {
        "template": 12328,
@@ -1725,7 +1774,9 @@
          13,
          15
         ],
-        "guild": "the Brethren of Vetusta"
+        "guild": "the Brethren of Vetusta",
+        "model": 479,
+        "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
        },
        {
         "template": 12328,
@@ -1754,7 +1805,19 @@
         ],
         "guild": "the Crimson"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12284,
+        "level": [
+         13,
+         15
+        ],
+        "name": "dark novice"
+       },
+       "say": "Dark novices come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first rush breaks - and the Red Abbot walks through the gate.",
      "fail": "Sacristan Hywel falls on the steps.",
@@ -1785,7 +1848,8 @@
       "level": 18,
       "size": 62,
       "health_mult": 2.5,
-      "guild": "of the Crimson"
+      "guild": "of the Crimson",
+      "model": 48
      },
      "adds": {
       "every_s": 35,

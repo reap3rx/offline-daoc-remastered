@@ -24,12 +24,20 @@ namespace DOL.GS;
 ///   - Toggles: the helm hidden, the cloak hidden, its hood up (the character's own flags, as /helm /cloak /hood), and
 ///     each weapon hidden while sheathed (Kind "flags": a mask of the weapon slots, sent to the client).
 ///   - The client's STYLE page asks with /style and gets the state as "#STYLE|..." lines (see SendState).
+///   - Glows (owner 2026-12-03: "keep it so it unlocks the glow for the family that it's in ... Let's restrict it to proc
+///     weapons, and not allow the glow to disable"): a weapon that comes into your bags with a glow unlocks that glow
+///     for its family (the client's weapon effects are drawn for a family's shape - SpecialLoot.EffectRange: the
+///     one-handed blades, the two-handers, the hammers ...; style_unlock Kind "glow", Slot the family's first effect).
+///     A weapon with a proc can wear any glow of its own family (Kind "glowon": the item's id and the glow,
+///     DbInventoryItem.GlowOf); a weapon without one never glows, and a glow can't be taken off - only changed back to
+///     the weapon's own.
 /// </summary>
 public static class CharacterStyle
 {
     public static readonly int[] LookSlots = [21, 25, 28, 22, 27, 23, 26, 10, 11, 12, 13];   // helm torso arms hands legs feet cloak, weapons
     private static readonly ConcurrentDictionary<string, (int Model, int Extension)> Looks = new();
     private static readonly ConcurrentDictionary<string, List<DbStyleUnlock>> Unlocks = new();
+    private static readonly ConcurrentDictionary<string, int> Glows = new();          // item id -> the glow worn on it
 
     [ScriptLoadedEvent]
     public static void OnScriptLoaded(DOLEvent e, object sender, EventArgs args)
@@ -51,6 +59,17 @@ public static class CharacterStyle
             DOL.Logging.LoggerManager.Create(typeof(CharacterStyle)).Warn("item looks: " + ex.Message);
         }
         DbInventoryItem.LookOf = id => id != null && Looks.TryGetValue(id, out var l) ? l : (0, 0);
+        try
+        {
+            foreach (DbStyleUnlock g in DOLDB<DbStyleUnlock>.SelectObjects(DB.Column("Kind").IsEqualTo("glowon")))
+                if (!string.IsNullOrEmpty(g.Name) && g.Model > 0)
+                    Glows[g.Name] = g.Model;
+        }
+        catch (Exception ex)
+        {
+            DOL.Logging.LoggerManager.Create(typeof(CharacterStyle)).Warn("item glows: " + ex.Message);
+        }
+        DbInventoryItem.GlowOf = id => id != null && Glows.TryGetValue(id, out int g) ? g : 0;
         LootOverhaul.Dyes();                                    // (the dye items, one a colour, made once)
         GameEventMgr.AddHandler(GamePlayerEvent.GameEntered, OnEntered);
     }
@@ -132,6 +151,7 @@ public static class CharacterStyle
         }
         if (p == null || item?.Template == null || !IsLookSlot(item.Item_Type) || item.OwnModel <= 0)
             return;
+        UnlockGlow(p, item, announce);
         List<DbStyleUnlock> list = UnlocksOf(p);
         lock (list)
         {
@@ -155,6 +175,119 @@ public static class CharacterStyle
         }
         if (announce)
             NewClient.Send(p, $"#UNLOCK|look|{item.OwnModel}|{Clean(item.Name)}");
+    }
+
+    // ---------------------------------------------------------------- glows
+
+    /// <summary>A weapon's glow family: the first of the client's effect rows drawn for its shape (0: it has none).</summary>
+    public static int GlowFamily(int objectType, int itemType, int hand)
+    {
+        if (itemType is < 10 or > 13)
+            return 0;
+        (int lo, int hi) = SpecialLoot.EffectRange((eObjectType) objectType, itemType == Slot.TWOHAND || hand == 1);
+        return hi > 0 ? lo : 0;
+    }
+
+    /// <summary>Whether a glow belongs to a family (its rows: SpecialLoot.EffectRange).</summary>
+    public static bool InFamily(int effect, int objectType, int itemType, int hand)
+    {
+        if (itemType is < 10 or > 13)
+            return false;
+        (int lo, int hi) = SpecialLoot.EffectRange((eObjectType) objectType, itemType == Slot.TWOHAND || hand == 1);
+        return hi > 0 && effect >= lo && effect <= hi;
+    }
+
+    /// <summary>A weapon's own glow, unlocked for its family, once - announced unless not.</summary>
+    public static void UnlockGlow(GamePlayer p, DbInventoryItem item, bool announce = true)
+    {
+        int effect = item?.Template == null ? 0 : item.OwnEffect;
+        if (p == null || effect <= 0 || !InFamily(effect, item.Object_Type, item.Item_Type, item.Hand))
+            return;
+        int family = GlowFamily(item.Object_Type, item.Item_Type, item.Hand);
+        List<DbStyleUnlock> list = UnlocksOf(p);
+        string name = $"{LootOverhaul.GlowName(effect)} glow ({item.Name})";
+        lock (list)
+        {
+            if (list.Any(u => u.Kind == "glow" && u.Slot == family && u.Model == effect))
+                return;
+            var u = new DbStyleUnlock
+            {
+                CharacterId = p.InternalID, Kind = "glow", Slot = family, ObjectType = item.Object_Type, Realm = 0,
+                Model = effect, Extension = 0, Name = name,
+            };
+            try
+            {
+                GameServer.Database.AddObject(u);
+            }
+            catch (Exception ex)
+            {
+                DOL.Logging.LoggerManager.Create(typeof(CharacterStyle)).Warn("glow unlock: " + ex.Message);
+            }
+            list.Add(u);
+        }
+        if (announce)
+            NewClient.Send(p, $"#UNLOCK|glow|{item.OwnModel}|{Clean(name)}");
+    }
+
+    /// <summary>Whether a weapon may wear glows (it has a proc - "a proc weapon always glows, a glowing one always has a
+    /// proc", the loot overhaul) and of which family (0: none).</summary>
+    public static int GlowSlotFamily(DbInventoryItem worn) =>
+        worn?.Template == null || worn.Template.ProcSpellID <= 0 && worn.Template.ProcSpellID1 <= 0 ? 0
+            : GlowFamily(worn.Object_Type, worn.Item_Type, worn.Hand);
+
+    /// <summary>Put a glow (an unlock's ObjectId; "0" the weapon's own) on the weapon <paramref name="p"/> wears in a slot.</summary>
+    public static string ApplyGlow(GamePlayer p, int slot, string unlockId)
+    {
+        DbInventoryItem worn = p.Inventory.GetItem((eInventorySlot) slot);
+        if (worn == null || slot is < 10 or > 13)
+            return "You aren't holding a weapon there.";
+        int family = GlowSlotFamily(worn);
+        if (family == 0)
+            return $"{worn.Name} has no proc - only a weapon with a proc glows.";
+        if (unlockId == "0" || string.IsNullOrEmpty(unlockId))
+            SetGlow(worn, p.InternalID, 0);
+        else
+        {
+            DbStyleUnlock u = UnlocksOf(p).FirstOrDefault(x => x.ObjectId == unlockId && x.Kind == "glow");
+            if (u == null)
+                return "You haven't unlocked that glow.";
+            if (u.Slot != family)
+                return $"{u.Name} is for another kind of weapon.";
+            SetGlow(worn, p.InternalID, u.Model == worn.OwnEffect ? 0 : u.Model);
+        }
+        p.Out.SendInventoryItemsUpdate(new[] { worn });
+        p.UpdateEquipmentAppearance();
+        SendState(p);
+        return null;
+    }
+
+    public static void SetGlow(DbInventoryItem item, string charId, int effect)
+    {
+        if (item?.ObjectId == null)
+            return;
+        try
+        {
+            DbStyleUnlock row = DOLDB<DbStyleUnlock>.SelectObjects(DB.Column("Kind").IsEqualTo("glowon").And(DB.Column("Name").IsEqualTo(item.ObjectId))).FirstOrDefault();
+            if (effect <= 0)
+            {
+                Glows.TryRemove(item.ObjectId, out _);
+                if (row != null)
+                    GameServer.Database.DeleteObject(row);
+                return;
+            }
+            Glows[item.ObjectId] = effect;
+            if (row == null)
+                GameServer.Database.AddObject(new DbStyleUnlock { CharacterId = charId ?? "", Kind = "glowon", Name = item.ObjectId, Model = effect });
+            else
+            {
+                row.Model = effect;
+                GameServer.Database.SaveObject(row);
+            }
+        }
+        catch (Exception ex)
+        {
+            DOL.Logging.LoggerManager.Create(typeof(CharacterStyle)).Warn("item glow: " + ex.Message);
+        }
     }
 
     // a one-handed weapon can be worn in either hand: its looks are one set
@@ -818,6 +951,27 @@ public static class CharacterStyle
                 sb.Append('|');
             NewClient.Send(p, sb.ToString());
         }
+        // the glows: for each weapon slot, "#STYLE|glow|<slot>|<current id, 0 its own>|<1 it can glow, 0 not>|id~effect~name;..."
+        List<DbStyleUnlock> glows;
+        lock (list)
+            glows = list.Where(u => u.Kind == "glow").ToList();
+        foreach (int slot in new[] { 10, 11, 12, 13 })
+        {
+            DbInventoryItem worn = p.Inventory.GetItem((eInventorySlot) slot);
+            int family = GlowSlotFamily(worn);
+            var gb = new StringBuilder($"#STYLE|glow|{slot}|");
+            if (family != 0)
+            {
+                int on = Glows.TryGetValue(worn.ObjectId ?? "", out int g) ? g : 0;
+                DbStyleUnlock cur = on > 0 ? glows.FirstOrDefault(u => u.Slot == family && u.Model == on) : null;
+                gb.Append(cur?.ObjectId ?? "0").Append("|1|");
+                gb.Append(string.Join(";", glows.Where(u => u.Slot == family).OrderBy(u => u.Name)
+                    .Select(u => $"{u.ObjectId}~{u.Model}~{Clean(u.Name)}")));
+            }
+            else
+                gb.Append("0|0|");
+            NewClient.Send(p, gb.ToString());
+        }
         // the dyes: every swatch there is (colour~name~tier~charges: -1 for good, 0 none or used up, n charges; "" never had)
         var dyes = new StringBuilder("#STYLE|dyes|");
         List<DbStyleUnlock> mine;
@@ -851,7 +1005,7 @@ public static class CharacterStyle
 }
 
 [CmdAttribute("&style", ePrivLevel.Player, "Your looks: what your gear shows, and the helm, cloak, hood and sheathed weapons",
-    "/style [look <slot> <id|0> | dye <slot> <colour|0> | toggle helm|cloak|hood | toggle sheath <slot>]")]
+    "/style [look <slot> <id|0> | glow <slot> <id|0> | dye <slot> <colour|0> | toggle helm|cloak|hood | toggle sheath <slot>]")]
 public class StyleCommandHandler : AbstractCommandHandler, ICommandHandler
 {
     public void OnCommand(GameClient client, string[] args)
@@ -865,6 +1019,10 @@ public class StyleCommandHandler : AbstractCommandHandler, ICommandHandler
             case "look" when args.Length > 3 && int.TryParse(args[2], out int slot):
                 if (CharacterStyle.ApplyLook(p, slot, args[3]) is string why)
                     p.Out.SendMessage(why, eChatType.CT_System, eChatLoc.CL_SystemWindow);
+                return;
+            case "glow" when args.Length > 3 && int.TryParse(args[2], out int gslot):
+                if (CharacterStyle.ApplyGlow(p, gslot, args[3]) is string gwhy)
+                    p.Out.SendMessage(gwhy, eChatType.CT_System, eChatLoc.CL_SystemWindow);
                 return;
             case "dye" when args.Length > 3 && int.TryParse(args[2], out int dslot) && int.TryParse(args[3], out int color):
                 if (CharacterStyle.ApplyDye(p, p.Inventory.GetItem((eInventorySlot) dslot), color) is string dwhy)

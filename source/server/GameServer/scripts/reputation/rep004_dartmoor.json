@@ -2,7 +2,7 @@
  "zone": 4,
  "name": "Dartmoor",
  "levels": [
-  50,
+  34,
   60
  ],
  "realm": 1,
@@ -177,7 +177,10 @@
   "dm_outlookers": "dragon_watch",
   "dm_knockers": "quarry_oath",
   "dm_gorm": "dragon_watch",
-  "dm_throne": "dragon_watch"
+  "dm_throne": "dragon_watch",
+  "dm_wild_ponies": "quarry_oath",
+  "dm_broken_carts": "quarry_oath",
+  "dm_herd_giant": "quarry_oath"
  },
  "events": {
   "dm_cp1_assault": "dragon_watch",

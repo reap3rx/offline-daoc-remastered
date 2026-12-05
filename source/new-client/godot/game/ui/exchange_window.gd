@@ -540,18 +540,18 @@ func _drop_data(_pos: Vector2, data: Variant) -> void:
 
 ## The chat box granite (chatext) as a nine-patch of `s` layout units (UiArt.confirm's box).
 static func _granite(s: Vector2) -> Control:
-	var holder := Control.new()
-	holder.scale = Vector2(0.25, 0.25)
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var np := NinePatchRect.new()
-	np.texture = UiArt.tex("chatext")
-	np.region_rect = Rect2(0, 64 * UiArt.K, 512 * UiArt.K, 64 * UiArt.K)
-	for side in [[SIDE_LEFT, 3], [SIDE_TOP, 12], [SIDE_RIGHT, 12], [SIDE_BOTTOM, 3]]:
-		np.set_patch_margin(side[0], int(side[1] * UiArt.K))
-	np.size = s * 4.0
-	np.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(np)
-	return holder
+	# (owner 2026-12-04: none of the old art - the chatext granite is a tan wash with an ink rim on the parchment)
+	var p := Panel.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.62, 0.48, 0.30, 0.22)
+	sb.border_color = Color(0.30, 0.15, 0.08, 0.45)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(2)
+	sb.set_meta("_washed", true)
+	p.add_theme_stylebox_override("panel", sb)
+	p.size = s
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return p
 
 
 ## A dark inset field inside the granite (the vault's coin strip look).

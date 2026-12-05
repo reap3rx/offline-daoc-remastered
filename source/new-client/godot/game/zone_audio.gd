@@ -99,6 +99,8 @@ func setup(zone_dir: String, sky_system: SkySystem, follow: Node3D, start := tru
 		sky.lightning.connect(_on_lightning)
 	if sky and not sky.far_lightning.is_connected(_on_far_lightning):
 		sky.far_lightning.connect(_on_far_lightning)
+	if sky and not sky.strike.is_connected(_on_strike):
+		sky.strike.connect(_on_strike)
 	if start:
 		begin()
 	else:
@@ -212,6 +214,7 @@ func _process_timed(delta: float) -> void:
 	_time += delta
 	if sky.remastered:
 		_storm_sounds(delta)
+	_weather_beds(delta)
 	var p := listener.global_position / M          # zone units: x east, z south
 	var minute := fposmod(sky.hour() * 60.0, 1440.0)
 	var raining := (sky.rain_amount() > 0.05) if not sky.wx.is_empty() else sky.storm > RAIN_LEVEL
@@ -449,8 +452,8 @@ func _on_lightning(strength: float) -> void:
 	var delay := lerpf(3.5, 0.25, near)
 	get_tree().create_timer(delay).timeout.connect(func():
 		if is_instance_valid(self) and is_processing():
-			_weather_shot(THUNDER[_rng.randi() % THUNDER.size()], lerpf(0.14, 0.5, near) * clampf(strength, 0.3, 1.0),
-					_rng.randf_range(0.9, 1.1)))
+			_weather_shot(THUNDER[_rng.randi() % THUNDER.size()], lerpf(0.22, 0.7, near) * clampf(strength, 0.3, 1.0) * _loud(),
+					_rng.randf_range(0.85, 1.05)))
 
 
 ## A far bolt over the horizon (SkySystem.far_lightning: a thunderstorm coming in from the west): its thunder long
@@ -477,27 +480,97 @@ func _storm_sounds(delta: float) -> void:
 		if _rumble_at <= 0.0:
 			_rumble_at = _rng.randf_range(18.0, 45.0)
 			_weather_shot(THUNDER[_rng.randi() % THUNDER.size()], 0.08 * thunder, _rng.randf_range(0.75, 0.9))
-	# gusts: more and louder with the storm
+	# gusts: more and louder the harder it blows (a blustery clear day too - the wind, not the storm)
 	var wind := SkySystem._t("storm_wind", 1.5)
-	if storm > 0.3 and wind > 0.0:
+	var blow := clampf((sky.wind_now - 1.3) / 3.0, 0.0, 1.0)
+	if (storm > 0.3 or blow > 0.05) and wind > 0.0:
+		var k := maxf(storm, blow)
 		_gust_at -= delta
 		if _gust_at <= 0.0:
-			_gust_at = lerpf(14.0, 4.0, storm) * _rng.randf_range(0.7, 1.3)
-			_weather_shot("files/wind%02d.wav" % _rng.randi_range(1, 27), lerpf(0.03, 0.12, storm) * minf(wind / 1.5, 1.5),
-					_rng.randf_range(0.9, 1.1))
+			_gust_at = lerpf(14.0, 2.5, k) * _rng.randf_range(0.7, 1.3)
+			_weather_shot("files/wind%02d.wav" % _rng.randi_range(1, 27), lerpf(0.04, 0.3, k) * minf(wind / 1.5, 1.5),
+					_rng.randf_range(0.85, 1.1))
 
 
-func _weather_shot(file: String, volume: float, pitch: float) -> void:
+## A bolt to the ground (SkySystem.strike): its thunder as far behind the flash as sound takes to come that far (a
+## third of a kilometre a second) - close, a splitting crack and then the roll; far, a long low rumble. Owner
+## 2026-12-03: "loud, oppressive thunder".
+func _on_strike(distance_m: float, strength: float) -> void:
+	if not is_processing():
+		return
+	var delay := distance_m / 343.0
+	var close := clampf(1.0 - (distance_m - 70.0) / 900.0, 0.0, 1.0)
+	get_tree().create_timer(maxf(delay, 0.05)).timeout.connect(func():
+		if not (is_instance_valid(self) and is_processing()):
+			return
+		if close > 0.15:
+			_weather_shot("weather/thunder_crack%d.wav" % _rng.randi_range(1, 3), lerpf(0.35, 1.0, close) * _loud(),
+					_rng.randf_range(0.92, 1.05), true)
+		_weather_shot(THUNDER[_rng.randi() % THUNDER.size()], lerpf(0.3, 0.85, close) * clampf(strength, 0.5, 1.2) * _loud(),
+				lerpf(0.78, 0.95, close), true))
+
+
+func _loud() -> float:
+	return SkySystem._t("thunder", 1.0)
+
+
+# ---------------------------------------------------------------- the weather's own beds (owner 2026-12-03)
+## "Stronger and louder sounding rain and wind effects": beds of rain and wind under the zone's own sounds, as hard as
+## it rains and blows - a light rain's patter, a downpour's roar, the wind's low rush, a gale's or a blizzard's howl -
+## eased in and out, the wind's swelling with its gusts. Made for the remaster (content/sounds/weather, synthesized);
+## the zone's own rain sounds play on as they did.
+const BEDS := {"rain_light": "weather/rain_light.wav", "rain_heavy": "weather/rain_heavy.wav",
+		"wind_low": "weather/wind_low.wav", "wind_howl": "weather/wind_howl.wav"}
+var _beds := {}                            # name -> AudioStreamPlayer
+var _bed_vol := {}                         # name -> its volume now (linear)
+
+
+func _weather_beds(delta: float) -> void:
+	var want := {"rain_light": 0.0, "rain_heavy": 0.0, "wind_low": 0.0, "wind_howl": 0.0}
+	if sky.remastered and not sky.dungeon:
+		var rain := sky.rain_amount()                     # (the drops' share: squared already - a drizzle low)
+		var heavy := smoothstep(0.3, 0.95, rain)
+		want.rain_light = (smoothstep(0.0, 0.08, rain) * 0.55 * (1.0 - 0.55 * heavy)) if rain > 0.003 else 0.0
+		want.rain_heavy = heavy * 0.95
+		var w := sky.wind_now
+		var snow := sky.snow_amount()
+		want.wind_low = smoothstep(1.1, 3.2, w) * 0.7
+		want.wind_howl = smoothstep(2.3, 4.6, w) * 0.75 + smoothstep(0.6, 1.0, snow) * smoothstep(1.8, 3.0, w) * 0.25
+	var gain := SkySystem._t("weather_audio", 1.0)
+	for n in want:
+		var v := float(_bed_vol.get(n, 0.0))
+		v = move_toward(v, float(want[n]) * gain, delta / 2.5)
+		_bed_vol[n] = v
+		var p: AudioStreamPlayer = _beds.get(n)
+		if v <= 0.002:
+			if p and p.playing:
+				p.stop()
+			continue
+		if p == null:
+			var st := _stream(String(BEDS[n]), true)
+			if st == null:
+				continue                                   # (being read: next frame)
+			p = AudioStreamPlayer.new()
+			p.stream = st
+			p.bus = "Ambient"
+			add_child(p)
+			_beds[n] = p
+		if not p.playing:
+			p.play(_rng.randf_range(0.0, 6.0))
+		p.volume_db = linear_to_db(maxf(v, 0.0001))
+
+
+func _weather_shot(file: String, volume: float, pitch: float, centred := false) -> void:
 	var st := _stream(file, false)
 	if st == null:
 		if _reading.has(file):                     # being read: the gust or the thunder a moment late, not lost
-			get_tree().create_timer(0.1).timeout.connect(_weather_shot.bind(file, volume, pitch))
+			get_tree().create_timer(0.1).timeout.connect(_weather_shot.bind(file, volume, pitch, centred))
 		return
 	var player := AudioStreamPlayer.new()
 	player.stream = st
 	player.pitch_scale = pitch
 	player.volume_db = linear_to_db(maxf(volume, 0.0001))
-	player.bus = "Ambient_pan%d" % _rng.randi_range(1, PAN_STEPS - 2)
+	player.bus = "Ambient" if centred else "Ambient_pan%d" % _rng.randi_range(1, PAN_STEPS - 2)
 	add_child(player)
 	player.finished.connect(player.queue_free)
 	player.play()

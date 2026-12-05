@@ -6,156 +6,167 @@
       "zone": 201,
       "realm": 3,
       "name": "Warden-Captain Fionnbarr",
-      "model": 337,
+      "model": 535,
       "level": 30,
       "pos": [
         575,
         1086
       ],
       "guild": "Mine-Wardens of Howth",
-      "idle": "Howth and Ardagh pay us in silver to keep the mines safe. Lately we're earning it."
+      "idle": "Howth and Ardagh pay us in silver to keep the mines safe. Lately we're earning it.",
+      "equipment": "Guardian"
     },
     {
       "id": "breasal",
       "zone": 201,
       "realm": 3,
       "name": "Breasal the Stonemason",
-      "model": 337,
+      "model": 287,
       "level": 10,
       "pos": [
         570,
         1074
       ],
-      "idle": "My grandfather raised that circle with his own two hands. Now it's walked off."
+      "idle": "My grandfather raised that circle with his own two hands. Now it's walked off.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "grainne",
       "zone": 201,
       "realm": 3,
       "name": "Saoirse",
-      "model": 365,
+      "model": 542,
       "level": 14,
       "pos": [
         552,
         1093
       ],
-      "idle": "Cathal went up the mountain to look for silver. The sheevra found him first."
+      "idle": "Cathal went up the mountain to look for silver. The sheevra found him first.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "odhran",
       "zone": 201,
       "realm": 3,
       "name": "Ranger Odhran",
-      "model": 337,
+      "model": 334,
       "level": 20,
       "pos": [
         580,
         1066
       ],
-      "idle": "The sheevra mine the east slopes. They take what they need. Lately that includes people."
+      "idle": "The sheevra mine the east slopes. They take what they need. Lately that includes people.",
+      "equipment": "RangerTrainer"
     },
     {
       "id": "sm_maeve",
       "zone": 201,
       "realm": 3,
       "name": "Mine-Steward Maeve",
-      "model": 365,
+      "model": 298,
       "level": 22,
       "pos": [
         815,
         120
       ],
       "guild": "Mine-Wardens of Howth",
-      "idle": "Forty picks, thirty shovels, a dozen lamps. Every one of them stolen this month. Every one."
+      "idle": "Forty picks, thirty shovels, a dozen lamps. Every one of them stolen this month. Every one.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "sm_ailbe",
       "zone": 201,
       "realm": 3,
       "name": "Sentinel Ailbe",
-      "model": 337,
+      "model": 321,
       "level": 16,
       "pos": [
         520,
         615
       ],
       "guild": "Mine-Wardens of Howth",
-      "idle": "The road-gang watches us from the trees. We watch them back. It's a very boring war."
+      "idle": "The road-gang watches us from the trees. We watch them back. It's a very boring war.",
+      "equipment": "Guardian"
     },
     {
       "id": "sm_cliodhna",
       "zone": 201,
       "realm": 3,
       "name": "Muirne of the Rowan",
-      "model": 365,
+      "model": 348,
       "level": 30,
       "pos": [
         500,
         1448
       ],
       "guild": "Order of the Rowan",
-      "idle": "Druids who sell the land's own silver to the Azure Order. I taught some of them. I'll unteach them."
+      "idle": "Druids who sell the land's own silver to the Azure Order. I taught some of them. I'll unteach them.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "sm_ethna",
       "zone": 201,
       "realm": 3,
       "name": "Sister Ethna",
-      "model": 365,
+      "model": 366,
       "level": 26,
       "pos": [
         1200,
         1170
       ],
       "guild": "the Miners' Cairn",
-      "idle": "Forty-one names on the cairn. I say every one of them every night. Some nights they answer."
+      "idle": "Forty-one names on the cairn. I say every one of them every night. Some nights they answer.",
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "sm_tadhg",
       "zone": 201,
       "realm": 3,
       "name": "Miner Donncha",
-      "model": 337,
+      "model": 293,
       "level": 12,
       "pos": [
         620,
         440
       ],
-      "idle": "Forty tins. FORTY. That badger eats better than I do."
+      "idle": "Forty tins. FORTY. That badger eats better than I do.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "sm_senan",
       "zone": 201,
       "realm": 3,
       "name": "Foreman Senan",
-      "model": 337,
+      "model": 364,
       "level": 18,
       "pos": [
         1170,
         930
       ],
       "guild": "Mine-Wardens of Howth",
-      "idle": "Keep your head down on this road. They don't miss much, those archers."
+      "idle": "Keep your head down on this road. They don't miss much, those archers.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "sm_fiacc",
       "zone": 201,
       "realm": 3,
       "name": "Trapper Fiacc",
-      "model": 337,
+      "model": 305,
       "level": 20,
       "pos": [
         1150,
         640
       ],
-      "idle": "Big as a pony, that badger. I've set traps for him. He eats the traps."
+      "idle": "Big as a pony, that badger. I've set traps for him. He eats the traps.",
+      "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
     },
     {
       "id": "cathal",
       "zone": 201,
       "realm": 3,
       "name": "Cathal",
-      "model": 337,
+      "model": 360,
       "level": 12,
       "pos": [
         1450,
@@ -163,7 +174,8 @@
       ],
       "during": [
         "sheevra_mine/s6"
-      ]
+      ],
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     }
   ],
   "quests": [
@@ -222,7 +234,8 @@
           "goal": "Kill 4 rat boys in the stores, about 80 m south-east of Howth",
           "target": "rat boy",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The rat boys squeal and scatter into the fields. The sacks they were into lie split open."
         },
         {
           "type": "search",
@@ -290,7 +303,8 @@
           "goal": "Kill 4 villainous youths at the road-gang's camp, about 100 m west of Sentinel Ailbe",
           "target": "villainous youth",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The youths break and run. On his stump, the lookout is flashing his mirror for help that isn't coming."
         },
         {
           "type": "kill",
@@ -354,7 +368,8 @@
           "goal": "Defeat Stinky, the badger, at his sett about 140 m north-west of Miner Donncha",
           "target": "Stinky",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Stinky waddles off into the bracken, furious and full. His sett is a heap of dug earth - and tins."
         },
         {
           "type": "search",
@@ -423,7 +438,8 @@
           "goal": "Break 4 small walking rocks in the Stone Fields, about 330 m north-west of Howth",
           "target": "small walking rock",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The small stones stop rolling and lie still. One of them, by your foot, is warm."
         },
         {
           "type": "search",
@@ -531,7 +547,7 @@
       "title": "The Walking Stones",
       "level": 8,
       "giver": "breasal",
-      "offer": "My grandfather's stone circle, up on the northern slopes - every stone of it got up and walked off last week. Seven standing stones, gone. Left their sockets like pulled teeth.\n\nThe little walking rocks have been seen west of here. Stones don't walk on their own. Someone woke them. Will you [find the stones]?",
+      "offer": "My grandfather's stone circle, up on the northern slopes - every stone but one got up and walked off last week. Six standing stones, gone. Left their sockets like pulled teeth.\n\nThe little walking rocks have been seen west of here. Stones don't walk on their own. Someone woke them. Will you [find the stones]?",
       "accept": "find the stones",
       "topics": {},
       "summary": "Breasal's grandfather's stone circle got up and walked away. Someone woke the stones.",
@@ -544,8 +560,8 @@
             360
           ],
           "radius": 20,
-          "goal": "Go to the empty stone circle in the north, about 300 m south-west of Ardagh",
-          "text": "Seven sockets in the turf, deep and fresh. Tracks - round, heavy, rolling tracks - going south-west.",
+          "goal": "Go to the emptied stone circle in the north, about 300 m south-west of Ardagh",
+          "text": "Six sockets in the turf round one old stone, deep and fresh. Tracks - round, heavy, rolling tracks - going south-west.",
           "id": "s1"
         },
         {
@@ -599,7 +615,8 @@
             "level": 8
           },
           "count": 5,
-          "id": "s4"
+          "id": "s4",
+          "text": "The spraggonolls scatter, shrieking for their chief. On a boulder to the north-west, something in a crown of pebbles is hopping mad."
         },
         {
           "type": "encounter",
@@ -757,7 +774,8 @@
                 "template": 60163820,
                 "name": "Muirne of the Rowan",
                 "level": 12,
-                "model": 365
+                "model": 348,
+                "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
               },
               "waves": {
                 "every_s": 25,
@@ -874,7 +892,8 @@
           "goal": "Kill 4 spraggonites at their tool cache, about 550 m west of Ardagh",
           "target": "spraggonite",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The spraggonites scatter. Behind them lies the cache: picks, shovels and lamps heaped anyhow."
         },
         {
           "type": "search",
@@ -1053,7 +1072,8 @@
           "goal": "Kill 4 spraggonilts at the den mouth, about 720 m north-west of Howth",
           "target": "spraggonilt",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The spraggonilts fall back into the den mouth. Just inside, something big is getting up."
         },
         {
           "type": "kill",
@@ -1142,17 +1162,18 @@
           "type": "kill",
           "zone": 201,
           "at": [
-            1250,
-            880
+            1260,
+            890
           ],
           "radius": 40,
-          "goal": "Kill 5 sheevra archers on the spoil heaps, about 90 m north-east of Foreman Senan",
+          "goal": "Kill 5 sheevra archers on the spoil heaps, about 100 m east of Foreman Senan",
           "target": "sheevra archer",
           "count": 5,
           "give": {
             "name": "a silver-tipped arrow"
           },
-          "id": "s1"
+          "id": "s1",
+          "text": "The archers tumble off the spoil heaps. One of their arrows, stuck in the road, shines pale."
         },
         {
           "type": "talk",
@@ -1217,7 +1238,8 @@
             "level": 14
           },
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The last archer falls off the ridge. Where they stood, something lies broken in the dirt."
         },
         {
           "type": "search",
@@ -1273,7 +1295,8 @@
                 "template": 60165947,
                 "name": "Cathal",
                 "level": 12,
-                "model": 337
+                "model": 360,
+                "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
               },
               "waves": {
                 "every_s": 20,
@@ -1582,7 +1605,8 @@
           "goal": "Kill 4 sheevra swordsmen at the lake camp, about 525 m east of Howth",
           "target": "sheevra swordsman",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The swordsmen break. Across the lake camp, horns blow: Dergal is coming."
         },
         {
           "type": "encounter",
@@ -1706,7 +1730,8 @@
           "goal": "Kill 5 gray spectres among the miners' tents at the Fallen Camp",
           "target": "gray spectre",
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The spectres fade, sighing. One tent stands apart, its flap tied shut - the foreman's."
         },
         {
           "type": "search",
@@ -1778,7 +1803,8 @@
           "give": {
             "name": "a pouch of miners' bones"
           },
-          "id": "s1"
+          "id": "s1",
+          "text": "The bones fall apart and lie still. You gather what you can into a pouch for burying."
         },
         {
           "type": "search",
@@ -1831,7 +1857,7 @@
       "title": "Up the Shaft",
       "level": 27,
       "giver": "sm_ethna",
-      "offer": "The deamhan pour out of the collapsed shaft every night, stone and storm. The Rowan say they guard what's below - whatever the sheevra woke.\n\nWill you [hold the shaft] long enough for me to see down it?",
+      "offer": "The deamhan pour out of the collapsed shaft every night, stone and storm. The Rowan say they guard what's below - whatever the sheevra woke.\n\nWill you [hold the shaft] long enough for me to see down it? Bring a friend - the mephits burn.",
       "accept": "hold the shaft",
       "topics": {},
       "summary": "Deamhan pour out of the collapsed shaft. Sister Ethna wants to see what they guard.",
@@ -1847,7 +1873,8 @@
           "goal": "Kill 4 deamhan creig at the collapsed shaft, about 135 m south-east of the Miners' Cairn",
           "target": "deamhan creig",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The deamhan creig crumble back into rubble. Down the shaft, something hisses and flickers."
         },
         {
           "type": "kill",
@@ -1860,7 +1887,8 @@
           "goal": "Kill 2 mountain mephits at the collapsed shaft",
           "target": "mountain mephit",
           "count": 2,
-          "id": "s2"
+          "id": "s2",
+          "text": "The mephits burst in a gust of cinders, and the shaft falls quiet. Long enough."
         },
         {
           "type": "talk",
@@ -1889,7 +1917,8 @@
         }
       },
       "requires": "sm_bones_of_the_camp",
-      "recap": "You held the collapsed shaft against the deamhan long enough for Sister Ethna to look down it. Coiled round the moon-silver at the bottom was something big, and growing."
+      "recap": "You held the collapsed shaft against the deamhan long enough for Sister Ethna to look down it. Coiled round the moon-silver at the bottom was something big, and growing.",
+      "group": true
     },
     {
       "id": "sm_thing_in_the_vein",
@@ -1910,7 +1939,7 @@
           ],
           "radius": 30,
           "goal": "Go down to the sealed vein, about 220 m south-east of the Miners' Cairn",
-          "text": "A cavern of pale light. Moon-silver everywhere, veins of it singing in the walls - and coiled round the brightest seam, something vast and stony that opens its eyes.",
+          "text": "A cleft in the mountain, full of pale light. Moon-silver everywhere, veins of it singing in the walls - and coiled round the brightest seam, something vast and stony that opens its eyes.",
           "id": "s1"
         },
         {
@@ -2014,7 +2043,8 @@
           "give": {
             "name": "a rogue druid's satchel"
           },
-          "id": "s1"
+          "id": "s1",
+          "text": "The rogue druids fall among their stones. One of them clutches a satchel heavy with something that glitters."
         },
         {
           "type": "talk",
@@ -2049,7 +2079,7 @@
       "title": "Nictol the Unkempt",
       "level": 24,
       "giver": "sm_cliodhna",
-      "offer": "Nictol taught me the rowan rites. Now he lives in a hut of bones in the south-west and talks to the moon.\n\nHe won't talk to me. He might talk to you - or he might fight. Either way, [find what Nictol knows].",
+      "offer": "Nictol taught me the rowan rites. Now he lives in a lean-to of hides and bones in the south-west and talks to the moon.\n\nHe won't talk to me. He might talk to you - or he might fight. Either way, [find what Nictol knows].",
       "accept": "find what Nictol knows",
       "topics": {},
       "summary": "Nictol the Unkempt, once the best of the Rowan, lives alone in the south-west and has gone strange.",
@@ -2062,10 +2092,10 @@
             1597
           ],
           "radius": 40,
-          "goal": "Defeat Nictol the Unkempt at his hut, about 400 m west of Muirne",
+          "goal": "Defeat Nictol the Unkempt at his lean-to, about 400 m west of Muirne",
           "target": "Nictol the Unkempt",
           "count": 1,
-          "text": "Nictol falls back against his hut, laughing and weeping. 'Moon-silver, moon-silver, burns blue, burns BLUE!'",
+          "text": "Nictol falls back against his lean-to, laughing and weeping. 'Moon-silver, moon-silver, burns blue, burns BLUE!'",
           "id": "s1"
         },
         {
@@ -2075,7 +2105,7 @@
             125,
             1590
           ],
-          "goal": "Search Nictol's hut (click the glinting spot)",
+          "goal": "Search Nictol's lean-to (click the glinting spot)",
           "clue": {
             "name": "Nictol's letters",
             "model": 1347
@@ -2112,7 +2142,7 @@
         }
       },
       "requires": "sm_druid_stones",
-      "recap": "You faced Nictol the Unkempt, once the best of the Rowan, at his hut of bones. His letters from 'the Broker' showed the moon-silver going to the Voice of the Azure, because silver fire opens the gate in Connacht faster than wood."
+      "recap": "You faced Nictol the Unkempt, once the best of the Rowan, at his lean-to of hides and bones. His letters from 'the Broker' showed the moon-silver going to the Voice of the Azure, because silver fire opens the gate in Connacht faster than wood."
     },
     {
       "id": "sm_moon_silver_broker",

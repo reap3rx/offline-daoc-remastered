@@ -849,6 +849,11 @@ namespace DOL.GS
                     // A stealthed gamebot the player can no longer detect disappears from the client (else it lingers).
                     if (cachedNpc is GameBot { IsStealthed: true } && cachedNpc.ObjectState is GameObject.eObjectState.Active)
                         player.Out.SendObjectRemove(cachedNpc);
+                    // A story person this player's story has taken away (StoryNpcDef.HiddenIf - Fergal after the sea
+                    // ending), still standing in range: off their screen too.
+                    else if (cachedNpc is StoryQuests.StoryNpc && cachedNpc.ObjectState is GameObject.eObjectState.Active &&
+                             cachedNpc.IsWithinRadius(player, WorldMgr.VISIBILITY_DISTANCE))
+                        player.Out.SendObjectRemove(cachedNpc);
                 }
             }
 

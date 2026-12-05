@@ -2044,7 +2044,8 @@ func _ui_window_open() -> bool:
 	if not get_tree().get_nodes_in_group("ui_modal").is_empty():
 		return true                                        # (a question to answer: UiArt.confirm)
 	for id in ["bags", "hero", "journal", "options", "events_window", "guild_window", "warmap", "potions", "poisons",
-			"ac_styles", "exchange", "emblem_window"]:           # (not the quiver: it stays up while you play)
+			"ac_styles", "exchange", "emblem_window", "companion_sell"]:   # (not the quiver: it stays up while you play)
+		# (companion_sell, owner 2026-12-04: the companion's selling window came up with the camera still locked)
 		var w = ui.get(id)
 		if w != null and is_instance_valid(w) and (w as CanvasItem).visible:
 			return true
@@ -2366,12 +2367,13 @@ func _draw_lock(p: Player, now: int) -> void:
 ## A spell / ability is about to go to the server (Server.use_entry): what the reticle points at becomes the target
 ## at once (no dwell), and the character turns to the target - locked on or not (owner 2026-11-01: casters had to
 ## turn by hand). Not while the cursor is out (a click on a window) - then the target stays as it is.
-func before_use() -> void:
+func before_use(face := true) -> void:
 	var p := _player()
 	if p == null:
 		return
 	if not on:
-		p.face_lock()
+		if face:
+			p.face_lock()
 		return
 	var npcs: NpcManager = viewer.npcs if viewer else null
 	if not _locked() and not p.action_cursor and is_instance_valid(_aim) and _aim.state.alive and npcs and npcs.target != _aim:
@@ -2379,7 +2381,8 @@ func before_use() -> void:
 	var t: Node3D = npcs.target if npcs and is_instance_valid(npcs.target) else null
 	if t != null and t.global_position.distance_to(p.global_position) > LOCK_MAX_M:
 		t = null
-	p.face_lock(t)
+	if face:                                             # (only a spell cast at an enemy turns you: Server.use_entry)
+		p.face_lock(t)
 
 
 func _select_quiet(n: Npc) -> void:

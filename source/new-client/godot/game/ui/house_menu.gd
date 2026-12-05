@@ -21,20 +21,6 @@ static func open(parent: Control, title: String, entries: Array) -> Control:
 	var at := parent.get_viewport().get_mouse_position()
 	box.position = Vector2(clampf(at.x + 12.0, 4.0, area.x - w - 4.0), clampf(at.y - h * 0.5, 4.0, area.y - h - 4.0)).floor()
 	shade.add_child(box)
-	var holder := Control.new()
-	holder.scale = Vector2(0.25, 0.25)
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var np := NinePatchRect.new()
-	np.texture = UiArt.tex("chatext")
-	np.region_rect = Rect2(0, 64 * UiArt.K, 512 * UiArt.K, 64 * UiArt.K)
-	var m := [3, 12, 12, 3]
-	var sides := [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]
-	for i in 4:
-		np.set_patch_margin(sides[i], int(m[i] * UiArt.K))
-	np.size = box.size * 4.0
-	np.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(np)
-	box.add_child(holder)
 	var t := UiArt.label(title.to_upper(), 10, UiArt.GOLD_HI)
 	t.position = Vector2(0, 12)
 	t.size = Vector2(w, 14)
@@ -51,6 +37,7 @@ static func open(parent: Control, title: String, entries: Array) -> Control:
 				cb.call())
 		box.add_child(b)
 		y += 20.0
+	load("res://game/ui/parchment_skin.gd").dress_panel(box, "tooltips")   # (on parchment, not chatext.bmp: owner 2026-12-04)
 	shade.gui_input.connect(func(ev):
 		if ev is InputEventMouseButton and ev.pressed and not Rect2(box.position, box.size).has_point(ev.position):
 			close())

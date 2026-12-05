@@ -471,6 +471,12 @@ namespace DOL.GS
         ValhallaCharge,
         GraspingBones,
         MarchOfTheDead,
-        MycelialRing
+        MycelialRing,
+        // The Draught of Swiftness (ValorPotions.cs): a hastener's speed out of a bottle
+        SwiftnessDraught,
+        // A custom brew (Commissions.cs): several of the potions' buffs from one draught
+        CommissionBrew,
+        // A blended poison (Commissions.cs): up to two debuffs from one coat
+        CommissionVenom
     }
 }

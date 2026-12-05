@@ -27,6 +27,8 @@ namespace DOL.GS.PacketHandler.Client.v168
             int flagSpeedData = packet.ReadShort();
             int slot = packet.ReadByte();
             int type = packet.ReadByte();
+            if (slot == 0xFE && packet.Length - packet.Position >= 2)       // a bought backpack place (Backpack.cs): its number follows
+                slot = packet.ReadShort();
 
             // Commenting out. 'flagSpeedData' doesn't vary with movement speed, and this stops the player for a fraction of a second.
             //if ((m_flagSpeedData & 0x200) != 0)

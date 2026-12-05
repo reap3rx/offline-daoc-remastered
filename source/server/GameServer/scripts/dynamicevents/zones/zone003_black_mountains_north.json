@@ -228,8 +228,8 @@
        ],
        [
         460,
-        742,
-        135.0
+        734,
+        141.1
        ]
       ],
       "mobs": [
@@ -344,7 +344,8 @@
         "level": [
          11,
          12
-        ]
+        ],
+        "model": 902
        },
        {
         "template": 12121,
@@ -362,7 +363,19 @@
          12
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12095,
+        "level": [
+         11,
+         12
+        ],
+        "name": "ghost pit-boy"
+       },
+       "say": "Ghost pit-boys come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Prospector Gilbey. \"They came from over there - let's finish this.\"",
      "fail": "Prospector Gilbey falls. The attackers are left to do as they please - for now.",
@@ -395,7 +408,8 @@
        "level": [
         11,
         12
-       ]
+       ],
+       "model": 902
       },
       {
        "template": 12121,
@@ -446,7 +460,8 @@
        655,
        165.3
       ],
-      "health_mult": 2.5
+      "health_mult": 2.5,
+      "model": 902
      },
      "adds": {
       "every_s": 60,
@@ -458,7 +473,8 @@
         "level": [
          11,
          12
-        ]
+        ],
+        "model": 902
        }
       ]
      },
@@ -485,9 +501,9 @@
      "objective": "Drive the ghost miners off the road to Swanton Keep",
      "announce": "With Ghosts of the Old Mine lost, the ghost miners have spread down onto the road to Swanton Keep and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      678,
-      388,
-      189.8
+      570,
+      440,
+      245.1
      ],
      "radius": 70,
      "count": 10,
@@ -499,7 +515,8 @@
        "level": [
         11,
         12
-       ]
+       ],
+       "model": 902
       },
       {
        "template": 12121,
@@ -527,7 +544,8 @@
        388,
        189.8
       ],
-      "health_mult": 2
+      "health_mult": 2,
+      "model": 902
      },
      "success": "The ghost miners are gone from the road to Swanton Keep. It will need setting right.",
      "fail": "",
@@ -546,9 +564,9 @@
      "objective": "Protect Roadwarden Edith, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Edith has come out to set the road to Swanton Keep right. The ghost miners are coming back for it!",
      "center": [
-      678,
-      388,
-      189.8
+      570,
+      440,
+      245.1
      ],
      "radius": 70,
      "duration_s": 120,
@@ -570,19 +588,19 @@
       "count": 2,
       "from": [
        [
-        701,
-        446,
-        166.2
+        592,
+        479,
+        233.0
        ],
        [
-        644,
-        404,
-        172.6
+        525,
+        440,
+        239.7
        ],
        [
-        658,
-        380,
-        185.8
+        570,
+        395,
+        230.9
        ]
       ],
       "mobs": [
@@ -592,7 +610,8 @@
         "level": [
          11,
          12
-        ]
+        ],
+        "model": 902
        },
        {
         "template": 12121,
@@ -791,7 +810,8 @@
        "level": [
         15,
         15
-       ]
+       ],
+       "model": 474
       }
      ],
      "success": "You have cleared the smugglers' cache. Maud the Smuggler Queen comes out to fight.",
@@ -826,7 +846,8 @@
        818,
        226.2
       ],
-      "health_mult": 2.5
+      "health_mult": 2.5,
+      "model": 35
      },
      "adds": {
       "every_s": 60,
@@ -887,7 +908,8 @@
        "level": [
         15,
         15
-       ]
+       ],
+       "model": 474
       }
      ],
      "boss": {
@@ -899,7 +921,8 @@
        998,
        137.6
       ],
-      "health_mult": 2
+      "health_mult": 2,
+      "model": 471
      },
      "success": "The forest smugglers are gone from the road to Swanton Keep. It will need setting right.",
      "fail": "",
@@ -972,7 +995,8 @@
         "level": [
          15,
          15
-        ]
+        ],
+        "model": 474
        }
       ]
      },
@@ -1015,9 +1039,9 @@
      "objective": "Protect Shepherd Hywel, who is gathering his scattered flock",
      "announce": "Greyfang's wargs have scattered Hywel's flock across the hills. He's going after his sheep - keep the pack off him.",
      "center": [
-      464,
-      660,
-      160.7
+      468,
+      667,
+      156.8
      ],
      "radius": 70,
      "duration_s": 180,
@@ -1071,7 +1095,19 @@
          6
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12091,
+        "level": [
+         6,
+         6
+        ],
+        "name": "lion cub"
+       },
+       "say": "Lion cubs come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Shepherd Hywel. \"They came from over there - let's finish this.\"",
      "fail": "Shepherd Hywel falls. The attackers are left to do as they please - for now.",
@@ -1207,9 +1243,9 @@
      "objective": "Keep Bard Cadoc alive while he sings the fires out",
      "announce": "The Crimson have lit the pit-fires on the hills round Dinas Emrys - every fire opens the pit a little more! Bard Cadoc of the Emrys Circle has gone to sing them out.",
      "center": [
-      340,
-      520,
-      225.1
+      330,
+      481,
+      247.0
      ],
      "radius": 70,
      "duration_s": 180,
@@ -1221,9 +1257,9 @@
       "name": "Bard Cadoc",
       "level": 26,
       "pos": [
-       340,
-       520,
-       225.1
+       330,
+       481,
+       247.0
       ],
       "health_mult": 8
      },
@@ -1232,19 +1268,19 @@
       "count": 3,
       "from": [
        [
-        300,
-        480,
-        236.1
-       ],
-       [
-        380,
-        560,
-        226.5
+        285,
+        481,
+        230.8
        ],
        [
         300,
-        560,
-        159.7
+        429,
+        244.5
+       ],
+       [
+        352,
+        442,
+        264.0
        ]
       ],
       "mobs": [
@@ -1276,7 +1312,19 @@
         ],
         "guild": "the Red-Corded Tribes"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12110,
+        "level": [
+         25,
+         27
+        ],
+        "name": "red-corded boy"
+       },
+       "say": "Red-corded boys come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Out. Every one of them. Let the pit stay cold tonight.\"",
      "success": "The fires gutter out - and the priest who lit them comes down the hill, furious.",
@@ -1296,9 +1344,9 @@
      "objective": "Defeat Fire-Priest Ithel",
      "announce": "Fire-Priest Ithel, a red cord round his wrist for every fire: 'The red dragon was Albion's? The red dragon was ours first.' Bring friends.",
      "center": [
-      340,
-      520,
-      225.1
+      330,
+      481,
+      247.0
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1308,12 +1356,13 @@
       "level": 29,
       "size": 60,
       "pos": [
-       340,
-       520,
-       225.1
+       330,
+       481,
+       247.0
       ],
-      "health_mult": 3,
-      "guild": "of the Crimson"
+      "health_mult": 2.6,
+      "guild": "of the Crimson",
+      "model": 48
      },
      "adds": {
       "every_s": 40,
@@ -1646,19 +1695,19 @@
       "count": 4,
       "from": [
        [
-        260,
-        480,
-        221.4
-       ],
-       [
         300,
         380,
         231.6
        ],
        [
-        230,
+        238,
         300,
-        221.6
+        228.4
+       ],
+       [
+        120,
+        420,
+        156.7
        ]
       ],
       "mobs": [
@@ -1689,7 +1738,19 @@
         ],
         "guild": "the Red-Corded Tribes"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12110,
+        "level": [
+         25,
+         27
+        ],
+        "name": "red-corded boy"
+       },
+       "say": "Red-corded boys come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The tribes break and run back into the hills.",
      "fail": "Owain falls at the gate.",
@@ -1762,14 +1823,14 @@
         156.7
        ],
        [
-        220,
+        236,
         300,
-        209.9
+        226.9
        ],
        [
-        240,
-        440,
-        232.3
+        300,
+        380,
+        231.6
        ]
       ],
       "mobs": [
@@ -1801,7 +1862,19 @@
         ],
         "guild": "the Red-Corded Tribes"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12075,
+        "level": [
+         26,
+         28
+        ],
+        "name": "crimson novice"
+       },
+       "say": "Crimson novices come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first rush breaks - and the Crimson's Red Hierarch comes up out of the pit.",
      "fail": "Cadoc falls, and the pit opens.",

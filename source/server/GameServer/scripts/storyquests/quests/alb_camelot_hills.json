@@ -6,28 +6,30 @@
       "zone": 0,
       "realm": 1,
       "name": "Maren Hale",
-      "model": 38,
+      "model": 36,
       "level": 12,
       "pos": [
         300,
         697,
         57.0
       ],
-      "idle": "Have you seen a young man with a lantern and more nerve than sense? No? Then never mind me."
+      "idle": "Have you seen a young man with a lantern and more nerve than sense? No? Then never mind me.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "hob_tanner",
       "zone": 0,
       "realm": 1,
       "name": "Hob Tanner",
-      "model": 9,
+      "model": 32,
       "level": 8,
       "pos": [
         340,
         705,
         59.3
       ],
-      "idle": "I'm just here. Minding my business. Like a sensible man."
+      "idle": "I'm just here. Minding my business. Like a sensible man.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "brother_eadric",
@@ -42,14 +44,15 @@
         598,
         406.0
       ],
-      "idle": "Walk softly. Mithra's faithful have not stopped praying down here - they have only stopped breathing."
+      "idle": "Walk softly. Mithra's faithful have not stopped praying down here - they have only stopped breathing.",
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "ysolde_marchant",
       "zone": 0,
       "realm": 1,
       "name": "Ysolde Marchant",
-      "model": 38,
+      "model": 5,
       "level": 14,
       "guild": "Weaver",
       "pos": [
@@ -57,28 +60,30 @@
         727,
         60.8
       ],
-      "idle": "Mind the loom. Everything else in this house is already unravelling."
+      "idle": "Mind the loom. Everything else in this house is already unravelling.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "gerrit_woodcutter",
       "zone": 0,
       "realm": 1,
       "name": "Gerrit the Woodcutter",
-      "model": 9,
+      "model": 33,
       "level": 11,
       "pos": [
         640,
         300,
         71.4
       ],
-      "idle": "Keep your voice down. They sing at night, up the hill, and I'd sooner they didn't hear us."
+      "idle": "Keep your voice down. They sing at night, up the hill, and I'd sooner they didn't hear us.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "elric_home",
       "zone": 0,
       "realm": 1,
       "name": "Elric Marchant",
-      "model": 9,
+      "model": 254,
       "level": 9,
       "pos": [
         309,
@@ -88,22 +93,24 @@
       "during": [
         "pilgrims/s5",
         "pilgrims/s6"
-      ]
+      ],
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     },
     {
       "id": "tamsin",
       "zone": 0,
       "realm": 1,
       "name": "Tamsin",
-      "model": 257,
+      "model": 258,
       "level": 3,
-      "size": 38,
+      "size": 30,
       "pos": [
         276,
         712,
         57.0
       ],
-      "idle": "Grandad says faeries can't count past three. I can count to a hundred. That's why I'm in charge."
+      "idle": "Grandad says faeries can't count past three. I can count to a hundred. That's why I'm in charge.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "wren_herald",
@@ -129,7 +136,7 @@
       "zone": 0,
       "realm": 1,
       "name": "Warden Hollis",
-      "model": 9,
+      "model": 28,
       "level": 30,
       "pos": [
         318,
@@ -137,42 +144,45 @@
         57.2
       ],
       "guild": "the Wardens of Cotswold",
-      "idle": "Camelot's walls are an hour's walk. You'd think that would keep the trouble off. It doesn't."
+      "idle": "Camelot's walls are an hour's walk. You'd think that would keep the trouble off. It doesn't.",
+      "equipment": "GuardsmanExeter"
     },
     {
       "id": "ch_goodwife_ada",
       "zone": 0,
       "realm": 1,
       "name": "Goodwife Ada",
-      "model": 38,
+      "model": 955,
       "level": 18,
       "pos": [
         292,
         676,
         61.4
       ],
-      "idle": "Three lambs this week. Three. The wolves never came this close when the King was alive."
+      "idle": "Three lambs this week. Three. The wolves never came this close when the King was alive.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "ch_miller_bran",
       "zone": 0,
       "realm": 1,
       "name": "Bran the Miller",
-      "model": 9,
+      "model": 8,
       "level": 22,
       "pos": [
         262,
         760,
         63.5
       ],
-      "idle": "The wheel's stopped. You hear that? Nothing. That's my living, not turning."
+      "idle": "The wheel's stopped. You hear that? Nothing. That's my living, not turning.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "ch_reeve_tobias",
       "zone": 0,
       "realm": 1,
       "name": "Reeve Tobias",
-      "model": 9,
+      "model": 10,
       "level": 26,
       "pos": [
         336,
@@ -180,42 +190,45 @@
         61.2
       ],
       "guild": "the Wardens of Cotswold",
-      "idle": "Half the harvest's in, the other half's walking off into the hills on little green legs."
+      "idle": "Half the harvest's in, the other half's walking off into the hills on little green legs.",
+      "equipment": "Lysagh"
     },
     {
       "id": "ch_forester_odo",
       "zone": 0,
       "realm": 1,
       "name": "Forester Odo",
-      "model": 9,
+      "model": 34,
       "level": 30,
       "pos": [
         560,
         420,
         57.5
       ],
-      "idle": "These were the King's woods. They still are, as far as I'm concerned."
+      "idle": "These were the King's woods. They still are, as far as I'm concerned.",
+      "equipment": "ScoutTrainer"
     },
     {
       "id": "ch_gronyr",
       "zone": 0,
       "realm": 1,
       "name": "Gronyr the Farmer",
-      "model": 9,
+      "model": 471,
       "level": 28,
       "pos": [
         640,
         610,
         56.5
       ],
-      "idle": "My grandfather's grandfather ploughed this field. The ants say otherwise."
+      "idle": "My grandfather's grandfather ploughed this field. The ants say otherwise.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "ch_captain_bonswell",
       "zone": 0,
       "realm": 1,
       "name": "Watch-Captain Elidyr",
-      "model": 9,
+      "model": 487,
       "level": 45,
       "pos": [
         642,
@@ -223,14 +236,15 @@
         72.6
       ],
       "guild": "the Pendragon's Watch",
-      "idle": "Every road to Camelot is my road. I'd like them back."
+      "idle": "Every road to Camelot is my road. I'd like them back.",
+      "equipment": "AlbCamelotGuard"
     },
     {
       "id": "ch_sir_jerem",
       "zone": 0,
       "realm": 1,
       "name": "Sir Bedwyr",
-      "model": 254,
+      "model": 256,
       "level": 41,
       "pos": [
         628,
@@ -238,14 +252,15 @@
         72.4
       ],
       "guild": "Knight of the Round Table",
-      "idle": "I sat three places down from Sir Kay. He never let me forget it. Now there's no one to forget it to."
+      "idle": "I sat three places down from Sir Kay. He never let me forget it. Now there's no one to forget it to.",
+      "equipment": "PaladinTrainer"
     },
     {
       "id": "ch_brother_willem",
       "zone": 0,
       "realm": 1,
       "name": "Brother Idris",
-      "model": 9,
+      "model": 472,
       "level": 24,
       "pos": [
         990,
@@ -253,28 +268,30 @@
         72.2
       ],
       "guild": "the Church of Albion",
-      "idle": "I bless the dead in the barrow fields every Sunday. This year they've started answering."
+      "idle": "I bless the dead in the barrow fields every Sunday. This year they've started answering.",
+      "equipment": "FriarTrainer"
     },
     {
       "id": "ch_sage_nelson",
       "zone": 0,
       "realm": 1,
       "name": "Sage Tegid",
-      "model": 9,
+      "model": 954,
       "level": 35,
       "pos": [
         1004,
         798,
         72.2
       ],
-      "idle": "Old Rome built that tomb for Mithras. Old Rome didn't build it to be used by these people."
+      "idle": "Old Rome built that tomb for Mithras. Old Rome didn't build it to be used by these people.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "ch_lady_aelawen",
       "zone": 0,
       "realm": 1,
       "name": "Lady Enid",
-      "model": 38,
+      "model": 259,
       "level": 44,
       "pos": [
         915,
@@ -282,14 +299,15 @@
         51.8
       ],
       "guild": "the Pendragon's Watch",
-      "idle": "The door to Darkness Falls is held. Mostly. Things get round it."
+      "idle": "The door to Darkness Falls is held. Mostly. Things get round it.",
+      "equipment": "PaladinTrainer"
     },
     {
       "id": "ch_sir_barcroft",
       "zone": 0,
       "realm": 1,
       "name": "Sir Barwick",
-      "model": 28,
+      "model": 473,
       "level": 38,
       "pos": [
         888,
@@ -297,7 +315,8 @@
         53.4
       ],
       "guild": "the Pendragon's Watch",
-      "idle": "Barwick. Not Berwick. I've corrected three demons on it."
+      "idle": "Barwick. Not Berwick. I've corrected three demons on it.",
+      "equipment": "ArmsmanTrainer"
     }
   ],
   "quests": [
@@ -326,9 +345,9 @@
           "type": "search",
           "zone": 0,
           "at": [
-            1335,
-            1003,
-            77.9
+            1300,
+            1035,
+            70.0
           ],
           "goal": "Find Caddoc's camp near the old tomb in the eastern hills",
           "clue": {
@@ -509,7 +528,7 @@
           ],
           "radius": 18,
           "goal": "Follow the old north road out of Cotswold",
-          "text": "At the waystone, the road's mud holds a dozen sets of heavy boots - short strides, all in step - and the drag-marks of a cart. Smoke rises from a woodcutter's hut to the east."
+          "text": "At the waystone, the road's mud holds a dozen sets of heavy boots - short strides, all in step - and the drag-marks of something heavy. Smoke rises from a woodcutter's hut to the east."
         },
         {
           "id": "s2",
@@ -568,7 +587,8 @@
                 "template": 12328,
                 "name": "Elric Marchant",
                 "level": 9,
-                "model": 9
+                "model": 254,
+                "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
               },
               "waves": {
                 "every_s": 22,
@@ -737,7 +757,8 @@
             64.5
           ],
           "radius": 10,
-          "goal": "Speak with whoever rules this ring"
+          "goal": "Speak with whoever rules this ring",
+          "text": "The ring goes still. A slim figure in a cloak of moth-wings steps out of the toadstools and looks you over."
         },
         {
           "id": "s4",
@@ -829,7 +850,8 @@
           "goal": "Thin out the wolf pups on the fields about 150 m east of Goodwife Ada",
           "target": "gray wolf pup",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The pups scatter, yelping. Their tracks lead off north, up onto the downs."
         },
         {
           "type": "search",
@@ -839,7 +861,7 @@
             400,
             70.2
           ],
-          "goal": "Follow the tracks north to the wolves' den",
+          "goal": "Follow the tracks north to the wolves' den on the downs, about 280 m north of Goodwife Ada",
           "clue": {
             "name": "a den under a fallen oak",
             "model": 1882
@@ -933,7 +955,8 @@
           "goal": "Chase the spritelings out of the reeds about 360 m south-east of Bran the Miller",
           "target": "river spriteling",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The spritelings shoot away down the river, giggling. Downstream, something glints in a pool."
         },
         {
           "type": "search",
@@ -1019,7 +1042,8 @@
           "goal": "Teach the spriggarns in the hills a lesson about 370 m east of Reeve Tobias",
           "target": "spriggarn",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The spriggarns flee over the hill, dropping straw as they go. One of them was carrying a sickle."
         },
         {
           "type": "search",
@@ -1115,7 +1139,8 @@
           "goal": "Kill the dragon ant workers on the ridge about 410 m east of Gronyr the Farmer",
           "target": "dragon ant worker",
           "count": 8,
-          "id": "s1"
+          "id": "s1",
+          "text": "The workers lie in heaps. Further up the ridge, the big mound throbs with something moving inside."
         },
         {
           "type": "kill",
@@ -1197,7 +1222,8 @@
           "goal": "Drive off the young poachers at their camp",
           "target": "young poacher",
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The poachers drop their bows and run for Camelot. They won't be back this week."
         },
         {
           "type": "talk",
@@ -1248,7 +1274,8 @@
           "goal": "Clear the cutpurses on the Camelot road about 270 m south-east of Warden Hollis",
           "target": "cutpurse",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The cutpurses scatter into the hills, and the road's quiet. Their tracks go east."
         },
         {
           "type": "kill",
@@ -1262,7 +1289,8 @@
           "goal": "Break up the gang's camp in the hills",
           "target": "young cutpurse",
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The young cutpurses flee. The gang's lieutenant stands his ground by the fire."
         },
         {
           "type": "encounter",
@@ -1293,7 +1321,8 @@
                 "template": 12311,
                 "name": "Hob Crowley",
                 "level": 8,
-                "health_mult": 2.2
+                "health_mult": 2.2,
+                "model": 78
               },
               "success": "Hob Crowley falls.",
               "fail": "You fall back."
@@ -1351,7 +1380,8 @@
           "goal": "Fight through the bandits on the eastern ridge about 700 m north-east of Watch-Captain Elidyr",
           "target": "bandit",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The ridge bandits break. Behind them, a man in a hedge-wizard's coat is already casting."
         },
         {
           "type": "encounter",
@@ -1440,11 +1470,11 @@
     },
     {
       "id": "ch_old_fort",
-      "title": "The Old Fort",
+      "title": "Gamwell's Camp",
       "level": 10,
       "giver": "ch_captain_bonswell",
-      "offer": "The gang's master has a name now: Gamwell the Red-Handed, and he holds the old fort south of the river. Kill him and the curtain comes down.\n\nHe's no cutpurse - he fought at Camlann, they say, on the wrong side. Will you [take the fort]? Bring friends if you have them. I'll have men on the bridge.",
-      "accept": "take the fort",
+      "offer": "The gang's master has a name now: Gamwell the Red-Handed, and he holds the hill-camp south of the river. Kill him and the curtain comes down.\n\nHe's no cutpurse - he fought at Camlann, they say, on the wrong side. Will you [take the camp]? Bring friends if you have them. I'll have men on the bridge.",
+      "accept": "take the camp",
       "topics": {},
       "summary": "Gamwell the Red-Handed, master of the Camelot Road Gang, holds the old fort south of the river.",
       "steps": [
@@ -1458,7 +1488,7 @@
           ],
           "radius": 25,
           "goal": "Cross the river south of Prydwen Keep",
-          "text": "The bridge is held by Elidyr's men. Beyond it, on the hill, the old fort's walls - and smoke.",
+          "text": "The bridge is held by Elidyr's men. Beyond it, on the hill, Gamwell's camp - tents, and smoke.",
           "id": "s1"
         },
         {
@@ -1470,10 +1500,11 @@
             55.0
           ],
           "radius": 50,
-          "goal": "Fight into the old fort about 410 m south-east of Watch-Captain Elidyr",
+          "goal": "Fight into Gamwell's camp about 410 m south-east of Watch-Captain Elidyr",
           "target": "bandit henchman",
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The henchmen fall at the camp's edge. Gamwell comes out of his tent, buckling on his sword."
         },
         {
           "type": "encounter",
@@ -1504,7 +1535,8 @@
                 "template": 12310,
                 "name": "Gamwell the Red-Handed",
                 "level": 11,
-                "health_mult": 2.2
+                "health_mult": 2.2,
+                "model": 78
               },
               "success": "Gamwell the Red-Handed falls.",
               "fail": "You fall back.",
@@ -1578,7 +1610,8 @@
           "goal": "Kill the Difwych hounds in the eastern hills about 930 m north-east of Sir Bedwyr",
           "target": "hound of the Difwych",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The hounds fall in the bracken. Their trail leads back to a camp in the north-eastern hills."
         },
         {
           "type": "search",
@@ -1742,20 +1775,17 @@
       "title": "Red Robes on the Hill",
       "level": 11,
       "giver": "ch_brother_willem",
-      "offer": "I bless the dead in the barrow fields every Sunday. This spring, men in red robes started coming out of the old Roman tomb at night, and the dead started getting up.\n\nI'm a priest, not a soldier. Will you [go to the tomb]? See who they are. Sage Tegid might know their sign.",
+      "offer": "I bless the dead in the barrow fields every Sunday. This spring, men in red robes started coming out of the old Roman tomb in the eastern hills at night, and the dead started getting up.\n\nI'm a priest, not a soldier. Will you [go to the tomb]? See who they are. Sage Tegid might know their sign.",
       "accept": "go to the tomb",
-      "topics": {
-        "morgana": "Arthur's half-sister. A healer once, they say - she was one of the queens who carried him to Avalon. And then something changed."
-      },
       "summary": "Men in red robes come out of Mithra's Tomb at night, and the dead of the barrow fields are walking.",
       "steps": [
         {
           "type": "kill",
           "zone": 0,
           "at": [
-            1300,
-            990,
-            70.1
+            1330,
+            995,
+            76.1
           ],
           "radius": 50,
           "goal": "Kill the red-robed acolytes at the tomb mouth about 360 m south-east of Brother Idris",
@@ -1838,7 +1868,8 @@
           "goal": "Destroy the undead filidh guarding the barrow ring",
           "target": "undead filidh",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The filidh fall back into the barrows. The second stone stands among them, marked with the red key."
         },
         {
           "type": "search",
@@ -1868,7 +1899,8 @@
           "goal": "Lay the rotting dead at the rite to rest",
           "target": "rotting zombie",
           "count": 2,
-          "id": "s4"
+          "id": "s4",
+          "text": "The rotting dead lie down. The third stone stands where they were guarding it."
         },
         {
           "type": "search",
@@ -1937,7 +1969,8 @@
           "goal": "Fight through the crimson initiates at the tomb mouth about 390 m south-east of Brother Idris",
           "target": "crimson initiate",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The initiates fall at the tomb's threshold. Inside the mouth, a man in a monk's habit turns round."
         },
         {
           "type": "encounter",
@@ -1968,7 +2001,8 @@
                 "template": 12075,
                 "name": "Brother Malgwyn",
                 "level": 15,
-                "health_mult": 2.2
+                "health_mult": 2.2,
+                "model": 48
               },
               "success": "Brother Malgwyn falls.",
               "fail": "You fall back.",
@@ -1982,7 +2016,9 @@
                     "level": [
                       12,
                       13
-                    ]
+                    ],
+                    "model": 479,
+                    "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
                   }
                 ]
               }
@@ -2063,7 +2099,8 @@
           "goal": "Kill the manes demons at Darkness Falls' mouth about 390 m east of Sir Barwick",
           "target": "manes demon",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The manes fall back through the crack. At the door's mouth, something bigger laughs - and knows your name."
         },
         {
           "type": "kill",
@@ -2130,7 +2167,8 @@
           "goal": "Get past the filidh on the paths about 270 m south of Lady Enid",
           "target": "filidh",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The filidh fall back along the paths. In the heart of the grove a woman waits with a staff."
         },
         {
           "type": "kill",

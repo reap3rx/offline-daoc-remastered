@@ -485,7 +485,8 @@
    "spawn": {
     "wood-eater soldier": 4,
     "wood-eater worker": 5
-   }
+   },
+   "dress": "pests"
   },
   {
    "id": "hive_throne",
@@ -529,7 +530,8 @@
    "spawn": {
     "huldu stalker": 3,
     "huldu hunter": 2
-   }
+   },
+   "dress": "stone_ring"
   },
   {
    "id": "middle_hills",
@@ -625,6 +627,28 @@
     "mud snake": 14
    },
    "spacing": 260
+  },
+  {
+   "id": "fouled_spring",
+   "kind": "scene",
+   "note": "The Houndmaster's Law: the vendo's fetish-stones round the fouled spring",
+   "at": [
+    28000,
+    24000
+   ],
+   "r": 160,
+   "dress": "totem_stones"
+  },
+  {
+   "id": "raiders_camp",
+   "kind": "scene",
+   "note": "A Friend for the Road (companion): the raiders' camp east of Mularn",
+   "at": [
+    56000,
+    50000
+   ],
+   "r": 240,
+   "dress": "bandits"
   }
  ]
 }

@@ -12,6 +12,7 @@ const CON := {-3: Color8(170, 170, 170), -2: Color8(80, 220, 80), -1: Color8(90,
 		1: Color8(255, 150, 40), 2: Color8(255, 60, 60), 3: Color8(200, 110, 255)}
 
 static var _con: Array = []
+const PSkin := preload("res://game/ui/parchment_skin.gd")
 
 # Camping supplies (owner 2026-11-11, the server's CampingSupplies): their quality is their colour, whatever your level -
 # grey .. purple, as the con colours
@@ -63,7 +64,7 @@ static func compare(slot: int) -> Control:
 	row.add_theme_constant_override("separation", 10)
 	row.add_child(_headed(own, "IN YOUR BAGS", UiArt.DIM))
 	var bar := ColorRect.new()
-	bar.color = Color(0.55, 0.45, 0.25, 0.7)
+	bar.color = Color(PSkin.INK, 0.45)
 	bar.custom_minimum_size = Vector2(1, 0)
 	bar.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_child(bar)
@@ -177,7 +178,7 @@ static func card(caption: String, lines: Array, cap_col: Color) -> Control:
 			box.add_child(_gap(4 if first else 7))
 			box.add_child(_text(line.trim_suffix(":").to_upper(), 10, UiArt.GOLD, true, w))
 			var rule := ColorRect.new()
-			rule.color = Color(0.55, 0.45, 0.25, 0.6)
+			rule.color = Color(PSkin.INK, 0.45)
 			rule.custom_minimum_size = Vector2(w, 1)
 			rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			box.add_child(rule)
@@ -222,8 +223,8 @@ static func _text(t: String, px: int, col: Color, bold: bool, w: float) -> Label
 	l.text = t
 	l.add_theme_font_override("font", UiArt.font(bold, "tooltips"))
 	l.add_theme_font_size_override("font_size", UiArt.tsize(px, "tooltips"))
-	l.add_theme_color_override("font_color", col)
-	l.add_theme_color_override("font_shadow_color", UiArt.SHADOW)
+	l.add_theme_color_override("font_color", PSkin.ink_of(col))   # (the card is parchment: its colours as ink)
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 	l.add_theme_constant_override("shadow_offset_x", 1)
 	l.add_theme_constant_override("shadow_offset_y", 1)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -256,7 +257,8 @@ static func _gap(px: float) -> Control:
 
 
 static func _line(text: String, col: Color) -> Label:
-	var l := UiArt.label(text, 13, col)
+	var l := UiArt.label(text, 13, PSkin.ink_of(col))
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 	l.add_theme_font_override("font", UiArt.font(true, "tooltips"))
 	l.add_theme_font_size_override("font_size", UiArt.tsize(13, "tooltips"))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE

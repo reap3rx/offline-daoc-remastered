@@ -89,15 +89,13 @@ static func build(parent: Control, ui: GameUI) -> void:
 	weight.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	weight.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	weight.mouse_filter = Control.MOUSE_FILTER_STOP
-	weight.tooltip_text = "WEIGHT CARRIED / CARRYING CAPACITY"
+	weight.tooltip_text = "BACKPACK PLACES IN USE / ALL YOU HAVE (NO ENCUMBRANCE: OWNER 2026-12-04)"
 	parent.add_child(weight)
 	var refresh := func():
 		var wl := parent.get_node_or_null("weight") as Label
 		if wl:
-			if Server.active:
-				wl.text = "%d/%d" % [Server.weight_now, Server.weight_max] if Server.weight_max >= 0 else ""
-			elif PlayerData.stats.size() >= 8:
-				wl.text = "%d/%d" % [PlayerData.inventory_weight(), maxi(int(PlayerData.effective_stats()[0]), int(PlayerData.stats[0]))]
+			var places: Array = PlayerData.backpack_slots()
+			wl.text = "%d/%d" % [places.size() - PlayerData.free_slots(), places.size()]
 		for i in 5:
 			var c := parent.get_node_or_null("coin_" + COINS[i])
 			if c:

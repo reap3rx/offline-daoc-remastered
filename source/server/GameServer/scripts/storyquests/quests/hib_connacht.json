@@ -6,96 +6,103 @@
       "zone": 207,
       "realm": 3,
       "name": "Aine",
-      "model": 365,
+      "model": 311,
       "level": 8,
       "pos": [
         1362,
         1262
       ],
-      "idle": "My boys. Both my boys. One I put out, one ran after him."
+      "idle": "My boys. Both my boys. One I put out, one ran after him.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "cn_daire",
       "zone": 207,
       "realm": 3,
       "name": "Constable Daire",
-      "model": 337,
+      "model": 306,
       "level": 22,
       "pos": [
         1355,
         1280
       ],
       "guild": "Fianna of Druim Ligen",
-      "idle": "Ardee's quiet. I'd like it to stay quiet. That's the whole job."
+      "idle": "Ardee's quiet. I'd like it to stay quiet. That's the whole job.",
+      "equipment": "Guardian"
     },
     {
       "id": "cn_eabha",
       "zone": 207,
       "realm": 3,
       "name": "Druidess Eabha",
-      "model": 365,
+      "model": 344,
       "level": 30,
       "pos": [
         1380,
         1290
       ],
       "guild": "Order of the Rowan",
-      "idle": "Rowan over the door, iron under the step. Old ways. They still work."
+      "idle": "Rowan over the door, iron under the step. Old ways. They still work.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "cn_conall",
       "zone": 207,
       "realm": 3,
       "name": "Reeve Conall",
-      "model": 337,
+      "model": 289,
       "level": 18,
       "pos": [
         1295,
         700
       ],
-      "idle": "Sheep, salmon and siabra. Basar's three troubles, and two of them are tasty."
+      "idle": "Sheep, salmon and siabra. Basar's three troubles, and two of them are tasty.",
+      "equipment": "Lysagh"
     },
     {
       "id": "cn_gormlaith",
       "zone": 207,
       "realm": 3,
       "name": "Seer Clodagh",
-      "model": 365,
+      "model": 330,
       "level": 32,
       "pos": [
         1310,
         690
       ],
       "guild": "Order of the Rowan",
-      "idle": "The farmhands laugh in their sleep now. That's not a good sign. It's never a good sign."
+      "idle": "The farmhands laugh in their sleep now. That's not a good sign. It's never a good sign.",
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "fiachra",
       "zone": 207,
       "realm": 3,
       "name": "Champion Fiachra",
-      "model": 337,
+      "model": 538,
       "level": 34,
       "pos": [
         1176,
         70
       ],
       "guild": "Fianna of Druim Ligen",
-      "idle": "My patrol went west. One came back. One's going to burn."
+      "idle": "My patrol went west. One came back. One's going to burn.",
+      "equipment": "Guardian"
     },
     {
       "id": "scout_aine",
       "zone": 207,
       "realm": 3,
       "name": "Scout Niamh",
-      "model": 365,
+      "model": 347,
       "level": 24,
       "pos": [
         1160,
         64
       ],
       "guild": "Fianna of Druim Ligen",
-      "idle": "Azure robes, wicker men, and a lot of singing. The west's gone strange."
+      "idle": "Azure robes, wicker men, and a lot of singing. The west's gone strange.",
+      "equipment": "RangerTrainer"
     },
     {
       "id": "cn_lorcan",
@@ -110,21 +117,23 @@
       ],
       "guild": "of Druim Ligen",
       "idle": "Why did the demon cross the river? To get to the other fire! ...No? Tough crowd.",
-      "size": 40
+      "size": 40,
+      "equipment": "BardTrainer"
     },
     {
       "id": "cn_ruadhnait",
       "zone": 207,
       "realm": 3,
       "name": "Elder Ruadhnait",
-      "model": 365,
+      "model": 957,
       "level": 34,
       "pos": [
         330,
         820
       ],
       "guild": "Order of the Rowan",
-      "idle": "The wood is old, and slow, and it does not forgive. Neither do I, much."
+      "idle": "The wood is old, and slow, and it does not forgive. Neither do I, much.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "cn_cluricaun",
@@ -139,81 +148,87 @@
       ],
       "guild": "a cluricaun, retired",
       "idle": "Retired. From what? From the lodge, from the cellar, from sobriety. Mostly sobriety.",
-      "size": 38
+      "size": 44,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "cn_brona",
       "zone": 207,
       "realm": 3,
       "name": "Brona",
-      "model": 365,
+      "model": 315,
       "level": 8,
       "pos": [
         1020,
         760
       ],
-      "idle": "He'd never leave the flock. Never. Not Lochlann."
+      "idle": "He'd never leave the flock. Never. Not Lochlann.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "cn_seanan",
       "zone": 207,
       "realm": 3,
       "name": "Old Seanan",
-      "model": 362,
+      "model": 956,
       "level": 14,
       "pos": [
         700,
         860
       ],
       "guild": "keeper of the rings",
-      "idle": "Seven stones. My father kept them, and his father. Now look at them."
+      "idle": "Seven stones. My father kept them, and his father. Now look at them.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "cn_ultan",
       "zone": 207,
       "realm": 3,
       "name": "Fennid Ultan",
-      "model": 337,
+      "model": 340,
       "level": 26,
       "pos": [
         900,
         610
       ],
       "guild": "Fianna of Druim Ligen",
-      "idle": "I watch the tents. The tents watch me. Neither of us likes it."
+      "idle": "I watch the tents. The tents watch me. Neither of us likes it.",
+      "equipment": "RangerTrainer"
     },
     {
       "id": "cn_muadhan",
       "zone": 207,
       "realm": 3,
       "name": "Farmer Muadhan",
-      "model": 337,
+      "model": 291,
       "level": 20,
       "pos": [
         1365,
         545
       ],
-      "idle": "My boy laughs in his sleep. Then he gets up and walks."
+      "idle": "My boy laughs in his sleep. Then he gets up and walks.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "cn_cuan",
       "zone": 207,
       "realm": 3,
       "name": "Ferryman Cuan",
-      "model": 337,
+      "model": 309,
       "level": 22,
       "pos": [
         630,
         340
       ],
-      "idle": "Six crossed this month, all young, all going west. None came back across."
+      "idle": "Six crossed this month, all young, all going west. None came back across.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "colm_boy",
       "zone": 207,
       "realm": 3,
       "name": "Colm",
-      "model": 337,
+      "model": 304,
       "level": 4,
       "pos": [
         930,
@@ -222,14 +237,15 @@
       "during": [
         "rowdies/s4"
       ],
-      "size": 42
+      "size": 34,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "cn_ronan",
       "zone": 207,
       "realm": 3,
       "name": "Ronan",
-      "model": 337,
+      "model": 302,
       "level": 25,
       "pos": [
         762,
@@ -237,14 +253,15 @@
       ],
       "during": [
         "wickerman/s6"
-      ]
+      ],
+      "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
     },
     {
       "id": "cn_pookha",
       "zone": 207,
       "realm": 3,
       "name": "the Grey Pookha",
-      "model": 414,
+      "model": 2180,
       "level": 34,
       "pos": [
         1560,
@@ -261,14 +278,15 @@
       "zone": 207,
       "realm": 3,
       "name": "Finnegas the Poet",
-      "model": 362,
+      "model": 962,
       "level": 40,
       "pos": [
         1415,
         1028
       ],
       "guild": "a poet, fishing",
-      "idle": "Seven years I've sat by this water. Seven. Don't tell anyone; they'll want to sit here too."
+      "idle": "Seven years I've sat by this water. Seven. Don't tell anyone; they'll want to sit here too.",
+      "equipment": "BardTrainer"
     }
   ],
   "quests": [
@@ -310,7 +328,7 @@
             1250
           ],
           "radius": 40,
-          "goal": "Kill 4 villainous youths at the road-gang's west lookout, about 550 m west of Ardee along the road",
+          "goal": "Kill 4 villainous youths at the road-gang's west camp, about 550 m west of Ardee along the road",
           "target": "villainous youth",
           "count": 4,
           "text": "One of them was carrying a purse with an Ardee baker's mark - and a dozen more of those blue beads.",
@@ -345,7 +363,7 @@
         }
       },
       "chain": "Ardee's Lost Sons",
-      "recap": "Purses were vanishing from Ardee's market. Under the cheese-stall you found a bead of cheap blue glass, and at the road-gang's west lookout a stolen purse and a dozen more of the same beads. Somebody was paying the gang in blue glass."
+      "recap": "Purses were vanishing from Ardee's market. Under the cheese-stall you found a bead of cheap blue glass, and at the road-gang's west camp a stolen purse and a dozen more of the same beads. Somebody was paying the gang in blue glass."
     },
     {
       "id": "rowdies",
@@ -372,7 +390,7 @@
             "level": 5
           },
           "count": 5,
-          "text": "One of them spits out a tooth and talks fast: 'Colm? The little one? He's up at the north lookout with Ruairc's lot. Ruairc runs the lookout now.'",
+          "text": "One of them spits out a tooth and talks fast: 'Colm? The little one? He's up at the north camp with Ruairc's lot. Ruairc runs that camp now.'",
           "id": "s1"
         },
         {
@@ -383,7 +401,7 @@
             1100
           ],
           "radius": 20,
-          "goal": "Find the rowdies' camp at the road-gang's north lookout, about 500 m north-west of Ardee",
+          "goal": "Find the road-gang's north camp, about 500 m north-west of Ardee",
           "text": "A ragged camp of boys and young men. A little lad in a too-big cap is trying very hard to look tough.",
           "id": "s2"
         },
@@ -395,7 +413,7 @@
             1085
           ],
           "wake_m": 30,
-          "goal": "Defeat the rowdies' leader at the north lookout",
+          "goal": "Defeat the rowdies' leader at the north camp",
           "text": "The young man drops his cudgel and sits down in the mud. 'Fine. FINE. Take him home. He's a terrible thief anyway.'",
           "stages": [
             {
@@ -439,7 +457,7 @@
         {
           "type": "talk",
           "npc": "colm_boy",
-          "goal": "Talk to Colm, the little boy at the north lookout",
+          "goal": "Talk to Colm, the little boy at the north camp",
           "say": "Ruairc said I could be in the gang! I can throw a stone further than anyone! ...Is Mam cross?\n\nRuairc says he can't come home because Da said. But he wants to. He cries at night. And a man in a blue robe pays him in pretty beads to keep the road busy. Don't tell him I [told].",
           "keyword": "told",
           "id": "s4"
@@ -480,7 +498,7 @@
               "sq207_hearthstone_ring"
             ]
           },
-          "recap": "Aine's eldest, Ruairc, had been put out of the house and joined the road-gang, and little Colm ran off after him. You beat Ruairc at the north lookout, and Colm let slip that a man in a blue robe pays the gang in beads. Aine brought both her boys home, whatever their father had sworn."
+          "recap": "Aine's eldest, Ruairc, had been put out of the house and joined the road-gang, and little Colm ran off after him. You beat Ruairc at the north camp, and Colm let slip that a man in a blue robe pays the gang in beads. Aine brought both her boys home, whatever their father had sworn."
         },
         "one": {
           "text": "Take this.",
@@ -497,7 +515,7 @@
               "sq207_hearthstone_ring"
             ]
           },
-          "recap": "Aine's eldest, Ruairc, had been put out of the house and joined the road-gang, and little Colm ran off after him. You beat Ruairc at the north lookout, and Colm let slip that a man in a blue robe pays the gang in beads. To keep the peace at home, Aine took only Colm back. Ruairc stayed out on the road, and she leaves a loaf for him on the west road every week."
+          "recap": "Aine's eldest, Ruairc, had been put out of the house and joined the road-gang, and little Colm ran off after him. You beat Ruairc at the north camp, and Colm let slip that a man in a blue robe pays the gang in beads. To keep the peace at home, Aine took only Colm back. Ruairc stayed out on the road, and she leaves a loaf for him on the west road every week."
         }
       },
       "requires": "cn_light_fingers"
@@ -507,10 +525,10 @@
       "title": "The Bead Man",
       "level": 8,
       "giver": "cn_daire",
-      "offer": "Colm told his mother about a man in a blue robe who pays the gang in beads. Blue robe - that's the Azure Order, the fire-worshippers up west. What do they want with Ardee's road?\n\nThe boy says the bead man comes to the gang's north lookout at dusk. Will you [meet the bead man]? Bring him to me if you can. Bring me his satchel if you can't.",
+      "offer": "Colm told his mother about a man in a blue robe who pays the gang in beads. Blue robe - that's the Azure Order, the fire-worshippers up west. What do they want with Ardee's road?\n\nThe boy says the bead man comes to the gang's north camp at dusk. Will you [meet the bead man]? Bring him to me if you can. Bring me his satchel if you can't.",
       "accept": "meet the bead man",
       "topics": {},
-      "summary": "A man in a blue robe pays the road-gang in blue-glass beads. He meets them at their north lookout.",
+      "summary": "A man in a blue robe pays the road-gang in blue-glass beads. He meets them at their north camp.",
       "steps": [
         {
           "type": "reach",
@@ -520,7 +538,7 @@
             1080
           ],
           "radius": 25,
-          "goal": "Go to the road-gang's north lookout, about 500 m north-west of Ardee",
+          "goal": "Go to the road-gang's north camp, about 500 m north-west of Ardee",
           "text": "A fire, a pot, three youths pretending not to wait for someone. Up the road, a lantern with a blue glass shade.",
           "id": "s1"
         },
@@ -532,7 +550,7 @@
             1075
           ],
           "radius": 25,
-          "goal": "Kill the bead man's 3 guards at the north lookout",
+          "goal": "Kill the bead man's 3 guards at the north camp",
           "mob": {
             "template": 60167680,
             "name": "bead man's bodyguard",
@@ -551,7 +569,7 @@
             1070
           ],
           "wake_m": 30,
-          "goal": "Defeat the bead man when he comes to the north lookout",
+          "goal": "Defeat the bead man when he comes to the north camp",
           "text": "The bead man folds up in the road. His satchel spills blue glass everywhere - and a folded note.",
           "stages": [
             {
@@ -570,7 +588,8 @@
                 "template": 60158182,
                 "name": "the Bead Man",
                 "level": 9,
-                "health_mult": 1.8
+                "health_mult": 1.8,
+                "model": 354
               },
               "success": "the Bead Man falls.",
               "fail": "You fall back.",
@@ -622,14 +641,14 @@
         }
       },
       "requires": "rowdies",
-      "recap": "Colm's man in the blue robe was the bead man, an agent of the Azure Order. You caught him at the north lookout and took his note: 'Keep the road busy. Keep the Fianna looking south. The Voice thanks you.' Constable Daire sent it to Druim Ligen that night."
+      "recap": "Colm's man in the blue robe was the bead man, an agent of the Azure Order. You caught him at the north camp and took his note: 'Keep the road busy. Keep the Fianna looking south. The Voice thanks you.' Constable Daire sent it to Druim Ligen that night."
     },
     {
       "id": "cn_road_gang",
       "title": "The Road-Gang",
       "level": 9,
       "giver": "cn_daire",
-      "offer": "No more beads, no more gang - that's my thinking. Ruairc only ran a lookout. The real boss is a grown man who took the bead man's glass for all of them, and he sits in the camp by the Tir na Nog road with every lad in Connacht who's lost his way.\n\nThe Fianna will back us. Take friends and [break the gang]. The lads who run, let them run home.",
+      "offer": "No more beads, no more gang - that's my thinking. Ruairc only ran the north camp. The real boss is a grown man who took the bead man's glass for all of them, and he sits in the camp by the Tir na Nog road with every lad in Connacht who's lost his way.\n\nThe Fianna will back us. Take friends and [break the gang]. The lads who run, let them run home.",
       "accept": "break the gang",
       "topics": {},
       "summary": "Without the bead man's pay the road-gang is shaky. Its boss still holds the camp by the Tir na Nog road.",
@@ -645,7 +664,8 @@
           "goal": "Kill 4 rowdies at the road-gang's camp, about 450 m west of Ardee",
           "target": "rowdy",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The rowdies break round their fire. In the middle of the camp, the road-gang boss is bellowing them back into line."
         },
         {
           "type": "kill",
@@ -711,7 +731,7 @@
           ],
           "radius": 25,
           "goal": "Find Lochlann's sheep-fold, about 120 m west of Brona",
-          "text": "A stone fold, its gate open, wool on the thorns. The wind howls in the gaps - and in the howl, voices.",
+          "text": "A fold of broken hurdles, its gate hanging open, wool on the thorns. The wind howls in the gaps - and in the howl, voices.",
           "id": "s1"
         },
         {
@@ -806,7 +826,8 @@
           "goal": "Kill 5 skeletal pawns at the grave ring",
           "target": "skeletal pawn",
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The pawns sink back into the turf they climbed out of. By the toppled stones, something glints in the grass."
         },
         {
           "type": "search",
@@ -876,7 +897,8 @@
           "goal": "Defeat Windaille, about 480 m west of Basar, just north-east of the siabra raiders' tents",
           "target": "Windaille",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Windaille comes apart in a shriek of wind. On the rocks beside the lair, Bas howls."
         },
         {
           "type": "kill",
@@ -988,7 +1010,8 @@
                 "template": 60158182,
                 "name": "the Fire-Carrier",
                 "level": 13,
-                "health_mult": 2.0
+                "health_mult": 2.0,
+                "model": 354
               },
               "success": "the Fire-Carrier falls.",
               "fail": "You fall back.",
@@ -1093,7 +1116,7 @@
           ],
           "radius": 25,
           "goal": "Go to the east edge of the Irewood, about 280 m north of Elder Ruadhnait's grove",
-          "text": "Stumps. Dozens of them, fresh-cut, the sap still bleeding. And the saplings round them standing up on their roots.",
+          "text": "Withies, cut and stacked by an empty cart, the sap still bleeding from them. And the saplings round the cutting standing up on their roots.",
           "id": "s1"
         },
         {
@@ -1107,7 +1130,8 @@
           "goal": "Kill 4 irewood saplings at the edge of the wood",
           "target": "irewood sapling",
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The saplings settle back onto their roots, still trembling. By the cart, the stacked withies are tied with something blue."
         },
         {
           "type": "search",
@@ -1116,7 +1140,7 @@
             425,
             555
           ],
-          "goal": "Search the cut stumps at the wood's edge (click the glinting spot)",
+          "goal": "Search the stacked withies by the cart at the wood's edge (click the glinting spot)",
           "clue": {
             "name": "a stack of cut withies",
             "model": 1347
@@ -1153,14 +1177,14 @@
         }
       },
       "chain": "The Irewood Wakes",
-      "recap": "The Irewood had woken and was striking at everyone in it. On its east edge you found fresh-cut stumps and withies bundled in blue cord: the Azure Order was cutting the wood to weave its wicker men."
+      "recap": "The Irewood had woken and was striking at everyone in it. On its east edge you found withies cut and bundled in blue cord: the Azure Order was cutting the wood to weave its wicker men."
     },
     {
       "id": "cn_cluricaun_lodge",
       "title": "The Cluricaun Lodge",
       "level": 15,
       "giver": "cn_ruadhnait",
-      "offer": "The cluricauns know everything that happens in the Irewood. They see it all - usually twice, and through a glass.\n\nOne of them, Mac an Ol, was thrown out of the lodge and lives under a hedge north of here. He might talk, for a price. Will you [ask Mac an Ol]?",
+      "offer": "The cluricauns know everything that happens in the Irewood. They see it all - usually twice, and through a glass.\n\nOne of them, Mac an Ol, was thrown out of the lodge and lives under a hedge south-west of here. He might talk, for a price. Will you [ask Mac an Ol]?",
       "accept": "ask Mac an Ol",
       "topics": {},
       "summary": "A cluricaun thrown out of the Irewood lodge might know who's cutting the wood - for a price.",
@@ -1305,7 +1329,7 @@
           ],
           "radius": 30,
           "goal": "Go to the heart of the Irewood, about 120 m north of Elder Ruadhnait's grove",
-          "text": "A clearing round a tree so old it has no shape, only bulk. Its bark burns blue in the cracks. The ground shakes when it breathes.",
+          "text": "A clearing ringed with mossy stones, round a tree so old it has no shape, only bulk. Its bark burns blue in the cracks. The ground shakes when it breathes.",
           "id": "s1"
         },
         {
@@ -1335,7 +1359,8 @@
                 "template": 60163820,
                 "name": "Elder Ruadhnait",
                 "level": 20,
-                "model": 365
+                "model": 957,
+                "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
               },
               "waves": {
                 "every_s": 25,
@@ -1549,7 +1574,7 @@
       "title": "The Oldest Wicker",
       "level": 23,
       "giver": "cn_eabha",
-      "offer": "The phantom wickermen are the ghosts of the burnings - each one a wicker man that burned with someone inside. The oldest is called Withe. He walks the north bank of the river past the fields and the others follow him.\n\nPut Withe down and the rest lose their way for a while. Will you [lay Withe to rest]?",
+      "offer": "The phantom wickermen are the ghosts of the burnings - each one a wicker man that burned with someone inside. The oldest is called Withe. He walks the north bank of the river past the fields and the others follow him.\n\nPut Withe down and the rest lose their way for a while. Will you [lay Withe to rest]? Take friends - he burns hotter than he looks.",
       "accept": "lay Withe to rest",
       "topics": {},
       "summary": "Withe, the oldest of the phantom wickermen, leads the rest. He walks the north bank of the river past the Wicker Fields.",
@@ -1606,7 +1631,8 @@
         }
       },
       "requires": "cn_blue_robes",
-      "recap": "You laid Withe to rest, the oldest of the phantom wickermen that the Order's burnings leave behind, so the rest would wander leaderless for a while. Then word came from Druim Ligen: one of Fiachra's men was to be burned."
+      "recap": "You laid Withe to rest, the oldest of the phantom wickermen that the Order's burnings leave behind, so the rest would wander leaderless for a while. Then word came from Druim Ligen: one of Fiachra's men was to be burned.",
+      "group": true
     },
     {
       "id": "wickerman",
@@ -1643,7 +1669,8 @@
             "level": 25
           },
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The chanting breaks off. Beside the circle, on the altar-stone, something is laid out like an offering."
         },
         {
           "type": "search",
@@ -1652,12 +1679,12 @@
             700,
             192
           ],
-          "goal": "Search the idolaters' altar beside that circle (click the glinting spot)",
+          "goal": "Search the idolaters' altar-stone beside that circle (click the glinting spot)",
           "clue": {
             "name": "a patrol's broken spear",
             "model": 1347
           },
-          "text": "A Connacht patrol spear, snapped and laid on the altar as an offering. A blue robe folded beside it - a new one, a recruit's - with Ronan's name pinned to it.",
+          "text": "A Connacht patrol spear, snapped and laid on the altar-stone as an offering. A blue robe folded beside it - a new one, a recruit's - with Ronan's name pinned to it.",
           "id": "s3"
         },
         {
@@ -1672,10 +1699,12 @@
           "mob": {
             "template": 60164910,
             "name": "phantom wickerman",
-            "level": 27
+            "level": 27,
+            "tier": "yellow"
           },
           "count": 4,
-          "id": "s4"
+          "id": "s4",
+          "text": "The phantom wickermen fall into smouldering heaps. From the wicker man by the circle, a man is shouting for help."
         },
         {
           "type": "encounter",
@@ -1704,7 +1733,8 @@
                 "template": 60158182,
                 "name": "Ronan",
                 "level": 25,
-                "model": 337
+                "model": 302,
+                "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
               },
               "waves": {
                 "every_s": 20,
@@ -1858,7 +1888,8 @@
           "give": {
             "name": "a fire-chant scroll"
           },
-          "id": "s1"
+          "id": "s1",
+          "text": "One of the idolaters drops a scroll as he falls - scorched at the edges and close-written in blue."
         },
         {
           "type": "talk",
@@ -1946,7 +1977,8 @@
                 "template": 60167226,
                 "name": "freed farmer",
                 "level": 26,
-                "model": 337
+                "model": 304,
+                "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
               },
               "waves": {
                 "every_s": 25,
@@ -2075,11 +2107,11 @@
           "type": "reach",
           "zone": 207,
           "at": [
-            1400,
-            470
+            1435,
+            455
           ],
           "radius": 30,
-          "goal": "Go to the edge of the Fool's Court, in the spiral trees about 80 m north of Farmer Muadhan",
+          "goal": "Go to the edge of the Fool's Court, in the spiral trees about 110 m north-east of Farmer Muadhan",
           "text": "The trees here grow in spirals. Somewhere ahead, pipes and laughter. The laughter doesn't stop for breath.",
           "id": "s1"
         },
@@ -2164,7 +2196,8 @@
           "goal": "Kill 4 alp luachra round the revel, about 400 m north of Basar",
           "target": "alp luachra",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The alp luachra scatter, hissing. Away to the south-east, in the Fool's Court, someone is laughing at a feast."
         },
         {
           "type": "kill",
@@ -2214,16 +2247,16 @@
       "title": "A Pookha's Bargain",
       "level": 35,
       "giver": "cn_gormlaith",
-      "offer": "The grey pookha says he serves no court and wants to see the fool-king fall. He'll show you the way into the Amadan Dubh's hall - for a price.\n\nPookhas lie. Pookhas also keep bargains, to the letter. Will you [hear the pookha]? He waits on the east edge of the court.",
+      "offer": "The grey pookha says he serves no court and wants to see the fool-king fall. He'll show you the way into the Amadan Dubh's court - for a price.\n\nPookhas lie. Pookhas also keep bargains, to the letter. Will you [hear the pookha]? He waits on the east edge of the court.",
       "accept": "hear the pookha",
       "topics": {},
-      "summary": "A grey pookha offers the way to the Amadan Dubh's hall - for a price.",
+      "summary": "A grey pookha offers the way to the Amadan Dubh's court - for a price.",
       "steps": [
         {
           "type": "talk",
           "npc": "cn_pookha",
           "goal": "Talk to the Grey Pookha, east of the Fool's Court (about 270 m east of Basar)",
-          "say": "You came. Good. The fool-king's hall moves - you'll never find it on your own.\n\nMy price: the horn of Dorbal, the fool-king's huntsman. He took something of mine, long ago. Bring me his [horn], and I'll take you to the hall.",
+          "say": "You came. Good. The fool-king's court moves - you'll never find it on your own.\n\nMy price: the horn of Dorbal, the fool-king's huntsman. He took something of mine, long ago. Bring me his [horn], and I'll take you to his court.",
           "keyword": "horn",
           "id": "s1"
         },
@@ -2241,17 +2274,18 @@
           "give": {
             "name": "Dorbal's horn"
           },
-          "id": "s2"
+          "id": "s2",
+          "text": "Dorbal falls in a tangle of leashes. His horn hangs at his belt, carved from something that was never a cow."
         },
         {
           "type": "choice",
           "npc": "cn_pookha",
           "goal": "Bring the horn to the Grey Pookha, east of the Fool's Court",
-          "say": "Dorbal's horn. Oh, lovely. Give it here.\n\nWith it I can call the hunt - and I'll call it on the fool-king, as promised. Or you could keep it, and I'll still show you the hall, because I want him gone. But then I'll owe you, and you'll owe me, and pookhas collect. Do you [keep the bargain], or [break the bargain]?",
+          "say": "Dorbal's horn. Oh, lovely. Give it here.\n\nWith it I can call the hunt - and I'll call it on the fool-king, as promised. Or you could keep it, and I'll still show you his court, because I want him gone. But then I'll owe you, and you'll owe me, and pookhas collect. Do you [keep the bargain], or [break the bargain]?",
           "options": [
             {
               "keyword": "keep the bargain",
-              "say": "A deal's a deal. Follow the hoofprints north. The hall is where they stop.",
+              "say": "A deal's a deal. Follow the hoofprints north. His court is the thorn ring where they stop.",
               "ending": "kept"
             },
             {
@@ -2277,7 +2311,7 @@
               "sq207_broken_bargain_ring"
             ]
           },
-          "recap": "The grey pookha offered the way into the fool-king's hall for the horn of Dorbal, the fool-king's huntsman. You took the horn and kept your bargain, and the pookha will call the hunt down on the Amadan Dubh."
+          "recap": "The grey pookha offered the way into the fool-king's court for the horn of Dorbal, the fool-king's huntsman. You took the horn and kept your bargain, and the pookha will call the hunt down on the Amadan Dubh."
         },
         "broken": {
           "text": "Keep the horn, then.",
@@ -2294,7 +2328,7 @@
               "sq207_broken_bargain_ring"
             ]
           },
-          "recap": "The grey pookha offered the way into the fool-king's hall for the horn of Dorbal, the fool-king's huntsman. You took the horn and kept it. The pookha showed you the way all the same, and says that one day it will come for what you owe."
+          "recap": "The grey pookha offered the way into the fool-king's court for the horn of Dorbal, the fool-king's huntsman. You took the horn and kept it. The pookha showed you the way all the same, and says that one day it will come for what you owe."
         }
       },
       "requires": "cn_famines_feast"
@@ -2304,7 +2338,7 @@
       "title": "The Fool-King's Bargain",
       "level": 38,
       "giver": "cn_gormlaith",
-      "offer": "The Amadan Dubh holds the other end of the Voice's bargain. While he lives, the bargain holds, and the gate will open.\n\nThe pookha's shown you the way. Take every friend you have, go into the fool-king's hall, and [break the bargain]. The Amadan Dubh dies, or he laughs at all of us forever.",
+      "offer": "The Amadan Dubh holds the other end of the Voice's bargain. While he lives, the bargain holds, and the gate will open.\n\nThe pookha's shown you the way. Take every friend you have, go into the fool-king's court, and [break the bargain]. The Amadan Dubh dies, or he laughs at all of us forever.",
       "accept": "break the bargain",
       "topics": {},
       "summary": "The Amadan Dubh, the fool-king of the north-east woods, holds the other end of the Azure Order's bargain.",
@@ -2317,8 +2351,8 @@
             330
           ],
           "radius": 30,
-          "goal": "Go to the fool-king's hall, about 400 m south-east of Druim Ligen",
-          "text": "Trees bent into a hall, a floor of moss, a throne of antlers. Laughter from every side, and none of it is funny.",
+          "goal": "Go to the fool-king's court, a ring of thorn trees about 400 m south-east of Druim Ligen",
+          "text": "Blackthorn bent into a ring of walls, a floor of moss, a revel fire and casks for a feast. Laughter from every side, and none of it is funny.",
           "id": "s1"
         },
         {
@@ -2332,7 +2366,8 @@
           "goal": "Defeat the Touched, the fool-king's champion, about 300 m east of Druim Ligen",
           "target": "Touched",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "The Touched laughs as he dies. The way to the fool-king's court lies open."
         },
         {
           "type": "kill",
@@ -2342,7 +2377,7 @@
             312
           ],
           "radius": 40,
-          "goal": "Defeat the Amadan Dubh in his hall",
+          "goal": "Defeat the Amadan Dubh in his court",
           "target": "Amadan Dubh",
           "count": 1,
           "text": "The Amadan Dubh stops laughing. He falls without a sound, and the whole court goes quiet - quiet enough to hear a knot of blue and black cord slip from his fingers.",
@@ -2404,7 +2439,7 @@
             ]
           },
           "wake_event": "connacht_fools_revel",
-          "recap": "With friends at your back you went into the fool-king's hall and killed the Amadan Dubh. His half of the bargain came loose in a knot of blue and black cord. Seer Clodagh burned it, and the Voice lost his gate for good."
+          "recap": "With friends at your back you went into the fool-king's court and killed the Amadan Dubh. His half of the bargain came loose in a knot of blue and black cord. Seer Clodagh burned it, and the Voice lost his gate for good."
         },
         "kept": {
           "text": "Take these, with the Rowan's thanks. Basar sleeps tonight.",
@@ -2423,7 +2458,7 @@
             ]
           },
           "wake_event": "connacht_fools_revel",
-          "recap": "With friends at your back you went into the fool-king's hall and killed the Amadan Dubh. His half of the bargain came loose in a knot of blue and black cord. Seer Clodagh kept it, to follow the thread to wherever the Voice hides. It runs west, into the Wicker Fields."
+          "recap": "With friends at your back you went into the fool-king's court and killed the Amadan Dubh. His half of the bargain came loose in a knot of blue and black cord. Seer Clodagh kept it, to follow the thread to wherever the Voice hides. It runs west, into the Wicker Fields."
         }
       },
       "group": true,
@@ -2450,7 +2485,8 @@
           "goal": "Kill 5 siabra raiders at their tents, about 100 m west of Fennid Ultan",
           "target": "siabra raider",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The raiders break and run for the river. The biggest tent - the captain's - stands open."
         },
         {
           "type": "search",
@@ -2531,7 +2567,8 @@
           "goal": "Kill 6 manes demons at the gate",
           "target": "manes demon",
           "count": 6,
-          "id": "s2"
+          "id": "s2",
+          "text": "The last of the manes melts back into the blue fire. The gate's stones are streaked with something that glitters."
         },
         {
           "type": "search",
@@ -2585,7 +2622,7 @@
       "title": "The Jester at the Keep",
       "level": 34,
       "giver": "fiachra",
-      "offer": "A mouth in my keep. Somebody who knows when the watch changes and laughs about it.\n\nWe've a jester, Lorcan, who came last winter and makes the lads laugh. Too much. A jester sees everything and nobody sees him. Will you [watch the jester]? Talk to him. Search his things. Follow him if he goes out.",
+      "offer": "A mouth in my keep. Somebody who knows when the watch changes and laughs about it.\n\nWe've a jester, Lorcan, who came last winter and makes the lads laugh. Too much. A jester sees everything and nobody sees him. Will you [watch the jester]? Talk to him. Search his things - his corner's just south of where I stand. Follow him if he goes out.",
       "accept": "watch the jester",
       "topics": {},
       "summary": "Somebody in Druim Ligen tells the demons when the watch changes. Fiachra suspects the keep's new jester.",

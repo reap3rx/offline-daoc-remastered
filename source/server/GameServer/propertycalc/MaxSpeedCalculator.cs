@@ -56,13 +56,7 @@ namespace DOL.GS.PropertyCalc
                         speedIncrease *= 1.25; // New run speed is 125% when no buff.
                 }
 
-                if (player.IsEncumbered && player.Client.Account.PrivLevel == 1 && ServerProperties.Properties.ENABLE_ENCUMBERANCE_SPEED_LOSS)
-                {
-                    speedIncrease *= player.MaxSpeedModifierFromEncumbrance;
-
-                    if (speedIncrease <= 0)
-                        speedIncrease = 0;
-                }
+                // (no encumbrance any more: owner 2026-12-04 - GamePlayer.UpdateEncumbrance)
 
                 if (player.IsStealthed && player.Client.Account.PrivLevel == 1)
                 {

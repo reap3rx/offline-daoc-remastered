@@ -40,7 +40,7 @@ namespace DOL.GS.Commands
 		private static void EquipBestHorse(GamePlayer player)
 		{
 			DbInventoryItem best = null;
-			for (eInventorySlot s = eInventorySlot.FirstBackpack; s <= eInventorySlot.LastBackpack; s++)
+			foreach (eInventorySlot s in Backpack.Slots(player))
 			{
 				DbInventoryItem it = player.Inventory.GetItem(s);
 				if (it == null || it.Item_Type != (int)eInventorySlot.Horse || it.Level > player.Level)

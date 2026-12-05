@@ -6,7 +6,7 @@
       "zone": 116,
       "realm": 2,
       "name": "Halla Bjornsdottir",
-      "model": 168,
+      "model": 162,
       "level": 40,
       "pos": [
         1000,
@@ -14,14 +14,15 @@
         71.3
       ],
       "guild": "Hunters' Camp",
-      "idle": "My brother found a god in Malmohus. A dragon one."
+      "idle": "My brother found a god in Malmohus. A dragon one.",
+      "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
     },
     {
       "id": "bjorn_convert",
       "zone": 116,
       "realm": 2,
       "name": "Bjorn the Convert",
-      "model": 213,
+      "model": 156,
       "level": 36,
       "pos": [
         662,
@@ -30,14 +31,15 @@
       ],
       "during": [
         "missionary/s3"
-      ]
+      ],
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "svein_smith",
       "zone": 116,
       "realm": 2,
       "name": "Svein Hammerhand",
-      "model": 213,
+      "model": 157,
       "level": 50,
       "pos": [
         1006,
@@ -45,14 +47,15 @@
         77.2
       ],
       "guild": "Hunters' Camp",
-      "idle": "Svartalfar forging Norse steel. My steel, near enough."
+      "idle": "Svartalfar forging Norse steel. My steel, near enough.",
+      "equipment": "MidSmith"
     },
     {
       "id": "mh_asa",
       "zone": 116,
       "realm": 2,
       "name": "Volva Asa",
-      "model": 168,
+      "model": 164,
       "level": 54,
       "pos": [
         1015,
@@ -60,14 +63,15 @@
         75.3
       ],
       "guild": "the Oath of the Volur",
-      "idle": "The volur came south with the Oath. We'll go home with it, or not at all."
+      "idle": "The volur came south with the Oath. We'll go home with it, or not at all.",
+      "equipment": "ShamanTrainer"
     },
     {
       "id": "mh_ketil",
       "zone": 116,
       "realm": 2,
       "name": "Huscarl Asbjorn",
-      "model": 213,
+      "model": 159,
       "level": 54,
       "pos": [
         995,
@@ -75,7 +79,8 @@
         68.2
       ],
       "guild": "King Eirik's Huscarls",
-      "idle": "The King lent the volur his huscarls. He wants them back. Most of them."
+      "idle": "The King lent the volur his huscarls. He wants them back. Most of them.",
+      "equipment": "MidTownGuard"
     }
   ],
   "quests": [
@@ -106,9 +111,9 @@
           "type": "kill",
           "zone": 116,
           "at": [
-            658,
-            271,
-            71.1
+            648,
+            268,
+            71.5
           ],
           "radius": 25,
           "goal": "Scatter the drakulv missionaries",
@@ -133,9 +138,9 @@
           "type": "kill",
           "zone": 116,
           "at": [
-            600,
-            520,
-            70.5
+            588,
+            508,
+            68.7
           ],
           "radius": 25,
           "goal": "Ambush the drakulv patrol bound for the rite",
@@ -152,9 +157,9 @@
           "type": "encounter",
           "zone": 116,
           "at": [
-            615,
-            505,
-            69.7
+            596,
+            496,
+            67.8
           ],
           "wake_m": 30,
           "goal": "Confront the drakulv preacher who claimed Bjorn",
@@ -165,9 +170,9 @@
               "type": "boss",
               "name": "Preacher Vrakulv",
               "center": [
-                615,
-                505,
-                69.7
+                596,
+                496,
+                67.8
               ],
               "radius": 30,
               "time_s": 600,
@@ -303,7 +308,8 @@
             "level": 49
           },
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The foisters fall. The forge is further on, in the north-east hills."
         },
         {
           "type": "search",
@@ -451,15 +457,16 @@
           "type": "kill",
           "zone": 116,
           "at": [
-            500,
-            300,
-            95.4
+            508,
+            276,
+            72.5
           ],
           "radius": 50,
           "goal": "Close the road to the drakulv missionaries about 540 m north-west of Huscarl Asbjorn",
           "target": "drakulv missionary",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The missionaries fall on their road. More will come - until the Oath holds it."
         },
         {
           "type": "talk",
@@ -511,7 +518,8 @@
           "goal": "Break the patrolling drakulv about 170 m south of Bjorn the Convert",
           "target": "patrolling drakulv",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The patrols break. The north roads are quiet."
         },
         {
           "type": "talk",
@@ -563,7 +571,8 @@
           "goal": "Hunt the svartalf infiltrators about 280 m north-east of Svein Hammerhand",
           "target": "svartalf infiltrator",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The infiltrators fall without a sound."
         },
         {
           "type": "talk",
@@ -615,15 +624,16 @@
           "goal": "Break the svartalf bloodbinders about 400 m east of Volva Asa",
           "target": "svartalf bloodbinder",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The bloodbinders fall. Just south of them, by the foist's edge, their altar."
         },
         {
           "type": "search",
           "zone": 116,
           "at": [
-            1405,
-            610,
-            101.0
+            1404,
+            640,
+            99.9
           ],
           "goal": "Search the bloodbinders' altar",
           "clue": {
@@ -685,7 +695,8 @@
           "goal": "Hunt the scaled varg snarlers about 630 m west of Halla Bjornsdottir",
           "target": "scaled varg snarler",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The vargs fall, scales and fur. Halla will want the pelts."
         },
         {
           "type": "talk",
@@ -737,21 +748,23 @@
           "goal": "Thin the drakulv armguards about 560 m south-west of Huscarl Asbjorn",
           "target": "drakulv armguard",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The armguards fall in their trenches. The axehands hold further east, by the lines' end."
         },
         {
           "type": "kill",
           "zone": 116,
           "at": [
             900,
-            950,
-            72.6
+            980,
+            70.5
           ],
           "radius": 50,
           "goal": "Thin the drakulv axehands",
           "target": "drakulv axehand",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The axehands fall. The lines are thinner."
         },
         {
           "type": "talk",
@@ -803,7 +816,8 @@
           "goal": "Break the drakulv sacrificers about 410 m south of Volva Asa",
           "target": "drakulv sacrificer",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The sacrificers fall. Just south of them, the rite-fire still burns."
         },
         {
           "type": "search",
@@ -873,7 +887,8 @@
           "goal": "Thin the drakulv protectors about 750 m south-west of Huscarl Asbjorn",
           "target": "drakulv protector",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The protectors fall on the steps."
         },
         {
           "type": "talk",
@@ -917,29 +932,31 @@
           "type": "kill",
           "zone": 116,
           "at": [
-            460,
-            1240,
-            119.3
+            472,
+            1284,
+            71.2
           ],
           "radius": 60,
-          "goal": "Break the drakulv disciples about 920 m south-west of Volva Asa",
+          "goal": "Break the drakulv disciples about 950 m south-west of Volva Asa",
           "target": "drakulv disciple",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The disciples fall, each with a syllable on his lips. The soultrappers come for you."
         },
         {
           "type": "kill",
           "zone": 116,
           "at": [
-            460,
-            1240,
-            119.3
+            472,
+            1284,
+            71.2
           ],
           "radius": 60,
           "goal": "Break the drakulv soultrappers",
           "target": "drakulv soultrapper",
           "count": 2,
-          "id": "s2"
+          "id": "s2",
+          "text": "The soultrappers fall. The Hierophant's half-name has nobody left to carry it."
         },
         {
           "type": "talk",
@@ -985,13 +1002,13 @@
           "type": "reach",
           "zone": 116,
           "at": [
-            1000,
-            1250,
-            71.5
+            840,
+            1290,
+            70.6
           ],
           "radius": 25,
-          "goal": "Climb the hill above the Wyrm-Temple",
-          "text": "A temple cut into the hill, smoke pouring out of its mouth. Drakulv on every step. And south-west, in the dark of the lair, something vast breathing slowly.",
+          "goal": "Go to the foot of the hill the Wyrm-Temple is cut into",
+          "text": "A temple cut into the hill above you, smoke pouring out of its mouth. Drakulv on every step. And south-west, in the dark of the lair, something vast breathing slowly.",
           "id": "s1"
         },
         {
@@ -1021,6 +1038,256 @@
       },
       "requires": "mh_disciples",
       "recap": "You climbed the hill above the Wyrm-Temple: smoke pouring from its mouth, drakulv on every step, and something under the hill breathing slowly. Volva Asa sent you to Volva Groa in the camp to swear the Oath."
+    },
+    {
+      "id": "mh_preachers",
+      "title": "The Preachers on the Road",
+      "level": 38,
+      "giver": "mh_ketil",
+      "offer": "The drakulv missionaries walk the north road west of the camp, preaching Gjalpinulva to anyone who'll stop. Too many stop.\n\nWill you [silence the preachers]? Start with the ones nearest us.",
+      "accept": "silence the preachers",
+      "topics": {},
+      "summary": "Drakulv missionaries preach Gjalpinulva on Malmohus's north road and win converts.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 116,
+          "at": [
+            750,
+            420,
+            74.7
+          ],
+          "radius": 50,
+          "goal": "Silence the drakulv missionaries on the north road about 260 m west of Huscarl Asbjorn",
+          "target": "drakulv missionary",
+          "count": 5,
+          "text": "The missionaries' sermons stop mid-word.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "mh_ketil",
+          "goal": "Tell Huscarl Asbjorn",
+          "say": "Fewer converts this month, then. It's a start.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From King Eirik's Huscarls.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq116_convert_s_broken_amulet",
+              "sq116_missionary_road_bracer"
+            ]
+          }
+        }
+      },
+      "recap": "I silenced the drakulv missionaries preaching on Malmohus's north road.",
+      "chain": "The Drakulv Lines"
+    },
+    {
+      "id": "mh_marodors",
+      "title": "The Backwoods Marodors",
+      "level": 40,
+      "giver": "halla",
+      "offer": "Backwoods marodors - wild men, half-beast - live in the far west of Malmohus, round a bonfire and some huts they didn't build. The drakulv feed them. Then they set them on us.\n\nWill you [hunt the marodors]? And look round their camp: I want to know what the drakulv pay them with.",
+      "accept": "hunt the marodors",
+      "topics": {},
+      "summary": "Backwoods marodors, fed by the drakulv, live in Malmohus's far west round a bonfire and huts.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 116,
+          "at": [
+            162,
+            702,
+            70.6
+          ],
+          "radius": 50,
+          "goal": "Hunt the backwoods marodors in the far west about 860 m west of Halla Bjornsdottir",
+          "target": "backwoods marodor",
+          "count": 5,
+          "text": "The marodors are down. Their bonfire still burns.",
+          "id": "s1"
+        },
+        {
+          "type": "search",
+          "zone": 116,
+          "at": [
+            142,
+            745,
+            70.6
+          ],
+          "goal": "Search the marodors' camp by the bonfire",
+          "clue": {
+            "name": "a drakulv dragon-token",
+            "model": 32031
+          },
+          "text": "By the bonfire, in a heap of gnawed bones: dragon-tokens, the drakulv's own coin. They pay in tokens and meat.",
+          "give": {
+            "name": "Drakulv Dragon-Token"
+          },
+          "id": "s2"
+        },
+        {
+          "type": "talk",
+          "npc": "halla",
+          "goal": "Bring the token to Halla Bjornsdottir",
+          "say": "Tokens. They're buying an army with meat and tin. Svein should see this.",
+          "ending": "default",
+          "id": "s3"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Hunters' Camp.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 70,
+            "copper_per_level": 59,
+            "marks": 7,
+            "items": [],
+            "choice": [
+              "sq116_marodor_fang_ring",
+              "sq116_backwoods_trapper_s_cloak"
+            ]
+          }
+        }
+      },
+      "recap": "I hunted the backwoods marodors in Malmohus's far west and found drakulv dragon-tokens in their camp.",
+      "chain": "The Backwoods"
+    },
+    {
+      "id": "mh_forward_camp",
+      "title": "The Forward Camp",
+      "level": 43,
+      "giver": "mh_ketil",
+      "offer": "The drakulv have a forward camp - lean-tos, a cart, a stack of crates - on the edge of their lines south-west of here. Armguards hold it.\n\nWill you [raid the forward camp]? Kill the armguards and bring me whatever they keep in those crates.",
+      "accept": "raid the forward camp",
+      "topics": {},
+      "summary": "Drakulv armguards hold a forward camp of lean-tos and crates on the edge of Malmohus's drakulv lines.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 116,
+          "at": [
+            720,
+            648,
+            70.6
+          ],
+          "radius": 50,
+          "goal": "Kill the drakulv armguards at the forward camp about 310 m south-west of Huscarl Asbjorn",
+          "target": "drakulv armguard",
+          "count": 4,
+          "text": "The armguards fall among their own lean-tos.",
+          "id": "s1"
+        },
+        {
+          "type": "search",
+          "zone": 116,
+          "at": [
+            720,
+            648,
+            70.6
+          ],
+          "goal": "Search the crate stack at the forward camp",
+          "clue": {
+            "name": "a notched tally-stick",
+            "model": 32031
+          },
+          "text": "In the top crate: a tally-stick, notched in rows - the strength of every post on the lines.",
+          "give": {
+            "name": "Drakulv Tally-Stick"
+          },
+          "id": "s2"
+        },
+        {
+          "type": "talk",
+          "npc": "mh_ketil",
+          "goal": "Bring the tally-stick to Huscarl Asbjorn",
+          "say": "Every post on the lines, counted. The Oath will march on this one day. Today, we just know.",
+          "ending": "default",
+          "id": "s3"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From King Eirik's Huscarls.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 70,
+            "copper_per_level": 59,
+            "marks": 7,
+            "items": [],
+            "choice": [
+              "sq116_armguard_s_orders",
+              "sq116_drakulv_scale_belt",
+              "sq116_huscarl_s_line_breaker_torc"
+            ]
+          }
+        }
+      },
+      "requires": "mh_preachers",
+      "recap": "I raided the drakulv forward camp on the edge of their lines and brought Huscarl Asbjorn their tally-stick."
+    },
+    {
+      "id": "mh_svartalf_scouts",
+      "title": "Svartalf Scouts",
+      "level": 46,
+      "giver": "svein_smith",
+      "offer": "Svartalf infiltrators creep up from the Foist - south-east of here, past the edge of the drakulv lines - and spy on the camp. One of them got into my forge. Nothing was taken, which is what worries me.\n\nWill you [hunt the infiltrators]?",
+      "accept": "hunt the infiltrators",
+      "topics": {},
+      "summary": "Svartalf infiltrators from the Foist creep up to spy on the Hunters' Camp in Malmohus.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 116,
+          "at": [
+            1138,
+            668,
+            158.0
+          ],
+          "radius": 50,
+          "goal": "Hunt the svartalf infiltrators about 220 m south-east of Svein Hammerhand",
+          "target": "svartalf infiltrator",
+          "count": 5,
+          "text": "The infiltrators die in silence, the way they lived.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "svein_smith",
+          "goal": "Tell Svein Hammerhand",
+          "say": "Good. Now I'll find out what they did to my forge.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Hunters' Camp.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq116_infiltrator_s_dark_bracer",
+              "sq116_hammerhand_s_proof_mark"
+            ]
+          }
+        }
+      },
+      "recap": "I hunted the svartalf infiltrators who crept up from the Foist to spy on the Hunters' Camp."
     }
   ]
 }

@@ -36,6 +36,11 @@ namespace DOL.GS
             DbItemTemplate t = TradeItems?.GetItem(page, (eMerchantWindowSlot) slot);
             if (t == null)
                 return;
+            if (t.Id_nb == Backpack.ItemId)                      // a bag upgrade: a backpack place, not an item
+            {
+                Backpack.Buy(player, number, this);
+                return;
+            }
             if (!ValorQuartermasters.IsMade(t.Id_nb))
             {
                 base.OnPlayerBuy(player, item_slot, number);
@@ -106,6 +111,8 @@ namespace DOL.GS
                 Ensure(f.Id, f.Name, f.Price, f.Model, "Made to your class and level (in steps of five) when you buy it: a Fine piece.");
             foreach (var m in Made)
                 Ensure(m.Id, m.Name, m.Price, m.Model, "Made up for you when you buy it.");
+            Ensure(Backpack.ItemId, "Bag upgrade: one more backpack place", Backpack.Price, 488,
+                $"Your backpack grows by one place (this character only), up to {Backpack.Base + Backpack.MaxExtra} in all.");
             foreach (var e in Elixirs)
             {
                 if (GameServer.Database.FindObjectByKey<DbItemTemplate>(e.From) is not DbItemTemplate from)
@@ -156,10 +163,12 @@ namespace DOL.GS
                 if (GameServer.Database.FindObjectByKey<DbItemTemplate>(id) is DbItemTemplate t)
                     list.AddTradeItem(slot / MerchantTradeItems.MAX_ITEM_IN_TRADEWINDOWS, (eMerchantWindowSlot) (slot++ % MerchantTradeItems.MAX_ITEM_IN_TRADEWINDOWS), t);
             }
+            Add(Backpack.ItemId);
             foreach (var f in Fitted) Add(f.Id);
             foreach (var m in Made) Add(m.Id);
             foreach (var e in Elixirs) Add(e.Id);
             foreach (var v in ValorPotions.Kinds) Add(v.Id);
+            Add(ValorPotions.SwiftnessId);
             foreach (var k in NoveltyPotions.Kinds) Add(k.Id);
             Add(LootUses.KitTokenId);
             Add(LootUses.RestorationId);

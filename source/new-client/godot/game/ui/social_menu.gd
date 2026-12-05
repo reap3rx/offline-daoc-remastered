@@ -31,16 +31,6 @@ func open(title: String, entries: Array) -> void:
 	_box.position = (Vector2(area.x * 0.5 - w * 0.5, area.y * 0.55 - h * 0.5)).floor()
 	_box.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_box)
-	var bg := Panel.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.03, 0.025, 0.02, 0.9)
-	sb.border_color = Color(0.62, 0.5, 0.26, 0.95)
-	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(2)
-	bg.add_theme_stylebox_override("panel", sb)
-	bg.size = _box.size
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_box.add_child(bg)
 	var t := UiArt.label(title.to_upper(), 10, UiArt.GOLD_HI)
 	t.position = Vector2(6, 8)
 	t.size = Vector2(w - 12, 14)
@@ -56,6 +46,9 @@ func open(title: String, entries: Array) -> void:
 		if _first == null:
 			_first = b
 		y += row
+	# on parchment like every window of ours (owner 2026-12-04: the controller's item menu "to adapt to the new
+	# parchment UI")
+	load("res://game/ui/parchment_skin.gd").dress_panel(_box, "social_menu")
 	visible = true
 	# (owner 2026-11-23) on top of everything - a bag's item menu came up behind the Hero window - and the only thing
 	# the controller's d-pad can reach while it is open (Pad keeps to the newest "ui_modal"), wrapping top to bottom

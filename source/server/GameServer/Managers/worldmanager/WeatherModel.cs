@@ -39,8 +39,12 @@ public static class WeatherModel
     private static double _sevStart = 0.01, _sevGrow0 = 0.004, _sevGrow1 = 0.012;
     private static int _sevCycle = 3;
     private static double[] _sevMonth = new double[12];
-    private static int _taperAfter = 2, _drySteps = 12;
-    private static double _taperChance = 0.6, _dryFloor = 0.2;
+    private static int _taperAfter = 4, _drySteps = 3;
+    private static double _taperChance = 0.45, _dryFloor = 0.2;
+    // (owner 2026-12-03: "any weather type that lasts more than 2 cycles should start to diminish in how dominant it is ...
+    // good weather is slightly weighted higher than bad weather, unless it's been a while that there has been bad weather")
+    private static int _fadeAfter = 2, _thirstAfter = 18;
+    private static double _fade = 0.8, _fadeGood = 0.92, _thirstGain = 0.06, _thirstMax = 3.0;
     private static double[] _clearing = [0.5, 0.35, 0.1, 0.05, 0, 0, 0, 0];
     private static double[] _cellMonths = new double[12];
     private static double _cellGrid = 40000, _cellSub = 300, _cellLife = 720, _cellSpeed = 150, _cellR0 = 22000, _cellR1 = 42000, _cellChance = 0.012;
@@ -96,6 +100,12 @@ public static class WeatherModel
                     _clearing = Arr(tp.GetProperty("clearing"));
                     _drySteps = tp.GetProperty("dry_steps").GetInt32();
                     _dryFloor = tp.GetProperty("dry_floor").GetDouble();
+                    if (tp.TryGetProperty("fade_after", out JsonElement fa)) _fadeAfter = fa.GetInt32();
+                    if (tp.TryGetProperty("fade", out JsonElement fd)) _fade = fd.GetDouble();
+                    if (tp.TryGetProperty("fade_good", out JsonElement fg)) _fadeGood = fg.GetDouble();
+                    if (tp.TryGetProperty("thirst_after", out JsonElement ta)) _thirstAfter = ta.GetInt32();
+                    if (tp.TryGetProperty("thirst_gain", out JsonElement tg)) _thirstGain = tg.GetDouble();
+                    if (tp.TryGetProperty("thirst_max", out JsonElement tm)) _thirstMax = tm.GetDouble();
                 }
                 JsonElement sv = r.GetProperty("severe");
                 _sevStart = sv.GetProperty("start").GetDouble();
@@ -209,9 +219,11 @@ public static class WeatherModel
     /// <summary>The rainy states (showery, front, stormy, gale).</summary>
     private static bool Wet(int s) => s is 4 or 5 or 6 or 7;
 
-    private static int Step(int prev, double[] pi, double hour, double warm, double uStay, double uProp, double uAcc, int dry)
+    private static int Step(int prev, double[] pi, double hour, double warm, double uStay, double uProp, double uAcc, int dry, int run)
     {
-        if (uStay < _stay[prev])
+        // a spell wears out: past its second step, the weather holds a little less each step (clear and fair the slowest)
+        double stay = _stay[prev] * Math.Pow(prev is 0 or 1 ? _fadeGood : _fade, Math.Max(0, run - _fadeAfter));
+        if (uStay < stay)
             return prev;
         double[] q = _next[prev];
         double qs = 0;
@@ -239,7 +251,11 @@ public static class WeatherModel
         double fwd = q[j] / qs;
         double acc = tg[j] * back / Math.Max(tg[prev] * fwd, 1e-12);
         if (Wet(j) && !Wet(prev))          // (owner 2026-11-30: rain comes back slowly after a dry spell)
+        {
             acc *= Math.Min(1.0, _dryFloor + (1.0 - _dryFloor) * dry / _drySteps);
+            if (dry > _thirstAfter)        // (owner 2026-12-03: ... and after a long one it is owed: rain grows likelier)
+                acc *= Math.Min(_thirstMax, 1.0 + _thirstGain * (dry - _thirstAfter));
+        }
         return uAcc < acc ? j : prev;
     }
 
@@ -254,7 +270,7 @@ public static class WeatherModel
             pi0[i] /= 100.0;
         int s = Pick(pi0, U01(reg, k0, 11));
         double pressure = _sevStart;
-        int severeLeft = 0, wetRun = 0, dry = 99;
+        int severeLeft = 0, wetRun = 0, dry = 99, run = 0, last = -1;
         var states = new int[kTo - k0 + 1];
         for (long k = k0; k <= kTo; k++)
         {
@@ -264,7 +280,7 @@ public static class WeatherModel
             for (int i = 0; i < NS; i++)
                 pi[i] /= 100.0;
             double warm = Math.Max(0.0, Math.Cos(2 * Math.PI * (doyF - 200.0) / 365.0));
-            if ((d.DayNo >= -7 && d.DayNo <= 0) || (d.DayNo == 1 && d.Hour < 3))
+            if ((d.DayNo >= WorldCalendar.FirstDay - 7 && d.DayNo <= WorldCalendar.FirstDay) || (d.DayNo == WorldCalendar.FirstDay + 1 && d.Hour < 3))
             {
                 s = 0;                      // (owner 2026-11-30: a new world's first day is clear - and the days before it, which the far east of a realm still sees)
                 severeLeft = 0;
@@ -282,7 +298,7 @@ public static class WeatherModel
                 s = 9;                                         // a long rain tapers off to drizzle (owner 2026-11-30: "it rains too much")
             else
             {
-                s = Step(s, pi, d.Hour, warm, U01(reg, k, 13), U01(reg, k, 17), U01(reg, k, 18), dry);
+                s = Step(s, pi, d.Hour, warm, U01(reg, k, 13), U01(reg, k, 17), U01(reg, k, 18), dry, run);
                 if (((k % _sevCycle) + _sevCycle) % _sevCycle == 0)
                 {
                     if (U01(reg, k, 14) < pressure * _sevMonth[d.Month])
@@ -305,6 +321,8 @@ public static class WeatherModel
                 wetRun = 0;
                 dry = s is 8 or 9 ? 0 : dry + 1;
             }
+            run = s == last ? run + 1 : 1;     // (how many steps this kind has held)
+            last = s;
             states[k - k0] = s;
         }
         return (k0, states);

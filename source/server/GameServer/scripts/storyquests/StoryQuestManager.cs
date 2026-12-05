@@ -86,8 +86,8 @@ namespace DOL.GS.StoryQuests
                     foreach (StoryQuestDef q in file.Quests)
                     {
                         q.File = file;
-                        // (owner 2026-11-22: "There's nothing stopping them from trying" - a quest's level is a
-                        // recommendation, shown con-coloured in the quest log, not a gate)
+                        // (a quest's level is the level you can take it from - Gate; owner 2026-12-03, replacing
+                        // 2026-11-22's recommendation)
                         if (q.MinLevel <= 0)
                             q.MinLevel = 1;
                         _quests[q.Id] = q;
@@ -204,9 +204,15 @@ namespace DOL.GS.StoryQuests
 
         // ---------------------------------------------------------------- who can take what
 
+        /// <summary>The level a quest can be taken from (owner 2026-12-03: "Quests that are above your level are showing up
+        /// as takeable ... They should still be doable after you pass that level, and still reward you at your level, but
+        /// should not be able to be taken until you get to the appropriate level"): its level - capped at 50, so the
+        /// post-50 stories stay open to a level 50.</summary>
+        public static int Gate(StoryQuestDef q) => q == null ? 1 : Math.Min(50, Math.Max(1, Math.Max(q.MinLevel, q.Level)));
+
         public static bool CanTake(GamePlayer p, StoryQuestDef q)
         {
-            if (p == null || q == null || p.Level < q.MinLevel)
+            if (p == null || q == null || p.Level < Gate(q))
                 return false;
             if (q.Classes.Count > 0 && !q.Classes.Contains(p.CharacterClass.ID))
                 return false;
@@ -254,6 +260,22 @@ namespace DOL.GS.StoryQuests
 
         public static void OnInteract(GamePlayer p, StoryNpc npc)
         {
+            // something to look at (a body on the shore): a search step done by clicking them
+            foreach (StoryQuest s in Active(p).ToList())
+                if (s.Step_ is StepDef sst && sst.Type == "search" && Same(sst.Npc, npc.Def.Id) && string.IsNullOrEmpty(s.Choosing))
+                {
+                    if (p.IsWithinRadius(npc, 400))
+                        StepDone(p, s);
+                    else
+                        p.Out.SendMessage("You need to be closer.", eChatType.CT_System, eChatLoc.CL_SystemWindow);
+                    return;
+                }
+            // a ferryman with nothing else for you: the crossing
+            if (npc.Def.Ferry != null && !Active(p).Any(s => s.Step_ is StepDef fs && fs.Type is "talk" or "choice" && Same(fs.Npc, npc.Def.Id)))
+            {
+                StoryDialog.Say(p, npc, Words(npc.Def.Ferry.Greet, p), "idle");
+                return;
+            }
             // a step here: its words (a talk step without a keyword is done by the click)
             foreach (StoryQuest s in Active(p).ToList())
             {
@@ -265,6 +287,16 @@ namespace DOL.GS.StoryQuests
                 StepDef st = s.Step_;
                 if (st == null || st.Type is not ("talk" or "choice") || !Same(st.Npc, npc.Def.Id))
                     continue;
+                if (st.Script.Count > 0)
+                {
+                    RunScript(p, s, st);
+                    return;
+                }
+                if (st.Talk.Count > 0)
+                {
+                    ShowNode(p, npc, s.Def, s, st.Id, st.Talk[0], null);
+                    return;
+                }
                 StoryDialog.Say(p, npc, Words(st.Say, p), st.Type == "choice" ? "choice" : "talk", null, s);
                 if (st.Type == "talk" && string.IsNullOrEmpty(st.Keyword))
                     StepDone(p, s);
@@ -272,6 +304,11 @@ namespace DOL.GS.StoryQuests
             }
             // a quest to give
             StoryQuestDef offer = _quests.Values.FirstOrDefault(q => Same(q.Giver, npc.Def.Id) && CanTake(p, q));
+            if (offer != null && offer.Talk.Count > 0)
+            {
+                ShowNode(p, npc, offer, null, "offer", offer.Talk[0], null);
+                return;
+            }
             if (offer != null)
             {
                 StoryDialog.Say(p, npc, Words(offer.Offer, p) + (offer.Group ? "\n\n(This is a task for a group - you may want help with it.)" : ""),
@@ -282,7 +319,8 @@ namespace DOL.GS.StoryQuests
             StoryQuest mine = Active(p).FirstOrDefault(s => Same(s.Def.Giver, npc.Def.Id));
             if (mine?.Step_ != null)
             {
-                StoryDialog.Say(p, npc, $"{mine.Step_.Goal}. I'm counting on you.", "talk", null, mine);
+                StoryDialog.Say(p, npc, !string.IsNullOrEmpty(mine.Def.Waiting) ? Words(mine.Def.Waiting, p)
+                    : $"{mine.Step_.Goal}. I'm counting on you.", "talk", null, mine);
                 return;
             }
             if (!string.IsNullOrEmpty(npc.Def.Idle))
@@ -292,6 +330,16 @@ namespace DOL.GS.StoryQuests
         public static void OnWhisper(GamePlayer p, StoryNpc npc, string text)
         {
             text = (text ?? "").Trim();
+            if (text.StartsWith("#r ", StringComparison.Ordinal))
+            {
+                OnReply(p, npc, text);
+                return;
+            }
+            if (npc.Def.Ferry != null && Same(text, npc.Def.Ferry.Word))
+            {
+                Ferry(p, npc);
+                return;
+            }
             foreach (StoryQuest s in Active(p).ToList())
             {
                 StepDef st = s.Step_;
@@ -301,7 +349,11 @@ namespace DOL.GS.StoryQuests
                 {
                     string pick = Choices(s, s.Choosing).FirstOrDefault(t => Same(t.Name, text))?.Id_nb;
                     if (pick != null)
-                        s.Complete(s.Choosing, pick);
+                    {
+                        string ended = s.Choosing;
+                        s.Complete(ended, pick);
+                        CompanionSays(p, s.Def.Endings.TryGetValue(ended, out EndingDef ed) ? ed.Companion : null);
+                    }
                     else
                         OfferChoice(p, npc, s, s.Choosing);
                     RefreshIndicators(p);
@@ -329,15 +381,7 @@ namespace DOL.GS.StoryQuests
             {
                 if (Same(q.Accept, text))
                 {
-                    var sq = new StoryQuest(p, q);
-                    if (!p.AddQuest(sq))
-                        return;
-                    sq.QuestGiver = npc;
-                    sq.RebuildGoals();
-                    p.Out.SendQuestUpdate(sq);
-                    StoryDialog.Log(p, sq);
-                    RefreshIndicators(p);
-                    StepEntered(p, sq);
+                    Take(p, npc, q);
                     return;
                 }
                 if (q.Topics.FirstOrDefault(kv => Same(kv.Key, text)) is var t && t.Value != null)
@@ -346,6 +390,103 @@ namespace DOL.GS.StoryQuests
                     return;
                 }
             }
+        }
+
+        // ---------------------------------------------------------------- conversations (owner 2026-12-04)
+
+        // what each player has heard of each conversation (by quest, step or "offer", and node): replies that lead back to
+        // it are marked asked. Forgotten when the step moves on, or after a while.
+        static readonly ConcurrentDictionary<string, HashSet<string>> _heard = new();
+
+        static string HeardKey(GamePlayer p, string questId, string where) => $"{p.ObjectId}|{questId}|{where}";
+
+        /// <summary>One node of a conversation shown: its words (with `said` before them - an answer you were just given
+        /// by the same person) and your replies.</summary>
+        static void ShowNode(GamePlayer p, StoryNpc npc, StoryQuestDef q, StoryQuest s, string where, TalkNode node, string said)
+        {
+            var heard = _heard.GetOrAdd(HeardKey(p, q.Id, where), _ => new HashSet<string>(StringComparer.OrdinalIgnoreCase));
+            string text = Words(node.Say, p);
+            if (!string.IsNullOrEmpty(said))
+                text = said + "\n\n" + text;
+            lock (heard)
+            {
+                StoryDialog.Converse(p, npc, q, s, where, node, text, heard);
+                heard.Add(node.Id);
+            }
+        }
+
+        public static TalkNode Node(List<TalkNode> talk, string id) => talk?.FirstOrDefault(n => Same(n.Id, id));
+
+        /// <summary>"#r &lt;quest&gt; &lt;step|offer&gt; &lt;node&gt; &lt;n&gt;": a reply picked. Only a reply of the
+        /// conversation that is open for you now - the step you're on, or an offer you can take - counts.</summary>
+        static void OnReply(GamePlayer p, StoryNpc npc, string text)
+        {
+            string[] a = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (a.Length < 5 || !int.TryParse(a[4], out int i) || Quest(a[1]) is not StoryQuestDef q)
+                return;
+            string where = a[2];
+            if (where == "offer")
+            {
+                if (!Same(q.Giver, npc.Def.Id) || !CanTake(p, q) || Node(q.Talk, a[3]) is not TalkNode on || i < 0 || i >= on.Replies.Count)
+                    return;
+                ReplyDef r = on.Replies[i];
+                if (!string.IsNullOrEmpty(r.Go) && Node(q.Talk, r.Go) is TalkNode go)
+                {
+                    ShowNode(p, npc, q, null, "offer", go, null);
+                    return;
+                }
+                if (!r.Accept)
+                    return;                                 // (leave: the page closes)
+                _heard.TryRemove(HeardKey(p, q.Id, "offer"), out _);
+                StoryQuest sq = Take(p, npc, q);
+                if (sq == null)
+                    return;
+                string thanks = Words(r.Say, p);
+                // the first step is with them too: the talk goes on; else their thanks, the lead to where you go next
+                if (sq.Step_ is StepDef first && first.Type is "talk" or "choice" && Same(first.Npc, npc.Def.Id) && first.Talk.Count > 0)
+                    ShowNode(p, npc, q, sq, first.Id, first.Talk[0], thanks);
+                else if (!string.IsNullOrEmpty(thanks))
+                    StoryDialog.Say(p, npc, thanks, "talk", null, sq);
+                return;
+            }
+            StoryQuest s = Doing(p, q.Id);
+            StepDef st = s?.Step_;
+            if (st == null || !Same(st.Id, where) || !Same(st.Npc, npc.Def.Id) || !string.IsNullOrEmpty(s.Choosing) ||
+                Node(st.Talk, a[3]) is not TalkNode n || i < 0 || i >= n.Replies.Count)
+                return;
+            ReplyDef rp = n.Replies[i];
+            switch (rp.Role)
+            {
+                case "go":
+                    if (Node(st.Talk, rp.Go) is TalkNode next)
+                        ShowNode(p, npc, q, s, st.Id, next, null);
+                    return;
+                case "choose":
+                    try { ChoiceMade?.Invoke(p, s, st, new OptionDef { Keyword = rp.Text, Say = rp.Say, Next = rp.Next, Ending = rp.Ending }); }
+                    catch (Exception ex) { log.Error($"Story quests: {s.QuestId} choice {rp.Text}", ex); }
+                    _heard.TryRemove(HeardKey(p, q.Id, st.Id), out _);
+                    Advance(p, s, rp.Next, rp.Ending, Words(rp.Say, p), npc);
+                    return;
+                case "done":
+                    _heard.TryRemove(HeardKey(p, q.Id, st.Id), out _);
+                    StepDone(p, s, Words(rp.Say, p), npc);
+                    return;
+            }
+        }
+
+        /// <summary>You take a quest: on your list, the journal told, its first step begun.</summary>
+        static StoryQuest Take(GamePlayer p, StoryNpc npc, StoryQuestDef q)
+        {
+            var sq = new StoryQuest(p, q);
+            if (!p.AddQuest(sq))
+                return null;
+            sq.QuestGiver = npc;
+            sq.RebuildGoals();
+            p.Out.SendQuestUpdate(sq);
+            StoryDialog.Log(p, sq);
+            RefreshIndicators(p);
+            StepEntered(p, sq);
+            return sq;
         }
 
         static string Words(string s, GamePlayer p)
@@ -367,17 +508,28 @@ namespace DOL.GS.StoryQuests
 
         // ---------------------------------------------------------------- steps
 
-        static void StepDone(GamePlayer p, StoryQuest s)
+        static void StepDone(GamePlayer p, StoryQuest s) => StepDone(p, s, null, null);
+
+        /// <param name="said">their answer to what ended the step (a conversation's reply), shown if they've nothing more</param>
+        /// <param name="by">who said it</param>
+        static void StepDone(GamePlayer p, StoryQuest s, string said, StoryNpc by)
         {
             StepDef st = s.Step_;
             if (st == null)
                 return;
-            if (!string.IsNullOrEmpty(st.Text) && st.Type is not ("talk" or "choice"))
+            bool world = st.Type is not ("talk" or "choice" or "scene") || st.Script.Count > 0;
+            if (!string.IsNullOrEmpty(st.Text) && world && string.IsNullOrEmpty(st.Scene))   // (a scene says it as a page)
                 p.Out.SendMessage(Words(st.Text, p), eChatType.CT_Important, eChatLoc.CL_SystemWindow);
-            Advance(p, s, st.Next, st.Ending);
+            string scene = world && !string.IsNullOrEmpty(st.Scene) ? Words(st.Scene, p) : null;
+            Advance(p, s, st.Next, st.Ending, said, by);
+            // the moment as a page of the story, with what to do now under it (not when the quest ended: its end says)
+            if (scene != null)
+                StoryDialog.Scene(p, s, scene, Doing(p, s.QuestId)?.Step_?.Goal);
         }
 
-        static void Advance(GamePlayer p, StoryQuest s, string next, string ending)
+        static void Advance(GamePlayer p, StoryQuest s, string next, string ending) => Advance(p, s, next, ending, null, null);
+
+        static void Advance(GamePlayer p, StoryQuest s, string next, string ending, string said, StoryNpc by)
         {
             StepDef st = s.Step_;
             if (st?.Give != null)
@@ -396,7 +548,7 @@ namespace DOL.GS.StoryQuests
             ClearStepWorld(p, s);
             if (!string.IsNullOrEmpty(ending))
             {
-                Finish(p, s, ending);
+                Finish(p, s, ending, said, by);
                 return;
             }
             if (string.IsNullOrEmpty(next))
@@ -406,7 +558,7 @@ namespace DOL.GS.StoryQuests
             }
             if (next == null)
             {
-                Finish(p, s, "default");
+                Finish(p, s, "default", said, by);
                 return;
             }
             s.SetStep(next);
@@ -414,6 +566,25 @@ namespace DOL.GS.StoryQuests
             StoryDialog.Log(p, s);
             RefreshIndicators(p);
             StepEntered(p, s);
+            // one conversation in one sitting (owner 2026-12-04: "Closing out the window, and then interacting with her
+            // again then gives me the next step, so that just doesn't flow well"): the next step is with the same person,
+            // so they go straight on - their answer first
+            if (by != null && s.Step_ is StepDef ns && ns.Type is "talk" or "choice" && Same(ns.Npc, by.Def.Id) &&
+                by.ObjectState == GameObject.eObjectState.Active)
+            {
+                if (ns.Talk.Count > 0)
+                    ShowNode(p, by, s.Def, s, ns.Id, ns.Talk[0], said);
+                else
+                {
+                    StoryDialog.Say(p, by, (string.IsNullOrEmpty(said) ? "" : said + "\n\n") + Words(ns.Say, p),
+                        ns.Type == "choice" ? "choice" : "talk", null, s);
+                    if (ns.Type == "talk" && string.IsNullOrEmpty(ns.Keyword))
+                        StepDone(p, s);
+                }
+                return;
+            }
+            if (by != null && !string.IsNullOrEmpty(said))
+                StoryDialog.Say(p, by, said, "talk", null, s);
         }
 
         /// <summary>A step begun: a talk step whose npc isn't there yet comes; the marker moves.</summary>
@@ -421,32 +592,39 @@ namespace DOL.GS.StoryQuests
         {
             _markers.TryRemove(p, out _);
             Look(p, s);
+            CompanionSays(p, s.Step_?.Companion);
             try { StepBegan?.Invoke(p, s); }
             catch (Exception ex) { log.Error($"Story quests: {s.QuestId} step {s.StepId}", ex); }
         }
 
-        static void Finish(GamePlayer p, StoryQuest s, string ending)
+        static void Finish(GamePlayer p, StoryQuest s, string ending) => Finish(p, s, ending, null, null);
+
+        static void Finish(GamePlayer p, StoryQuest s, string ending, string said, StoryNpc saidBy)
         {
             EndingDef e = ending != null && s.Def.Endings.TryGetValue(ending, out var ed) ? ed : null;
             RewardsDef r = e?.Rewards ?? s.Def.Rewards;
+            // (an answer just given by the one who ends it comes first, in the same page)
+            string Lead(string t) => string.IsNullOrEmpty(said) ? t : string.IsNullOrEmpty(t) ? said : said + "\n\n" + t;
             if (r != null && r.Choice.Count > 1 && Npc(s.Step_?.Npc) is StoryNpc npc)
             {
                 s.SetChoosing(ending);
                 s.RebuildGoals();
                 p.Out.SendQuestUpdate(s);
-                OfferChoice(p, npc, s, ending, Words(e?.Text, p));
+                OfferChoice(p, npc, s, ending, Lead(Words(e?.Text, p)));
                 return;
             }
-            if (!string.IsNullOrEmpty(e?.Text))
+            string endText = Lead(Words(e?.Text, p));
+            if (!string.IsNullOrEmpty(endText))
             {
-                if (Npc(s.Step_?.Npc) is StoryNpc by)
-                    StoryDialog.Say(p, by, Words(e.Text, p), "end", null, s, ending);
+                if ((saidBy ?? Npc(s.Step_?.Npc)) is StoryNpc by)
+                    StoryDialog.Say(p, by, endText, "end", null, s, ending);
                 else
-                    p.Out.SendMessage(Words(e.Text, p), eChatType.CT_Important, eChatLoc.CL_SystemWindow);
+                    p.Out.SendMessage(endText, eChatType.CT_Important, eChatLoc.CL_SystemWindow);
             }
             s.Complete(ending, null);
             RefreshIndicators(p);
             ClearMarker(p);
+            CompanionSays(p, e?.Companion);
             try { Finished?.Invoke(p, s, ending); }
             catch (Exception ex) { log.Error($"Story quests: {s.QuestId} finished", ex); }
         }
@@ -483,8 +661,10 @@ namespace DOL.GS.StoryQuests
         static void OfferChoice(GamePlayer p, StoryNpc npc, StoryQuest s, string ending, string said = null)
         {
             var names = Choices(s, ending).Select(t => $"[{t.Name}]");
-            string pick = "Take what will serve you best: " + string.Join(", ", names) + ".";
-            StoryDialog.Say(p, npc, string.IsNullOrEmpty(said) ? pick : said + "\n\n" + pick, "reward", null, s, ending);
+            // (the new client shows the items to pick from on the page itself; the old one answers by [name])
+            string pick = NewClient.Is(p) ? "" : "Take what will serve you best: " + string.Join(", ", names) + ".";
+            string words = string.IsNullOrEmpty(said) ? pick : string.IsNullOrEmpty(pick) ? said : said + "\n\n" + pick;
+            StoryDialog.Say(p, npc, string.IsNullOrEmpty(words) ? "Take what will serve you best." : words, "reward", null, s, ending);
         }
 
         // ---------------------------------------------------------------- rewards
@@ -517,8 +697,8 @@ namespace DOL.GS.StoryQuests
             int lvl = p.Level;
             // a share of a level at YOUR level, whatever the quest's (owner 2026-11-22: "you can't 'outlevel' quests ...
             // you still get level appropriate rewards, since the goal is to make every zone relevant all the time")
-            long levelXp = XpAtLevel(lvl);
-            long xp = (long) (Math.Max(0, levelXp) * r.XpPct / 100.0);
+            // ... and at least half again what the same time spent grinding would pay (ContentXp, owner 2026-12-03)
+            long xp = (long) (ContentXp.Quest(lvl, r.XpPct) * ContentXp.Rate);
             if (xp > 0 && lvl < 50)
                 p.GainExperience(eXPSource.Quest, xp, false);
             long copper = (long) r.CopperPerLevel * lvl;
@@ -574,6 +754,11 @@ namespace DOL.GS.StoryQuests
                             wanted.Add(d.Id);
                         Look(p, s);
                     }
+                    // the people a finished story left behind (Muirne home, spellbound; Fergal alone on the dock)
+                    foreach (StoryNpcDef d in _npcDefs.Values.Where(d => d.During.Count > 0 && d.ShownIf != null))
+                        if (Meets(p, d.ShownIf))
+                            wanted.Add(d.Id);
+                    Sight(p);
                 }
                 if (now >= _nextAside)                      // (the old givers a story person replaces, still out of the way)
                 {
@@ -585,7 +770,7 @@ namespace DOL.GS.StoryQuests
                 foreach (string id in wanted)
                 {
                     _npcWanted[id] = now;
-                    if (Npc(id) == null && _npcDefs.TryGetValue(id, out var d))
+                    if (Npc(id) == null && _npcDefs.TryGetValue(id, out var d) && !(_gone.TryGetValue(id, out long g) && now - g < 15_000))
                         Spawn(d);
                 }
                 foreach (var (id, npc) in _npcs.ToArray())
@@ -640,6 +825,10 @@ namespace DOL.GS.StoryQuests
                     if (dist <= st.WakeM)
                         StartEncounter(p, s, st, z);
                     break;
+                case "scene":
+                    if (st.At == null || dist <= st.Radius)
+                        ShowScene(p, s, st, false);
+                    break;
             }
             Marker(p, s, st, z, at);
         }
@@ -685,6 +874,21 @@ namespace DOL.GS.StoryQuests
             string key = Key(p, s);
             if (_clues.TryGetValue(key, out StoryClue c) && c.ObjectState == GameObject.eObjectState.Active)
                 return;
+            if (st.Clue?.Near > 0 && ZoneOf(st.Zone)?.ZoneRegion?.Objects is GameObject[] objs)
+            {
+                // (owner 2026-12-04: "The pillar of light should be on the tanner's rack, not the fire")
+                double best = 1600.0 * 1600.0;
+                foreach (GameObject o in objs)
+                    if (o is GameStaticItem gi && gi is not StoryClue && gi.Model == st.Clue.Near && gi.ObjectState == GameObject.eObjectState.Active)
+                    {
+                        double d2 = (gi.X - at.X) * (gi.X - at.X) + (gi.Y - at.Y) * (gi.Y - at.Y);
+                        if (d2 < best)
+                        {
+                            best = d2;
+                            at = new Vector3(gi.X, gi.Y, gi.Z);
+                        }
+                    }
+            }
             c = new StoryClue
             {
                 Owner = p, QuestId = s.QuestId, StepId = s.StepId,
@@ -728,15 +932,45 @@ namespace DOL.GS.StoryQuests
                 int left = Math.Max(0, st.Count - s.Count);
                 int want = Math.Min(left, Math.Min(4, Crowd(p, st.Count)));
                 Zone z = ZoneOf(st.Zone);
+                // (an ambush comes from somewhere: down from the camp - owner 2026-12-04)
+                Vector3 from = st.From != null ? ToWorld(st.Zone, st.From) : at;
+                double r = st.From != null ? 4 : st.Radius;
                 while (list.Count < want)
                 {
-                    StoryMob m = MakeMob(st.Mob, z, at, st.Radius, s.Def);
+                    StoryMob m = MakeMob(st.Mob, z, from, r, s.Def);
                     if (m == null)
                         break;
                     m.QuestKey = key;
                     list.Add(m);
+                    if (st.Ambush)
+                        Aggro(m, p);
+                }
+                // the ones that come with them, once (Maol's skinner)
+                if (st.With.Count > 0 && _withSpawned.TryAdd(key, true))
+                {
+                    var with = _mobs.GetOrAdd(key + "|with", _ => new List<StoryMob>());
+                    foreach (NpcDef w in st.With)
+                        for (int i = 0; i < Math.Max(1, w.Count); i++)
+                        {
+                            StoryMob m = MakeMob(w, z, from, r + 2, s.Def);
+                            if (m == null)
+                                continue;
+                            m.QuestKey = key;
+                            lock (with)
+                                with.Add(m);
+                            if (st.Ambush)
+                                Aggro(m, p);
+                        }
                 }
             }
+        }
+
+        static readonly ConcurrentDictionary<string, bool> _withSpawned = new();
+
+        static void Aggro(StoryMob m, GamePlayer p)
+        {
+            if (m.Brain is StandardMobBrain b)
+                b.AddToAggroList(p, 100);
         }
 
         /// <summary>A group quest grows with the group as events do: +15% a person, at most double.</summary>
@@ -826,6 +1060,8 @@ namespace DOL.GS.StoryQuests
                         if (!match || (st.Zone > 0 && dead.CurrentZone?.ID != st.Zone && st.Mob == null))
                             continue;
                         int n = s.Count + 1;
+                        if (n >= st.Count && !string.IsNullOrEmpty(st.LastWords))
+                            NpcSpeech.Say(dead, Words(st.LastWords, p), 2400);
                         if (n >= st.Count)
                             StepDone(p, s);
                         else
@@ -919,11 +1155,14 @@ namespace DOL.GS.StoryQuests
             string key = Key(p, s);
             if (_clues.TryRemove(key, out StoryClue c) && c.ObjectState == GameObject.eObjectState.Active)
                 c.RemoveFromWorld();
-            if (_mobs.TryRemove(key, out var list))
-                lock (list)
-                    foreach (StoryMob m in list)
-                        if (m.ObjectState == GameObject.eObjectState.Active && m.IsAlive && !m.InCombat)
-                            m.RemoveFromWorld();
+            foreach (string k in new[] { key, key + "|with" })
+                if (_mobs.TryRemove(k, out var list))
+                    lock (list)
+                        foreach (StoryMob m in list)
+                            if (m.ObjectState == GameObject.eObjectState.Active && m.IsAlive && !m.InCombat)
+                                m.RemoveFromWorld();
+            _withSpawned.TryRemove(key, out _);
+            _sceneShown.TryRemove(key, out _);
             _encounterRetry.TryRemove(key, out _);
             if (_encounters.TryRemove(key, out ChainRuntime chain))
             {
@@ -955,7 +1194,7 @@ namespace DOL.GS.StoryQuests
             foreach (StoryNpc n in _npcs.Values)
             {
                 if (n.ObjectState != GameObject.eObjectState.Active || n.CurrentRegion != p.CurrentRegion || n.InCombat ||
-                    !n.IsWithinRadius(p, BARK_RANGE))
+                    !n.IsWithinRadius(p, BARK_RANGE) || !n.IsVisibleTo(p))
                     continue;
                 string key = p.ObjectId + "|" + n.Def.Id;
                 if (_barked.TryGetValue(key, out long t) && now - t < BARK_EVERY_MS)
@@ -972,7 +1211,7 @@ namespace DOL.GS.StoryQuests
         {
             foreach (StoryQuest s in Active(p))
                 if (s.Step_ is StepDef st && st.Type is "talk" or "choice" && Same(st.Npc, n.Def.Id) && string.IsNullOrEmpty(s.Choosing))
-                    return Words(st.Say, p);
+                    return Words(st.Talk.Count > 0 ? st.Talk[0].Say : st.Say, p);
             if (_quests.Values.Any(q => Same(q.Giver, n.Def.Id) && CanTake(p, q)))
                 return !string.IsNullOrEmpty(n.Def.Idle) ? Words(n.Def.Idle, p) : null;
             return null;
@@ -985,6 +1224,227 @@ namespace DOL.GS.StoryQuests
             foreach (StoryQuest s in Active(p).ToList())
                 ClearStepWorld(p, s);
             _markers.TryRemove(p, out _);
+            foreach (string k in _heard.Keys.Where(k => k.StartsWith(p.ObjectId + "|", StringComparison.Ordinal)).ToList())
+                _heard.TryRemove(k, out _);
+            foreach (string k in _sight.Keys.Where(k => k.StartsWith(p.ObjectId + "|", StringComparison.Ordinal)).ToList())
+                _sight.TryRemove(k, out _);
+            foreach (string k in _poseSent.Keys.Where(k => k.StartsWith(p.ObjectId + "|", StringComparison.Ordinal)).ToList())
+                _poseSent.TryRemove(k, out _);
+        }
+
+        // ---------------------------------------------------------------- who sees whom, and how they stand (owner 2026-12-04)
+
+        static bool OnStep(GamePlayer p, string questStep)
+        {
+            int slash = questStep.IndexOf('/');
+            return slash > 0 && Doing(p, questStep[..slash]) is StoryQuest s && Same(s.StepId, questStep[(slash + 1)..]);
+        }
+
+        /// <summary>Any of the terms true for them: "quest" (done), "quest:ending" (done that way), "quest/step" (on it).</summary>
+        public static bool Meets(GamePlayer p, string terms)
+        {
+            if (p == null || string.IsNullOrWhiteSpace(terms))
+                return false;
+            foreach (string t in terms.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                if (t.Contains('/'))
+                {
+                    if (OnStep(p, t))
+                        return true;
+                }
+                else if (t.IndexOf(':') is int c and > 0)
+                {
+                    string q = t[..c], e = t[(c + 1)..];
+                    if (p.GetFinishedQuests().OfType<StoryQuest>().Any(x => Same(x.QuestId, q) && Same(x.EndingTaken, e)))
+                        return true;
+                }
+                else if (Done(p, t))
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>Whether this player sees a story person (StoryNpc.IsVisibleTo): HiddenIf hides; with ShownIf, only
+        /// those it names - or anyone on one of its During steps.</summary>
+        public static bool SeenBy(GamePlayer p, StoryNpcDef d)
+        {
+            if (p == null || d == null)
+                return true;
+            if (d.HiddenIf != null && Meets(p, d.HiddenIf))
+                return false;
+            if (d.ShownIf == null || Meets(p, d.ShownIf))
+                return true;
+            return d.During.Any(x => OnStep(p, x));
+        }
+
+        public static string PoseFor(GamePlayer p, StoryNpcDef d)
+        {
+            foreach (var (step, pose) in d.Poses)
+                if (OnStep(p, step))
+                    return pose ?? "";
+            return d.Pose ?? "";
+        }
+
+        static readonly ConcurrentDictionary<string, bool> _sight = new();      // "<player>|<npc oid>": seen last tick
+        static readonly ConcurrentDictionary<string, string> _poseSent = new(); // "<player>|<npc oid>": the pose sent
+
+        /// <summary>Once a second: a story person who just went out of someone's sight leaves their screen (the world
+        /// update only stops sending it), and how each one in sight stands is told to the new client ("#POSE|oid|pose").</summary>
+        static void Sight(GamePlayer p)
+        {
+            foreach (StoryNpc n in _npcs.Values)
+            {
+                if (n.ObjectState != GameObject.eObjectState.Active || n.CurrentRegion != p.CurrentRegion || !n.IsWithinRadius(p, 7000))
+                    continue;
+                string key = p.ObjectId + "|" + n.ObjectID;
+                bool seen = SeenBy(p, n.Def);
+                if (n.Def.ShownIf != null || n.Def.HiddenIf != null)
+                {
+                    if (_sight.TryGetValue(key, out bool was) && was && !seen)
+                    {
+                        log.Info($"Story quests: {n.Def.Id} leaves {p.Name}'s sight");
+                        p.Out.SendObjectRemove(n);
+                        _poseSent.TryRemove(key, out _);
+                    }
+                    _sight[key] = seen;
+                }
+                if (!seen)
+                    continue;
+                string pose = PoseFor(p, n.Def);
+                if ((_poseSent.TryGetValue(key, out string sent) ? sent : "") != pose)
+                {
+                    NewClient.Send(p, $"#POSE|{n.ObjectID}|{pose}");
+                    _poseSent[key] = pose;
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------- scene pages, the ferry, scripted moments
+
+        static readonly ConcurrentDictionary<string, long> _sceneShown = new();
+
+        /// <summary>A scene step's page: the moment, and a button that moves the story on. Shown on arrival, and again
+        /// a while later if it was closed without it.</summary>
+        static void ShowScene(GamePlayer p, StoryQuest s, StepDef st, bool force)
+        {
+            string key = Key(p, s);
+            if (!force && _sceneShown.TryGetValue(key, out long at) && Now - at < 45_000)
+                return;
+            _sceneShown[key] = Now;
+            string text = Words(!string.IsNullOrEmpty(st.Scene) ? st.Scene : st.Text, p);
+            if (!NewClient.Is(p))
+            {
+                p.Out.SendMessage(text, eChatType.CT_Important, eChatLoc.CL_SystemWindow);
+                p.Out.SendMessage($"(/storyquest page {s.QuestId} {st.Id} to go on)", eChatType.CT_System, eChatLoc.CL_SystemWindow);
+                return;
+            }
+            StoryDialog.Scene(p, s, text, null, string.IsNullOrEmpty(st.Button) ? "Continue" : st.Button,
+                $"/storyquest page {s.QuestId} {st.Id}");
+        }
+
+        /// <summary>A ferryman rows you across (owner 2026-12-04: "a nice fade to black and then reappearance at the other
+        /// dock"): the new client fades to black with the crossing's words, and you're moved under the black.</summary>
+        static void Ferry(GamePlayer p, StoryNpc npc)
+        {
+            FerryDef f = npc.Def.Ferry;
+            Zone z = ZoneOf(npc.Def.Zone);
+            if (f?.To == null || z == null)
+                return;
+            Vector3 to = ToWorld(npc.Def.Zone, f.To);
+            ushort region = z.ZoneRegion.ID;
+            string words = Words(f.Crossing, p);
+            if (NewClient.Is(p))
+                NewClient.Send(p, "#FADE|" + words);
+            else
+                p.Out.SendMessage(words, eChatType.CT_Important, eChatLoc.CL_SystemWindow);
+            _ = new ECSGameTimer(p, timer =>
+            {
+                if (p.ObjectState == GameObject.eObjectState.Active && p.IsAlive)
+                    p.MoveTo(region, (int) to.X, (int) to.Y, (int) to.Z + 10, p.Heading);
+                return 0;
+            }, NewClient.Is(p) ? 1700 : 100);
+        }
+
+        /// <summary>Your companion's word on the moment (a step's or an ending's Companion), a breath after it - only with
+        /// one at your side, up and not in a fight already.</summary>
+        static void CompanionSays(GamePlayer p, string line)
+        {
+            if (p == null || string.IsNullOrWhiteSpace(line))
+                return;
+            string words = Words(line, p);
+            _ = new ECSGameTimer(p, timer =>
+            {
+                GameBot c = PersonalCompanions.Of(p);
+                if (c != null && c.IsAlive && c.IsWithinRadius(p, 2500))
+                    c.Say(words);
+                return 0;
+            }, 2500);
+        }
+
+        static readonly ConcurrentDictionary<string, bool> _scripts = new();
+        static readonly ConcurrentDictionary<string, long> _gone = new();      // a person who walked off: not back at once
+
+        /// <summary>A talk step's scripted moment (owner 2026-12-04: "dialogue for you to witness ... in the text
+        /// bubbles ... walking out into the Lough"): its lines one after another over the speakers' heads, walks, leavings;
+        /// then the step is done.</summary>
+        static void RunScript(GamePlayer p, StoryQuest s, StepDef st)
+        {
+            string key = Key(p, s);
+            if (!_scripts.TryAdd(key, true))
+                return;
+            int i = 0;
+            _ = new ECSGameTimer(p, timer =>
+            {
+                try
+                {
+                    StoryQuest still = Doing(p, s.QuestId);
+                    if (still == null || still.StepId != st.Id || p.ObjectState != GameObject.eObjectState.Active)
+                    {
+                        _scripts.TryRemove(key, out _);
+                        return 0;
+                    }
+                    if (i >= st.Script.Count)
+                    {
+                        _scripts.TryRemove(key, out _);
+                        StepDone(p, still);
+                        return 0;
+                    }
+                    ScriptLine l = st.Script[i++];
+                    if (Npc(l.Npc) is StoryNpc n)
+                    {
+                        if (!string.IsNullOrEmpty(l.Say))
+                            NpcSpeech.Say(n, Words(l.Say, p), 2400);
+                        if (l.Walk != null)
+                            n.WalkTo(ToWorld(n.Def.Zone, l.Walk), 110);
+                        if (l.Gone)
+                            Leave(n);
+                    }
+                    return (int) Math.Max(200, l.Wait * 1000);
+                }
+                catch (Exception ex)
+                {
+                    log.Error($"Story quests: {s.QuestId} script", ex);
+                    _scripts.TryRemove(key, out _);
+                    return 0;
+                }
+            }, 400);
+        }
+
+        /// <summary>Someone walks out of the story (into the lough): gone now; one who always stands somewhere is back at
+        /// their post a little later (for everyone the story hasn't taken them from - HiddenIf).</summary>
+        static void Leave(StoryNpc n)
+        {
+            StoryNpcDef d = n.Def;
+            _gone[d.Id] = Now;
+            n.RemoveFromWorld();
+            _npcs.TryRemove(new KeyValuePair<string, StoryNpc>(d.Id, n));
+            if (d.During.Count == 0)
+                _ = new ECSGameTimer(null, timer =>
+                {
+                    if (Npc(d.Id) == null)
+                        Spawn(d);
+                    return 0;
+                }, 16_000);
         }
 
         // ---------------------------------------------------------------- tests and the journal's abandon
@@ -1038,6 +1498,13 @@ namespace DOL.GS.StoryQuests
                     }
                     RefreshIndicators(p);
                     return $"{args[2]} forgotten.";
+                }
+                // a scene page's button (the client sends it): that page read, the story goes on
+                case "page" when args.Length > 3:
+                {
+                    if (Doing(p, args[2]) is StoryQuest ps && Same(ps.StepId, args[3]) && ps.Step_?.Type == "scene")
+                        StepDone(p, ps);
+                    return "";
                 }
                 // testing only (runtime/server/story-quests/.testing present): move, click, answer as the probes need
                 case "goto" or "talk" or "say" or "click" when !Testing:
@@ -1117,6 +1584,10 @@ namespace DOL.GS.StoryQuests
         }
 
         public override eQuestIndicator GetQuestIndicator(GamePlayer player) => StoryQuestManager.Indicator(player, this);
+
+        /// <summary>Some story people are only there for some players (StoryNpcDef.ShownIf / HiddenIf).</summary>
+        public override bool IsVisibleTo(GameObject checkObject) =>
+            base.IsVisibleTo(checkObject) && (checkObject is not GamePlayer gp || StoryQuestManager.SeenBy(gp, Def));
     }
 
     /// <summary>A monster a kill step spawned for one quester (and their group).</summary>

@@ -6,48 +6,51 @@
       "zone": 202,
       "realm": 3,
       "name": "Harbourmaster Cian",
-      "model": 337,
+      "model": 363,
       "level": 18,
       "pos": [
         226,
         664
       ],
       "guild": "Connla",
-      "idle": "Ships come in, ships go out. Some don't come back. That's the sea. Lately it's the river too, and that's not right."
+      "idle": "Ships come in, ships go out. Some don't come back. That's the sea. Lately it's the river too, and that's not right.",
+      "equipment": "Lysagh"
     },
     {
       "id": "maeve_widow",
       "zone": 202,
       "realm": 3,
       "name": "Maeve",
-      "model": 365,
+      "model": 312,
       "level": 9,
       "pos": [
         240,
         690
       ],
-      "idle": "Three years. I still set his place at table."
+      "idle": "Three years. I still set his place at table.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "sh_ciar",
       "zone": 202,
       "realm": 3,
       "name": "Ciar the Fili",
-      "model": 365,
+      "model": 343,
       "level": 30,
       "pos": [
         252,
         668
       ],
       "guild": "Lucht an Tobair",
-      "idle": "The river tastes of salt as far up as the bridge. Rivers don't do that. Not unless something is pushing the sea up them."
+      "idle": "The river tastes of salt as far up as the bridge. Rivers don't do that. Not unless something is pushing the sea up them.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "niall_ghost",
       "zone": 202,
       "realm": 3,
       "name": "the ghost of Captain Niall",
-      "model": 337,
+      "model": 1853,
       "level": 12,
       "pos": [
         192,
@@ -62,115 +65,123 @@
       "zone": 202,
       "realm": 3,
       "name": "Brehon Aodh",
-      "model": 337,
+      "model": 956,
       "level": 30,
       "pos": [
         980,
         1580
       ],
       "guild": "Ceannai",
-      "idle": "The law is the law. Even when it's ours that broke it."
+      "idle": "The law is the law. Even when it's ours that broke it.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "iasc",
       "zone": 202,
       "realm": 3,
       "name": "Iasc the Ferryman",
-      "model": 337,
+      "model": 305,
       "level": 18,
       "pos": [
         970,
         1572
       ],
-      "idle": "Ferry's free, for now. The eriu haven't come down the river yet."
+      "idle": "Ferry's free, for now. The eriu haven't come down the river yet.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "sh_fionn",
       "zone": 202,
       "realm": 3,
       "name": "Captain Fionn",
-      "model": 337,
+      "model": 537,
       "level": 34,
       "pos": [
         992,
         1575
       ],
       "guild": "Sentinels of Ceannai",
-      "idle": "The Sentinels keep the south road and the treaty. The treaty's broken. So now we just keep the road."
+      "idle": "The Sentinels keep the south road and the treaty. The treaty's broken. So now we just keep the road.",
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
     },
     {
       "id": "orla",
       "zone": 202,
       "realm": 3,
       "name": "Orla",
-      "model": 365,
+      "model": 313,
       "level": 20,
       "pos": [
-        1006,
-        1132
+        1046,
+        1104
       ],
       "during": [
         "eriu_hostage/s4",
         "eriu_hostage/s5",
         "eriu_hostage/s6",
         "sh_orla_at_the_well/s1"
-      ]
+      ],
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "sh_tadhg",
       "zone": 202,
       "realm": 3,
       "name": "Old Flann",
-      "model": 337,
+      "model": 962,
       "level": 12,
       "pos": [
         640,
         535
       ],
       "guild": "Fishers' Post",
-      "idle": "I've fished under Daigean Bridge sixty years. First year I've ever had to pay to do it."
+      "idle": "I've fished under Daigean Bridge sixty years. First year I've ever had to pay to do it.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "sh_bebhinn",
       "zone": 202,
       "realm": 3,
       "name": "Bebhinn the Seanchai",
-      "model": 365,
+      "model": 957,
       "level": 22,
       "pos": [
         585,
         762
       ],
       "guild": "Hy Brasil camp",
-      "idle": "Everything that happens on this river has happened before, in a story. The trick is knowing which story."
+      "idle": "Everything that happens on this river has happened before, in a story. The trick is knowing which story.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "sh_murchadh",
       "zone": 202,
       "realm": 3,
       "name": "Bosun Murchadh",
-      "model": 337,
+      "model": 308,
       "level": 20,
       "pos": [
         228,
         990
       ],
-      "guild": "Sailors' Pier",
-      "idle": "The merrow used to trade with us off the pier. Fish for knives. They've stopped coming up."
+      "guild": "Sailors' Strand",
+      "idle": "The merrow used to trade with us off the strand. Fish for knives. They've stopped coming up.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "sh_ruairi",
       "zone": 202,
       "realm": 3,
       "name": "Sentinel-Scout Ruairi",
-      "model": 337,
+      "model": 334,
       "level": 24,
       "pos": [
         800,
         880
       ],
       "guild": "Sentinels of Ceannai",
-      "idle": "The ants don't wander. Ants never wander. Something drove them out."
+      "idle": "The ants don't wander. Ants never wander. Something drove them out.",
+      "equipment": "RangerTrainer"
     },
     {
       "id": "sh_ceallach",
@@ -184,7 +195,8 @@
         640
       ],
       "guild": "Lucht an Tobair",
-      "idle": "Nine hazels round the well, and every one of them dropping nuts out of season. The well is awake."
+      "idle": "Nine hazels round the well, and every one of them dropping nuts out of season. The well is awake.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     }
   ],
   "quests": [
@@ -236,11 +248,11 @@
           "type": "kill",
           "zone": 202,
           "at": [
-            590,
-            470
+            688,
+            648
           ],
           "radius": 40,
-          "goal": "Drive off 6 villainous youths at the toll chain on the bridge road, about 80 m north-west of Old Flann",
+          "goal": "Drive off 6 villainous youths at the toll chain on Daigean Bridge, about 120 m south of Old Flann, across the river",
           "target": "villainous youth",
           "count": 6,
           "text": "They scatter, shouting. One drops a purse heavy with tolls - and something else, a little sack that smells of nuts.",
@@ -288,21 +300,22 @@
           "type": "kill",
           "zone": 202,
           "at": [
-            545,
-            430
+            480,
+            385
           ],
           "radius": 40,
-          "goal": "Fight through 5 rowdies on the road to the bridge, about 400 m north-east of Harbourmaster Cian",
+          "goal": "Fight through 5 rowdies at the runaways' den, about 380 m north-east of Harbourmaster Cian",
           "target": "rowdy",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The rowdies break and run. Behind them, in the den, a satchel lies where somebody dropped it."
         },
         {
           "type": "search",
           "zone": 202,
           "at": [
-            482,
-            387
+            484,
+            389
           ],
           "goal": "Search the runaways' den (click the glinting spot)",
           "clue": {
@@ -357,21 +370,22 @@
           "type": "kill",
           "zone": 202,
           "at": [
-            590,
-            470
+            688,
+            648
           ],
           "radius": 40,
-          "goal": "Defeat the toll-keeper at the toll chain on the bridge road, about 80 m north-west of Old Flann",
+          "goal": "Defeat the toll-keeper at the toll chain on Daigean Bridge, about 120 m south of Old Flann, across the river",
           "target": "toll-keeper",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The toll-keeper goes down on the bridge planks. His tally is in the toll box at the chain."
         },
         {
           "type": "search",
           "zone": 202,
           "at": [
-            595,
-            475
+            692,
+            650
           ],
           "goal": "Search the toll camp (click the glinting spot)",
           "clue": {
@@ -433,14 +447,15 @@
           "goal": "Kill 4 rowdies at the new gate, about 140 m north-west of Old Flann",
           "target": "rowdy",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The rowdies at the gate scatter. Down at the bridge, a big young man with a chain round his neck is waiting."
         },
         {
           "type": "encounter",
           "zone": 202,
           "at": [
-            590,
-            470
+            688,
+            648
           ],
           "wake_m": 30,
           "goal": "Defeat Breandan the Toll-Master",
@@ -451,8 +466,8 @@
               "type": "boss",
               "name": "Breandan the Toll-Master",
               "center": [
-                590,
-                470
+                688,
+                648
               ],
               "radius": 30,
               "time_s": 600,
@@ -615,7 +630,7 @@
       "title": "The False Light",
       "level": 10,
       "giver": "maeve_widow",
-      "offer": "Three years ago my husband's ship, the Morning Star, went down off the beach in calm weather. Calm! Now the driftwood from her walks the shore at night - it's haunted, the children say.\n\nI'm not a fool. But I'd like to know. Will you [find out] what really happened to the Morning Star?",
+      "offer": "Three years ago my husband's ship, the Morning Star, went down off the beach in calm weather. Calm! Now the driftwood from her walks the shore at night - it's haunted, the children say.\n\nI'm not a fool. But I'd like to know. Cian the [harbourmaster] was on the quay that night. Will you [find out] what really happened to the Morning Star?",
       "accept": "find out",
       "topics": {
         "harbourmaster": "Cian, on the quay. He's been harbourmaster thirty years. He drinks."
@@ -825,7 +840,7 @@
           ],
           "radius": 25,
           "goal": "Climb the dune above Connla and look east up the river",
-          "text": "Moonlight on the river - and far off to the east, where Connla's Well should be, a glow on the water like a drowned lantern.",
+          "text": "Moonlight on the river - and far off to the east, up toward the river's source, a glow on the water like a drowned lantern.",
           "id": "s2"
         },
         {
@@ -894,7 +909,8 @@
                 "template": 60163820,
                 "name": "Ciar the Fili",
                 "level": 14,
-                "model": 365
+                "model": 343,
+                "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
               },
               "waves": {
                 "every_s": 20,
@@ -916,7 +932,8 @@
                     "level": [
                       12,
                       13
-                    ]
+                    ],
+                    "model": 902
                   }
                 ]
               },
@@ -978,7 +995,8 @@
           "goal": "Kill 5 giant ants round the ant hill, about 230 m north-east of Sentinel-Scout Ruairi",
           "target": "giant ant",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The ants fall back. Their hill gapes open, and from inside comes the sound of dripping water."
         },
         {
           "type": "search",
@@ -1028,7 +1046,7 @@
       "title": "The Soldiers",
       "level": 17,
       "giver": "sh_ruairi",
-      "offer": "The ants have soldiers now - big ones, guarding the hills like Sentinels on a gate. They're marching. Workers carry the larvae, soldiers walk alongside.\n\nWill you [break the march]? If the soldiers fall, the workers scatter, and the road's clear for a while.",
+      "offer": "The ants have soldiers now - big ones, guarding the hills like Sentinels on a gate. They're marching. Workers carry the larvae, soldiers walk alongside.\n\nWill you [break the march]? Take a friend - the soldiers bite through mail. If the soldiers fall, the workers scatter, and the road's clear for a while.",
       "accept": "break the march",
       "topics": {},
       "summary": "Ant soldiers are guarding the ants' march out of their flooded hills.",
@@ -1044,7 +1062,8 @@
           "goal": "Kill 3 ant soldiers by the great hill, about 130 m south-east of Sentinel-Scout Ruairi",
           "target": "ant soldier",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The soldiers fall, mandibles still clacking. Without them the workers hesitate, then turn and scatter."
         },
         {
           "type": "kill",
@@ -1086,7 +1105,8 @@
         }
       },
       "requires": "sh_flooded_hills",
-      "recap": "You broke the ants' march out of the flooded hills, and every worker ran north-west, away from Connla's Well."
+      "recap": "You broke the ants' march out of the flooded hills, and every worker ran north-west, away from Connla's Well.",
+      "group": true
     },
     {
       "id": "sh_hill_scouts",
@@ -1102,28 +1122,29 @@
           "type": "kill",
           "zone": 202,
           "at": [
-            930,
-            990
+            900,
+            960
           ],
           "radius": 40,
-          "goal": "Fight through 4 giant ants at the great hill, about 170 m south-east of Sentinel-Scout Ruairi",
+          "goal": "Fight through 4 giant ants at the mouth of the great hill, about 130 m south-east of Sentinel-Scout Ruairi",
           "target": "giant ant",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The ants are down. At the mouth of the great hill, something pale is caught on a root - a scrap of Sentinel cloth."
         },
         {
           "type": "search",
           "zone": 202,
           "at": [
-            935,
-            995
+            895,
+            955
           ],
           "goal": "Search the mouth of the great hill (click the glinting spot)",
           "clue": {
             "name": "a Sentinel's map",
             "model": 1347
           },
-          "text": "A scout's map, scrawled in haste: the tunnels run east, under the ant country, all the way to Connla's Well. 'The water comes from the well. The Queen guards the way. Too many soldiers. Going back.' The last line is blotted.",
+          "text": "A scout's map, scrawled in haste. The tunnels run east, under the ant country, all the way to Connla's Well. 'The water comes from the well. The Queen guards the way. Too many soldiers. Going back.' The last line is blotted.",
           "give": {
             "name": "the scouts' map"
           },
@@ -1272,7 +1293,8 @@
           "goal": "Drive off 5 moss sheeries that set on you",
           "target": "moss sheerie",
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The sheeries scatter, their lights guttering. On the trampled ring the moss is soaked - from below."
         },
         {
           "type": "talk",
@@ -1330,7 +1352,7 @@
           "type": "talk",
           "npc": "sh_bebhinn",
           "goal": "Return to Bebhinn the Seanchai",
-          "say": "She promised. Sinann, it has to be - the river has no other she.\n\nThe young ones are dancing again, a little. It won't hold her long. The merrow off the sailors' pier know the river's bottom better than anyone. They'll know what's coming up it.",
+          "say": "She promised. Sinann, it has to be - the river has no other she.\n\nThe young ones are dancing again, a little. It won't hold her long. The merrow off the sailors' strand know the river's bottom better than anyone. They'll know what's coming up it.",
           "ending": "default",
           "id": "s2"
         }
@@ -1359,7 +1381,7 @@
       "title": "Kirwyn of the Merrow",
       "level": 20,
       "giver": "sh_murchadh",
-      "offer": "The merrow used to come up off the pier to trade - fish for knives, pearls for rope. Kirwyn, their chief, would sit on the end of the pier and drink our ale. They've stopped.\n\nNow they attack the boats. Will you [find Kirwyn]? Something has frightened them, or something has bought them.",
+      "offer": "The merrow used to come up onto the strand to trade - fish for knives, pearls for rope. Kirwyn, their chief, would sit on the rocks at the water's edge and drink our ale. They've stopped.\n\nNow they attack the boats. Will you [find Kirwyn]? Something has frightened them, or something has bought them.",
       "accept": "find Kirwyn",
       "topics": {},
       "summary": "Bosun Murchadh's old trading partners, the merrow, have turned on the boats.",
@@ -1375,7 +1397,8 @@
           "goal": "Fight off 4 merrow round Merrow Island, about 170 m north-west of Bosun Murchadh",
           "target": "merrow",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The merrow slip back into the water. On the strand below the bosun, a bigger one is waiting for you: Kirwyn."
         },
         {
           "type": "kill",
@@ -1385,7 +1408,7 @@
             990
           ],
           "radius": 40,
-          "goal": "Subdue Kirwyn of the merrow near the pier",
+          "goal": "Subdue Kirwyn of the merrow on the strand below Bosun Murchadh",
           "target": "Kirwyn",
           "count": 1,
           "text": "Kirwyn sinks to the sand, gasping. 'Enough! Enough. We didn't want to. She's coming up the river from the well, and she drowns everything that won't serve her. We serve, or we drown. We're merrow. We can drown.'",
@@ -1402,7 +1425,7 @@
       ],
       "endings": {
         "default": {
-          "text": "From the sailors' pier.",
+          "text": "From the sailors' strand.",
           "tragic": false,
           "rewards": {
             "xp_pct": 70,
@@ -1418,7 +1441,7 @@
         }
       },
       "requires": "sh_ring_dancers",
-      "recap": "The merrow who used to trade off the sailors' pier had turned on the boats. You fought them off and subdued Kirwyn, their chief, who admitted the merrow are afraid: something is coming up the river."
+      "recap": "The merrow who used to trade off the sailors' strand had turned on the boats. You fought them off and subdued Kirwyn, their chief, who admitted the merrow are afraid: something is coming up the river."
     },
     {
       "id": "sh_under_the_well",
@@ -1490,7 +1513,7 @@
       "title": "The Eriu Hostage",
       "level": 20,
       "giver": "brehon_aodh",
-      "offer": "Five years ago this town made a treaty with the eriu upriver: our boats keep below the ford, theirs above. My daughter Orla went to them as surety - a hostage, by the old law. She was ten.\n\nLast month someone fished above the ford. Now the eriu say the treaty's broken, and the law says a broken treaty is paid for with the hostage's life. Will you [bring Orla home]?",
+      "offer": "Five years ago this town made a treaty with the eriu upriver: our boats keep below the ford, theirs above. My daughter Orla went to them as surety - a hostage, by the old law. She was ten.\n\nLast month someone fished above the ford. Now the eriu say the treaty's broken, and the law says a broken treaty is paid for with the hostage's life. Somebody knows who - ask [Iasc] the ferryman, he hasn't met my eye in a month. Will you [bring Orla home]?",
       "accept": "bring Orla home",
       "topics": {
         "Iasc": "The ferryman, by the river. He hasn't met my eye in a month."
@@ -1509,11 +1532,11 @@
           "type": "kill",
           "zone": 202,
           "at": [
-            1010,
-            1140
+            1052,
+            1098
           ],
           "radius": 25,
-          "goal": "Fight through the eriu henters, about 440 m north of Brehon Aodh",
+          "goal": "Fight through the eriu henters, about 480 m north of Brehon Aodh",
           "mob": {
             "template": 60160565,
             "name": "eriu henter",
@@ -1527,8 +1550,8 @@
           "type": "search",
           "zone": 202,
           "at": [
-            1000,
-            1150
+            1048,
+            1104
           ],
           "goal": "Search the eriu hunting camp",
           "clue": {
@@ -1550,8 +1573,8 @@
           "type": "encounter",
           "zone": 202,
           "at": [
-            1006,
-            1128
+            1050,
+            1100
           ],
           "wake_m": 30,
           "goal": "Stand against the eriu chief of the hunting camp",
@@ -1562,8 +1585,8 @@
               "type": "boss",
               "name": "Chief Dorchadh of the Eriu",
               "center": [
-                1006,
-                1128
+                1050,
+                1100
               ],
               "radius": 30,
               "time_s": 600,
@@ -1690,7 +1713,8 @@
           "goal": "Kill 4 eriu waylayers on the south road, about 290 m north-west of Captain Fionn",
           "target": "eriu waylayer",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The waylayers are down. One wore a birch-bark tube on a cord - orders."
         },
         {
           "type": "search",
@@ -1743,7 +1767,7 @@
       "title": "Kedger's Captains",
       "level": 24,
       "giver": "sh_fionn",
-      "offer": "Kedger's three captains: Danderpaw in his den by the eastern border, Nasco at his post in the west woods, Solas on the watch just north of town.\n\nWill you [break the captains]? Without them the clans can't hold the woods, and Kedger is alone in his war-camp.",
+      "offer": "Kedger's three captains: Danderpaw in his den by the eastern border, Nasco at his post in the west woods, Solas on the watch just north of town.\n\nWill you [break the captains]? Take friends; they each keep a guard. Without them the clans can't hold the woods, and Kedger is alone in his war-camp.",
       "accept": "break the captains",
       "topics": {},
       "summary": "Kaen Kedger's three captains hold the eriu woods.",
@@ -1759,7 +1783,8 @@
           "goal": "Defeat Solas at the south watch, about 100 m north-west of Captain Fionn",
           "target": "Solas",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Solas falls at the watch. 'Nasco will hear of this,' he spits. 'And Danderpaw.'"
         },
         {
           "type": "kill",
@@ -1772,7 +1797,8 @@
           "goal": "Defeat Nasco at his post in the west woods, about 330 m west of Captain Fionn",
           "target": "Nasco",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Nasco goes down at his post. Two captains left - one."
         },
         {
           "type": "kill",
@@ -1815,14 +1841,15 @@
         }
       },
       "requires": "sh_war_arrow",
-      "recap": "You broke Kaen Kedger's three captains, Solas, Nasco and Danderpaw. Danderpaw died laughing: Kedger had his well-callers and didn't need them any more."
+      "recap": "You broke Kaen Kedger's three captains, Solas, Nasco and Danderpaw. Danderpaw died laughing: Kedger had his well-callers and didn't need them any more.",
+      "group": true
     },
     {
       "id": "sh_war_camp_scout",
       "title": "Eyes on the War-Camp",
       "level": 25,
       "giver": "sh_fionn",
-      "offer": "Kedger's war-camp is in the woods north-east of here - a palisade, archers on platforms, and clan totems the kedgers chant at. Every totem standing makes the eriu stronger, the filid say.\n\nWill you [scout the war-camp]? Count the huscarls, and look at those totems.",
+      "offer": "Kedger's war-camp is in the woods north-east of here - tents and longhouses, archers on the rises, and clan totem-stones the kedgers chant at. Every totem-stone standing makes the eriu stronger, the filid say.\n\nWill you [scout the war-camp]? Count the huscarls, and look at those totem-stones.",
       "accept": "scout the war-camp",
       "topics": {},
       "summary": "Captain Fionn wants Kaen Kedger's war-camp scouted before the Sentinels move on it.",
@@ -1836,7 +1863,7 @@
           ],
           "radius": 30,
           "goal": "Scout the war-camp's gate, about 480 m north-east of Captain Fionn",
-          "text": "A palisade of sharpened logs, archers on the platforms, and beyond it clan totems carved with drowned faces. Huscarls at the gate. Too many.",
+          "text": "Tents and longhouses behind a ditch, and archers on the rises. Beyond them stand clan totem-stones carved with drowned faces. Huscarls at the gate. Too many.",
           "id": "s1"
         },
         {
@@ -1847,17 +1874,17 @@
             1180
           ],
           "radius": 40,
-          "goal": "Silence 3 eriu kedgers chanting at the totem ring",
+          "goal": "Silence 3 eriu kedgers chanting at the ring of totem-stones",
           "target": "eriu kedger",
           "count": 3,
-          "text": "The chanting falters. One of the totems has a woman's face carved on it, with water pouring from her mouth. Sinann.",
+          "text": "The chanting falters. One of the totem-stones has a woman's face carved on it, with water pouring from her mouth. Sinann.",
           "id": "s2"
         },
         {
           "type": "talk",
           "npc": "sh_fionn",
           "goal": "Report to Captain Fionn",
-          "say": "Totems to Sinann. He's raising her with his whole clan behind him.\n\nThen we take the camp. Every Sentinel, every friend of Ceannai's. Win the estuary's resolve - its battles and its people - and we'll storm it. And you'll be at the front.",
+          "say": "Totem-stones to Sinann. He's raising her with his whole clan behind him.\n\nThen we take the camp. Every Sentinel, every friend of Ceannai's. Win the estuary's resolve - its battles and its people - and we'll storm it. And you'll be at the front.",
           "ending": "default",
           "id": "s3"
         }
@@ -1879,14 +1906,14 @@
         }
       },
       "requires": "sh_lieutenants",
-      "recap": "You scouted Kaen Kedger's war-camp and silenced the kedgers chanting at its totem ring. One totem bore a woman's face with water pouring from it: the whole clan was raising Sinann."
+      "recap": "You scouted Kaen Kedger's war-camp and silenced the kedgers chanting at its ring of totem-stones. One totem-stone bore a woman's face with water pouring from it: the whole clan was raising Sinann."
     },
     {
       "id": "sh_kaen_kedger",
       "title": "Kaen Kedger",
       "level": 27,
       "giver": "sh_fionn",
-      "offer": "This is it. Kaen Kedger, chief of the eriu, in his longhouse in the war-camp. Orla says he's been singing to the well every night through the totems.\n\nThis is GROUP work. Will you [face Kaen Kedger]?",
+      "offer": "This is it. Kaen Kedger, chief of the eriu, in his longhouse in the war-camp. Orla says he's been singing to the well every night through the totem-stones.\n\nThis is GROUP work. Will you [face Kaen Kedger]?",
       "accept": "face Kaen Kedger",
       "topics": {},
       "summary": "Kaen Kedger, chief of the eriu, waits in his war-camp longhouse.",
@@ -1902,7 +1929,8 @@
           "goal": "Fight through 2 eriu huscarls in the war-camp, about 530 m north-east of Captain Fionn",
           "target": "eriu huscarl",
           "count": 2,
-          "id": "s1"
+          "id": "s1",
+          "text": "The huscarls fall at the longhouse door. Inside, someone is singing to the river."
         },
         {
           "type": "encounter",
@@ -1913,7 +1941,7 @@
           ],
           "wake_m": 30,
           "goal": "Defeat Kaen Kedger in his longhouse",
-          "text": "Kaen Kedger falls among his totems. 'Fool,' he gasps. 'It doesn't matter now. She's awake. She doesn't need me any more. She never did.'",
+          "text": "Kaen Kedger falls among his totem-stones. 'Fool,' he gasps. 'It doesn't matter now. She's awake. She doesn't need me any more. She never did.'",
           "stages": [
             {
               "id": "b1",
@@ -1990,7 +2018,7 @@
               "sq202_huscarl_s_arm_ring"
             ]
           },
-          "recap": "With friends you stormed the war-camp and killed Kaen Kedger among his totems. 'She's awake,' he gasped. The clans are leaderless, and Ceannai will make a new treaty with whoever leads them next."
+          "recap": "With friends you stormed the war-camp and killed Kaen Kedger among his totem-stones. 'She's awake,' he gasped. The clans are leaderless, and Ceannai will make a new treaty with whoever leads them next."
         },
         "push": {
           "text": "From the Sentinels, and from Ceannai.",
@@ -2008,7 +2036,7 @@
               "sq202_huscarl_s_arm_ring"
             ]
           },
-          "recap": "With friends you stormed the war-camp and killed Kaen Kedger among his totems. 'She's awake,' he gasped. The Sentinels pushed the leaderless clans back across the border."
+          "recap": "With friends you stormed the war-camp and killed Kaen Kedger among his totem-stones. 'She's awake,' he gasped. The Sentinels pushed the leaderless clans back across the border."
         }
       },
       "group": true,
@@ -2035,7 +2063,8 @@
           "goal": "Drive off 6 eriu fisceres at their nets north of the well, about 410 m north-west of Fili Ceallach",
           "target": "eriu fiscere",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The fisceres drop their sacks and run. Out-of-season nuts spill over the grass, and the hazel sprites come shrieking."
         },
         {
           "type": "kill",
@@ -2100,7 +2129,8 @@
           "goal": "Silence 3 eriu well-callers at the western stones, about 340 m west of Fili Ceallach",
           "target": "eriu well-caller",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The western stones fall silent. Across the pool, the water at the eastern stones is standing up."
         },
         {
           "type": "kill",
@@ -2113,7 +2143,8 @@
           "goal": "Drive off 2 well-water elementals at the eastern stones",
           "target": "well-water elemental",
           "count": 2,
-          "id": "s2"
+          "id": "s2",
+          "text": "The well-water elementals collapse into puddles. At the southern stones something bigger is rising out of the pool."
         },
         {
           "type": "kill",
@@ -2179,7 +2210,8 @@
           "goal": "Kill 4 ollipheists at the serpent pool on the south-west shore, about 740 m south of Bebhinn the Seanchai",
           "target": "ollipheist",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The serpents sink into the pool. In the deep reeds beyond it something heavier is moving."
         },
         {
           "type": "kill",
@@ -2223,7 +2255,8 @@
         }
       },
       "requires": "sh_well_callers",
-      "recap": "Arracht, the great ollipheist, was swimming upriver toward Connla's Well. You fought the serpents at their pool and killed the elder ollipheist, but Arracht's trail of flattened reeds went on."
+      "recap": "Arracht, the great ollipheist, was swimming upriver toward Connla's Well. You fought the serpents at their pool and killed the elder ollipheist, but Arracht's trail of flattened reeds went on.",
+      "group": true
     },
     {
       "id": "sh_orla_at_the_well",
@@ -2238,7 +2271,7 @@
         {
           "type": "talk",
           "npc": "orla",
-          "goal": "Talk to Orla, who is waiting at the old eriu hunting camp, about 450 m north of Brehon Aodh",
+          "goal": "Talk to Orla, who is waiting at the old eriu hunting camp, about 480 m north of Brehon Aodh",
           "say": "Father's told you, then. Don't look like that. I'm not afraid. Well. I am. But the eriu taught me their songs, and Mother taught me ours, and Ceallach says between them I have the whole lullaby.\n\nWhen you're [ready], I'll go up to the well.",
           "keyword": "ready",
           "id": "s1"
@@ -2270,7 +2303,8 @@
                 "template": 60163820,
                 "name": "Orla",
                 "level": 26,
-                "model": 365
+                "model": 313,
+                "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
               },
               "waves": {
                 "every_s": 20,

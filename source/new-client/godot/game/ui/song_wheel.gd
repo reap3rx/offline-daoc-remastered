@@ -137,15 +137,18 @@ func _draw() -> void:
 		return
 	var font := UiArt.font()
 	var c := size * 0.5
-	draw_circle(c, R_OUT, Color(0.06, 0.055, 0.05, 0.82))
-	draw_arc(c, R_OUT, 0.0, TAU, 64, UiArt.GOLD, 2.0)
-	draw_circle(c, R_IN, Color(0.12, 0.1, 0.08, 0.95))
-	draw_arc(c, R_IN, 0.0, TAU, 48, Color(0.5, 0.42, 0.25), 1.5)
+	# parchment, as every window of ours (owner 2026-12-04)
+	var ink := Color(0.30, 0.15, 0.08)
+	var red := Color(0.55, 0.12, 0.06)
+	draw_circle(c, R_OUT, Color(0.93, 0.85, 0.66, 0.86))
+	draw_arc(c, R_OUT, 0.0, TAU, 64, Color(ink, 0.7), 2.0)
+	draw_circle(c, R_IN, Color(0.97, 0.90, 0.72, 0.97))
+	draw_arc(c, R_IN, 0.0, TAU, 48, Color(ink, 0.5), 1.5)
 	var hint := "SONGS" if _pick < 0 or _pick >= songs.size() else String(songs[_pick]).to_upper()
 	if songs.is_empty():
 		hint = "NO SONGS"
 	var hw := font.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
-	draw_string(font, c + Vector2(-hw * 0.5, 4), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UiArt.GOLD_HI)
+	draw_string(font, c + Vector2(-hw * 0.5, 4), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, red)
 	for i in songs.size():
 		var ang := TAU * i / songs.size()
 		var at := c + Vector2(sin(ang), -cos(ang)) * 116.0
@@ -153,7 +156,6 @@ func _draw() -> void:
 		var text := String(songs[i]).to_upper()
 		var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x + 14.0
 		var rect := Rect2(at - Vector2(w * 0.5, 11), Vector2(w, 22))
-		draw_rect(rect, Color(0.45, 0.36, 0.15, 0.95) if picked else Color(0.17, 0.15, 0.12, 0.92))
-		draw_rect(rect, UiArt.GOLD_HI if picked else Color(0.5, 0.42, 0.25), false, 1.5 if picked else 1.0)
-		draw_string(font, rect.position + Vector2(7, 15), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 9,
-				UiArt.GOLD_HI if picked else UiArt.CREAM)
+		draw_rect(rect, Color(0.98, 0.88, 0.58, 0.98) if picked else Color(0.88, 0.78, 0.58, 0.95))
+		draw_rect(rect, red if picked else Color(ink, 0.6), false, 1.5 if picked else 1.0)
+		draw_string(font, rect.position + Vector2(7, 15), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, red if picked else ink)

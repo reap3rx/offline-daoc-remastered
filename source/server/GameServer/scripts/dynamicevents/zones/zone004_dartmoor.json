@@ -298,14 +298,14 @@
       "count": 2,
       "from": [
        [
-        804,
-        648,
-        6.5
+        806,
+        645,
+        5.6
        ],
        [
-        738,
-        655,
-        96.1
+        753,
+        611,
+        8.5
        ],
        [
         695,
@@ -330,7 +330,19 @@
          57
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 770006,
+        "level": [
+         50,
+         54
+        ],
+        "name": "granite giant whelp"
+       },
+       "say": "Granite giant whelps come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Warden Ysolde. \"They came from over there - let's finish this.\"",
      "fail": "Warden Ysolde falls. The attackers are left to do as they please - for now.",
@@ -522,19 +534,19 @@
       "count": 2,
       "from": [
        [
-        444,
-        734,
-        77.3
+        433,
+        755,
+        10.1
        ],
        [
-        465,
-        797,
-        62.5
+        442,
+        803,
+        8.1
        ],
        [
-        434,
-        855,
-        52.3
+        415,
+        849,
+        11.8
        ]
       ],
       "mobs": [
@@ -839,9 +851,9 @@
      "objective": "Keep Quarry-Warden Tamsin alive while she stops the vents",
      "announce": "Golestandt breathed out under the south road, and the moor is on fire! Quarry-Warden Tamsin is stopping the vents with Grimspound stone - and the giants are coming to keep them open!",
      "center": [
-      880,
-      1180,
-      11.4
+      877,
+      1156,
+      8.9
      ],
      "radius": 70,
      "duration_s": 200,
@@ -853,9 +865,9 @@
       "name": "Quarry-Warden Tamsin",
       "level": 54,
       "pos": [
-       880,
-       1180,
-       11.4
+       877,
+       1156,
+       8.9
       ],
       "health_mult": 8
      },
@@ -866,12 +878,12 @@
        [
         820,
         1150,
-        5.5
+        5.6
        ],
        [
-        940,
-        1210,
-        21.6
+        925,
+        1184,
+        20.2
        ],
        [
         880,
@@ -906,7 +918,19 @@
          54
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 13072,
+        "level": [
+         52,
+         54
+        ],
+        "name": "knocker runt"
+       },
+       "say": "Knocker runts come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Stopped. Every one. He'll have to breathe somewhere else.\"",
      "success": "The last vent is stopped - and the giant who was feeding them comes down off the ridge.",
@@ -926,9 +950,9 @@
      "objective": "Defeat Ember-Keeper Gurt",
      "announce": "A giant with a back full of smouldering coals: 'The dragon's breath is holy. You put it OUT?' Bring friends.",
      "center": [
-      880,
-      1180,
-      11.4
+      877,
+      1156,
+      8.9
      ],
      "radius": 70,
      "time_s": 1200,
@@ -938,9 +962,9 @@
       "level": 57,
       "size": 70,
       "pos": [
-       880,
-       1180,
-       11.4
+       877,
+       1156,
+       8.9
       ],
       "health_mult": 4,
       "guild": "Keeper of the Dragon's Breath"
@@ -1042,9 +1066,9 @@
      "objective": "Break the Stonecrush at the diggings",
      "announce": "The Dragon-Watch is at the diggings! Break the Stonecrush!",
      "center": [
-      230,
-      720,
-      91.0
+      256,
+      670,
+      7.2
      ],
      "radius": 75,
      "time_s": 1200,
@@ -1096,9 +1120,9 @@
      "objective": "Defeat Dig-Boss Krag",
      "announce": "Dig-Boss Krag, a Stonecrush the size of a cottage: 'The road goes north. Through you, if it has to.'",
      "center": [
-      230,
-      720,
-      91.0
+      256,
+      670,
+      7.2
      ],
      "radius": 80,
      "time_s": 1200,
@@ -1168,9 +1192,9 @@
     "name": "Sir Garrod",
     "level": 56,
     "pos": [
-     700,
-     330,
-     97.1
+     691,
+     325,
+     103.9
     ],
     "health_mult": 5,
     "greet": "The Pony Moor. The herdsmen hold it, and they've built cairns to the dragon on every rise. Six at least, and say [forward].",
@@ -1391,15 +1415,15 @@
    "start": "s1",
    "giver": {
     "template": 60167630,
-    "model": 28,
+    "model": 260,
     "equipment": "38762ab0-5f99-47cd-85b0-0bfaa37d71f9",
     "guild": "the Dragon-Watch",
     "name": "Dame Ysolt",
     "level": 56,
     "pos": [
-     600,
-     640,
-     97.7
+     599,
+     634,
+     100.5
     ],
     "health_mult": 5,
     "greet": "The Stonecallers' Ring. We take it, and Quarry-Mother Hedda's people put the quarry-oath back on the speaking-stone - and the giants will come for her. Six at least, and say [forward].",
@@ -1429,7 +1453,7 @@
      "objective": "Break the stonecallers' ring",
      "announce": "The Dragon-Watch is at the ring! Break the stonecallers!",
      "center": [
-      760,
+      740,
       800,
       14.2
      ],
@@ -1483,7 +1507,7 @@
      "objective": "Keep Oath-Cutter Peran alive while he cuts the oath back into the speaking-stone",
      "announce": "Oath-Cutter Peran is cutting the quarry-oath back into the speaking-stone - and the giants are coming to stop him!",
      "center": [
-      760,
+      740,
       800,
       14.2
      ],
@@ -1498,7 +1522,7 @@
       "level": 54,
       "health_mult": 8,
       "pos": [
-       760,
+       740,
        800,
        14.2
       ]
@@ -1513,14 +1537,14 @@
         14.2
        ],
        [
-        820,
-        830,
-        13.8
+        740,
+        855,
+        16.5
        ],
        [
-        760,
-        740,
-        81.9
+        720,
+        765,
+        14.2
        ]
       ],
       "mobs": [
@@ -1551,7 +1575,19 @@
         ],
         "guild": "Golestandt's giants"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 770005,
+        "level": [
+         51,
+         53
+        ],
+        "name": "granite giant whelp"
+       },
+       "say": "Granite giant whelps come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"It's cut. The stone remembers. Whether the giants do...\"",
      "success": "They break - and whoever leads them comes out.",
@@ -1571,7 +1607,7 @@
      "objective": "Defeat Song-Mother Ysgawen",
      "announce": "Song-Mother Ysgawen, the oldest stonecaller, singing so the stones shake: 'The stone remembers? Then I'll make it forget.'",
      "center": [
-      760,
+      740,
       800,
       14.2
      ],
@@ -1869,9 +1905,9 @@
      "objective": "Keep the host's captain alive at the Stonecrush Diggings",
      "announce": "The giants are coming back for the Stonecrush Diggings! The host will hold as long as it can - help them, or it falls!",
      "center": [
-      230,
-      720,
-      91.0
+      256,
+      670,
+      7.2
      ],
      "radius": 80,
      "duration_s": 600,
@@ -1883,9 +1919,9 @@
       "name": "Banner-Warden of the Watch",
       "level": 55,
       "pos": [
-       230,
-       720,
-       91.0
+       256,
+       670,
+       7.2
       ],
       "health_mult": 14
      },
@@ -1894,19 +1930,19 @@
       "count": 4,
       "from": [
        [
-        170,
-        690,
-        107.6
-       ],
-       [
-        290,
-        750,
-        54.0
-       ],
-       [
         230,
         660,
         8.0
+       ],
+       [
+        296,
+        670,
+        7.4
+       ],
+       [
+        256,
+        630,
+        7.5
        ]
       ],
       "mobs": [
@@ -1937,7 +1973,19 @@
         ],
         "guild": "the Stonecrush"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 770008,
+        "level": [
+         50,
+         52
+        ],
+        "name": "Stonecrush digger"
+       },
+       "say": "Stonecrush diggers come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "The giants break against the line. The Stonecrush Diggings holds - and the clock starts again.",
@@ -2041,7 +2089,19 @@
         ],
         "guild": "Golestandt's giants"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 770007,
+        "level": [
+         50,
+         52
+        ],
+        "name": "granite giant whelp"
+       },
+       "say": "Granite giant whelps come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "The giants break against the line. The Pony Moor holds - and the clock starts again.",
@@ -2077,7 +2137,7 @@
      "objective": "Keep the host's captain alive at the Stonecallers' Ring",
      "announce": "The giants are coming back for the Stonecallers' Ring! The host will hold as long as it can - help them, or it falls!",
      "center": [
-      760,
+      740,
       800,
       14.2
      ],
@@ -2091,7 +2151,7 @@
       "name": "Banner-Warden of the Watch",
       "level": 55,
       "pos": [
-       760,
+       740,
        800,
        14.2
       ],
@@ -2107,14 +2167,14 @@
         14.2
        ],
        [
-        820,
-        830,
-        13.8
+        740,
+        855,
+        16.5
        ],
        [
-        760,
-        740,
-        81.9
+        720,
+        765,
+        14.2
        ]
       ],
       "mobs": [
@@ -2145,7 +2205,19 @@
         ],
         "guild": "Golestandt's giants"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 770005,
+        "level": [
+         51,
+         53
+        ],
+        "name": "granite giant whelp"
+       },
+       "say": "Granite giant whelps come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "The giants break against the line. The Stonecallers' Ring holds - and the clock starts again.",
@@ -2248,7 +2320,19 @@
          54
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 13072,
+        "level": [
+         52,
+         54
+        ],
+        "name": "knocker runt"
+       },
+       "say": "Knocker runts come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They broke on us. The line holds.",
      "success": "The giants break against the line. The Pounders' Road holds - and the clock starts again.",

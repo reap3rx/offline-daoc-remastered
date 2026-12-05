@@ -6,7 +6,7 @@
       "zone": 104,
       "realm": 2,
       "name": "Dagny Dagnarsdottir",
-      "model": 168,
+      "model": 162,
       "level": 25,
       "pos": [
         1282,
@@ -14,14 +14,15 @@
         162.5
       ],
       "guild": "Explorer",
-      "idle": "My father mapped half of Muspelheim. I mean to map the other half."
+      "idle": "My father mapped half of Muspelheim. I mean to map the other half.",
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     },
     {
       "id": "hrafnhild",
       "zone": 104,
       "realm": 2,
       "name": "Hrafnhild of the Dverge",
-      "model": 213,
+      "model": 195,
       "level": 28,
       "pos": [
         585,
@@ -29,14 +30,15 @@
         61.4
       ],
       "idle": "Cold-folk. You smell of snow.",
-      "size": 40
+      "size": 40,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "dagnar",
       "zone": 104,
       "realm": 2,
       "name": "Dagnar the Mapmaker",
-      "model": 157,
+      "model": 964,
       "level": 30,
       "pos": [
         598,
@@ -46,14 +48,15 @@
       "during": [
         "dagnar/s7",
         "dagnar/s8"
-      ]
+      ],
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     },
     {
       "id": "sven_ashbeard",
       "zone": 104,
       "realm": 2,
       "name": "Sven Ashbeard",
-      "model": 213,
+      "model": 159,
       "level": 32,
       "pos": [
         1294,
@@ -61,45 +64,48 @@
         155.1
       ],
       "guild": "Huscarl",
-      "idle": "Fire giants took my shield-mates. All of them but one."
+      "idle": "Fire giants took my shield-mates. All of them but one.",
+      "equipment": "WarriorTrainer"
     },
     {
       "id": "ragnvald",
       "zone": 104,
       "realm": 2,
       "name": "Ragnvald the Skald",
-      "model": 213,
+      "model": 155,
       "level": 28,
       "pos": [
-        1256,
-        1148,
-        129.1
+        1310,
+        1122,
+        132.4
       ],
       "during": [
         "ragnvald/s6"
-      ]
+      ],
+      "equipment": "SkaldTrainer"
     },
     {
       "id": "mu_hallkel",
       "zone": 104,
       "realm": 2,
       "name": "Huscarl Hallkel",
-      "model": 213,
+      "model": 154,
       "level": 36,
       "pos": [
-        1275,
-        145,
-        147.6
+        1279,
+        159,
+        135.3
       ],
       "guild": "King Eirik's Huscarls",
-      "idle": "Muspelheim. The King sends us here when he's cross with us. Lately he sends us here because of the smoke."
+      "idle": "Muspelheim. The King sends us here when he's cross with us. Lately he sends us here because of the smoke.",
+      "equipment": "MidTownGuard"
     },
     {
       "id": "mu_thrain",
       "zone": 104,
       "realm": 2,
       "name": "Forge-Master Thrain",
-      "model": 157,
+      "model": 188,
       "level": 40,
       "pos": [
         578,
@@ -107,21 +113,39 @@
         65.4
       ],
       "guild": "the Forge of Khizil",
-      "idle": "Every fire in Muspelheim is a dverge's business. Lately someone's selling ours."
+      "idle": "Every fire in Muspelheim is a dverge's business. Lately someone's selling ours.",
+      "equipment": "MidSmith"
     },
     {
       "id": "mu_thrand",
       "zone": 104,
       "realm": 2,
       "name": "Skald Thrand",
-      "model": 213,
+      "model": 160,
       "level": 30,
       "pos": [
         1266,
         152,
-        147.6
+        142.3
       ],
-      "idle": "Every battlefield has a song. This one's lost its words."
+      "idle": "Every battlefield has a song. This one's lost its words.",
+      "equipment": "SkaldTrainer"
+    },
+    {
+      "id": "mu_ingvild",
+      "zone": 104,
+      "realm": 2,
+      "name": "Huscarl Ingvild",
+      "model": 782,
+      "level": 36,
+      "pos": [
+        1364.0,
+        892.0,
+        176.7
+      ],
+      "equipment": "SvasudGuard",
+      "guild": "King Eirik's Huscarls",
+      "idle": "We watch the giants' watch. They watch us back. Somebody blinks first."
     }
   ],
   "quests": [
@@ -164,7 +188,8 @@
             "level": 24
           },
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The charred warriors fall apart on the bridge. Whatever they guarded, it's gone - but the chest isn't far."
         },
         {
           "type": "search",
@@ -343,7 +368,7 @@
       "title": "The Lay of Ragnvald",
       "level": 32,
       "giver": "sven_ashbeard",
-      "offer": "This is GROUP work, friend. Bring axes.\n\nThe fire giants took my patrol. Eight huscarls. I was the only one who got out. The skald who marched with us, Ragnvald, was taken alive - they keep skalds, to sing for their thanes.\n\nHe's the only one who knows how my shield-mates died. I need him alive. I need the [song]. Will you [get him back]?",
+      "offer": "This is GROUP work, friend. Bring axes.\n\nThe fire giants took my patrol, out past their lookouts on the ridges east of here. Eight huscarls. I was the only one who got out. The skald who marched with us, Ragnvald, was taken alive - they keep skalds, to sing for their thanes.\n\nHe's the only one who knows how my shield-mates died. I need him alive. I need the [song]. Will you [get him back]?",
       "accept": "get him back",
       "topics": {
         "song": "What he saw. How they died. I was knocked down in the first rush and woke up alone."
@@ -354,22 +379,22 @@
           "type": "reach",
           "zone": 104,
           "at": [
-            1320,
-            560,
-            83.8
+            1300,
+            565,
+            79.0
           ],
           "radius": 20,
-          "goal": "Go to the fire giants' lookout posts in the east",
-          "text": "Giants on the ridges, watching the plain. They haven't seen you. Yet.",
+          "goal": "Go to the fire giants' watch camp on the ridges east of the huscarls' camp",
+          "text": "A camp of fire giants on the ridge, watching the plain. They haven't seen you. Yet.",
           "id": "s1"
         },
         {
           "type": "kill",
           "zone": 104,
           "at": [
-            1324,
-            567,
-            91.3
+            1298,
+            564,
+            79.1
           ],
           "radius": 25,
           "goal": "Kill the fire giant lookouts",
@@ -379,17 +404,18 @@
             "level": 29
           },
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The lookouts fall. Their camp is open - and there's a harp lying by the fire."
         },
         {
           "type": "search",
           "zone": 104,
           "at": [
-            1340,
-            588,
-            134.1
+            1306,
+            572,
+            81.1
           ],
-          "goal": "Search the lookout post",
+          "goal": "Search the giants' watch camp",
           "clue": {
             "name": "a skald's harp, strings snapped",
             "model": 1347
@@ -404,9 +430,9 @@
           "type": "kill",
           "zone": 104,
           "at": [
-            1221,
-            1012,
-            110.5
+            1264,
+            1052,
+            175.4
           ],
           "radius": 25,
           "goal": "Cut through the flaming raukomaz on the road south",
@@ -416,15 +442,16 @@
             "level": 30
           },
           "count": 5,
-          "id": "s4"
+          "id": "s4",
+          "text": "The raukomaz gutter out on the road. South, smoke from the giants' camp."
         },
         {
           "type": "encounter",
           "zone": 104,
           "at": [
-            1256,
-            1148,
-            129.1
+            1310,
+            1122,
+            132.4
           ],
           "wake_m": 30,
           "goal": "Free Ragnvald from the fire giants' camp",
@@ -435,9 +462,9 @@
               "type": "defend",
               "name": "Keep Ragnvald alive",
               "center": [
-                1256,
-                1148,
-                129.1
+                1310,
+                1122,
+                132.4
               ],
               "radius": 30,
               "duration_s": 100,
@@ -447,21 +474,22 @@
                 "template": 60160879,
                 "name": "Ragnvald the Skald",
                 "level": 28,
-                "model": 213
+                "model": 155,
+                "equipment": "SkaldTrainer"
               },
               "waves": {
                 "every_s": 22,
                 "count": 2,
                 "from": [
                   [
-                    1268,
-                    1154,
-                    128.2
+                    1322,
+                    1128,
+                    132.3
                   ],
                   [
-                    1246,
-                    1138,
-                    127.6
+                    1300,
+                    1112,
+                    133.4
                   ]
                 ],
                 "mobs": [
@@ -486,9 +514,9 @@
               "type": "boss",
               "name": "Thane Surtling",
               "center": [
-                1256,
-                1148,
-                129.1
+                1310,
+                1122,
+                132.4
               ],
               "radius": 30,
               "time_s": 480,
@@ -594,7 +622,8 @@
           "goal": "Drive off the noxious hounds about 330 m south of Huscarl Hallkel",
           "target": "noxious hound",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The hounds slink off, coughing sulphur."
         },
         {
           "type": "talk",
@@ -638,29 +667,31 @@
           "type": "kill",
           "zone": 104,
           "at": [
-            1380,
+            1392,
             450,
-            115.1
+            126.0
           ],
           "radius": 50,
           "goal": "Clear the vapor wraiths at the vents about 320 m south of Huscarl Hallkel",
           "target": "vapor wraith",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The wraiths thin into the smoke. Firecats come bolting out of the vents."
         },
         {
           "type": "kill",
           "zone": 104,
           "at": [
-            1350,
+            1346,
             480,
-            76.6
+            78.3
           ],
           "radius": 50,
           "goal": "Kill the firecats",
           "target": "firecat",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The firecats gutter out. The vents smoke on, quieter."
         },
         {
           "type": "talk",
@@ -704,15 +735,16 @@
           "type": "kill",
           "zone": 104,
           "at": [
-            620,
-            1060,
-            143.8
+            632,
+            1071,
+            154.2
           ],
           "radius": 50,
           "goal": "Clear the ashmongers from the ash road about 270 m north of Forge-Master Thrain",
           "target": "ashmonger",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The ashmongers fall back off the road."
         },
         {
           "type": "talk",
@@ -756,29 +788,31 @@
           "type": "kill",
           "zone": 104,
           "at": [
-            260,
-            1000,
-            126.2
+            258,
+            997,
+            125.2
           ],
           "radius": 50,
           "goal": "Quiet the soot harvesters about 450 m north-west of Forge-Master Thrain",
           "target": "soot harvester",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The soot harvesters scatter. Further out, the flame throwers are watching."
         },
         {
           "type": "kill",
           "zone": 104,
           "at": [
-            250,
-            1100,
-            182.4
+            237,
+            1091,
+            194.9
           ],
           "radius": 50,
           "goal": "Quiet the flame throwers",
           "target": "flame thrower",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The flame throwers fall. The ash fields are quiet - and one of them dropped a pouch."
         },
         {
           "type": "talk",
@@ -830,7 +864,8 @@
           "goal": "Clear the fire ant workers about 690 m north of Forge-Master Thrain",
           "target": "fire ant worker",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The workers fall back into their holes. The gatherers come out to see why."
         },
         {
           "type": "kill",
@@ -844,7 +879,8 @@
           "goal": "Kill the fire ant gatherers",
           "target": "fire ant gatherer",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The gatherers fall. The sulphur pits are clear."
         },
         {
           "type": "talk",
@@ -888,23 +924,24 @@
           "type": "kill",
           "zone": 104,
           "at": [
-            560,
-            1500,
-            104.9
+            620,
+            1540,
+            213.7
           ],
           "radius": 50,
-          "goal": "Break the dverge sparkers about 180 m south of Forge-Master Thrain",
+          "goal": "Break the dverge sparkers at their camp on the hill about 220 m south of Forge-Master Thrain",
           "target": "dverge sparker",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The sparkers break and run. Their camp is unguarded."
         },
         {
           "type": "search",
           "zone": 104,
           "at": [
-            570,
-            1510,
-            146.5
+            628,
+            1548,
+            217.8
           ],
           "goal": "Search the fire-sellers' camp",
           "clue": {
@@ -956,29 +993,31 @@
           "type": "kill",
           "zone": 104,
           "at": [
-            570,
-            1540,
-            185.5
+            628,
+            1548,
+            217.8
           ],
           "radius": 60,
-          "goal": "Bring down the dverge igniters about 220 m south of Forge-Master Thrain",
+          "goal": "Bring down the dverge igniters at the fire-sellers' camp about 230 m south of Forge-Master Thrain",
           "target": "dverge igniter",
           "count": 2,
-          "id": "s1"
+          "id": "s1",
+          "text": "The igniters fall, still throwing sparks. The cracklers are still fighting."
         },
         {
           "type": "kill",
           "zone": 104,
           "at": [
-            570,
-            1540,
-            185.5
+            628,
+            1548,
+            217.8
           ],
           "radius": 60,
           "goal": "Bring down the dverge cracklers",
           "target": "dverge crackler",
           "count": 2,
-          "id": "s2"
+          "id": "s2",
+          "text": "The cracklers fall. The fire-sellers are done."
         },
         {
           "type": "talk",
@@ -1024,15 +1063,16 @@
           "type": "kill",
           "zone": 104,
           "at": [
+            720,
             700,
-            700,
-            74.5
+            58.7
           ],
           "radius": 50,
           "goal": "Put down the burnt skeletal sentries about 790 m south-west of Skald Thrand",
           "target": "burnt skeletal sentry",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The sentries fall, and stay down this time."
         },
         {
           "type": "talk",
@@ -1084,7 +1124,8 @@
           "goal": "Fight through the charred skeletal warriors about 680 m south-west of Skald Thrand",
           "target": "charred skeletal warrior",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The charred warriors fall. Beyond them, the old battlefield: shields in the ash round a cairn."
         },
         {
           "type": "search",
@@ -1152,7 +1193,8 @@
           "goal": "Thin out the young fire wyrms about 740 m west of Huscarl Hallkel",
           "target": "young fire wyrm",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The young wyrms scatter back into the hills."
         },
         {
           "type": "talk",
@@ -1196,15 +1238,16 @@
           "type": "kill",
           "zone": 104,
           "at": [
-            948,
-            336,
-            130.5
+            972,
+            370,
+            154.5
           ],
           "radius": 50,
-          "goal": "Break the cinder drakes' nest about 380 m south-west of Huscarl Hallkel",
+          "goal": "Break the cinder drakes' nest about 360 m south-west of Huscarl Hallkel",
           "target": "cinder drake",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The cinder drakes fall. The hatchery's flank is open."
         },
         {
           "type": "talk",
@@ -1249,37 +1292,39 @@
           "type": "kill",
           "zone": 104,
           "at": [
-            760,
-            300,
-            226.7
+            832,
+            216,
+            77.3
           ],
           "radius": 50,
-          "goal": "Kill the drakulv brood-keepers about 540 m west of Huscarl Hallkel",
+          "goal": "Kill the drakulv brood-keepers in the valley about 450 m west of Huscarl Hallkel",
           "target": "drakulv brood-keeper",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The brood-keepers fall. The brood-priests come out of the smoke."
         },
         {
           "type": "kill",
           "zone": 104,
           "at": [
-            760,
-            300,
-            226.7
+            832,
+            216,
+            77.3
           ],
           "radius": 50,
           "goal": "Kill the drakulv brood-priests",
           "target": "drakulv brood-priest",
           "count": 2,
-          "id": "s2"
+          "id": "s2",
+          "text": "The brood-priests fall. The warming-pits glow behind them."
         },
         {
           "type": "search",
           "zone": 104,
           "at": [
-            765,
-            305,
-            229.2
+            838,
+            220,
+            75.2
           ],
           "goal": "Search the warming-pits",
           "clue": {
@@ -1318,6 +1363,338 @@
       "group": true,
       "requires": "mu_cinder_drakes",
       "recap": "With friends you killed the drakulv brood-keepers and brood-priests and searched the warming-pits: a dozen eggs in the lava, and the priests' rite - when the Hierophant speaks the whole name, they hatch. The volva in Myrkwood has the other half."
+    },
+    {
+      "id": "mu_firecats",
+      "title": "Firecats",
+      "level": 24,
+      "giver": "mu_hallkel",
+      "offer": "Firecats prowl the hills south-west of Brika's camp, where the wyrm hills meet the giants' marches. They hunt our water-carriers for sport - a firecat isn't even hungry, it just likes the screaming.\n\nWill you [hunt the firecats]?",
+      "accept": "hunt the firecats",
+      "topics": {},
+      "summary": "Firecats hunt the water-carriers of Brika's camp in Muspelheim's northern hills.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 104,
+          "at": [
+            1204,
+            320,
+            87.1
+          ],
+          "radius": 50,
+          "goal": "Hunt the firecats in the hills about 190 m south of Huscarl Hallkel",
+          "target": "firecat",
+          "count": 5,
+          "text": "The last firecat gutters out like a candle. The water-carriers can use the hill path again.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "mu_hallkel",
+          "goal": "Tell Huscarl Hallkel",
+          "say": "Good. Water's the one thing Muspelheim never has enough of. Thank you.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From King Eirik's Huscarls.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq104_firecat_whisker_ring",
+              "sq104_ash_grey_wrap"
+            ]
+          }
+        }
+      },
+      "recap": "Firecats hunted the water-carriers of Brika's camp. I killed them in the hills south-west of the camp.",
+      "chain": "The Burning East"
+    },
+    {
+      "id": "mu_lookouts",
+      "title": "Watchers on the Marches",
+      "level": 26,
+      "giver": "mu_hallkel",
+      "offer": "Fire giant lookouts stand on the marches south of the camp and count our fires. Then the scouts come. Then the raids.\n\nWill you [blind the lookouts]? Afterwards, go south to Huscarl Ingvild in the burning east - she's watching the giants' own watch, and she'll want hands.",
+      "accept": "blind the lookouts",
+      "topics": {},
+      "summary": "Fire giant lookouts on Muspelheim's marches count the huscarls' fires for the raiders.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 104,
+          "at": [
+            1250,
+            450,
+            144.7
+          ],
+          "radius": 50,
+          "goal": "Kill the fire giants keeping watch on the marches about 310 m south of Huscarl Hallkel",
+          "target": "fire giant lookout",
+          "count": 5,
+          "text": "The watchers are down. Nobody's counting Brika's fires tonight.",
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "mu_hallkel",
+          "goal": "Tell Huscarl Hallkel",
+          "say": "Blind for a while, then. Ingvild's forward camp is far south, past the burning ground - in sight of the giants' watch. Go carefully.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From King Eirik's Huscarls.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq104_lookout_s_soot_glass",
+              "sq104_giant_hide_belt"
+            ]
+          }
+        }
+      },
+      "requires": "mu_firecats",
+      "recap": "I killed the fire giant lookouts who counted Brika's camp's fires, on Muspelheim's marches."
+    },
+    {
+      "id": "mu_giant_watch",
+      "title": "The Giants' Watch",
+      "level": 29,
+      "giver": "mu_ingvild",
+      "offer": "See that camp east of us, with the banner? The fire giants' watch. Two watchmen and two guards, and every raid on Brika's camp starts there.\n\nWill you [break their watch]? Watchmen first - they light the signal fire.",
+      "accept": "break their watch",
+      "topics": {},
+      "summary": "The fire giants' watch-camp in Muspelheim's burning east starts every raid on Brika's camp.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 104,
+          "at": [
+            1420,
+            960,
+            152.9
+          ],
+          "radius": 20,
+          "goal": "Kill the fire giant watchmen at the giants' watch about 90 m south-east of Huscarl Ingvild",
+          "target": "fire giant watchman",
+          "count": 2,
+          "text": "Both watchmen are down before they reach the signal fire.",
+          "id": "s1"
+        },
+        {
+          "type": "kill",
+          "zone": 104,
+          "at": [
+            1420,
+            960,
+            152.9
+          ],
+          "radius": 20,
+          "goal": "Kill the fire giant guards",
+          "target": "fire giant guard",
+          "count": 2,
+          "text": "The guards fall across their own banner. The watch is broken.",
+          "id": "s2"
+        },
+        {
+          "type": "talk",
+          "npc": "mu_ingvild",
+          "goal": "Tell Huscarl Ingvild",
+          "say": "Ha! They'll put new giants there inside a week. But it'll be a quiet week.",
+          "ending": "default",
+          "id": "s3"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From King Eirik's Huscarls.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 70,
+            "copper_per_level": 59,
+            "marks": 7,
+            "items": [],
+            "choice": [
+              "sq104_watchman_s_ember_torc",
+              "sq104_ingvild_s_spare_cloak_pin"
+            ]
+          }
+        }
+      },
+      "requires": "mu_lookouts",
+      "recap": "I broke the fire giants' watch in Muspelheim's burning east: watchmen first, then the guards."
+    },
+    {
+      "id": "mu_raukomaz",
+      "title": "The Walking Flames",
+      "level": 30,
+      "giver": "mu_ingvild",
+      "offer": "The flaming raukomaz - walking fires, giants' kin - and the magmatasm boil up out of the burning ground west of our camp. They burn our patrols' tracks behind them, so we can't follow the giants.\n\nWill you [douse them]?",
+      "accept": "douse them",
+      "topics": {},
+      "summary": "Flaming raukomaz and magmatasm burn the huscarls' tracks across Muspelheim's burning east.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 104,
+          "at": [
+            1232,
+            836,
+            249.0
+          ],
+          "radius": 50,
+          "goal": "Kill the flaming raukomaz on the burning ground about 140 m north-west of Huscarl Ingvild",
+          "target": "flaming raukomaz",
+          "count": 5,
+          "text": "The raukomaz sputter out, one by one.",
+          "id": "s1"
+        },
+        {
+          "type": "kill",
+          "zone": 104,
+          "at": [
+            1232,
+            836,
+            249.0
+          ],
+          "radius": 50,
+          "goal": "Kill the magmatasm",
+          "target": "magmatasm",
+          "count": 2,
+          "text": "The magmatasm sink back into the ground like cooling tar.",
+          "id": "s2"
+        },
+        {
+          "type": "talk",
+          "npc": "mu_ingvild",
+          "goal": "Tell Huscarl Ingvild",
+          "say": "Good. Now - something feeds them. My scouts say the giants keep a pyre in the lava south-west of here, and it's never once gone out. Come back when you're ready for it.",
+          "ending": "default",
+          "id": "s3"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From King Eirik's Huscarls.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 70,
+            "copper_per_level": 59,
+            "marks": 7,
+            "items": [],
+            "choice": [
+              "sq104_raukomaz_cinder",
+              "sq104_burnt_ground_bracer"
+            ]
+          }
+        }
+      },
+      "requires": "mu_giant_watch",
+      "recap": "I put out the flaming raukomaz and magmatasm that burned the huscarls' tracks in Muspelheim's burning east."
+    },
+    {
+      "id": "mu_pyre",
+      "title": "The Pyre That Never Goes Out",
+      "level": 36,
+      "giver": "mu_ingvild",
+      "offer": "The giants' pyre stands in the lava south-west of here, ringed with torches. Something lives in the middle of it - a pyrotasm so old it's become the fire. Kill it and the raukomaz have nothing to come home to. It'll come out to the cooled ground south-east of the pyre if you call it - nothing alive fights inside that heat.\n\nWill you [put out the pyre]? Bring friends. Bring water, if you can find any.",
+      "accept": "put out the pyre",
+      "topics": {},
+      "summary": "The fire giants' pyre in Muspelheim's lava has never gone out; the Pyre-Heart, an ancient pyrotasm, lives in it.",
+      "steps": [
+        {
+          "type": "encounter",
+          "zone": 104,
+          "at": [
+            1158,
+            1031,
+            87.7
+          ],
+          "wake_m": 30,
+          "goal": "Put out the Pyre-Heart, the pyrotasm in the giants' pyre, about 250 m south-west of Huscarl Ingvild",
+          "text": "The torches round the pyre flare, and the magmatasm crawl out of the lava. In the heart of the fire, the oldest pyrotasm of all turns to look at you.",
+          "stages": [
+            {
+              "id": "b1",
+              "type": "boss",
+              "name": "the Pyre-Heart",
+              "center": [
+                1158,
+                1031,
+                87.7
+              ],
+              "radius": 30,
+              "time_s": 600,
+              "objective": "Put out the Pyre-Heart, the pyrotasm in the giants' pyre, about 250 m south-west of Huscarl Ingvild",
+              "announce": "The Pyre-Heart rises out of the flames!",
+              "boss": {
+                "template": 60165067,
+                "name": "the Pyre-Heart",
+                "level": 39,
+                "health_mult": 2.4
+              },
+              "success": "The Pyre-Heart collapses into ash. For the first time in a hundred years, the pyre goes dark.",
+              "fail": "You fall back.",
+              "adds": {
+                "every_s": 30,
+                "count": 1,
+                "mobs": [
+                  {
+                    "template": 60163580,
+                    "name": "magmatasm",
+                    "level": [
+                      30,
+                      31
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "id": "s1"
+        },
+        {
+          "type": "talk",
+          "npc": "mu_ingvild",
+          "goal": "Tell Huscarl Ingvild",
+          "say": "I saw it from here - the glow went out. The whole camp cheered. Take what you like; you've earned the burning east.",
+          "ending": "default",
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From King Eirik's Huscarls.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq104_pyre_heart_shard",
+              "sq104_huscarl_s_fireproof_mantle",
+              "sq104_ingvild_s_thanks"
+            ]
+          }
+        }
+      },
+      "requires": "mu_raukomaz",
+      "recap": "I put out the Pyre-Heart, the ancient pyrotasm in the fire giants' pyre, and the pyre went dark."
     }
   ]
 }

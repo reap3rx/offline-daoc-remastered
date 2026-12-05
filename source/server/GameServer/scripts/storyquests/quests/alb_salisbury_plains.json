@@ -6,35 +6,37 @@
       "zone": 1,
       "realm": 1,
       "name": "Wenna Ashby",
-      "model": 38,
+      "model": 35,
       "level": 10,
       "pos": [
         724,
         213,
         54.0
       ],
-      "idle": "If you're going south, mind the barrows. Nothing good's come out of them yet."
+      "idle": "If you're going south, mind the barrows. Nothing good's come out of them yet.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "dunstan_carter",
       "zone": 1,
       "realm": 1,
       "name": "Dunstan the Carter",
-      "model": 9,
+      "model": 8,
       "level": 14,
       "pos": [
         745,
         213,
         53.9
       ],
-      "idle": "Wheels, axles, horses. Ask me about any of 'em. Don't ask me about the road south."
+      "idle": "Wheels, axles, horses. Ask me about any of 'em. Don't ask me about the road south.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "aled_ashby",
       "zone": 1,
       "realm": 1,
       "name": "Aled Ashby",
-      "model": 9,
+      "model": 32,
       "level": 12,
       "pos": [
         912,
@@ -43,42 +45,45 @@
       ],
       "during": [
         "under_stones/s6"
-      ]
+      ],
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "ysolde_huntington",
       "zone": 1,
       "realm": 1,
       "name": "Ysolde Huntington",
-      "model": 38,
+      "model": 260,
       "level": 16,
       "pos": [
         238,
         1316,
         54.4
       ],
-      "idle": "Rhodri says the old stories are for children. Rhodri says a lot of things."
+      "idle": "Rhodri says the old stories are for children. Rhodri says a lot of things.",
+      "equipment": "ScoutTrainer"
     },
     {
       "id": "coel_huntsman",
       "zone": 1,
       "realm": 1,
       "name": "Coel the Huntsman",
-      "model": 9,
+      "model": 960,
       "level": 18,
       "pos": [
         229,
         1302,
         53.1
       ],
-      "idle": "Good hunting on the plain this year. Too good. Makes a man careless."
+      "idle": "Good hunting on the plain this year. Too good. Makes a man careless.",
+      "equipment": "ScoutTrainer"
     },
     {
       "id": "rhodri_huntington",
       "zone": 1,
       "realm": 1,
       "name": "Rhodri Huntington",
-      "model": 9,
+      "model": 255,
       "level": 17,
       "pos": [
         1462,
@@ -89,7 +94,8 @@
         "white_horse/s4",
         "white_horse/s5",
         "white_horse/s6"
-      ]
+      ],
+      "equipment": "ScoutTrainer"
     },
     {
       "id": "sp_osfrid",
@@ -104,14 +110,15 @@
         55.0
       ],
       "guild": "the Pendragon's Watch",
-      "idle": "Every giant on this plain is walking north. I've counted. I stopped counting."
+      "idle": "Every giant on this plain is walking north. I've counted. I stopped counting.",
+      "equipment": "AlbCamelotGuard"
     },
     {
       "id": "sp_abbess",
       "zone": 1,
       "realm": 1,
       "name": "the Abbess of Amesbury",
-      "model": 38,
+      "model": 961,
       "level": 45,
       "pos": [
         738,
@@ -119,7 +126,8 @@
         55.6
       ],
       "guild": "the Sisters of Amesbury",
-      "idle": "We tended the graves of the Long Knives for forty years. Now the giants tend them, with spades."
+      "idle": "We tended the graves of the Long Knives for forty years. Now the giants tend them, with spades.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "sp_ostler_bryn",
@@ -133,28 +141,30 @@
         218,
         50.8
       ],
-      "idle": "The wild herd's the pride of the Downs. Was."
+      "idle": "The wild herd's the pride of the Downs. Was.",
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
     },
     {
       "id": "sp_herbwife_elin",
       "zone": 1,
       "realm": 1,
       "name": "Elin the Herbwife",
-      "model": 38,
+      "model": 6,
       "level": 24,
       "pos": [
         748,
         222,
         50.3
       ],
-      "idle": "Stone sheep. Stone hares. Stone shepherd, near enough."
+      "idle": "Stone sheep. Stone hares. Stone shepherd, near enough.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "sp_sister_morwen",
       "zone": 1,
       "realm": 1,
       "name": "Sister Morwen",
-      "model": 38,
+      "model": 37,
       "level": 30,
       "pos": [
         742,
@@ -162,14 +172,15 @@
         55.8
       ],
       "guild": "the Sisters of Amesbury",
-      "idle": "The dead on this plain were murdered at a feast. They have reason to be restless."
+      "idle": "The dead on this plain were murdered at a feast. They have reason to be restless.",
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "sp_outrider_cadoc",
       "zone": 1,
       "realm": 1,
       "name": "Outrider Cadoc",
-      "model": 9,
+      "model": 474,
       "level": 32,
       "pos": [
         760,
@@ -177,7 +188,24 @@
         54.5
       ],
       "guild": "the Pendragon's Watch",
-      "idle": "The Watch's picket. Furthest south anyone sane will stand."
+      "idle": "The Watch's picket. Furthest south anyone sane will stand.",
+      "equipment": "ScoutTrainer"
+    },
+    {
+      "id": "sp_ebrel",
+      "zone": 1,
+      "realm": 1,
+      "name": "Outrider Ebrel",
+      "model": 62,
+      "level": 32,
+      "pos": [
+        1413.0,
+        1293.0,
+        49.4
+      ],
+      "equipment": "ab8d3eef-5d6a-4792-b39f-65a6ad163729",
+      "guild": "the Pendragon's Watch",
+      "idle": "From the old tower you can see every barrow on the downs. And every spade."
     }
   ],
   "quests": [
@@ -209,7 +237,7 @@
             1086,
             52.0
           ],
-          "goal": "Find the wagon near the tomb raiders' diggings",
+          "goal": "Find the wagon by the raiders' diggings in the western fields",
           "clue": {
             "name": "an overturned wagon",
             "model": 1347
@@ -243,21 +271,21 @@
           "type": "reach",
           "zone": 1,
           "at": [
-            905,
-            900,
+            790,
+            880,
             52.4
           ],
           "radius": 20,
-          "goal": "Go to the great stones",
-          "text": "The ring of stones looms over the plain. Torches - and Aled, bound to a fallen lintel, very much alive and very much shouting.",
+          "goal": "Go to the fallen stones west of the great ring",
+          "text": "The ring of stones looms over the plain to the east. Here, among the fallen outliers - torches, and Aled, bound to a fallen lintel, very much alive and very much shouting.",
           "id": "s4"
         },
         {
           "type": "encounter",
           "zone": 1,
           "at": [
-            915,
-            905,
+            795,
+            885,
             52.4
           ],
           "wake_m": 30,
@@ -269,8 +297,8 @@
               "type": "defend",
               "name": "Keep Aled alive while he gets free",
               "center": [
-                915,
-                905,
+                795,
+                885,
                 52.4
               ],
               "radius": 30,
@@ -281,7 +309,8 @@
                 "template": 12738,
                 "name": "Aled Ashby",
                 "level": 12,
-                "model": 9
+                "model": 32,
+                "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
               },
               "waves": {
                 "every_s": 20,
@@ -320,8 +349,8 @@
               "type": "boss",
               "name": "Foreman Brannoc",
               "center": [
-                915,
-                905,
+                795,
+                885,
                 52.4
               ],
               "radius": 30,
@@ -332,7 +361,8 @@
                 "template": 12734,
                 "name": "Foreman Brannoc",
                 "level": 15,
-                "health_mult": 2.2
+                "health_mult": 2.2,
+                "model": 8
               },
               "success": "Foreman Brannoc falls.",
               "fail": "You fall back."
@@ -366,9 +396,9 @@
           "type": "search",
           "zone": 1,
           "at": [
-            1272,
-            790,
-            53.0
+            1310,
+            740,
+            58.7
           ],
           "goal": "Return the torc to the barrow-king's grave in the eastern barrows",
           "clue": {
@@ -667,7 +697,8 @@
           "goal": "Fight off the Downs Riders on the horse-road about 130 m east of Bryn the Ostler",
           "target": "bandit",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The riders scatter off the horse-road. Their tracks lead north, to a camp by the river."
         },
         {
           "type": "kill",
@@ -733,7 +764,8 @@
           "goal": "Hunt the pseudo basilisks on the middle plain about 380 m south of Elin the Herbwife",
           "target": "pseudo basilisk",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The last basilisk shuts its eyes for good. Their trail leads back north-east - to a nest."
         },
         {
           "type": "search",
@@ -792,15 +824,16 @@
           "type": "kill",
           "zone": 1,
           "at": [
-            230,
-            188,
-            57.0
+            237,
+            192,
+            57.5
           ],
           "radius": 50,
           "goal": "Thin the carrion drakes on the heath about 480 m west of Watch-Commander Osfrid",
           "target": "carrion drake",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The drakes flap off the heath, hungry. Up the slope, something much bigger lifts its head."
         },
         {
           "type": "kill",
@@ -814,7 +847,8 @@
           "goal": "Kill Slythcur",
           "target": "Slythcur",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Slythcur crashes down among the heather. The heath is quiet."
         },
         {
           "type": "talk",
@@ -865,7 +899,8 @@
           "goal": "Get past the grove nymphs about 460 m south of the Abbess of Amesbury",
           "target": "grove nymph",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The nymphs fade back into the grass. Deeper in, one waits for you, and doesn't run."
         },
         {
           "type": "kill",
@@ -960,7 +995,8 @@
           "goal": "Drive off the diggers in the western fields about 810 m south of Watch-Commander Osfrid",
           "target": "tomb raider digger",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The diggers drop their spades and run south. Their camp's further down the fields."
         },
         {
           "type": "search",
@@ -970,7 +1006,7 @@
             1108,
             58.2
           ],
-          "goal": "Search the diggers' camp",
+          "goal": "Search the diggers' camp in the western fields",
           "clue": {
             "name": "a cart of grave-goods",
             "model": 1347
@@ -1028,7 +1064,8 @@
           "goal": "Lay the green ghasts in the western fields to rest about 1.0 km south of the Abbess of Amesbury",
           "target": "green ghast",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The ghasts sink back into the open barrows. Across the field, a man in Saxon grey watches you."
         },
         {
           "type": "kill",
@@ -1096,7 +1133,8 @@
           "goal": "Fight through the tomb-raider scouts about 500 m south of Watch-Commander Osfrid",
           "target": "tomb raider scout",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The scouts are down. Their road leads east, to the raiders' camp on the ridge."
         },
         {
           "type": "kill",
@@ -1110,7 +1148,8 @@
           "goal": "Break the raiders' camp on the eastern ridge",
           "target": "tomb raider",
           "count": 4,
-          "id": "s2"
+          "id": "s2",
+          "text": "The raiders break. A strongbox stands open by the fire, a ledger on top of it."
         },
         {
           "type": "search",
@@ -1182,7 +1221,8 @@
           "goal": "Calm the disturbed dead on the field of the feast about 180 m south-west of Sister Morwen",
           "target": "disturbed presence",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The dead lie down in the grass. Where they were walking, the turf is worn into a long table's shape."
         },
         {
           "type": "search",
@@ -1229,7 +1269,8 @@
                 "template": 12016,
                 "name": "the Shade of Hengist",
                 "level": 20,
-                "health_mult": 2.2
+                "health_mult": 2.2,
+                "model": 902
               },
               "success": "the Shade of Hengist falls.",
               "fail": "You fall back.",
@@ -1243,7 +1284,8 @@
                     "level": [
                       17,
                       18
-                    ]
+                    ],
+                    "model": 467
                   }
                 ]
               }
@@ -1330,7 +1372,8 @@
           "goal": "Kill the wind mephits on the south-west downs about 460 m south-west of Outrider Cadoc",
           "target": "wind mephit",
           "count": 7,
-          "id": "s1"
+          "id": "s1",
+          "text": "The mephits blow themselves out. The barrows' turf lies still."
         },
         {
           "type": "talk",
@@ -1381,7 +1424,8 @@
           "goal": "Thin the giants on the southern plain about 440 m south of Outrider Cadoc",
           "target": "Salisbury giant",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The giants fall like trees. Their footprints lead south, to camps on the far plain."
         },
         {
           "type": "search",
@@ -1448,7 +1492,8 @@
           "goal": "Hunt the giants' huge boars about 610 m east of Coel the Huntsman",
           "target": "huge boar",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The last of the boars goes down. The giants will eat thinner tonight."
         },
         {
           "type": "talk",
@@ -1482,7 +1527,7 @@
       "title": "The Men Who Ran South",
       "level": 21,
       "giver": "sp_outrider_cadoc",
-      "offer": "Bandits in the far south - desperate ones, who fight like cornered dogs. Escaped, the locals say. From what, nobody knows.\n\nWill you [find out]? Don't expect them to talk.",
+      "offer": "Bandits in the far south - desperate ones, who fight like cornered dogs. Escaped, the locals say. From what, nobody knows.\n\nWill you [find out]? Don't expect them to talk. Take friends - they fight like cornered dogs.",
       "accept": "find out",
       "topics": {},
       "summary": "Escaped bandits in the far south fight like cornered dogs. Nobody knows what they escaped from.",
@@ -1499,7 +1544,8 @@
           "goal": "Fight through the escaped bandits about 770 m south of Outrider Cadoc",
           "target": "escaped bandit",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The bandits fall back to their leader, snarling. They won't run any further."
         },
         {
           "type": "kill",
@@ -1513,7 +1559,8 @@
           "goal": "Defeat the escaped bandits' leader",
           "target": "escaped bandit leader",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Their leader falls. Behind them, a camp of nothing much - and a pair of cut manacles."
         },
         {
           "type": "search",
@@ -1557,7 +1604,8 @@
         }
       },
       "chain": "The Men Who Ran South",
-      "recap": "Desperate escaped bandits in the far south fought like cornered dogs. You beat their leader and found giant-sized manacles filed through, and a note: Cottrel sold us to the giants."
+      "recap": "Desperate escaped bandits in the far south fought like cornered dogs. You beat their leader and found giant-sized manacles filed through, and a note: Cottrel sold us to the giants.",
+      "group": true
     },
     {
       "id": "sp_cottrel",
@@ -1581,7 +1629,8 @@
           "goal": "Break Cottrel's company about 750 m east of Watch-Commander Osfrid",
           "target": "slaver",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "Cottrel's company falls. Among the pens, the slave master himself reaches for a whip."
         },
         {
           "type": "kill",
@@ -1662,7 +1711,7 @@
       "title": "The Giants' Dance",
       "level": 22,
       "giver": "sp_osfrid",
-      "offer": "The giants hold the Dance itself now - granite giants out of Dartmoor, bigger than anything Salisbury ever grew. The Abbess says Merlin bound the stones with a mark on the heel stone.\n\nWill you [go to the Dance]? See the mark. Don't stay to fight what you can't.",
+      "offer": "The giants hold the Dance itself now - granite giants out of Dartmoor, bigger than anything Salisbury ever grew. The Abbess says Merlin bound the stones with a mark on the heel stone.\n\nWill you [go to the Dance]? See the mark. Don't stay to fight what you can't - and take friends.",
       "accept": "go to the Dance",
       "topics": {},
       "summary": "Granite giants from Dartmoor hold the Giants' Dance. Merlin's binding mark is on the heel stone.",
@@ -1692,7 +1741,8 @@
           "goal": "Cut down the giants at the outer ring",
           "target": "Salisbury giant",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The giants at the outer ring fall. Beyond them, the heel stone stands clear."
         },
         {
           "type": "search",
@@ -1736,7 +1786,8 @@
         }
       },
       "requires": "sp_paymaster",
-      "recap": "Granite giants from Dartmoor held the Giants' Dance itself. You cut through the outer ring and found Merlin's binding mark on the heel stone, scored across with two fresh marks: a dragon's claw, and the Crimson's key under a crown."
+      "recap": "Granite giants from Dartmoor held the Giants' Dance itself. You cut through the outer ring and found Merlin's binding mark on the heel stone, scored across with two fresh marks: a dragon's claw, and the Crimson's key under a crown.",
+      "group": true
     },
     {
       "id": "sp_giants_dead",
@@ -1760,7 +1811,8 @@
           "goal": "Fight through the mercenary tomb-raiders at the dig about 1.2 km south-east of the Abbess of Amesbury",
           "target": "mercenary tomb raider",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The mercenaries break. Down in the dig, something enormous and bony sits up."
         },
         {
           "type": "kill",
@@ -1771,10 +1823,11 @@
             53.5
           ],
           "radius": 50,
-          "goal": "Put down the giant skeletons risen from the barrow",
+          "goal": "Put down the giant skeletons risen at the dig",
           "target": "giant skeleton",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The giant skeletons fall apart. By the barrow mouth, the master of the dig is shouting orders."
         },
         {
           "type": "kill",
@@ -1826,7 +1879,7 @@
       "title": "The Stone-Caller",
       "level": 26,
       "giver": "sp_abbess",
-      "offer": "The giants' oracle - the stone-caller - stands at the heart of the Dance and sings to the stones. Every night they lean a little further toward the south. When they fall, the giants will carry them home, and Merlin's binding with them.\n\nYou've done everything we asked. This is the last of it. Will you [silence the stone-caller]?",
+      "offer": "The giants' oracle - the stone-caller - stands at the heart of the Dance and sings to the stones. Every night they lean a little further toward the south. When they fall, the giants will carry them home, and Merlin's binding with them.\n\nYou've done everything we asked. This is the last of it. I've seen a war like this before, when I was a [queen]. Will you [silence the stone-caller]?",
       "accept": "silence the stone-caller",
       "topics": {
         "queen": "She smiles. 'A long time ago. It's not a thing I talk about. Ask Sir Bedwyr at Prydwen, if you must - he knew me then.'"
@@ -1976,6 +2029,194 @@
       },
       "group": true,
       "requires": "sp_the_dance"
+    },
+    {
+      "id": "sp_hired_spades",
+      "title": "Hired Spades",
+      "level": 27,
+      "giver": "sp_ebrel",
+      "offer": "The Abbess's knights cleared the great barrow, and the diggers came back within the month. Not the rabble this time - hired swords, mercenaries, paid to dig. They work their dig on the downs west of this tower.\n\nSomeone is paying them. Will you [thin their numbers]? Then look over the raiders' old camp - the four fires and the tents on the plain west of the downs. Paymasters keep books.",
+      "accept": "thin their numbers",
+      "topics": {},
+      "summary": "Mercenary tomb-raiders, paid by someone, are back digging Salisbury's barrow downs.",
+      "steps": [
+        {
+          "type": "kill",
+          "zone": 1,
+          "at": [
+            1282,
+            1258,
+            52.8
+          ],
+          "radius": 50,
+          "goal": "Kill the mercenary diggers at their dig about 140 m west of Outrider Ebrel",
+          "target": "mercenary tomb raider",
+          "count": 5,
+          "text": "The last of them drops his spade. There are more on the downs, but fewer than there were.",
+          "id": "s1"
+        },
+        {
+          "type": "search",
+          "zone": 1,
+          "at": [
+            1111,
+            1396,
+            54.3
+          ],
+          "goal": "Search the raiders' old camp by the four fires about 320 m west of Outrider Ebrel",
+          "clue": {
+            "name": "a paymaster's tally-book",
+            "model": 32031
+          },
+          "text": "Under a bedroll by the wagon: a tally-book. Each page is a week's pay for twenty men - paid in Cornish tin, and signed 'J. T.'",
+          "give": {
+            "name": "Paymaster's Tally-Book"
+          },
+          "id": "s2"
+        },
+        {
+          "type": "talk",
+          "npc": "sp_ebrel",
+          "goal": "Bring the tally-book to Outrider Ebrel",
+          "say": "Tin. Cornish tin, like the raiders' last paymaster. 'J. T.' - Jowan Tregear. A tin-reeve from Cornwall, and not a poor one. He'll come to pay them himself; men like that don't trust their purses to anyone.",
+          "ending": "default",
+          "id": "s3"
+        }
+      ],
+      "endings": {
+        "default": {
+          "text": "From the Pendragon's Watch.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 70,
+            "copper_per_level": 59,
+            "marks": 7,
+            "items": [],
+            "choice": [
+              "sq1_barrow_watch_bracer",
+              "sq1_downs_turf_cloak"
+            ]
+          }
+        }
+      },
+      "recap": "The mercenaries were back on the barrow downs. I killed some, and found their paymaster's tally-book in the old raiders' camp: paid in Cornish tin, signed by Jowan Tregear.",
+      "chain": "The Paymaster"
+    },
+    {
+      "id": "sp_tin_reeve",
+      "title": "The Tin-Reeve",
+      "level": 28,
+      "giver": "sp_ebrel",
+      "offer": "Tregear pays at the old camp on the first night of every week - that's in his book too. He brings guards.\n\nWill you [wait for the paymaster]? Go to the raiders' old camp by the four fires, west of the downs, and be there when he comes.",
+      "accept": "wait for the paymaster",
+      "topics": {},
+      "summary": "Jowan Tregear, a Cornish tin-reeve, pays the mercenaries who dig Salisbury's barrows at the raiders' old camp.",
+      "steps": [
+        {
+          "type": "encounter",
+          "zone": 1,
+          "at": [
+            1111,
+            1396,
+            54.3
+          ],
+          "wake_m": 30,
+          "goal": "Meet Jowan Tregear at the raiders' old camp about 320 m west of Outrider Ebrel",
+          "text": "A man in a good cloak sits by the cold fire, a strongbox at his feet and four swords at his back.",
+          "stages": [
+            {
+              "id": "b1",
+              "type": "boss",
+              "name": "Jowan Tregear, Tin-Reeve",
+              "center": [
+                1111,
+                1396,
+                54.3
+              ],
+              "radius": 30,
+              "time_s": 600,
+              "objective": "Meet Jowan Tregear at the raiders' old camp about 320 m west of Outrider Ebrel",
+              "announce": "'The Watch? Here? Kill them - I pay double for an outrider.'",
+              "boss": {
+                "template": 12708,
+                "name": "Jowan Tregear, Tin-Reeve",
+                "level": 31,
+                "health_mult": 2.2,
+                "model": 254
+              },
+              "success": "Tregear falls across his strongbox. It's full of tin - and a letter in a giant's clumsy hand.",
+              "fail": "You fall back.",
+              "adds": {
+                "every_s": 30,
+                "count": 1,
+                "mobs": [
+                  {
+                    "template": 12708,
+                    "name": "mercenary guard",
+                    "level": [
+                      27,
+                      28
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "id": "s1"
+        },
+        {
+          "type": "choice",
+          "npc": "sp_ebrel",
+          "goal": "Tell Outrider Ebrel what happened",
+          "say": "Dead? Good. And a letter from the giants - they pay him in stones from the barrows, and he pays the diggers in tin. The strongbox is the Watch's now, or the Abbey's. [The Watch] will buy horses with it. [The Abbey] will rebury what the diggers took.",
+          "options": [
+            {
+              "keyword": "the watch",
+              "say": "Horses, then. Thank you.",
+              "ending": "watch"
+            },
+            {
+              "keyword": "the abbey",
+              "say": "The Abbess will be glad. So will the dead.",
+              "ending": "abbey"
+            }
+          ],
+          "id": "s2"
+        }
+      ],
+      "endings": {
+        "watch": {
+          "text": "From the Pendragon's Watch.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq1_tregear_s_tin_signet",
+              "sq1_outrider_s_watch_horn"
+            ]
+          },
+          "recap": "I killed Jowan Tregear, the tin-reeve who paid the barrow-diggers, at the raiders' old camp. His strongbox went to the Watch."
+        },
+        "abbey": {
+          "text": "From the Sisters of Amesbury.",
+          "tragic": false,
+          "rewards": {
+            "xp_pct": 65,
+            "copper_per_level": 56,
+            "marks": 6,
+            "items": [],
+            "choice": [
+              "sq1_tregear_s_tin_signet",
+              "sq1_outrider_s_watch_horn"
+            ]
+          },
+          "recap": "I killed Jowan Tregear, the tin-reeve who paid the barrow-diggers, at the raiders' old camp. His strongbox went to the Abbey, to rebury the dead."
+        }
+      },
+      "requires": "sp_hired_spades"
     }
   ]
 }

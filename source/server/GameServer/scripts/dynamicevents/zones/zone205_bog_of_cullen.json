@@ -88,7 +88,8 @@
        560,
        122.2
       ],
-      "health_mult": 2.5
+      "health_mult": 2.5,
+      "model": 340
      },
      "adds": {
       "every_s": 60,
@@ -194,7 +195,9 @@
        665,
        122.2
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 306,
+      "equipment": "Guardian"
      },
      "waves": {
       "every_s": 30,
@@ -284,8 +287,8 @@
       "name": "Tomas the Peat-Cutter",
       "template": 60165763,
       "level": 46,
-      "model": 355,
-      "equipment": "0ed6c49b-8e49-4a08-bcda-4d19b519422d",
+      "model": 305,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca",
       "health_mult": 10,
       "pos": [
        480,
@@ -338,7 +341,19 @@
          46
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60164164,
+        "level": [
+         40,
+         42
+        ],
+        "name": "leechling"
+       },
+       "say": "Leechlings come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Tomas the Peat-Cutter. \"They came from over there - let's finish this.\"",
      "fail": "Tomas the Peat-Cutter falls. The attackers are left to do as they please - for now.",
@@ -885,8 +900,8 @@
       ],
       "health_mult": 10,
       "template": 60165763,
-      "model": 383,
-      "equipment": "05c1b6ca-3822-42b7-b457-1c2da8e8e306"
+      "model": 306,
+      "equipment": "Guardian"
      },
      "waves": {
       "every_s": 30,
@@ -1024,7 +1039,8 @@
        330,
        123.6
       ],
-      "health_mult": 2.5
+      "health_mult": 2.5,
+      "model": 336
      },
      "adds": {
       "every_s": 60,
@@ -1130,7 +1146,9 @@
        460,
        122.2
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 304,
+      "equipment": "Guardian"
      },
      "waves": {
       "every_s": 30,
@@ -1196,7 +1214,7 @@
    "hint": "Lamplighter Nessa is gathering travellers in Siopa for the night road to Alainn Bin.",
    "giver": {
     "template": 60163820,
-    "model": 365,
+    "model": 314,
     "guild": "the Keeners of Cullen",
     "name": "Lamplighter Nessa",
     "level": 44,
@@ -1210,7 +1228,8 @@
     "accept": "ready",
     "reply": "Keep to my lamp. Whatever lights you see, they are not mine.",
     "busy": "We're only just back. Later.",
-    "cooldown_s": 900
+    "cooldown_s": 900,
+    "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
    },
    "guards": [
     {
@@ -1410,7 +1429,7 @@
      "duration_s": 180,
      "protect": {
       "template": 60163820,
-      "model": 365,
+      "model": 314,
       "guild": "the Keeners of Cullen",
       "name": "Keener Brid",
       "level": 45,
@@ -1419,7 +1438,8 @@
        1250,
        122.2
       ],
-      "health_mult": 8
+      "health_mult": 8,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
      },
      "waves": {
       "every_s": 22,
@@ -1459,7 +1479,19 @@
         ],
         "model": 1885
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60158463,
+        "level": [
+         43,
+         45
+        ],
+        "name": "lesser wraith"
+       },
+       "say": "Lesser wraiths come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"They're down. Back in the bog where they belong. Thank you.\"",
      "success": "The dead sink back into the bog - all but one, a false banshee, lit from inside.",
@@ -1651,7 +1683,8 @@
       "level": 47,
       "size": 60,
       "health_mult": 2.0,
-      "guild": "of the Order of the Azure"
+      "guild": "of the Order of the Azure",
+      "model": 355
      },
      "adds": {
       "every_s": 40,
@@ -1787,13 +1820,14 @@
       "template": 60161797,
       "name": "Tomas the Peat-Cutter",
       "level": 44,
-      "model": 337,
+      "model": 305,
       "pos": [
        300,
        1290,
        123.6
       ],
-      "health_mult": 8
+      "health_mult": 8,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
      },
      "waves": {
       "every_s": 22,
@@ -1834,7 +1868,19 @@
         ],
         "guild": "the Siabra of Cullen"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60165989,
+        "level": [
+         42,
+         44
+        ],
+        "name": "siabra recruit"
+       },
+       "say": "Siabra recruits come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Got it all. Every piece. It glows, you know - it never used to.\"",
      "success": "The hoard is out of the turf. The siabra's gold-reaver comes for it himself.",
@@ -2075,7 +2121,7 @@
    "start": "t1",
    "giver": {
     "template": 60163820,
-    "model": 365,
+    "model": 541,
     "guild": "the Keeners of Cullen",
     "name": "Keener-Captain Muadhnait",
     "level": 47,
@@ -2091,7 +2137,8 @@
     "busy": "Not yet. Rest, and gather.",
     "cooldown_s": 120,
     "thanks": "The tower is dark. The bog is ours.",
-    "regret": "Back! Back to the firm ground! We'll come again."
+    "regret": "Back! Back to the firm ground! We'll come again.",
+    "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
    },
    "guards": [
     {
@@ -2128,7 +2175,8 @@
         42,
         44
        ],
-       "guild": "the Glimmer"
+       "guild": "the Glimmer",
+       "model": 2389
       },
       {
        "template": 60161424,
@@ -2280,7 +2328,8 @@
          42,
          44
         ],
-        "guild": "the Glimmer"
+        "guild": "the Glimmer",
+        "model": 2389
        }
       ]
      },
@@ -2333,7 +2382,7 @@
      "duration_s": 200,
      "protect": {
       "template": 60163820,
-      "model": 365,
+      "model": 313,
       "guild": "the Keeners of Cullen",
       "name": "Lamp-Keeper Eimear",
       "level": 46,
@@ -2342,7 +2391,8 @@
        972,
        124.6
       ],
-      "health_mult": 4
+      "health_mult": 4,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
      },
      "waves": {
       "every_s": 22,
@@ -2382,7 +2432,8 @@
          42,
          44
         ],
-        "guild": "the Glimmer"
+        "guild": "the Glimmer",
+        "model": 2389
        },
        {
         "template": 60161421,
@@ -2393,7 +2444,20 @@
         ],
         "guild": "the Glimmer"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60161430,
+        "level": [
+         42,
+         44
+        ],
+        "model": 966,
+        "name": "bog spark"
+       },
+       "say": "Bog sparks come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first rush breaks - and a shape of light walks out of the bog to the tower door.",
      "fail": "The lamp goes out, and the gems light again.",

@@ -6,21 +6,22 @@
       "zone": 105,
       "realm": 2,
       "name": "Ottar Woodcutter",
-      "model": 213,
+      "model": 154,
       "level": 12,
       "pos": [
         1100,
         640,
         118.6
       ],
-      "idle": "I cut trees. That's all. That's all I ever did."
+      "idle": "I cut trees. That's all. That's all I ever did.",
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
     },
     {
       "id": "sunniva",
       "zone": 105,
       "realm": 2,
       "name": "Sunniva",
-      "model": 168,
+      "model": 161,
       "level": 4,
       "pos": [
         1112,
@@ -28,42 +29,45 @@
         118.6
       ],
       "idle": "(She opens her mouth, and nothing comes out. Tears roll down her face, silently, and she points west.)",
-      "size": 40
+      "size": 30,
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "asgerd",
       "zone": 105,
       "realm": 2,
       "name": "Asgerd",
-      "model": 168,
+      "model": 165,
       "level": 16,
       "pos": [
         1122,
         612,
         118.6
       ],
-      "idle": "My husband hasn't slept a night through since winter. Something rides him."
+      "idle": "My husband hasn't slept a night through since winter. Something rides him.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "grimkel",
       "zone": 105,
       "realm": 2,
       "name": "Grimkel the Sleepless",
-      "model": 213,
+      "model": 157,
       "level": 16,
       "pos": [
         1130,
         618,
         118.6
       ],
-      "idle": "Hoofbeats. Every night. On my chest."
+      "idle": "Hoofbeats. Every night. On my chest.",
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     },
     {
       "id": "mw_brand",
       "zone": 105,
       "realm": 2,
       "name": "Woodward Brand",
-      "model": 213,
+      "model": 155,
       "level": 30,
       "pos": [
         1105,
@@ -71,14 +75,15 @@
         118.6
       ],
       "guild": "the Galplen Woodwards",
-      "idle": "New to Myrkwood? Stay near the town till you can hold an axe. Then stay near the town anyway."
+      "idle": "New to Myrkwood? Stay near the town till you can hold an axe. Then stay near the town anyway.",
+      "equipment": "HunterTrainer"
     },
     {
       "id": "mw_thora",
       "zone": 105,
       "realm": 2,
       "name": "Woodward-Captain Thora",
-      "model": 168,
+      "model": 166,
       "level": 44,
       "pos": [
         1080,
@@ -86,14 +91,15 @@
         118.6
       ],
       "guild": "the Galplen Woodwards",
-      "idle": "The Woodwards keep the roads open. Lately, the roads keep closing."
+      "idle": "The Woodwards keep the roads open. Lately, the roads keep closing.",
+      "equipment": "MidTownGuard"
     },
     {
       "id": "mw_groa",
       "zone": 105,
       "realm": 2,
       "name": "Volva Groa",
-      "model": 168,
+      "model": 959,
       "level": 50,
       "pos": [
         620,
@@ -101,14 +107,15 @@
         118.6
       ],
       "guild": "the Seidr-Folk",
-      "idle": "Sit, if you like. Everyone comes to the volva in the end. Wolves and priests too."
+      "idle": "Sit, if you like. Everyone comes to the volva in the end. Wolves and priests too.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "mw_kalf",
       "zone": 105,
       "realm": 2,
       "name": "Woodward Kalf",
-      "model": 213,
+      "model": 156,
       "level": 34,
       "pos": [
         850,
@@ -116,7 +123,8 @@
         118.6
       ],
       "guild": "the Galplen Woodwards",
-      "idle": "Gna Faste was a watch-tower once. Now it's where we watch the south."
+      "idle": "Gna Faste was a watch-tower once. Now it's where we watch the south.",
+      "equipment": "HunterTrainer"
     }
   ],
   "quests": [
@@ -498,7 +506,8 @@
           "goal": "Chase off the giant bull frogs near Galplen about 100 m north-east of Woodward Brand",
           "target": "giant bull frog",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The bull frogs flop back into the marsh. The well-stream runs clear."
         },
         {
           "type": "talk",
@@ -550,7 +559,8 @@
           "goal": "Hunt the myrkcats near Galplen about 140 m north-west of Woodward Brand",
           "target": "myrkcat",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The myrkcats slink back into the dark, eyes and all."
         },
         {
           "type": "talk",
@@ -602,7 +612,8 @@
           "goal": "Drive off the carrion eaters about 190 m south-east of Woodward-Captain Thora",
           "target": "carrion eater",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The carrion eaters scatter off the east road."
         },
         {
           "type": "talk",
@@ -656,7 +667,8 @@
           "goal": "Clear the haunts from the willow road about 290 m west of Woodward-Captain Thora",
           "target": "haunt",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The haunts fade back among the willows. The road west to the volva's hut is open."
         },
         {
           "type": "reach",
@@ -721,7 +733,8 @@
           "goal": "Fell the weeping willows about 150 m south-east of Volva Groa",
           "target": "weeping willow",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The willows fall. In the heart of the last one, the wood is pale and wet."
         },
         {
           "type": "talk",
@@ -773,7 +786,8 @@
           "goal": "Hunt the tinglers about 300 m south-west of Volva Groa",
           "target": "tingler",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The tinglers burst like bladders, and the hollows go quiet."
         },
         {
           "type": "talk",
@@ -825,7 +839,8 @@
           "goal": "Put down the decaying norsemen about 200 m south-east of Woodward Kalf",
           "target": "decaying norseman",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The norsemen fall back into their barrows. The earth there is warm."
         },
         {
           "type": "talk",
@@ -877,7 +892,8 @@
           "goal": "Get past the myrk shadows about 350 m south-east of Woodward Kalf",
           "target": "myrk shadow",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The shadows thin and blow away. A barrow mouth stands open."
         },
         {
           "type": "search",
@@ -945,7 +961,8 @@
           "goal": "Break the gray worg packs about 510 m south-west of Woodward-Captain Thora",
           "target": "gray worg",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The worgs scatter, and somewhere behind them a werewolf howls."
         },
         {
           "type": "talk",
@@ -997,7 +1014,8 @@
           "goal": "Hunt the werewolves of the west wood about 580 m south-west of Volva Groa",
           "target": "werewolf",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The werewolves fall. Their nobles come snarling out of the trees."
         },
         {
           "type": "kill",
@@ -1011,17 +1029,18 @@
           "goal": "Bring down the werewolf nobles",
           "target": "minor werewolf noble",
           "count": 2,
-          "id": "s2"
+          "id": "s2",
+          "text": "The nobles fall. Their den's mouth gapes behind them."
         },
         {
           "type": "search",
           "zone": 105,
           "at": [
-            400,
-            1060,
-            142.6
+            430,
+            1030,
+            142.5
           ],
-          "goal": "Search the werewolf den",
+          "goal": "Search the werewolf den's mouth",
           "clue": {
             "name": "a moon-carved bone",
             "model": 1347
@@ -1081,7 +1100,8 @@
           "goal": "Break the mora dancers about 760 m south of Asgerd",
           "target": "mora dancer",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The dancers dissolve into black mist. Their hounds come on."
         },
         {
           "type": "kill",
@@ -1095,7 +1115,8 @@
           "goal": "Kill the dark hounds",
           "target": "dark hound",
           "count": 3,
-          "id": "s2"
+          "id": "s2",
+          "text": "The dark hounds fall, and the south wood goes quiet."
         },
         {
           "type": "talk",
@@ -1147,7 +1168,8 @@
           "goal": "Blind the svartalf watchers about 540 m south-east of Woodward Kalf",
           "target": "svartalf watcher",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The watchers fall in the bracken. The missionaries' camp is blind."
         },
         {
           "type": "talk",
@@ -1199,7 +1221,8 @@
           "goal": "Break the svartalf predators about 750 m south of Woodward-Captain Thora",
           "target": "svartalf predator",
           "count": 2,
-          "id": "s1"
+          "id": "s1",
+          "text": "The predators fall. West of them, the missionaries' camp lies open at its edge."
         },
         {
           "type": "search",

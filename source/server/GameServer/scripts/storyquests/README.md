@@ -31,11 +31,54 @@ replaces it without a rebuild):
 
   Any step can `give` a story item ({name}: kept in the quest, shown in the journal; {id}: a real item).
 - `endings`: `text`, `tragic`, `rewards` (default: the quest's `rewards`).
+
+## Conversations (2026-12-04)
+
+Quality and storytelling come first (the owner: "If you ever feel constrained by the questing system, don't"). A quest
+can be told as conversations instead of [keywords] - The Roane Wife is the first:
+
+- `talk` on the quest: the offer as a conversation (its first node opens on a click); `waiting`: what the giver says
+  while you're out on it.
+- `talk` on a `talk` or `choice` step: that step's conversation. A `choice` step is one whose replies decide (`next` /
+  `ending`).
+- A node: `id`, `say` (their words, no [brackets]), `replies`. A reply: `text` (what your character says - neutral, in
+  a voice any character could use) and what it does, one of: `go` (another node: they answer), `done` (the step is
+  done, on as the step says), `next` / `ending` (a decision), `accept` (the offer: you take the quest), `leave` (you end
+  the talk). `say` on a reply: their answer when nothing else of theirs follows (a decision's reply, a thank-you that
+  says where to go next).
+- One conversation, one sitting: when a step is done and the next step is with the same person, they go straight on.
+- `scene` on a `reach` / `search` / `kill` / `encounter` step: a page of the story as it ends - what you find there and
+  what it tells you to do next (`text` goes to the chat only when there is no scene).
+- Before you go anywhere someone has told you where and why; when you arrive the world shows what happened (a witness
+  - a `during` NPC - a scene, a shout). Add the people, things and moments a story needs; each must make sense where it
+  stands. The quest tracker is a reminder, never the narrator.
+
+`UT_StoryConversations` checks every conversation: replies lead to lines and steps that exist, every line can be reached,
+an offer can be taken, a step can be finished, a decision has two ways at least.
 - `rewards`: `xp_pct` (of a level at the quest's level; well past it, a tenth), `copper_per_level`, `marks` (Marks of
   Valor), `items` (ids), `choice` (pick one: the turn-in NPC names them in [brackets]).
 
 Places are filled with heights by `tools/claude-version/story_quests_fill_z.py <file>` (outdoors from the client's
 height grid, in dungeons from the nearest NPC spawn).
+
+## Showing the story (owner 2026-12-04, The Roane Wife retold)
+
+- A person's `pose`: `dead` (a body that can still be clicked), `mez` (spellbound: Z's over the head), `sit`; `poses`
+  `{"quest/step": pose}` while you're on that step. The new client is told as `#POSE|oid|pose`.
+- `shown_if` / `hidden_if`: who sees a person - terms, any one will do: `quest` (done), `quest:ending` (done that way),
+  `quest/step` (on it). An ending leaves its mark (Fergal alone on the dock); a character appears only where your own
+  story has put them (Muirne at the island assault). With `during` too, they also come for whoever is on those steps.
+- `ferry`: `{to, greet, word, crossing}` - a ferryman; the keyword fades the screen to black (`#FADE|words`) and you
+  are moved to `to`.
+- A `search` step with an `npc`: clicking that person (a body) is the search; `clue.near` puts the search spot on the
+  nearest of the zone's objects of that model (the hide rack, 479) instead of on `at`.
+- A `scene` step: a page that waits for its `button` ("I hear someone approaching...", "Turn to fight!"); the
+  button sends `/storyquest page <quest> <step>`.
+- A `kill` step: `from` (where they come from), `ambush` (they come straight for you), `with` (others that come
+  with them, not counted), `last_words` (the last one says it as it dies).
+- `companion` on a step (or an ending): what your companion says as it begins (or as it ends), if one is with you.
+- A `talk` step's `script`: a moment you watch instead of a conversation - lines over people's heads (`npc`, `say`,
+  `wait` seconds), `walk` [x, y, z], `gone` (leaves; back at their post later for the others). Then its `scene` page.
 
 ## Rewards
 
@@ -48,7 +91,9 @@ A spec of items per zone, in the named_uniques format: `tools/claude-version/nam
 
 - Givers wear the yellow `!`; whoever your current step needs, the green `?`. The journal shows the step's goal, the
   map and minimap its place (the minimap's rim points to it when it's off the edge).
-- `/storyquest list | start <id> [step] | step <id> <step> | done <id> | reset <id> | reload` (testing).
+- `/storyquest list | start <id> [step] | step <id> <step> | done <id> | reset <id> | reload` (testing). With
+  `runtime/server/story-quests/.testing` present also `goto <quest>|npc <id>`, `talk <npc>`, `say <npc> <words>` (a
+  conversation's reply: `say <npc> #r <quest> <step|offer> <node> <n>`) and `click`.
 
 ## Written short
 

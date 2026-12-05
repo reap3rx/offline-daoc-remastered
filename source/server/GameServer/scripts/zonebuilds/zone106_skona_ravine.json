@@ -141,7 +141,7 @@
   },
   "wolverine": {
    "from": "wolverine",
-   "tier": "red",
+   "tier": "orange",
    "aggro": [
     80,
     500
@@ -655,8 +655,8 @@
    "id": "ulfhamr",
    "kind": "camp",
    "at": [
-    36800,
-    28800
+    30200,
+    32320
    ],
    "r": 640,
    "respawn": 900,
@@ -664,21 +664,23 @@
     "Hold-Warden Vargbjorn": 1,
     "werewolf lieutenant": 2,
     "werewolf warder": 3
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "ulfhamr_yard",
    "kind": "camp",
    "at": [
-    34400,
-    32000
+    28200,
+    32600
    ],
    "r": 480,
    "respawn": 600,
    "spawn": {
     "werewolf guard": 4,
     "wolfaur headsman": 2
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "headsmen_hunt",
@@ -753,7 +755,8 @@
    "spawn": {
     "sidhe draoi": 2,
     "sidhe gaoite": 2
-   }
+   },
+   "dress": "druids"
   },
   {
    "id": "whispering_grove",
@@ -812,6 +815,61 @@
     "young silverscale drake": 17
    },
    "spacing": 260
+  },
+  {
+   "id": "ulfhamr_ridge",
+   "kind": "scene",
+   "note": "Ulfhamr: the Rangers' cold camp on the ridge above the hold",
+   "at": [
+    29000,
+    27520
+   ],
+   "r": 160,
+   "dress": "lookouts"
+  },
+  {
+   "id": "thorvald_post",
+   "kind": "scene",
+   "note": "The Sidhe's Maps: Thorvald's last watch-post, a month cold",
+   "at": [
+    8400,
+    42400
+   ],
+   "r": 160,
+   "dress": "lookouts"
+  },
+  {
+   "id": "sidhe_outer",
+   "kind": "scene",
+   "note": "The Sidhe's Maps: the outer fires and stones of the sidhe camp",
+   "at": [
+    5600,
+    40920
+   ],
+   "r": 240,
+   "dress": "druids"
+  },
+  {
+   "id": "drakulv_banner",
+   "kind": "scene",
+   "note": "The Drake Trail: the drakulv banner on the drakes' hill",
+   "at": [
+    52480,
+    52320
+   ],
+   "r": 160,
+   "dress": "war_squad"
+  },
+  {
+   "id": "unsworn_prison",
+   "kind": "scene",
+   "note": "The Empty Cage (Midgard companion story): the Unsworn's prison camp",
+   "at": [
+    52000,
+    36800
+   ],
+   "r": 240,
+   "dress": "outlaws"
   }
  ]
 }

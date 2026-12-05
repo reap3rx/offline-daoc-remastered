@@ -80,7 +80,7 @@
        865,
        137.8
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -94,7 +94,20 @@
          20
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 12353,
+        "name": "giant ant worker",
+        "level": [
+         17,
+         20
+        ]
+       },
+       "say": "The Ant Queen calls - workers stream out of the earth!"
+      }
      },
      "success": "The Ant Queen of the Shannon falls. The way is safe again.",
      "fail": "The Ant Queen of the Shannon slips away - for now.",
@@ -260,8 +273,8 @@
       "name": "Fiachra the Ferryman",
       "template": 60161797,
       "level": 23,
-      "model": 378,
-      "equipment": "a4467770-ab83-4fc8-ba4f-08b41de96d74",
+      "model": 361,
+      "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
       "health_mult": 10,
       "pos": [
        1303,
@@ -298,7 +311,19 @@
          23
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160565,
+        "level": [
+         20,
+         23
+        ],
+        "name": "eriu youngling"
+       },
+       "say": "Eriu younglings come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Fiachra the Ferryman. \"They came from over there - let's finish this.\"",
      "fail": "Fiachra the Ferryman falls. The attackers are left to do as they please - for now.",
@@ -366,7 +391,8 @@
        957,
        158.7
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2,
+      "model": 336
      },
      "adds": {
       "every_s": 60,
@@ -747,7 +773,8 @@
        994,
        158.6
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2,
+      "model": 2111
      },
      "adds": {
       "every_s": 60,
@@ -988,48 +1015,6 @@
      }
     },
     {
-     "id": "a2",
-     "type": "boss",
-     "name": "The Tide-Turned",
-     "objective": "Defeat the Tide-Turned",
-     "announce": "The Tide-Turned stands at the strand. Bring friends.",
-     "center": [
-      282,
-      510,
-      144.3
-     ],
-     "radius": 70,
-     "time_s": 1200,
-     "boss": {
-      "template": 60165575,
-      "name": "The Tide-Turned",
-      "level": 8,
-      "size": 37,
-      "pos": [
-       282,
-       510,
-       144.3
-      ],
-      "health_mult": 2.5
-     },
-     "adds": {
-      "every_s": 60,
-      "count": 2,
-      "mobs": [
-       {
-        "template": 60165568,
-        "name": "sand crab",
-        "level": [
-         2,
-         3
-        ]
-       }
-      ]
-     },
-     "success": "The Tide-Turned falls. The way is safe again.",
-     "fail": "The Tide-Turned slips away - for now.",
-     "on_success": "end",
-     "on_fail": "o1",
      "reward": {
       "xp_pct": 20,
       "copper_per_level": 150,
@@ -1040,7 +1025,89 @@
         "silver_chance": 20
        }
       ]
-     }
+     },
+     "id": "a2",
+     "type": "defend",
+     "name": "Mend the Nets",
+     "objective": "Keep Net-Mender Aoife alive while she drags the nets clear of the tide",
+     "announce": "Net-Mender Aoife comes down the dunes for Connla's nets before the tide takes them. The sand is getting up again behind her.",
+     "center": [
+      282,
+      510,
+      144.3
+     ],
+     "radius": 60,
+     "duration_s": 150,
+     "protect": {
+      "template": 60167226,
+      "name": "Net-Mender Aoife",
+      "level": 7,
+      "model": 540,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca",
+      "pos": [
+       282,
+       510,
+       144.3
+      ],
+      "health_mult": 5,
+      "guild": "Connla"
+     },
+     "waves": {
+      "every_s": 25,
+      "count": 3,
+      "from": [
+       [
+        262,
+        490,
+        144.3
+       ],
+       [
+        302,
+        492,
+        144.3
+       ],
+       [
+        290,
+        532,
+        144.3
+       ]
+      ],
+      "mobs": [
+       {
+        "template": 60165568,
+        "name": "sand crab",
+        "level": [
+         2,
+         3
+        ]
+       },
+       {
+        "template": 60165575,
+        "name": "sandman",
+        "level": [
+         4,
+         6
+        ]
+       }
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60165568,
+        "name": "sand crab hatchling",
+        "level": [
+         2,
+         3
+        ]
+       },
+       "say": "Sand crab hatchlings come boiling up out of the strand - hundreds of the little horrors!"
+      }
+     },
+     "thanks": "Every net, and not a hole in one. You'll eat well in Connla tonight - I'll see to it.",
+     "success": "The nets are up the dunes and the sand lies down. The strand is only a strand again.",
+     "fail": "Aoife drops the nets and runs. The tide takes them, and the sand walks on.",
+     "on_success": "end",
+     "on_fail": "o1"
     },
     {
      "id": "o1",
@@ -1207,14 +1274,15 @@
       "template": 60163820,
       "name": "Quay-Warden Sorcha",
       "level": 15,
-      "model": 365,
+      "model": 541,
       "pos": [
        165,
        690,
        121.4
       ],
       "health_mult": 10,
-      "guild": "Connla"
+      "guild": "Connla",
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "waves": {
       "every_s": 25,
@@ -1243,7 +1311,8 @@
         "level": [
          11,
          13
-        ]
+        ],
+        "model": 902
        },
        {
         "template": 60162022,
@@ -1253,7 +1322,19 @@
          11
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60162022,
+        "level": [
+         9,
+         11
+        ],
+        "name": "haunted flotsam"
+       },
+       "say": "Haunted flotsam come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"The quay's still ours. Wet, but ours.\"",
      "success": "The water steadies - and a figure in a rotted captain's coat wades up out of the river.",
@@ -1284,7 +1365,8 @@
       "level": 16,
       "size": 60,
       "health_mult": 2.0,
-      "guild": "of the River's Dead"
+      "guild": "of the River's Dead",
+      "model": 902
      },
      "adds": {
       "every_s": 45,
@@ -1296,7 +1378,8 @@
         "level": [
          11,
          13
-        ]
+        ],
+        "model": 902
        }
       ]
      },
@@ -1337,7 +1420,8 @@
        "level": [
         11,
         13
-       ]
+       ],
+       "model": 902
       },
       {
        "template": 60162022,
@@ -1357,7 +1441,8 @@
        690,
        121.4
       ],
-      "health_mult": 2
+      "health_mult": 2,
+      "model": 902
      },
      "success": "The docks are clear, and the water goes down.",
      "fail": "",
@@ -1395,13 +1480,13 @@
      "type": "cull",
      "name": "The Toll Gang",
      "objective": "Break up the runaways' toll gang at the bridge",
-     "announce": "Connla's runaways have strung a chain across the bridge road above Daigean Bridge and are charging a toll - with cudgels. Break them up!",
+     "announce": "Connla's runaways have strung a chain across Daigean Bridge and are charging a toll - with cudgels. Break them up!",
      "center": [
-      590,
-      470,
-      123.4
+      688,
+      648,
+      120.3
      ],
-     "radius": 50,
+     "radius": 35,
      "time_s": 900,
      "kill": 10,
      "alive": 5,
@@ -1447,11 +1532,11 @@
      "objective": "Defeat Big Donncha",
      "announce": "Big Donncha, the gang's enforcer, a head taller than anyone in Connla: 'Two coppers to cross. Ten to leave.'",
      "center": [
-      590,
-      470,
-      123.4
+      688,
+      648,
+      120.3
      ],
-     "radius": 60,
+     "radius": 35,
      "time_s": 900,
      "boss": {
       "template": 60165444,
@@ -1498,11 +1583,11 @@
      "objective": "Clear the toll gang off Daigean Bridge",
      "announce": "The runaways have the bridge, and nobody crosses without paying.",
      "center": [
-      590,
-      470,
-      123.4
+      688,
+      648,
+      120.3
      ],
-     "radius": 50,
+     "radius": 35,
      "count": 8,
      "reinforce_s": 90,
      "mobs": [
@@ -1528,9 +1613,9 @@
       "name": "toll-collector",
       "level": 8,
       "pos": [
-       590,
-       470,
-       123.4
+       688,
+       648,
+       120.3
       ],
       "health_mult": 2
      },
@@ -1634,7 +1719,8 @@
       "level": 28,
       "size": 60,
       "health_mult": 2.0,
-      "guild": "of the Nine Hazels"
+      "guild": "of the Nine Hazels",
+      "model": 946
      },
      "adds": {
       "every_s": 45,
@@ -2256,7 +2342,7 @@
     "guild": "Sentinels of Ceannai",
     "greet": "Kedger's war-camp holds the eriu woods, and while it stands his well-callers sing every night. Six at least - bots and all - and when you're ready, say [storm the camp].",
     "accept": "storm the camp",
-    "reply": "Sentinels, with me! Through the palisade, down the totems, and Kedger in his longhouse - go!",
+    "reply": "Sentinels, with me! Through the gate, down the totem-stones, and Kedger's heir in his longhouse - go!",
     "busy": "Not yet. Rest, and gather.",
     "cooldown_s": 120,
     "thanks": "The war-camp is ours. The eriu woods are open.",
@@ -2277,9 +2363,9 @@
     {
      "id": "w1",
      "type": "cull",
-     "name": "The Palisade",
-     "objective": "Break the palisade gate under the eriu archers",
-     "announce": "The Sentinels run you up to the palisade! Eriu archers on the platforms - clear the gate!",
+     "name": "The Gate",
+     "objective": "Break through the war-camp gate under the eriu archers",
+     "announce": "The Sentinels run you up to the war-camp gate! Eriu archers on the rises - clear the gate!",
      "center": [
       1195,
       1125,
@@ -2331,8 +2417,8 @@
        ]
       }
      ],
-     "success": "The gate is down. Inside, three clan totems carved with drowned faces, and kedgers chanting at them - every one standing makes the eriu stronger.",
-     "fail": "The war band is thrown back from the palisade.",
+     "success": "The gate is down. Inside, three clan totem-stones carved with drowned faces, and kedgers chanting at them - every one standing makes the eriu stronger.",
+     "fail": "The war band is thrown back from the gate.",
      "on_success": "w2",
      "on_fail": "end",
      "reward": {
@@ -2344,9 +2430,9 @@
     {
      "id": "w2",
      "type": "wards",
-     "name": "The Clan Totems",
-     "objective": "Pull down all three clan totems and hold them together",
-     "announce": "Three totems - the salmon, the otter and the drowned woman - and kedgers at each. Take all three at once: split up!",
+     "name": "The Clan Totem-Stones",
+     "objective": "Pull down all three clan totem-stones and hold them together",
+     "announce": "Three totem-stones - the salmon, the otter and the drowned woman - and kedgers at each. Take all three at once: split up!",
      "center": [
       1260,
       1120,
@@ -2376,8 +2462,8 @@
       ]
      ],
      "ward_names": [
-      "the salmon totem",
-      "the otter totem",
+      "the salmon stone",
+      "the otter stone",
       "the drowned woman"
      ],
      "ward_radius": 20,
@@ -2415,8 +2501,8 @@
        ]
       }
      ],
-     "success": "The last totem cracks and falls. The chanting stops - and from the longhouse, Kaen Kedger roars.",
-     "fail": "The totems stand. The war band falls back.",
+     "success": "The last totem-stone cracks and falls. The chanting stops - and from the longhouse, Kaen Kedger roars.",
+     "fail": "The totem-stones stand. The war band falls back.",
      "on_success": "w3",
      "on_fail": "end",
      "reward": {
@@ -2428,9 +2514,9 @@
     {
      "id": "w3",
      "type": "boss",
-     "name": "Kaen Kedger",
-     "objective": "Defeat Kaen Kedger in his longhouse",
-     "announce": "Kaen Kedger comes out of his longhouse in his cloak of fish scales, his huscarls round him: 'The river is ours. She promised it to me!'",
+     "name": "Fergus Scale-Cloak",
+     "objective": "Defeat Fergus Scale-Cloak in Kedger's longhouse",
+     "announce": "Fergus Scale-Cloak comes out of Kedger's longhouse in the dead chief's cloak of fish scales, his huscarls round him: 'Kedger is gone and the river is still ours. She promised it to us!'",
      "center": [
       1260,
       1120,
@@ -2440,11 +2526,12 @@
      "time_s": 1200,
      "boss": {
       "template": 60160566,
-      "name": "Kaen Kedger",
+      "name": "Fergus Scale-Cloak",
       "level": 30,
       "size": 62,
       "health_mult": 2.2,
-      "guild": "Chief of the Eriu"
+      "guild": "Kedger's Heir",
+      "model": 339
      },
      "adds": {
       "every_s": 35,
@@ -2457,7 +2544,8 @@
          27,
          29
         ],
-        "size": 58
+        "size": 58,
+        "model": 336
        },
        {
         "template": 60160565,
@@ -2469,7 +2557,7 @@
        }
       ]
      },
-     "success": "Kaen Kedger falls among his broken totems. The war-camp is the Sentinels' - and already they're raising the banner of Ceannai.",
+     "success": "Fergus Scale-Cloak falls among his broken totem-stones. The war-camp is the Sentinels' - and already they're raising the banner of Ceannai.",
      "fail": "Kedger drives the war band out of his camp.",
      "on_success": "end",
      "on_fail": "end",
@@ -2567,7 +2655,19 @@
          27
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160565,
+        "level": [
+         25,
+         27
+        ],
+        "name": "eriu youngling"
+       },
+       "say": "Eriu younglings come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They're falling back into the trees. Well held!",
      "success": "The eriu break and melt back into the woods. The watch-post stands.",
@@ -2669,7 +2769,19 @@
          28
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160565,
+        "level": [
+         25,
+         27
+        ],
+        "name": "eriu youngling"
+       },
+       "say": "Eriu younglings come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They're falling back into the trees. Well held!",
      "success": "The eriu break and melt back into the woods. The watch-post stands.",
@@ -2778,9 +2890,22 @@
          27,
          29
         ],
-        "size": 58
+        "size": 58,
+        "model": 336
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60160565,
+        "level": [
+         25,
+         27
+        ],
+        "name": "eriu youngling"
+       },
+       "say": "Eriu younglings come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first rush breaks - and the clans' new war-chief walks out of the trees, dripping.",
      "fail": "The watch-post is overrun.",
@@ -2824,7 +2949,8 @@
          27,
          29
         ],
-        "size": 58
+        "size": 58,
+        "model": 336
        },
        {
         "template": 60160566,

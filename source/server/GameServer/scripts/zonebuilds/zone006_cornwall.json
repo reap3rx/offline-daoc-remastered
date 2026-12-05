@@ -100,7 +100,7 @@
   },
   "ghostly paladin": {
    "from": "ghostly paladin",
-   "tier": "red",
+   "tier": "orange",
    "faction": "church",
    "aggro": [
     85,
@@ -120,7 +120,7 @@
   },
   "aged beech": {
    "from": "aged beech",
-   "tier": "red",
+   "tier": "orange",
    "faction": "fae",
    "aggro": [
     70,
@@ -193,7 +193,7 @@
   },
   "moor den mother": {
    "from": "moor den mother",
-   "tier": "red",
+   "tier": "orange",
    "faction": "moor",
    "aggro": [
     85,
@@ -212,7 +212,7 @@
   },
   "moor boogey": {
    "from": "moor boogey",
-   "tier": "red",
+   "tier": "orange",
    "aggro": [
     85,
     550
@@ -221,7 +221,7 @@
   },
   "greater boogey": {
    "from": "greater boogey",
-   "tier": "red",
+   "tier": "orange",
    "aggro": [
     90,
     600
@@ -565,7 +565,8 @@
    "spawn": {
     "Cornish quarry-giant": 3,
     "granite giant stoneshaper": 2
-   }
+   },
+   "dress": "skinners"
   },
   {
    "id": "giants_edge",
@@ -579,6 +580,72 @@
    "spawn": {
     "Cornish quarry-giant": 2
    }
+  },
+  {
+   "id": "polglaze_works",
+   "kind": "scene",
+   "note": "The Polglaze stream-works: carts, sacks of ore and the tin-streamers' barrels, east of the round tower",
+   "at": [
+    42400,
+    53600
+   ],
+   "r": 360,
+   "dress": "curmudgeons"
+  },
+  {
+   "id": "kerra_fold",
+   "kind": "scene",
+   "note": "The White She-Wolf: Kerra's ruined sheepfold",
+   "at": [
+    54080,
+    19920
+   ],
+   "r": 200,
+   "dress": "sheepfold"
+  },
+  {
+   "id": "legion_camp",
+   "kind": "scene",
+   "note": "The Drowned Ninth: the legion's camp below the old Roman temple",
+   "at": [
+    55600,
+    52800
+   ],
+   "r": 240,
+   "dress": "order_camp"
+  },
+  {
+   "id": "great_barrow",
+   "kind": "scene",
+   "note": "The Drowned Ninth: the great barrow of the giant dead",
+   "at": [
+    22400,
+    43600
+   ],
+   "r": 240,
+   "dress": "cairn"
+  },
+  {
+   "id": "ninth_milestones",
+   "kind": "scene",
+   "note": "The Ninth's Road: the legion's milestones on the marching road",
+   "at": [
+    38000,
+    49800
+   ],
+   "r": 160,
+   "dress": "stone_group"
+  },
+  {
+   "id": "grey_hand_gaol",
+   "kind": "scene",
+   "note": "The Empty Cage (companion story): the Grey Hand's gaol camp on the moor",
+   "at": [
+    33200,
+    30800
+   ],
+   "r": 200,
+   "dress": "trappers"
   }
  ]
 }

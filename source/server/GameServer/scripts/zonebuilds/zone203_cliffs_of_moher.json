@@ -103,7 +103,8 @@
     50,
     400
    ],
-   "roam": 300
+   "roam": 300,
+   "model": 655
   },
   "giant beetle": {
    "from": "giant beetle",
@@ -236,7 +237,8 @@
     70,
     500
    ],
-   "roam": 300
+   "roam": 300,
+   "model": 655
   },
   "fog wraith": {
    "from": "fog wraith",
@@ -246,7 +248,8 @@
     70,
     500
    ],
-   "roam": 300
+   "roam": 300,
+   "model": 655
   },
   "zephyr wraith": {
    "from": "zephyr wraith",
@@ -394,7 +397,7 @@
   "cliff dweller elder": {
    "from": "cliff dweller hunter",
    "name": "cliff dweller elder",
-   "tier": "red",
+   "tier": "orange",
    "faction": "dwellers",
    "aggro": [
     90,
@@ -429,7 +432,7 @@
   "koalinth tidecaller": {
    "from": "koalinth slinker",
    "name": "koalinth tidecaller",
-   "tier": "red",
+   "tier": "orange",
    "faction": "koalinth",
    "aggro": [
     90,
@@ -837,7 +840,8 @@
    "respawn": 360,
    "spawn": {
     "vehement guardian": 4
-   }
+   },
+   "dress": "stone_ring"
   },
   {
    "id": "water_horses",
@@ -987,14 +991,15 @@
     "cliff dweller elder": 1,
     "cliff dweller": 3,
     "cliff dweller hunter": 2
-   }
+   },
+   "dress": "trappers"
   },
   {
    "id": "dweller_lookout",
    "kind": "camp",
    "at": [
-    13600,
-    20800
+    14000,
+    21200
    ],
    "r": 400,
    "respawn": 360,
@@ -1002,7 +1007,8 @@
     "cliff dweller elder": 1,
     "cliff dweller hunter": 2,
     "cliff hanger": 2
-   }
+   },
+   "dress": "lookouts"
   },
   {
    "id": "dweller_nets",
@@ -1017,7 +1023,8 @@
     "cliff dweller elder": 1,
     "cliff dweller spearman": 3,
     "cliff dweller": 1
-   }
+   },
+   "dress": "trappers"
   },
   {
    "id": "grey_cairn",
@@ -1030,7 +1037,8 @@
    "respawn": 300,
    "spawn": {
     "fetch": 3
-   }
+   },
+   "dress": "cairn"
   },
   {
    "id": "middle_cove",
@@ -1048,20 +1056,6 @@
    "spacing": 280
   },
   {
-   "id": "empty_camp",
-   "kind": "camp",
-   "at": [
-    8400,
-    25200
-   ],
-   "r": 400,
-   "respawn": 300,
-   "spawn": {
-    "drowned fisher": 4
-   },
-   "time": "night"
-  },
-  {
    "id": "north_cove_drowned",
    "kind": "camp",
    "at": [
@@ -1071,7 +1065,7 @@
    "r": 400,
    "respawn": 300,
    "spawn": {
-    "drowned fisher": 3
+    "drowned fisher": 5
    },
    "time": "night"
   },
@@ -1103,7 +1097,8 @@
    "spawn": {
     "koalinth tidecaller": 1,
     "koalinth slinker": 3
-   }
+   },
+   "dress": "pests"
   },
   {
    "id": "sea_stacks",
@@ -1118,7 +1113,8 @@
     "koalinth tidecaller": 1,
     "koalinth slinker": 3,
     "tidal sheerie": 2
-   }
+   },
+   "dress": "pests"
   },
   {
    "id": "longphort",
@@ -1134,7 +1130,8 @@
     "Norse raider": 6,
     "Norse bowman": 3,
     "Norse skald": 1
-   }
+   },
+   "dress": "dergans"
   },
   {
    "id": "longphort_ships",
@@ -1149,7 +1146,8 @@
     "Norse hersir": 1,
     "Norse raider": 4,
     "Norse huscarl": 2
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "longphort_gate",
@@ -1163,7 +1161,8 @@
    "spawn": {
     "Norse bowman": 2,
     "Norse raider": 3
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "longphort_shingle",
@@ -1214,6 +1213,34 @@
    "names": [
     "ghoulie"
    ]
+  },
+  {
+   "id": "raven_banner",
+   "kind": "scene",
+   "note": "The Raven Banner: the jarl's banner over his hall in the longphort",
+   "at": [
+    7600,
+    8200
+   ],
+   "r": 150,
+   "props": [
+    [
+     4276,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "hollow_court_fire",
+   "kind": "scene",
+   "note": "The Hollow Court (companion story): the ashes of their meeting fire",
+   "at": [
+    24720,
+    43440
+   ],
+   "r": 240,
+   "dress": "lookouts"
   }
  ]
 }

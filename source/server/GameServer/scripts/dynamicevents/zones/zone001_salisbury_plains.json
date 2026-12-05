@@ -89,14 +89,15 @@
      "boss": {
       "template": 12734,
       "name": "Corwin the Graverobber",
-      "level": 19,
+      "level": 18,
       "size": 67,
       "pos": [
        380,
        1080,
        51.9
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2,
+      "model": 8
      },
      "adds": {
       "every_s": 60,
@@ -210,7 +211,9 @@
        1160,
        57.3
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 36,
+      "equipment": "GuardsmanExeter"
      },
      "waves": {
       "every_s": 30,
@@ -308,8 +311,8 @@
       "name": "Druid Morwen",
       "template": 60161738,
       "level": 14,
-      "model": 28,
-      "equipment": "763bd24f-bc6b-4ef0-bc0e-add5e794218f",
+      "model": 37,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
       "health_mult": 10,
       "pos": [
        518,
@@ -344,7 +347,8 @@
         "level": [
          12,
          14
-        ]
+        ],
+        "model": 467
        },
        {
         "template": 12744,
@@ -352,7 +356,8 @@
         "level": [
          9,
          11
-        ]
+        ],
+        "model": 902
        },
        {
         "template": 12690,
@@ -362,7 +367,19 @@
          14
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12744,
+        "level": [
+         9,
+         11
+        ],
+        "name": "faint spirit"
+       },
+       "say": "Faint spirits come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Druid Morwen. \"They came from over there - let's finish this.\"",
      "fail": "Druid Morwen falls. The attackers are left to do as they please - for now.",
@@ -395,7 +412,8 @@
        "level": [
         12,
         14
-       ]
+       ],
+       "model": 467
       },
       {
        "template": 12744,
@@ -403,7 +421,8 @@
        "level": [
         9,
         11
-       ]
+       ],
+       "model": 902
       },
       {
        "template": 12690,
@@ -439,14 +458,14 @@
      "boss": {
       "template": 12690,
       "name": "The Hollow King",
-      "level": 16,
+      "level": 15,
       "size": 65,
       "pos": [
        492,
        865,
        55.2
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -458,7 +477,8 @@
         "level": [
          12,
          14
-        ]
+        ],
+        "model": 467
        }
       ]
      },
@@ -499,7 +519,8 @@
        "level": [
         12,
         14
-       ]
+       ],
+       "model": 467
       },
       {
        "template": 12744,
@@ -507,7 +528,8 @@
        "level": [
         9,
         11
-       ]
+       ],
+       "model": 902
       },
       {
        "template": 12690,
@@ -527,7 +549,8 @@
        1007,
        54.0
       ],
-      "health_mult": 2
+      "health_mult": 2,
+      "model": 467
      },
      "success": "The disturbed presences are gone from the road. It will need setting right.",
      "fail": "",
@@ -592,7 +615,8 @@
         "level": [
          12,
          14
-        ]
+        ],
+        "model": 467
        },
        {
         "template": 12744,
@@ -600,7 +624,8 @@
         "level": [
          9,
          11
-        ]
+        ],
+        "model": 902
        },
        {
         "template": 12690,
@@ -787,14 +812,14 @@
      "boss": {
       "template": 12730,
       "name": "Gnarlroot the Howler",
-      "level": 18,
+      "level": 17,
       "size": 65,
       "pos": [
        349,
        1425,
        54.5
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -1050,14 +1075,14 @@
      "boss": {
       "template": 12659,
       "name": "The Stone-Eyed Mother",
-      "level": 17,
+      "level": 16,
       "size": 110,
       "pos": [
        1259,
        268,
        54.4
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -1071,7 +1096,20 @@
          12
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 12712,
+        "name": "basilisk hatchling",
+        "level": [
+         12,
+         12
+        ]
+       },
+       "say": "Hatchlings come scuttling out of the nest!"
+      }
      },
      "success": "The Stone-Eyed Mother falls. The way is safe again.",
      "fail": "The Stone-Eyed Mother slips away - for now.",
@@ -1163,7 +1201,9 @@
        538,
        63.9
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 32,
+      "equipment": "GuardsmanExeter"
      },
      "waves": {
       "every_s": 30,
@@ -1305,14 +1345,14 @@
      "boss": {
       "template": 770007,
       "name": "Foreman Trebiggan",
-      "level": 24,
+      "level": 23,
       "size": 68,
       "pos": [
        760,
        1150,
        54.4
       ],
-      "health_mult": 3,
+      "health_mult": 2.2,
       "guild": "the March of Golestandt"
      },
      "adds": {
@@ -1477,7 +1517,7 @@
          17,
          19
         ],
-        "model": 485
+        "model": 467
        },
        {
         "template": 12622,
@@ -1485,7 +1525,8 @@
         "level": [
          17,
          19
-        ]
+        ],
+        "model": 467
        },
        {
         "template": 12466,
@@ -1494,9 +1535,22 @@
          17,
          19
         ],
-        "model": 485
+        "model": 467
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12466,
+        "level": [
+         17,
+         19
+        ],
+        "model": 485,
+        "name": "faint presence"
+       },
+       "say": "Faint presences come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Rest now. The feast is over. It has been over for a long time.\"",
      "success": "The lords lie down - and at the head of the old table, a Saxon shade stands up with a knife in its hand.",
@@ -1532,7 +1586,7 @@
        860,
        57.1
       ],
-      "health_mult": 3
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 40,
@@ -1545,7 +1599,7 @@
          17,
          19
         ],
-        "model": 485
+        "model": 467
        }
       ]
      },
@@ -1903,7 +1957,19 @@
          20
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12699,
+        "level": [
+         18,
+         20
+        ],
+        "name": "wild piglet"
+       },
+       "say": "Wild piglets come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first rush breaks - and Cormoran walks into the ring.",
      "fail": "Sister Hild falls at the altar stone.",

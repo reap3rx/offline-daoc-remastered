@@ -949,7 +949,8 @@ func _option_step(o: OptionButton, by: int) -> void:
 # starts on its first element. The HUD (chat, group, the bars) is never closed. Mouse and keyboard play is untouched.
 
 const COMPANIONS := {"merchant": ["bags", "panel"], "vault": ["bags", "panel"], "exchange": ["bags", "panel"],
-		"bags": ["merchant", "vault", "exchange", "hero", "panel", "poisons", "potions"],
+		"companion_sell": ["bags", "panel"],
+		"bags": ["merchant", "vault", "exchange", "hero", "panel", "poisons", "potions", "companion_sell"],
 		"panel": ["merchant", "vault", "exchange", "bags"], "hero": ["bags"], "poisons": ["bags"], "potions": ["bags"]}
 var _focus_win: Control = null
 var _open_menus := {}                    # menu window -> true: open last frame

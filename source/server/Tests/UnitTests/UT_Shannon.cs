@@ -111,8 +111,8 @@ namespace DOL.UnitTests
             var chains = z.Chains.ToDictionary(c => c.Id);
             ChainDef a = chains[d.Assault];
             Assert.That(a.MinPeople, Is.EqualTo(6));
-            Assert.That(a.Stages.Select(s => s.Type), Is.EqualTo(new[] { "cull", "wards", "boss" }), "palisade, totems, Kedger");
-            Assert.That(a.Stages[2].Boss.Name, Is.EqualTo("Kaen Kedger"));
+            Assert.That(a.Stages.Select(s => s.Type), Is.EqualTo(new[] { "cull", "wards", "boss" }), "the gate, the totem-stones, the chief");
+            Assert.That(a.Stages[2].Boss.Name, Is.EqualTo("Fergus Scale-Cloak"), "Kedger dies in his story quest; the siege, which comes round again, meets his heir (QA 2026-12-03)");
             Assert.That(d.Raids.Count, Is.EqualTo(2));
             Assert.That(d.LastRaid, Is.Not.Null);
             Assert.That(d.Faction, Is.EqualTo("sentinels_of_ceannai"));

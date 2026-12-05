@@ -16,7 +16,7 @@
  "keep": [],
  "tiers": {
   "Badb": "purple",
-  "Riolda": "red",
+  "Riolda": "orange",
   "Kunsgnos": "orange",
   "Madawg": "orange",
   "Saemus": "orange",
@@ -244,7 +244,7 @@
   },
   "lhiannan-sidhe": {
    "from": "lhiannan-sidhe",
-   "tier": "red",
+   "tier": "orange",
    "faction": "glimmer",
    "aggro": [
     90,
@@ -320,7 +320,7 @@
   },
   "siabra waterwalker": {
    "from": "siabra waterwalker",
-   "tier": "red",
+   "tier": "orange",
    "faction": "siabra",
    "guild": "the Siabra of Cullen",
    "aggro": [
@@ -356,7 +356,7 @@
   },
   "black wraith": {
    "from": "black wraith",
-   "tier": "red",
+   "tier": "orange",
    "faction": "dead",
    "aggro": [
     90,
@@ -416,7 +416,8 @@
     90,
     550
    ],
-   "roam": 200
+   "roam": 200,
+   "model": 2389
   },
   "glimmer ward": {
    "from": "glimmer ward",
@@ -503,7 +504,7 @@
   },
   "azure banisher": {
    "from": "azure banisher",
-   "tier": "red",
+   "tier": "orange",
    "faction": "azure_crusade",
    "guild": "the Order of the Azure",
    "aggro": [
@@ -623,7 +624,8 @@
     "siabra post-captain": 1,
     "siabra raider": 2,
     "siabra lookout": 1
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "enan_post",
@@ -638,7 +640,8 @@
     "siabra post-captain": 1,
     "siabra venator": 2,
     "siabra lookout": 1
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "wayguard_post",
@@ -652,7 +655,8 @@
    "spawn": {
     "siabra wayguard": 4,
     "deamhan hound": 2
-   }
+   },
+   "dress": "lookouts"
   },
   {
    "id": "causeway",
@@ -666,7 +670,8 @@
    "spawn": {
     "siabra waterwalker": 2,
     "siabra mireguard": 2
-   }
+   },
+   "dress": "torch_ring"
   },
   {
    "id": "siabra_stilts",
@@ -681,7 +686,8 @@
     "siabra post-captain": 1,
     "siabra seeker": 2,
     "siabra raider": 1
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "marches_round",
@@ -1021,7 +1027,8 @@
     "azure crusader": 3,
     "azure cleanser": 2,
     "azure idolater": 2
-   }
+   },
+   "dress": "order_camp"
   },
   {
    "id": "azure_pyre",
@@ -1036,7 +1043,8 @@
     "azure banisher": 1,
     "azure cleanser": 2,
     "azure idolater": 2
-   }
+   },
+   "dress": "woodcutter"
   },
   {
    "id": "azure_column",

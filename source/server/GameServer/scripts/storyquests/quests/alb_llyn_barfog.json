@@ -14,14 +14,15 @@
         52.2
       ],
       "guild": "the Knights of the Lake",
-      "idle": "Percival will march when someone gives him the word. Until then, the Lake's knights hold the merchants, and I hold Percival."
+      "idle": "Percival will march when someone gives him the word. Until then, the Lake's knights hold the merchants, and I hold Percival.",
+      "equipment": "PaladinTrainer"
     },
     {
       "id": "lb_lunete",
       "zone": 7,
       "realm": 1,
       "name": "Lunete of the Lake",
-      "model": 38,
+      "model": 477,
       "level": 54,
       "pos": [
         867,
@@ -29,73 +30,78 @@
         50.9
       ],
       "guild": "the Maidens of the Lake",
-      "idle": "My Lady sleeps under the water. She does not sleep well, with Morgana on her shore."
+      "idle": "My Lady sleeps under the water. She does not sleep well, with Morgana on her shore.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "nest",
       "zone": 7,
       "realm": 1,
       "name": "Nest ferch Rhys",
-      "model": 38,
+      "model": 36,
       "level": 40,
       "pos": [
         886,
         798,
         52.2
       ],
-      "idle": "Have you heard them? At night? Don't listen if you do."
+      "idle": "Have you heard them? At night? Don't listen if you do.",
+      "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
     },
     {
       "id": "gwion",
       "zone": 7,
       "realm": 1,
       "name": "Gwion the Harper",
-      "model": 9,
+      "model": 33,
       "level": 42,
       "pos": [
         878,
         776,
         52.2
       ],
-      "idle": "Every song in this valley ends in the lake. I've tried to write one that doesn't."
+      "idle": "Every song in this valley ends in the lake. I've tried to write one that doesn't.",
+      "equipment": "MinstrelTrainer"
     },
     {
       "id": "teilo",
       "zone": 7,
       "realm": 1,
       "name": "Brother Deiniol",
-      "model": 9,
+      "model": 472,
       "level": 44,
       "pos": [
         890,
         796,
         52.2
       ],
-      "idle": "Every brother in my house is dead and still walking. I am the only one who stayed dead-tired instead."
+      "idle": "Every brother in my house is dead and still walking. I am the only one who stayed dead-tired instead.",
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "iolo",
       "zone": 7,
       "realm": 1,
       "name": "Iolo ap Rhys",
-      "model": 9,
+      "model": 34,
       "level": 42,
       "pos": [
-        838,
-        1312,
-        131.4
+        815,
+        1338,
+        136.3
       ],
       "during": [
         "hounds/s5",
         "hounds/s6"
-      ]
+      ],
+      "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6"
     },
     {
       "id": "elfodd",
       "zone": 7,
       "realm": 1,
       "name": "Abbot Elfodd",
-      "model": 9,
+      "model": 902,
       "level": 46,
       "pos": [
         1324,
@@ -131,7 +137,8 @@
           "goal": "Kill the diamondback toads about 350 m north of Sir Bors de Ganis",
           "target": "diamondback toad",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The toads flop back into the shallows. The north shore road is clear."
         },
         {
           "type": "talk",
@@ -175,15 +182,16 @@
           "type": "kill",
           "zone": 7,
           "at": [
-            960,
-            520,
-            57.0
+            930,
+            560,
+            50.2
           ],
           "radius": 50,
           "goal": "Kill the afanc hatchlings about 290 m north of Sir Bors de Ganis",
           "target": "afanc hatchling",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The hatchlings lie in the reeds. Their tracks lead north, up into the hills."
         },
         {
           "type": "search",
@@ -269,7 +277,8 @@
                 "template": 12075,
                 "name": "Gatekeeper Hywel Redkey",
                 "level": 50,
-                "health_mult": 3
+                "health_mult": 3,
+                "model": 48
               },
               "success": "Gatekeeper Hywel Redkey falls.",
               "fail": "You fall back.",
@@ -379,9 +388,9 @@
           "type": "encounter",
           "zone": 7,
           "at": [
-            840,
-            1320,
-            131.1
+            810,
+            1345,
+            140.0
           ],
           "wake_m": 30,
           "goal": "Defeat the huntsman of Annwn",
@@ -392,9 +401,9 @@
               "type": "boss",
               "name": "Gwyn's Huntsman",
               "center": [
-                840,
-                1320,
-                131.1
+                810,
+                1345,
+                140.0
               ],
               "radius": 30,
               "time_s": 600,
@@ -530,7 +539,8 @@
           "goal": "Bring down the Huntsman of Annwn about 620 m west of Gwion the Harper",
           "target": "the Huntsman of Annwn",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The Huntsman of Annwn falls, and his pack goes with him like smoke."
         },
         {
           "type": "talk",
@@ -584,15 +594,16 @@
           "goal": "Drive off the bwgan hunters about 540 m north-west of Lunete of the Lake",
           "target": "bwgan hunter",
           "count": 3,
-          "id": "s1"
+          "id": "s1",
+          "text": "The hunters scatter. West of their camp, the pens stand open."
         },
         {
           "type": "search",
           "zone": 7,
           "at": [
-            500,
-            380,
-            137.3
+            440,
+            420,
+            119.1
           ],
           "goal": "Search the bwgan pens",
           "clue": {
@@ -644,15 +655,16 @@
           "type": "kill",
           "zone": 7,
           "at": [
-            560,
-            430,
-            109.4
+            620,
+            380,
+            133.0
           ],
           "radius": 50,
           "goal": "Send the cythraul back about 460 m north-west of Lunete of the Lake",
           "target": "cythraul",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The cythraul sink back into the ground, howling."
         },
         {
           "type": "talk",
@@ -703,7 +715,8 @@
           "goal": "Bring down the King of the Barfog Hills about 560 m north of Lunete of the Lake",
           "target": "King of the Barfog Hills",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "The King of the Barfog Hills falls. Somewhere in his den, a cow lows."
         },
         {
           "type": "choice",
@@ -778,9 +791,9 @@
           "type": "reach",
           "zone": 7,
           "at": [
-            1260,
-            236,
-            144.4
+            1290,
+            205,
+            135.0
           ],
           "radius": 20,
           "goal": "Climb the road to the abbey in the north",
@@ -980,7 +993,8 @@
           "goal": "Relieve the legionaries of the pact about 720 m north-east of Brother Deiniol",
           "target": "legionary of the pact",
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The legionaries salute, one by one, and fade."
         },
         {
           "type": "talk",
@@ -1024,25 +1038,26 @@
           "type": "kill",
           "zone": 7,
           "at": [
-            560,
-            430,
-            109.4
+            620,
+            380,
+            133.0
           ],
           "radius": 50,
           "goal": "Kill the crimson acolytes carrying letters about 460 m north-west of Lunete of the Lake",
           "target": "crimson acolyte",
           "count": 6,
-          "id": "s1"
+          "id": "s1",
+          "text": "The acolytes fall. Their letter-post stands unguarded on the hill."
         },
         {
           "type": "search",
           "zone": 7,
           "at": [
-            580,
-            440,
-            106.8
+            622,
+            376,
+            134.2
           ],
-          "goal": "Search the Crimson post for letters",
+          "goal": "Search the Crimson's letter-post on the hill",
           "clue": {
             "name": "a red satchel under a bedroll",
             "model": 1882
@@ -1103,7 +1118,8 @@
           "goal": "Cut down Morgana's fay knights about 630 m south-west of Sir Bors de Ganis",
           "target": "fay knight",
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The fay knights fall, and their green steel goes dull."
         },
         {
           "type": "talk",
@@ -1157,7 +1173,8 @@
           "goal": "Defeat Gate-Captain Branwen about 500 m south of Sir Bors de Ganis",
           "target": "Gate-Captain Branwen",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Branwen falls on the south shore. 'Tell Percival,' she says, 'I was sorry.'"
         },
         {
           "type": "talk",

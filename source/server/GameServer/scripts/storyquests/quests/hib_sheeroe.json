@@ -6,7 +6,7 @@
       "zone": 216,
       "realm": 3,
       "name": "Healer Bebhinn",
-      "model": 365,
+      "model": 312,
       "level": 46,
       "pos": [
         140,
@@ -14,14 +14,15 @@
         89.8
       ],
       "guild": "Healers' Camp",
-      "idle": "Elfshot. Every one of them. The glimmer folk's arrows don't kill - they do worse."
+      "idle": "Elfshot. Every one of them. The glimmer folk's arrows don't kill - they do worse.",
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     },
     {
       "id": "lochlann",
       "zone": 216,
       "realm": 3,
       "name": "Lochlann",
-      "model": 337,
+      "model": 305,
       "level": 44,
       "pos": [
         143,
@@ -29,30 +30,32 @@
         89.8
       ],
       "guild": "Healers' Camp",
-      "idle": "(He stares at nothing and hums the same four notes, over and over.)"
+      "idle": "(He stares at nothing and hums the same four notes, over and over.)",
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
     },
     {
       "id": "elder_cnoc",
       "zone": 216,
       "realm": 3,
       "name": "Elder Cnoc",
-      "model": 603,
+      "model": 373,
       "level": 52,
       "pos": [
-        160,
+        154,
         915,
-        95.8
+        92.4
       ],
       "guild": "Lurikeen Exiles",
       "idle": "The Azure took our village in the north. They say they're cleansing it. Of us.",
-      "size": 35
+      "size": 35,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "cnoc_village",
       "zone": 216,
       "realm": 3,
       "name": "Elder Cnoc",
-      "model": 603,
+      "model": 373,
       "level": 52,
       "pos": [
         692,
@@ -62,14 +65,15 @@
       "during": [
         "azure_village/s6"
       ],
-      "size": 35
+      "size": 35,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "sr_maeve",
       "zone": 216,
       "realm": 3,
       "name": "Sentinel-Captain Maeve",
-      "model": 365,
+      "model": 541,
       "level": 50,
       "pos": [
         145,
@@ -77,7 +81,8 @@
         88.9
       ],
       "guild": "the Sentinels of Ceannai",
-      "idle": "I followed the lights from Lough Gur to the bog, and the bog to here. This is where they come from. This is where they stop."
+      "idle": "I followed the lights from Lough Gur to the bog, and the bog to here. This is where they come from. This is where they stop.",
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
     },
     {
       "id": "sr_ceallach",
@@ -92,7 +97,8 @@
         89.8
       ],
       "guild": "Aine's Circle",
-      "idle": "On the lake we thought the lights were Aine. Here you can see what they really are. Look at them long enough and they look back."
+      "idle": "On the lake we thought the lights were Aine. Here you can see what they really are. Look at them long enough and they look back.",
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
     },
     {
       "id": "sr_ailill",
@@ -107,7 +113,8 @@
         88.6
       ],
       "guild": "the Order of the Azure (a prisoner of the Muster)",
-      "idle": "Go on. Stare. A crusader in a camp full of the touched. They've fed me better than the Order ever did."
+      "idle": "Go on. Stare. A crusader in a camp full of the touched. They've fed me better than the Order ever did.",
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
     }
   ],
   "quests": [
@@ -173,15 +180,16 @@
             "model": 2332
           },
           "count": 5,
-          "id": "s3"
+          "id": "s3",
+          "text": "The last glimmerling bursts. Further down the valley, in the glow, something draws a bow."
         },
         {
           "type": "encounter",
           "zone": 216,
           "at": [
-            200,
-            1150,
-            95.8
+            181,
+            1156,
+            92.4
           ],
           "wake_m": 30,
           "goal": "Defeat the glimmer archer",
@@ -192,9 +200,9 @@
               "type": "boss",
               "name": "Glimmer Archer Saoth",
               "center": [
-                200,
-                1150,
-                95.8
+                181,
+                1156,
+                92.4
               ],
               "radius": 30,
               "time_s": 600,
@@ -373,11 +381,11 @@
           "zone": 216,
           "at": [
             420,
-            620,
+            572,
             92.4
           ],
           "radius": 25,
-          "goal": "Go out onto the west ridge about 380 m north-east of Druid Ceallach",
+          "goal": "Go out onto the west ridge about 350 m north-east of Druid Ceallach",
           "text": "The valley glows. Far off, a line of the touched walks south-east, humming, in step.",
           "id": "s1"
         },
@@ -386,7 +394,7 @@
           "zone": 216,
           "at": [
             420,
-            620,
+            572,
             92.4
           ],
           "wake_m": 30,
@@ -399,7 +407,7 @@
               "name": "Keep Ceallach alive",
               "center": [
                 420,
-                620,
+                572,
                 92.4
               ],
               "radius": 30,
@@ -410,7 +418,8 @@
                 "template": 60165769,
                 "name": "Druid Ceallach",
                 "level": 50,
-                "model": 337
+                "model": 337,
+                "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
               },
               "waves": {
                 "every_s": 22,
@@ -522,7 +531,8 @@
             "level": 48
           },
           "count": 5,
-          "id": "s2"
+          "id": "s2",
+          "text": "The cleansers drop their censers and run. The blue sigils on the huts are still wet."
         },
         {
           "type": "search",
@@ -559,7 +569,8 @@
             "level": 49
           },
           "count": 4,
-          "id": "s4"
+          "id": "s4",
+          "text": "The pale horses go down. The track of their hooves leads back to the village - and the inquisitor."
         },
         {
           "type": "encounter",
@@ -590,7 +601,8 @@
                 "template": 60158172,
                 "name": "Inquisitor Cathal of the Azure",
                 "level": 50,
-                "health_mult": 3.2
+                "health_mult": 3.2,
+                "model": 290
               },
               "success": "Inquisitor Cathal of the Azure falls.",
               "fail": "You fall back.",
@@ -699,7 +711,8 @@
             "level": 47
           },
           "count": 4,
-          "id": "s1"
+          "id": "s1",
+          "text": "The pale horses fall. Behind them, the pen's bar is chained shut, and someone inside is humming."
         },
         {
           "type": "search",
@@ -746,7 +759,8 @@
                 "template": 60165769,
                 "name": "Cnoc's grandson Dorc",
                 "level": 40,
-                "model": 603
+                "model": 320,
+                "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
               },
               "waves": {
                 "every_s": 22,
@@ -844,7 +858,8 @@
             "level": 48
           },
           "count": 5,
-          "id": "s1"
+          "id": "s1",
+          "text": "The banishers fall among the carts. The pitch is still sealed in its barrels."
         },
         {
           "type": "search",
@@ -915,7 +930,8 @@
           "goal": "Defeat Azure Dsaldor on the march about 740 m north-east of Elder Cnoc",
           "target": "Azure Dsaldor",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Dsaldor goes down on the march. His captains will have heard."
         },
         {
           "type": "kill",
@@ -929,7 +945,8 @@
           "goal": "Defeat Azure Thror",
           "target": "Azure Thror",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Thror falls among his pyre-wood. One pyre-lighter left."
         },
         {
           "type": "kill",
@@ -981,7 +998,7 @@
       "title": "The Lords of the West",
       "level": 47,
       "giver": "sr_maeve",
-      "offer": "The Glimmer's host has lords - ten of them, named, each holding a stronghold. Kill the lord and the host there falls apart. I've seen it twice now.\n\nOrist holds the valley just north of this camp, and Mianed holds the upland. Will you [hunt the lords]? I want whatever they carry.",
+      "offer": "The Glimmer's host has lords - ten of them, named, each holding a stronghold. Kill the lord and the host there falls apart. I've seen it twice now.\n\nOrist holds the valley just north of this camp, and Mianed holds the upland. GROUP work, like every lord. Will you [hunt the lords]? I want whatever they carry.",
       "accept": "hunt the lords",
       "topics": {},
       "summary": "Sentinel-Captain Maeve wants the Glimmer lords Orist and Mianed dead.",
@@ -998,7 +1015,8 @@
           "goal": "Defeat Glimmer Orist in the valley about 250 m north of Sentinel-Captain Maeve",
           "target": "Glimmer Orist",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Orist comes apart into light. Up on the upland, another glow turns toward you."
         },
         {
           "type": "kill",
@@ -1041,7 +1059,8 @@
         }
       },
       "chain": "The Glimmer Lords",
-      "recap": "Sentinel-Captain Maeve, up from Lough Gur, hunts the Glimmer's ten named lords. You killed Orist and Mianed, and Mianed left a slate of glimmer-glass listing mortal names with ranks beside them; the first was Gearoid Iarla, the sleeping Earl."
+      "recap": "Sentinel-Captain Maeve, up from Lough Gur, hunts the Glimmer's ten named lords. You killed Orist and Mianed, and Mianed left a slate of glimmer-glass listing mortal names with ranks beside them; the first was Gearoid Iarla, the sleeping Earl.",
+      "group": true
     },
     {
       "id": "sh_lords_middle",
@@ -1065,7 +1084,8 @@
           "goal": "Defeat Glimmer Kelegur about 450 m north-east of Sentinel-Captain Maeve",
           "target": "Glimmer Kelegur",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Kelegur falls. Across the valley, two lights stop moving - and then come on."
         },
         {
           "type": "kill",
@@ -1079,7 +1099,8 @@
           "goal": "Defeat Glimmer Zeit",
           "target": "Glimmer Zeit",
           "count": 1,
-          "id": "s2"
+          "id": "s2",
+          "text": "Zeit burns out. Only Meldun left of the three."
         },
         {
           "type": "kill",
@@ -1093,7 +1114,8 @@
           "goal": "Defeat Glimmer Meldun",
           "target": "Glimmer Meldun",
           "count": 1,
-          "id": "s3"
+          "id": "s3",
+          "text": "Meldun goes out like a lamp. The middle valleys are darker than they've been in a year."
         },
         {
           "type": "talk",
@@ -1130,7 +1152,7 @@
       "title": "The Keepers of the Lamps",
       "level": 48,
       "giver": "sr_ceallach",
-      "offer": "Arios and Xaquira. The middle valleys' last two lords. They don't fight like the others - they hang back, and the lights gather round them. I think they keep the King's lamps: the touched folk the Glimmer has burned. Every light in these hills.\n\nWill you [put out the keepers]? If I'm right, the hills will be darker for it.",
+      "offer": "Arios and Xaquira. The middle valleys' last two lords. They don't fight like the others - they hang back, and the lights gather round them. I think they keep the King's lamps: the touched folk the Glimmer has burned. Every light in these hills.\n\nGROUP work. Will you [put out the keepers]? If I'm right, the hills will be darker for it.",
       "accept": "put out the keepers",
       "topics": {},
       "summary": "Druid Ceallach thinks the Glimmer lords Arios and Xaquira keep the King's lamps.",
@@ -1147,7 +1169,8 @@
           "goal": "Defeat Glimmer Xaquira about 600 m east of Druid Ceallach",
           "target": "Glimmer Xaquira",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Xaquira burns out, and the lights round her scatter. East, one keeper left."
         },
         {
           "type": "kill",
@@ -1190,7 +1213,8 @@
         }
       },
       "requires": "sh_lords_middle",
-      "recap": "You killed Xaquira and Arios, the lords who hang back while the lights gather round them. When Arios went out the valley went dark around him, and there were fewer lights after: they keep the King's lamps."
+      "recap": "You killed Xaquira and Arios, the lords who hang back while the lights gather round them. When Arios went out the valley went dark around him, and there were fewer lights after: they keep the King's lamps.",
+      "group": true
     },
     {
       "id": "sh_venlar",
@@ -1266,7 +1290,7 @@
       "title": "The King's Answer",
       "level": 49,
       "giver": "sr_ceallach",
-      "offer": "In Lough Gur we took a letter off the Unseelie envoy: 'The north for me, the south for you, and Lug between us.' Cliodna, writing to the Glimmer King. The envoy waited on the moor for the King's answer - and it never came, because we killed the herald who carried it.\n\nThe King would have written it again, and sent it by a surer hand. His son's. Venlar says the Prince has a letter. Will you [find the answer]? Zanllvi guards the road to the hollow.",
+      "offer": "In Lough Gur we took a letter off the Unseelie envoy: 'The north for me, the south for you, and Lug between us.' Cliodna, writing to the Glimmer King. The envoy waited on the moor for the King's answer - and it never came, because we killed the herald who carried it.\n\nThe King would have written it again, and sent it by a surer hand. His son's. Venlar says the Prince has a letter. Will you [find the answer]? Zanllvi guards the road to the hollow - GROUP work.",
       "accept": "find the answer",
       "topics": {},
       "summary": "Druid Ceallach thinks the Glimmer King's answer to Cliodna's letter lies in the Prince's Hollow.",
@@ -1283,7 +1307,8 @@
           "goal": "Defeat Glimmer Zanllvi on the road to the hollow about 620 m south-east of Druid Ceallach",
           "target": "Glimmer Zanllvi",
           "count": 1,
-          "id": "s1"
+          "id": "s1",
+          "text": "Zanllvi falls on the road. Below, the Prince's Hollow glows like a lit window."
         },
         {
           "type": "search",
@@ -1330,7 +1355,8 @@
         }
       },
       "requires": "sh_venlar",
-      "recap": "In Lough Gur you took Cliodna's letter to the Glimmer King: 'The north for me, the south for you, and Lug between us.' You killed Glimmer Zanllvi on the road and found the King's answer in the Prince's Hollow: agreed. The mines, the revels, the wind, the fog and the lights were all one bargain."
+      "recap": "In Lough Gur you took Cliodna's letter to the Glimmer King: 'The north for me, the south for you, and Lug between us.' You killed Glimmer Zanllvi on the road and found the King's answer in the Prince's Hollow: agreed. The mines, the revels, the wind, the fog and the lights were all one bargain.",
+      "group": true
     },
     {
       "id": "sh_saumer",
@@ -1405,7 +1431,7 @@
             163.8
           ],
           "radius": 25,
-          "goal": "Walk with Druid Ceallach down the valley, away from the camp about 180 m south-east of Druid Ceallach",
+          "goal": "Walk with Druid Ceallach down the valley, about 180 m south-east of where he waits",
           "text": "The valley is darker than it was. Behind you, in the camp, someone is singing - Lochlann's four notes, with a fifth at the end.",
           "id": "s1"
         },

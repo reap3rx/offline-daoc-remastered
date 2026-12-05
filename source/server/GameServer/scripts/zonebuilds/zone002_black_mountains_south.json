@@ -19,7 +19,7 @@
   "Dark Bishop Burhoff": "red",
   "Sacrificer Harish": "orange",
   "Goblin Lord": "yellow",
-  "Grilk": "orange",
+  "Grilk": "yellow",
   "The Great Gobzini": "red",
   "Grilk's bonescraper": "blue",
   "Grilk's ratmaker": "blue",
@@ -653,7 +653,8 @@
     "weak skeleton": 6,
     "puny skeleton": 4,
     "skeleton": 3
-   }
+   },
+   "dress": "stone_group"
   },
   {
    "id": "ghost_fields",
@@ -696,7 +697,8 @@
    "spawn": {
     "highwayman": 2,
     "bandit": 3
-   }
+   },
+   "dress": "bandits"
   },
   {
    "id": "highway_walk",
@@ -766,7 +768,8 @@
     "dwarf brawler": 6,
     "dwarf raider": 4,
     "dwarf pillager": 3
-   }
+   },
+   "dress": "war_squad"
   },
   {
    "id": "nain_raid",
@@ -829,15 +832,16 @@
    "id": "singing_pool",
    "kind": "camp",
    "at": [
-    24000,
-    22600
+    21440,
+    21440
    ],
    "r": 400,
    "respawn": 360,
    "spawn": {
     "undead goblin fisherman": 6,
     "undead goblin warrior": 2
-   }
+   },
+   "dress": "lookouts"
   },
   {
    "id": "drowned_reach",
@@ -851,7 +855,8 @@
    "spawn": {
     "undead goblin fisherman": 4,
     "goblin fisherman": 4
-   }
+   },
+   "dress": "wreckage"
   },
   {
    "id": "goblin_fishers_west",
@@ -864,7 +869,8 @@
    "respawn": 300,
    "spawn": {
     "goblin fisherman": 6
-   }
+   },
+   "dress": "trappers"
   },
   {
    "id": "robbers_landing",
@@ -878,7 +884,8 @@
    "spawn": {
     "robber": 5,
     "cutpurse": 3
-   }
+   },
+   "dress": "outlaws"
   },
   {
    "id": "river_reeds",
@@ -1014,7 +1021,8 @@
     "goblin lookout": 3,
     "goblin shaman": 2,
     "goblin war-boss": 1
-   }
+   },
+   "dress": "diggings"
   },
   {
    "id": "tepoks_mouth",
@@ -1028,7 +1036,8 @@
    "spawn": {
     "goblin": 4,
     "goblin lookout": 1
-   }
+   },
+   "dress": "miners"
   },
   {
    "id": "goblin_raid",
@@ -1100,6 +1109,28 @@
     "small bear": 8
    },
    "spacing": 260
+  },
+  {
+   "id": "osric_camp",
+   "kind": "scene",
+   "note": "One Willing Heart: Brother Osric's last camp on the path below the stones",
+   "at": [
+    43200,
+    5600
+   ],
+   "r": 160,
+   "dress": "hermit"
+  },
+  {
+   "id": "goblin_raid_path",
+   "kind": "scene",
+   "note": "Bones Going South: the goblin scouts' halt on the raid path",
+   "at": [
+    12200,
+    11400
+   ],
+   "r": 200,
+   "dress": "lookouts"
   }
  ]
 }

@@ -380,6 +380,11 @@ internal sealed partial class MainForm
     /// <summary>Before playing: the cloud's save, when it is newer (asks when both changed). Runs in the background.</summary>
     private async Task CloudSyncInAsync()
     {
+        if (_cloud is { Enabled: true } && !_cloudBusy && HardcoreActive)
+        {
+            try { if (_cloud.Reachable) _cloud.ClearInUse(); } catch { /* the next switch tries again */ }
+            return;                                      // (playing Hardcore here: the Standard save is free for another computer)
+        }
         if (_cloud == null || !_cloud.Enabled || _cloudBusy || HardcoreActive || IsServerRunning() || FindExactServerProcess() is not null)
             return;                                      // (cloud saves are the Standard world's: MainForm.Worlds.cs)
         if (!_cloud.Reachable)

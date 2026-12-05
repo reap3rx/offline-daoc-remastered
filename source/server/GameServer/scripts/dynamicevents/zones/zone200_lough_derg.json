@@ -67,7 +67,7 @@
        "size": 60
       }
      ],
-     "success": "The ranks break. In the barrow's mouth a robed figure lifts its staff, and the ground answers.",
+     "success": "The ranks break. Down the road from Mag Mell comes a woman in a grey cloak, carrying a sack of salt.",
      "fail": "There are too many. The dead stand in ranks round the barrow, waiting for their orders.",
      "on_success": "m2",
      "on_fail": "o1",
@@ -77,34 +77,64 @@
      }
     },
     {
+     "reward": {
+      "xp_pct": 22,
+      "copper_per_level": 160,
+      "items": [
+       {
+        "id": "nu200_bone_steward_s_pendant",
+        "gold_chance": 40,
+        "silver_chance": 20
+       }
+      ]
+     },
+     "on_fail": "o1",
      "id": "m2",
-     "type": "boss",
-     "name": "The Summoner",
-     "objective": "Kill the Summoner before his army is ready",
-     "announce": "The Summoner stands in the barrow's mouth, raising the dead to march on Mag Mell. Bring friends.",
+     "type": "defend",
+     "name": "Seal the Barrow",
+     "objective": "Keep Barrow-Warden Grainne alive while she seals the barrow door",
+     "announce": "Barrow-Warden Grainne comes up the road with a bag of salt and an old song. 'Hold them off me. A door that was opened has to be sung shut.'",
      "center": [
       925,
       292,
       118.3
      ],
-     "radius": 80,
-     "time_s": 1200,
-     "boss": {
-      "template": 60166617,
-      "name": "the Summoner",
-      "level": 16,
-      "size": 60,
+     "radius": 60,
+     "duration_s": 120,
+     "protect": {
+      "template": 60167226,
+      "name": "Barrow-Warden Grainne",
+      "level": 15,
+      "model": 963,
+      "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
       "pos": [
-       925,
-       292,
+       921,
+       300,
        118.3
       ],
-      "health_mult": 3,
-      "guild": "Bonecaller of the Red Lake"
+      "health_mult": 4,
+      "guild": "Barrow-Warden of Mag Mell"
      },
-     "adds": {
-      "every_s": 45,
+     "waves": {
+      "every_s": 25,
       "count": 3,
+      "from": [
+       [
+        930,
+        284,
+        118.3
+       ],
+       [
+        944,
+        300,
+        118.3
+       ],
+       [
+        912,
+        280,
+        118.3
+       ]
+      ],
       "mobs": [
        {
         "template": 60166174,
@@ -121,24 +151,21 @@
          10,
          11
         ]
+       },
+       {
+        "template": 60166174,
+        "name": "barrow guard",
+        "level": [
+         13,
+         13
+        ],
+        "size": 60
        }
       ]
      },
-     "success": "The Summoner falls and the dead fall with him. On his body: a seal of red wax pressed with the mark of the Dergan warlord on the island.",
-     "fail": "The Summoner's army marches. They stop on the road to Mag Mell and hold it.",
-     "on_success": "end",
-     "on_fail": "o1",
-     "reward": {
-      "xp_pct": 22,
-      "copper_per_level": 160,
-      "items": [
-       {
-        "id": "nu200_bone_steward_s_pendant",
-        "gold_chance": 40,
-        "silver_chance": 20
-       }
-      ]
-     }
+     "thanks": "It's shut. Salt in the seams and the old words over it. It'll hold - till someone takes a chisel to it again.",
+     "success": "The last line of the song settles into the stone. The barrow door is shut, and the dead lie down where they stand.",
+     "fail": "The warden falls, and the barrow stays open. The dead walk the road to Mag Mell tonight."
     },
     {
      "id": "o1",
@@ -215,7 +242,7 @@
        125.4
       ],
       "health_mult": 10,
-      "model": 700,
+      "model": 314,
       "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "waves": {
@@ -306,14 +333,15 @@
      "protect": {
       "name": "Niamh the Lorekeeper",
       "level": 15,
-      "model": 365,
+      "model": 343,
       "pos": [
        1340,
        520,
        127.9
       ],
       "health_mult": 3,
-      "guild": "Lorekeeper of Mardagh"
+      "guild": "Lorekeeper of Mardagh",
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
      },
      "waves": {
       "every_s": 25,
@@ -352,7 +380,19 @@
          15
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60161304,
+        "level": [
+         12,
+         13
+        ],
+        "name": "faded siabra"
+       },
+       "say": "Faded siabra come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "The words are said. Now we must go in and finish it - the one who keeps them here is in the wood.",
      "success": "Niamh finishes the rite at the wood's edge. The way in is open.",
@@ -402,7 +442,8 @@
        "level": [
         14,
         15
-       ]
+       ],
+       "model": 655
       }
      ],
      "success": "The wood goes quiet. Then something old answers from its heart.",
@@ -430,14 +471,14 @@
      "boss": {
       "template": 60161282,
       "name": "the Siabra Revenant",
-      "level": 17,
+      "level": 16,
       "size": 75,
       "pos": [
        1500,
        260,
        123.7
       ],
-      "health_mult": 3
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 50,
@@ -545,7 +586,7 @@
       ],
       "health_mult": 10,
       "template": 60161797,
-      "model": 388,
+      "model": 303,
       "equipment": "72416435-a85d-4d1a-9887-a2ad716632c9"
      },
      "waves": {
@@ -612,7 +653,7 @@
    "giver": {
     "name": "Guardian Fionn",
     "level": 13,
-    "model": 700,
+    "model": 537,
     "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
     "guild": "Guardians of Mag Mell",
     "health_mult": 4,
@@ -631,7 +672,7 @@
     {
      "name": "Guardian",
      "level": 12,
-     "model": 700,
+     "model": 552,
      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
      "guild": "Guardians of Mag Mell",
      "health_mult": 2,
@@ -858,9 +899,9 @@
      "boss": {
       "template": 60159536,
       "name": "Grogan the Curmudgeon King",
-      "level": 15,
+      "level": 14,
       "size": 70,
-      "health_mult": 3
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 50,
@@ -877,7 +918,7 @@
       ]
      },
      "success": "Grogan falls. Mag Mell eats this winter.",
-     "fail": "Grogan drives you off, and his curmudgeons take the mill road.",
+     "fail": "Grogan drives you off, and his curmudgeons take the Mardagh road.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -895,8 +936,8 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Curmudgeons Hold the Mill Road",
-     "objective": "Drive the curmudgeons off the mill road",
+     "name": "The Curmudgeons Hold the Mardagh Road",
+     "objective": "Drive the curmudgeons off the Mardagh road",
      "announce": "The curmudgeons have the whole mill road now, and every cart that comes down it.",
      "center": [
       830,
@@ -935,7 +976,7 @@
       ],
       "health_mult": 2
      },
-     "success": "The mill road is free. The miller will want her carts back.",
+     "success": "The Mardagh road is free. The carters will want their carts back.",
      "fail": "",
      "on_success": "o2",
      "on_fail": "o1",
@@ -949,8 +990,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Miller Brigid while she rights the overturned carts",
-     "announce": "Miller Brigid is righting the overturned carts. The curmudgeons are coming back!",
+     "objective": "Protect Carter Brigid while she rights the overturned carts",
+     "announce": "Carter Brigid is righting the overturned carts. The curmudgeons are coming back!",
      "center": [
       830,
       760,
@@ -983,7 +1024,7 @@
       "Hold them off - this axle's half out of the mud!"
      ],
      "protect": {
-      "name": "Miller Brigid",
+      "name": "Carter Brigid",
       "level": 12,
       "pos": [
        830,
@@ -991,8 +1032,8 @@
        123.9
       ],
       "health_mult": 15,
-      "model": 700,
-      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
+      "model": 297,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
      },
      "waves": {
       "every_s": 35,
@@ -1032,11 +1073,23 @@
          12
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60159539,
+        "level": [
+         9,
+         11
+        ],
+        "name": "curmudgeon brat"
+       },
+       "say": "Curmudgeon brats come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"The carts are rolling again - and not to the curmudgeons' store this time!\"",
      "success": "The curmudgeon harvesters break and scatter. The road to Mag Mell is open again.",
-     "fail": "Miller Brigid falls, and the curmudgeon harvesters take the road back.",
+     "fail": "Carter Brigid falls, and the curmudgeon harvesters take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1149,9 +1202,9 @@
     {
      "id": "w2",
      "type": "boss",
-     "name": "War Chief Fiachra",
-     "objective": "Defeat War Chief Fiachra",
-     "announce": "War Chief Fiachra of the Dergans takes the field himself. Bring friends.",
+     "name": "War Chief Dubhan",
+     "objective": "Defeat War Chief Dubhan",
+     "announce": "War Chief Dubhan of the Dergans takes the field himself. Bring friends.",
      "center": [
       1500,
       960,
@@ -1161,10 +1214,10 @@
      "time_s": 1200,
      "boss": {
       "template": 60159917,
-      "name": "War Chief Fiachra",
+      "name": "War Chief Dubhan",
       "level": 18,
       "size": 70,
-      "health_mult": 3,
+      "health_mult": 1.8,
       "guild": "Dergan War Band"
      },
      "adds": {
@@ -1181,8 +1234,8 @@
        }
       ]
      },
-     "success": "Fiachra falls. He carries orders from the island - the warlord is gathering his strength.",
-     "fail": "Fiachra's war band marches on the east shore road.",
+     "success": "Dubhan falls. He carries orders from the island - the warlord is gathering his strength.",
+     "fail": "Dubhan's war band marches on the east shore road.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1279,7 +1332,9 @@
        760,
        122.3
       ],
-      "health_mult": 10
+      "health_mult": 10,
+      "model": 314,
+      "equipment": "ab492f98-cfbf-455d-beda-c1461200e021"
      },
      "waves": {
       "every_s": 30,
@@ -1377,13 +1432,14 @@
       "template": 60167226,
       "name": "Bram the Pedlar",
       "level": 8,
-      "model": 154,
+      "model": 362,
       "pos": [
        690,
        560,
        124.1
       ],
-      "health_mult": 3
+      "health_mult": 3,
+      "equipment": "c24e7630-743d-4ac1-8ccc-c3f4b306acdb"
      },
      "waves": {
       "every_s": 25,
@@ -1551,7 +1607,7 @@
        "side": 1
       }
      ],
-     "success": "Both sides scatter - all but the big spraggonoll who started it.",
+     "success": "Both sides scatter into the rocks. The spring is free - for as long as somebody holds it.",
      "fail": "The pests fight on, and the spring runs muddy.",
      "on_success": "h2",
      "on_fail": "end",
@@ -1561,28 +1617,56 @@
      }
     },
     {
+     "reward": {
+      "xp_pct": 16,
+      "copper_per_level": 100
+     },
      "id": "h2",
-     "type": "boss",
-     "name": "Grubb Bigfist",
-     "objective": "Defeat Grubb Bigfist, the spraggonoll who started it",
-     "announce": "Grubb Bigfist won't give up the spring. Bring friends.",
+     "type": "defend",
+     "name": "Water for Everyone",
+     "objective": "Keep Water-Bearer Saoirse alive while she fills Mag Mell's barrels at the spring",
+     "announce": "With the pests scattered, Water-Bearer Saoirse comes up from Mag Mell with a yoke and two barrels. The hill folk don't mean to share.",
      "center": [
       700,
       115,
       130.0
      ],
-     "radius": 70,
-     "time_s": 900,
-     "boss": {
-      "template": 60166491,
-      "name": "Grubb Bigfist",
-      "level": 8,
-      "size": 70,
-      "health_mult": 1.6
+     "radius": 60,
+     "duration_s": 90,
+     "protect": {
+      "template": 60167226,
+      "name": "Water-Bearer Saoirse",
+      "level": 6,
+      "model": 314,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca",
+      "pos": [
+       698,
+       118,
+       130.0
+      ],
+      "health_mult": 5,
+      "guild": "Mag Mell"
      },
-     "adds": {
-      "every_s": 50,
+     "waves": {
+      "every_s": 20,
       "count": 2,
+      "from": [
+       [
+        680,
+        92,
+        130.0
+       ],
+       [
+        726,
+        96,
+        130.0
+       ],
+       [
+        716,
+        136,
+        130.0
+       ]
+      ],
       "mobs": [
        {
         "template": 60166472,
@@ -1591,17 +1675,28 @@
          4,
          5
         ]
+       },
+       {
+        "template": 60165164,
+        "name": "rat boy",
+        "level": [
+         4,
+         5
+        ]
+       },
+       {
+        "template": 60167940,
+        "name": "wild lucradan",
+        "level": [
+         5,
+         6
+        ]
        }
       ]
      },
-     "success": "Grubb runs howling. The spring is the hills' again - for now.",
-     "fail": "Grubb holds the spring.",
-     "on_success": "end",
-     "on_fail": "end",
-     "reward": {
-      "xp_pct": 16,
-      "copper_per_level": 100
-     }
+     "thanks": "Full, both of them. Mag Mell drinks tonight - and so can they, once I'm gone. There's enough for everyone.",
+     "success": "The barrels are full. The pests creep back to the spring when she has gone, and drink side by side.",
+     "fail": "Saoirse drops the yoke and runs. The spring is a battlefield again."
     }
    ]
   },
@@ -1617,7 +1712,7 @@
    "giver": {
     "name": "Ailbhe the Alchemist",
     "level": 12,
-    "model": 365,
+    "model": 368,
     "guild": "Alchemist of Mardagh",
     "health_mult": 3,
     "pos": [
@@ -1630,7 +1725,8 @@
     "reply": "Bring them back to me here as you pick them - I'll count them in. And mind the little folk.",
     "busy": "I'm still brewing the last batch. Come back a little later.",
     "cooldown_s": 900,
-    "thanks": "Marvellous. These will make a fine brew - and here's something for your trouble."
+    "thanks": "Marvellous. These will make a fine brew - and here's something for your trouble.",
+    "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
    },
    "start": "s1",
    "stages": [
@@ -1717,7 +1813,7 @@
       "name": "the Fear Dearg",
       "level": 13,
       "size": 60,
-      "health_mult": 2.5,
+      "health_mult": 1.8,
       "guild": "Keeper of the Glowcaps"
      },
      "adds": {
@@ -1816,7 +1912,7 @@
        680,
        120.4
       ],
-      "health_mult": 3
+      "health_mult": 1.8
      },
      "adds": {
       "every_s": 45,
@@ -1857,8 +1953,8 @@
    "rest_s": 15,
    "start": "a1",
    "giver": {
-    "name": "Muirne of the Roane",
-    "model": 365,
+    "name": "Fionnuala of the Roane",
+    "model": 310,
     "level": 20,
     "pos": [
      1186,
@@ -1873,7 +1969,8 @@
     "busy": "We're not ready to go again yet. Rest, and gather.",
     "cooldown_s": 120,
     "thanks": "The island is free. The roane will remember this for a hundred years.",
-    "regret": "Back to the water! We'll try again when we're stronger."
+    "regret": "Back to the water! We'll try again when we're stronger.",
+    "equipment": "5d0a3d5d-da66-4372-8402-4941a1197a0c"
    },
    "guards": [
     {
@@ -2115,7 +2212,7 @@
      "type": "defend",
      "name": "Hold the Island",
      "objective": "Keep the Mag Mell standard standing",
-     "announce": "Plant the standard! The last of Ruadhan's warriors are coming up from the beaches - hold!",
+     "announce": "Plant the standard! The last of Ruadhan's warriors are coming up from the beaches - and every raw recruit on the island with them. Hold!",
      "center": [
       1025,
       1400,
@@ -2132,7 +2229,7 @@
        1400,
        126.4
       ],
-      "health_mult": 3,
+      "health_mult": 5,
       "guild": "Mag Mell Guard"
      },
      "waves": {
@@ -2140,9 +2237,9 @@
       "count": 4,
       "from": [
        [
-        1046,
-        1470,
-        117.7
+        1070,
+        1500,
+        116.9
        ],
        [
         990,
@@ -2192,7 +2289,20 @@
         "model": 335,
         "equipment": "8a3813aa-bace-4edd-a535-d7244e47cae2"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60159913,
+        "name": "dergan recruit",
+        "level": [
+         16,
+         17
+        ],
+        "size": 44
+       },
+       "say": "Ruadhan's raw recruits come screaming up from the beach - dozens of them, half-armed and half-trained!"
+      }
      },
      "thanks": "The standard stands. Dergan Island is Hibernian.",
      "success": "The last of them break and swim for it. Dergan Island is taken!",
@@ -2295,7 +2405,19 @@
         "model": 335,
         "equipment": "8a3813aa-bace-4edd-a535-d7244e47cae2"
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60159913,
+        "level": [
+         18,
+         19
+        ],
+        "name": "dergan recruit"
+       },
+       "say": "Dergan recruits come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They're running back to their boats. Well held!",
      "success": "The raiders break and swim for it. The camp stands.",
@@ -2406,7 +2528,19 @@
          20
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60159913,
+        "level": [
+         18,
+         19
+        ],
+        "name": "dergan recruit"
+       },
+       "say": "Dergan recruits come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They're running back to their boats. Well held!",
      "success": "The raiders break and swim for it. The camp stands.",
@@ -2526,7 +2660,19 @@
         ],
         "size": 58
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60159913,
+        "level": [
+         18,
+         19
+        ],
+        "name": "dergan recruit"
+       },
+       "say": "Dergan recruits come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "They're running back to their boats. Well held!",
      "success": "The raiders break and swim for it. The camp stands.",
@@ -2646,7 +2792,19 @@
         ],
         "size": 58
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 60159913,
+        "level": [
+         18,
+         19
+        ],
+        "name": "dergan recruit"
+       },
+       "say": "Dergan recruits come swarming in - a whole rabble of them!"
+      }
      },
      "success": "The first tide breaks - and Ruadhan himself wades ashore.",
      "fail": "The camp is overrun.",
@@ -2784,7 +2942,7 @@
    "cara",
    "orlaith"
   ],
-  "open_text": "Hear me! Hibernian resolve is high - Ruadhan's island can be taken! Muirne of the roane waits on the east shore, by Ronan of the Roane, to carry a war band across. If no one leads them within the hour, the war band will go without you.",
+  "open_text": "Hear me! Hibernian resolve is high - Ruadhan's island can be taken! Fionnuala of the roane waits on the east shore, by Ronnat of the Roane, to carry a war band across. If no one leads them within the hour, the war band will go without you.",
   "taken_text": "Dergan Island is ours! The roane and the Guard are making camp on it - go and see.",
   "repelled_text": "The assault on Dergan Island has been thrown back. The Dergans grow bolder.",
   "raid_text": "Dergan raiders are making for the island camp!",

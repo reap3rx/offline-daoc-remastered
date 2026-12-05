@@ -245,8 +245,8 @@
    "clearing"
   ],
   "taper": {
-   "after_wet_steps": 2,
-   "chance": 0.6,
+   "after_wet_steps": 4,
+   "chance": 0.45,
    "clearing": [
     0.5,
     0.35,
@@ -257,8 +257,14 @@
     0,
     0
    ],
-   "dry_steps": 12,
-   "dry_floor": 0.2
+   "dry_steps": 3,
+   "dry_floor": 0.2,
+   "fade_after": 2,
+   "fade": 0.8,
+   "fade_good": 0.92,
+   "thirst_after": 18,
+   "thirst_gain": 0.06,
+   "thirst_max": 3.0
   }
  },
  "severe": {

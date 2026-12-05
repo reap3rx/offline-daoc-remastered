@@ -45,7 +45,8 @@
        "level": [
         8,
         10
-       ]
+       ],
+       "model": 902
       },
       {
        "template": 12619,
@@ -81,14 +82,14 @@
      "boss": {
       "template": 12485,
       "name": "Sir Brennus the Forsworn",
-      "level": 12,
+      "level": 11,
       "size": 68,
       "pos": [
        1151,
        440,
        53.8
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -100,7 +101,8 @@
         "level": [
          8,
          10
-        ]
+        ],
+        "model": 902
        }
       ]
      },
@@ -141,7 +143,8 @@
        "level": [
         8,
         10
-       ]
+       ],
+       "model": 902
       },
       {
        "template": 12619,
@@ -161,7 +164,8 @@
        645,
        41.2
       ],
-      "health_mult": 2
+      "health_mult": 2,
+      "model": 902
      },
      "success": "The ghostly knights are gone from the road. It will need setting right.",
      "fail": "",
@@ -223,7 +227,8 @@
         "level": [
          8,
          10
-        ]
+        ],
+        "model": 902
        },
        {
         "template": 12619,
@@ -338,7 +343,19 @@
          14
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12630,
+        "level": [
+         12,
+         13
+        ],
+        "name": "wood ogre runt"
+       },
+       "say": "Wood ogre runts come swarming in - a whole rabble of them!"
+      }
      },
      "success": "\"That's done,\" says Forester Hale. \"They came from over there - let's finish this.\"",
      "fail": "Forester Hale falls. The attackers are left to do as they please - for now.",
@@ -415,14 +432,14 @@
      "boss": {
       "template": 12628,
       "name": "Mog the Ogre-Mystic",
-      "level": 17,
+      "level": 16,
       "size": 71,
       "pos": [
        401,
        957,
        45.4
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -551,9 +568,9 @@
         46.9
        ],
        [
-        641,
-        845,
-        80.4
+        670,
+        836,
+        49.6
        ],
        [
         639,
@@ -795,14 +812,14 @@
      "boss": {
       "template": 12606,
       "name": "Chief Grubnose",
-      "level": 14,
+      "level": 13,
       "size": 68,
       "pos": [
        896,
        432,
        44.2
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -1065,7 +1082,19 @@
          12
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12604,
+        "level": [
+         8,
+         12
+        ],
+        "name": "sylvan goblin runt"
+       },
+       "say": "Sylvan goblin runts come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"The tower holds! Drinks are on me when the quartermaster isn't looking.\"",
      "success": "The sylvan goblins break off the attack. Westwood Tower holds.",
@@ -1196,7 +1225,19 @@
          12
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12604,
+        "level": [
+         8,
+         12
+        ],
+        "name": "sylvan goblin runt"
+       },
+       "say": "Sylvan goblin runts come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Westwood Tower is ours again. The quartermaster will be glad to see you.\"",
      "success": "Westwood Tower is held by the realm again. Its garrison and quartermaster are back.",
@@ -1319,7 +1360,19 @@
          15
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12067,
+        "level": [
+         12,
+         15
+        ],
+        "name": "wood ogre runt"
+       },
+       "say": "Wood ogre runts come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"The tower holds! Drinks are on me when the quartermaster isn't looking.\"",
      "success": "The wood ogres break off the attack. Ogre's Watch holds.",
@@ -1466,7 +1519,19 @@
          15
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12067,
+        "level": [
+         12,
+         15
+        ],
+        "name": "wood ogre runt"
+       },
+       "say": "Wood ogre runts come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Ogre's Watch is ours again. The quartermaster will be glad to see you.\"",
      "success": "Ogre's Watch is held by the realm again. Its garrison and quartermaster are back.",
@@ -1558,14 +1623,14 @@
      "boss": {
       "template": 12492,
       "name": "The Bloated Queen",
-      "level": 16,
+      "level": 15,
       "size": 96,
       "pos": [
        1290,
        800,
        47.2
       ],
-      "health_mult": 2.5
+      "health_mult": 2.2
      },
      "adds": {
       "every_s": 60,
@@ -1579,7 +1644,20 @@
          11
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_s": 45,
+       "min": 4,
+       "mob": {
+        "template": 12450,
+        "name": "bloated spiderling",
+        "level": [
+         10,
+         11
+        ]
+       },
+       "say": "The Queen's swollen belly splits - spiderlings everywhere!"
+      }
      },
      "success": "The Bloated Queen falls. The way is safe again.",
      "fail": "The Bloated Queen slips away - for now.",
@@ -1813,14 +1891,14 @@
      "boss": {
       "template": 60161621,
       "name": "the Green Knight",
-      "level": 26,
+      "level": 25,
       "size": 66,
       "pos": [
        1010,
        960,
        68.8
       ],
-      "health_mult": 4,
+      "health_mult": 2.2,
       "guild": "of the Green Chapel"
      },
      "adds": {
@@ -2009,7 +2087,19 @@
          20
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "mob": {
+        "template": 12494,
+        "level": [
+         18,
+         20
+        ],
+        "name": "mindless thrall"
+       },
+       "say": "Mindless thralls come swarming in - a whole rabble of them!"
+      }
      },
      "thanks": "\"Sealed. Sleep, old man. Sleep.\"",
      "success": "The roots are sealed - and the one who led the bleeding steps out of the trees, knife red to the wrist.",
@@ -2045,7 +2135,7 @@
        1150,
        53.9
       ],
-      "health_mult": 3,
+      "health_mult": 2.2,
       "guild": "of the Crimson"
      },
      "adds": {

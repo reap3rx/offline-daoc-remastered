@@ -178,7 +178,11 @@
   "cw_eagle": "oath_of_corineus",
   "cw_giant_graves": "oath_of_corineus",
   "cw_quarry_road": "oath_of_corineus",
-  "cw_cirfans": "oath_of_corineus"
+  "cw_cirfans": "oath_of_corineus",
+  "cw_boogeys": "men_of_tintagel",
+  "cw_stream_works": "men_of_tintagel",
+  "cw_greater_boogeys": "men_of_tintagel",
+  "cw_bucca_dhu": "oath_of_corineus"
  },
  "events": {
   "cw_eagle_marches": "oath_of_corineus",
