@@ -38,10 +38,35 @@ var manager: NpcManager
 var _canvas: Control
 var _font: Font
 var _lvl_font: Font                         # (the level: the bold face made heavier still)
+var _liq := {}                               # per plate (its oid): {f, ghost, wob, at} - the liquid's motion
 var _plates: Array = []                     # this frame's plates: {n, rect, name, level, lcol, fill, frac, cast, tgt}
 
 static var _opts := {}
 static var _opts_at := -10.0
+
+## Those an event has you keep alive (owner 2026-12-07, Bugs & Fixes: "for certain event steps, like guarding an NPC,
+## put a shield icon over their head"): the server names them every few seconds while you are about
+## ("#EVWARD|oid,oid", DynamicEventRuntime.SayWards); a shield floats over each, gone once the server stops naming it.
+static var guarded := {}                     # oid -> msec it was last named
+const GUARD_KEEP_MS := 9000
+var _shields: Array = []                     # this frame's: [screen point, scale]
+
+
+static func guard(text: String) -> void:
+	var now := Time.get_ticks_msec()
+	for part in text.split(",", false):
+		guarded[int(part)] = now
+
+
+## An event's boss (owner 2026-12-08: "a boss marker over the event boss' head for those stages along with the guard
+## icon"): "#EVBOSS|oid,oid" every few seconds (DynamicEventRuntime.SayWards) - a red crest with crossed gold swords.
+static var bosses := {}                      # oid -> msec it was last named
+
+
+static func boss(text: String) -> void:
+	var now := Time.get_ticks_msec()
+	for part in text.split(",", false):
+		bosses[int(part)] = now
 
 
 ## The settings, read again at most once a second (Options writes them; reload() after a change).
@@ -109,10 +134,27 @@ func _gather() -> void:
 	var casts: Dictionary = manager.get("cast_until") if "cast_until" in manager else {}
 	var now := Time.get_ticks_msec()
 	var have_target := manager.target != null and is_instance_valid(manager.target)
+	_shields.clear()
+	if not guarded.is_empty():
+		for k in guarded.keys():
+			if now - int(guarded[k]) > GUARD_KEEP_MS:
+				guarded.erase(k)
+	if not bosses.is_empty():
+		for k in bosses.keys():
+			if now - int(bosses[k]) > GUARD_KEEP_MS:
+				bosses.erase(k)
 	for i in manager.active:
 		var n: Npc = manager.active[i]
 		if not is_instance_valid(n):
 			continue
+		if not guarded.is_empty() and guarded.has(int(n.spawn.get("oid", -1))) and n.visible and n.state.alive:
+			var top := n.global_position + Vector3(0, n.height + 1.25, 0)
+			if not cam.is_position_behind(top):
+				_shields.append([cam.unproject_position(top), s])
+		if not bosses.is_empty() and bosses.has(int(n.spawn.get("oid", -1))) and n.visible and n.state.alive:
+			var crown := n.global_position + Vector3(0, n.height + 1.5, 0)
+			if not cam.is_position_behind(crown):
+				_shields.append([cam.unproject_position(crown), s, "boss"])
 		var plate := false
 		if mode > 0 and n.visible and n.state.alive:
 			var tgt := n == manager.target
@@ -283,7 +325,7 @@ func _draw_mini(p: Dictionary) -> void:
 	_canvas.draw_rect(bar, Color(0.06, 0.05, 0.05, 0.82 * a))
 	var fill: Color = p.fill
 	fill.a = a
-	_canvas.draw_rect(Rect2(bar.position, Vector2(size.x * float(p.frac), size.y)), fill)
+	_liquid(bar, p, fill, a)
 	if bool(opt("mini_pct")):
 		var tpx := _mini_pct_px(p)
 		var tb := Vector2(bar.end.x + 3.0 * float(p.s), bar.position.y + size.y * 0.5 + _font.get_ascent(tpx) * 0.36)
@@ -363,7 +405,73 @@ func _name_px(p: Dictionary) -> int:
 	return maxi(9, roundi(13.0 * float(p.s) * (1.1 if bool(p.tgt) else 1.0) * UiArt.text_scale("plates")))
 
 
+## A small heater shield (blue field, gold rim and cross), bobbing gently, over someone you keep alive.
+func _shield(at: Vector2, s: float) -> void:
+	var w := 30.0 * s
+	var c := at + Vector2(0, sin(Time.get_ticks_msec() / 320.0) * 2.0 * s)
+	var pts := PackedVector2Array()
+	pts.append(c + Vector2(-w * 0.5, -w * 0.55))
+	pts.append(c + Vector2(w * 0.5, -w * 0.55))
+	for k in range(0, 9):                                    # the right side curving down to the point, then the left
+		var t := float(k) / 8.0
+		pts.append(c + Vector2(w * 0.5 * (1.0 - t * t), -w * 0.05 + t * w * 0.7))
+	for k in range(7, -1, -1):
+		var t := float(k) / 8.0
+		pts.append(c + Vector2(-w * 0.5 * (1.0 - t * t), -w * 0.05 + t * w * 0.7))
+	var rim := PackedVector2Array()
+	for q in pts:
+		rim.append(c + (q - c) * 1.18)
+	_canvas.draw_colored_polygon(rim, Color(0.06, 0.04, 0.02, 0.9))
+	var gold := PackedVector2Array()
+	for q in pts:
+		gold.append(c + (q - c) * 1.09)
+	_canvas.draw_colored_polygon(gold, Color(0.95, 0.78, 0.3))
+	_canvas.draw_colored_polygon(pts, Color(0.16, 0.36, 0.78))
+	_canvas.draw_line(c + Vector2(0, -w * 0.5), c + Vector2(0, w * 0.55), Color(0.95, 0.8, 0.35), maxf(1.5, w * 0.1))
+	_canvas.draw_line(c + Vector2(-w * 0.42, -w * 0.12), c + Vector2(w * 0.42, -w * 0.12), Color(0.95, 0.8, 0.35), maxf(1.5, w * 0.1))
+
+
+## An event boss's crest: a crimson heater shield in a dark and gold rim, two gold swords crossed on it, pulsing slowly.
+func _crest(at: Vector2, s: float) -> void:
+	var w := 34.0 * s * (1.0 + 0.04 * sin(Time.get_ticks_msec() / 260.0))
+	var c := at
+	var pts := PackedVector2Array()
+	pts.append(c + Vector2(-w * 0.5, -w * 0.55))
+	pts.append(c + Vector2(0, -w * 0.66))                    # (a raised middle: a crest, not the ward's plain shield)
+	pts.append(c + Vector2(w * 0.5, -w * 0.55))
+	for k in range(0, 9):
+		var t := float(k) / 8.0
+		pts.append(c + Vector2(w * 0.5 * (1.0 - t * t), -w * 0.05 + t * w * 0.7))
+	for k in range(7, -1, -1):
+		var t := float(k) / 8.0
+		pts.append(c + Vector2(-w * 0.5 * (1.0 - t * t), -w * 0.05 + t * w * 0.7))
+	var rim := PackedVector2Array()
+	var gold := PackedVector2Array()
+	for q in pts:
+		rim.append(c + (q - c) * 1.2)
+		gold.append(c + (q - c) * 1.1)
+	_canvas.draw_colored_polygon(rim, Color(0.06, 0.02, 0.02, 0.92))
+	_canvas.draw_colored_polygon(gold, Color(0.97, 0.78, 0.28))
+	_canvas.draw_colored_polygon(pts, Color(0.66, 0.08, 0.07))
+	var gw := maxf(1.6, w * 0.085)
+	var blade := Color(1.0, 0.86, 0.4)
+	for side in [-1.0, 1.0]:                                 # two swords, point up, crossed
+		var tip := c + Vector2(side * w * 0.3, -w * 0.42)
+		var pommel := c + Vector2(-side * w * 0.26, w * 0.36)
+		_canvas.draw_line(pommel, tip, blade, gw)
+		var dir := (tip - pommel).normalized()
+		var guard := pommel + dir * w * 0.2
+		var across := Vector2(-dir.y, dir.x) * w * 0.13
+		_canvas.draw_line(guard - across, guard + across, blade, gw)
+		_canvas.draw_circle(pommel, gw * 0.9, blade)
+
+
 func _draw_plates() -> void:
+	for sh in _shields:
+		if sh.size() > 2 and String(sh[2]) == "boss":
+			_crest(sh[0], float(sh[1]))
+		else:
+			_shield(sh[0], float(sh[1]))
 	for p in _plates:
 		if bool(p.get("mini", false)):
 			_draw_mini(p)
@@ -433,9 +541,7 @@ func _draw_plates() -> void:
 		_canvas.draw_rect(bar, Color(0.06, 0.05, 0.05, 0.82 * a))
 		var fill: Color = p.fill
 		fill.a = a
-		_canvas.draw_rect(Rect2(bar.position, Vector2(size.x * float(p.frac), size.y)), fill)
-		_canvas.draw_rect(Rect2(bar.position, Vector2(size.x * float(p.frac), maxf(1.0, size.y * 0.35))),
-				Color(1, 1, 1, 0.12 * a))                    # (a little sheen on the top)
+		_liquid(bar, p, fill, a)
 		if int(opt("health_text")) > 0:
 			var tpx := maxi(8, roundi(size.y * 0.95))
 			var txt := "%d%%" % roundi(float(p.frac) * 100.0)
@@ -481,3 +587,57 @@ func _draw_plates() -> void:
 			var cc := CAST
 			cc.a = a
 			_canvas.draw_rect(Rect2(cb.position, Vector2(cb.size.x * float(p.cast), cb.size.y)), cc)
+
+
+## The health as a liquid lying in the bar (owner 2026-12-06: "the same with name plate health, if it could have a
+## horizontal liquid look as it gets reduced"): its front edge lapping, harder for a moment when a blow takes some -
+## what was lost draining away behind it, paler - darker low down, a wet sheen along its top, a glint running through.
+func _liquid(bar: Rect2, p: Dictionary, fill: Color, a: float) -> void:
+	var frac := clampf(float(p.frac), 0.0, 1.0)
+	var key := int(p.get("oid", -1))
+	if key < 0 and p.get("n") is Object and is_instance_valid(p.n):
+		key = (p.n as Object).get_instance_id()
+	var now := Time.get_ticks_msec() / 1000.0
+	var st: Dictionary = _liq.get(key, {"f": frac, "ghost": frac, "wob": 0.0, "at": now})
+	var dt := clampf(now - float(st.at), 0.0, 0.1)
+	if frac < float(st.f):
+		st.wob = minf(1.0, float(st.wob) + (float(st.f) - frac) * 8.0)
+	st.f = frac
+	st.ghost = maxf(frac, move_toward(float(st.ghost), frac, dt * 0.45))
+	st.wob = move_toward(float(st.wob), 0.0, dt * 1.6)
+	st.at = now
+	_liq[key] = st
+	if _liq.size() > 300:
+		_liq.clear()
+	var w := bar.size.x
+	var h := bar.size.y
+	# what was lost, draining
+	if float(st.ghost) > frac + 0.002:
+		var gc := fill.lightened(0.35)
+		gc.a = 0.5 * a
+		_canvas.draw_rect(Rect2(bar.position + Vector2(w * frac, 0), Vector2(w * (float(st.ghost) - frac), h)), gc)
+	if frac <= 0.0:
+		return
+	if not UiArt.anim("liquid_plates"):                    # (Options > Interface > ANIMATIONS: a plain bar)
+		_canvas.draw_rect(Rect2(bar.position, Vector2(bar.size.x * frac, bar.size.y)), fill)
+		return
+	# the liquid, its front lapping
+	var x0 := bar.position.x
+	var xf := x0 + w * frac
+	var amp := (0.6 + 2.6 * float(st.wob)) * clampf(h / 6.0, 0.6, 2.0)
+	var pts := PackedVector2Array([Vector2(x0, bar.position.y)])
+	var steps := 6
+	for i in steps + 1:
+		var y := bar.position.y + h * i / steps
+		var x := xf + amp * sin(y * 1.3 + now * 9.0 + float(key % 7)) * (0.0 if frac >= 0.999 else 1.0)
+		pts.append(Vector2(clampf(x, x0, bar.end.x), y))
+	pts.append(Vector2(x0, bar.end.y))
+	_canvas.draw_colored_polygon(pts, fill)
+	var span := clampf(xf - x0, 0.0, w)
+	_canvas.draw_rect(Rect2(Vector2(x0, bar.position.y + h * 0.6), Vector2(span, h * 0.4)), Color(0, 0, 0, 0.18 * a))
+	_canvas.draw_rect(Rect2(bar.position, Vector2(span, maxf(1.0, h * 0.28))), Color(1, 1, 1, 0.2 * a))   # the wet top
+	var gx := x0 + fmod(now * 38.0 + float(key % 13) * 9.0, maxf(span + 14.0, 1.0)) - 7.0
+	if gx > x0 and gx < xf - 2.0:                          # a glint running through it
+		_canvas.draw_rect(Rect2(Vector2(gx, bar.position.y + 1.0), Vector2(minf(6.0, xf - gx), maxf(1.0, h * 0.25))), Color(1, 1, 1, 0.22 * a))
+	_canvas.draw_line(Vector2(xf, bar.position.y), Vector2(xf, bar.end.y), Color(fill.lightened(0.5), 0.5 * a), 1.0)
+

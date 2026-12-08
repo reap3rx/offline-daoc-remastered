@@ -25,6 +25,7 @@ namespace DOL.GS.StoryQuests
         public const string LogPrefix = "#QLOG|";
 
         static readonly Regex Brackets = new(@"\[([^\]]+)\]");
+        static readonly Regex StageDirections = new(@"\([^()]*\)");
 
         /// <param name="kind">talk / offer / choice / reward / end / idle</param>
         public static void Say(GamePlayer p, GameNPC npc, string text, string kind = "talk", StoryQuestDef q = null,
@@ -78,8 +79,8 @@ namespace DOL.GS.StoryQuests
             if (kind == "end" && s != null && def != null && ending != null && def.Endings.TryGetValue(ending, out EndingDef e))
                 msg["tragic"] = e.Tragic;
             NewClient.Send(p, Prefix + JsonConvert.SerializeObject(msg));
-            if (bubble)
-                NpcSpeech.SayTo(npc, p, Bubble(text));
+            if (bubble && Bubble(text) is { Length: > 0 } said)
+                NpcSpeech.SayTo(npc, p, said);
         }
 
         /// <summary>
@@ -129,8 +130,8 @@ namespace DOL.GS.StoryQuests
                     msg["chain"] = chain;
             }
             NewClient.Send(p, Prefix + JsonConvert.SerializeObject(msg));
-            if (bubble)
-                NpcSpeech.SayTo(npc, p, Bubble(text));
+            if (bubble && Bubble(text) is { Length: > 0 } said)
+                NpcSpeech.SayTo(npc, p, said);
         }
 
         /// <summary>A moment of the story as you arrive or a fight ends (StepDef.Scene): a page with what you find, and
@@ -162,10 +163,14 @@ namespace DOL.GS.StoryQuests
             }));
         }
 
-        /// <summary>The words' first sentence or two, without the brackets: what floats over the speaker's head.</summary>
+        /// <summary>The words' first sentence or two, without the brackets: what floats over the speaker's head. Only
+        /// what they say (owner 2026-12-05: the bubble read "(Eithne is standing by her door..." - "which is not what
+        /// should be in speech bubbles"): the stage directions in (round brackets) are left out, and words that are
+        /// all stage direction give no bubble at all ("").</summary>
         public static string Bubble(string text)
         {
-            string t = Brackets.Replace(text ?? "", "$1").Replace('\n', ' ').Trim();
+            string t = StageDirections.Replace(text ?? "", " ");
+            t = Brackets.Replace(t, "$1").Replace('\n', ' ').Trim();
             while (t.Contains("  "))
                 t = t.Replace("  ", " ");
             if (t.Length <= 110)

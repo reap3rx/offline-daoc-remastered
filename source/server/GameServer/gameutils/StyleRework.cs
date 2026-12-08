@@ -28,7 +28,7 @@ namespace DOL.GS
     ///   10   Hibernian Force (side)          a deep bleed                        Debility pulses around the target
     ///   12   Hibernian Vigor (chain)         3 s stun                            Blast of Courage
     ///   18   Obliteration (chain)            heavier, the slow kept              the slow spreads around the target
-    ///   21   Frontal Assault (in front)      a stagger: its wind-up broken       a cone of Demoralization ahead of you
+    ///   21   Frontal Assault (a sweep, 2026-12-08: no front positionals)  a stagger on all it hits   a cone of Demoralization ahead of you
     ///   25   Gigantic Blow (chain)           more growth, surer to hit           the blow and a Valor blast
     ///   29   Ultimate Recovery (after parry) 6 s stun                            Submission on what parried you
     ///   34   Demolish (chain)                armour sundered                     Atony pulses around the target
@@ -118,6 +118,9 @@ namespace DOL.GS
             Hidden(Db(Crawl, "Crawl", "UnbreakableSpeedDecrease", value: 60, duration: 10, effect: 5440, icon: 5440, msg1: "You can barely move!"));
             Hidden(Db(RageDrain, "Valor's Thirst", "EnduranceDrain", damage: 8, effect: 5436));
 
+            // ---- no styles from the front but the stealth opener (before the class lines, whose words name the opening)
+            Console.WriteLine($"[StyleRework] from the front no more: {NoFrontStyles()} styles moved");
+
             // ---- Large Weapons: the Hero's and the Champion's versions
             int changed = 0;
             foreach (int cls in new[] { Hero, Champion })
@@ -157,6 +160,47 @@ namespace DOL.GS
             Console.WriteLine($"[StyleRework] Albion: {AlbionLines()} style changes");
             Console.WriteLine($"[StyleRework] Midgard: {MidgardLines()} style changes");
             Dump();
+        }
+
+        // ------------------------------------------------------------------ no front positionals (owner 2026-12-08)
+        // "get rid of all 'in front of target' styles aside from the stealth opener Perforate Artery" - a front positional
+        // took the STYLE button over a lit reaction whenever you stood face to face with what you fight. Agreed the same day:
+        // Havoc from the side, Dual Shadows from behind, Frontal Assault an anytime sweep, the Armsman's Brace after a parry
+        // (a polearm is two-handed: no block).
+
+        /// <summary>(class, style id) -> its new opening: type (0 offensive, 1 defensive, 2 positional), value (positional: 0
+        /// back, 1 side), attack result (0 any, 3 parry).</summary>
+        public static readonly Dictionary<(int Class, int Id), (int Open, int Value, int Result)> FrontMoves = new()
+        {
+            [((int) eCharacterClass.Thane, 186)] = (2, 1, 0),
+            [((int) eCharacterClass.Warrior, 186)] = (2, 1, 0),
+            [((int) eCharacterClass.Shadowblade, 186)] = (2, 1, 0),
+            [((int) eCharacterClass.Skald, 186)] = (2, 1, 0),
+            [((int) eCharacterClass.Berserker, 186)] = (2, 1, 0),
+            [((int) eCharacterClass.Savage, 186)] = (2, 1, 0),
+            [((int) eCharacterClass.Infiltrator, 130)] = (2, 0, 0),
+            [((int) eCharacterClass.Mercenary, 130)] = (2, 0, 0),
+            [((int) eCharacterClass.Hero, 298)] = (0, 0, 0),
+            [((int) eCharacterClass.Champion, 298)] = (0, 0, 0),
+            [((int) eCharacterClass.Armsman, 88)] = (1, 0, 3),
+        };
+
+        static int NoFrontStyles()
+        {
+            int n = 0;
+            foreach (var kv in FrontMoves)
+                if (Ref(kv.Key.Class, kv.Key.Id) is Style st)
+                {
+                    DbStyle d = st.Db;
+                    d.OpeningRequirementType = kv.Value.Open;
+                    d.OpeningRequirementValue = kv.Value.Value;
+                    d.AttackResultRequirement = kv.Value.Result;
+                    n++;
+                }
+            // Frontal Assault: a sweep now, its stagger / Demoralization on all it catches
+            CleaveAt(Hero, Frontal, CleaveArc, CleaveExtra, HeroCleaveFactor);
+            CleaveAt(Champion, Frontal, CleaveArc, CleaveExtra, CleaveFactor);
+            return n;
         }
 
         // ------------------------------------------------------------------ the other Hibernian lines (agreed 20 Nov)
@@ -593,8 +637,8 @@ namespace DOL.GS
             [(Champion, Vigor)] = "After Celtic Rage: a Blast of Courage strikes your foe.",
             [(Hero, Obliteration)] = "After Hibernian Force: a crushing blow that also slows its attacks.",
             [(Champion, Obliteration)] = "After Hibernian Force: lethargy spreads from your foe - everything around it attacks slower.",
-            [(Hero, Frontal)] = "From the front: staggers it, breaking the blow it is winding up.",
-            [(Champion, Frontal)] = "From the front: a wave of Demoralization - everything in front of you attacks slower.",
+            [(Hero, Frontal)] = "A crushing sweep: also hits up to two more enemies in front of you, hard (90% of the blow), and staggers all it hits, breaking the blows they are winding up.",
+            [(Champion, Frontal)] = "A sweep: also hits up to two more enemies in front of you (70% of the blow), and a wave of Demoralization - everything in front of you attacks slower.",
             [(Hero, Gigantic)] = "After Hibernian Vigor: a huge blow, surer to land.",
             [(Champion, Gigantic)] = "After Hibernian Vigor: a huge blow and a Blast of Bravery.",
             [(Hero, Recovery)] = "After it parries you: stuns for 6 seconds.",

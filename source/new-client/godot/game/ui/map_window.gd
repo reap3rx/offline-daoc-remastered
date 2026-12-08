@@ -86,6 +86,10 @@ func _layout() -> void:
 	_follow_btn.position = Vector2(size.x - 22.0 - 58.0, 21)  # clear of the frame's right edge
 	_view.position = Vector2(12 + (w - side) * 0.5, TOP)
 	_view.size = Vector2(side, side)
+	# (its sheet always the window's size, whatever changed it: owner 2026-12-06, "Map window background not
+	# containing the entirety of the things in the map")
+	if frame is ColorRect and frame.name == "Paper" and (frame.size - size - Vector2(6, 6)).length() > 0.5:
+		_fit_frame()
 
 
 ## The modern style's big map: most of the screen, centred, the quest and event log beside the picture; off = the
@@ -837,6 +841,24 @@ class MapView extends Control:
 						String(m.kind), Color(0.95, 0.2, 0.15))
 				draw_circle(mp, 3.5, Color(0.08, 0.05, 0.0))
 				draw_circle(mp, 2.5, col)
+			# your tracked quests' goals, numbered as the tracker (owner 2026-12-06: "I would like multiple tracked quests
+			# to appear on the map and minimap"), with the ground to search ringed
+			var pin_lib = preload("res://game/quests/quest_pins.gd")
+			var smr := w.map_rect(int(w.shown.get("id", -1)))
+			for pin in pin_lib.numbered():
+				var lp: Vector3 = pin_lib.local(pin, int(w.shown.get("id", -1)))
+				if lp == Vector3.INF:
+					continue
+				var pf := _mark_frac(Vector2(lp.x, lp.z) / 0.025)
+				var pp := pf * size
+				if pf.x < 0 or not Rect2(Vector2.ZERO, size).has_point(pp):
+					continue
+				if float(pin.r) > 0.0:
+					var rr: float = float(pin.r) / 0.025 / smr.size.x * size.x
+					var pc: Color = pin_lib.colour(int(pin.n))
+					draw_circle(pp, rr, Color(pc.r, pc.g, pc.b, 0.12))
+					draw_arc(pp, rr, 0.0, TAU, 48, Color(pc.r, pc.g, pc.b, 0.75), 1.5 / zoom)
+				pin_lib.draw_pin(self, pp, int(pin.n), 0.75 / zoom)
 			# your realm's gamebots and companions in this zone as green dots (bot plan phase 3, owner: also in
 			# dungeons; enemy bots never; Options > BOTS > REALM BOTS ON MAP)
 			if int(w.shown.get("id", -1)) == w.current_zone:
@@ -872,6 +894,8 @@ class MapView extends Control:
 			_draw_events(int(w.shown.get("id", -1)))
 			# a grave marked from its stone (the Hardcore graveyards, hc_ui.gd)
 			preload("res://game/ui/hc_ui.gd").draw_grave_mark(self, int(w.shown.get("id", -1)), _mark_frac, size)
+			# your own gravestone (GraveMarks.cs, grave_mark.gd)
+			preload("res://game/ui/grave_mark.gd").draw_on_map(self, int(w.shown.get("id", -1)), _mark_frac, size)
 		# the roadside inns are shelved (owner 2026-10-11: 0.36c is the Claude version's world 1:1 - no inns on Avalon
 		# Marsh / Myrkwood / Shannon Estuary); the drawing stays for if they come back ("INNS AND CUSTOM SYSTEMS (SHELVED).md")
 		if SHOW_INNS and String(w.shown.get("kind", "")) == "zone":

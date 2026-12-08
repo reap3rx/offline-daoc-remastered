@@ -667,7 +667,8 @@ func _remove(oid: int, park := true, kind := 1, why := "") -> void:
 	if objects.has(oid):
 		var o: Node3D = objects[oid]
 		objects.erase(oid)
-		_beams.erase(oid)
+		if int(_beams.get(oid, 0)) != 5:                    # (a reward chest's column waits for it to come back in sight)
+			_beams.erase(oid)
 		if target_object == oid:                              # (a gravestone prayed at, loot picked up)
 			target_object = 0
 			PlayerData.set_target({})
@@ -1152,6 +1153,26 @@ func _message(d: Dictionary) -> void:
 					Server.item_tags[int(kv[0])] = kv[1]
 		PlayerData.inventory_changed.emit()
 		return
+	if String(d.text).begins_with("#GRAVE|"):             # where your gravestone stands (GraveMarks.cs), or none
+		preload("res://game/ui/grave_mark.gd").receive(String(d.text).substr(7))
+		return
+	if String(d.text).begins_with("#BLOCK|"):             # build-tool doors still shut for you (BuildLocks.cs): zone|x|y|r|words;...
+		build_locks.clear()
+		for part in String(d.text).substr(7).split(";", false):
+			var lf := part.split("|")
+			if lf.size() >= 5:
+				build_locks.append({"zone": int(lf[0]), "x": float(lf[1]), "y": float(lf[2]), "r": float(lf[3]), "words": lf[4]})
+		return
+	if String(d.text).begins_with("#EVWARD|"):            # who an event has you keep alive (DynamicEventRuntime.SayWards)
+		preload("res://game/npcs/health_plates.gd").guard(String(d.text).substr(8))
+		return
+	if String(d.text).begins_with("#EVBOSS|"):            # an event stage's boss: a crest over its head (SayWards)
+		preload("res://game/npcs/health_plates.gd").boss(String(d.text).substr(8))
+		return
+	if String(d.text).begins_with("#EVSND|"):             # an event's horn: stage|realm (a new stage), max|realm (you won it)
+		var sf := String(d.text).substr(7).split("|")
+		event_horn(self, sf[0] == "max", sf[1] if sf.size() > 1 else "hibernia")
+		return
 	if String(d.text).begins_with("#BEAM|"):              # a Superior / Legendary drop's light column (LootOverhaul.Beam): oid|tier
 		var bf := String(d.text).substr(6).split("|")
 		if bf.size() >= 2:
@@ -1286,7 +1307,9 @@ func _message(d: Dictionary) -> void:
 			if kv.size() == 3:
 				vit[int(kv[0])] = [int(kv[1]), int(kv[2])]
 		return
-	if String(d.text).begins_with("#DBF|"):               # a monster's debuffs, over its plate (TargetDebuffs.cs): oid|icon:secs;..
+	if String(d.text).begins_with("#DBF|") or String(d.text).begins_with("#BUF|"):   # a monster's debuffs (and its buffs:
+		# the target window, 2026-12-06), over its plate (TargetDebuffs.cs): oid|icon:secs;..
+		var into: Dictionary = buffs if String(d.text).begins_with("#BUF|") else debuffs
 		var parts := String(d.text).substr(5).split("|")
 		if parts.size() >= 2:
 			var list := []
@@ -1296,9 +1319,9 @@ func _message(d: Dictionary) -> void:
 				if kv.size() == 2:
 					list.append([int(kv[0]), now + int(kv[1]) * 1000 if int(kv[1]) > 0 else 0])
 			if list.is_empty():
-				debuffs.erase(int(parts[0]))
+				into.erase(int(parts[0]))
 			else:
-				debuffs[int(parts[0])] = list
+				into[int(parts[0])] = list
 		return
 	if String(d.text).begins_with("#TIER|"):              # monsters' fixed con tiers (MonsterTiers.cs): oid:tier;...
 		for part in String(d.text).substr(6).split(";", false):
@@ -1343,6 +1366,9 @@ func _message(d: Dictionary) -> void:
 		return
 	if String(d.text).begins_with("#ZXP|"):               # the zone panel: name, rating, your rate here (ZoneRates.cs)
 		preload("res://game/ui/event_tracker.gd").receive_zone(String(d.text).substr(5))
+		return
+	if String(d.text).begins_with("#QMK|"):               # every story quest's goal (StoryQuestManager.PushPins)
+		preload("res://game/quests/quest_pins.gd").receive(String(d.text).substr(5))
 		return
 	if String(d.text).begins_with("#EV|"):                # the dynamic events of this zone (DynamicEventManager.cs)
 		preload("res://game/ui/event_tracker.gd").receive(String(d.text).substr(4))
@@ -2221,8 +2247,42 @@ func _add_object_inner(d: Dictionary) -> void:
 ## colour - Superior blue, Legendary gold - so it is noticed with auto loot off.
 const FX_ICONS := {"size": [-10, 8090], "shape": [-11, 8093], "stealth": [-12, 8095], "jump": [-13, 8071], "glow": [-14, 8075],
 		"deathshadow": [-20, 4159]}                 # (the Hardcore world's Death's Shadow: Hardcore.ShowShadow)
-const BEAM_COLOURS := {3: Color(0.35, 0.6, 1.0, 0.55), 4: Color(1.0, 0.75, 0.25, 0.65)}
+const BEAM_COLOURS := {3: Color(0.35, 0.6, 1.0, 0.55), 4: Color(1.0, 0.75, 0.25, 0.65), 5: Color(1.0, 0.84, 0.45, 0.8)}
+# 5: an event's reward chest (TreasureChests.PlaceReward; owner 2026-12-07, Bugs & Fixes: "have it also have a large
+# light pillar so it's easier to see. Sometimes it spawns in an area you don't expect") - a tall, wide gold column with
+# a warm light at its foot, kept for the chest while it stands even if you walk out of sight of it and back
 var _beams := {}                              # object id -> its tier (the line may come before or after the object)
+## The build-tool doors still shut for you ({zone, x, y, r (zone metres), words}): a story not yet taken - Ryan's grain
+## store until Short Measures (owner 2026-12-08). ZoneViewer.use_door asks before one opens.
+static var build_locks: Array = []
+
+
+## An event's horn (owner 2026-12-08: "upgradekeeportower ... can be played for new stages", the max one "at the
+## successful completion of an event you're participating in", in your realm's version): the old client's keep-upgrade
+## fanfares, copied into content/sounds/files, on the music bus like the level fanfare.
+static func event_horn(parent: Node, won: bool, realm: String) -> void:
+	if not realm in ["albion", "midgard", "hibernia"]:
+		realm = "hibernia"
+	var path := ProjectSettings.globalize_path("res://content/sounds/files/upgradekeeportower%s_%s.wav" % ["max" if won else "", realm])
+	if parent == null or not parent.is_inside_tree() or not FileAccess.file_exists(path):
+		return
+	var p := AudioStreamPlayer.new()
+	p.stream = AudioStreamWAV.load_from_file(path)
+	if p.stream == null:
+		p.free()
+		return
+	p.bus = "Music" if AudioServer.get_bus_index("Music") >= 0 else "Master"
+	parent.add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+
+
+## Words for why a door won't open (a build-tool door inside a lock still shut), or "".
+static func door_locked(zone_id: int, x: float, y: float) -> String:
+	for l in build_locks:
+		if int(l.zone) == zone_id and Vector2(x - float(l.x), y - float(l.y)).length() <= float(l.r):
+			return String(l.words)
+	return ""
 static var _beam_shader: Shader
 
 
@@ -2234,29 +2294,43 @@ func _add_beam(holder: Node3D, tier: int) -> void:
 		_beam_shader.code = """shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
 uniform vec4 tint : source_color = vec4(1.0);
+uniform float span = 6.0;
+uniform float fade = 1.6;
 varying float h;
-void vertex() { h = clamp(VERTEX.y / 6.0 + 0.5, 0.0, 1.0); }
+void vertex() { h = clamp(VERTEX.y / span + 0.5, 0.0, 1.0); }
 void fragment() {
 	float pulse = 0.8 + 0.2 * sin(TIME * 2.5);
 	ALBEDO = tint.rgb;
-	ALPHA = tint.a * pow(1.0 - h, 1.6) * pulse;
+	ALPHA = tint.a * pow(1.0 - h, fade) * pulse;
 }"""
 	var mi := MeshInstance3D.new()
 	mi.name = "LootBeam"
 	var cyl := CylinderMesh.new()
-	cyl.top_radius = 0.05
-	cyl.bottom_radius = 0.16
-	cyl.height = 6.0
-	cyl.radial_segments = 10
+	var tall := tier == 5
+	cyl.top_radius = 0.6 if tall else 0.05
+	cyl.bottom_radius = 1.2 if tall else 0.16
+	cyl.height = 48.0 if tall else 6.0
+	cyl.radial_segments = 16 if tall else 10
 	cyl.rings = 1
 	mi.mesh = cyl
 	var mat := ShaderMaterial.new()
 	mat.shader = _beam_shader
 	mat.set_shader_parameter("tint", BEAM_COLOURS.get(tier, BEAM_COLOURS[3]))
+	mat.set_shader_parameter("span", cyl.height)
+	mat.set_shader_parameter("fade", 0.9 if tall else 1.6)
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.position.y = 3.0
+	mi.position.y = cyl.height * 0.5
 	holder.add_child(mi)
+	if tall:
+		var glow := OmniLight3D.new()
+		glow.name = "LootBeamLight"
+		glow.light_color = Color(1.0, 0.8, 0.45)
+		glow.light_energy = 3.0
+		glow.omni_range = 9.0
+		glow.shadow_enabled = false
+		glow.position.y = 0.8
+		holder.add_child(glow)
 
 
 var houses := {}                             # house number -> its node (housing regions: HouseCreate)

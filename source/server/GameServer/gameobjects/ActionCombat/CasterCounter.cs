@@ -23,7 +23,9 @@ namespace DOL.GS
 		public const int RootWindowMs = 150;
 		public const int StunWindowMs = 100;
 		public const int DurationSeconds = 5;
-		public const int SnarePercent = 50;
+		public const int SnarePercent = 80;                // (owner 2026-12-08: "a strong one, like 80% move speed reduction for 5 seconds")
+		public const int RootHoldsMs = 1000;               // the root holds this long whatever hits it (owner 2026-12-08)
+		public const int SnareSpellId = 990003, RootSpellId = 990002;
 
 		// Friar staff styles' animations (styles.csv Icon -> the client's staff clips): Stunning Wrath, Banish, Spinning Staff
 		public const int StunAnim = 243;
@@ -123,7 +125,7 @@ namespace DOL.GS
 
 			DbSpell db = new()
 			{
-				SpellID = kind == "stun" ? 990001 : kind == "root" ? 990002 : 990003,
+				SpellID = kind == "stun" ? 990001 : kind == "root" ? RootSpellId : SnareSpellId,
 				Name = kind == "stun" ? "Staff Counter: Stun" : kind == "root" ? "Staff Counter: Root" : "Staff Counter: Snare",
 				Type = kind == "stun" ? eSpellType.UnresistableStun.ToString() : eSpellType.SpeedDecrease.ToString(),
 				ClientEffect = kind == "stun" ? StunEffect : kind == "root" ? RootEffect : SnareEffect,
@@ -154,7 +156,9 @@ namespace DOL.GS
 		}
 	}
 
-	/// <summary>The counter's snare / root: never resisted, the full 5 s, no immunity check (CasterCounter).</summary>
+	/// <summary>The counter's snare / root: never resisted, the full 5 s, no immunity check (CasterCounter). The snare isn't
+	/// broken by damage at all (its 5 s are the point); the root not for its first second (owner 2026-12-08: "The root
+	/// should hold for at least a second even if they get hit") - GameLiving.HandleCrowdControlOnAttacked asks.</summary>
 	public class CounterSlowSpellHandler : SpeedDecreaseSpellHandler
 	{
 		public CounterSlowSpellHandler(GameLiving caster, Spell spell, SpellLine line) : base(caster, spell, line) { }
@@ -162,5 +166,11 @@ namespace DOL.GS
 		public override double CalculateSpellResistChance(GameLiving target) => 0;
 
 		protected override int CalculateEffectDuration(GameLiving target) => Spell.Duration;
+
+		/// <summary>A counter's slow that a blow doesn't break now.</summary>
+		public static bool HoldsAgainstDamage(ECSGameSpellEffect e, long now) =>
+			e?.SpellHandler is CounterSlowSpellHandler && e.SpellHandler.Spell != null &&
+			(e.SpellHandler.Spell.ID == CasterCounter.SnareSpellId ||
+			 e.SpellHandler.Spell.ID == CasterCounter.RootSpellId && now - e.StartTick < CasterCounter.RootHoldsMs);
 	}
 }

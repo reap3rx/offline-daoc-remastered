@@ -41,7 +41,9 @@ public class UT_StoryConversations
             foreach (ReplyDef r in n.Replies)
             {
                 Assert.That(r.Text, Is.Not.Null.And.Not.Empty, $"{where}/{n.Id}: a reply's words");
-                if (!string.IsNullOrEmpty(r.Go))
+                if (r.Go == "@more")                    // (the giver's next offer: StoryQuestManager.NextOffer)
+                    Assert.That(where, Does.EndWith("offer"), $"{where}/{n.Id}: \"Any other news?\" only while offering");
+                else if (!string.IsNullOrEmpty(r.Go))
                     Assert.That(ids, Does.Contain(r.Go), $"{where}/{n.Id}: \"{r.Text}\" leads to a line that exists");
                 if (!string.IsNullOrEmpty(r.Next))
                     Assert.That(steps, Does.Contain(r.Next), $"{where}/{n.Id}: \"{r.Text}\" leads to a step that exists");
@@ -60,7 +62,7 @@ public class UT_StoryConversations
             {
                 if (exit(r))
                     canExit = true;
-                if (!string.IsNullOrEmpty(r.Go) && seen.Add(r.Go))
+                if (!string.IsNullOrEmpty(r.Go) && r.Go != "@more" && seen.Add(r.Go))
                     todo.Enqueue(talk.First(x => x.Id == r.Go));
             }
         }

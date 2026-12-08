@@ -10388,7 +10388,14 @@ namespace DOL.GS
         #endregion
 
         #region Naming
-        private static string GetNameFromId(int modelId)
+        private static string GetNameFromId(int modelId) => NameFromModel(modelId) ?? "Staff";
+
+        /// <summary>The word a weapon of this model is called by (the generator's own naming), or null when the model
+        /// has no name of its own (claude 2026-12-07, Bugs and Fixes: a "Big Shillelagh" made to order came with a
+        /// two-handed sword's look - SpecialLoot.BetterLook keeps a new look's name and damage true to it).</summary>
+        public static string WeaponNoun(int modelId) => modelId is 474 or 912 ? "Big Shillelagh" : NameFromModel(modelId);
+
+        private static string NameFromModel(int modelId)
         {
             switch (modelId)
             {
@@ -10783,7 +10790,7 @@ namespace DOL.GS
                 case 1004:
                     return "Trident";
                 default:
-                    return "Staff";
+                    return null;
             }
         }
         #endregion

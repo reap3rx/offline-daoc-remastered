@@ -70,6 +70,9 @@ namespace DOL.GS.StoryQuests
         public bool Group;                             // tuned for a group: GROUP in the log, and the giver says so
         public string Kind = "story";                  // "story" / "epic"
         public string Requires;                        // another quest's id that must be done first
+        public string Unless;                          // not offered to anyone these Meets terms fit (claude 2026-12-06: a
+                                                       // town crier's word about someone - "eithne_word" unless
+                                                       // "changeling,changeling/*" - goes once you've found them yourself)
         public List<int> Classes = new();              // only these classes (empty: anyone)
         public int Realm;                              // only this realm (0: the giver's)
         public string Giver;                           // the NPC id who offers it
@@ -106,7 +109,8 @@ namespace DOL.GS.StoryQuests
         public QuestItemDef Give;                      // an item handed to you as the step ends (a letter, a locket)
         public string Take;                            // an item taken from you as the step ends (by its name)
         public NpcDef Mob;                             // kill: who (spawned for you near At)
-        public string Target;                          // kill: or monsters of this name already there
+        public string Target;                          // kill: or monsters of this name already there (several: "a,b" -
+                                                       // owner 2026-12-06: any lucradan round town will do)
         public int Count = 1;                          // kill: how many
         public List<StageDef> Stages = new();          // encounter: a dynamic-event chain of your own (boss, defend ...)
         public string Start;                           // encounter: its first stage (default the first)

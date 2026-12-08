@@ -19,11 +19,15 @@ const SHEETS := {"character": "charsheet", "skills": "skillsheet", "magic": "mag
 const SHOW_ACTIONS := {"show_stats": "character", "show_skills": "skills", "show_spells": "magic",
 					   "show_combat": "combat", "show_group": "group", "show_inventory": "inventory"}
 ## Options > WINDOWS: every window a player can close, with its button label.
-const RESTORABLE := [["panel", "CHARACTER PANEL"], ["status", "STATUS"], ["chat", "CHAT"], ["chat_combat", "COMBAT CHAT"],
-		["quickbar1", "QUICKBAR 1"], ["quickbar2", "QUICKBAR 2"], ["quickbar3", "QUICKBAR 3"], ["minigroup", "GROUP"],
-		["minipet", "PET"], ["compass", "COMPASS"], ["time", "TIME"], ["info", "INFORMATION"], ["map", "MAP"],
+## (owner 2026-12-06: "cutting out the 'classic' ui completely ... All of the classic windows need to go away and removed
+## from the game as long as we have a modern equivalent" - the status box, target window, mini group, time display and
+## pet window are the health orb, target plate, party, calendar and pet panel now: CLASSIC_GONE never shows)
+const RESTORABLE := [["panel", "CHARACTER PANEL"], ["chat", "CHAT"], ["chat_combat", "COMBAT CHAT"],
+		["quickbar1", "QUICKBAR 1"], ["quickbar2", "QUICKBAR 2"], ["quickbar3", "QUICKBAR 3"],
+		["compass", "COMPASS"], ["info", "INFORMATION"], ["map", "MAP"],
 		["journal", "QUEST JOURNAL"], ["conc", "CONCENTRATION"], ["benefits", "BENEFITS"], ["warmap", "WAR MAP"],
-		["target", "TARGET"], ["raid", "RAID"], ["guild", "GUILD"]]
+		["raid", "RAID"], ["guild", "GUILD"]]
+const CLASSIC_GONE := ["status", "target", "minigroup", "time", "minipet"]
 
 var root: Control
 var ui_scale := 1.0
@@ -78,6 +82,7 @@ const TRANSIENT := ["npc_dialog", "story_dialog", "trainer", "merchant", "vault"
 const INFO_W := 160.0                                     # the information window's width (interact.bmp is 300)
 const INFO_WIDE := 320.0                                  # ... for a server text with long lines (/stables routes)
 var _compass_letters: Control
+var _quest_compass: Control
 var _clock: Label
 const ModernHudScript := preload("res://game/ui/modern_hud.gd")
 const ModernBagsScript := preload("res://game/ui/modern_bags.gd")
@@ -288,34 +293,13 @@ func _build() -> void:
 	comp.window_id = "compass"
 	comp.name = "compass"
 	comp.closable = false
-	comp.size = Vector2(112, 22)
-	comp.mouse_filter = Control.MOUSE_FILTER_STOP
-	var back := ColorRect.new()
-	back.color = Color(0, 0, 0, 0.45)
-	back.size = comp.size
-	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	comp.add_child(back)
-	var clip := Control.new()
-	clip.clip_contents = true
-	clip.position = Vector2(2, 3)
-	clip.size = Vector2(108, 16)
-	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	comp.add_child(clip)
-	_compass_letters = Control.new()
-	_compass_letters.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	clip.add_child(_compass_letters)
-	for k in 3:                                            # three copies side by side so the strip wraps
-		var t := UiArt.picture("compass_bar")
-		t.size = Vector2(256, 16)                          # 512x32 shown at half size: 32 units per letter
-		t.position = Vector2(k * 256, 0)
-		_compass_letters.add_child(t)
-	var tick := ColorRect.new()
-	tick.color = UiArt.GOLD_HI
-	tick.position = Vector2(55.5, 0)
-	tick.size = Vector2(1, 3)
-	tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	comp.add_child(tick)
-	var comp_pos := Vector2(a.x * 0.5 - 56, a.y - 134)
+	# (owner 2026-12-06: "an Elder Scrolls style compass at the top, replacing the current DAoC compass ... make it
+	# bigger and more transparent") - the quest compass: the points ahead, your tracked quests' pins, the zone's events
+	_quest_compass = preload("res://game/ui/quest_compass.gd").new()
+	comp.size = _quest_compass.size
+	comp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	comp.add_child(_quest_compass)
+	var comp_pos := Vector2(a.x * 0.5 - comp.size.x * 0.5, a.y - 150)
 	comp.position = comp_pos
 	_add(comp, comp_pos, true)
 
@@ -428,7 +412,7 @@ func _build() -> void:
 	_build_story_dialog()
 	_build_guild()
 	PlayerData.window_toggle.connect(func(id: String):
-		if windows.has(id):
+		if windows.has(id) and not id in CLASSIC_GONE:
 			if windows[id].visible:
 				windows[id].hide_window()
 			else:
@@ -539,13 +523,16 @@ func _build() -> void:
 		if player:
 			player.movement_mode = mode)
 	_refresh()
-	set_style(String(_saved("interface", "style", "modern")), false)      # (owner 2026-11-11: the modern UI by default)
+	set_style("modern", false)            # (owner 2026-12-06: the classic layout is gone - only the modern one is built)
 
 
 ## CLASSIC: the 1.65 windows. MODERN: the GW2-style HUD (ModernHud) over the shared windows - it parks the classic
 ## status, target, mini group and time windows and places the quickbars, compass, effects and event tracker itself;
 ## back to CLASSIC they take their saved places again.
-func set_style(style: String, save := true) -> void:
+## The interface's layout - the modern one, always (owner 2026-12-06: the classic 1.65 windows are gone; a saved
+## "classic" is read as modern).
+func set_style(_style: String, save := true) -> void:
+	var style := "modern"
 	if save:
 		var cfg := UiArt.load_settings()
 		cfg.set_value("interface", "style", style)
@@ -568,31 +555,7 @@ func set_style(style: String, save := true) -> void:
 		_set_scalable(true)
 		modern.layout()
 		return
-	if modern:
-		modern.queue_free()
-		modern = null
-		_strip_shown(true)
-		_collapse(_collapsed)
-		right_panel.position = _classic_panel_pos if _classic_panel_pos != Vector2.INF else defaults["panel"][0]
-		right_panel.visible = true
-		right_panel.save_position()
-		if bags:
-			bags.hide_window()
-		if hero:
-			hero.hide_window()
-		_set_scalable(false)
-		if map_window:
-			map_window.set_wide(false, area())
-		for id in ["status", "target", "minigroup", "time", "quickbar1", "quickbar2", "compass"]:
-			if windows.has(id):
-				var w: ClassicWindow = windows[id]
-				w.position = defaults[id][0]
-				w.restore(defaults[id][1])
-		if windows.has("minipet") and not PlayerData.pet.is_empty():
-			windows["minipet"].show_window()
-		if _effects_bar:
-			_effects_bar.position = client_pos(10, 4)
-		_place_event_tracker()
+
 
 
 ## The mini group window (default.ini MiniGroup 330,447): a stone strip with one line per member - the power gem
@@ -1599,6 +1562,20 @@ class ChannelBar extends Control:
 		var want := 0.35 + 0.8 * level + 0.6 * pulse
 		_light.light_energy = lerpf(_light.light_energy, want, clampf(d * 10.0, 0.0, 1.0))
 		_light.omni_range = 2.5 + 1.6 * level
+		# the glows on the hands build with it (owner 2026-12-07): dim on the rank below, as they always were at your
+		# own spell, bigger and brighter overcharged (SpellFx.charge - remastered)
+		var c: Dictionary = Server.channel
+		var own := 1 if int(c.get("quick", 0)) > 0 and String(c.get("prev", "")) != "" else 0
+		var i := int(n[2])
+		var fill := float(n[1])
+		var ch := 1.0
+		if i < own:
+			ch = lerpf(0.6, 0.85, fill)
+		elif i == own:
+			ch = lerpf(0.85 if own == 1 else 0.6, 1.0, fill)
+		else:
+			ch = lerpf(1.0, 1.5, fill)
+		SpellFx.charge(pl, ch, full)
 
 	func _process(_d: float) -> void:
 		_update_light(_d)
@@ -1646,6 +1623,23 @@ class ChannelBar extends Control:
 		var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 		return Vector2((size.x - w) * 0.5, 26)
 
+	## Its plate in its look (UI SETTINGS: SPELL CHARGE - owner 2026-12-06: "make sure they're included into the looks
+	## so they look like they belong"): behind the name and its stage pips, as wide as the name.
+	static var _Look = null
+	var _st := ""
+	var _st_at := -100000
+
+	func _plate(w: float, a: float) -> void:
+		if _Look == null:
+			_Look = load("res://game/ui/hotbar_look.gd")
+		var now := Time.get_ticks_msec()
+		if now - _st_at > 1000:
+			_st_at = now
+			_st = load("res://game/ui/ui_skin.gd").style_of("channel")
+		var pw := clampf(w + 44.0, 180.0, size.x)
+		var r := Rect2(size.x * 0.5 - pw * 0.5, 2.0, pw, 44.0)
+		_Look.plate(self, r, _st, a * load("res://game/ui/ui_opacity.gd").value("channel"))
+
 	func _draw() -> void:
 		var f := UiArt.font(true)
 		var now := Time.get_ticks_msec()
@@ -1654,6 +1648,7 @@ class ChannelBar extends Control:
 			var l: Dictionary = Server.channel_last
 			if preview and (l.is_empty() or now - int(l.at) > FAREWELL_MS):
 				var pt := "SPELL CHARGE"
+				_plate(f.get_string_size(pt, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_PX).x, 1.0)
 				var pp := _text_pos(pt, FONT_PX)
 				draw_string_outline(f, pp, pt, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_PX, 4, Color(0, 0, 0, 0.85))
 				draw_string(f, pp, pt, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_PX, _color(13))
@@ -1666,6 +1661,7 @@ class ChannelBar extends Control:
 			var col: Color = Color(0.6, 0.6, 0.62) if fizz else _color(int(l.dtype)).lightened(0.25)
 			col.a = 1.0 - k
 			var px := int(FONT_PX * (1.0 + (0.0 if fizz else k * 0.35)))
+			_plate(f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_PX).x, 1.0 - k)
 			var pos := _text_pos(t, px) + Vector2(0, k * (10.0 if fizz else -4.0))
 			draw_string_outline(f, pos, t, HORIZONTAL_ALIGNMENT_LEFT, -1, px, 4, Color(0, 0, 0, 0.8 * (1.0 - k)))
 			draw_string(f, pos, t, HORIZONTAL_ALIGNMENT_LEFT, -1, px, col)
@@ -1686,12 +1682,16 @@ class ChannelBar extends Control:
 				_flash_at = now                            # the name changes: a flash
 			_stage = stage
 		var col := _color(int(Server.channel.get("dtype", 0)))
+		var knocked := clampf(1.0 - float(now - int(Server.channel.get("back_at", -100000))) / 450.0, 0.0, 1.0)
+		if knocked > 0.0:
+			col = col.lerp(Color(1.0, 0.25, 0.2), knocked)   # (knocked back: a red flash as the bar falls back)
 		var t := nm.to_upper()
 		var pulse := (0.5 + 0.5 * sin(now / 90.0)) if full else 0.0
 		var flash := clampf(1.0 - float(now - _flash_at) / 260.0, 0.0, 1.0)
 		var px := int(FONT_PX * (1.0 + flash * 0.25 + pulse * 0.08))
 		var pos := _text_pos(t, px)
 		var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+		_plate(f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_PX).x, 1.0)
 		# the glow behind the filled part
 		var glow := col
 		glow.a = 0.18 + 0.25 * fill + 0.3 * pulse
@@ -1728,6 +1728,7 @@ class ChannelBar extends Control:
 		var x0 := size.x * 0.5 - (st.size() * pw + (st.size() - 1) * 6.0) * 0.5
 		for i in st.size():
 			var r := Rect2(x0 + i * (pw + 6.0), 36, pw, 4)
+			draw_rect(r.grow(1.0), Color(0.42, 0.27, 0.12, 0.9) if _st == "parchment" else Color(0.78, 0.62, 0.3, 0.7) if _st == "stone" else Color(0.8, 0.85, 0.95, 0.35), false, 1.0)
 			draw_rect(r, Color(0.1, 0.1, 0.12, 0.85))
 			var k := 1.0 if i < stage else (fill if i == stage else 0.0)
 			if k > 0.0:
@@ -2129,8 +2130,10 @@ func reset_layout() -> void:
 	for id in defaults:
 		var w: ClassicWindow = windows[id]
 		w.position = defaults[id][0]
-		w.visible = defaults[id][1]
+		w.visible = defaults[id][1] and not id in CLASSIC_GONE
 		w.save_position()
+	if modern:
+		modern.layout()
 
 
 ## The modern style's corner grips (owner 2026-11-03: scale a window by its corner, its shape kept): the modern
@@ -2392,6 +2395,8 @@ func _process_inner(_delta: float) -> void:
 		var want: Material = _grey_material() if no_pet else null
 		if _pet_bar.material != want:
 			_pet_bar.material = want
+	if _quest_compass and _quest_compass.get("player") != player:
+		_quest_compass.set("player", player)
 	if player and _compass_letters:
 		# 512 px strip = N NE E SE S SW W NW at 64 px each, shown at 256 units: 32 units per 45 degrees, N at 16
 		var yaw: float = player.get("char_yaw") if player.get("char_yaw") != null else 0.0
@@ -2526,7 +2531,10 @@ func handle_input(event: InputEvent) -> bool:
 				if SongWheelScript.is_wheel(quickbars[bar].entry_at(slot)) and song_wheel:
 					song_wheel.press(quickbars[bar].entry_at(slot), _input_key(event))   # (tap: a song; hold: the wheel)
 					return true
+				if bar < 2 and not quickbars[bar].enabled():
+					continue                                   # (a bar turned off in UI SETTINGS: its keys free)
 				Server.channel_press(quickbars[bar].entry_at(slot), _input_key(event))   # (held: channelled)
+				Quickbar.hold_from = "qb%d_%d" % [bar + 1, slot + 1]   # (an orders wheel there: open while it's held)
 				quickbars[bar].use_slot(slot)
 				return true
 	for bank in 10:                                        # Shift+1-0: quickbar 1's bank (patch 1.54)

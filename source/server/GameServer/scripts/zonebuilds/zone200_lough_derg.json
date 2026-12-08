@@ -1255,16 +1255,16 @@
      3500
     ],
     [
-     28000,
-     4500
+     26720,
+     2140
     ],
     [
      32000,
      6000
     ],
     [
-     28000,
-     4500
+     26720,
+     2140
     ]
    ],
    "spawn": {
@@ -1281,16 +1281,16 @@
      4000
     ],
     [
-     28000,
-     4500
+     26720,
+     2140
     ],
     [
      23500,
      4500
     ],
     [
-     28000,
-     4500
+     26720,
+     2140
     ]
    ],
    "spawn": {
@@ -1307,8 +1307,8 @@
      7000
     ],
     [
-     28000,
-     4500
+     26720,
+     2140
     ],
     [
      31500,
@@ -1565,7 +1565,13 @@
     "fighter": 1,
     "mudman": 3
    },
-   "dress": "curmudgeons"
+   "dress": "curmudgeons",
+   "avoid": [
+    [43788, 6400, 260],
+    [44544, 5504, 340],
+    [43520, 6656, 40]
+   ],
+   "note_avoid": "the zone's own A-frame tent, the three overturned boats and the pole (owner 2026-12-08: a cart would clip into the tent)"
   },
   {
    "id": "curmudgeon_valley_camp",
@@ -2935,7 +2941,7 @@
     9040
    ],
    "r": 260,
-   "dress": "granary"
+   "props": []
   },
   {
    "id": "grey_wood_torches",
@@ -2962,6 +2968,43 @@
     [
      1470,
      160,
+     -120
+    ]
+   ]
+  },
+  {
+   "id": "ignius_stall",
+   "kind": "scene",
+   "note": "The Bug Catcher's Studies: Ignius's stall of crates and jars outside Tir na Nog's east entrance, his tent behind",
+   "at": [
+    13200,
+    3200
+   ],
+   "r": 60,
+   "props": [
+    [
+     3473,
+     40,
+     30
+    ],
+    [
+     3473,
+     70,
+     30
+    ],
+    [
+     1542,
+     -40,
+     40
+    ],
+    [
+     3470,
+     60,
+     -40
+    ],
+    [
+     1600,
+     -60,
      -120
     ]
    ]
@@ -3039,45 +3082,87 @@
   {
    "id": "cormac_plot",
    "kind": "scene",
-   "note": "Three Kinds of Trouble: Farmer Cormac's turnip plot north of Mag Mell - hurdles round it, a haystack, sacks",
+   "note": "Three Kinds of Trouble: Farmer Cormac's turnip plot north of Mag Mell - hurdles all round it (a gap on the town side, where he stands), a haystack, sacks; its rows dug up (zone_additions: mud piles)",
    "at": [
-    28240,
-    5600
+    28280,
+    5160
    ],
-   "r": 200,
+   "r": 260,
    "props": [
     [
      4222,
+     -240,
      -200,
-     -160,
      0
     ],
     [
      4222,
+     -80,
+     -200,
+     0
+    ],
+    [
+     4222,
+     80,
+     -200,
+     0
+    ],
+    [
+     4222,
+     240,
+     -200,
+     0
+    ],
+    [
+     4222,
+     -240,
      200,
-     -160,
      0
     ],
     [
      4222,
-     -260,
+     240,
+     200,
+     0
+    ],
+    [
+     4222,
+     -280,
+     -120,
+     1024
+    ],
+    [
+     4222,
+     -280,
+     40,
+     1024
+    ],
+    [
+     4222,
+     280,
+     -120,
+     1024
+    ],
+    [
+     4222,
+     280,
      40,
      1024
     ],
     [
      3480,
-     220,
-     120
+     360,
+     -120
     ],
     [
      3470,
-     160,
-     180
+     340,
+     80
     ],
     [
      3470,
-     190,
-     200
+     360,
+     110
     ]
    ]
   },
@@ -3241,12 +3326,51 @@
    ]
   },
   {
+   "id": "trapper_snares",
+   "kind": "scene",
+   "note": "Beautiful Music: the curmudgeon trapper's snare-line west of the east valley camp - a hide rack with a hide cured stiff and pale, a sack",
+   "at": [
+    57600,
+    40800
+   ],
+   "r": 60,
+   "props": [
+    [
+     479,
+     60,
+     -40
+    ],
+    [
+     3470,
+     -50,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "oran_fire",
+   "kind": "scene",
+   "note": "Bones on the Road: Seanchai Oran's fire by the waystone on the ridge east of Mag Mell (the zone's own fire there is only a sound)",
+   "at": [
+    31920,
+    4520
+   ],
+   "r": 20,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ]
+   ]
+  },
+  {
    "id": "grubb_keg",
    "kind": "scene",
    "note": "Grubb's Truce: the keg Grubb Bigfist sits on by the spring-well like a throne",
    "at": [
-    28160,
-    4400
+    26880,
+    2040
    ],
    "r": 40,
    "props": [

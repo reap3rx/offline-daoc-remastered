@@ -240,7 +240,9 @@ namespace DOL.UnitTests
             var low = Style(11, level: 2, growth: .7);
             var high = Style(11, level: 40, growth: .2);
             Assert.That(BotMeleeStylePolicy.IsEligible(low), Is.True);
-            Assert.That(BotMeleeStylePolicy.IsEligible(Style(11, opening: 2)), Is.False);
+            // positionals too since 2026-12-07 (owner, Bugs & Fixes: bots should "try to hit positionals when they can") -
+            // StyleProcessor.CanUseStyle only lets one through from the right side or the back
+            Assert.That(BotMeleeStylePolicy.IsEligible(Style(11, opening: 2)), Is.True);
             Assert.That(BotMeleeStylePolicy.IsEligible(Style(11, opening: 1)), Is.True);
             Assert.That(BotMeleeStylePolicy.Better(low, high), Is.True);
         }

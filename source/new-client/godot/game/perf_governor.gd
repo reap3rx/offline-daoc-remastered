@@ -33,6 +33,12 @@ var particle_ratio := 1.0
 var fx_range := 80.0                       # spell effects beyond this (metres from the camera) are not drawn
 var max_effects := 300                     # spell effects alive at once (the nearest are kept)
 var gather_range := 80.0                   # other casters' hand glows (the long-lived effects) only this close
+## Spell effects (owner 2026-12-07: "a lot of times the spell effects don't fire ... can we make it an option in the
+## graphics to be able to turn up the tolerance to have more spell effects on screen?"): how far the governor may cut
+## spell effects under load - 0 REDUCED (cuts sooner), 1 BALANCED (as before), 2 HIGH (never below a generous floor),
+## 3 MAXIMUM (spell effects never culled or thinned, whatever the load; the other savings still work).
+const FX_DETAIL_NAMES := ["REDUCED", "BALANCED", "HIGH", "MAXIMUM"]
+var fx_detail := 2
 var voices := 48                           # sounds at once (CharacterSounds)
 # the characters themselves (owner 2026-11-14: "some sort of solution to disable some of these expensive effects on
 # characters when many are in the screen, up to the point where the player is the only one"; measured: 0.37 ms a
@@ -63,12 +69,14 @@ func _ready() -> void:
 func load_settings() -> void:
 	var cfg := UiArt.load_settings()
 	target_fps = int(cfg.get_value("performance", "target_fps", 60))
+	fx_detail = clampi(int(cfg.get_value("performance", "fx_detail", 2)), 0, 3)
 	_apply()
 
 
 func set_option(key: String, value) -> void:
 	match key:
 		"target_fps": target_fps = int(value)
+		"fx_detail": fx_detail = clampi(int(value), 0, 3)
 	_apply()
 
 
@@ -474,6 +482,22 @@ func _apply() -> void:
 	pose_step = 1.0 / lerpf(30.0, 20.0, clampf((c - 0.7) / 0.3, 0.0, 1.0))
 	# the graphics card's savings only
 	particle_ratio = lerpf(1.0, 0.25, g)
+	match fx_detail:                                        # the spell-effect setting (see fx_detail)
+		0:
+			max_effects = int(max_effects * 0.6)
+			fx_range *= 0.7
+			gather_range *= 0.7
+			particle_ratio *= 0.8
+		2:
+			max_effects = maxi(max_effects, 150)
+			fx_range = maxf(fx_range, 45.0)
+			gather_range = maxf(gather_range, 35.0)
+			particle_ratio = maxf(particle_ratio, 0.6)
+		3:
+			max_effects = 300
+			fx_range = 80.0
+			gather_range = 80.0
+			particle_ratio = 1.0
 	var vp := get_viewport()
 	if vp:
 		vp.texture_mipmap_bias = lerpf(0.0, 1.5, g * g)      # gentle at first, steep under heavy load

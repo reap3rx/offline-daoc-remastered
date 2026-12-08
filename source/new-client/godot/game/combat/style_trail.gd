@@ -158,7 +158,11 @@ static func _glow_one(holder: Node3D, effect: int, wait: float, span: float, tin
 	fx.name = "StyleGlow"
 	fx.scale *= GLOW_SCALE * size
 	NifParticles.fit_to_scale(fx)
-	if tint != Color.WHITE:
+	if fx.has_meta("remastered"):
+		# (remastered: SpellRemaster builds it once sized, a frame later - it takes the colour then)
+		if tint != Color.WHITE:
+			fx.set_meta("tint", tint)
+	elif tint != Color.WHITE:
 		recolor(fx, tint)
 	await holder.get_tree().create_timer(span, false).timeout
 	if not is_instance_valid(fx):

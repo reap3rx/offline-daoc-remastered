@@ -1857,7 +1857,8 @@ namespace DOL.GS
 					{
 						if (removeMovementSpeedDebuff &&
 							effect is ECSGameSpellEffect spellEffect &&
-							spellEffect.SpellHandler.Spell.SpellType is not eSpellType.UnbreakableSpeedDecrease and not eSpellType.PreventFlight)
+							spellEffect.SpellHandler.Spell.SpellType is not eSpellType.UnbreakableSpeedDecrease and not eSpellType.PreventFlight &&
+							!CounterSlowSpellHandler.HoldsAgainstDamage(spellEffect, GameLoop.GameLoopTime))   // (a staff counter's - CasterCounter)
 						{
 							effect.End();
 						}

@@ -63,8 +63,8 @@ static func release(at: Vector3, color: Color, root: Node) -> void:
 		return
 	var o := OmniLight3D.new()
 	o.light_color = color
-	o.light_energy = 7.0 * FxLight.day_scale
-	o.omni_range = 7.0
+	o.light_energy = 3.5 * FxLight.day_scale         # (audit 2026-12-07: was 7 / 7 m - it washed the hands and the ground white)
+	o.omni_range = 4.0
 	o.omni_attenuation = 1.2
 	o.shadow_enabled = false
 	o.light_volumetric_fog_energy = 1.0
@@ -73,7 +73,7 @@ static func release(at: Vector3, color: Color, root: Node) -> void:
 	var tw := o.create_tween()
 	tw.tween_property(o, "light_energy", 0.0, 0.5).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	tw.tween_callback(o.queue_free)
-	_flash(at, color, 0.9, 0.28, root)
+	_flash(at, color, 0.55, 0.25, root)
 
 
 ## A bright billboard flash (bloom-bright at its centre) growing and fading.
@@ -85,10 +85,11 @@ static func _flash(at: Vector3, color: Color, size: float, secs: float, root: No
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.disable_fog = true                                 # (fog on an additive card: a pale square in rain / mist)
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	mat.no_depth_test = false
 	mat.albedo_texture = _flash_texture()
-	mat.albedo_color = Color(color.r * 2.2, color.g * 2.2, color.b * 2.2, 1.0)   # (past white: the glow takes it)
+	mat.albedo_color = Color(color.r * 1.3, color.g * 1.3, color.b * 1.3, 1.0)   # (its own colour, not blown out white)
 	m.material = mat
 	q.mesh = m
 	q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -287,6 +288,7 @@ static func _sparks(at: Vector3, ground_y: float, color: Color, k: float, root: 
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.disable_fog = true                                 # (fog on an additive card: a pale square in rain / mist)
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	mat.vertex_color_use_as_albedo = true
 	mat.albedo_texture = _flash_texture()

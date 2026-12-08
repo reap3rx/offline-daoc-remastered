@@ -27,6 +27,7 @@ const PAD := 8.0
 const COL1 := Vector2(NAV_W + 12.0, 196.0)       # x, width: the backpack / specializations column
 const COL2 := Vector2(NAV_W + 216.0, 286.0)      # the doll / training column
 const PadAssignScript := preload("res://game/input/pad_assign.gd")
+const HotLook := preload("res://game/ui/hotbar_look.gd")
 const COL3 := Vector2(NAV_W + 512.0, 206.0)      # the stats / spellbook column
 const ModernBags := preload("res://game/ui/modern_bags.gd")
 const PAGES := [["equipment", "EQUIPMENT", 0], ["ecomp", "Companion", 1], ["style", "STYLE", 0], ["look", "Look", 1], ["dye", "Dye", 1],
@@ -83,6 +84,44 @@ var _left_specs: VBoxContainer
 var _left_abil: VBoxContainer
 var _bars: Array = []
 var _pending_book := false
+const ABIL_SECTIONS := [["active", "ACTIVE ABILITIES", "WHAT YOU USE: DRAG ONTO A HOTBAR, DOUBLE-CLICK TO USE"],
+		["group", "GROUP ABILITIES", "YOUR GROUP'S ORDERS: THE WHEEL (HOLD ITS BUTTON, POINT, LET GO) AND EACH ORDER ON ITS OWN"],
+		["passive", "PASSIVE ABILITIES", "WHAT YOU SIMPLY HAVE: WEAPONRY, ARMOR, EVADE, SAFE FALL ..."]]
+var _abil_open := "active"
+var _abil_h := 0.0
+var _abil_heads := {}
+var _abil_lists := {}
+
+
+## A section's heading clicked: it opens and the others close (clicked open: it closes).
+func _open_abil(key: String) -> void:
+	_abil_open = "" if _abil_open == key else key
+	_abil_layout()
+
+
+func _abil_layout() -> void:
+	var w := COL1.y
+	var y := 3.0
+	var list_h := _abil_h - ABIL_SECTIONS.size() * 21.0 - 8.0
+	for sec in ABIL_SECTIONS:
+		var key := String(sec[0])
+		var b: Button = _abil_heads.get(key)
+		var list: VBoxContainer = _abil_lists.get(key)
+		if b == null or not is_instance_valid(b):
+			return
+		var open := key == _abil_open
+		var n := list.get_child_count() if list else 0
+		b.text = "%s %s%s" % ["-" if open else "+", String(sec[1]), "  (%d)" % n if n > 0 else ""]
+		b.add_theme_color_override("font_color", UiArt.GOLD_HI if open else UiArt.CREAM)
+		b.position = Vector2(4, y)
+		b.size = Vector2(w - 8, 18)
+		y += 21.0
+		var sc := list.get_parent() as Control
+		sc.visible = open
+		if open:
+			sc.position = Vector2(4, y)
+			sc.size = Vector2(w - 6, list_h)
+			y += list_h + 2.0
 
 
 func build() -> void:
@@ -1190,8 +1229,24 @@ func _build_skills() -> void:
 	# left: the specializations and the abilities (as the classic skills sheet)
 	var lp := _column(COL1.x, COL1.y, top, 150, "SPECIALIZATIONS", "PTS")
 	_left_specs = _scroll_list(lp, Rect2(4, 20, COL1.y - 6, 126))
-	var ap := _column(COL1.x, COL1.y, top + 156, h - 156, "ABILITIES")
-	_left_abil = _scroll_list(ap, Rect2(4, 20, COL1.y - 6, h - 180))
+	# the abilities in three sections that open one at a time (owner 2026-12-06: "organize the abilities tab into 3
+	# clickable and expandable tabs: Active Abilities, Group Abilities, Passive Abilities ... Make sure it's operable
+	# with a controller ... Only one can be open at a time")
+	var ap := _column(COL1.x, COL1.y, top + 156, h - 156, "")
+	_abil_h = h - 156
+	_abil_heads.clear()
+	_abil_lists.clear()
+	for sec in ABIL_SECTIONS:
+		var key := String(sec[0])
+		var b := UiArt.button("", Vector2(COL1.y - 8, 18), 9)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.tooltip_text = String(sec[2])
+		b.pressed.connect(_open_abil.bind(key))
+		ap.add_child(b)
+		_abil_heads[key] = b
+		_abil_lists[key] = _scroll_list(ap, Rect2(4, 20, COL1.y - 6, 40))
+	_left_abil = _abil_lists["active"]
+	_abil_layout()
 	# centre: your quickbars, then the training list
 	var bars := _column(COL2.x, COL2.y, top, 104, "QUICKBARS")
 	# Action Combat's style picks, above the bars (owner 2026-11-09: "I'd like the button to be up above the
@@ -1234,9 +1289,11 @@ func _build_skills() -> void:
 	_show_respec()
 	# right: the spellbook
 	var bk := _column(COL3.x, COL3.y, top, h, "")
+	# (the line's name under the controller button - owner 2026-12-06: "the 'assign to controller' button overlaps the
+	# spec line name. The spec line name needs to move down one space")
 	_book_head = UiArt.label("", 10, UiArt.GOLD_HI)
-	_book_head.position = Vector2(6, 3)
-	_book_head.size = Vector2(COL3.y - 140, 14)
+	_book_head.position = Vector2(6, 19)
+	_book_head.size = Vector2(COL3.y - 12, 14)
 	_book_head.clip_text = true
 	bk.add_child(_book_head)
 	# the controller (owner 2026-11-10 - PadAssign): press its buttons for a slot, then pick the skill
@@ -1246,10 +1303,10 @@ func _build_skills() -> void:
 	pad.pressed.connect(func(): PadAssignScript.start(ui))
 	bk.add_child(pad)
 	_book_sub = UiArt.label("", 8, UiArt.DIM)
-	_book_sub.position = Vector2(6, 17)
+	_book_sub.position = Vector2(6, 33)
 	_book_sub.size = Vector2(COL3.y - 12, 12)
 	bk.add_child(_book_sub)
-	_book_list = _scroll_list(bk, Rect2(4, 32, COL3.y - 6, h - 36))
+	_book_list = _scroll_list(bk, Rect2(4, 48, COL3.y - 6, h - 52))
 	if visible:
 		_ask_server()
 	_refresh_all()
@@ -1326,13 +1383,33 @@ func asked_trainer() -> bool:
 func _fill_left() -> void:
 	if _left_specs == null or not is_instance_valid(_left_specs):
 		return
-	for l in [_left_specs, _left_abil]:
-		for c in l.get_children():
+	for l in [_left_specs] + _abil_lists.values():
+		for c in (l as Node).get_children():
+			(l as Node).remove_child(c)
 			c.queue_free()
+	var active: VBoxContainer = _abil_lists["active"]
+	var passive: VBoxContainer = _abil_lists["passive"]
+	var spare := VBoxContainer.new()                       # (the old one-list abilities: the specializations' half kept)
 	if Server.active:
-		PanelSheets._server_skills([_left_specs, _left_abil])
+		PanelSheets._server_skills([_left_specs, spare])
+		PanelSheets._server_abilities(active, passive)
 	else:
-		PanelSheets._skills([_left_specs, _left_abil])
+		PanelSheets._skills([_left_specs, spare])
+		for c in spare.get_children():                     # (offline: the usable rows active, the text rows passive)
+			spare.remove_child(c)
+			(active if c is PanelSheets.SkillRow else passive).add_child(c)
+	spare.free()
+	# the combat-style buttons (a class with styles) after the server's actives
+	var styled := not Server.active or Server.skills.any(func(k): return int(k.page) == 2)
+	if styled:
+		for k in ["auto", "position", "reactive", "chain"]:
+			active.add_child(PanelSheets.SkillRow.make_entry(HotLook.ac_entry(k)))
+	# the group's orders: the wheel, then each order
+	var group: VBoxContainer = _abil_lists["group"]
+	group.add_child(PanelSheets.SkillRow.make_entry(HotLook.wheel_entry()))
+	for o in HotLook.ORDER_KINDS:
+		group.add_child(PanelSheets.SkillRow.make_entry(HotLook.order_entry(String(o[0]))))
+	_abil_layout()
 
 
 func _specs() -> Array:
@@ -1457,6 +1534,53 @@ func _baseline() -> Array:
 	return out
 
 
+## The spells you know that the book puts under no specialization: [[group name, [[level, entry], ...]], ...] in the
+## server's order (its spell lines, then the skill list's spells), lowest level first in each.
+func _loose() -> Array:
+	if not Server.active:
+		return []
+	var taught := {}
+	for sp in _specs():
+		for k in sp.skills:
+			taught[String(k.name).to_lower()] = true
+	var groups := {}
+	var order: Array = []
+	var add := func(g: String, lv: int, e: Dictionary):
+		if taught.has(String(e.name).to_lower()):
+			return
+		taught[String(e.name).to_lower()] = true
+		if not groups.has(g):
+			groups[g] = []
+			order.append(g)
+		(groups[g] as Array).append([lv, e])
+	for li in Server.spell_lines.size():
+		var line: Dictionary = Server.spell_lines[li]
+		for sp in (line.spells as Array):
+			if String(sp.get("kind", "spell")) == "style" or taught.has(String(sp.name).to_lower()):
+				continue
+			var ic: Array = Server.skill_icon("spell", int(sp.icon))
+			add.call(String(line.name), int(sp.level), {"kind": "spell", "id": "srv:spell:%d:%d" % [li, int(sp.level)],
+					"icon": int(ic[0]), "border": int(ic[1]), "name": String(sp.name)})
+	var first := PanelSheets._first_skill()
+	for i in Server.skills.size():
+		var sk: Dictionary = Server.skills[i]
+		if not int(sk.page) in [3, 4] or taught.has(String(sk.name).to_lower()):
+			continue
+		var spi := int(sk.get("special", 0xFE))
+		var head := "SONGS" if int(sk.page) == 4 or spi == 0xFF else "BASELINE SPELLS"
+		if spi >= 0 and spi < Server.skills.size() and int(Server.skills[spi].page) == 0:
+			head = String(Server.skills[spi].name)
+		var ic2: Array = Server.skill_icon("spell", int(sk.icon))
+		add.call(head, int(sk.level), {"kind": "spell", "id": "srv:skill:%d" % (i - first), "icon": int(ic2[0]),
+				"border": int(ic2[1]), "name": String(sk.name)})
+	var out: Array = []
+	for g in order:
+		var rows: Array = groups[g]
+		rows.sort_custom(func(a, b): return int(a[0]) < int(b[0]))
+		out.append([g, rows])
+	return out
+
+
 func _fill_book() -> void:
 	if _book_list == null or not is_instance_valid(_book_list):
 		return
@@ -1506,6 +1630,18 @@ func _fill_book() -> void:
 			var srow := BookRow.new()
 			srow.setup(s, 0, true, true, COL3.y - 20, String(s.smart).to_upper())
 			_book_list.add_child(srow)
+	# what you know that no specialization teaches (a Nightshade's Nightshade Magic ...), above any line picked (owner
+	# 2026-12-06: "Anything that's baseline like that and not contained in a specialization needs to be placed at the
+	# top of the spell window regardless of what spec line you've clicked on")
+	for b in _loose():
+		var bl := UiArt.label(String(b[0]).to_upper(), 8, UiArt.GOLD)
+		bl.custom_minimum_size = Vector2(COL3.y - 20, 14)
+		bl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		_book_list.add_child(bl)
+		for d in (b[1] as Array):
+			var brow := BookRow.new()
+			brow.setup(d[1], int(d[0]), true, true, COL3.y - 20)
+			_book_list.add_child(brow)
 	var group := ""
 	for k in shown:
 		var g := String(k.group).trim_suffix(" (BASE)")
@@ -1750,10 +1886,20 @@ class CompSlot extends InventorySheet.EquipSlot:
 		panel.give_companion(int(data.slot))
 
 	func _make_custom_tooltip(for_text: String) -> Object:
+		# the piece's whole hover box, as your own pieces have (owner 2026-12-07, Bugs & Fixes: "I can't see the
+		# tooltip for the item they're wearing, so I don't know what stats it has") - the server's delve of the
+		# companion's slot (DetailDisplayHandler, type 11), asked when the pointer came onto it
+		var it: Dictionary = Server.companion_item(slot)
+		if Server.active and not it.is_empty():
+			var d := Server.item_lines("c:%d" % slot)
+			if not d.is_empty():
+				var cap: Color = ItemTooltip.con_color(int(it.level), PlayerData.level) if it.has("level") else Color(0.30, 0.15, 0.08)
+				return ItemTooltip.card(String(d.caption), d.lines, cap)
 		return UiArt.label(for_text, 9, Color(0.30, 0.15, 0.08))   # (ink: the tooltip card is parchment)
 
-	func _notification(_what: int) -> void:
-		pass
+	func _notification(what: int) -> void:
+		if what == NOTIFICATION_MOUSE_ENTER and Server.active and not Server.companion_item(slot).is_empty():
+			Server.prefetch_detail("c:%d" % slot, 11, slot)
 
 	func pad_actions() -> Array:
 		var out := [["a", "WHAT FITS HERE", func(): panel.pick_comp_slot(slot)]]

@@ -1289,9 +1289,19 @@ func effects_list() -> Array:
 	var keys := effects.keys()
 	keys.sort()
 	var now := Time.get_ticks_msec()
+	# an ability's effect (stealth, sprint ...) carries the ability's own icons.csv number, as the ability on your bar
+	# does - read as a spell's it drew another picture (owner 2026-12-07, Bugs & Fixes: active stealth showed a green
+	# swoosh, not the stealth icon)
+	var ability_icons := {}
+	var ability_names := {}
+	for s in skills:
+		if int(s.get("page", -1)) == 1:
+			ability_icons[int(s.get("icon", -1))] = true
+			ability_names[String(s.get("name", "")).to_lower()] = true
 	for k in keys:
 		var e: Dictionary = effects[k]
-		var ic := skill_icon("spell", int(e.icon))
+		var ability := ability_icons.has(int(e.icon)) or ability_names.has(String(e.name).to_lower())
+		var ic := skill_icon("icon" if ability else "spell", int(e.icon))
 		out.append({"icon": int(ic[0]), "border": int(ic[1]), "name": String(e.name), "fx": int(e.icon),
 				"negative": int(e.get("negative", 0)),
 				"seconds": maxf(0.001, (int(e.until) - now) / 1000.0) if int(e.until) > 0 else 1e9})
@@ -1412,6 +1422,10 @@ func channel_line(text: String) -> void:
 				"prev": String(f[4]), "cur": String(f[5]), "next": String(f[6]), "dtype": int(f[7]) if f.size() > 7 else 0,
 				"ground": int(f[8]) if f.size() > 8 else 0}       # (a turret: its range - it goes where the reticle points)
 		channel_last = {}
+	elif f.size() >= 2 and f[0] == "back" and not channel.is_empty():
+		# a blow knocked the channel back (owner 2026-12-08: "a knockback on the spell channel"): what is still gathered
+		channel["start"] = Time.get_ticks_msec() - int(f[1])
+		channel["back_at"] = Time.get_ticks_msec()
 	elif f.size() >= 1 and f[0] == "end":
 		var how := String(f[2]) if f.size() >= 3 else "fizzle"
 		channel_last = {"name": String(f[1]) if f.size() >= 2 else "", "how": how, "at": Time.get_ticks_msec(),
@@ -1461,6 +1475,11 @@ func train_realm_ability(index: int, level: int) -> void:
 		client.call("TrainRealmAbility", index, level)
 
 
+## A skill or spell on its way: its reuse timer just started (DisableSkills) - the quickbar slot flashes (owner
+## 2026-12-06: "When you use a style, or successfully cast a spell on your bar, a nice animation").
+signal skill_fired(id: String)
+
+
 ## DisableSkills: a used ability / spell's reuse timer - abilities by their place among the non-spec skills, list spells
 ## by line and place in the line (its level from spell_lines); 0 seconds = ready again.
 func _on_disable(d: Dictionary) -> void:
@@ -1480,6 +1499,8 @@ func _on_disable(d: Dictionary) -> void:
 		if id == "":
 			continue
 		if secs > 0:
+			if not disabled.has(id) or int(disabled[id]) <= now:
+				skill_fired.emit(id)                       # (it went: its reuse timer started - the hotbar's flash)
 			disabled[id] = now + secs * 1000
 		else:
 			disabled.erase(id)
@@ -1584,7 +1605,10 @@ func _friendly_at_crosshair(line: int, level: int, ac) -> bool:
 			elif client:
 				client.call("Target", int(n.spawn.get("oid", 0)), 0x8000 | 0x6000)
 			return true
-	var cur = v.npcs.target if v.npcs else null
+	# in action combat every cast looks again (owner 2026-12-07, Bugs & Fixes: "Each cast should try to find the target
+	# the reticle is pointing at, kind of like how combat works with enemy targets" - nothing there: yourself); with the
+	# mouse, a friendly you clicked stays the target
+	var cur = v.npcs.target if v.npcs and not (ac != null and bool(ac.get("on"))) else null
 	if cur != null and is_instance_valid(cur) and cur.state.alive and cur.is_friendly():
 		return true                                      # (the friendly you clicked)
 	if v.has_method("target_self"):
@@ -2301,6 +2325,7 @@ func ach_line(f: PackedStringArray) -> void:
 
 ## A "#CSTYLE|..." line: your companion's gear and looks, a slot at a time, whole at "end" ("none": no companion).
 func cstyle_line(f: PackedStringArray) -> void:
+	_forget_details("c:")                                 # (its pieces' hover text asked again: what it wears may have changed)
 	match String(f[1]) if f.size() > 1 else "":
 		"none":
 			cstyle = {"none": true}

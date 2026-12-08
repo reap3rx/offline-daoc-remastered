@@ -171,8 +171,9 @@
     380.0,
     1168.0
    ],
-   "idle": "Forty years I've set traps off this dock. Never lost one to a sprite. This year I've lost nine.",
-   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
+   "idle": "Forty years on this river. The river doesn't care who you are. I like that about it.",
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "hidden_if": "ch_cq_mulgrut"
   },
   {
    "id": "ch_reeve_tobias",
@@ -414,7 +415,8 @@
    "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
    "size": 32,
    "shown_if": "bell_price:bargained",
-   "idle": "I'm still cross. Grandad's new pipe sounds like a goose. ...The sheep like it. Silly sheep."
+   "idle": "I'm still cross. Grandad's new pipe sounds like a goose. ...The sheep like it. Silly sheep.",
+   "hidden_if": "ch_cq_ladys_horses:favour"
   },
   {
    "id": "tamsin_after",
@@ -808,6 +810,344 @@
    "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
    "shown_if": "ch_grove_below:apart",
    "idle": "(A young singer with a spear, watching the north bank, where the Round Table's camp is.)\n\nAithne says the knights may come to the river. Not past it."
+  },
+  {
+   "id": "ch_hugrath_still",
+   "zone": 0,
+   "realm": 1,
+   "name": "a thing in a scavenger's coat",
+   "model": 111,
+   "level": 8,
+   "pos": [
+    1255.6,
+    1385.0
+   ],
+   "equipment": null,
+   "template": 12352,
+   "during": [
+    "ch_cq_frip/s1",
+    "ch_cq_frip/s2"
+   ],
+   "idle": "(It stands very still among the fallen stones, in a scavenger's coat, its face turned away.)"
+  },
+  {
+   "id": "ch_kept_mulgrut",
+   "zone": 0,
+   "realm": 1,
+   "name": "Mulgrut Maggot",
+   "model": 1,
+   "level": 1,
+   "pos": [
+    533.2,
+    1037.6
+   ],
+   "equipment": null,
+   "replaces": true,
+   "shown_if": "ch_cq_mulgrut&!ch_cq_mulgrut"
+  },
+  {
+   "id": "ch_kept_ygwrch",
+   "zone": 0,
+   "realm": 1,
+   "name": "Ygwrch Gyrg",
+   "model": 1,
+   "level": 1,
+   "pos": [
+    767.3,
+    634.7
+   ],
+   "equipment": null,
+   "replaces": true,
+   "shown_if": "ch_cq_sil&!ch_cq_sil"
+  },
+  {
+   "id": "ch_kept_hugrath",
+   "zone": 0,
+   "realm": 1,
+   "name": "Hugrath Wormly",
+   "model": 1,
+   "level": 1,
+   "pos": [
+    1255.6,
+    1385.0
+   ],
+   "equipment": null,
+   "replaces": true,
+   "shown_if": "ch_cq_frip&!ch_cq_frip"
+  },
+  {
+   "id": "ch_nob",
+   "zone": 0,
+   "realm": 1,
+   "name": "Nob the Stableboy",
+   "model": 257,
+   "level": 4,
+   "pos": [
+    603.2,
+    528.9
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "size": 42,
+   "replaces": true,
+   "idle": "(A stableboy of fourteen with straw in his hair, rubbing down a horse that's already dry.)\n\nThey're steaming. Every morning. Like they've been run all night."
+  },
+  {
+   "id": "ch_nob_mare",
+   "zone": 0,
+   "realm": 1,
+   "name": "Nob's grey mare",
+   "model": 447,
+   "level": 3,
+   "pos": [
+    607.2,
+    531.9
+   ],
+   "equipment": null,
+   "hidden_if": "ch_cq_ladys_horses",
+   "idle": "(A grey mare, lathered and trembling, favouring a foreleg. Her mane is knotted into tight little braids.)"
+  },
+  {
+   "id": "ch_nob_mare_gift",
+   "zone": 0,
+   "realm": 1,
+   "name": "Nob's grey mare",
+   "model": 447,
+   "level": 3,
+   "pos": [
+    627.3,
+    437.0
+   ],
+   "equipment": null,
+   "shown_if": "ch_cq_ladys_horses:gift",
+   "idle": "(A grey mare grazing at the edge of the faerie ring, meadowsweet woven into her mane. She doesn't look up.)"
+  },
+  {
+   "id": "ch_nob_mare_home",
+   "zone": 0,
+   "realm": 1,
+   "name": "Nob's grey mare",
+   "model": 447,
+   "level": 3,
+   "pos": [
+    607.2,
+    531.9
+   ],
+   "equipment": null,
+   "shown_if": "ch_cq_ladys_horses:drove,ch_cq_ladys_horses:favour",
+   "idle": "(A grey mare dozing on her feet, the braids combed out of her mane.)"
+  },
+  {
+   "id": "ch_leana",
+   "zone": 0,
+   "realm": 1,
+   "name": "Lady Leana",
+   "model": 603,
+   "level": 6,
+   "pos": [
+    637.3,
+    425.0
+   ],
+   "equipment": null,
+   "replaces": true,
+   "size": 40,
+   "during": [
+    "ch_cq_ladys_horses/s2"
+   ],
+   "hidden_if": "ch_cq_ladys_horses/s3",
+   "idle": "(A faerie no taller than your knee, in a gown of moth-wing, sitting cross-legged on a stone as if it were a throne.)"
+  },
+  {
+   "id": "tamsin_spent",
+   "zone": 0,
+   "realm": 1,
+   "name": "Tamsin",
+   "model": 258,
+   "level": 1,
+   "pos": [
+    276.0,
+    712.0,
+    57.0
+   ],
+   "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
+   "size": 32,
+   "shown_if": "bell_price:bargained&ch_cq_ladys_horses:favour",
+   "idle": "You used it on HORSES? The faerie favour? On Nob's HORSES?\n\n...Grandad says it's the best use of a faerie favour he ever heard of. Grandad is silly."
+  },
+  {
+   "id": "ch_dorian",
+   "zone": 0,
+   "realm": 1,
+   "name": "Sir Dorian",
+   "model": 28,
+   "level": 43,
+   "pos": [
+    477.4,
+    655.7
+   ],
+   "equipment": "AlbCamelotGuard",
+   "replaces": true,
+   "idle": "(A knight at the guard tower on the road east of Cotswold, polishing a helm that's already clean.)\n\nQuiet road. I like a quiet road."
+  },
+  {
+   "id": "ch_sil_dead",
+   "zone": 0,
+   "realm": 1,
+   "name": "Sil",
+   "model": 56,
+   "level": 3,
+   "pos": [
+    762.0,
+    640.0
+   ],
+   "equipment": null,
+   "pose": "dead",
+   "during": [
+    "ch_cq_sil/s2",
+    "ch_cq_sil/s3"
+   ],
+   "idle": "(An old grey hound lying on his side in the grass, a frayed red collar round his neck.)"
+  },
+  {
+   "id": "ch_sil_pup",
+   "zone": 0,
+   "realm": 1,
+   "name": "a stable pup",
+   "model": 56,
+   "level": 1,
+   "pos": [
+    600.2,
+    530.9
+   ],
+   "equipment": null,
+   "size": 22,
+   "shown_if": "ch_cq_sil",
+   "idle": "(A grey pup tumbling in the straw by the stable door, wearing a red collar three sizes too big.)"
+  },
+  {
+   "id": "ch_bran_graves",
+   "zone": 0,
+   "realm": 1,
+   "name": "Bran the Eel-Man",
+   "model": 8,
+   "level": 3,
+   "pos": [
+    436.0,
+    1127.0
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "pose": "sit",
+   "shown_if": "ch_cq_mulgrut",
+   "idle": "(An old man sitting on the graveyard wall with a pipe, by one grave in particular.)\n\nShe liked the evenings. I'd forgotten that."
+  },
+  {
+   "id": "ch_frip",
+   "zone": 0,
+   "realm": 1,
+   "name": "Frip",
+   "model": 34,
+   "level": 1,
+   "pos": [
+    914.0,
+    1270.0
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "size": 38,
+   "replaces": true,
+   "hidden_if": "ch_cq_frip",
+   "idle": "(A thin boy sitting on the bridge rail, watching the road east and swinging his feet.)\n\nHe said a week. It's been a week."
+  },
+  {
+   "id": "ch_frip_truth",
+   "zone": 0,
+   "realm": 1,
+   "name": "Frip",
+   "model": 34,
+   "level": 1,
+   "pos": [
+    902.0,
+    1298.0
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "size": 38,
+   "shown_if": "ch_cq_frip:truth",
+   "idle": "(The boy, sweeping round Brother Codeth's feet with a broom taller than he is.)\n\nBrother Codeth says I can stay till I'm grown. I don't mind sweeping. ...I go and look at the road sometimes. Not to wait. Just to look."
+  },
+  {
+   "id": "ch_frip_lie",
+   "zone": 0,
+   "realm": 1,
+   "name": "Frip",
+   "model": 34,
+   "level": 1,
+   "pos": [
+    914.0,
+    1270.0
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "size": 38,
+   "shown_if": "ch_cq_frip:lie",
+   "idle": "(The boy on the bridge rail, whittling, the wooden whistle round his neck.)\n\nThe mines are a long way east, aren't they? Further than the hills. He'll come back rich. I'm making him a spoon."
+  },
+  {
+   "id": "ch_gloyw",
+   "zone": 0,
+   "realm": 1,
+   "name": "Gronyr Gloyw",
+   "model": 9,
+   "level": 16,
+   "pos": [
+    632.7,
+    1069.3
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "replaces": true,
+   "hidden_if": "ch_cq_zombies",
+   "idle": "(A farmer in his Sunday coat at the side of the road, with a pitchfork and a face like a bad night.)\n\nI'm not going back. Not till it's done. I'm not."
+  },
+  {
+   "id": "ch_gloyw_after",
+   "zone": 0,
+   "realm": 1,
+   "name": "Gronyr Gloyw",
+   "model": 9,
+   "level": 16,
+   "pos": [
+    750.0,
+    732.0
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "shown_if": "ch_cq_zombies",
+   "idle": "(Gronyr Gloyw, mending the pigsty fence in his yard, whistling badly.)\n\nNew pigs Tuesday. Live ones. I checked."
+  },
+  {
+   "id": "ch_derwyn",
+   "zone": 0,
+   "realm": 1,
+   "name": "Hunter Derwyn",
+   "model": 33,
+   "level": 30,
+   "pos": [
+    991.2,
+    804.4
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "replaces": true,
+   "idle": "(A lean hunter by the guard tower, oiling a bowstring and watching the ridge to the north.)\n\nCrown silver for bandits. Easiest hunting there is. They come to you."
+  },
+  {
+   "id": "ch_cullen",
+   "zone": 0,
+   "realm": 1,
+   "name": "Cullen Smyth",
+   "model": 48,
+   "level": 1,
+   "pos": [
+    278.3,
+    661.5
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "replaces": true,
+   "idle": "(A soaking-wet boatman on a barrel outside the tavern, wringing out his hat for the third time.)\n\nWhat am I to do? What am I to DO?"
   }
  ],
  "quests": [
@@ -1744,7 +2084,8 @@
     }
    },
    "accept": "-",
-   "waiting": "North, past the big lake! The meadow with the toadstools!"
+   "waiting": "North, past the big lake! The meadow with the toadstools!",
+   "chain": "The Bell-Wether"
   },
   {
    "id": "ch_wolves_at_the_fold",
@@ -4673,6 +5014,1273 @@
    "accept": "-",
    "waiting": "South, down the west bank. Look for a boat on its side.",
    "group": true
+  },
+  {
+   "id": "ch_cq_ladys_horses",
+   "title": "The Lady of the Ring",
+   "level": 6,
+   "giver": "ch_nob",
+   "summary": "Every morning Nob the Stableboy finds his horses lathered and trembling, their manes knotted into faerie braids.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(A stableboy rubbing down a horse that's already dry.)\n\nLook at her. Look at her legs. She was fine at sunset.",
+     "replies": [
+      {
+       "text": "What's wrong with her?",
+       "go": "wrong"
+      },
+      {
+       "text": "I'll leave you to it.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "wrong",
+     "say": "Every morning they're steaming, like they've been run all night, and their manes are full of knots. Braids. Tiny ones. My grey mare's gone lame.\n\nGrandad Wat in Cotswold says it's faeries. Says they ride horses at night, round and round their ring, and tie up the manes for stirrups.",
+     "replies": [
+      {
+       "text": "You believe him?",
+       "go": "believe"
+      }
+     ]
+    },
+    {
+     "id": "believe",
+     "say": "I didn't. Then I found this in her mane.\n\n(He holds up a scrap of moth-wing, silver-white.)\n\nThere's a ring in the meadow north of here, up the road. Lights over it at night. Will you go? I'm not allowed out after dark.",
+     "replies": [
+      {
+       "text": "I'll go to the ring.",
+       "accept": true,
+       "say": "North, up the road, to the ring of pale grass in the meadow. Look at her mane first - you'll see I'm not making it up."
+      }
+     ],
+     "says": [
+      {
+       "if": "bell_price",
+       "say": "I didn't. Then I found this in her mane.\n\n(He holds up a scrap of moth-wing, silver-white.)\n\nYou've been to that ring, haven't you? For Tamsin's grandad. Will you go again? I'm not allowed out after dark."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "search",
+     "zone": 0,
+     "at": [
+      607.2,
+      531.9
+     ],
+     "goal": "Look at the grey mare's mane",
+     "scene": "Tiny braids, dozens of them, too neat for any hand you know - and tied into each one, a hair finer than spider-silk, silver-white, that smells of meadowsweet.\n\nThe mare shivers when you touch them.",
+     "clue": {
+      "name": "the grey mare's braided mane",
+      "model": 3474
+     },
+     "npc": "ch_nob_mare"
+    },
+    {
+     "id": "s2",
+     "type": "choice",
+     "npc": "ch_leana",
+     "goal": "Go north to the faerie ring and find whoever rides Nob's horses",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(She looks you up and down, the way you might look at a horse.)\n\nThe stableboy's errand-runner. Has he sent you to complain? He should be honoured.",
+       "replies": [
+        {
+         "text": "You're riding his horses half to death.",
+         "go": "death"
+        }
+       ],
+       "says": [
+        {
+         "if": "bell_price:bargained",
+         "say": "(She looks you up and down.)\n\nThe shepherd's errand-runner, and now the stableboy's. You bargained with us once. You know we keep our bargains. Do you?"
+        }
+       ]
+      },
+      {
+       "id": "death",
+       "say": "Half to death? They have never been so alive. A horse ridden under the moon in a faerie ring runs into a song, and the song never ends.\n\nWren calls me the Bell-Wether, and leads my dancers. My name is Leana. The horses near my ring are mine at night. They were mine before there were stables.",
+       "replies": [
+        {
+         "text": "What would you take to leave them alone?",
+         "go": "take"
+        },
+        {
+         "text": "Leave them be, or I'll make you.",
+         "go": "make"
+        },
+        {
+         "text": "I'm calling in your favour, from the shepherd's pipe. Leave the horses alone.",
+         "go": "favour",
+         "if": "bell_price:bargained"
+        }
+       ]
+      },
+      {
+       "id": "favour",
+       "say": "(She goes very still.)\n\nOur favour. Spent on a stableboy's HORSES.\n\n...A bargain is a bargain. The horses sleep. And we owe you nothing, ever again.",
+       "replies": [
+        {
+         "text": "Then we're even.",
+         "say": "(She turns her back on you, and the lights round the ring dim, offended.)",
+         "next": "s6"
+        }
+       ]
+      },
+      {
+       "id": "take",
+       "say": "One. The grey mare, who runs best. She comes to me every full moon of her own will, and she will never grow old, and never be ridden by the boy again. The others sleep.",
+       "replies": [
+        {
+         "text": "And if I won't give you her?",
+         "go": "make"
+        },
+        {
+         "text": "One mare, then. The grey.",
+         "say": "(She smiles, and somewhere behind you a horse whinnies.) Then we are agreed. Tell the boy he may keep the rest.",
+         "next": "s5"
+        }
+       ]
+      },
+      {
+       "id": "make",
+       "say": "Make me? In my own ring?\n\n(She laughs, and the faerie-lights round the ring kindle one by one.)",
+       "replies": [
+        {
+         "text": "What would you take instead?",
+         "go": "take"
+        },
+        {
+         "text": "Yes. Leave them be.",
+         "say": "'Then you'll dance instead.'",
+         "next": "s3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "encounter",
+     "zone": 0,
+     "at": [
+      637.3,
+      425.0
+     ],
+     "wake_m": 30,
+     "goal": "Drive Lady Leana out of the ring",
+     "stages": [
+      {
+       "id": "b1",
+       "type": "boss",
+       "name": "Lady Leana",
+       "center": [
+        637.3,
+        425.0
+       ],
+       "radius": 30,
+       "time_s": 900,
+       "objective": "Defeat Lady Leana",
+       "announce": "Lady Leana rises off her stone, and every faerie-light in the meadow turns towards you. 'Then you'll dance instead.'",
+       "boss": {
+        "template": 12366,
+        "name": "Lady Leana",
+        "level": 6,
+        "health_mult": 1.6
+       },
+       "success": "Lady Leana falls, and her lights go out one by one.",
+       "fail": "You fall back."
+      }
+     ],
+     "scene": "Lady Leana goes down in a shower of moth-dust, and her own lights go out one by one. The ring's little folk stop dancing and stare at you."
+    },
+    {
+     "id": "s4",
+     "type": "talk",
+     "npc": "ch_nob",
+     "goal": "Go back to Nob at the stables",
+     "talk": [
+      {
+       "id": "start",
+       "say": "Well? Was it them?",
+       "replies": [
+        {
+         "text": "It was. Their lady won't ride them again.",
+         "go": "again"
+        }
+       ]
+      },
+      {
+       "id": "again",
+       "say": "You fought a faerie? A real one? For my horses?\n\n(He looks north, where the meadow's dark.)\n\nGrandad Wat says you shouldn't. Says they bring luck as well as trouble. ...I don't care. Take this. It's from the stable chest. Nobody's opened it since my uncle died.",
+       "replies": [
+        {
+         "text": "Look after them.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "drove"
+    },
+    {
+     "id": "s5",
+     "type": "talk",
+     "npc": "ch_nob",
+     "goal": "Go back to Nob at the stables",
+     "talk": [
+      {
+       "id": "start",
+       "say": "Well? Was it them?",
+       "replies": [
+        {
+         "text": "It was. She'll leave the others be. She keeps the grey mare.",
+         "go": "mare"
+        }
+       ]
+      },
+      {
+       "id": "mare",
+       "say": "Keeps her?\n\n(He's quiet a long time.)\n\nShe was the first horse I ever rode. ...But the others will sleep. And she'll never be old, you said. Never lame.\n\nTake this. It's from the stable chest. Nobody's opened it since my uncle died.",
+       "replies": [
+        {
+         "text": "I'm sorry, Nob.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "gift"
+    },
+    {
+     "id": "s6",
+     "type": "talk",
+     "npc": "ch_nob",
+     "goal": "Go back to Nob at the stables",
+     "talk": [
+      {
+       "id": "start",
+       "say": "Well? Was it them?",
+       "replies": [
+        {
+         "text": "It was. They owed me a favour. I spent it on your horses.",
+         "go": "spent"
+        }
+       ]
+      },
+      {
+       "id": "spent",
+       "say": "On MY horses? A faerie favour?\n\n(He doesn't know what to say. He hugs the mare, which is easier.)\n\nTake this. It's from the stable chest. Nobody's opened it since my uncle died.",
+       "replies": [
+        {
+         "text": "Look after them.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "favour"
+    }
+   ],
+   "endings": {
+    "drove": {
+     "text": "From the stable chest.",
+     "recap": "Nob the Stableboy's horses were ridden every night by the faeries of the ring in the north meadow. Their lady, Leana, wouldn't stop, and you drove her out. The horses sleep; the meadow is dark.",
+     "rewards": {
+      "xp_pct": 70,
+      "copper_per_level": 59,
+      "marks": 7,
+      "items": [],
+      "choice": [
+       "cq_alb_silver_chain",
+       "cq_silver_chain"
+      ]
+     },
+     "tragic": false,
+     "companion": "Quiet meadow now. Quieter than it should be."
+    },
+    "gift": {
+     "text": "From the stable chest.",
+     "recap": "Nob the Stableboy's horses were ridden every night by the faeries of the ring in the north meadow. You agreed with their lady, Leana: she keeps Nob's grey mare, who goes to her every full moon and will never grow old, and the other horses sleep.",
+     "rewards": {
+      "xp_pct": 70,
+      "copper_per_level": 59,
+      "marks": 7,
+      "items": [],
+      "choice": [
+       "cq_alb_silver_chain",
+       "cq_silver_chain"
+      ]
+     },
+     "tragic": false,
+     "companion": "One horse for peace. I've heard of worse prices."
+    },
+    "favour": {
+     "text": "From the stable chest.",
+     "recap": "Nob the Stableboy's horses were ridden every night by Leana, the faerie Bell-Wether of the ring in the north meadow. You called in the favour the faeries owed you for the shepherd's pipe, and spent it on Nob's horses. They sleep now. The faeries owe you nothing.",
+     "rewards": {
+      "xp_pct": 70,
+      "copper_per_level": 59,
+      "marks": 7,
+      "items": [],
+      "choice": [
+       "cq_alb_silver_chain",
+       "cq_silver_chain"
+      ]
+     },
+     "tragic": false,
+     "companion": "A faerie favour, on horses. I like you better for it."
+    }
+   },
+   "accept": "-",
+   "waiting": "North, up the road. Look at the mare's mane first.",
+   "requires": "bell_price",
+   "chain": "The Stableboy"
+  },
+  {
+   "id": "ch_cq_sil",
+   "title": "Search for Sil",
+   "level": 7,
+   "giver": "ch_nob",
+   "summary": "Sil, the old stable hound, went off after something three days ago and hasn't come home.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "Have you seen a dog? Grey, old, a red collar? Sil. He's - he's the stable dog. He was here before me.",
+     "replies": [
+      {
+       "text": "When did you last see him?",
+       "go": "when"
+      }
+     ]
+    },
+    {
+     "id": "when",
+     "say": "Three days. He went off barking at something on the road - west, towards Cotswold. He always comes back for his supper. He hasn't.\n\nSir Dorian keeps the guard tower on the road east of Cotswold. He sees everything that goes along that road. Ask him?",
+     "replies": [
+      {
+       "text": "I'll ask Sir Dorian.",
+       "accept": true,
+       "say": "The guard tower on the road east of Cotswold. Grey dog. Red collar."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "ch_dorian",
+     "goal": "Ask Sir Dorian at the guard tower on the road east of Cotswold about Sil",
+     "talk": [
+      {
+       "id": "start",
+       "say": "A grey hound with a red collar? Aye. Three days back.\n\n(He sets the helm down.)\n\nHe came tearing down the road after a spriggarn - one of those twiggy hill-things - that had something of the stable's in its mouth. A bridle, I think.",
+       "replies": [
+        {
+         "text": "Which way did they go?",
+         "go": "way"
+        }
+       ]
+      },
+      {
+       "id": "way",
+       "say": "He came down the road from the stables, then cut back east, off the road and up onto the hill with the great stone head on it - the one the children call the Giant. Spriggarns nest round there. Their chief's a big one, Ygwrch Gyrg, and he doesn't share.\n\nI'd have gone after him myself. I'm not allowed off the road.",
+       "replies": [
+        {
+         "text": "I'll look on the hill.",
+         "done": true,
+         "say": "Up by the stone head. Mind Ygwrch."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "search",
+     "zone": 0,
+     "at": [
+      764.0,
+      641.0
+     ],
+     "goal": "Search the hill below the great stone head, east of the stables",
+     "scene": "The old hound lies on his side in the grass below the stone head. He didn't go quietly: there's twig and bark in his teeth, and the grass all round is torn up.\n\nA spriggarn's bite has taken the red collar half through. A chewed bridle lies a little way off, and big, knobbled tracks of crushed grass lead up towards the stone head.",
+     "clue": {
+      "name": "Sil",
+      "model": 3474
+     },
+     "npc": "ch_sil_dead",
+     "give": {
+      "name": "Sil's red collar"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "zone": 0,
+     "at": [
+      767.3,
+      634.7
+     ],
+     "radius": 25,
+     "goal": "Find Ygwrch Gyrg, the spriggarn chief, under the stone head",
+     "count": 1,
+     "mob": {
+      "template": 60168110,
+      "name": "Ygwrch Gyrg",
+      "level": 7,
+      "tier": "blue",
+      "model": 128,
+      "size": 80
+     },
+     "scene": "Ygwrch Gyrg falls in a clatter of sticks, still clutching the stable's bridle. You take it back.",
+     "ambush": true,
+     "give": {
+      "name": "the stable's bridle"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "talk",
+     "npc": "ch_nob",
+     "goal": "Go back to Nob at the stables",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He sees the collar in your hand, and stops.)",
+       "replies": [
+        {
+         "text": "He chased a spriggarn up onto the hill, for the stable's bridle.",
+         "go": "chased"
+        }
+       ]
+      },
+      {
+       "id": "chased",
+       "say": "For the bridle. Of course he did. Daft old thing.\n\n(He turns the collar over and over.)\n\nHaruld says there's a litter up at the farm. Grey ones. ...He'd want someone to wear it.\n\nYou got it back, too. The bridle. He'd have liked that.\n\nTake this. It came off the spriggarn, Sir Dorian says, by rights it's yours.",
+       "replies": [
+        {
+         "text": "He was a good dog.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "default",
+     "take": "Sil's red collar"
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "By rights it's yours.",
+     "recap": "Sil, the old stable hound, chased a spriggarn up the hill below the great stone head for the stable's bridle, and the spriggarn chief Ygwrch Gyrg killed him there. You brought back the bridle and Sil's collar. Nob's new pup wears it now, three sizes too big.",
+     "rewards": {
+      "xp_pct": 70,
+      "copper_per_level": 59,
+      "marks": 7,
+      "items": [
+       "cq_alb_gyrg_s_cloak"
+      ],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "The guard tower on the road east of Cotswold. Ask Sir Dorian.",
+   "requires": "ch_cq_ladys_horses"
+  },
+  {
+   "id": "ch_cq_mulgrut",
+   "title": "The Graveyard by the River",
+   "level": 6,
+   "giver": "ch_miller_bran",
+   "summary": "Something has been digging up the graveyard behind Bran the Eel-Man's hut - from below.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(Bran is on his dock, but he's looking up the bank at the graveyard, and he's holding a lit lantern in daylight.)\n\nThree graves. Opened. And not by any spade.",
+     "replies": [
+      {
+       "text": "Robbers?",
+       "go": "rob"
+      },
+      {
+       "text": "Not now, Bran.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "rob",
+     "say": "Robbers dig down. These were dug up.\n\nMy wife's is untouched. I checked first. ...I checked first.",
+     "replies": [
+      {
+       "text": "Who'd do that?",
+       "go": "who"
+      }
+     ]
+    },
+    {
+     "id": "who",
+     "say": "When I was a lad there was a priest here - Brother Mulgrut. Buried half the parish in the plague year and never got over it. Took to sitting in the graveyard at night, talking to them. Died in his chapel one winter, and they buried him here with the rest.\n\nThe old folk said he wasn't the sort to stay buried. I laughed at them. The children called him Mulgrut Maggot, after. For the graveyard.",
+     "replies": [
+      {
+       "text": "I'll look at the graves.",
+       "accept": true,
+       "say": "Just behind the hut, by the river. Bring a light, even in the day."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "search",
+     "zone": 0,
+     "at": [
+      440.0,
+      1124.0
+     ],
+     "goal": "Look at the opened graves behind Bran's hut",
+     "scene": "Three graves, the earth heaped outward. Split coffin-lids. And at the head of one, pushed into the turf, a priest's holy symbol, black with grave-mould, its chain broken.\n\nThe headstone of that grave says MULGRUT. The turf between the graves is trampled north-east, towards the tall stone on the rise.",
+     "clue": {
+      "name": "the opened graves",
+      "model": 3470
+     },
+     "give": {
+      "name": "Brother Mulgrut's holy symbol"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "kill",
+     "zone": 0,
+     "at": [
+      506.0,
+      1064.0
+     ],
+     "radius": 25,
+     "goal": "Follow the trampled grass north-east, towards the tall stone",
+     "count": 3,
+     "from": [
+      520.0,
+      1052.0
+     ],
+     "mob": {
+      "template": 12463,
+      "name": "decayed zombie",
+      "level": 4,
+      "tier": "green"
+     },
+     "scene": "The dead come down off the rise at you, and fall apart in the grass.\n\nUp at the tall stone, someone is talking - you can hear it from here. Preaching, to nobody.",
+     "ambush": true
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "zone": 0,
+     "at": [
+      533.2,
+      1037.6
+     ],
+     "radius": 25,
+     "goal": "Put Brother Mulgrut back in the ground",
+     "count": 1,
+     "mob": {
+      "template": 12373,
+      "name": "Mulgrut Maggot",
+      "level": 5,
+      "tier": "blue",
+      "model": 921
+     },
+     "scene": "What's left of Brother Mulgrut falls by the tall stone. Round his waist, a belt of grey cord knotted with finger-bones, still faintly warm.",
+     "ambush": true,
+     "last_words": "They were lonely... I only gave them... company...",
+     "give": {
+      "name": "Mulgrut's knotted belt"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "talk",
+     "npc": "ch_miller_bran",
+     "goal": "Go back to Bran at the graveyard",
+     "talk": [
+      {
+       "id": "start",
+       "say": "Well? Was it him?",
+       "replies": [
+        {
+         "text": "It was. He said they were lonely. He gave them company.",
+         "go": "lonely"
+        }
+       ]
+      },
+      {
+       "id": "lonely",
+       "say": "(Bran turns the holy symbol over in his fingers.)\n\nLonely. Well. Aren't we all.\n\nI'll fill the graves in myself. Put him back with them - he'd want that, I think. And I'll sit with her of an evening, the way I used to. Somebody should.\n\nKeep the belt. I don't want it near the river.",
+       "replies": [
+        {
+         "text": "Goodnight, Bran.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "default"
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "Keep the belt. I don't want it near the river.",
+     "recap": "The graves behind Bran the Eel-Man's hut were opened from below. Brother Mulgrut, the parish priest who buried the plague dead and talked to them after, had risen and called three of them out for company. You put him back in the ground by the tall stone.",
+     "rewards": {
+      "xp_pct": 70,
+      "copper_per_level": 59,
+      "marks": 7,
+      "items": [
+       "cq_alb_belt_of_animation"
+      ],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "Just behind the hut. Bring a light.",
+   "requires": "ch_still_wheel"
+  },
+  {
+   "id": "ch_cq_frip",
+   "title": "The Ruin Upriver",
+   "level": 10,
+   "giver": "ch_frip",
+   "summary": "Frip's father went scavenging in the broken tower upriver, south-east of the Demon Tower, and hasn't come back.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(A boy on the bridge rail, swinging his feet.)\n\nAre you going east? Past the Demon Tower?",
+     "replies": [
+      {
+       "text": "Why?",
+       "go": "why"
+      },
+      {
+       "text": "Not today.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "why",
+     "say": "My da went into the ruins upriver. The small broken tower, south-east of the big one with the red light. He scavenges - old iron, old coins. There's always something in the old towers, he says.\n\nHe said a week. It's been a week.",
+     "replies": [
+      {
+       "text": "The Demon Tower?",
+       "go": "demon"
+      }
+     ]
+    },
+    {
+     "id": "demon",
+     "say": "That's what the guards call it. Things still get out of it. Things with horns. Da says they don't bother you if you're quick.\n\n(He fiddles with a wooden whistle on a string round his neck.)\n\nHe's got one of these. Same as mine. If you see him, blow it, and he'll know I sent you.",
+     "replies": [
+      {
+       "text": "I'll look for him.",
+       "accept": true,
+       "say": "Upriver. The small broken tower, south-east of the big one. Take a friend - Da says the horned things don't like being looked at."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "reach",
+     "zone": 0,
+     "at": [
+      1236.0,
+      1376.0
+     ],
+     "radius": 20,
+     "goal": "Go upriver to the small broken tower south-east of the Demon Tower",
+     "scene": "The small tower's top lies in the grass in pieces, stones scattered round it. A scavenger's pack sits by the door, split open, iron nails spilling out.\n\nInside the ring of fallen stones, something in a scavenger's coat is standing very still, among things with horns. The Watch says nothing that dies this close to the Demon Tower stays down - the door's foulness gets into it."
+    },
+    {
+     "id": "s2",
+     "type": "scene",
+     "goal": "Blow Frip's whistle",
+     "scene": "Two notes, thin and high, the way Frip blew them.\n\nThe thing in the scavenger's coat turns its head. For a moment its face is almost a face.\n\n'...Frip?' it says, in a voice like wet leaves.\n\nThen the things round it move, and so does he.",
+     "button": "(Blow the whistle.)"
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "zone": 0,
+     "at": [
+      1255.6,
+      1385.0
+     ],
+     "radius": 25,
+     "goal": "Put Frip's father to rest",
+     "count": 1,
+     "mob": {
+      "template": 12352,
+      "name": "Hugrath Wormly",
+      "level": 8,
+      "tier": "yellow",
+      "model": 111
+     },
+     "scene": "Hugrath Wormly falls, and doesn't get up again. Round his neck, on a string, a wooden whistle exactly like his son's.",
+     "ambush": true,
+     "give": {
+      "name": "Hugrath's wooden whistle"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "choice",
+     "npc": "ch_frip",
+     "goal": "Go back to Frip on the bridge",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He sees you coming and jumps off the rail.)\n\nDid you find him? Is he coming?",
+       "replies": [
+        {
+         "text": "I found him.",
+         "go": "found"
+        }
+       ]
+      },
+      {
+       "id": "found",
+       "say": "(He's looking at the whistle in your hand.)\n\n...That's his.",
+       "replies": [
+        {
+         "text": "What will you do, if he doesn't come back?",
+         "go": "do"
+        }
+       ]
+      },
+      {
+       "id": "do",
+       "say": "Brother Codeth said I could sweep the chapel step for my supper, if Da was ever late. I said he wouldn't be.\n\nWhy have you got his whistle?",
+       "replies": [
+        {
+         "text": "He's dead, Frip. The ruins took him. I'm sorry.",
+         "say": "(He doesn't cry. He takes the whistle and holds it very tight.)\n\n...I'll go and find Brother Codeth, then.",
+         "ending": "truth"
+        },
+        {
+         "text": "He gave it to me. He's gone east, to the mines. He'll be a long time.",
+         "say": "(His face lights up.)\n\nThe mines! He'll come back rich. I'll wait. I'm good at waiting.",
+         "ending": "lie"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "endings": {
+    "truth": {
+     "text": "(He holds out a scavenger's knife, worn thin.) Da's. You keep it. I've got the whistle.",
+     "recap": "Frip's father Hugrath went scavenging in the broken tower upriver and didn't come back; you found him dead and walking among the dead there, and put him to rest. You told Frip the truth. He sweeps the chapel step for Brother Codeth now.",
+     "rewards": {
+      "xp_pct": 75,
+      "copper_per_level": 62,
+      "marks": 8,
+      "items": [
+       "cq_alb_quicksilver_bracer"
+      ],
+      "choice": []
+     },
+     "tragic": true,
+     "companion": "Hard thing, the truth. He'll thank you when he's older. Maybe."
+    },
+    "lie": {
+     "text": "(He presses the whistle back into your hands.) Give it back to him, when you see him. In the mines.",
+     "recap": "Frip's father Hugrath went scavenging in the broken tower upriver and didn't come back; you found him dead and walking among the dead there, and put him to rest. You told Frip he'd gone east to the mines. Frip still waits on the bridge, whittling him a spoon.",
+     "rewards": {
+      "xp_pct": 75,
+      "copper_per_level": 62,
+      "marks": 8,
+      "items": [
+       "cq_alb_quicksilver_bracer"
+      ],
+      "choice": []
+     },
+     "tragic": true,
+     "companion": "Kind. I think. Ask me again in ten years."
+    }
+   },
+   "accept": "-",
+   "waiting": "Upriver. The small broken tower, south-east of the big one."
+  },
+  {
+   "id": "ch_cq_zombies",
+   "title": "Zombie Problem",
+   "level": 5,
+   "giver": "ch_gloyw",
+   "summary": "Gronyr Gloyw bought a farm cheap last spring. Now its last owner walks his yard at night, with his dead sows.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(A farmer in his Sunday coat at the roadside, holding a pitchfork like a man who means it.)\n\nDon't laugh. My cousin up at the stables has ants. I've got the dead.",
+     "replies": [
+      {
+       "text": "The dead?",
+       "go": "dead"
+      },
+      {
+       "text": "I'll leave you to it.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "dead",
+     "say": "I bought a farm north-east up the road last spring, past the spriggarn hills - a fenced yard and a sty, short of the stables there. Good sty, good fences. Cheap. Too cheap. Old Harl Pennock had it before me, and he died in his own sty in the winter, and nobody found him for a week, and the sows...\n\n(He stops.)\n\nThey buried what was left of him by the sty. Then the sows died too.",
+     "replies": [
+      {
+       "text": "And now?",
+       "go": "now"
+      }
+     ]
+    },
+    {
+     "id": "now",
+     "say": "Now they're back. All of them. Harl and his sows, walking the yard, rooting in the sty. I've slept by this road three nights.\n\nI'm a farmer. I can't fight the dead. Can you?",
+     "replies": [
+      {
+       "text": "I'll clear your farm.",
+       "accept": true,
+       "say": "North-east up the road, past the spriggarn hills. The fenced yard. Mind the sty."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "reach",
+     "zone": 0,
+     "at": [
+      734.0,
+      730.0
+     ],
+     "radius": 20,
+     "goal": "Go to Gronyr Gloyw's farm, north-east up the road past the spriggarn hills",
+     "scene": "Good fences - and the earth by the sty heaped open where a grave was. Something has been rooting in the yard all night. The smell is very bad.\n\nBehind the fences, something grunts."
+    },
+    {
+     "id": "s2",
+     "type": "kill",
+     "zone": 0,
+     "at": [
+      748.0,
+      740.0
+     ],
+     "radius": 25,
+     "goal": "Put down the dead sows in the yard",
+     "count": 4,
+     "from": [
+      760.0,
+      762.0
+     ],
+     "mob": {
+      "template": 12463,
+      "name": "zombie sow",
+      "level": 4,
+      "tier": "green",
+      "model": 103
+     },
+     "scene": "The last sow goes down in the mud of the yard. From the far end of the yard, a man's voice calls them, thick and slow, the way a farmer calls pigs at feeding time.",
+     "ambush": true
+    },
+    {
+     "id": "s3",
+     "type": "kill",
+     "zone": 0,
+     "at": [
+      752.0,
+      734.0
+     ],
+     "radius": 25,
+     "goal": "Deal with Old Harl Pennock, in his yard",
+     "count": 1,
+     "mob": {
+      "template": 12411,
+      "name": "Old Harl Pennock",
+      "level": 6,
+      "tier": "blue"
+     },
+     "scene": "Old Harl Pennock falls in the mud of his own yard and lies still at last.",
+     "ambush": true,
+     "last_words": "My... pigs... Who's feeding... my pigs..."
+    },
+    {
+     "id": "s4",
+     "type": "talk",
+     "npc": "ch_gloyw",
+     "goal": "Go back to Gronyr Gloyw by the road",
+     "talk": [
+      {
+       "id": "start",
+       "say": "Well? Is it - are they -",
+       "replies": [
+        {
+         "text": "They're down. Harl too. He was calling his pigs.",
+         "go": "pigs"
+        }
+       ]
+      },
+      {
+       "id": "pigs",
+       "say": "Calling his pigs. Poor old sod.\n\nI'll get the priest out from Prydwen. Bury him proper this time, in the churchyard, with a stone. And the sows - well. The sows can go in the field.\n\nHere. It was in the sty when I bought it. I never liked it.",
+       "replies": [
+        {
+         "text": "Good luck with the pigs.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "default"
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "It was in the sty when I bought it. I never liked it.",
+     "recap": "Gronyr Gloyw bought a farm north-east up the road cheap, because its last owner, Old Harl Pennock, died in his own sty. Harl and his sows rose. You put them down; Gloyw is burying Harl properly, in the churchyard.",
+     "rewards": {
+      "xp_pct": 70,
+      "copper_per_level": 59,
+      "marks": 7,
+      "items": [
+       "cq_alb_cloudy_green_stone"
+      ],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "North-east up the road, past the spriggarn hills. The fenced yard."
+  },
+  {
+   "id": "ch_cq_bounty",
+   "title": "The Bounty Writ",
+   "level": 6,
+   "giver": "ch_derwyn",
+   "summary": "The Crown pays a bounty on the bandits who camp on the ridge north of the east tower - if Hunter Derwyn can prove it.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(A lean hunter oiling a bowstring.)\n\nYou've the look of someone who'd like some Crown silver.",
+     "replies": [
+      {
+       "text": "Whose silver?",
+       "go": "whose"
+      },
+      {
+       "text": "Not today.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "whose",
+     "say": "The King's. Or the King's sheriff's, which is near enough. There's a bounty on every bandit off that ridge to the north - they've a camp up there, robbing the carts to the tower.\n\nTrouble is, the sheriff's man won't take my word. Wants proof.",
+     "replies": [
+      {
+       "text": "What kind of proof?",
+       "go": "proof"
+      }
+     ]
+    },
+    {
+     "id": "proof",
+     "say": "Ears.\n\n(He doesn't smile.)\n\nIt's a grim old custom, but it's honest. Three ears, I write you a writ, and Sir Dorian at the guard tower east of Cotswold pays it. He's the sheriff's man on this road.",
+     "replies": [
+      {
+       "text": "Three ears. I'll be back.",
+       "accept": true,
+       "say": "The ridge, north. You'll see their fire. Watch the ones with staffs."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "kill",
+     "zone": 0,
+     "at": [
+      993.0,
+      545.0
+     ],
+     "radius": 25,
+     "goal": "Take three bandits on the ridge north of the east tower",
+     "count": 3,
+     "target": "bandit",
+     "scene": "Three bandits down by their own fire. In one's purse: a bent Crown penny, and a list of the carts due at the tower this week."
+    },
+    {
+     "id": "s2",
+     "type": "talk",
+     "npc": "ch_derwyn",
+     "goal": "Bring proof to Hunter Derwyn at the east tower",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He counts, without fuss, and writes on a scrap of parchment.)\n\nThree. There. The writ.",
+       "replies": [
+        {
+         "text": "They had a list of the carts due at your tower.",
+         "go": "list"
+        }
+       ]
+      },
+      {
+       "id": "list",
+       "say": "Did they now. Then they've someone inside the tower, or on the road. I'll tell the Veteran.\n\nTake the writ to Sir Dorian at the guard tower east of Cotswold. He'll grumble. He'll pay.",
+       "replies": [
+        {
+         "text": "I'll take it to him.",
+         "done": true,
+         "say": "West, towards Cotswold. The guard tower on the road."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "npc": "ch_dorian",
+     "goal": "Take the writ to Sir Dorian at the guard tower east of Cotswold",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He reads the writ, sighs, and opens a strongbox.)\n\nDerwyn and his ears. Every week. ...Three bandits off the ridge?",
+       "replies": [
+        {
+         "text": "Three. And they had a list of the carts.",
+         "go": "list"
+        }
+       ]
+      },
+      {
+       "id": "list",
+       "say": "A list. Hm. Then they're being told.\n\nHere's your silver - the Crown's, not mine. And if you're ever bored, there are more of them.",
+       "replies": [
+        {
+         "text": "I'll remember.",
+         "done": true,
+         "say": null
+        }
+       ],
+       "says": [
+        {
+         "if": "ch_red_seal",
+         "say": "A list. Same lot Elidyr's been chasing, with the red seals? Then it's not just carts they're paid to watch - it's who comes and goes on the King's road.\n\nHere's your silver - the Crown's, not mine."
+        }
+       ]
+      }
+     ],
+     "ending": "default"
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "The Crown's silver, not mine.",
+     "recap": "The Crown pays a bounty on the bandits on the ridge north of the east tower. You took three, and found a list of the carts due at the tower in a bandit's purse. Hunter Derwyn wrote the writ, and Sir Dorian paid it.",
+     "rewards": {
+      "xp_pct": 60,
+      "copper_per_level": 70,
+      "marks": 6,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "The ridge, north. You'll see their fire."
+  },
+  {
+   "id": "ch_cq_cargo",
+   "title": "Sunken Cargo",
+   "level": 8,
+   "giver": "ch_cullen",
+   "summary": "Cullen Smyth's river-boat went down south of Cotswold with a cargo of apple brandy for Prydwen - and something came up under it.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(A boatman on a barrel, wringing out his hat.)\n\nWhat am I to do? Twelve casks. Twelve! The steward at Prydwen paid in advance.",
+     "replies": [
+      {
+       "text": "What happened?",
+       "go": "what"
+      },
+      {
+       "text": "I hope it works out.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "what",
+     "say": "I was taking her down the river, south of here, nice and slow. And something came up under the boat. Big. Like a hill rising. Tipped her clean over. I swam. The casks didn't.\n\nThe sprites are all over the wreck now - they love anything that floats. And the big thing's still down there. I saw its back.",
+     "replies": [
+      {
+       "text": "A big thing?",
+       "go": "big"
+      }
+     ]
+    },
+    {
+     "id": "big",
+     "say": "River-folk call it Sephucoth. My grandda saw it once. Lives on the bottom and comes up when it's hungry, or bothered. The sprites wake it, he said - they're its little fish.\n\nOne cask. Just one. I can show the steward one, and he'll believe the rest.\n\nNot the old wreck, mind - that's Cronker's, further down. Mine's the new one, just south of the bend.",
+     "replies": [
+      {
+       "text": "I'll get you a cask.",
+       "accept": true,
+       "say": "South, along the river. You'll see her ribs in the water. Mind the big thing."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "reach",
+     "zone": 0,
+     "at": [
+      312.0,
+      1000.0
+     ],
+     "radius": 20,
+     "goal": "Go south along the river to Cullen's sunken boat",
+     "scene": "The river-boat lies on her side in the shallows, her ribs showing. Casks bob against the reeds, and river spritelings are everywhere, riding them like ponies and giggling."
+    },
+    {
+     "id": "s2",
+     "type": "kill",
+     "zone": 0,
+     "at": [
+      324.0,
+      1004.0
+     ],
+     "radius": 25,
+     "goal": "Clear the spritelings off the wreck",
+     "count": 3,
+     "target": "river spriteling",
+     "scene": "The spritelings scatter. For a moment the river is still.\n\nThen the water by the wreck rises in a slow, heavy hump, and something with a mouth like a cellar door comes up out of it."
+    },
+    {
+     "id": "s3",
+     "type": "encounter",
+     "zone": 0,
+     "at": [
+      328.0,
+      1002.0
+     ],
+     "wake_m": 30,
+     "goal": "Deal with Sephucoth",
+     "stages": [
+      {
+       "id": "b1",
+       "type": "boss",
+       "name": "Sephucoth",
+       "center": [
+        328.0,
+        1002.0
+       ],
+       "radius": 30,
+       "time_s": 900,
+       "objective": "Defeat Sephucoth",
+       "announce": "The river heaves. Sephucoth comes up out of the water, streaming weed, and goes for you.",
+       "boss": {
+        "template": 12581,
+        "name": "Sephucoth",
+        "level": 9,
+        "health_mult": 1.6
+       },
+       "success": "Sephucoth sinks back under the river.",
+       "fail": "You fall back."
+      }
+     ],
+     "scene": "Sephucoth sinks back under the river, slowly, and doesn't come up. One cask has rolled up onto the bank, unbroken, smelling of apples.",
+     "give": {
+      "name": "a cask of apple brandy"
+     }
+    },
+    {
+     "id": "s4",
+     "type": "talk",
+     "npc": "ch_cullen",
+     "goal": "Bring the cask to Cullen Smyth in Cotswold",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He takes the cask in both arms like a baby.)\n\nOne! Oh, you lovely - one!",
+       "replies": [
+        {
+         "text": "Sephucoth's gone back to the bottom.",
+         "go": "gone"
+        }
+       ]
+      },
+      {
+       "id": "gone",
+       "say": "Gone back down? Not dead? ...Well, he lives there. It's his river. I'll go round by the road next time, like my grandda said.\n\nHere - it's not much, but it's gold.",
+       "replies": [
+        {
+         "text": "Go by the road.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "default",
+     "take": "a cask of apple brandy"
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "It's not much, but it's gold.",
+     "recap": "Cullen Smyth's river-boat went down south of Cotswold when Sephucoth, the great thing that lives on the river bottom, came up under it. You cleared the sprites off the wreck, sent Sephucoth back down, and brought Cullen a cask of apple brandy to show the steward.",
+     "rewards": {
+      "xp_pct": 70,
+      "copper_per_level": 59,
+      "marks": 7,
+      "items": [
+       "cq_alb_gold_nugget"
+      ],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "South, along the river. Mind the big thing."
   }
  ]
 }

@@ -11,6 +11,8 @@ const LOWEST := 0.15
 
 ## [id, the name on its slider] - in the order the sliders show.
 const WINDOWS := [
+	["orb", "HEALTH ORB"], ["nameplate_own", "NAME PLATE AND EXPERIENCE"], ["target_win", "TARGET WINDOW"], ["hotbars", "HOTBARS"], ["compass", "COMPASS"],
+	["channel", "SPELL CHARGE"], ["loot", "LOOT FEED"], ["wheel", "ORDERS AND MENU WHEEL"],
 	["chat", "CHAT"], ["quests", "QUEST TRACKER"], ["events", "EVENT TRACKER"], ["party", "GROUP"],
 	["calendar", "WEATHER AND CALENDAR"], ["menu", "MENU BUTTONS"], ["social_menu", "ITEM AND INTERACT MENUS"],
 	["hero", "HERO"], ["bags", "INVENTORY"], ["journal", "JOURNAL"], ["info", "INFO"], ["trainer", "TRAINER"],
@@ -19,8 +21,8 @@ const WINDOWS := [
 	["benefits", "BENEFITS"], ["siege", "SIEGE"], ["emblem", "EMBLEM"], ["guild", "GUILD"], ["ac_styles", "STYLES"],
 	["guide", "GUIDE"], ["companion_sheet", "COMPANION"], ["map", "MAP"], ["combat_bits", "CAST AND COMBAT BARS"],
 	["tooltips", "TOOLTIPS AND SMALL MENUS"], ["hardcore", "HARDCORE"], ["release", "DEATH (RELEASE)"],
-	["reputation", "REPUTATION"], ["warmap", "WAR MAP"], ["minigroup", "GROUP (CLASSIC)"], ["target", "TARGET (CLASSIC)"],
-	["tiertune", "TIER TUNING"], ["zonemark", "ZONE MARKS"], ["conc", "CONCENTRATION"], ["minipet", "PET"]]
+	["reputation", "REPUTATION"], ["warmap", "WAR MAP"],
+	["tiertune", "TIER TUNING"], ["zonemark", "ZONE MARKS"], ["conc", "CONCENTRATION"]]
 
 static var _cache := {}
 static var _loaded := false

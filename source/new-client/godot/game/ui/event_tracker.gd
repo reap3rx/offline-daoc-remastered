@@ -273,7 +273,7 @@ func _heading(font: Font, t: String, y: float, drawing: bool) -> float:
 
 
 func _rule(y: float, strength := 0.35) -> void:
-	draw_line(Vector2(PAD, y), Vector2(W - PAD, y), Color(INK, strength), 1.0)
+	draw_line(Vector2(PAD, y), Vector2(W - PAD, y), PSkin.adapt(self, Color(INK, strength)), 1.0)
 
 
 ## The zone: its name and danger rating, what its monsters pay you now (experience and coin) and when that next
@@ -283,7 +283,7 @@ func _lay_zone(font: Font, thin: Font, drawing: bool, y: float) -> float:
 	if drawing:
 		_ink(font, Vector2(PAD, y + 12), _fit(font, String(z.name).to_upper(), 12, W - 2 * PAD - 70), 12, RUBRIC)
 		var rating := String(z.rating).to_upper()
-		var rc: Color = PSkin.ink_of(RATING_COLOR.get(String(z.rating), CREAM))
+		var rc: Color = PSkin.pen(self, RATING_COLOR.get(String(z.rating), CREAM))
 		_ink(font, Vector2(W - PAD - font.get_string_size(rating, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x, y + 12), rating, 9, rc)
 	y += 19.0
 	if drawing:
@@ -304,7 +304,7 @@ func _lay_zone(font: Font, thin: Font, drawing: bool, y: float) -> float:
 		var rank := String(f.get("rank", "Unknown"))
 		var bw := 64.0
 		if drawing:
-			var rc2: Color = PSkin.ink_of(RANK_COLOR.get(rank, CREAM))
+			var rc2: Color = PSkin.pen(self, RANK_COLOR.get(rank, CREAM))
 			_ink(thin, Vector2(PAD, y + 10), _fit(thin, "%s  -  %s" % [String(f.get("name", "")), rank], 10, W - 2 * PAD - bw - 8), 10, rc2)
 			var lo := float(f.get("lo", 0))
 			var hi := float(f.get("hi", 0))
@@ -382,11 +382,11 @@ func _lay_event(font: Font, thin: Font, e: Dictionary, y: float, drawing: bool) 
 func _bar(r: Rect2, frac: float, col: Color) -> void:
 	draw_rect(r, Color(0.62, 0.48, 0.30, 0.35))
 	draw_rect(Rect2(r.position, Vector2(r.size.x * frac, r.size.y)), col)
-	draw_rect(r, Color(INK, 0.55), false, 1.0)
+	draw_rect(r, PSkin.adapt(self, Color(INK, 0.55)), false, 1.0)
 
 
 func _ink(f: Font, at: Vector2, s: String, fs: int, col: Color) -> void:
-	draw_string(f, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+	draw_string(f, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, PSkin.adapt(self, col))   # (light on stone or glass)
 
 
 static func _fit(f: Font, s: String, fs: int, w: float) -> String:

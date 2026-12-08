@@ -13,6 +13,7 @@ const TO_NIF := Transform3D(Basis(Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(0,
 
 static var _data := {}
 static var _scenes := {}
+static var _used := {}                           # path -> msec last made (MemTrim lets go of long-unused models)
 
 
 static func info(model: int) -> Dictionary:
@@ -115,6 +116,7 @@ static func make_animated(model: int) -> Node3D:
 		return null
 	if not _scenes.has(path):
 		_scenes[path] = pack(path)
+	_used[path] = Time.get_ticks_msec()
 	var p: PackedScene = _scenes[path]
 	if p == null:
 		return null
@@ -185,6 +187,7 @@ static func make(model: int, drawn := false, left := false) -> Node3D:
 	var path := path_of(model)
 	if not _scenes.has(path):
 		_scenes[path] = pack(path)
+	_used[path] = Time.get_ticks_msec()
 	var p: PackedScene = _scenes[path]
 	if p == null:
 		return null
@@ -243,6 +246,12 @@ static func add_effect(holder: Node3D, effect: int) -> Node3D:
 	var path := effect_path(effect)
 	if path == "":
 		return null
+	# remastered: the effect made again on the weapon (a flaming sword in real flame - SpellRemaster.make_weapon)
+	if FxLight.enabled:
+		var made: Node3D = Remaster.make_weapon(holder, path, _blade_points(holder))
+		if made:
+			made.set_meta("fx_path", path)
+			return made
 	var fx := NifScene.copy_of(path)
 	if fx == null:
 		return null
@@ -253,10 +262,132 @@ static func add_effect(holder: Node3D, effect: int) -> Node3D:
 	NifParticles.fit_to_scale(fx)
 	fx.set_meta("fx_path", path)
 	FxLight.attach(fx, 0.7, 3.0)                          # remastered: a flaming / glowing weapon lights its bearer
+	if FxLight.enabled:
+		_spread_on_blade(holder, fx)
 	return fx
 
 
+## Remastered (owner 2026-12-07: weapon glows "look like a particle that emits from the hilt and doesn't stay with the
+## blade ... I want the particles to be effected by movement, I just want them to be with the blade/business end of the
+## weapons, not from the hands"): each of the effect's emitters spawns its sparks over the weapon's own surface - the
+## part of it past the grip (the blade, the axe's or hammer's head and upper haft) - instead of the effect's little
+## box at the grip. The sparks still fly free in the world, so they trail behind a swing. More of them for a longer
+## blade, so it stays about as dense as the effect was made.
+const BLADE_POINTS := 256
+const BLADE_FROM := 0.3                                   # (the share of the weapon's reach nearest the hand left bare)
+
+
+static func _spread_on_blade(holder: Node3D, fx: Node3D) -> void:
+	var pts := _blade_points(holder, hash(fx.get_meta("fx_path", "")))
+	if pts.is_empty():
+		return
+	_apply_blade.call_deferred(holder, fx, pts)
+
+
+## BLADE_POINTS points spread evenly over the weapon's surface past the grip (its blade / head), in the holder's frame;
+## empty when it has no meshes.
+static func _blade_points(holder: Node3D, rseed := 0) -> PackedVector3Array:
+	var weapon := holder.get_child(0) as Node3D if holder.get_child_count() > 0 else null
+	if weapon == null:
+		return PackedVector3Array()
+	# the weapon's triangles in the holder's frame (the grip at its origin)
+	var tris := PackedVector3Array()
+	for n in weapon.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		var xf := _rel(mi, holder)
+		for si in mi.mesh.get_surface_count():
+			var arr := mi.mesh.surface_get_arrays(si)
+			var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var ix = arr[Mesh.ARRAY_INDEX]
+			if ix == null or (ix as PackedInt32Array).is_empty():
+				for i in range(0, vs.size() - 2, 3):
+					tris.append_array([xf * vs[i], xf * vs[i + 1], xf * vs[i + 2]])
+			else:
+				var idx: PackedInt32Array = ix
+				for i in range(0, idx.size() - 2, 3):
+					tris.append_array([xf * vs[idx[i]], xf * vs[idx[i + 1]], xf * vs[idx[i + 2]]])
+	if tris.size() < 3:
+		return PackedVector3Array()
+	var reach := 0.0
+	for v in tris:
+		reach = maxf(reach, v.length())
+	if reach <= 0.0:
+		return PackedVector3Array()
+	# keep the business end: triangles whose middle is past BLADE_FROM of the reach; their areas for even sampling
+	var keep := []
+	var areas := PackedFloat32Array()
+	var total := 0.0
+	for i in range(0, tris.size(), 3):
+		var c := (tris[i] + tris[i + 1] + tris[i + 2]) / 3.0
+		if c.length() < reach * BLADE_FROM:
+			continue
+		var ar := (tris[i + 1] - tris[i]).cross(tris[i + 2] - tris[i]).length() * 0.5
+		if ar <= 0.0:
+			continue
+		keep.append(i)
+		total += ar
+		areas.append(total)
+	if keep.is_empty():
+		return PackedVector3Array()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = rseed ^ tris.size()
+	var pts := PackedVector3Array()
+	for k in BLADE_POINTS:
+		var r := rng.randf() * total
+		var j := areas.bsearch(r)
+		var i: int = keep[mini(j, keep.size() - 1)]
+		var u := rng.randf()
+		var w := rng.randf()
+		if u + w > 1.0:
+			u = 1.0 - u
+			w = 1.0 - w
+		pts.append(tris[i] + (tris[i + 1] - tris[i]) * u + (tris[i + 2] - tris[i]) * w)
+	return pts
+
+
+
+
+static func _apply_blade(holder: Node3D, fx: Node3D, pts: PackedVector3Array) -> void:
+	if not is_instance_valid(holder) or not is_instance_valid(fx):
+		return
+	var more := 2.0                                       # (spread over a blade instead of a point: twice the sparks)
+	for n in fx.find_children("*", "GPUParticles3D", true, false):
+		var gp := n as GPUParticles3D
+		var pm := gp.process_material as ParticleProcessMaterial
+		if pm == null:
+			continue
+		var inv := _rel(gp, holder).affine_inverse()
+		var img := Image.create(BLADE_POINTS, 1, false, Image.FORMAT_RGBF)
+		for k in BLADE_POINTS:
+			var q := inv * pts[k]
+			img.set_pixel(k, 0, Color(q.x, q.y, q.z))
+		var own := pm.duplicate() as ParticleProcessMaterial    # (the effect's material is every copy's)
+		own.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_POINTS
+		own.emission_point_texture = ImageTexture.create_from_image(img)
+		own.emission_point_count = BLADE_POINTS
+		# born on the blade, they stay on it: the effect's push up the blade from the grip (how it covered the blade
+		# from one point) mostly taken away, so they don't stream off past the tip - they trail only as it moves
+		own.initial_velocity_min *= 0.15
+		own.initial_velocity_max *= 0.15
+		gp.process_material = own
+		gp.amount = clampi(int(round(gp.amount * more)), 1, 512)
+
+
+## n's transform in up's frame (n under up), without the tree.
+static func _rel(n: Node3D, up: Node3D) -> Transform3D:
+	var xf := Transform3D.IDENTITY
+	var cur: Node = n
+	while cur != null and cur != up:
+		if cur is Node3D:
+			xf = (cur as Node3D).transform * xf
+		cur = cur.get_parent()
+	return xf
+
+
 const FxLight := preload("res://game/fx_light.gd")
+const Remaster := preload("res://game/combat/spell_remaster.gd")
 
 
 ## Hang a weapon / shield model on one of a figure's attach bones; returns the BoneAttachment3D, or null.

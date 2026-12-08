@@ -98,6 +98,7 @@ namespace DOL.GS
 		public long LastSwingAt = -100000;     // when your last blow (or whiff) went
 		public int LastSwingFullMs = 1;         // that weapon's whole swing time then (full damage, styles ready)
 		public string LastReady = "";
+		public ECSGameTimer SheathTimer;       // the positional's light while the weapon is away (SheathTick)
 		public long NextReadyCheck;
 		// Archery: a drawn shot (normal or critical), held until it is loosed.
 		public bool Drawing;
@@ -394,12 +395,20 @@ namespace DOL.GS
 
 		public static ActionCombatState Get(GamePlayer player)
 		{
-			return player.ActionCombat ??= new ActionCombatState { Enabled = LoadEnabled(player) };
+			if (player.ActionCombat != null)
+				return player.ActionCombat;
+
+			player.ActionCombat = new ActionCombatState { Enabled = LoadEnabled(player) };
+			EnsureSheathPoll(player);
+			return player.ActionCombat;
 		}
 
 		public static void Send(GamePlayer player, string line)
 		{
 			NewClient.Send(player, Prefix + line);
+
+			if (player.ActionCombat?.SheathTimer == null)
+				EnsureSheathPoll(player);        // (whatever reaches the client first after login starts the sheath poll)
 		}
 
 		// ------------------------------------------------------------------ the toggle (kept on the character)
@@ -434,6 +443,7 @@ namespace DOL.GS
 
 			Send(player, "mode|" + (on ? "1" : "0"));
 			SendWindows(player, true);
+			EnsureSheathPoll(player);
 		}
 
 		// ------------------------------------------------------------------ attacking
@@ -734,10 +744,19 @@ namespace DOL.GS
 
 			state.NextReadyCheck = now + 100;
 			StringBuilder sb = new("ready|");
+			List<string> icons = new(4);
 
-			// lit only when a press would fire it right now (owner 2026-11-01: no queue - the light is the go)
+			// lit only when a press would fire it right now (owner 2026-11-01: no queue - the light is the go); then each
+			// one's icon (claude 2026-12-06, owner: "when a style becomes usable, the button shows the style icon that you
+			// will use" - the hotbar's style buttons), -1 when unlit: "ready|1010|icon,icon,icon,icon"
 			foreach (string kind in new[] { "position", "reactive", "chain", "anytime" })
-				sb.Append(StyleReady(player, kind) && Resolve(player, kind) != null ? '1' : '0');
+			{
+				Style lit = StyleReady(player, kind) ? Resolve(player, kind) : null;
+				sb.Append(lit != null ? '1' : '0');
+				icons.Add(lit != null ? lit.Icon.ToString() : "-1");
+			}
+
+			sb.Append('|').Append(string.Join(",", icons));
 
 			string ready = sb.ToString();
 			SendWindows(player);                  // (spec / level / realm abilities change them)
@@ -752,12 +771,66 @@ namespace DOL.GS
 		public static void ClearReady(GamePlayer player)
 		{
 			ActionCombatState state = player.ActionCombat;
+			EnsureSheathPoll(player);
 
-			if (state == null || !state.Enabled || state.LastReady == "ready|0000")
+			if (state == null || !state.Enabled || state.LastReady == "ready|0000|-1,-1,-1,-1")
 				return;
 
-			state.LastReady = "ready|0000";
+			state.LastReady = "ready|0000|-1,-1,-1,-1";
 			Send(player, state.LastReady);
+		}
+
+		/// <summary>
+		/// The weapon away (owner 2026-12-06: "the positional isn't showing up if your weapons are sheathed even though
+		/// you can use the ability (example, Perforate Artery in stealth in front of target ...)"): the attack round that
+		/// polls the lights isn't running, so this does it for the positional - the one style a press fires from the
+		/// sheath (QueueStyle draws the weapon if it goes). Every quarter second while Action Combat is on and you aren't
+		/// attacking; the attack's own PollReady takes over once you are.
+		/// </summary>
+		public const int SheathPollMs = 250;
+
+		public static void EnsureSheathPoll(GamePlayer player)
+		{
+			ActionCombatState state = player.ActionCombat;
+
+			if (state == null || !state.Enabled || state.SheathTimer is { IsAlive: true }
+				|| player.ObjectState != GameObject.eObjectState.Active)
+				return;
+
+			state.SheathTimer = new ECSGameTimer(player, SheathTick, SheathPollMs);
+		}
+
+		private static int SheathTick(ECSGameTimer timer)
+		{
+			if (timer.Owner is not GamePlayer player || player.ActionCombat is not { } state)
+				return 0;
+
+			if (!state.Enabled || player.ObjectState != GameObject.eObjectState.Active)
+			{
+				state.SheathTimer = null;
+				return 0;
+			}
+
+			if (player.attackComponent.AttackState)
+				return SheathPollMs;              // (attacking: PollReady sends the lights)
+
+			string ready = "ready|0000|-1,-1,-1,-1";
+
+			if (player.IsAlive && !player.IsIncapacitated && AttackableTarget(player) != null)
+			{
+				Style position = StyleReady(player, "position") ? Resolve(player, "position") : null;
+
+				if (position != null)
+					ready = $"ready|1000|{position.Icon},-1,-1,-1";
+			}
+
+			if (ready != state.LastReady)
+			{
+				state.LastReady = ready;
+				Send(player, ready);
+			}
+
+			return SheathPollMs;
 		}
 
 		/// <summary>A monster evaded / parried / blocked one of your styles: it costs you endurance (owner 2026-11-19: "Remove

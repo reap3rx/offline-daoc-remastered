@@ -529,16 +529,13 @@ func _process_timed(delta: float) -> void:
 	if zone and int(zone.info.get("id", -1)) != _look_zone:
 		apply_look()
 	if _look_mix < 1.0:
+		# (every frame, only the values: the whole remastered set-up again twice a second - zone lights, camera
+		# settings, the colour grade - stepped the picture and made it blink; owner 2026-12-06)
 		_look_mix = minf(1.0, _look_mix + delta / LOOK_BLEND_S)
-		_look_step -= delta
 		if _look_mix >= 1.0:
 			finish_look_blend()
-			if remastered:
-				set_remastered(true)
-		elif _look_step <= 0.0:
-			_look_step = LOOK_STEP_S
-			if remastered:
-				set_remastered(true)
+		if remastered:
+			_look_values()
 	if _sky_mix < 1.0:
 		_sky_mix = minf(1.0, _sky_mix + delta / ZONE_BLEND_S)
 		if _sky_mix >= 1.0:
@@ -1083,7 +1080,7 @@ var _fill_now := Vector3(-1, -1, -1)
 var _cam_attr: CameraAttributesPractical
 var _mist: FogVolume
 var _mist_mat: FogMaterial
-var _grade_tex: GradientTexture1D
+var _grade_tex: ImageTexture
 var _grade_key := ""
 var _grade_at := 0
 var _fog_glow := -1.0
@@ -1124,6 +1121,24 @@ func _world_look(on: bool) -> void:
 	RenderingServer.global_shader_parameter_set("foliage_light", _t("foliage", 0.7))
 	if not on:
 		RenderingServer.global_shader_parameter_set("zone_fill", Vector3.ZERO)
+
+
+## A zone's look part way (the look blend, every frame): the values the remastered set-up sets once, set again from
+## _t - nothing turned on or off, nothing made anew. (Exposure, glow, haze and the grade follow _t every frame already.)
+func _look_values() -> void:
+	if environment == null:
+		return
+	_world_look(true)
+	environment.tonemap_agx_contrast = _t("agx", 1.4)
+	if not dungeon:
+		environment.fog_aerial_perspective = _t("aerial", 0.3)
+	if sun:
+		sun.shadow_blur = _t("shadow_blur", 1.2)
+	if gi and not dungeon:
+		environment.sdfgi_energy = _t("gi", 1.2)
+	if _cam_attr:
+		_cam_attr.auto_exposure_scale = _t("aescale_dungeon", 0.2) if dungeon else _t("aescale", 0.25)
+		_cam_attr.auto_exposure_speed = _t("aespeed", 0.15)
 
 
 func set_remastered(on: bool) -> void:
@@ -1351,22 +1366,23 @@ func _update_grade(night: float, twilight: float) -> void:
 	environment.adjustment_contrast = con
 	environment.adjustment_brightness = 1.0
 	# a per-channel curve (the engine's 1D colour correction): each channel x -> x * tint(x), the tint going from
-	# the shadow colour in the dark end to the highlight colour in the bright end - split toning
-	var grad := Gradient.new()
-	var offs := PackedFloat32Array()
-	var cols := PackedColorArray()
-	for i in 17:
-		var x := i / 16.0
+	# the shadow colour in the dark end to the highlight colour in the bright end - split toning.
+	# Written into the same texture in place (owner 2026-12-06, the zone-border flicker: a GradientTexture1D handed a
+	# new gradient rebuilds itself a moment later, and until then the picture went ungraded - bluer, flatter - so every
+	# rebuild blinked; the look blend rebuilt it twice a second for its four seconds, measured on the owner's video as
+	# the sky flipping between two colours every half second)
+	var img := Image.create(256, 1, false, Image.FORMAT_RGB8)
+	for i in 256:
+		var x := i / 255.0
 		var t := shadow.lerp(high, smoothstep(0.0, 1.0, x))
-		offs.append(x)
-		cols.append(Color(clampf(x * t.r, 0.0, 1.0), clampf(x * t.g, 0.0, 1.0), clampf(x * t.b, 0.0, 1.0)))
-	grad.offsets = offs
-	grad.colors = cols
+		img.set_pixel(i, 0, Color(clampf(x * t.r, 0.0, 1.0), clampf(x * t.g, 0.0, 1.0), clampf(x * t.b, 0.0, 1.0)))
 	if _grade_tex == null:
-		_grade_tex = GradientTexture1D.new()
-		_grade_tex.width = 256
-	_grade_tex.gradient = grad
-	environment.adjustment_color_correction = _grade_tex
+		_grade_tex = ImageTexture.create_from_image(img)
+		environment.adjustment_color_correction = _grade_tex
+	else:
+		_grade_tex.update(img)
+		if environment.adjustment_color_correction != _grade_tex:
+			environment.adjustment_color_correction = _grade_tex
 
 
 const FxLight := preload("res://game/fx_light.gd")

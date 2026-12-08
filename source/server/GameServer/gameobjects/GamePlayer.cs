@@ -1724,6 +1724,7 @@ namespace DOL.GS
                     gravestone.AddToWorld();
                     character.GravestoneRegion = gravestone.CurrentRegionID;
                     character.HasGravestone = true;
+                    GraveMarks.Tell(this, gravestone);           // (on your map and minimap: GraveMarks.cs)
                     Out.SendMessage(LanguageMgr.GetTranslation(Client.Account.Language, "GamePlayer.Release.GraveErected"), eChatType.CT_YouDied, eChatLoc.CL_SystemWindow);
                     Out.SendMessage(LanguageMgr.GetTranslation(Client.Account.Language, "GamePlayer.Release.ReturnToPray"), eChatType.CT_YouDied, eChatLoc.CL_SystemWindow);
                 }
@@ -1948,6 +1949,7 @@ namespace DOL.GS
 
                 gravestone.XPValue = 0;
                 gravestone.Delete();
+                GraveMarks.Clear(this);
                 m_prayAction = null;
                 return 0;
             }), 5000);

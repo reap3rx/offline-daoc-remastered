@@ -10,7 +10,7 @@ namespace DOL.GS
     /// levels and openings for everyone; what a style does when it lands is the class's. Taunt and detaunt slots become a
     /// cleave and a new style (taunts are shouts now - TauntShouts).
     ///   Armsman   (the Hero's counterpart) control by reach and armour: roots, deep snares, sunder, stagger; Two Handed
-    ///             hits heaviest; Polearm's Brace stops what charges in front, its sweep reaches further.
+    ///             hits heaviest; Polearm's Brace answers a parry (2026-12-08), its sweep reaches further.
     ///   Mercenary (the Blademaster's) off-hand strikes and stacking bleeds, and dirty fighting: blind, weaken, kick.
     ///   Paladin   (the Champion's) holy blasts on the chain finishers; its positionals and reactives surge its chants
     ///             (AlbionKits).
@@ -129,8 +129,9 @@ namespace DOL.GS
             n += Reshape(A, PoleTaunt, "Sweeping Halberd", 0, 0, 0, growth: 0.6, hit: 5, def: 0, end: 15, procs: none);
             CleaveAt(A, PoleTaunt, 150, CleaveExtra, HeroCleaveFactor, 75);
             About(A, PoleTaunt, "A long sweep of the polearm: also hits up to two more enemies in a wide arc in front of you, further out than other sweeps (90% of the blow).");
-            n += Reshape(A, PoleDetaunt, "Brace", 2, 2, 0, growth: 0.5, hit: 10, def: 10, end: 10, procs: new[] { Stagger, BraceRoot });
-            About(A, PoleDetaunt, "From the front: set the polearm - what runs onto it is staggered and held for 2 seconds.");
+            // (owner 2026-12-08: no front positionals - after a parry instead; a polearm is two-handed, so never a block)
+            n += Reshape(A, PoleDetaunt, "Brace", 1, 0, 3, growth: 0.5, hit: 10, def: 10, end: 10, procs: new[] { Stagger, BraceRoot });
+            About(A, PoleDetaunt, "After you parry: set the polearm - your attacker is staggered and held for 2 seconds.");
             n += Procs(A, 102, new[] { Stun3 }); Say(A, 102, "stuns for 3 seconds.");
             n += Procs(A, 107, new[] { Root3 }); Say(A, 107, "roots it for 3 seconds (damage frees it).");
             n += Procs(A, 113, new[] { Root6, Sunder }); Say(A, 113, "roots it for 6 seconds (damage frees it) and sunders its armour.");

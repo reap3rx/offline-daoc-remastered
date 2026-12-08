@@ -38,6 +38,7 @@ public static class CharacterStyle
     private static readonly ConcurrentDictionary<string, (int Model, int Extension)> Looks = new();
     private static readonly ConcurrentDictionary<string, List<DbStyleUnlock>> Unlocks = new();
     private static readonly ConcurrentDictionary<string, int> Glows = new();          // item id -> the glow worn on it
+    private static readonly ConcurrentDictionary<string, int> LookEmblems = new();    // item id -> the emblem its look carries
 
     [ScriptLoadedEvent]
     public static void OnScriptLoaded(DOLEvent e, object sender, EventArgs args)
@@ -52,7 +53,11 @@ public static class CharacterStyle
         try
         {
             foreach (DbItemLook l in GameServer.Database.SelectAllObjects<DbItemLook>())
+            {
                 Looks[l.ItemId] = (l.Model, l.Extension);
+                if (l.Emblem != 0)
+                    LookEmblems[l.ItemId] = l.Emblem;
+            }
         }
         catch (Exception ex)
         {
@@ -95,7 +100,7 @@ public static class CharacterStyle
             var seen = new HashSet<string>();
             foreach (DbStyleUnlock u in list.Where(u => u.Kind == "look").ToList())
             {
-                if (seen.Add(LookId(u.Slot, u.ObjectType, u.Model, u.Extension)))
+                if (seen.Add(LookId(u.Slot, u.ObjectType, u.Model, u.Extension, EmblemOf(u))))
                     continue;
                 list.Remove(u);
                 gone.Add(u);
@@ -115,11 +120,31 @@ public static class CharacterStyle
     }
 
     /// <summary>One look, once: its slot (either hand one), its kind (cloth / leather ..., a weapon's type) and what is drawn.</summary>
-    public static string LookId(int slot, int objectType, int model, int extension) =>
-        $"{(slot is 10 or 11 ? 10 : slot)}/{objectType}/{LookKeys.Key(slot, model, extension)}";
+    public static string LookId(int slot, int objectType, int model, int extension, int emblem = 0) =>
+        $"{(slot is 10 or 11 ? 10 : slot)}/{objectType}/{LookKeys.Key(slot, model, extension)}{(emblem != 0 ? "/e" + emblem : "")}";
 
-    private static bool SameLook(DbStyleUnlock u, int slot, int model, int extension) =>
-        u != null && LookKeys.Same(u.Slot, u.Model, u.Extension, slot, model, extension);
+    private static bool SameLook(DbStyleUnlock u, int slot, int model, int extension, int emblem) =>
+        u != null && LookKeys.Same(u.Slot, u.Model, u.Extension, slot, model, extension) && EmblemOf(u) == emblem;
+
+    /// <summary>A cloak or a shield: what can carry an emblem as part of its look (owner 2026-12-07, Bugs and Fixes: the
+    /// Cloak of the Taken Isle "should not only stay, but also be a style that is unlocked so that you can apply it to
+    /// other cloaks. It's a status symbol. Other unique cloaks need to behave the same way").</summary>
+    public static bool EmblemSlot(int slot, int objectType) => slot == (int) eInventorySlot.Cloak || objectType == (int) eObjectType.Shield;
+
+    /// <summary>The emblem a look unlock carries (a unique cloak's or shield's own - its template's; Value, 0 for none).</summary>
+    public static int EmblemOf(DbStyleUnlock u) => u != null && u.Kind == "look" && EmblemSlot(u.Slot, u.ObjectType) ? u.Value : 0;
+
+    /// <summary>The emblem to show on an item: its look's when it wears one (none if the look has none), else its own.</summary>
+    public static int ShownEmblem(DbInventoryItem item)
+    {
+        if (item?.ObjectId != null && Looks.ContainsKey(item.ObjectId))
+            return LookEmblems.TryGetValue(item.ObjectId, out int e) ? e : 0;
+        return item?.Emblem ?? 0;
+    }
+
+    /// <summary>The emblem a piece is made with (a unique cloak's design), not one a guild put on it.</summary>
+    private static int OwnEmblem(DbInventoryItem item) =>
+        item?.Template != null && EmblemSlot(item.Item_Type, item.Object_Type) ? item.Template.Emblem : 0;
 
     // ---------------------------------------------------------------- unlocking
 
@@ -155,13 +180,15 @@ public static class CharacterStyle
         List<DbStyleUnlock> list = UnlocksOf(p);
         lock (list)
         {
-            string id = LookId(item.Item_Type, item.Object_Type, item.OwnModel, item.Extension);
-            if (list.Any(u => u.Kind == "look" && LookId(u.Slot, u.ObjectType, u.Model, u.Extension) == id))
+            int emblem = OwnEmblem(item);
+            string id = LookId(item.Item_Type, item.Object_Type, item.OwnModel, item.Extension, emblem);
+            if (list.Any(u => u.Kind == "look" && LookId(u.Slot, u.ObjectType, u.Model, u.Extension, EmblemOf(u)) == id))
                 return;
             var u = new DbStyleUnlock
             {
                 CharacterId = p.InternalID, Kind = "look", Slot = item.Item_Type, ObjectType = item.Object_Type,
                 Realm = item.Template.Realm, Model = item.OwnModel, Extension = item.Extension, Name = item.Name ?? "",
+                Value = emblem,
             };
             try
             {
@@ -350,10 +377,10 @@ public static class CharacterStyle
                 return "You haven't unlocked that look.";
             if (!Fits(p, worn, u))
                 return $"{u.Name} doesn't fit {worn.Name}.";
-            if (SameLook(u, worn.Item_Type, worn.OwnModel, worn.Extension))
+            if (SameLook(u, worn.Item_Type, worn.OwnModel, worn.Extension, worn.Emblem))
                 SetLook(worn, p.InternalID, 0, 0);
             else
-                SetLook(worn, p.InternalID, u.Model, u.Extension);
+                SetLook(worn, p.InternalID, u.Model, u.Extension, EmblemOf(u));
         }
         p.Out.SendInventoryItemsUpdate(new[] { worn });
         p.UpdateEquipmentAppearance();
@@ -361,7 +388,7 @@ public static class CharacterStyle
         return null;
     }
 
-    public static void SetLook(DbInventoryItem item, string charId, int model, int ext)
+    public static void SetLook(DbInventoryItem item, string charId, int model, int ext, int emblem = 0)
     {
         if (item?.ObjectId == null)
             return;
@@ -371,17 +398,23 @@ public static class CharacterStyle
             if (model <= 0)
             {
                 Looks.TryRemove(item.ObjectId, out _);
+                LookEmblems.TryRemove(item.ObjectId, out _);
                 if (row != null)
                     GameServer.Database.DeleteObject(row);
                 return;
             }
             Looks[item.ObjectId] = (model, ext);
+            if (emblem != 0)
+                LookEmblems[item.ObjectId] = emblem;
+            else
+                LookEmblems.TryRemove(item.ObjectId, out _);
             if (row == null)
-                GameServer.Database.AddObject(new DbItemLook { ItemId = item.ObjectId, CharacterId = charId ?? "", Model = model, Extension = ext });
+                GameServer.Database.AddObject(new DbItemLook { ItemId = item.ObjectId, CharacterId = charId ?? "", Model = model, Extension = ext, Emblem = emblem });
             else
             {
                 row.Model = model;
                 row.Extension = ext;
+                row.Emblem = emblem;
                 GameServer.Database.SaveObject(row);
             }
         }
@@ -598,7 +631,11 @@ public static class CharacterStyle
     public static void CopyLook(DbInventoryItem kept, DbInventoryItem copy)
     {
         if (kept?.ObjectId != null && copy?.ObjectId != null && Looks.TryGetValue(kept.ObjectId, out var l))
+        {
             Looks[copy.ObjectId] = l;
+            if (LookEmblems.TryGetValue(kept.ObjectId, out int e))
+                LookEmblems[copy.ObjectId] = e;
+        }
     }
 
     private static string CompanionKey(string charId) => "companion:" + charId;
@@ -641,10 +678,10 @@ public static class CharacterStyle
                         return "You haven't unlocked that look.";
                     if (!FitsCompanion(p, bot, kept, u))
                         return $"{u.Name} doesn't fit {kept.Name}.";
-                    if (SameLook(u, kept.Item_Type, kept.OwnModel, kept.Extension))
+                    if (SameLook(u, kept.Item_Type, kept.OwnModel, kept.Extension, kept.Emblem))
                         SetLook(kept, p.InternalID, 0, 0);
                     else
-                        SetLook(kept, p.InternalID, u.Model, u.Extension);
+                        SetLook(kept, p.InternalID, u.Model, u.Extension, EmblemOf(u));
                 }
                 break;
             case "dye" when args.Length > 4 && int.TryParse(args[4], out int color):
@@ -711,7 +748,7 @@ public static class CharacterStyle
             if (kept != null)
             {
                 (int m, int x) = LookOn(kept);
-                DbStyleUnlock cur = m > 0 ? looks.FirstOrDefault(u => SameLook(u, kept.Item_Type, m, x)) : null;
+                DbStyleUnlock cur = m > 0 ? looks.FirstOrDefault(u => SameLook(u, kept.Item_Type, m, x, ShownEmblem(kept))) : null;
                 sb.Append(cur?.ObjectId ?? "0").Append('|');
                 bool first = true;
                 foreach (DbStyleUnlock u in looks.Where(u => IsLookSlot(slot) && FitsCompanion(p, bot, kept, u)).OrderBy(u => u.Name))
@@ -935,7 +972,7 @@ public static class CharacterStyle
             if (worn != null)
             {
                 (int m, int x) = LookOn(worn);
-                DbStyleUnlock cur = m > 0 ? looks.FirstOrDefault(u => SameLook(u, worn.Item_Type, m, x) && Fits(p, worn, u)) : null;
+                DbStyleUnlock cur = m > 0 ? looks.FirstOrDefault(u => SameLook(u, worn.Item_Type, m, x, ShownEmblem(worn)) && Fits(p, worn, u)) : null;
                 sb.Append(cur?.ObjectId ?? "0");
                 sb.Append('|');
                 bool first = true;
@@ -1092,10 +1129,13 @@ public class DbItemLook : DataObject
 {
     private string _itemId = "";
     private string _characterId = "";
-    private int _model, _extension;
+    private int _model, _extension, _emblem;
 
     [PrimaryKey]
     public string ItemId { get => _itemId; set { Dirty = true; _itemId = value; } }
+    /// <summary>The emblem the look carries (a unique cloak's or shield's - CharacterStyle.EmblemOf), 0 for none.</summary>
+    [DataElement(AllowDbNull = false)]
+    public int Emblem { get => _emblem; set { Dirty = true; _emblem = value; } }
     [DataElement(AllowDbNull = false, Index = true)]
     public string CharacterId { get => _characterId; set { Dirty = true; _characterId = value; } }
     [DataElement(AllowDbNull = false)]

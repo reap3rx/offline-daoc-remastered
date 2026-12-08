@@ -948,7 +948,7 @@ namespace DOL.GS.PacketHandler
 			// A worn helmet shows the wearer's own face the same way SendLivingEquipmentUpdate shows it to others.
 			pak.WriteByte(HelmetAppearanceCompatibility.VisibleExtension(item.SlotPosition, item.Model, (byte)item.ShownExtension));
 			int flag = 0;
-			int emblem = item.Emblem;
+			int emblem = CharacterStyle.ShownEmblem(item);   // (a look's emblem - a unique cloak's - or the item's own)
 			int color = item.Color;
 			if (emblem != 0)
 			{

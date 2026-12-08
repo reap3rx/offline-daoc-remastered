@@ -850,9 +850,19 @@ class TabButton extends Button:
 		for st in ["normal", "hover", "pressed", "focus"]:
 			add_theme_stylebox_override(st, sb)
 		var ink := Color(0.98, 0.94, 0.85) if lit else Color(0.30, 0.13, 0.07)
+		var hover_ink := Color(0.55, 0.12, 0.06)
+		if not lit and is_inside_tree() and load("res://game/ui/parchment_skin.gd").on_dark(self):
+			sb.bg_color = Color(0.14, 0.13, 0.12, 0.8)    # (Classic Stone / Simple: a dark tab, light writing)
+			sb.border_color = Color(0.62, 0.5, 0.28, 0.55)
+			ink = Color(0.86, 0.81, 0.7)
+			hover_ink = Color(1.0, 0.88, 0.6)
 		for key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-			add_theme_color_override(key, ink if not (key == "font_hover_color" and not lit) else Color(0.55, 0.12, 0.06))
+			add_theme_color_override(key, ink if not (key == "font_hover_color" and not lit) else hover_ink)
 		set_meta("no_ink", true)                       # (its own colours: the skin leaves them)
+
+	func _notification(what: int) -> void:
+		if what == NOTIFICATION_ENTER_TREE:
+			paint.call_deferred()                          # (in the window now: which sheet it's on is known)
 
 
 ## The book's fold: a soft shadow either side of the gutter and a stitched line down it.

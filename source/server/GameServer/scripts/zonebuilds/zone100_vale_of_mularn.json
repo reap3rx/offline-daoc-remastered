@@ -873,6 +873,75 @@
    ]
   },
   {
+   "id": "hob_camp",
+   "kind": "scene",
+   "note": "Carr's Stump: the hobgoblins' camp in the trees west of Haggerfel - Smyga's keg by the fire",
+   "at": [
+    38880,
+    31360
+   ],
+   "r": 140,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     3401,
+     -220,
+     -160
+    ],
+    [
+     3401,
+     240,
+     -60
+    ],
+    [
+     3401,
+     -40,
+     260
+    ],
+    [
+     1560,
+     160,
+     -120
+    ],
+    [
+     3470,
+     140,
+     170
+    ],
+    [
+     32021,
+     50,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "bolli_bench",
+   "kind": "scene",
+   "note": "Bolli's Knife: the old leatherworker's hides by his stool",
+   "at": [
+    49340,
+    50244
+   ],
+   "r": 20,
+   "props": [
+    [
+     479,
+     60,
+     50
+    ],
+    [
+     1565,
+     -50,
+     40
+    ]
+   ]
+  },
+  {
    "id": "jarl_keg",
    "kind": "scene",
    "note": "The Jarl's Keg: the keg on its side west of town, goblins round it",

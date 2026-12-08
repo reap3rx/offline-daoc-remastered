@@ -91,6 +91,7 @@ func load_zone(content_dir: String, terrain_set_name := "blend", texture_set_nam
 	_build_lights()
 	_build_placed_lights()
 	_build_gates()
+	_build_gm()
 	# where the time went (owner 2026-10-28: loading times - which part?): the textures are part of the models' time
 	prof["textures"] = materials.load_usec
 	var parts := []
@@ -1502,3 +1503,174 @@ func hide_fixtures(at: Vector2, radius: float, named := "") -> int:
 					(s as CollisionShape3D).disabled = true
 	return n
 
+
+# ---------------------------------------------------------------- the GM build tool's pieces
+
+## Owner 2026-12-05 ("Build the GM placement tool ... This will help me flesh out the world, and create a marker in the
+## placement of it that's easy for you to read and learn from"): the buildings and props placed with the build tool
+## (Options > TOOLS > BUILD TOOL, GM mode - world/gm_build_tool.gd), kept in user://world/gm_builds.json
+## (world/gm_builds.gd). Each is its own node under GmBuilds - not batched like the zone's fixtures - so the tool can
+## pick it up, turn it, move it and take it away while you watch. Walled and walkable like an added building.
+const GmBuildStore := preload("res://game/world/gm_builds.gd")
+const LAYER_GM := 64                         # the build tool's pick: only its own pieces are on it
+var gm_root: Node3D
+var _gm_parts := {}                          # model path -> _load_model's parts (each loaded once)
+
+
+func _build_gm() -> void:
+	gm_root = Node3D.new()
+	gm_root.name = "GmBuilds"
+	add_child(gm_root)
+	for e in GmBuildStore.for_zone(int(info.get("id", -1))):
+		if not bool(e.get("baked", false)):
+			gm_root.add_child(make_gm_piece(e))
+
+
+## One placed piece, or the tool's ghost (ghost: no walls, no floor, no pick, no lights) - zone-local [x, y, z], yaw
+## degrees, scale. Null when the model can't be read.
+func make_gm_piece(e: Dictionary, ghost := false) -> Node3D:
+	var node := Node3D.new()
+	node.name = "Gm_" + String(e.get("id", "ghost")).validate_node_name()
+	node.set_meta("gm_id", String(e.get("id", "")))
+	var p: Array = e.get("pos", [0, 0, 0])
+	node.position = Vector3(float(p[0]), float(p[1]), float(p[2]))
+	node.rotation.y = deg_to_rad(float(e.get("yaw", 0.0)))
+	var parts := _gm_model(e)
+	if parts.is_empty():
+		var miss := MeshInstance3D.new()                  # (a model this computer hasn't got: a red post marks it)
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.6, 2.0, 0.6)
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color(0.9, 0.15, 0.1)
+		bm.material = mat
+		miss.mesh = bm
+		miss.position.y = 1.0
+		node.add_child(miss)
+		node.set_meta("radius", 1.0)
+		node.set_meta("height", 2.0)
+		return node
+	var sc := float(e.get("scale", 1.0))
+	var model := Node3D.new()
+	model.name = "Model"
+	model.scale = Vector3.ONE * sc
+	node.add_child(model)
+	var box := AABB()
+	var first := true
+	for part in parts.meshes:
+		var mi := MeshInstance3D.new()
+		mi.mesh = part[0]
+		mi.transform = part[1]
+		if ghost:
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		model.add_child(mi)
+		var b: AABB = part[1] * (part[0] as Mesh).get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	node.set_meta("radius", maxf(0.5, Vector2(maxf(absf(box.position.x), absf(box.end.x)),
+			maxf(absf(box.position.z), absf(box.end.z))).length() * sc))
+	node.set_meta("height", maxf(0.5, box.end.y * sc))
+	for spec in parts.particles:                        # (a campfire's flames)
+		var ps := _make_particles(spec, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * sc), Vector3.ZERO), 200.0)
+		node.add_child(ps)
+	if ghost:
+		for k in parts.doors:                            # (the ghost: its doors shut, just their look)
+			for mesh in parts.doors[k].meshes:
+				var dm := MeshInstance3D.new()
+				dm.mesh = mesh
+				dm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				for spec in parts.door_specs:
+					if int(spec.id) == int(k):
+						var c: Array = spec.closed
+						dm.transform = Transform3D(Basis(Vector3(c[0], c[1], c[2]), Vector3(c[3], c[4], c[5]),
+								Vector3(c[6], c[7], c[8])), Vector3(c[9], c[10], c[11]))
+				model.add_child(dm)
+		return node
+	if not parts.doors.is_empty():                       # its doors, that open like the world's own (no server door)
+		var before := doors.size()
+		_make_doors(parts, Transform3D.IDENTITY, -1)
+		var mine := doors.slice(before)
+		for d in mine:
+			remove_child(d)
+			model.add_child(d)
+		node.set_meta("doors", mine)
+	var scaled := func(faces: PackedVector3Array) -> PackedVector3Array:
+		var out := PackedVector3Array()
+		out.resize(faces.size())
+		for k in faces.size():
+			out[k] = faces[k] * sc
+		return out
+	if not parts.visible_faces.is_empty():
+		var vis: PackedVector3Array = scaled.call(parts.visible_faces)
+		for layer in [LAYER_FLOOR, LAYER_GM]:            # (stand on it; and the tool's pick)
+			var body := StaticBody3D.new()
+			body.collision_layer = layer
+			body.collision_mask = 0
+			var shape := ConcavePolygonShape3D.new()
+			shape.backface_collision = true
+			shape.set_faces(vis)
+			var cs := CollisionShape3D.new()
+			cs.shape = shape
+			body.add_child(cs)
+			node.add_child(body)
+	if not parts.collision.is_empty() and bool(e.get("collide", true)):
+		var wall := StaticBody3D.new()
+		wall.name = "Walls"
+		wall.collision_layer = LAYER_WALL
+		wall.collision_mask = 0
+		var ws := ConcavePolygonShape3D.new()
+		ws.set_faces(scaled.call(parts.collision))
+		var wcs := CollisionShape3D.new()
+		wcs.shape = ws
+		wall.add_child(wcs)
+		node.add_child(wall)
+	var lamps := []
+	for spot in parts.get("light_spots", []):            # (a lantern, a brazier: its light, with remastered lighting)
+		var at: Vector3 = node.transform * (Basis.IDENTITY.scaled(Vector3.ONE * sc) * (spot.at as Vector3))
+		lamps.append(_make_lamp(at, String(spot.kind)))
+	node.set_meta("lamps", lamps)
+	if float(e.get("clear", 0.0)) > 0.0:                 # the zone's own trees and rocks under it, hidden
+		hide_fixtures(Vector2(node.position.x, node.position.z), float(e.clear))
+	return node
+
+
+## A placed piece taken out of the world (its lamps too).
+func remove_gm_piece(node: Node3D) -> void:
+	if not is_instance_valid(node):
+		return
+	for o in node.get_meta("lamps", []):
+		if is_instance_valid(o):
+			_lights.erase(o)
+			o.queue_free()
+	for d in node.get_meta("doors", []):
+		doors.erase(d)
+	if node.get_parent():
+		node.get_parent().remove_child(node)          # (gone at once: the tool looks it up again this frame)
+	node.queue_free()
+
+
+func gm_piece(id: String) -> Node3D:
+	if gm_root == null:
+		return null
+	for c in gm_root.get_children():
+		if String(c.get_meta("gm_id", "")) == id:
+			return c
+	return null
+
+
+func _gm_model(e: Dictionary) -> Dictionary:
+	var src := int(e.get("zone", info.get("id", -1)))
+	var file := String(e.get("file", ""))
+	var path := dir.path_join(file if src == int(info.get("id", -1)) else "../zone%03d/%s" % [src, file])
+	if _gm_parts.has(path):
+		return _gm_parts[path]
+	var parts := {}
+	if file != "" and FileAccess.file_exists(path):
+		var own := materials
+		if src != int(info.get("id", -1)):
+			materials = _src_materials(src)
+		parts = _load_model(path, bool(e.get("ambient", false)))
+		materials = own
+		if not parts.is_empty() and parts.meshes.is_empty() and parts.particles.is_empty():
+			parts = {}
+	_gm_parts[path] = parts
+	return parts

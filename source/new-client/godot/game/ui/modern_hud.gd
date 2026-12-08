@@ -28,10 +28,16 @@ const STONE := Color(0.09, 0.085, 0.08, 0.86)
 const RIM := Color(0.62, 0.5, 0.28)
 const RIM_HI := Color(0.86, 0.71, 0.38)
 const PSkin := preload("res://game/ui/parchment_skin.gd")
+const UiSkin := preload("res://game/ui/ui_skin.gd")
+const UiOpacity := preload("res://game/ui/ui_opacity.gd")
+const StyleRowScript := preload("res://game/ui/style_row.gd")
+var style_rows: Array = []
 
 var ui: GameUI
 var player: Node3D
 var orb: Orb
+var nameplate: Control
+var target_win: TargetWin
 var party: Party
 var minimap: Minimap
 var quests: QuestLog
@@ -65,8 +71,108 @@ func _load_custom() -> void:
 	if cfg.has_section(_section()):
 		for k in cfg.get_section_keys(_section()):
 			var v = cfg.get_value(_section(), k)
-			if v is Vector2:
+			if v is Vector2 or v is Vector4:
 				custom[k] = v
+	links.clear()
+	var l = cfg.get_value(_section() + "_links", "list", [])
+	if l is Array:
+		for e in l:
+			if e is Dictionary and e.has("a") and e.has("b"):
+				links.append(e)
+
+
+# ---------------------------------------------------------------- linked pieces
+# (owner 2026-12-06: "the event tracker and quest log both change sizes, so if they're near each other they overlap ...
+# in the edit ui section, if you bring two windows' edges together, they both turn blue. And when that happens, they
+# get linked together as one window, and they will adjust to not overlap each other? There would be a little lock icon
+# that appears between them where they're linked, and you can click on that to unlink them. They can be linked up and
+# down, or to each other's sides")
+## [{a: id, b: id, side: "v" (b under a) / "h" (b right of a), off: b's offset along a's edge, in HUD units}] - b
+## follows a: it stays against a's bottom (or right) edge whatever size a grows or shrinks to. Kept per layout.
+var links: Array = []
+const LINK_GAP := 4.0
+
+
+func _save_links() -> void:
+	var cfg := UiArt.load_settings()
+	cfg.set_value(_section() + "_links", "list", links)
+	UiArt.save_settings(cfg)
+
+
+## The piece b follows (its link), or {}.
+func link_of(b: String) -> Dictionary:
+	for l in links:
+		if String(l.b) == b:
+			return l
+	return {}
+
+
+## The piece a group is moved by: up its links to the one that follows nobody.
+func link_root(id: String) -> String:
+	var seen := {}
+	while not seen.has(id):
+		seen[id] = true
+		var l := link_of(id)
+		if l.is_empty():
+			return id
+		id = String(l.a)
+	return id
+
+
+## Can b be put after a (b follows nothing yet, and a isn't somewhere after b)?
+func can_link(a: String, b: String) -> bool:
+	return a != b and link_of(b).is_empty() and link_root(a) != b
+
+
+func add_link(a: String, b: String, side: String, off: float) -> void:
+	if not can_link(a, b):
+		return
+	links.append({"a": a, "b": b, "side": side, "off": off})
+	_save_links()
+	apply_links()
+
+
+func remove_link(l: Dictionary) -> void:
+	links.erase(l)
+	_save_links()
+
+
+## A piece's rect on the canvas (an empty or hidden one: nothing, at its corner).
+static func canvas_rect(c: Control) -> Rect2:
+	var r := c.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, c.size)
+	if not c.is_visible_in_tree() or c.size.y < 1.0:
+		r.size = Vector2.ZERO
+	return r
+
+
+## Every link's follower put against its leader, leaders first (a chain: down it in order).
+func apply_links() -> void:
+	if links.is_empty() or ui == null:
+		return
+	var by_id := {}
+	for e in movable():
+		if e[2] != null and is_instance_valid(e[2]):
+			by_id[String(e[0])] = e[2]
+	var k: float = ui.root.scale.x if ui.root else 1.0
+	for _pass in links.size():
+		var moved := false
+		for l in links:
+			var a: Control = by_id.get(String(l.a))
+			var b: Control = by_id.get(String(l.b))
+			if a == null or b == null:
+				continue
+			var ra := canvas_rect(a)
+			var rb := b.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, b.size)
+			var gap := LINK_GAP * k if ra.size.y > 0.0 else 0.0
+			var want := Vector2(ra.position.x + float(l.off) * k, ra.end.y + gap) if String(l.side) == "v" \
+					else Vector2(ra.end.x + gap, ra.position.y + float(l.off) * k)
+			var d := want - rb.position
+			if d.length() > 0.5:
+				var par := b.get_parent() as CanvasItem
+				b.position += par.get_global_transform_with_canvas().affine_inverse().basis_xform(d) if par else d
+				moved = true
+		if not moved:
+			break
 
 
 ## The pad's bar came up / went away (PadBar): the matching layout.
@@ -95,9 +201,22 @@ func _ready() -> void:
 	_load_custom()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_build_vignette()
+	# the name plate with the experience: a piece of its own at the bottom centre, not moved by EDIT UI (owner
+	# 2026-12-06: "the health orb should be separate from the name plate. The name plate should not be movable in the UI
+	# settings, but you can change the transparency and style") - the realm stand lays its parts in it
+	nameplate = Control.new()
+	nameplate.name = "NamePlateHost"
+	nameplate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	orb = Orb.new()
 	orb.hud = self
+	orb.stand.plate_host = nameplate
 	add_child(orb)
+	add_child(nameplate)                                   # (over the orb: dragged down onto it, the orb goes behind -
+	                                                       # owner 2026-12-06)
+	target_win = TargetWin.new()
+	target_win.hud = self
+	add_child(target_win)
 	party = Party.new()
 	party.hud = self
 	add_child(party)
@@ -127,10 +246,18 @@ func _ready() -> void:
 	_clock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_clock)
 	_build_menu()
+	# the style buttons, one row over each bar's inner end (style_row.gd: owner 2026-12-06)
+	for kinds in []:                                         # (none now: they're buttons you put on a bar - Quickbar)
+		var r = StyleRowScript.new()
+		r.kinds = kinds
+		r.visible = false
+		add_child(r)
+		style_rows.append(r)
 	# the group, the calendar and the menu buttons on parchment like every window (owner 2026-12-04: "pull the event
 	# tracker, quest tracker, group UI, weather window, and menu buttons in the top left into it for consistency");
 	# the quest log and the event tracker dress themselves once they have something to show
 	PSkin.dress_panel(party, "party")
+	PSkin.dress_panel(target_win, "target_win")
 	PSkin.dress_panel(calendar, "calendar")
 	PSkin.dress_panel(menu, "menu")
 	layout()
@@ -150,14 +277,26 @@ func layout() -> void:
 	var a: Vector2 = ui.area()
 	var cx := a.x * 0.5
 	var bottom := a.y - 8.0
-	orb.position = Vector2(cx - ARC_R - 4, bottom - 2 * ARC_R - 30)
-	orb.size = Vector2(2 * ARC_R + 8, 2 * ARC_R + 30)
+	# the name plate on the bottom of the screen, its bezel the screen's width; the realm stand (the emblem holding the
+	# orb) standing on it - where EDIT UI hasn't put it elsewhere
+	var ps: Vector2 = orb.stand.plate_size()
+	nameplate.size = ps
+	nameplate.position = Vector2(cx - ps.x * 0.5, a.y - ps.y)
+	orb.stand.set_screen(a.x, nameplate.position.x)
+	orb.size = orb.stand.stand_size()
+	orb.position = Vector2(cx - orb.size.x * 0.5 * orb.scale.x, nameplate.position.y + 3.0 - orb.size.y * orb.scale.y)
+	target_win.position = Vector2(cx - TargetWin.W * 0.5, orb.position.y - 58.0)
 	menu.position = Vector2(6, 4)
 	menu.size = Vector2(HudMenu.ITEMS.size() * (HudMenu.ICON + HudMenu.GAP), HudMenu.ICON)
 	party.position = Vector2(8, menu.position.y + HudMenu.ICON + 8)
-	party.size = Vector2(PARTY_W, 8 * Party.ROW + 4)
+	party.size = Vector2(PARTY_W, 8 * Party.ROW + 2 * Party.PAD)
 	minimap.position = Vector2(a.x - mini - 8, a.y - mini - 8)
 	minimap.size = Vector2(mini, mini)
+	# (Options > Interface > MAPS: SHOW THE MINIMAP - off, it's gone and what sat over it comes down to the corner)
+	var mini_on := bool(UiArt.load_settings().get_value("modern_show", "minimap", true))
+	minimap.visible = mini_on
+	if not mini_on:
+		minimap.position.y = a.y + 6.0 - 8.0
 	loot.size = Vector2(LootFeed.W, LootFeed.ROW * LootFeed.MAX_ROWS)
 	loot.position = Vector2(a.x - LootFeed.W - 8, minimap.position.y - 22 - loot.size.y)
 	# the quickbars either side of the orb, the compass top centre, the effects over the right bar
@@ -178,9 +317,19 @@ func layout() -> void:
 		for q in [q1, q2]:
 			if q.vertical:
 				q.set_vertical(false)
-			q.visible = true
-		q1.position = Vector2(cx - ARC_R - 12 - q1.size.x, bottom - q1.size.y)
-		q2.position = Vector2(cx + ARC_R + 12, bottom - q2.size.y)
+			q.visible = q.enabled()                         # (UI SETTINGS: HOTBARS > BAR n ON)
+		# either side of the emblem, sitting on the name plate's line (owner 2026-12-06: "Fit the action bars, both
+		# controller and keyboard, on either side of the health orbs")
+		var half := 120.0 * orb.scale.x + 4.0
+		# their size as UI SETTINGS has it, made smaller if that won't fit between the stand and the minimap
+		var want := clampf(float(UiArt.load_settings().get_value("hotbars", "size", 1.0)), 0.7, 1.5)
+		var room := minf(minimap.position.x - 8.0 - (cx + half), cx - half - 8.0)
+		var k := clampf(minf(want, room / maxf(q1.size.x, 1.0)), 0.55, 1.5)
+		for q in ui.quickbars:
+			q.scale = Vector2(k, k)
+		var bar_bottom := nameplate.position.y - 2.0       # (on the name plate's shoulders' line)
+		q1.position = Vector2(cx - half - q1.size.x * q1.scale.x, bar_bottom - q1.size.y * q1.scale.y)
+		q2.position = Vector2(cx + half, bar_bottom - q2.size.y * q2.scale.y)
 		var fx_y := q2.position.y - 50
 		if ui.quickbars.size() >= 3 and ui.quickbars[2].visible and not ui.quickbars[2].vertical:
 			var q3: Quickbar = ui.quickbars[2]             # a third bar lying flat: stacked over the right one
@@ -188,6 +337,7 @@ func layout() -> void:
 			fx_y = q3.position.y - 50
 		if ui._effects_bar:
 			ui._effects_bar.position = Vector2(q2.position.x, fx_y)
+		_lift_chat(Rect2(q1.position, q1.size * q1.scale))
 		pet.size = Vector2(PetPanel.W, PetPanel.MAX_H)
 		pet.position = Vector2(maxf(8.0, q1.position.x + q1.size.x - PetPanel.W), q1.position.y - 12.0 - PetPanel.MAX_H)
 	if ui.windows.has("compass"):
@@ -201,24 +351,69 @@ func layout() -> void:
 		if ui.windows.has(id):
 			ui.windows[id].visible = false
 	# what EDIT UI moved goes where it was put
-	for e in movable():
-		var c: Control = e[2]
-		if custom.has(String(e[0])) and c:
-			var room := (a - c.size).max(Vector2.ONE)
-			c.position = ((custom[String(e[0])] as Vector2) * room).round()
+	_place_custom()
+	# the style buttons over the bars, wherever the bars are now
+	if pad_mode and pb:
+		_place_rows(Rect2(pb.left.position, pb.left.size), Rect2(pb.right.position, pb.right.size))
+	elif ui.quickbars.size() >= 2:
+		var b1: Control = ui.quickbars[0]
+		var b2: Control = ui.quickbars[1]
+		_place_rows(Rect2(b1.position, b1.size * b1.scale), Rect2(b2.position, b2.size * b2.scale))
+	_zone_label.visible = mini_on
 	_zone_label.position = Vector2(minimap.position.x, minimap.position.y - 13)
 	_zone_label.size = Vector2(mini - 44, 12)
 	_clock.position = Vector2(minimap.position.x + mini - 44, minimap.position.y - 13)
 	_clock.size = Vector2(44, 12)
-	_clock.visible = not calendar.visible                  # (the calendar has the time)
+	_clock.visible = mini_on and not calendar.visible     # (the calendar has the time)
 	# the calendar over the minimap, its right edge on the minimap's (EDIT UI can move it)
 	if not custom.has("calendar"):
 		calendar.position = Vector2(minimap.position.x + mini - Calendar.W, minimap.position.y - 16 - Calendar.H)
+	# the loot feed over the calendar when it shows (it slid under it - its rows come in at the bottom)
+	if not custom.has("loot") and link_of("loot").is_empty() and calendar.visible:
+		loot.position.y = minf(loot.position.y, calendar.position.y - 6.0 - loot.size.y)
+
+
+## The chat boxes where the game first put them (bottom left) would sit over the left bar on a narrow screen: lifted
+## just clear of it, and back down when there's room. Boxes the player has moved are left where they are.
+func _lift_chat(bar: Rect2) -> void:
+	var main = ui.get("chat")
+	var comb = ui.get("chat_combat")
+	if main == null or comb == null:
+		return
+	var a: Vector2 = ui.area()
+	var homes := {main: Vector2(0, a.y - 126), comb: Vector2(0, a.y - 126 - 104)}
+	var lift := 0.0
+	if main.position.x + main.size.x > bar.position.x - 4.0:
+		lift = maxf(0.0, a.y - 4.0 - bar.position.y)
+	for c in homes:
+		var was := float(c.get_meta("lift", 0.0))
+		var home: Vector2 = homes[c]
+		if (c.position - (home - Vector2(0, was))).length() < 2.0 or (c.position - home).length() < 2.0:
+			c.position = home - Vector2(0, lift)
+			c.set_meta("lift", lift)
+
+
+## The style buttons over the two bars' inner ends (the left pair over the left bar's, the right over the right's).
+func _place_rows(left: Rect2, right: Rect2) -> void:
+	if style_rows.size() < 2:
+		return
+	var a: Control = style_rows[0]
+	var b: Control = style_rows[1]
+	a.position = Vector2(left.end.x - a.size.x, left.position.y - a.size.y - 2.0)
+	b.position = Vector2(right.position.x, right.position.y - b.size.y - 2.0)
+	_rows_visible()
+
+
+func _rows_visible() -> void:
+	# (the old style lights stay off: the combat-style buttons on the bars show it - owner 2026-12-06)
+	var ac = Pad.ac
+	if ac != null and is_instance_valid(ac):
+		ac.set("row_shown", true)
 
 
 ## Every piece EDIT UI can move: [id, name, Control].
 func movable() -> Array:
-	var out: Array = [["orb", "HEALTH ORB AND TARGET", orb], ["menu", "MENU BAR", menu], ["party", "PARTY", party],
+	var out: Array = [["orb", "HEALTH ORB", orb], ["target", "TARGET", target_win], ["menu", "MENU BAR", menu], ["party", "PARTY", party],
 			["minimap", "MINIMAP", minimap], ["quests", "QUEST LOG", quests], ["loot", "LOOT FEED", loot],
 			["pet", "PET WINDOW", pet]]
 	if calendar.visible:
@@ -246,14 +441,98 @@ func movable() -> Array:
 
 ## EDIT UI let go of a piece: its place kept.
 func keep_place(id: String, c: Control) -> void:
-	var room := (ui.area() - c.size).max(Vector2.ONE)
-	custom[id] = (c.position / room).clamp(Vector2.ZERO, Vector2.ONE)
+	keep_places([[id, c]])
+
+
+## Several pieces' places kept at once (a linked group: every piece saved before the layout runs again - one at a time,
+## the ones not yet saved went back to where the game puts them and took the group with them; owner 2026-12-06).
+## Each is kept by the edge nearer the screen's edge (owner: "It should grow up or down based on if it's going to go
+## off screen either way"): a piece in the lower half keeps its bottom where you put it and grows up, one in the upper
+## half keeps its top and grows down; the same left and right.
+func keep_places(pieces: Array) -> void:
+	var a: Vector2 = ui.area()
+	for pc in pieces:
+		var c: Control = pc[1]
+		var r := _rect_in_parent(c)
+		var right := r.get_center().x > a.x * 0.5
+		var low := r.get_center().y > a.y * 0.5
+		custom[String(pc[0])] = Vector4((r.end.x if right else r.position.x) / a.x, (r.end.y if low else r.position.y) / a.y,
+				1.0 if right else 0.0, 1.0 if low else 0.0)
 	_save_custom()
 	layout()
 
 
+## A piece's rect where it is drawn, in its parent's units (its own scale and pivot counted).
+static func _rect_in_parent(c: Control) -> Rect2:
+	return c.get_transform() * Rect2(Vector2.ZERO, c.size)
+
+
+## Every piece EDIT UI placed put back at its kept edges (and kept on the screen), then the linked ones against
+## their leaders, then each linked group kept on the screen as a whole.
+func _place_custom() -> void:
+	if ui == null:
+		return
+	var a: Vector2 = ui.area()
+	for e in movable():
+		var c: Control = e[2]
+		var id := String(e[0])
+		if c == null or not custom.has(id) or not link_of(id).is_empty():
+			continue
+		var v = custom[id]
+		if v is Vector4:
+			var r := _rect_in_parent(c)
+			var want := Vector2(v.x * a.x - (r.size.x if v.z > 0.5 else 0.0), v.y * a.y - (r.size.y if v.w > 0.5 else 0.0))
+			want = want.clamp(Vector2.ZERO, (a - r.size).max(Vector2.ZERO))
+			c.position = (c.position + want - r.position).round()
+		else:                                                # (a place kept before 2026-12-06)
+			var room := (a - c.size).max(Vector2.ONE)
+			c.position = ((v as Vector2) * room).round()
+	apply_links()
+	_keep_groups_on_screen()
+
+
+## A linked group running off the screen (a piece in it grew): the whole group moved back on.
+func _keep_groups_on_screen() -> void:
+	if links.is_empty():
+		return
+	var a: Vector2 = ui.area()
+	var by_id := {}
+	for e in movable():
+		if e[2] != null and is_instance_valid(e[2]):
+			by_id[String(e[0])] = e[2]
+	var roots := {}
+	for l in links:
+		roots[link_root(String(l.a))] = true
+	for root in roots:
+		var rc: Control = by_id.get(root)
+		if rc == null:
+			continue
+		var box := Rect2()
+		var first := true
+		for id in by_id:
+			if link_root(String(id)) != root:
+				continue
+			var r := _rect_in_parent(by_id[id])
+			if r.size == Vector2.ZERO or not (by_id[id] as Control).visible:
+				continue
+			box = r if first else box.merge(r)
+			first = false
+		if first:
+			continue
+		var d := Vector2.ZERO
+		d.x = minf(0.0, a.x - box.end.x)
+		d.y = minf(0.0, a.y - box.end.y)
+		d.x = maxf(d.x, -box.position.x)
+		d.y = maxf(d.y, -box.position.y)
+		if d.length() > 0.5:
+			rc.position += d
+			apply_links()
+
+
 func reset_places() -> void:
 	custom.clear()
+	links.clear()
+	_save_links()
 	_save_custom()
 	layout()
 
@@ -280,6 +559,7 @@ func _process(_delta: float) -> void:
 func _process_timed(_delta: float) -> void:
 	if not visible:
 		return
+	_tick_vignette(_delta)
 	if Engine.get_process_frames() % 4 == 0:
 		orb.queue_redraw()
 	var now := Time.get_ticks_msec()
@@ -287,6 +567,9 @@ func _process_timed(_delta: float) -> void:
 		_minimap_at = now + MINIMAP_MS
 		minimap.queue_redraw()
 	if Engine.get_process_frames() % 10 == 0:
+		if nameplate.size != orb.stand.plate_size():
+			layout()                                       # (the name came in or changed: the plate's width with it)
+		_rows_visible()
 		calendar.queue_redraw()
 		party.queue_redraw()
 		pet.queue_redraw()
@@ -299,9 +582,79 @@ func _process_timed(_delta: float) -> void:
 		else:
 			var t := Time.get_time_dict_from_system()
 			_clock.text = "%02d:%02d" % [t.hour, t.minute]
-	if ui.event_tracker and not custom.has("quests"):    # the quest log sits under the tracker, at its own height
+	if lock_mode < 0 and not custom.is_empty() and Engine.get_process_frames() % 3 == 0:
+		_place_custom()                                    # (a piece grew or shrank: it keeps the edge it was put by)
+	elif not links.is_empty():
+		apply_links()                                      # (a linked piece grew or shrank: the one after it moves)
+	if ui.event_tracker and not custom.has("quests") and link_of("quests").is_empty():   # the quest log sits under the tracker, at its own height
 		var h: float = ui.event_tracker.content_height()
 		quests.position = ui.event_tracker.position + Vector2(ui.event_tracker.size.x - QUEST_W, h + 8.0 if h > 0.0 else 0.0)
+
+
+# ---------------------------------------------------------------- near death
+# (owner 2026-12-06: "a vignette and reddening of the screen border also happen when you start to get close to death.
+# We already have some work done for this because the big hits flash the edges of your screen. It should be togglable
+# in the options" - Options > Interface: LOW HEALTH VIGNETTE, settings.cfg [interface] low_health_vignette)
+## Under a third of your health the screen's corners darken and its edges redden, deeper the lower you are; under a
+## sixth they beat like a heart. Behind every piece of the HUD, over the world.
+const VIGNETTE_FROM := 0.35
+const VIGNETTE_SHADER := """shader_type canvas_item;
+uniform float k = 0.0;
+uniform float beat = 0.0;
+void fragment() {
+	vec2 uv = UV * 2.0 - 1.0;
+	float round_edge = smoothstep(0.45, 1.35, length(uv));
+	float square_edge = smoothstep(0.72, 1.0, max(abs(uv.x), abs(uv.y)));
+	float dark = round_edge * (0.35 + 0.4 * k);
+	float red = (square_edge * 0.75 + round_edge * 0.35) * (0.45 + 0.55 * k) * (0.8 + 0.35 * beat);
+	vec3 col = mix(vec3(0.0), vec3(0.55, 0.0, 0.0), clamp(red / max(dark + red, 0.001), 0.0, 1.0));
+	COLOR = vec4(col, clamp((dark + red) * k, 0.0, 0.85));
+}
+"""
+var _vignette: ColorRect
+var _vig_on := true
+var _vig_at := -10.0
+var _vig_k := 0.0
+
+
+func _build_vignette() -> void:
+	_vignette = ColorRect.new()
+	_vignette.name = "LowHealthVignette"
+	_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sh := Shader.new()
+	sh.code = VIGNETTE_SHADER
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	_vignette.material = m
+	_vignette.visible = false
+	add_child(_vignette)
+	move_child(_vignette, 0)
+
+
+func _tick_vignette(delta: float) -> void:
+	if _vignette == null:
+		return
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - _vig_at > 1.0:
+		_vig_at = now
+		_vig_on = bool(UiArt.load_settings().get_value("interface", "low_health_vignette", true))
+	var hp := clampf(PlayerData.health, 0.0, 1.0)
+	var want := 0.0
+	if _vig_on and hp > 0.0 and hp < VIGNETTE_FROM:
+		want = 1.0 - hp / VIGNETTE_FROM
+	_vig_k = move_toward(_vig_k, want, delta * 1.5)             # (it eases in and out, no snapping)
+	_vignette.visible = _vig_k > 0.005
+	if _vignette.visible:
+		_vignette.position = -position                         # (the whole screen, whatever the HUD's own size)
+		_vignette.size = ui.area() if ui else get_viewport_rect().size
+		var m := _vignette.material as ShaderMaterial
+		m.set_shader_parameter("k", _vig_k)
+		var beat := 0.0
+		if hp < VIGNETTE_FROM * 0.5:                              # (low: a heartbeat, quicker the lower)
+			var rate := lerpf(1.1, 1.9, 1.0 - hp / (VIGNETTE_FROM * 0.5))
+			var ph := fposmod(now * rate, 1.0)
+			beat = maxf(exp(-pow((ph - 0.05) / 0.06, 2.0)), 0.7 * exp(-pow((ph - 0.25) / 0.07, 2.0)))
+		m.set_shader_parameter("beat", beat)
 
 
 ## A piece of the HUD: outlined text and stone plates, as every part draws them.
@@ -314,6 +667,10 @@ class Part extends Control:
 
 	func text(f: Font, at: Vector2, s: String, fs: int, col: Color, align := HORIZONTAL_ALIGNMENT_LEFT, w := -1.0) -> void:
 		if paper_on():
+			if PSkin.con_of(col) != PSkin.NOT_CON:          # (a con colour: bright in a dark outline, as on the cards)
+				draw_string_outline(f, at, s, align, w, fs, maxi(3, roundi(fs * 0.28)), PSkin.CON_LINE)
+				draw_string(f, at, s, align, w, fs, col)
+				return
 			draw_string(f, at, s, align, w, fs, PSkin.ink_of(col))
 			return
 		draw_string_outline(f, at, s, align, w, fs, 2, Color(0, 0, 0, 0.85))
@@ -537,9 +894,13 @@ class Orb extends Part:
 	static func reload() -> void:
 		_show_at = -10.0
 
+	var stand: Control                   # the realm stand (realm_orb.gd: owner 2026-12-06)
+
 	func _init() -> void:
-		mouse_filter = Control.MOUSE_FILTER_STOP
+		mouse_filter = Control.MOUSE_FILTER_PASS         # (the stand is big: clicks on the world beside it go through)
 		tooltip_text = ""
+		stand = preload("res://game/ui/realm_orb.gd").new()
+		add_child(stand)
 
 	func _gui_input(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -551,7 +912,7 @@ class Orb extends Part:
 		return Vector2(ARC_R + 4, ARC_R + 2)
 
 	func _target_rect() -> Rect2:
-		return Rect2(-70, -34, 2 * ARC_R + 8 + 140, 30)
+		return Rect2(size.x * 0.5 - 150, -34, 300, 30)
 
 	func _draw() -> void:
 		var t_draw := Time.get_ticks_usec()
@@ -560,88 +921,131 @@ class Orb extends Part:
 
 
 	func _draw_timed() -> void:
+		pass                                             # (the target is a window of its own now: TargetWin)
+
+
+## The target (owner 2026-12-06: "'Target on the orb' just needs to be a floating target window that's separate from the
+## orb that can be enabled or disabled, and moved. It should have the same style options, and should have the targets
+## buffs and debuffs on it"): its name in its con colour and its level, its health as a liquid bar with the percent,
+## its debuffs (red-edged) and its buffs (green-edged) with their seconds - the server's #DBF / #BUF lists. Shown while
+## you have a target and Options > Interface > TARGET WINDOW is on; EDIT UI moves it; UI SETTINGS "target_win" its look.
+## A click on it: attack on / off.
+class TargetWin extends Part:
+	const W := 250.0
+	const ICON := 18.0
+
+	static func shown() -> bool:
+		return bool(UiArt.load_settings().get_value("interface", "orb_target", true))
+
+	func _init() -> void:
+		size = Vector2(W, 40)
+		mouse_filter = Control.MOUSE_FILTER_STOP
+
+	func _npc():
+		var v = Server.viewer()
+		if v == null or v.get("npcs") == null or v.npcs.target == null or not is_instance_valid(v.npcs.target):
+			return null
+		return v.npcs.target
+
+	func _gui_input(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			if not PlayerData.target.is_empty():
+				PlayerData.attack_toggle_requested.emit()
+				accept_event()
+
+	var _on_at := -10.0
+	var _on := true
+
+	func _process(_d: float) -> void:
+		if Engine.get_process_frames() % 3 != 0:
+			return
+		var now := Time.get_ticks_msec() / 1000.0
+		if now - _on_at > 1.0:
+			_on_at = now
+			_on = shown()
+		var editing: bool = hud != null and int(hud.get("lock_mode")) >= 0
+		var want := _on and (not PlayerData.target.is_empty() or editing)
+		if visible != want:
+			visible = want
+		if want:
+			var h := 40.0 + (ICON + 14.0 if not _effects().is_empty() else 0.0)
+			if size.y != h:
+				size = Vector2(W, h)
+			queue_redraw()
+
+	func _effects() -> Array:
+		var n = _npc()
+		var v = Server.viewer()
+		if n == null or v == null or v.get("npcs") == null:
+			return []
+		var oid := int(n.spawn.get("oid", -1))
+		var now := Time.get_ticks_msec()
+		var out := []
+		for pair in [["debuffs", false], ["buffs", true]]:
+			var src = v.npcs.get(String(pair[0]))
+			if src is Dictionary:
+				for e in (src as Dictionary).get(oid, []):
+					if int(e[1]) == 0 or int(e[1]) > now:
+						out.append([int(e[0]), int(e[1]), bool(pair[1])])
+		return out
+
+	var _shown_hp := 1.0
+	var _ghost := 1.0
+
+	func _draw() -> void:
+		var t := PlayerData.target
 		var f := UiArt.font(true)
 		var thin := UiArt.font(false)
-		var c := _centre()
-		var hp := clampf(PlayerData.health, 0.0, 1.0)
-		var en := clampf(PlayerData.endurance, 0.0, 1.0)
-		var pw := clampf(PlayerData.power, 0.0, 1.0)
-		var xp := clampf(PlayerData.exp_frac, 0.0, 1.0)
-		# the arcs: tracks, then endurance up the left and power up the right, the experience along the bottom
-		draw_arc(c, ARC_R, deg_to_rad(180), deg_to_rad(270), 32, Color(0, 0, 0, 0.7), ARC_W + 2.0, true)
-		draw_arc(c, ARC_R, deg_to_rad(270), deg_to_rad(360), 32, Color(0, 0, 0, 0.7), ARC_W + 2.0, true)
-		draw_arc(c, ARC_R, deg_to_rad(180), deg_to_rad(270), 32, GREEN.darkened(0.7), ARC_W, true)
-		draw_arc(c, ARC_R, deg_to_rad(270), deg_to_rad(360), 32, YELLOW.darkened(0.7), ARC_W, true)
-		if en > 0.005:
-			draw_arc(c, ARC_R, deg_to_rad(180), deg_to_rad(180 + 90 * en), 32, GREEN, ARC_W, true)
-		if pw > 0.005:
-			draw_arc(c, ARC_R, deg_to_rad(360 - 90 * pw), deg_to_rad(360), 32, YELLOW, ARC_W, true)
-		draw_arc(c, ARC_R, deg_to_rad(45), deg_to_rad(135), 40, Color(0, 0, 0, 0.7), 4.0, true)
-		draw_arc(c, ARC_R, deg_to_rad(45), deg_to_rad(135), 40, BLUE.darkened(0.65), 3.0, true)
-		if xp > 0.005:                                        # the experience, from the left round the bottom
-			draw_arc(c, ARC_R, deg_to_rad(135 - 90 * xp), deg_to_rad(135), 40, BLUE, 3.0, true)
-		# the orb: a dark glass ball filled with red up to the health level, a rim of the client's gold
-		draw_circle(c, ORB_R + 2.5, Color(0, 0, 0, 0.9))
-		draw_circle(c, ORB_R, RED_DARK)
-		if hp > 0.002:
-			var top := c.y + ORB_R - 2.0 * ORB_R * hp        # the chord's height
-			var n := 48
-			# the arc on the right from the bottom up to the level, across the chord, and down the left
-			var right := PackedVector2Array()
-			var left := PackedVector2Array()
-			for i in n + 1:
-				var ang := deg_to_rad(90.0) - deg_to_rad(180.0) * i / n
-				var p := c + Vector2(cos(ang), sin(ang)) * ORB_R
-				if p.y >= top:
-					right.append(p)
-					left.append(Vector2(2 * c.x - p.x, p.y))
-			if right.size() >= 2:
-				var poly := PackedVector2Array()
-				poly.append_array(right)
-				var half := sqrt(maxf(0.0, ORB_R * ORB_R - (top - c.y) * (top - c.y)))
-				poly.append(Vector2(c.x + half, top))
-				poly.append(Vector2(c.x - half, top))
-				left.reverse()
-				poly.append_array(left)
-				draw_colored_polygon(poly, RED)
-				draw_line(Vector2(c.x - half, top), Vector2(c.x + half, top), RED.lightened(0.35), 1.5, true)
-		# the glass: a highlight at the top left, a shadow at the bottom
-		draw_circle(c + Vector2(-ORB_R * 0.35, -ORB_R * 0.4), ORB_R * 0.28, Color(1, 1, 1, 0.08))
-		draw_arc(c, ORB_R - 1.5, deg_to_rad(20), deg_to_rad(160), 24, Color(0, 0, 0, 0.35), 3.0, true)
-		draw_arc(c, ORB_R, 0, TAU, 64, RIM, 2.0, true)
-		draw_arc(c, ORB_R + 1.5, 0, TAU, 64, RIM_HI, 1.0, true)
-		# the numbers
-		var hp_txt := "%d" % PlayerData.hp if PlayerData.max_hp > 1 else "%d%%" % roundi(hp * 100)
-		text(f, Vector2(c.x - ORB_R, c.y + 4), hp_txt, 14, UiArt.CREAM, HORIZONTAL_ALIGNMENT_CENTER, 2 * ORB_R)
-		text(thin, Vector2(c.x - ORB_R, c.y + 17), "%d%%" % roundi(hp * 100), 8, UiArt.CREAM, HORIZONTAL_ALIGNMENT_CENTER, 2 * ORB_R)
-		var endt := "%d" % PlayerData.end_pts
-		var powt := "%d" % PlayerData.power_pts if PlayerData.max_power > 0 else "-"
-		text(thin, Vector2(c.x - ARC_R - 2, c.y - ARC_R - 2), endt, 7, GREEN, HORIZONTAL_ALIGNMENT_LEFT)
-		text(thin, Vector2(c.x + ARC_R - 14, c.y - ARC_R - 2), powt, 7, YELLOW, HORIZONTAL_ALIGNMENT_RIGHT, 16)
-		# the name plate under the orb
-		# your level, and in brackets the level you fight your target at while scaled down to it (LevelScaling:
-		# owner 2026-11-03 "the effective level ... next to the actual level of the character in parenthesis")
-		var who := "%s  L%d" % [PlayerData.display_name().to_upper(), PlayerData.level]
-		var scaled := ""                                # (no "fighting at" level: the scaling stays out of sight, 2026-11-19)
-		var tw := f.get_string_size(who, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
-		var sw := f.get_string_size(scaled, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x if scaled != "" else 0.0
-		var np := Rect2(c.x - (tw + sw) * 0.5 - 8, c.y + ARC_R + 6, tw + sw + 16, 14)
-		plate(np)
-		text(f, Vector2(np.position.x + 8, np.position.y + 10.5), who, 9, UiArt.GOLD_HI)
-		if scaled != "":
-			text(f, Vector2(np.position.x + 8 + tw, np.position.y + 10.5), scaled, 9, Color(1.0, 0.6, 0.25))
-		# the target plate above: name in its con colour, its health
-		var t := PlayerData.target
-		if not t.is_empty() and show_target():
-			var tr := _target_rect()
-			plate(tr)
-			var hpf := clampf(float(t.get("health", 1.0)), 0.0, 1.0)
-			var bar := Rect2(tr.position.x + 6, tr.position.y + 17, tr.size.x - 12, 8)
-			draw_rect(bar, Color(0.05, 0.02, 0.02, 0.95))
-			draw_rect(Rect2(bar.position, Vector2(bar.size.x * hpf, bar.size.y)), RED)
-			draw_rect(bar, RIM.darkened(0.3), false, 1.0)
-			text(f, Vector2(tr.position.x + 6, tr.position.y + 12), String(t.get("name", "")).to_upper(), 9, t.get("con_color", UiArt.CREAM), HORIZONTAL_ALIGNMENT_LEFT, tr.size.x - 40)
-			text(thin, Vector2(tr.position.x + tr.size.x - 34, tr.position.y + 12), "%d%%" % roundi(hpf * 100), 8, UiArt.CREAM, HORIZONTAL_ALIGNMENT_RIGHT, 28)
+		var name_s := String(t.get("name", "TARGET")).to_upper() if not t.is_empty() else "TARGET"
+		var col: Color = t.get("con_color", UiArt.CREAM)
+		var n = _npc()
+		var hpf := clampf(float(n.state.health) if n != null else float(t.get("health", 1.0)), 0.0, 1.0)
+		var lvl := int(n.state.level) if n != null else int(t.get("level", 0))
+		# the name in its con colour (ink of it on parchment), its level at the right
+		text(f, Vector2(10, 16), name_s, 11, col, HORIZONTAL_ALIGNMENT_LEFT, W - 70)
+		if lvl > 0:
+			text(thin, Vector2(W - 60, 16), "L%d" % lvl, 10, UiArt.CREAM, HORIZONTAL_ALIGNMENT_RIGHT, 50)
+		# the health: a liquid bar, what was lost draining behind it
+		var bar := Rect2(10, 22, W - 20, 10)
+		_shown_hp = lerpf(_shown_hp, hpf, 0.3)
+		_ghost = maxf(hpf, move_toward(_ghost, hpf, 0.008))
+		draw_rect(bar.grow(1.0), Color(0, 0, 0, 0.85))
+		draw_rect(bar, Color(0.07, 0.03, 0.03, 0.95))
+		if _ghost > _shown_hp:
+			draw_rect(Rect2(bar.position + Vector2(bar.size.x * _shown_hp, 0), Vector2(bar.size.x * (_ghost - _shown_hp), bar.size.y)), Color(0.95, 0.5, 0.4, 0.45))
+		if _shown_hp > 0.0:
+			var xf := bar.position.x + bar.size.x * _shown_hp
+			var now := Time.get_ticks_msec() / 1000.0
+			var pts := PackedVector2Array([bar.position])
+			for i in 7:
+				var y := bar.position.y + bar.size.y * i / 6.0
+				pts.append(Vector2(clampf(xf + (0.0 if _shown_hp >= 0.999 else 1.3 * sin(y * 1.2 + now * 8.0)), bar.position.x, bar.end.x), y))
+			pts.append(Vector2(bar.position.x, bar.end.y))
+			draw_colored_polygon(pts, RED)
+			draw_rect(Rect2(bar.position, Vector2(xf - bar.position.x, 3)), Color(1, 1, 1, 0.22))
+			draw_rect(Rect2(bar.position + Vector2(0, 6), Vector2(xf - bar.position.x, 4)), Color(0, 0, 0, 0.18))
+		var pct := "%d%%" % roundi(hpf * 100)
+		draw_string_outline(thin, Vector2(bar.position.x, bar.end.y - 1), pct, HORIZONTAL_ALIGNMENT_CENTER, bar.size.x, 9, 3, Color(0, 0, 0, 0.9))
+		draw_string(thin, Vector2(bar.position.x, bar.end.y - 1), pct, HORIZONTAL_ALIGNMENT_CENTER, bar.size.x, 9, Color(1, 1, 1))
+		# its effects: debuffs first (a red edge), then buffs (a green one), the seconds under each
+		var x := 10.0
+		var y := 38.0
+		var now_ms := Time.get_ticks_msec()
+		for e in _effects():
+			if x + ICON > W - 8:
+				break
+			var ic := Server.skill_icon("spell", int(e[0]))
+			var tex: Texture2D = ItemDb.icon(int(ic[0]))
+			var box := Rect2(x, y, ICON, ICON)
+			draw_rect(box.grow(1.5), Color(0.2, 0.75, 0.25) if bool(e[2]) else Color(0.75, 0.08, 0.06))
+			if tex:
+				draw_texture_rect(tex, box, false)
+			if int(e[1]) > 0:
+				var secs := ceili((int(e[1]) - now_ms) / 1000.0)
+				var txt := "%d" % secs if secs < 60 else "%dm" % ceili(secs / 60.0)
+				draw_string_outline(thin, Vector2(x, y + ICON + 9), txt, HORIZONTAL_ALIGNMENT_CENTER, ICON, 8, 2, Color(0, 0, 0, 0.9))
+				draw_string(thin, Vector2(x, y + ICON + 9), txt, HORIZONTAL_ALIGNMENT_CENTER, ICON, 8, Color(1, 1, 1))
+			x += ICON + 5.0
 
 
 ## The party, top left: a row per member - name, level and class, health bar with the power bar under it. The member
@@ -652,6 +1056,7 @@ class Party extends Part:
 	const ROW := 22.0 + GAP
 	const BTNS := [["KICK", "/disband %s"]]                  # (no LEAD: the bots can't lead a group)
 	const BTN_W := 34.0
+	const PAD := 9.0                                       # the members kept in from the sheet's edges (owner 2026-12-06)
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP
@@ -667,12 +1072,12 @@ class Party extends Part:
 				and String(PlayerData.target.get("name", "")) == String(m.get("name", ""))
 
 	func _btn_rect(row: int, k: int) -> Rect2:
-		return Rect2(PARTY_W - 4 - (BTNS.size() - k) * (BTN_W + 2), row * ROW + 2, BTN_W, 10)
+		return Rect2(PARTY_W - PAD - (BTNS.size() - k) * (BTN_W + 2), PAD + row * ROW + 2, BTN_W, 10)
 
 	func _gui_input(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			var rows: Array = PlayerData.group_rows()
-			var i := int(event.position.y / ROW)
+			var i := int((event.position.y - PAD) / ROW)
 			if i >= 0 and i < rows.size() and not bool(rows[i].get("me", false)):
 				if leading() and selected(rows[i]):
 					for k in BTNS.size():
@@ -694,7 +1099,7 @@ class Party extends Part:
 			return
 		var n: int = PlayerData.group_rows().size()
 		sheet(n > 0)
-		var want := Vector2(PARTY_W, maxf(n, 1) * ROW - GAP + 2.0)
+		var want := Vector2(PARTY_W, maxf(n, 1) * ROW - GAP + 2.0 * PAD)
 		if size != want:
 			size = want
 
@@ -708,21 +1113,23 @@ class Party extends Part:
 		var thin := UiArt.font(false)
 		for i in rows.size():
 			var m: Dictionary = rows[i]
-			var y := i * ROW
-			var r := Rect2(0, y, PARTY_W, ROW - GAP)
-			plate(r)
+			# (one sheet for the whole group - no box round each member - and a faint rule between them; owner 2026-12-06:
+			# "each group member looks like has a border that's not a part of the window ... too close to the edge")
+			var y := PAD + i * ROW
+			var r := Rect2(PAD - 3, y - 2, PARTY_W - 2 * PAD + 6, ROW - GAP + 3)
+			if i > 0:
+				draw_line(Vector2(PAD, y - GAP * 0.5 - 1), Vector2(PARTY_W - PAD, y - GAP * 0.5 - 1), line_col(Color(RIM, 0.35)), 1.0)
 			var sel := selected(m)
 			if sel:
-				draw_rect(r.grow(-1), Color(RIM_HI, 0.18))
-				draw_rect(r, RIM_HI, false, 2.0)
+				draw_rect(r, Color(RIM_HI, 0.16))
 			var who := String(m.get("name", "")).to_upper()
 			var tag := "L%d %s" % [int(m.get("level", 0)), String(m.get("class_name", "")).to_upper()]
 			# their colour on the map beside the name (owner 2026-11-12): a triangle, your companion's a star
 			if not bool(m.get("me", false)):
 				var comp := String(PlayerData.get_meta("companion", "")) if PlayerData.has_meta("companion") else ""
 				var mk := {"colour": preload("res://game/ui/group_marks.gd").row_colour(rows, i), "star": comp != "" and String(m.get("name", "")) == comp}
-				preload("res://game/ui/group_marks.gd").draw_member(self, Vector2(10, y + 7), mk, 0.85)
-			text(f, Vector2(18, y + 10), who, 8, UiArt.GOLD_HI if bool(m.get("me", false)) or sel else UiArt.CREAM, \
+				preload("res://game/ui/group_marks.gd").draw_member(self, Vector2(PAD + 4, y + 7), mk, 0.85)
+			text(f, Vector2(PAD + 12, y + 10), who, 8, UiArt.GOLD_HI if bool(m.get("me", false)) or sel else UiArt.CREAM, \
 					HORIZONTAL_ALIGNMENT_LEFT, PARTY_W - 102 if sel else -1.0)
 			if sel and leading():
 				for k in BTNS.size():
@@ -731,11 +1138,11 @@ class Party extends Part:
 					draw_rect(br, RIM_HI, false, 1.0)
 					text(thin, Vector2(br.position.x, br.position.y + 8), String(BTNS[k][0]), 7, UiArt.CREAM, HORIZONTAL_ALIGNMENT_CENTER, BTN_W)
 			else:
-				text(thin, Vector2(PARTY_W - 6 - 90, y + 10), tag, 7, UiArt.DIM, HORIZONTAL_ALIGNMENT_RIGHT, 90)
-			var hb := Rect2(6, y + 13, PARTY_W - 12, 5)
+				text(thin, Vector2(PARTY_W - PAD - 90, y + 10), tag, 7, UiArt.DIM, HORIZONTAL_ALIGNMENT_RIGHT, 90)
+			var hb := Rect2(PAD, y + 13, PARTY_W - 2 * PAD, 5)
 			draw_rect(hb, Color(PSkin.TAN, 0.45) if paper_on() else RED_DARK)
 			draw_rect(Rect2(hb.position, Vector2(hb.size.x * clampf(float(m.get("hp", 0.0)), 0.0, 1.0), hb.size.y)), RED)
-			var pb := Rect2(6, y + 19, PARTY_W - 12, 2)
+			var pb := Rect2(PAD, y + 19, PARTY_W - 2 * PAD, 2)
 			draw_rect(pb, Color(PSkin.TAN, 0.45) if paper_on() else YELLOW.darkened(0.75))
 			draw_rect(Rect2(pb.position, Vector2(pb.size.x * clampf(float(m.get("power", 0.0)), 0.0, 1.0), pb.size.y)), YELLOW)
 
@@ -837,6 +1244,8 @@ class QuestLog extends Part:
 		if all.is_empty():
 			return 0.0
 		var list := all.slice(0, MAX)
+		var pins = preload("res://game/quests/quest_pins.gd")
+		pins.order = list.map(func(e): return String(e[0]))   # (the numbers the map, minimap and compass use)
 		var f := UiArt.font(true, "quests")
 		var k := UiArt.text_scale("quests")               # (its text size: the log drawn bigger from its top right)
 		if not is_equal_approx(scale.x, k):
@@ -844,13 +1253,20 @@ class QuestLog extends Part:
 			scale = Vector2(k, k)
 		var ink := Color(0.30, 0.15, 0.08)
 		var soft := Color(0.42, 0.28, 0.16)
+		var head := Color(0.55, 0.12, 0.06)
+		if not paper_on():                                # (Classic Stone / Simple: light writing - owner 2026-12-06)
+			ink = Color(0.93, 0.9, 0.82)
+			soft = Color(0.78, 0.73, 0.62)
+			head = Color(1.0, 0.78, 0.45)
 		var y := PAD
 		if drawing:
 			draw_string(f, Vector2(PAD, y + 10), "QUESTS", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, soft)
 			draw_line(Vector2(PAD, y + 15), Vector2(QUEST_W - PAD, y + 15), Color(ink, 0.45), 1.0)
 		y += 21.0
 		var first := true
+		var num := 0
 		for e in list:
+			num += 1
 			if not first:
 				if drawing:
 					draw_line(Vector2(PAD, y), Vector2(QUEST_W - PAD, y), Color(ink, 0.22), 1.0)
@@ -858,22 +1274,29 @@ class QuestLog extends Part:
 			first = false
 			# (the recommended level, con-coloured when it's above you - JournalWindow.level_color - in ink)
 			var rec := int(e[2]) if e.size() > 2 else 0
-			var col: Color = Color(0.55, 0.12, 0.06)
+			var col: Color = head
 			var lw := 0.0
 			if rec > 0:
 				var lc := JournalWindow.level_color(rec, UiArt.GOLD_HI)
 				var lv := "LV %d" % rec
 				lw = f.get_string_size(lv, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
 				if drawing:
-					var pc: Color = soft if lc == UiArt.GOLD_HI else PSkin.ink_of(lc)
+					var pc: Color = soft if lc == UiArt.GOLD_HI else (PSkin.ink_of(lc) if paper_on() else lc)
 					draw_string(f, Vector2(QUEST_W - PAD - lw, y + 11), lv, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, pc)
-			var tl: Array = UiArt.wrap(f, String(e[0]), 12, QUEST_W - 2 * PAD - lw - 6, 2)
+			# its number, as its goal's pin on the map, minimap and compass (owner 2026-12-06)
+			if drawing:
+				pins.draw_pin(self, Vector2(PAD + 7, y + 7), num, 0.72)
+			var tl: Array = UiArt.wrap(f, String(e[0]), 12, QUEST_W - 2 * PAD - lw - 6 - 18, 2)
 			for i in tl.size():
 				if drawing:
-					draw_string(f, Vector2(PAD, y + 11), String(tl[i]), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, col)
+					draw_string(f, Vector2(PAD + 18, y + 11), String(tl[i]), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, col)
 				y += 15.0
 			y += 2.0
-			for g in e[1]:
+			var gl: Array = (e[1] as Array).duplicate()
+			for p in pins.numbered():
+				if int(p.n) == num and w_zone() >= 0 and pins.elsewhere(p, w_zone()) != "":
+					gl.append("(" + pins.elsewhere(p, w_zone()) + ")")
+			for g in gl:
 				var lines: Array = UiArt.wrap(f, String(g), 10, QUEST_W - 2 * PAD - 12, 6)
 				for i in lines.size():
 					if drawing:
@@ -892,6 +1315,9 @@ class QuestLog extends Part:
 
 	func height() -> float:
 		return _height * scale.y
+
+	func w_zone() -> int:
+		return Server.current_zone_id() if Server.active else -1
 
 	static func _fit(f: Font, s: String, fs: int, w: float) -> String:
 		return UiArt.fit(f, s, fs, w)
@@ -1042,11 +1468,36 @@ class Minimap extends Part:
 				continue
 			draw_circle(mp, 3.5, Color(0.08, 0.05, 0.0))
 			draw_circle(mp, 2.5, col)
+		# your gravestone (grave_mark.gd): past the rim, pointed to like a goal
+		var gu: Vector2 = preload("res://game/ui/grave_mark.gd").units_in(z)
+		if gu != Vector2.INF:
+			var gp: Vector2 = at.call(gu)
+			if inside.call(gp):
+				preload("res://game/ui/grave_mark.gd").draw_stone(self, gp, 1.0)
+			else:
+				edges.append([gp, Color(0.88, 0.87, 0.82), false])
 		for b in WorldLink.bot_dots():
 			var bp: Vector2 = at.call(Vector2(b.x, b.z) / 0.025)
 			if inside.call(bp):
 				draw_circle(bp, 2.6, Color(0.02, 0.08, 0.02))
 				draw_circle(bp, 1.8, Color(0.3, 0.95, 0.3))
+		# your tracked quests' goals, numbered as the tracker (owner 2026-12-06), past the rim pinned to it
+		var pin_lib = preload("res://game/quests/quest_pins.gd")
+		var pin_edges: Array = []
+		for pin in pin_lib.numbered():
+			var lp: Vector3 = pin_lib.local(pin, z)
+			if lp == Vector3.INF:
+				continue
+			var pp: Vector2 = at.call(Vector2(lp.x, lp.z) / 0.025)
+			if inside.call(pp):
+				if float(pin.r) > 0.0:                       # an area to search: its ring
+					var rr: float = float(pin.r) / 0.025 / mr.size.x * k
+					if rr > 10.0:
+						var pc: Color = pin_lib.colour(int(pin.n))
+						draw_arc(pp, rr, 0.0, TAU, 40, Color(pc.r, pc.g, pc.b, 0.6), 1.5)
+				pin_lib.draw_pin(self, pp, int(pin.n), 0.8)
+			else:
+				pin_edges.append([pp, int(pin.n)])
 		for cpn in WorldLink.companion_dots():
 			var cp: Vector2 = at.call(Vector2(cpn.x, cpn.z) / 0.025)
 			if inside.call(cp):
@@ -1085,6 +1536,7 @@ class Minimap extends Part:
 				var pts := PackedVector2Array([ep + Vector2(0, -4), ep + Vector2(4, 0), ep + Vector2(0, 4), ep + Vector2(-4, 0)])
 				draw_colored_polygon(pts, col)
 		_edge_marks(edges)
+		_edge_pins(pin_edges)
 		# you, in the middle
 		var p := w.player as Player
 		var c := size * 0.5
@@ -1121,6 +1573,23 @@ class Minimap extends Part:
 	## What lies beyond the minimap at this zoom (owner 2026-11-04: "an icon or indicator ... that alerts you to where
 	## an event is if you're not able to see it at your current zoom level ... Same with quest objectives"): a glowing
 	## pointer pinned to the rim in its direction, until it comes into the minimap. Events are diamonds, quest goals dots.
+	func _edge_pins(pe: Array) -> void:
+		var c := size * 0.5
+		var half := c - Vector2(12, 12)
+		for e in pe:
+			var d: Vector2 = (e[0] as Vector2) - c
+			if d.length() < 0.001:
+				continue
+			var t := minf(half.x / maxf(absf(d.x), 0.001), half.y / maxf(absf(d.y), 0.001))
+			var at: Vector2 = c + d * t
+			var dir := d.normalized()
+			var side := Vector2(-dir.y, dir.x)
+			var col: Color = preload("res://game/quests/quest_pins.gd").colour(int(e[1]))
+			var tip := at + dir * 12.0
+			draw_colored_polygon(PackedVector2Array([tip, at + dir * 5.0 + side * 6.0, at + dir * 5.0 - side * 6.0]), Color(0.08, 0.05, 0.0))
+			draw_colored_polygon(PackedVector2Array([at + dir * 11.0, at + dir * 5.5 + side * 4.5, at + dir * 5.5 - side * 4.5]), col)
+			preload("res://game/quests/quest_pins.gd").draw_pin(self, at, int(e[1]), 0.7)
+
 	func _edge_marks(edges: Array) -> void:
 		var c := size * 0.5
 		var half := c - Vector2(10, 10)
@@ -1306,9 +1775,38 @@ class LootFeed extends Part:
 	const COIN_COLS := [Color(0.75, 0.85, 1.0), Color(0.85, 0.9, 0.95), Color(1.0, 0.82, 0.3), Color(0.8, 0.8, 0.82),
 			Color(0.85, 0.5, 0.3)]
 	var rows: Array = []                                 # [{kind, name, count, icon, quality, value, con, t, y}]
+	## Its look (UI SETTINGS: LOOT FEED - owner 2026-12-06: "make sure they're included into the looks so they look like
+	## they belong"): each row a slip of the style's sheet - parchment in ink, carved stone with its gold, dark glass.
+	var _st := "simple"
+	var _st_at := -10.0
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func paper_on() -> bool:
+		return _st == "parchment"
+
+	## A row's slip in the feed's style, `a` its fade, `edge` the colour the item cons.
+	func _slip(r: Rect2, edge: Color, a: float) -> void:
+		a *= UiOpacity.value("loot")
+		match _st:
+			"parchment":
+				draw_rect(r, Color(0.86, 0.77, 0.58, 0.95 * a))
+				draw_rect(Rect2(r.position, Vector2(r.size.x, 2)), Color(1.0, 0.95, 0.8, 0.5 * a))
+				draw_rect(Rect2(r.position + Vector2(0, r.size.y - 2), Vector2(r.size.x, 2)), Color(0.45, 0.3, 0.15, 0.35 * a))
+				draw_rect(r, Color(0.42, 0.27, 0.12, 0.85 * a), false, 1.0)
+				draw_rect(Rect2(r.position, Vector2(4, r.size.y)), Color(edge.darkened(0.25), 0.95 * a))
+			"stone":
+				draw_rect(r, Color(0.15, 0.15, 0.16, 0.95 * a))
+				draw_rect(Rect2(r.position, Vector2(r.size.x, 1.5)), Color(1, 1, 1, 0.14 * a))
+				draw_rect(Rect2(r.position + Vector2(0, r.size.y - 1.5), Vector2(r.size.x, 1.5)), Color(0, 0, 0, 0.45 * a))
+				draw_rect(r.grow(-2.5), Color(0.78, 0.62, 0.3, 0.35 * a), false, 1.0)       # (its gold inlay)
+				draw_rect(r, Color(0.05, 0.05, 0.05, 0.9 * a), false, 1.0)
+				draw_rect(Rect2(r.position, Vector2(3, r.size.y)), Color(edge, 0.95 * a))
+			_:
+				draw_rect(r, Color(0.03, 0.03, 0.035, 0.72 * a))
+				draw_rect(Rect2(r.position, Vector2(3, r.size.y)), Color(edge, 0.95 * a))
+				draw_rect(r, Color(edge.r, edge.g, edge.b, 0.55 * a), false, 1.0)
 
 	## One "#LOOT|" line (after the prefix): "i|count|model|quality|value|level|con|kind|name" or "m|copper".
 	func receive(line: String) -> void:
@@ -1354,6 +1852,9 @@ class LootFeed extends Part:
 
 	func _draw_timed() -> void:
 		var now := Time.get_ticks_msec() / 1000.0
+		if now - _st_at > 1.0:
+			_st_at = now
+			_st = UiSkin.style_of("loot")
 		var f := UiArt.font(true)
 		var thin := UiArt.font(false)
 		for o in rows:
@@ -1367,9 +1868,7 @@ class LootFeed extends Part:
 			if String(o.kind) == "trash":
 				edge = ItemTooltip.CON[-3]
 			var r := Rect2(x, y + 1, W - x, ROW - 3)
-			draw_rect(r, Color(0.03, 0.03, 0.035, 0.72 * a))
-			draw_rect(Rect2(r.position, Vector2(3, r.size.y)), Color(edge, 0.95 * a))
-			draw_rect(r, Color(edge.r, edge.g, edge.b, 0.55 * a), false, 1.0)
+			_slip(r, edge, a)
 			var ic := Rect2(x + 7, y + 3, 24, 24)
 			if String(o.kind) == "money":
 				draw_circle(ic.get_center(), 9.0, Color(0.35, 0.22, 0.05, a))
@@ -1387,7 +1886,7 @@ class LootFeed extends Part:
 				_coins(f, W - 6, y + 19, int(o.value), a)
 				continue
 			var nm := ("%dx " % int(o.count) if int(o.count) > 1 else "") + String(o.name)
-			var name_col: Color = Color(edge, a) if String(o.kind) == "item" else (Color(1.0, 0.85, 0.45, a) if String(o.kind) == "currency" else Color(0.75, 0.73, 0.7, a))
+			var name_col: Color = Color(edge.darkened(0.45) if _st == "parchment" else edge, a) if String(o.kind) == "item" else (Color(1.0, 0.85, 0.45, a) if String(o.kind) == "currency" else Color(0.75, 0.73, 0.7, a))
 			text(f, Vector2(tx, y + 13), QuestLog._fit(f, nm, 9, W - tx - 8), 9, name_col)
 			var sub := "CURRENCY" if String(o.kind) == "currency" else ("JUNK" if String(o.kind) == "trash" else ("QUA %d%%" % int(o.quality) if int(o.quality) > 0 else ""))
 			text(thin, Vector2(tx, y + 25), sub, 7, Color(UiArt.DIM, a))

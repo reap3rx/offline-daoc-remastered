@@ -43,8 +43,12 @@ namespace DOL.GS
                 if (owner is not GameNPC n || n is GameBot || n.ObjectState != GameObject.eObjectState.Active)
                     return;
                 string line = Line(n);
+                string good = Line(n, true);
                 foreach (GamePlayer p in n.GetPlayersInRadius(WorldMgr.VISIBILITY_DISTANCE))
+                {
                     NewClient.Send(p, line);
+                    NewClient.Send(p, good);
+                }
             }
             catch (Exception e)
             {
@@ -52,16 +56,17 @@ namespace DOL.GS
             }
         }
 
-        /// <summary>A monster's harmful effects as the client reads them.</summary>
-        public static string Line(GameNPC n)
+        /// <summary>A monster's harmful effects as the client reads them; good = its helpful ones instead ("#BUF|", the
+        /// target window's buffs: owner 2026-12-06, "should have the targets buffs and debuffs on it").</summary>
+        public static string Line(GameNPC n, bool good = false)
         {
-            var sb = new StringBuilder("#DBF|").Append(n.ObjectID).Append('|');
+            var sb = new StringBuilder(good ? "#BUF|" : "#DBF|").Append(n.ObjectID).Append('|');
             var seen = new HashSet<ushort>();
             List<ECSGameSpellEffect> list = n.effectListComponent?.GetSpellEffects();
             if (list != null)
                 foreach (ECSGameSpellEffect e in list)
                 {
-                    if (e == null || e.IsDisabled || e.HasPositiveEffect || e is ECSImmunityEffect)
+                    if (e == null || e.IsDisabled || e.HasPositiveEffect != good || e is ECSImmunityEffect)
                         continue;
                     ushort icon = e.Icon;
                     if (icon == 0 || !seen.Add(icon))

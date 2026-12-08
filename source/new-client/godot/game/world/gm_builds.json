@@ -1,0 +1,117 @@
+{
+	"version": 1,
+	"saved": 1796532239.7138615,
+	"zones": {
+		"200": [
+			{
+				"model": "Hut (Round)",
+				"cat": "Houses & Huts",
+				"file": "models/hcelthut.gltf",
+				"zone": 200,
+				"ambient": false,
+				"yaw": 105.0,
+				"scale": 0.7,
+				"name": "Grain Store",
+				"group": "Mag Mell",
+				"note": "Short Measures quest. If it;s possible, make the door able to open.",
+				"clear": 0.0,
+				"pos": [
+					720.53,
+					132.34,
+					207.99
+				],
+				"lift": 0.3,
+				"id": "gm-20261205-223100-2",
+				"placed": "2026-12-05 22:31",
+				"edited": "2026-12-05 22:36"
+			},
+			{
+				"model": "Wearyall House",
+				"cat": "Houses & Huts",
+				"file": "models/bwearyhouse.gltf",
+				"zone": 52,
+				"ambient": false,
+				"yaw": 285.0,
+				"scale": 0.9,
+				"name": "Eithne's cottage",
+				"group": "Mag Mell",
+				"note": "Eithne for Changling quest, placed on or near her porch",
+				"clear": 0.0,
+				"pos": [
+					616.15,
+					127.91,
+					158.89
+				],
+				"lift": -1.9,
+				"id": "gm-20261205-224235-3",
+				"placed": "2026-12-05 22:42",
+				"edited": "2026-12-05 22:45"
+			},
+			{
+				"model": "StumpHouse",
+				"cat": "Houses & Huts",
+				"file": "models/stumphouse.gltf",
+				"zone": 183,
+				"ambient": false,
+				"yaw": 150.0,
+				"scale": 1.2,
+				"name": "Wise Woman Brid's house",
+				"group": "Mag Mell Outskirts",
+				"note": "Wise Woman Brid, Changling quest. In the hut.",
+				"clear": 0.0,
+				"pos": [
+					754.29,
+					130.92,
+					51.19
+				],
+				"lift": -0.4,
+				"id": "gm-20261205-224735-4",
+				"placed": "2026-12-05 22:47",
+				"edited": "2026-12-05 22:48"
+			},
+			{
+				"model": "Shroom Ring",
+				"cat": "Trees & Plants",
+				"file": "models/h-shroomring.gltf",
+				"zone": 201,
+				"ambient": false,
+				"yaw": 0.0,
+				"scale": 1.35,
+				"name": "",
+				"group": "Mag Mell Outskirts",
+				"note": "",
+				"clear": 0.0,
+				"pos": [
+					749.97,
+					141.31,
+					51.41
+				],
+				"lift": -0.3,
+				"id": "gm-20261205-225510-8",
+				"placed": "2026-12-05 22:55",
+				"edited": "2026-12-05 22:55"
+			},
+			{
+				"model": "Hshroombrella",
+				"cat": "Trees & Plants",
+				"file": "models/hshroombrella.gltf",
+				"zone": 14,
+				"ambient": false,
+				"yaw": 0.0,
+				"scale": 1.0,
+				"name": "",
+				"group": "Mag Mell Outskirts",
+				"note": "",
+				"clear": 0.0,
+				"pos": [
+					753.61,
+					133.0,
+					63.72
+				],
+				"lift": 0.0,
+				"id": "gm-20261205-225616-9",
+				"placed": "2026-12-05 22:56"
+			}
+		]
+	}
+}

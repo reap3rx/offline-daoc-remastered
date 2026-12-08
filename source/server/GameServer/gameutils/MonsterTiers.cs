@@ -359,6 +359,11 @@ namespace DOL.GS
         // Eclipse's Void spells by level - 12.9% of a monster's health a cast at level 1, 11% at 25, 7.4% at 50 before this)
         public static readonly double[] SpellCurve = { 1.369, 0.4316, 0.4365, 0.309, 0.2375, 0.2882, 0.2295 };
         public const double SpellCasts = 10;
+        // ... and on top of the fitted curve, a lift for casters, most at the low levels (owner 2026-12-08: "we need their
+        // spells to be a bit more powerful, especially lower level ... it might be worth doing at least 10% more power" -
+        // without the 2026-11-19 overshoot): the baseline's ten casts to a green become about 7.7 at levels 1-5, 8.3 at 15,
+        // 8.9 at 25 and 9.1 from 35 (a trained caster's steadier rolls bring theirs down from there, as before).
+        public static readonly double[] SpellLift = { 1.30, 1.30, 1.20, 1.12, 1.10, 1.10, 1.10 };
 
         static double CurveAt(double[] curve, int level)
         {
@@ -432,7 +437,7 @@ namespace DOL.GS
                 caster = owner;
             if (caster is not (GamePlayer or GameBot))
                 return 1.0;
-            return CurveAt(SpellCurve, caster.Level);
+            return CurveAt(SpellCurve, caster.Level) * CurveAt(SpellLift, caster.Level);
         }
 
         static string TuningFile => System.IO.Path.Combine(GameServer.Instance.Configuration.RootDirectory, "tier-tuning.txt");

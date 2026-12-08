@@ -54,9 +54,8 @@ func _collect() -> void:
 		for e in ui.modern.movable():
 			if e[2] != null and is_instance_valid(e[2]):
 				_items.append({"id": String(e[0]), "name": String(e[1]), "kind": "hud", "ctrl": e[2]})
-	if _ac():
-		_items.append({"id": "lights", "name": "STYLE LIGHTS", "kind": "ac"})
-		_items.append({"id": "flash", "name": "DEFENSE TEXT", "kind": "ac"})
+	# (Action Combat's own pieces are gone from here, owner 2026-12-06: no STYLE LIGHTS - the combat-style buttons on the
+	# bars show them - and no DEFENSE TEXT - it's your own combat text now, Options > ANIMATIONS > COMBAT TEXT)
 
 
 ## An item's frame on the screen (pixels).
@@ -82,10 +81,19 @@ func _move(it: Dictionary, screen_delta: Vector2) -> void:
 			ac.hud.queue_redraw()
 		return
 	var c: Control = it.ctrl
+	if ui.modern and String(it.kind) == "hud":             # (a linked piece: the whole group moves, by its first)
+		var root := String(ui.modern.link_root(String(it.id)))
+		if root != String(it.id):
+			for other in _items:
+				if String(other.id) == root and String(other.kind) == "hud":
+					c = other.ctrl
 	var par := c.get_parent() as CanvasItem
 	var d2 := par.get_global_transform_with_canvas().affine_inverse().basis_xform(screen_delta) if par else screen_delta
 	var area: Vector2 = ui.area()
 	c.position = (c.position + d2).clamp(Vector2.ZERO, (area - c.size).max(Vector2.ZERO))
+	if ui.modern:
+		ui.modern.apply_links()
+	_find_snap(it)
 
 
 func _let_go(it: Dictionary) -> void:
@@ -95,11 +103,24 @@ func _let_go(it: Dictionary) -> void:
 			ac._save_layout()
 		return
 	if ui.modern:
-		ui.modern.keep_place(String(it.id), it.ctrl)
+		if not _snap.is_empty():                           # (edges together: the two linked)
+			ui.modern.add_link(String(_snap.a), String(_snap.b), String(_snap.side), float(_snap.off))
+		_snap = {}
+		# the group's places kept, every piece in it, at once
+		var root := String(ui.modern.link_root(String(it.id)))
+		var group: Array = []
+		for other in _items:
+			if String(other.kind) == "hud" and String(ui.modern.link_root(String(other.id))) == root:
+				group.append([String(other.id), other.ctrl])
+		ui.modern.keep_places(group)
 
 
 func _input_on_view(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed and _unlock_at(event.position):
+			_view.accept_event()
+			_view.queue_redraw()
+			return
 		if event.pressed:
 			_drag = _at(event.position)
 			_from = event.position
@@ -174,6 +195,12 @@ func _pad_button(e: InputEventJoypadButton) -> void:
 			return
 		JOY_BUTTON_Y:
 			_switch_layout(not (ui.modern and ui.modern.pad_mode))
+		JOY_BUTTON_X:                                      # (the controller's unlock: the picked piece's links undone)
+			if ui.modern and String(_items[_pad_sel].kind) == "hud":
+				var id := String(_items[_pad_sel].id)
+				for l in ui.modern.links.duplicate():
+					if String(l.a) == id or String(l.b) == id:
+						ui.modern.remove_link(l)
 		_:
 			if dirs.has(e.button_index):
 				var d: Vector2 = dirs[e.button_index]
@@ -261,10 +288,111 @@ func _draw_frames() -> void:
 			_view.draw_rect(r.grow(3.0), Color(0.45, 0.85, 1.0, 1.0), false, 2.0)   # (held by the controller)
 		_view.draw_rect(r, Color(1.0, 0.82, 0.35, 0.16 if hot else 0.07))
 		_view.draw_rect(r, Color(1.0, 0.82, 0.35, 1.0 if hot else 0.7), false, 2.0 if hot else 1.0)
+		if not _snap.is_empty() and String(_items[i].id) in [String(_snap.a), String(_snap.b)] and String(_items[i].kind) == "hud":
+			_view.draw_rect(r, Color(0.3, 0.65, 1.0, 0.25))       # (edges together: these two link when let go)
+			_view.draw_rect(r.grow(2.0), Color(0.35, 0.7, 1.0, 1.0), false, 3.0)
 		var label := String(_items[i].name)
 		var at := r.position + Vector2(4, fs + 2)
 		_view.draw_string_outline(f, at, label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 3, Color(0, 0, 0, 0.9))
 		_view.draw_string(f, at, label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1.0, 0.86, 0.45))
+	_draw_locks()
+
+
+# ---------------------------------------------------------------- linking (ModernHud.links)
+const SNAP := 12.0                    # pixels: edges this close link
+const LOCK := 16.0
+var _snap := {}                       # the link a let-go would make: {a, b, side, off}
+
+
+func _ctrl(id: String) -> Control:
+	for it in _items:
+		if String(it.id) == id and String(it.kind) == "hud":
+			return it.ctrl
+	return null
+
+
+## While a piece is dragged: another's edge near one of its edges (and the two side by side along it) - the nearest.
+func _find_snap(it: Dictionary) -> void:
+	_snap = {}
+	if ui.modern == null or String(it.kind) != "hud":
+		return
+	var mod = ui.modern
+	var x := String(it.id)
+	var rx: Rect2 = mod.canvas_rect(it.ctrl)
+	if rx.size == Vector2.ZERO:
+		return
+	var k: float = ui.root.scale.x if ui.root else 1.0
+	var best := SNAP
+	for other in _items:
+		if String(other.kind) != "hud" or String(other.id) == x:
+			continue
+		var y := String(other.id)
+		if mod.link_root(y) == mod.link_root(x):
+			continue                                     # (already one group)
+		var ry: Rect2 = mod.canvas_rect(other.ctrl)
+		if ry.size == Vector2.ZERO:
+			continue
+		var over_x := minf(rx.end.x, ry.end.x) - maxf(rx.position.x, ry.position.x)
+		var over_y := minf(rx.end.y, ry.end.y) - maxf(rx.position.y, ry.position.y)
+		var tries := []
+		if over_x > 8.0:
+			tries.append([absf(rx.position.y - ry.end.y), y, x, "v", (rx.position.x - ry.position.x) / k])   # x under y
+			tries.append([absf(ry.position.y - rx.end.y), x, y, "v", (ry.position.x - rx.position.x) / k])   # y under x
+		if over_y > 8.0:
+			tries.append([absf(rx.position.x - ry.end.x), y, x, "h", (rx.position.y - ry.position.y) / k])   # x right of y
+			tries.append([absf(ry.position.x - rx.end.x), x, y, "h", (ry.position.y - rx.position.y) / k])   # y right of x
+		for t in tries:
+			if float(t[0]) < best and mod.can_link(String(t[1]), String(t[2])):
+				best = float(t[0])
+				_snap = {"a": t[1], "b": t[2], "side": t[3], "off": t[4]}
+
+
+## Each link's lock, between the two on the edge they share.
+func _lock_rects() -> Array:
+	var out := []
+	if ui.modern == null:
+		return out
+	for l in ui.modern.links:
+		var a := _ctrl(String(l.a))
+		var b := _ctrl(String(l.b))
+		if a == null or b == null:
+			continue
+		var ra: Rect2 = ui.modern.canvas_rect(a)
+		var rb: Rect2 = b.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, b.size)
+		var at: Vector2
+		if String(l.side) == "v":
+			var lo := maxf(ra.position.x, rb.position.x)
+			var hi := minf(ra.end.x, rb.end.x) if ra.size.x > 0.0 else rb.end.x
+			at = Vector2((lo + hi) * 0.5, (ra.end.y + rb.position.y) * 0.5)
+		else:
+			var lo2 := maxf(ra.position.y, rb.position.y)
+			var hi2 := minf(ra.end.y, rb.end.y) if ra.size.y > 0.0 else rb.end.y
+			at = Vector2((ra.end.x + rb.position.x) * 0.5, (lo2 + hi2) * 0.5)
+		out.append([l, Rect2(at - Vector2(LOCK, LOCK) * 0.5, Vector2(LOCK, LOCK))])
+	return out
+
+
+func _unlock_at(p: Vector2) -> bool:
+	for lr in _lock_rects():
+		if (lr[1] as Rect2).grow(3.0).has_point(p):
+			ui.modern.remove_link(lr[0])
+			return true
+	return false
+
+
+## A small gold padlock on a dark disc (blue while the pointer is on it: click to unlink).
+func _draw_locks() -> void:
+	var mp := _view.get_local_mouse_position()
+	for lr in _lock_rects():
+		var r: Rect2 = lr[1]
+		var c := r.get_center()
+		var hot := r.grow(3.0).has_point(mp)
+		var col := Color(0.4, 0.75, 1.0) if hot else Color(1.0, 0.82, 0.35)
+		_view.draw_circle(c, LOCK * 0.62, Color(0.04, 0.035, 0.03, 0.92))
+		_view.draw_arc(c, LOCK * 0.62, 0.0, TAU, 20, col, 1.5)
+		_view.draw_rect(Rect2(c + Vector2(-4.5, -1.0), Vector2(9, 7)), col)
+		_view.draw_arc(c + Vector2(0, -1.5), 3.2, PI, TAU, 10, col, 1.6)
+		_view.draw_rect(Rect2(c + Vector2(-0.75, 1.0), Vector2(1.5, 3)), Color(0.04, 0.035, 0.03))
 
 
 func _build_panel() -> void:
@@ -279,8 +407,10 @@ func _build_panel() -> void:
 	box.add_theme_constant_override("separation", 6)
 	_panel.add_child(box)
 	box.add_child(UiArt.label("EDIT UI", 12, UiArt.GOLD_HI))
-	var hint := UiArt.label("Drag any framed piece to move it. Windows move by their title bars. Controller: point at a "
-			+ "piece with the stick or step to it with the d-pad, A takes hold of it (move it with the left stick), A puts it down, Y switches the layout, B ends.",
+	var hint := UiArt.label("Drag any framed piece to move it. Windows move by their title bars. Bring two pieces' edges "
+			+ "together (they turn blue) to link them: they move as one and keep clear of each other as they grow - click "
+			+ "the lock between them to unlink. Controller: point at a "
+			+ "piece with the stick or step to it with the d-pad, A takes hold of it (move it with the left stick), A puts it down, X unlinks it, Y switches the layout, B ends.",
 			9, UiArt.CREAM)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD
 	hint.custom_minimum_size = Vector2(250, 0)
@@ -314,6 +444,8 @@ func _build_panel() -> void:
 	if ac:
 		box.add_child(UiArt.label("ACTION COMBAT - SHOW", 9, UiArt.DIM))
 		for part in AC.PARTS:
+			if String(part[0]) in ["lights", "flash"]:
+				continue
 			var cb := CheckBox.new()
 			cb.text = String(part[1])
 			cb.focus_mode = Control.FOCUS_NONE

@@ -1298,6 +1298,475 @@
    "pose": "sit",
    "shown_if": "md_two_signs:king",
    "idle": "The King has my letter. I dream about what was in it that I never had time to read.\n\nThe huscarls are good company. They don't look in the well. Sensible men."
+  },
+  {
+   "id": "md_kept_smyga",
+   "zone": 100,
+   "realm": 2,
+   "name": "Smyga",
+   "model": 1,
+   "level": 1,
+   "pos": [
+    964.8,
+    800.0
+   ],
+   "equipment": null,
+   "replaces": true,
+   "shown_if": "md_cq_smyga&!md_cq_smyga"
+  },
+  {
+   "id": "md_kept_spat",
+   "zone": 100,
+   "realm": 2,
+   "name": "Spat",
+   "model": 1,
+   "level": 1,
+   "pos": [
+    851.1,
+    1024.2
+   ],
+   "equipment": null,
+   "replaces": true,
+   "shown_if": "md_cq_spat&!md_cq_spat"
+  },
+  {
+   "id": "md_kept_hrrgyf",
+   "zone": 100,
+   "realm": 2,
+   "name": "Hrrgyf",
+   "model": 1,
+   "level": 1,
+   "pos": [
+    294.2,
+    644.2
+   ],
+   "equipment": null,
+   "replaces": true,
+   "shown_if": "md_cq_beast&!md_cq_beast"
+  },
+  {
+   "id": "md_kept_quirk",
+   "zone": 100,
+   "realm": 2,
+   "name": "Quirk",
+   "model": 1,
+   "level": 1,
+   "pos": [
+    285.1,
+    843.9
+   ],
+   "equipment": null,
+   "replaces": true,
+   "shown_if": "md_cq_quirk&!md_cq_quirk"
+  },
+  {
+   "id": "md_aegan",
+   "zone": 100,
+   "realm": 2,
+   "name": "Aegan",
+   "model": 232,
+   "level": 50,
+   "pos": [
+    1256.0,
+    1296.0
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "replaces": true,
+   "hidden_if": "md_cq_hunt",
+   "idle": "(An old hunter by his cart, threading a bone needle with a leather thong.)\n\nYou've young eyes. Good. Mine aren't what they were."
+  },
+  {
+   "id": "md_aegan_after",
+   "zone": 100,
+   "realm": 2,
+   "name": "Aegan",
+   "model": 232,
+   "level": 50,
+   "pos": [
+    1256.0,
+    1296.0
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "shown_if": "md_cq_hunt",
+   "idle": "(The old hunter, packing a travel bag, badly, the way a man packs who hasn't been anywhere in twenty years.)\n\nHaggerfel. Up the road. I can walk that. ...Can't I?"
+  },
+  {
+   "id": "md_helen",
+   "zone": 100,
+   "realm": 2,
+   "name": "Helen",
+   "model": 197,
+   "level": 41,
+   "pos": [
+    1300.8,
+    735.2
+   ],
+   "equipment": "ee804d77-9638-45b6-8a3c-4506ee4738d4",
+   "replaces": true,
+   "idle": "(A dwarf woman in Haggerfel, with flour on her hands and a ring she keeps turning.)"
+  },
+  {
+   "id": "md_rinda_after",
+   "zone": 100,
+   "realm": 2,
+   "name": "Dwarven Guard Rinda",
+   "model": 238,
+   "level": 50,
+   "pos": [
+    1295.8,
+    736.8
+   ],
+   "equipment": "DwarvenGuardRinda",
+   "shown_if": "md_cq_keys",
+   "idle": "(The gate guard, patting a heavy iron chain round her neck every so often, just to check.)\n\nStill there."
+  },
+  {
+   "id": "md_rinda",
+   "zone": 100,
+   "realm": 2,
+   "name": "Dwarven Guard Rinda",
+   "model": 238,
+   "level": 50,
+   "pos": [
+    1295.8,
+    736.8
+   ],
+   "equipment": "DwarvenGuardRinda",
+   "replaces": true,
+   "hidden_if": "md_cq_keys",
+   "idle": "(A dwarf guard at Haggerfel's gate, patting every pocket she has, twice.)\n\nNot there. Not there either."
+  },
+  {
+   "id": "md_bolli",
+   "zone": 100,
+   "realm": 2,
+   "name": "Bolli",
+   "model": 231,
+   "level": 30,
+   "pos": [
+    1233.5,
+    1256.1
+   ],
+   "equipment": "MidLeatherDark",
+   "replaces": true,
+   "pose": "sit",
+   "idle": "(An old leatherworker on a stool with a half-scraped hide across his knees and nothing to scrape it with.)",
+   "hidden_if": "md_cq_bolli"
+  },
+  {
+   "id": "md_bolli_after",
+   "zone": 100,
+   "realm": 2,
+   "name": "Bolli",
+   "model": 231,
+   "level": 30,
+   "pos": [
+    1233.5,
+    1256.1
+   ],
+   "equipment": "MidLeatherDark",
+   "shown_if": "md_cq_bolli",
+   "pose": "sit",
+   "idle": "(The old leatherworker, scraping a hide with his father's knife. On his step, a second hide, scraped clean and even, that he didn't do.)\n\nCame back better. Don't tell anyone."
+  },
+  {
+   "id": "md_carr",
+   "zone": 100,
+   "realm": 2,
+   "name": "Carr",
+   "model": 249,
+   "level": 8,
+   "pos": [
+    1157.1,
+    1266.5
+   ],
+   "equipment": null,
+   "replaces": true,
+   "pose": "sit",
+   "hidden_if": "md_cq_anklebiter",
+   "idle": "(A hobgoblin in a too-big Norse tunic, sitting very straight on a tree-stump, as if someone might take it.)\n\nCarr live in Mularn now. Carr have a STUMP."
+  },
+  {
+   "id": "md_carr_watch",
+   "zone": 100,
+   "realm": 2,
+   "name": "Carr",
+   "model": 249,
+   "level": 8,
+   "pos": [
+    1157.1,
+    1266.5
+   ],
+   "equipment": null,
+   "pose": "sit",
+   "shown_if": "md_cq_anklebiter",
+   "hidden_if": "md_cq_smyga",
+   "idle": "(Carr on his stump, facing the road, eyes wide open.)\n\nCarr watch road now. Carr sleep with eyes open."
+  },
+  {
+   "id": "md_carr_chief",
+   "zone": 100,
+   "realm": 2,
+   "name": "Carr",
+   "model": 249,
+   "level": 10,
+   "pos": [
+    976.0,
+    781.0
+   ],
+   "equipment": null,
+   "pose": "sit",
+   "shown_if": "md_cq_smyga:chief",
+   "idle": "(Carr, on an upturned keg in the hobgoblin camp, one ear bitten ragged, with hobgoblins sitting round him.)\n\nCarr chief now. New rule: no biting Mularn. Some no like rules. ...Carr have one ear less. Is still good rule."
+  },
+  {
+   "id": "md_hob_sit1",
+   "zone": 100,
+   "realm": 2,
+   "name": "hobgoblin",
+   "model": 249,
+   "level": 6,
+   "pos": [
+    968.0,
+    788.0
+   ],
+   "equipment": null,
+   "template": 60162171,
+   "pose": "sit",
+   "shown_if": "md_cq_smyga:chief,md_cq_smyga/s2",
+   "idle": "(A hobgoblin sitting in the dirt, waiting to be told what to bite.)"
+  },
+  {
+   "id": "md_hob_sit2",
+   "zone": 100,
+   "realm": 2,
+   "name": "hobgoblin",
+   "model": 249,
+   "level": 6,
+   "pos": [
+    978.0,
+    787.0
+   ],
+   "equipment": null,
+   "template": 60162171,
+   "pose": "sit",
+   "shown_if": "md_cq_smyga:chief,md_cq_smyga/s2",
+   "idle": "(A hobgoblin sitting in the dirt, waiting to be told what to bite.)"
+  },
+  {
+   "id": "md_hob_sit3",
+   "zone": 100,
+   "realm": 2,
+   "name": "hobgoblin",
+   "model": 249,
+   "level": 6,
+   "pos": [
+    974.0,
+    792.0
+   ],
+   "equipment": null,
+   "template": 60162171,
+   "pose": "sit",
+   "shown_if": "md_cq_smyga:chief,md_cq_smyga/s2",
+   "idle": "(A hobgoblin sitting in the dirt, waiting to be told what to bite.)"
+  },
+  {
+   "id": "md_hob_chief",
+   "zone": 100,
+   "realm": 2,
+   "name": "Grubnak",
+   "model": 249,
+   "level": 11,
+   "pos": [
+    976.0,
+    781.0
+   ],
+   "equipment": null,
+   "template": 60162171,
+   "size": 75,
+   "pose": "sit",
+   "shown_if": "md_cq_smyga:stump",
+   "idle": "(A big hobgoblin on the keg where Smyga sat, gnawing a dwarf's boot.)\n\nGrubnak chief now. Grubnak bite road. Bite Mularn soon. Bite little Carr, one day."
+  },
+  {
+   "id": "md_carr_stump",
+   "zone": 100,
+   "realm": 2,
+   "name": "Carr",
+   "model": 249,
+   "level": 8,
+   "pos": [
+    1157.1,
+    1266.5
+   ],
+   "equipment": null,
+   "pose": "sit",
+   "shown_if": "md_cq_smyga:stump",
+   "idle": "(Carr on his stump, eating an apple, very slowly, enjoying every bite.)\n\nCarr have stump. Carr have apple. Nobody bite Carr. ...Is good life."
+  },
+  {
+   "id": "md_vik",
+   "zone": 100,
+   "realm": 2,
+   "name": "Vik",
+   "model": 224,
+   "level": 41,
+   "pos": [
+    617.6,
+    1386.0
+   ],
+   "equipment": "d433c409-0944-4c41-982b-84d2c6efe1c6",
+   "replaces": true,
+   "hidden_if": "md_cq_spat",
+   "pose": "sit",
+   "idle": "(A trader sitting by a broken cart and his campfire, glaring at the hills.)\n\nSpat. It's always Spat."
+  },
+  {
+   "id": "md_vik_tail",
+   "zone": 100,
+   "realm": 2,
+   "name": "Vik",
+   "model": 224,
+   "level": 41,
+   "pos": [
+    617.6,
+    1386.0
+   ],
+   "equipment": "d433c409-0944-4c41-982b-84d2c6efe1c6",
+   "pose": "sit",
+   "shown_if": "md_cq_spat",
+   "hidden_if": "md_cq_beast",
+   "idle": "(Vik, by his broken cart, with a ragged half-tail tied to the cart-shaft.)\n\nNo axle yet. But no Spat, either."
+  },
+  {
+   "id": "md_vik_axle",
+   "zone": 100,
+   "realm": 2,
+   "name": "Vik",
+   "model": 224,
+   "level": 41,
+   "pos": [
+    617.6,
+    1386.0
+   ],
+   "equipment": "d433c409-0944-4c41-982b-84d2c6efe1c6",
+   "shown_if": "md_cq_beast",
+   "pose": "sit",
+   "idle": "(Vik, crouched by his cart with a new axle across his knees, swearing at it.)\n\nDvalin by the end of the week. If the axle fits. If the mule doesn't bolt again. If there are no more cats."
+  },
+  {
+   "id": "md_hallmund",
+   "zone": 100,
+   "realm": 2,
+   "name": "Hallmund",
+   "model": 235,
+   "level": 12,
+   "pos": [
+    1320.0,
+    738.9
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "hidden_if": "md_cq_quirk",
+   "idle": "(A young dwarf smith at his mother's side, doing his own work and the apprentice's, with one eye on her.)"
+  },
+  {
+   "id": "md_hallmund_bellows",
+   "zone": 100,
+   "realm": 2,
+   "name": "Hallmund",
+   "model": 235,
+   "level": 12,
+   "pos": [
+    1320.0,
+    738.9
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "shown_if": "md_cq_quirk:fair",
+   "idle": "(Hallmund, back to fetching and carrying, while the huldu works the hammer at Hilde's side.)\n\nBetter than me. I said it, didn't I. ...I just didn't think I'd have to watch."
+  },
+  {
+   "id": "md_hallmund_kept",
+   "zone": 100,
+   "realm": 2,
+   "name": "Hallmund",
+   "model": 235,
+   "level": 12,
+   "pos": [
+    1320.0,
+    738.9
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "shown_if": "md_cq_quirk:took",
+   "idle": "(Hallmund at his mother's right hand. The new forge pulls its draught from the bottom, they say, and burns hot.)\n\nShe tells everyone it was her idea. I let her."
+  },
+  {
+   "id": "md_quirk_comes",
+   "zone": 100,
+   "realm": 2,
+   "name": "Quirk",
+   "model": 127,
+   "level": 6,
+   "pos": [
+    1314.0,
+    739.9
+   ],
+   "equipment": null,
+   "during": [
+    "md_cq_quirk/s4",
+    "md_cq_quirk/s5"
+   ],
+   "idle": "(The huldu, clutching his rolled-up plans, standing as far from Hilde as he can and still be there.)"
+  },
+  {
+   "id": "md_quirk_wiped",
+   "zone": 100,
+   "realm": 2,
+   "name": "Quirk",
+   "model": 127,
+   "level": 6,
+   "pos": [
+    285.1,
+    843.9
+   ],
+   "equipment": null,
+   "pose": "sit",
+   "shown_if": "md_cq_quirk:took",
+   "idle": "(The huldu outside his tent, with his slate on his knees, wiped clean. He doesn't draw on it.)"
+  },
+  {
+   "id": "md_quirk",
+   "zone": 100,
+   "realm": 2,
+   "name": "Quirk",
+   "model": 127,
+   "level": 6,
+   "pos": [
+    285.1,
+    843.9
+   ],
+   "equipment": null,
+   "replaces": true,
+   "during": [
+    "md_cq_quirk/s1"
+   ],
+   "hidden_if": "md_cq_quirk/s2",
+   "pose": "sit",
+   "idle": "(A huldu with soot-black hands and a dwarf's leather apron, sitting outside a tent, drawing on a slate.)"
+  },
+  {
+   "id": "md_quirk_forge",
+   "zone": 100,
+   "realm": 2,
+   "name": "Quirk",
+   "model": 127,
+   "level": 6,
+   "pos": [
+    1314.0,
+    739.9
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "shown_if": "md_cq_quirk:fair",
+   "idle": "(The huldu, working the hammer at Hilde's side, very carefully not looking at her.)\n\nShe says 'Quirk's draught' when she shows people the new forge. Through her teeth. But she says it."
   }
  ],
  "quests": [
@@ -5080,6 +5549,1184 @@
    "accept": "-",
    "waiting": "Sit with me at the well.",
    "requires": "md_preacher"
+  },
+  {
+   "id": "md_cq_hunt",
+   "title": "Learn the Hunt",
+   "level": 2,
+   "giver": "md_aegan",
+   "summary": "Old Aegan wants five mauler-cub claws for a gift to his daughter Helen in Haggerfel - and a young hunter to fetch them.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(An old hunter by a cart, threading a needle with a leather thong.)\n\nYou've the look of someone who's never hunted anything that bites back. Want to learn?",
+     "replies": [
+      {
+       "text": "What would I hunt?",
+       "go": "what"
+      },
+      {
+       "text": "Not today.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "what",
+     "say": "Mauler cubs. Black bears, young ones, big as a dog and twice as mean. The sows leave them to fend for themselves at this age, and they fend by eating anything they find. They're thick in the fields just past Haggerfel, up the north road.\n\nFive claws. A good hunter takes what they need, and no more.",
+     "replies": [
+      {
+       "text": "What are the claws for?",
+       "go": "for"
+      }
+     ]
+    },
+    {
+     "id": "for",
+     "say": "My daughter, Helen. She's in Haggerfel, and she's a grown woman now, and I'm told there's to be a wedding. A string of claws, for her neck. A hunter's daughter should have one.\n\n(He doesn't look at you while he says it.)",
+     "replies": [
+      {
+       "text": "Five claws.",
+       "accept": true,
+       "say": "Up the north road, the fields just past Haggerfel. Mind their mothers aren't far off."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "kill",
+     "zone": 100,
+     "at": [
+      1225.0,
+      690.0
+     ],
+     "radius": 25,
+     "goal": "Hunt five mauler cubs in the fields just past Haggerfel",
+     "count": 5,
+     "target": "black mauler cub",
+     "scene": "Five claws, black and hooked, each as long as your thumb. The cubs fought harder than anything that small has a right to."
+    },
+    {
+     "id": "s2",
+     "type": "talk",
+     "npc": "md_aegan",
+     "goal": "Bring the claws to Aegan, by his cart in Mularn",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He takes them one by one, turns each to the light, and threads them on the thong between knots.)\n\nGood. Clean. You'll make a hunter.",
+       "replies": [
+        {
+         "text": "Will you take it to her?",
+         "go": "take"
+        }
+       ]
+      },
+      {
+       "id": "take",
+       "say": "Me? No. My knees. The road.\n\n(He holds the string out to you.)\n\nYou take it. Haggerfel, up the north road. Helen. Tell her it's from her father.",
+       "replies": [
+        {
+         "text": "I'll take it to her.",
+         "done": true,
+         "say": "Up the north road. Helen. ...Tell her it's from her father."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "npc": "md_helen",
+     "goal": "Take the string of claws to Helen in Haggerfel",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(She looks at the claws for a long time.)\n\nFrom him. Of course it is.",
+       "replies": [
+        {
+         "text": "He said a hunter's daughter should have one.",
+         "go": "should"
+        }
+       ]
+      },
+      {
+       "id": "should",
+       "say": "A hunter's daughter. I asked him to come to my wedding. That's all. Come and stand there. Twenty miles up a good road.\n\nHe sends me claws.\n\n(She puts the string on anyway.)\n\nTell him I'm wearing them. And tell him the wedding's in a month, and there's a chair with his name on it, and if it's empty I'll know why.",
+       "replies": [
+        {
+         "text": "I'll tell him.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "type": "talk",
+     "npc": "md_aegan",
+     "goal": "Tell Aegan, in Mularn, what Helen said",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He doesn't look up from the needle.)\n\nWell? Did she like them?",
+       "replies": [
+        {
+         "text": "She's wearing them. And the wedding's in a month, and there's a chair with your name on it.",
+         "go": "chair"
+        }
+       ]
+      },
+      {
+       "id": "chair",
+       "say": "(The needle stops.)\n\nA chair. With my name.\n\n...My knees. The road.\n\n(He looks at the north road for a long time.)\n\nIt's twenty miles. That's nothing. I've walked twenty miles after a wounded elk. Here - for the claws. I'll need my bag.",
+       "replies": [
+        {
+         "text": "It's a good road.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "default"
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "For bringing them. Helen says thank you. ...So do I.",
+     "recap": "Old Aegan sent you after five mauler-cub claws for a necklace for his daughter Helen in Haggerfel. She'd asked him to come to her wedding. She's wearing the claws - and Aegan is packing.",
+     "rewards": {
+      "xp_pct": 70,
+      "copper_per_level": 59,
+      "marks": 6,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "Up the north road, the fields just past Haggerfel. Five claws."
+  },
+  {
+   "id": "md_cq_keys",
+   "title": "Rinda's Lost Keys",
+   "level": 3,
+   "giver": "md_rinda",
+   "summary": "Dwarven Guard Rinda has lost the keys to Haggerfel's lock-up, and her captain is due back tonight.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(A dwarf guard patting her pockets.)\n\nYou haven't seen a ring of keys? Iron, three keys, one big one?",
+     "replies": [
+      {
+       "text": "Where did you lose them?",
+       "go": "where"
+      },
+      {
+       "text": "Sorry, no.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "where",
+     "say": "If I knew that they wouldn't be lost.\n\n...I sat down in the fields this morning for my bread, out on the road north. When I got up, my belt-pouch was open. And there were hobgoblins about - snake-finders, the little sniffing ones. They'll take anything that rattles.",
+     "replies": [
+      {
+       "text": "And if they've got them?",
+       "go": "if"
+      }
+     ]
+    },
+    {
+     "id": "if",
+     "say": "The big key opens the lock-up. If my captain comes back tonight and finds the lock-up open and me with no keys, I'll be standing gate till I'm two hundred.\n\nPlease.",
+     "replies": [
+      {
+       "text": "I'll find your keys.",
+       "accept": true,
+       "say": "The fields north of the town, up the road. Follow the sniffing."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "kill",
+     "zone": 100,
+     "at": [
+      1238.0,
+      600.0
+     ],
+     "radius": 25,
+     "goal": "Catch the snake-finders in the fields north of Haggerfel",
+     "count": 2,
+     "target": "hobgoblin snake-finder",
+     "scene": "One of the snake-finders drops an iron key-ring with two keys on it. The big one isn't there.\n\nNear by, a black mauler cub is sitting in the grass looking pleased with itself, and rather fat.",
+     "last_words": "Not us! Cub took! Fat cub ate shiny! Ate it!"
+    },
+    {
+     "id": "s2",
+     "type": "kill",
+     "zone": 100,
+     "at": [
+      1244.0,
+      612.0
+     ],
+     "radius": 25,
+     "goal": "Deal with the fat mauler cub",
+     "count": 1,
+     "mob": {
+      "template": 60158449,
+      "name": "a fat mauler cub",
+      "level": 2,
+      "tier": "green"
+     },
+     "scene": "The cub coughs, and coughs, and brings up the big iron key with a great deal of other things. You rinse it in a puddle. Twice.",
+     "ambush": true,
+     "give": {
+      "name": "Rinda's keys"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "npc": "md_rinda",
+     "goal": "Bring the keys back to Rinda at Haggerfel's gate",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(She snatches them.)\n\nAll three! Where was the big one?",
+       "replies": [
+        {
+         "text": "In a bear cub.",
+         "go": "bear"
+        }
+       ]
+      },
+      {
+       "id": "bear",
+       "say": "In a -\n\n(She looks at the key. She smells the key.)\n\n...I'm not going to ask. I'm going to put it on a chain round my neck and never take it off. Here. For your trouble, and your nose.",
+       "replies": [
+        {
+         "text": "Keep it on a chain.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "default",
+     "take": "Rinda's keys"
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "For your trouble, and your nose.",
+     "recap": "Dwarven Guard Rinda lost the keys to Haggerfel's lock-up in the fields. The snake-finders had the ring; a fat mauler cub had swallowed the big key. You got it back. Mostly clean.",
+     "rewards": {
+      "xp_pct": 65,
+      "copper_per_level": 55,
+      "marks": 6,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "The fields north of the town. Follow the sniffing."
+  },
+  {
+   "id": "md_cq_bolli",
+   "title": "Bolli's Knife",
+   "level": 3,
+   "giver": "md_bolli",
+   "summary": "Something took old Bolli's skinning knife right off his bench - and left a little footprint in the tallow.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(An old leatherworker with a hide across his knees.)\n\nHello! I'm sure I know you. No? My memory. ...Have you seen my knife?",
+     "replies": [
+      {
+       "text": "What kind of knife?",
+       "go": "knife"
+      },
+      {
+       "text": "Sorry.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "knife",
+     "say": "My skinning knife. Bone handle, my father's mark on it. On the bench last night. Gone this morning. And in the tallow-pot, this.\n\n(He shows you a footprint in the grease: small, long-toed, not quite a child's.)",
+     "replies": [
+      {
+       "text": "Whose is that?",
+       "go": "whose"
+      }
+     ]
+    },
+    {
+     "id": "whose",
+     "say": "Huldu. One of the lurkers - the hidden folk's scavengers, that live out in the western woods. They never used to come into town. This summer they do - at night, for anything with an edge. They keep caches. Hollow logs, holes under stones.\n\nI'm too old to go hunting huldu. I'm too old to buy a new knife, too.",
+     "replies": [
+      {
+       "text": "I'll find your knife.",
+       "accept": true,
+       "say": "West, into the woods where Hallvard was cutting. Look for a hollow log with a smell of tallow."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "search",
+     "zone": 100,
+     "at": [
+      494.0,
+      897.0
+     ],
+     "goal": "Find the lurkers' cache in the western woods, where Hallvard was cutting",
+     "scene": "A hollow log stuffed with stolen things: a sheep-shears, three spoons, a cheese-knife - and a skinning knife with a bone handle and an old maker's mark.\n\nBehind you, someone hisses. They want it back.",
+     "clue": {
+      "name": "a hollow log that smells of tallow",
+      "model": 3470
+     },
+     "give": {
+      "name": "Bolli's skinning knife"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "kill",
+     "zone": 100,
+     "at": [
+      500.0,
+      893.0
+     ],
+     "radius": 25,
+     "goal": "Fend off the lurkers",
+     "count": 2,
+     "from": [
+      514.0,
+      883.0
+     ],
+     "mob": {
+      "template": 60162261,
+      "name": "huldu lurker",
+      "level": 3,
+      "tier": "green"
+     },
+     "scene": "The lurkers give up and melt back into the trees, chittering. One of them was carrying a scraped hide, badly done.",
+     "ambush": true
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "npc": "md_bolli",
+     "goal": "Bring the knife back to Bolli in Mularn",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He holds the knife up and turns it until the mark catches the light.)\n\nThat's it. That's my father's.",
+       "replies": [
+        {
+         "text": "One of them had a hide - badly scraped. I think they're trying to learn.",
+         "go": "learn"
+        }
+       ]
+      },
+      {
+       "id": "learn",
+       "say": "Learn? The huldu?\n\n(He laughs.)\n\nWell, if they're going to steal a man's knife they might as well use it properly. Maybe I'll leave a bad hide out on the step one night, and see if it comes back better. ...Don't tell anyone.",
+       "replies": [
+        {
+         "text": "Your secret's safe.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "default",
+     "take": "Bolli's skinning knife"
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "For the knife. And keep the secret.",
+     "recap": "A huldu lurker took old Bolli's skinning knife from his bench. You found it in their cache in the western woods - along with a hide one of them had tried to scrape. He means to leave them a bad hide on his step, and see if it comes back better.",
+     "rewards": {
+      "xp_pct": 65,
+      "copper_per_level": 55,
+      "marks": 6,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "West, the woods where Hallvard was cutting. A hollow log that smells of tallow."
+  },
+  {
+   "id": "md_cq_anklebiter",
+   "title": "Defeat the Hobgoblin Anklebiter",
+   "level": 8,
+   "giver": "md_carr",
+   "summary": "Carr left the hobgoblins to live in Mularn. Now his old tribe's bully, Anklebiter, has come to drag him back.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(A hobgoblin on a tree-stump, sitting very straight.)\n\nCarr live in Mularn now. Carr have a stump. You not take stump?",
+     "replies": [
+      {
+       "text": "I don't want your stump.",
+       "go": "stump"
+      },
+      {
+       "text": "Enjoy your stump.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "stump",
+     "say": "Good. Carr leave hobgoblins. Carr no like hobgoblins! Bite, bite, steal, bite. Carr want stump and quiet.\n\nBut Smyga - he chief - he no like Carr leave. He send Anklebiter. Anklebiter big. Anklebiter bite ANKLES.",
+     "replies": [
+      {
+       "text": "Where are they?",
+       "go": "where"
+      }
+     ]
+    },
+    {
+     "id": "where",
+     "say": "Camp. West of dwarf-town Haggerfel, in the trees. Many hobgoblin. You go, you make noise, Anklebiter come out. He always come out for noise.\n\nPlease. Carr like stump.",
+     "replies": [
+      {
+       "text": "I'll deal with Anklebiter.",
+       "accept": true,
+       "say": "The camp west of Haggerfel, in the trees. Make noise."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "kill",
+     "zone": 100,
+     "at": [
+      980.0,
+      790.0
+     ],
+     "radius": 25,
+     "goal": "Make some noise at the hobgoblins' camp west of Haggerfel",
+     "count": 3,
+     "mob": {
+      "template": 60162171,
+      "name": "hobgoblin raider",
+      "level": 6,
+      "tier": "green"
+     },
+     "scene": "The noise brings what Carr said it would. Something big comes out of the biggest tent, picking its teeth with a dwarf's spoon."
+    },
+    {
+     "id": "s2",
+     "type": "kill",
+     "zone": 100,
+     "at": [
+      972.0,
+      784.0
+     ],
+     "radius": 25,
+     "goal": "Defeat Anklebiter",
+     "count": 1,
+     "mob": {
+      "template": 60162171,
+      "name": "Anklebiter",
+      "level": 9,
+      "tier": "yellow",
+      "size": 55
+     },
+     "scene": "Anklebiter goes down. Tucked in his belt is a scrap of hide with a drawing on it: a hobgoblin on a stump, a big X through it, and a picture of a cooking-pot.",
+     "ambush": true,
+     "give": {
+      "name": "Smyga's orders"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "npc": "md_carr",
+     "goal": "Bring Smyga's orders to Carr in Mularn",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He studies the drawing upside down, then the right way up.)\n\nThat Carr. That stump. That... pot.\n\n(He goes a funny colour.)",
+       "replies": [
+        {
+         "text": "Smyga wants you in the pot.",
+         "go": "pot"
+        }
+       ]
+      },
+      {
+       "id": "pot",
+       "say": "Smyga ALWAYS want Carr in pot. Carr too clever. Smyga no like clever.\n\nYou kill Anklebiter. Now Smyga come himself. ...Carr need think. Carr think best on stump.",
+       "replies": [
+        {
+         "text": "Think, then.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "default",
+     "take": "Smyga's orders"
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "Carr give you this. Carr find it. Not steal. FIND.",
+     "recap": "Carr the hobgoblin left his tribe to live in Mularn. Their chief, Smyga, sent Anklebiter to drag him back for the cooking-pot. You killed Anklebiter at their camp west of Haggerfel.",
+     "rewards": {
+      "xp_pct": 70,
+      "copper_per_level": 59,
+      "marks": 7,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "The camp west of Haggerfel. Make noise.",
+   "chain": "Carr's Stump"
+  },
+  {
+   "id": "md_cq_smyga",
+   "title": "Smyga's Raid",
+   "level": 10,
+   "giver": "md_carr_watch",
+   "summary": "With Anklebiter dead, Smyga the hobgoblin chief will come for Carr himself. Carr has had a think.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "Carr think. Carr think all night, on stump.\n\nSmyga come tomorrow. With many hobgoblin. They bite Mularn, they take Carr, they take stump.",
+     "replies": [
+      {
+       "text": "What did you think?",
+       "go": "think"
+      }
+     ]
+    },
+    {
+     "id": "think",
+     "say": "You go first. Tonight. Kill Smyga in his camp, before he come.\n\nThen - hobgoblins have no chief. Hobgoblins with no chief, they come bite Mularn anyway, for fun. Or...\n\n(He sits up even straighter.)\n\nOr Carr go back. Carr be chief. Carr say no biting.",
+     "replies": [
+      {
+       "text": "Smyga first. Then we'll see.",
+       "accept": true,
+       "say": "Same camp. He's the one with the hat."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "kill",
+     "zone": 100,
+     "at": [
+      966.0,
+      788.0
+     ],
+     "radius": 25,
+     "goal": "Defeat Smyga, the hobgoblin chief, at his camp",
+     "count": 1,
+     "from": [
+      976.0,
+      778.0
+     ],
+     "mob": {
+      "template": 60166267,
+      "name": "Smyga",
+      "level": 10,
+      "tier": "yellow"
+     },
+     "scene": "Smyga falls with his hat over his face. The hobgoblins of the camp stand round, uncertain, waiting for someone to tell them what to bite.",
+     "ambush": true,
+     "last_words": "Carr... sent... YOU? Carr... is... clever...",
+     "give": {
+      "name": "Smyga's hat"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "choice",
+     "npc": "md_carr_watch",
+     "goal": "Go back to Carr in Mularn",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He's off the stump, walking round it in circles.)\n\nSmyga dead?",
+       "replies": [
+        {
+         "text": "Dead. And they're standing round waiting for someone to tell them what to do.",
+         "go": "wait"
+        }
+       ]
+      },
+      {
+       "id": "wait",
+       "say": "Waiting. For chief.\n\nCarr could go. Carr say: no bite Mularn, no bite dwarf-town, no pot. They listen, maybe. Or they bite Carr.\n\nOr Carr stay. Keep stump. Hobgoblins find new chief - big one, bite one - and come back one day.\n\nWhat you think?",
+       "replies": [
+        {
+         "text": "Go and be their chief, Carr. Make them listen.",
+         "say": "(He stands up very straight.)\n\nCarr go. Carr take stump? ...No. Chief sit on keg. Smyga have keg. Goodbye, stump.",
+         "ending": "chief"
+        },
+        {
+         "text": "Stay. You earned your stump.",
+         "say": "(He sits back down, slowly, and pats the stump.)\n\nStump. Yes. Carr stay. Carr earn stump.",
+         "ending": "stump"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "endings": {
+    "chief": {
+     "text": "Carr give you hat. Chief no need hat. Chief have KEG.",
+     "recap": "Carr asked you to kill Smyga, the hobgoblin chief who wanted him in the pot. You did, and told Carr to go back and lead them. He sits on Smyga's keg in their camp now, making rules about biting, with one ear less for it.",
+     "rewards": {
+      "xp_pct": 75,
+      "copper_per_level": 62,
+      "marks": 8,
+      "items": [
+       "cq_mid_smyga_s_helm"
+      ],
+      "choice": []
+     },
+     "tragic": false
+    },
+    "stump": {
+     "text": "Carr give you hat. Carr no need hat. Carr have STUMP.",
+     "recap": "Carr asked you to kill Smyga, the hobgoblin chief who wanted him in the pot. You did, and told Carr to keep his stump in Mularn. The hobgoblins west of Haggerfel found a new chief, Grubnak, who bites.",
+     "rewards": {
+      "xp_pct": 75,
+      "copper_per_level": 62,
+      "marks": 8,
+      "items": [
+       "cq_mid_smyga_s_helm"
+      ],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "Same camp. He's the one with the hat.",
+   "requires": "md_cq_anklebiter"
+  },
+  {
+   "id": "md_cq_spat",
+   "title": "Spat the Wild Cat",
+   "level": 9,
+   "giver": "md_vik",
+   "summary": "Vik the trader's cart broke when his mule bolted - because Spat, the meanest old wildcat in the Vale, jumped it again.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(A trader by a broken cart, glaring at the hills.)\n\nSpat! It's always Spat.",
+     "replies": [
+      {
+       "text": "Who's Spat?",
+       "go": "who"
+      },
+      {
+       "text": "Good luck with the cart.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "who",
+     "say": "A wildcat. One eye, half a tail, all temper. Every time I come this way he drops off a rock onto my mule. This time the mule went one way and the cart went the other, and the axle went in half.\n\nThat's twice this year.",
+     "replies": [
+      {
+       "text": "Where does he live?",
+       "go": "where"
+      }
+     ]
+    },
+    {
+     "id": "where",
+     "say": "Up on the high ground north-east of here, above the wood-eaters' trees. He sits on the high rocks and waits for mules.\n\nBring me his tail - the half he's got left. I'll hang it on the new axle, so the next cat knows.",
+     "replies": [
+      {
+       "text": "I'll find Spat.",
+       "accept": true,
+       "say": "North-east, the high rocks above the wood-eaters' trees. One eye. Half a tail."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "kill",
+     "zone": 100,
+     "at": [
+      851.1,
+      1024.2
+     ],
+     "radius": 25,
+     "goal": "Find Spat on the high rocks north-east of Vik's cart",
+     "count": 1,
+     "mob": {
+      "template": 60157468,
+      "name": "Spat",
+      "level": 8,
+      "tier": "blue",
+      "model": 100
+     },
+     "scene": "Spat goes down spitting, one yellow eye still glaring. What's left of his tail is a ragged, magnificent thing.",
+     "ambush": true,
+     "give": {
+      "name": "Spat's half a tail"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "talk",
+     "npc": "md_vik",
+     "goal": "Bring Spat's tail to Vik at his cart",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He holds it up.)\n\nThat's him. That's Spat. ...Smaller than I remembered.",
+       "replies": [
+        {
+         "text": "He was big enough on the rocks.",
+         "go": "rocks"
+        }
+       ]
+      },
+      {
+       "id": "rocks",
+       "say": "Ha! He was.\n\nI'll hang it on the axle. Once the axle's mended. Which it isn't, because I had to send to Fort Veldon for a new one, and... well. That's another story. Here - for the cat.",
+       "replies": [
+        {
+         "text": "Good luck with the axle.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "default",
+     "take": "Spat's half a tail"
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "For the cat.",
+     "recap": "Spat, a one-eyed wildcat, dropped off the rocks onto Vik the trader's mule once too often, and Vik's cart broke its axle. You brought Vik what was left of Spat's tail.",
+     "rewards": {
+      "xp_pct": 70,
+      "copper_per_level": 59,
+      "marks": 7,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "North-east, the high rocks. One eye. Half a tail.",
+   "chain": "Vik's Cart"
+  },
+  {
+   "id": "md_cq_beast",
+   "title": "Monstrous Beast",
+   "level": 11,
+   "giver": "md_vik_tail",
+   "summary": "A hill cat called Hrrgyf carried off Vik's satchel - with a book in it that Vik is being paid a great deal to deliver.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "Of course that wasn't the only cat.\n\nWhen the mule bolted, my satchel went with it. I found the mule. I didn't find the satchel. A hill cat had it - a big one, with a torn ear. The shepherds call him Hrrgyf, and he takes anything that smells of leather.",
+     "replies": [
+      {
+       "text": "What's in the satchel?",
+       "go": "what"
+      }
+     ]
+    },
+    {
+     "id": "what",
+     "say": "A book. 'The Yellow Canary'. A romance, if you must know, for a customer in Dvalin who's paid already, and paid well, and is not a patient man.\n\nHrrgyf roams up by Darkness Falls, west, at the far side of the Vale.",
+     "replies": [
+      {
+       "text": "I'll get your book back.",
+       "accept": true,
+       "say": "West, by Darkness Falls. Big cat. Torn ear. Smells of my satchel."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "kill",
+     "zone": 100,
+     "at": [
+      250.0,
+      550.0
+     ],
+     "radius": 25,
+     "goal": "Find Hrrgyf the hill cat near Darkness Falls",
+     "count": 1,
+     "mob": {
+      "template": 60157488,
+      "name": "Hrrgyf",
+      "level": 10,
+      "tier": "blue",
+      "model": 100,
+      "size": 60
+     },
+     "scene": "Hrrgyf falls. His den under the rocks is lined with chewed leather - and Vik's satchel, with one corner bitten off. The book inside is only a little damp.",
+     "ambush": true,
+     "give": {
+      "name": "The Yellow Canary"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "talk",
+     "npc": "md_vik_tail",
+     "goal": "Bring the book back to Vik",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He opens it, checks the pages, closes it.)\n\nOnly a little damp. He'll never know.",
+       "replies": [
+        {
+         "text": "What happens now?",
+         "go": "now"
+        }
+       ]
+      },
+      {
+       "id": "now",
+       "say": "Now? The axle came this morning. Now I mend the cart, and hang Spat's tail on it, and go to Dvalin, and get paid, and never come this way again as long as there's a cat in the Vale.\n\nHere. For the book, and the cats.",
+       "replies": [
+        {
+         "text": "Safe road, Vik.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "default",
+     "take": "The Yellow Canary"
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "For the book, and the cats.",
+     "recap": "A hill cat called Hrrgyf carried off Vik the trader's satchel, with a book he'd been paid to deliver to Dvalin. You took it back from Hrrgyf's den near Darkness Falls. Vik is fitting his new axle, with Spat's tail tied to the shaft.",
+     "rewards": {
+      "xp_pct": 75,
+      "copper_per_level": 62,
+      "marks": 8,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "West, by Darkness Falls. Big cat. Torn ear.",
+   "requires": "md_cq_spat"
+  },
+  {
+   "id": "md_cq_quirk",
+   "title": "Simple Misgivings",
+   "level": 8,
+   "giver": "md_hallmund",
+   "summary": "Hilde the smith's old apprentice, a huldu called Quirk, ran off with the plans for her new forge. Her son wants them back before she does something about it herself.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(A young dwarf at his mother's side, doing two people's work.)\n\nDon't tell her I asked. She won't ask. She's too proud. But someone has to.",
+     "replies": [
+      {
+       "text": "Ask what?",
+       "go": "ask"
+      },
+      {
+       "text": "I won't tell her.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "ask",
+     "say": "Mam took on an apprentice two winters back. A huldu - Quirk. Everyone said she was mad. He was good. Better than me, if you want to know.\n\nThen they fell out over the new forge - a draught that pulls from the bottom, burns hotter on half the coal. And Quirk took the plans and went back to his own people.",
+     "replies": [
+      {
+       "text": "Whose idea was the forge?",
+       "go": "whose"
+      }
+     ]
+    },
+    {
+     "id": "whose",
+     "say": "Hers, she says.\n\n(He hammers a while.)\n\nHe's camped in the western woods, just north of the white stones. Get the plans back. Before she goes herself with a hammer.",
+     "replies": [
+      {
+       "text": "I'll find Quirk.",
+       "accept": true,
+       "say": "The western woods, just north of the white stones."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "choice",
+     "npc": "md_quirk",
+     "goal": "Find Quirk in the western woods, just north of the white stones",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He looks up from his slate. His hands are black with soot.)\n\nShe sent you. No - she wouldn't. Hallmund sent you.",
+       "replies": [
+        {
+         "text": "Give the plans back, Quirk.",
+         "go": "back"
+        },
+        {
+         "text": "Your own people took you back?",
+         "go": "people"
+        }
+       ]
+      },
+      {
+       "id": "people",
+       "say": "They took me back because I bring them iron. They don't like it. They don't like the soot, or the apron, or the way I say 'Hilde' in my sleep.",
+       "replies": [
+        {
+         "text": "Give the plans back, Quirk.",
+         "go": "back"
+        }
+       ]
+      },
+      {
+       "id": "back",
+       "say": "Back? They're MINE.\n\n(He turns the slate round. On it, the same forge, drawn over and over, every line in his hand.)\n\nI drew it. I drew it on her floor in charcoal, a hundred times, and she said 'that's my forge you're drawing', and I said 'no, Hilde, it's mine', and she threw me out.",
+       "replies": [
+        {
+         "text": "Then come back and tell her that. To her face.",
+         "go": "face"
+        },
+        {
+         "text": "They're hers. Give them back or I'll take them.",
+         "go": "take"
+        }
+       ]
+      },
+      {
+       "id": "face",
+       "say": "Tell HILDE? To her FACE?\n\n(He's quiet for a long time.)\n\nShe'd have to listen. In front of you. ...Would you stand there?",
+       "replies": [
+        {
+         "text": "I'll stand there. Come back with me.",
+         "say": "(He rolls the plans up under his arm.)\n\nIf she throws the hammer, you catch it.",
+         "next": "s4"
+        },
+        {
+         "text": "No. Give me the plans.",
+         "go": "take"
+        }
+       ]
+      },
+      {
+       "id": "take",
+       "say": "Then take them.",
+       "replies": [
+        {
+         "text": "(Take them.)",
+         "say": "'They're MINE. I drew every line!'",
+         "next": "s2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "type": "encounter",
+     "zone": 100,
+     "at": [
+      285.1,
+      843.9
+     ],
+     "wake_m": 25,
+     "goal": "Take the plans from Quirk",
+     "stages": [
+      {
+       "id": "b1",
+       "type": "boss",
+       "name": "Quirk",
+       "center": [
+        285.1,
+        843.9
+       ],
+       "radius": 30,
+       "time_s": 900,
+       "objective": "Defeat Quirk",
+       "announce": "Quirk snatches up his slate. 'They're MINE. I drew every line!'",
+       "boss": {
+        "template": 60165095,
+        "name": "Quirk",
+        "level": 7,
+        "health_mult": 1.5
+       },
+       "success": "Quirk falls.",
+       "fail": "You fall back."
+      }
+     ],
+     "scene": "Quirk falls by his tent. The forge plans are rolled up under his apron, every line drawn in a careful, sooty hand.",
+     "give": {
+      "name": "the forge plans"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "npc": "md_hallmund",
+     "goal": "Bring the plans to Hallmund in Haggerfel",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He unrolls them across his knees.)\n\nThese are... these are his. His hand. All of it.",
+       "replies": [
+        {
+         "text": "He said she threw him out for drawing it.",
+         "go": "drew"
+        }
+       ]
+      },
+      {
+       "id": "drew",
+       "say": "...She did.\n\n(He rolls them up again, very carefully.)\n\nI'll give them to her. I won't tell her what you said. Maybe one day I'll tell her. Here - from the forge.",
+       "replies": [
+        {
+         "text": "I'm sorry, Hallmund.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "took",
+     "take": "the forge plans"
+    },
+    {
+     "id": "s4",
+     "type": "reach",
+     "zone": 100,
+     "at": [
+      1314.0,
+      738.9
+     ],
+     "radius": 12,
+     "goal": "Go back to Hilde in Haggerfel. Quirk will meet you there",
+     "scene": "Quirk is there before you - he knows the huldu paths - standing just out of hammer's reach.\n\nHilde sees him and picks up the hammer. She doesn't swing it. She holds it, half-raised, while Quirk unrolls the plans on her bench and says it - all of it, to her face: the charcoal on her floor, a hundred times, the draught that pulls from the bottom.\n\nHilde looks at the plans. She looks at you, standing there. She puts the hammer down.\n\n\"...Quirk's draught. Fine. Hallmund - the bellows. Quirk - the hammer.\"\n\nHallmund goes very still."
+    },
+    {
+     "id": "s5",
+     "type": "talk",
+     "npc": "md_hallmund",
+     "goal": "Speak to Hallmund",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He puts down his hammer. Slowly.)\n\nThe bellows. Right.\n\nI said he was better than me. I meant it. ...I just thought I'd keep my place when he came back.",
+       "replies": [
+        {
+         "text": "I'm sorry. It cost you.",
+         "go": "cost"
+        },
+        {
+         "text": "It's the right forge now.",
+         "go": "cost"
+        }
+       ]
+      },
+      {
+       "id": "cost",
+       "say": "(He hefts a sack of coal onto his shoulder.)\n\nIt's a good forge. His forge. Hers. Ours.\n\nHere - from the forge. And from Quirk, he says. Don't tell him I said he was better.",
+       "replies": [
+        {
+         "text": "I won't.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "fair"
+    }
+   ],
+   "endings": {
+    "fair": {
+     "text": "From the forge. And from Quirk, he says.",
+     "recap": "Quirk the huldu, Hilde the smith's old apprentice, took the plans for her new forge. He said the draught was his idea; you brought him back to Haggerfel to say so to her face. He works the hammer now, and Hallmund is back to fetching and carrying. Hilde calls it 'Quirk's draught' through her teeth.",
+     "rewards": {
+      "xp_pct": 70,
+      "copper_per_level": 59,
+      "marks": 7,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    },
+    "took": {
+     "text": "From the forge.",
+     "recap": "Quirk the huldu, Hilde the smith's old apprentice, took the plans for her new forge. He said the draught was his idea. You took the plans from him by force; they were in his hand, every line. Hallmund has them now, and hasn't told his mother. Quirk sits by his tent with his slate wiped clean.",
+     "rewards": {
+      "xp_pct": 70,
+      "copper_per_level": 59,
+      "marks": 7,
+      "items": [],
+      "choice": []
+     },
+     "tragic": true
+    }
+   },
+   "accept": "-",
+   "waiting": "The western woods, just north of the white stones."
   }
  ]
 }

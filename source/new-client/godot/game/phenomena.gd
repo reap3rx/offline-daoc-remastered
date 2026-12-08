@@ -793,17 +793,23 @@ func _tick_ring(e: Dictionary, _dt: float) -> bool:
 # ---------------------------------------------------------------- the rainbow's end
 
 func _gold(pot: Vector3, oid: int) -> void:
+	# the end of a great rainbow (owner 2026-12-07, Bugs & Fixes: "it looks odd with it being a small, complete bow. It
+	# would look better if it were just the end of the rainbow, large, and going up into the sky where it fades out, and
+	# creating a rainbow light at the foot of it"): a broad band rising from the pot, curving away up into the sky and
+	# fading there, and the colours of it glowing on the ground round the pot
 	var root := Node3D.new()
 	root.position = pot
 	var me := _me()
 	var away := Vector3(pot.x - me.x, 0, pot.z - me.z)
 	away = away.normalized() if away.length() > 0.1 else Vector3(1, 0, 0)
 	var side := Vector3(-away.z, 0, away.x)                  # the bow's plane faces you: it spans across your view
+	if _rng.randf() < 0.5:
+		side = -side                                         # (it curves off to the left or the right)
 	var bow := MeshInstance3D.new()
-	bow.mesh = _bow_mesh(side, 26.0, 2.2)
+	bow.mesh = _bow_mesh(side, 230.0, 16.0, deg_to_rad(78.0))
 	var sh := Shader.new()
 	sh.code = """shader_type spatial;
-render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 uniform float fade = 0.0;
 vec3 bands(float x) {
 	vec3 c = mix(vec3(0.55, 0.2, 0.85), vec3(0.2, 0.35, 1.0), smoothstep(0.0, 0.22, x));
@@ -813,34 +819,46 @@ vec3 bands(float x) {
 	return mix(c, vec3(1.0, 0.18, 0.15), smoothstep(0.82, 1.0, x));
 }
 void fragment() {
-	float edge = smoothstep(0.0, 0.15, UV.x) * (1.0 - smoothstep(0.85, 1.0, UV.x));
-	float ends = smoothstep(0.0, 0.08, UV.y) * (1.0 - smoothstep(0.92, 1.0, UV.y));
-	ALBEDO = bands(UV.x);
-	ALPHA = fade * 0.42 * edge * (0.35 + 0.65 * ends);
+	float edge = smoothstep(0.0, 0.18, UV.x) * (1.0 - smoothstep(0.82, 1.0, UV.x));
+	// its foot sits in the pot's glow; up along it, it thins away into the sky
+	float foot = smoothstep(0.0, 0.015, UV.y);
+	float sky = 1.0 - smoothstep(0.3, 1.0, UV.y);
+	float bright = 1.0 + 0.6 * (1.0 - smoothstep(0.0, 0.12, UV.y));
+	ALBEDO = bands(UV.x) * bright;
+	ALPHA = fade * 0.4 * edge * foot * sky * sky;
 }"""
 	var bm := ShaderMaterial.new()
 	bm.shader = sh
 	bow.material_override = bm
 	bow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bow.extra_cull_margin = 300.0
 	root.add_child(bow)
-	var shine := _motes(30, 2.0, Color(1.0, 0.85, 0.3), Vector3(0.35, 0.2, 0.35), Vector3(0, 0.6, 0), Vector3.ZERO, 0.06)
+	var shine := _motes(40, 2.4, Color(1.0, 0.85, 0.3), Vector3(0.5, 0.25, 0.5), Vector3(0, 0.7, 0), Vector3.ZERO, 0.06)
 	shine.position.y = 0.3
 	root.add_child(shine)
 	var l := _light(Color(1.0, 0.85, 0.4), 0.0, 6.0)
 	l.position.y = 0.8
 	root.add_child(l)
-	_add("gold", root, 6.0 * 60.0, {"bow": bm, "light": l, "shine": shine, "oid": oid, "fade": 1.0})
+	# the rainbow's light at its foot: its colours turning slowly round the pot
+	var hues: Array = []
+	for i in 3:
+		var hl := _light(Color.from_hsv(float(i) / 3.0, 0.85, 1.0), 0.0, 9.0)
+		hl.position = Vector3(cos(TAU * i / 3.0) * 1.6, 1.2, sin(TAU * i / 3.0) * 1.6)
+		root.add_child(hl)
+		hues.append(hl)
+	_add("gold", root, 6.0 * 60.0, {"bow": bm, "light": l, "hues": hues, "shine": shine, "oid": oid, "fade": 1.0})
 
 
-## A half-circle band standing on the ground: one foot here, the other 2R away along side.
-static func _bow_mesh(side: Vector3, r: float, w: float) -> ArrayMesh:
+## A band of a circle standing on the ground: its foot here, its centre R away along side, rising `arc` radians of the
+## way round (PI: the whole half-circle, its other foot 2R away). UV.x across the band, UV.y along it from the foot.
+static func _bow_mesh(side: Vector3, r: float, w: float, arc := PI) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var c := side * r
+	var c := side * (r - w * 0.5)                            # (the band's foot centred on here)
 	var n := 64
 	for i in n:
-		var a0 := PI * float(i) / n
-		var a1 := PI * float(i + 1) / n
+		var a0 := arc * float(i) / n
+		var a1 := arc * float(i + 1) / n
 		var d0 := -side * cos(a0) + Vector3.UP * sin(a0)
 		var d1 := -side * cos(a1) + Vector3.UP * sin(a1)
 		var in0 := c + d0 * (r - w)
@@ -864,9 +882,14 @@ func _tick_gold(e: Dictionary, dt: float) -> bool:
 		e.fade = maxf(0.0, float(e.fade) - dt * 0.4)
 		if float(e.fade) <= 0.0:
 			return false
-	var bow_f := smoothstep(0.0, 4.0, t) * (1.0 - smoothstep(90.0, 120.0, t)) * float(e.fade)   # (the bow fades in two minutes)
+	var bow_f := smoothstep(0.0, 6.0, t) * (1.0 - smoothstep(150.0, 200.0, t)) * float(e.fade)   # (the bow fades in three minutes)
 	(e.bow as ShaderMaterial).set_shader_parameter("fade", bow_f)
 	(e.light as OmniLight3D).light_energy = 1.2 * float(e.fade) * (0.8 + 0.2 * sin(t * 3.0))
+	var hues: Array = e.get("hues", [])
+	for i in hues.size():
+		var hl := hues[i] as OmniLight3D
+		hl.light_color = Color.from_hsv(fposmod(t * 0.07 + float(i) / hues.size(), 1.0), 0.8, 1.0)
+		hl.light_energy = 1.6 * float(e.fade) * maxf(0.35, bow_f)
 	(e.shine as GPUParticles3D).emitting = float(e.fade) > 0.5
 	return true
 

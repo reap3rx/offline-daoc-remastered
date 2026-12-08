@@ -703,6 +703,7 @@ public static class AutonomousPlayerPilot
             .OfType<Style>()
             .Where(state.Quickbar.Allows)
             .Where(candidate => StyleProcessor.CanUseStyle(lastAttack, player, candidate, player.ActiveWeapon))
+            .Where(candidate => !StyleRework.IsCleave(candidate) || BotMeleeStylePolicy.WantsCleave(player, player.TargetObject as GameLiving))
             .OrderByDescending(candidate => candidate.Level)
             .FirstOrDefault();
         if (style != null)

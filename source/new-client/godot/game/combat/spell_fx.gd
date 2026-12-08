@@ -26,6 +26,7 @@ const RAY_LEAD := 0.2
 const RAY_FROM := 0.5                        # (a release this late or later: a ray spell)
 const FxLight := preload("res://game/fx_light.gd")   # remastered lighting: effects light their surroundings
 const Extras := preload("res://game/combat/spell_extras.gd")   # remastered: build-up, burst, trails, scorch, sparks
+const Remaster := preload("res://game/combat/spell_remaster.gd")   # remastered: effects rebuilt in the engine
 static var _data := {}
 static var _scenes := {}                    # gltf path -> NifScene template (duplicated per use)
 
@@ -74,6 +75,10 @@ static func _instance(path: String) -> NifScene:
 static func release(node: Node) -> void:
 	if not is_instance_valid(node):
 		return
+	if node.has_method("remaster_finish"):              # (one made by Remaster: it fades out and frees itself)
+		_live.erase(node.get_instance_id())
+		node.remaster_finish()
+		return
 	var fx: NifScene = node as NifScene
 	var holder: Node = null
 	if fx == null:
@@ -85,6 +90,13 @@ static func release(node: Node) -> void:
 	if fx == null:
 		node.queue_free()
 		return
+	if Remaster.enabled() and fx.is_inside_tree() and not fx.has_meta("fading"):
+		_fade_out(fx, node)                            # (remastered: nothing vanishes - it fades, then comes back here)
+		return
+	if fx.has_meta("fading"):
+		if int(fx.get_meta("fading")) == 1:              # (already fading: its own call comes when it's done)
+			return
+		fx.remove_meta("fading")
 	_live.erase(fx.get_instance_id())
 	FxLight.detach(fx)
 	for c in fx.get_children():
@@ -101,6 +113,48 @@ static func release(node: Node) -> void:
 		return
 	spare.append(fx)
 	_pool[path] = spare
+
+
+## Remastered (owner 2026-12-07: "everything should have a fade out"): an effect let go mid-life fades away over
+## ~0.4 s - its cards' own copies of their materials dimmed to nothing, its emitters stopped and their sparks left to
+## finish (up to a second) - before it goes back to the pool with its own materials again.
+static func _fade_out(fx: NifScene, node: Node) -> void:
+	fx.set_meta("fading", 1)
+	fx.winding_down = true
+	fx.set_process(false)                              # (its own fades and colour keys held where they are)
+	var longest := 0.4
+	for gp in fx.particles():
+		(gp as GPUParticles3D).emitting = false
+		longest = maxf(longest, minf((gp as GPUParticles3D).lifetime, 1.0))
+	var saved := []
+	var mats := []
+	for mi in fx.find_children("*", "MeshInstance3D", true, false):
+		var m3 := mi as MeshInstance3D
+		if m3.mesh == null or not m3.is_visible_in_tree():
+			continue
+		for i in m3.mesh.get_surface_count():
+			var cur := m3.get_surface_override_material(i)
+			var base := cur if cur else m3.mesh.surface_get_material(i)
+			if not (base is ShaderMaterial) or not base.has_meta("spec"):
+				continue
+			var own := (base as ShaderMaterial).duplicate() as ShaderMaterial
+			m3.set_surface_override_material(i, own)
+			saved.append([m3, i, cur])
+			var op = own.get_shader_parameter("opacity")
+			mats.append([own, float(op) if op != null else 1.0])
+	var tw := fx.create_tween()
+	tw.tween_method(func(x: float):
+		for m in mats:
+			(m[0] as ShaderMaterial).set_shader_parameter("opacity", float(m[1]) * x), 1.0, 0.0, 0.4).set_ease(Tween.EASE_IN)
+	tw.tween_interval(maxf(0.0, longest - 0.4))
+	tw.tween_callback(func():
+		for sv in saved:
+			if is_instance_valid(sv[0]):
+				(sv[0] as MeshInstance3D).set_surface_override_material(int(sv[1]), sv[2])
+		if is_instance_valid(fx):
+			fx.set_process(true)
+			fx.set_meta("fading", 2)
+		release(node))
 
 
 static func _live_count() -> int:
@@ -263,6 +317,12 @@ class _Track extends Node:
 ## upright, dancing over the head and coming down like a knighting). Our skeleton's bone frames aren't the client's
 ## Biped frames (a head bone's x runs up the neck), so the effect takes the bone's place and the character's turn.
 ## Hand glows keep the hand's (Held / Hand bones).
+## Effects whose own placement is off (their model moved within the effect, in its own frame, before its size).
+## 278 angel wings: the wings' root sat 2.5 m up and 2 m out from the body - on the shoulder blades instead
+## (owner 2026-12-07: "they should be oriented to where they are on the character's back").
+const PLACE_FIX := {278: Vector3(0.0, -0.6, -1.85)}
+
+
 class _Upright extends Node:
 	var fx: Node3D
 	var body: Node3D
@@ -335,7 +395,7 @@ static func _play(fx_id: int, on: Node3D, height := 1.8, keep := false, target: 
 	var burst: Array = _fx_burst.get(fx_id, [0, 0])
 	if now - int(burst[0]) > SAME_FX_MS:
 		burst = [now, 0]
-	if int(burst[1]) >= SAME_FX_MAX and not (on is Player):
+	if int(burst[1]) >= SAME_FX_MAX * (3 if Perf.fx_detail >= 3 else 1) and not (on is Player):
 		return null
 	burst[1] = int(burst[1]) + 1
 	_fx_burst[fx_id] = burst
@@ -349,6 +409,13 @@ static func _play(fx_id: int, on: Node3D, height := 1.8, keep := false, target: 
 		if d > 6.0 and (d > Perf.fx_range or not cam.is_position_in_frustum(on.global_position + Vector3(0, 1, 0))
 				or _live_count() >= Perf.max_effects):
 			return null
+	var made := Remaster.play(fx_id, String(f.nif), on, height, keep, String(f.get("node", "")), target, skip)
+	if made:                                             # rebuilt in the engine (remastered): in the client's place
+		_live[made.get_instance_id()] = made
+		if not keep and made.get("life") != null and float(made.get("life")) < 0.0:
+			var secs0 := float(f.get("duration_s", 3.0))
+			on.get_tree().create_timer(secs0 if secs0 > 0.0 else 3.0).timeout.connect(func(): release(made))
+		return made
 	var node: Node3D = _instance(String(f.nif))
 	if node == null:
 		if NifScene.loading(String(f.nif)):
@@ -389,6 +456,20 @@ static func _play(fx_id: int, on: Node3D, height := 1.8, keep := false, target: 
 		on.add_child(node)
 		var k := fx_size(on) if bool(f.get("autoscale", false)) else 1.0
 		fx.scale = Vector3.ONE * k / maxf(on.scale.y, 0.001)
+		var shift: Vector3 = PLACE_FIX.get(fx_id, Vector3.ZERO)
+		if shift != Vector3.ZERO and fx.get_child_count() > 0 and fx.get_child(0) is Node3D:
+			(fx.get_child(0) as Node3D).position = shift
+		if int(f.get("track", 0)) > 0 and not (target and is_instance_valid(target)):
+			# an effect that faces a way (speffects Track Angle) with nothing to face: the way the body faces, like
+			# the bone-held ones (_Upright). On the root it kept the world's axes - the angel wings (Holy Shield's
+			# build-up) spread two metres in front of the face instead of on the back (owner 2026-12-07)
+			var up := _Upright.new()
+			up.fx = fx
+			var bm = on.get("_model") if on is Player else on.get("model")
+			up.body = bm if bm is Node3D else on
+			up.k = k
+			fx.add_child(up)
+			up._process(0.0)
 		if bone.to_lower().contains("chest"):
 			node.position.y = height * 0.6 / maxf(on.scale.y, 0.001)
 		elif bone.to_lower().contains("head"):
@@ -407,6 +488,7 @@ static func _play(fx_id: int, on: Node3D, height := 1.8, keep := false, target: 
 		fx.add_child(tr)
 		tr._process(0.0)
 	NifParticles.fit_to_scale(fx)
+	Remaster.decorate(String(f.nif), fx)                # (remastered: the client's effect made better - the gems)
 	if skip > 0.0:
 		(fx as NifScene).seek(skip)
 	for gp in (fx as NifScene).particles():
@@ -436,6 +518,7 @@ static func _fill_when_loaded(stand: Node3D, fx_id: int, on: Node3D, height: flo
 	if not is_instance_valid(stand) or not stand.is_inside_tree():
 		release(n)
 		return
+	stand.set_meta("filled", n)                          # (what it stands in for: the charge grows that - charge)
 	stand.tree_exiting.connect(func(): release(n), CONNECT_ONE_SHOT)
 
 
@@ -545,20 +628,44 @@ static func begin(client_effect: int, caster: Node3D, snd: CharacterSounds) -> A
 	var e := effect(client_effect)
 	var out := []
 	var cam := caster.get_viewport().get_camera_3d() if caster.is_inside_tree() else null
-	if cam and not Perf.brute and cam.global_position.distance_to(caster.global_position) > Perf.gather_range:
+	# (never your own: a camera pulled back past a shrunken gather range hid your hand glows - owner 2026-12-07)
+	if cam and not Perf.brute and not (caster is Player) \
+			and cam.global_position.distance_to(caster.global_position) > Perf.gather_range:
 		sound(snd, int(e.get("sound_set", 0)), "gather")
 		return out                           # a far caster's hand glows: off under load (Perf)
+	# the spell's own hit, for the remaster's hand glows (a dark spell's hands gather darkness, whatever caster
+	# line's glow it borrows - owner 2026-12-07: the Nightshade's hands were "too white or bright for a dark spell")
+	var tf: Dictionary = (data().get("fx", {}) as Dictionary).get(str(int(e.get("target", 0))), {})
+	Remaster.hint = String(tf.get("nif", "")).get_base_dir().get_file()
 	for id in e.get("gather", []):
 		var n := play(int(id), caster, 1.8, true)
 		if n:
 			out.append(n)
 	Extras.gather(out)
+	_held[caster.get_instance_id()] = out                # (the charge grows these: charge)
+	for n in out:                                         # (a pooled one: what its last charge did, undone)
+		Remaster.charge_reset(Remaster._charge_target(n) if n is Node else null)
 	sound(snd, int(e.get("sound_set", 0)), "gather")
 	return out
 
 
+## The caster's held glows, as charged so far (Server.channel: the spell key held - ChannelBar works it out): their size
+## and light with how far it has charged - remastered (owner 2026-12-07).
+static var _held := {}
+
+
+static func charge(caster: Node3D, c: float, full: bool) -> void:
+	if caster == null:
+		return
+	if _held.size() > 64:
+		_held.clear()
+	Remaster.charge_hands(_held.get(caster.get_instance_id(), []), c, full)
+
+
 static func drop(handles: Array) -> void:
 	for n in handles:
+		if n is Node and is_instance_valid(n):
+			Remaster.charge_fade(n)                      # (an overcharge's glow dies with the orb)
 		_wind_down(n)
 	handles.clear()
 
@@ -567,7 +674,7 @@ static func drop(handles: Array) -> void:
 ## and the live ones finish their short lives before it goes back to the pool - the old client's hand sparks flicker
 ## out after the cast (owner 2026-11-01).
 static func _wind_down(node: Node) -> void:
-	if not is_instance_valid(node) or not node.is_inside_tree():
+	if not is_instance_valid(node) or not node.is_inside_tree() or node.has_method("remaster_finish"):
 		release(node)
 		return
 	var fx: NifScene = node as NifScene
@@ -593,15 +700,76 @@ static func fizzle(client_effect: int, handles: Array, snd: CharacterSounds) -> 
 
 ## The spell goes off: cast effects on the caster, the cast sound, and (for a bolt) the projectile toward the target.
 ## `then` runs when it arrives (immediately with no projectile).
+## Waits for the release motion's reach: the hands moving out from the chest, until they stop (the frame they are
+## furthest out) - read off the figure's own bones each frame, so it fits any cast clip at any speed. No figure, no
+## hands, or hands that never reach out (0.35 s): at once; never longer than HANDS_MAX_S.
+const HANDS_MAX_S := 1.2
+static func hands_out(caster: Node3D) -> void:
+	var sk := _skeleton(caster)
+	if sk == null or not caster.is_inside_tree():
+		return
+	var hands := []
+	for n in ["Bip01 R Hand", "Bip01 L Hand"]:
+		var i := sk.find_bone(n)
+		if i >= 0:
+			hands.append(i)
+	var spine := sk.find_bone("Bip01 Spine1")
+	if spine < 0:
+		spine = sk.find_bone("Bip01 Spine")
+	if hands.is_empty() or spine < 0:
+		return
+	var tree := caster.get_tree()
+	var t0 := Time.get_ticks_msec()
+	var best := -1.0
+	var prev := -1.0
+	var rising := false
+	while Time.get_ticks_msec() - t0 < int(HANDS_MAX_S * 1000.0):
+		await tree.process_frame
+		if not is_instance_valid(caster) or not is_instance_valid(sk) or not sk.is_inside_tree():
+			return
+		var sp := sk.get_bone_global_pose(spine).origin
+		var d := 0.0
+		for h in hands:
+			d = maxf(d, sk.get_bone_global_pose(int(h)).origin.distance_to(sp))
+		if prev >= 0.0 and d > prev * 1.004:
+			rising = true
+		best = maxf(best, d)
+		if rising and d < best * 0.985:                    # just past the furthest: they're out
+			return
+		if not rising and Time.get_ticks_msec() - t0 > 350:
+			return
+		prev = d
+
+
 static func fire(client_effect: int, handles: Array, caster: Node3D, snd: CharacterSounds, target: Node3D = null,
 		then: Callable = Callable()) -> void:
-	# the burst as it goes off, in the gathered glow's colour (remastered)
-	for h in handles:
-		if h is Node and is_instance_valid(h) and caster and caster.is_inside_tree():
-			Extras.release(launch_point(caster), FxLight.color_of(h), caster.get_tree().current_scene)
-			break
-	drop(handles)
+	# a bolt or a ray leaves the hands when they reach out in the release motion, not when the cast ends (owner
+	# 2026-12-07: "the effect has to be timed to come out from the time the spell is cast + however long it takes to
+	# get to the point in the animation where the hands are extended") - the gathered glow stays on the hands till then
+	var e0 := effect(client_effect)
+	if int(e0.get("projectile", 0)) > 0 or float(e0.get("release_s", 0.0)) >= RAY_FROM:
+		await hands_out(caster)
+		if caster == null or not is_instance_valid(caster):
+			drop(handles)
+			if then.is_valid():
+				then.call()
+			return
+	# the burst as it goes off, in the gathered glow's colour (remastered). A spell with no bolt or ray (remastered):
+	# the glow stays on the hands through the release motion and lashes out from them as they reach (owner 2026-12-07:
+	# "they kind of disappear as the spell is cast ... to lash from their hands slightly, so it looks like that effect
+	# that is leaving their hands is what's affecting the target") - it runs on its own, the spell doesn't wait for it
+	var bolt_or_ray := int(e0.get("projectile", 0)) > 0 or float(e0.get("release_s", 0.0)) >= RAY_FROM
+	if not bolt_or_ray and Remaster.enabled() and not handles.is_empty() and caster and caster.is_inside_tree():
+		Remaster.lash_out(handles.duplicate(), caster, target, Remaster.power_of(client_effect))
+		handles.clear()
+	else:
+		for h in handles:
+			if h is Node and is_instance_valid(h) and caster and caster.is_inside_tree():
+				Extras.release(launch_point(caster), FxLight.color_of(h), caster.get_tree().current_scene)
+				break
+		drop(handles)
 	var e := effect(client_effect)
+	Remaster.note_caster(caster, target)
 	# a character's caster effects (spells.csv Effect2 / 3) go with its casting animation: a spell with none (Anim1-3
 	# all 0 - the skald's songs and chants) shows only its target effect (owner 2026-10-14: a skald showed the
 	# minstrel's musical notes, alb_min_cst, where the original shows only the small blue effect over the head)
@@ -616,7 +784,10 @@ static func fire(client_effect: int, handles: Array, caster: Node3D, snd: Charac
 	var pid := int(e.get("projectile", 0))
 	if pid > 0 and target and is_instance_valid(target) and caster.is_inside_tree():
 		var f: Dictionary = (data().get("fx", {}) as Dictionary).get(str(pid), {})
-		var bolt: Node3D = _instance(String(f.get("nif", ""))) if not f.is_empty() else null
+		var hit_f: Dictionary = (data().get("fx", {}) as Dictionary).get(str(int(e.get("target", 0))), {})
+		var bolt: Node3D = Remaster.make_bolt(String(f.get("nif", "")), String(hit_f.get("nif", ""))) if not f.is_empty() else null
+		if bolt == null and not f.is_empty():
+			bolt = _instance(String(f.get("nif", "")))
 		if bolt == null and not f.is_empty() and NifScene.loading(String(f.nif)):
 			# the bolt's files still loading (the first cast after loading in): it flies once they are in, up to 1.5 s
 			var tree := caster.get_tree()
@@ -631,8 +802,9 @@ static func fire(client_effect: int, handles: Array, caster: Node3D, snd: Charac
 			var to := aim_point(target)
 			bolt.global_position = from
 			bolt.look_at(to, Vector3.UP, true) if from.distance_to(to) > 0.01 else null
-			FxLight.attach(bolt, 2.5, 7.0)                 # a bolt lights the ground it flies over
-			Extras.trail(bolt, FxLight.color_of(bolt))     # ... and draws a ribbon behind it (remastered)
+			if not bolt.has_method("remaster_finish"):       # (ours carries its own light and tail)
+				FxLight.attach(bolt, 2.5, 7.0)             # a bolt lights the ground it flies over
+				Extras.trail(bolt, FxLight.color_of(bolt)) # ... and draws a ribbon behind it (remastered)
 			sound(snd, int(e.get("sound_set", 0)), "travel")
 			# it homes in: each frame it flies at BOLT_SPEED_M toward where the target is now, not where it was when
 			# the bolt left (owner 2026-11-09: bolts flew to where the target had been - "supposed to hone in")
@@ -679,6 +851,17 @@ static func land(client_effect: int, target: Node3D, height: float, snd: Charact
 		if _mine.size() > 256:
 			_mine.clear()
 		_mine[target.get_instance_id()] = Time.get_ticks_msec()
+	# a friendly spell cast on someone else (remastered): its light carried from the caster's hands to them first, the
+	# effect played as it arrives (owner 2026-12-07: "when you cast a heal, the sparkles from your hands could travel to
+	# your target"; the low druid heals didn't)
+	var carrier: Node3D = null
+	if not resisted and not hostile and target and target.is_inside_tree() and Remaster.enabled() \
+			and int(e.get("projectile", 0)) == 0 and float(e.get("release_s", 0.0)) < RAY_FROM and int(e.get("target", 0)) > 0:
+		carrier = Remaster.caster_recent(target)
+		if carrier == target:
+			carrier = null
+		if carrier:
+			Remaster.will_carry(carrier)
 	var wait := float(e.get("release_s", 0.0))
 	if wait >= RAY_FROM and int(e.get("projectile", 0)) == 0:
 		wait = RAY_LEAD                                    # (its cast effect started just before the ray: fire)
@@ -686,19 +869,23 @@ static func land(client_effect: int, target: Node3D, height: float, snd: Charact
 		await target.get_tree().create_timer(wait).timeout
 		if not is_instance_valid(target) or not target.is_inside_tree():
 			return
+	if carrier and is_instance_valid(carrier) and carrier.is_inside_tree():
+		await Remaster.carry(carrier, target, e, Remaster.power_of(client_effect))
+		if not is_instance_valid(target) or not target.is_inside_tree():
+			return
 	var id := int(e.get("resist" if resisted else "target", 0))
 	var shown: Node3D = null
 	if id > 0:
+		Remaster.carrying = carrier != null
+		Remaster.power = Remaster.power_of(client_effect)   # (how much light: the greater spells bring more)
 		shown = play(id, target, height, false, null, 0.0, 0.0 if resisted else ClassDb.effect_impact(client_effect))
+		Remaster.carrying = false
+		Remaster.power = 0.5
 	if not resisted and FxLight.enabled:
 		var col := FxLight.color_of(shown) if shown else Color(1, 1, 1)
-		if hostile:
+		if hostile and not (shown and shown.has_method("remaster_finish")):   # (ours brings its own)
 			Extras.impact(target, col, fx_size(target), height, Extras.is_fire(String(e.get("name", ""))))
-		if int(e.get("radius", 0)) > 0:                 # an area spell: one ring for its burst, not one per target
-			var now := Time.get_ticks_msec()
-			if now - int(_ring_at.get(client_effect, -10000)) > 600:
-				_ring_at[client_effect] = now
-				Extras.ring(target.global_position, col, AREA_RING_M, target.get_tree().current_scene)
+		# (an area spell's ground ring removed - owner 2026-12-07: "it's out of place")
 	if not resisted and int(e.get("buildup", 0)) > 0 and int(e.buildup) != id:
 		play(int(e.buildup), target, height)            # spells.csv Buildup Effect, with the target effect (a summon's
 														# only one: Arawn's eyes on a necromancer's new servant)

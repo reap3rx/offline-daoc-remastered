@@ -321,6 +321,12 @@ namespace DOL.AI.Brain
 
         public void ForceAddToAggroList(GameLiving living, long aggroAmount = 0)
         {
+            // someone hidden isn't found by what they left behind (owner 2026-12-07, Bugs & Fixes: monsters bleeding or
+            // poisoned by a stealther "are still finding stealthers who go into stealth using one of their dodge
+            // vanishes ... they need to respect the vanish"; and a band brought along by a friend walked up to one "they
+            // should not be able to see"): a tick of their bleed or poison, a friend's call or a shared list adds nobody
+            // who is hidden - only coming close enough to be seen (GamePlayer.UncoverStealthAction) finds them
+            if (living == null || HiddenStealther(living)) return;
             if (!CompanionEngagementMode.Allows(Body, living)) return;
             if (MonsterTiers.OnAggro(Body, living, HasAggro)) return;   // fixed con tiers: the fight's level; critters run (MonsterTiers.cs)
             if (aggroAmount > 0)
@@ -591,10 +597,14 @@ namespace DOL.AI.Brain
             }
         }
 
+        /// <summary>A player or bot in stealth (a monster's own stealth flag is only how it is drawn).</summary>
+        public static bool HiddenStealther(GameLiving living) => living is GamePlayer or GameBot && living.IsStealthed;
+
         protected virtual bool ShouldBeRemovedFromAggroList(GameLiving living)
         {
             // Keep Necromancer shades so that we can attack them if their pets die.
-            return !living.IsAlive ||
+            // Someone who has slipped into stealth is lost (as stealthing always did) until they are seen again.
+            return !living.IsAlive || HiddenStealther(living) ||
                    living.CurrentRegion != Body.CurrentRegion ||
                    (!GameServer.ServerRules.IsAllowedToAttack(Body, living, true) && !living.effectListComponent.ContainsEffectForEffectType(eEffect.Shade));
         }

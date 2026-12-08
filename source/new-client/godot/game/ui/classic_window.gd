@@ -49,8 +49,10 @@ func set_frame(frame_bitmap: String, frame_rect := Rect2()) -> void:
 	frame_name = frame_bitmap
 	if frame:
 		frame.queue_free()
-	if has_meta("parchment"):                          # (owner 2026-12-01: the storybook look - parchment_skin.gd)
-		frame = load("res://game/ui/parchment_skin.gd").paper(size if size != Vector2.ZERO else Vector2(200, 200))
+	if has_meta("parchment") or has_meta("ui_skin"):    # (owner 2026-12-01: the storybook look - parchment_skin.gd;
+		var sz := size if size != Vector2.ZERO else Vector2(200, 200)   # 2026-12-06: or stone / simple, ui_skin.gd)
+		frame = load("res://game/ui/ui_skin.gd").sheet(String(get_meta("ui_skin")), sz) if has_meta("ui_skin") \
+				else load("res://game/ui/parchment_skin.gd").paper(sz)
 		add_child(frame)
 		move_child(frame, 0)
 		load("res://game/ui/ui_opacity.gd").apply(self)   # (its UI TRANSPARENCY slider)

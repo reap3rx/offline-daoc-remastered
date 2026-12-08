@@ -1561,9 +1561,9 @@
      "objective": "Break up the battle for the hill spring",
      "announce": "The spraggons have come for the hill spring, and the rat boys and lucradans have joined up to stop them. Nobody gets water while this lasts.",
      "center": [
-      700,
-      115,
-      130.0
+      668.0,
+      56.0,
+      132.0
      ],
      "radius": 90,
      "time_s": 900,
@@ -1627,9 +1627,9 @@
      "objective": "Keep Water-Bearer Saoirse alive while she fills Mag Mell's barrels at the spring",
      "announce": "With the pests scattered, Water-Bearer Saoirse comes up from Mag Mell with a yoke and two barrels. The hill folk don't mean to share.",
      "center": [
-      700,
-      115,
-      130.0
+      668.0,
+      56.0,
+      132.0
      ],
      "radius": 60,
      "duration_s": 90,
@@ -1640,9 +1640,9 @@
       "model": 314,
       "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca",
       "pos": [
-       698,
-       118,
-       130.0
+       666.0,
+       59.0,
+       132.0
       ],
       "health_mult": 5,
       "guild": "Mag Mell"
@@ -1652,19 +1652,19 @@
       "count": 2,
       "from": [
        [
-        680,
-        92,
-        130.0
+        648.0,
+        33.0,
+        132.0
        ],
        [
-        726,
-        96,
-        130.0
+        694.0,
+        37.0,
+        132.0
        ],
        [
-        716,
-        136,
-        130.0
+        684.0,
+        77.0,
+        132.0
        ]
       ],
       "mobs": [

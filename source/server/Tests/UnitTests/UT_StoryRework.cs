@@ -73,7 +73,7 @@ public class UT_StoryRework
                 }
                 string q = Regex.Split(t, "[/:#]")[0];
                 Assert.That(quests.Keys, Does.Contain(q), $"{where}: quest '{q}' in '{t}'");
-                if (t.Contains('/'))
+                if (t.Contains('/') && !t.EndsWith("/*"))
                     Assert.That(quests[q].Steps.Select(s => s.Id), Does.Contain(t[(t.IndexOf('/') + 1)..]), $"{where}: step in '{t}'");
                 if (t.Contains(':'))
                     Assert.That(quests[q].Endings.Keys, Does.Contain(t[(t.IndexOf(':') + 1)..]), $"{where}: ending in '{t}'");
@@ -158,5 +158,51 @@ public class UT_StoryRework
                     Assert.That(e.Value.Recap, Is.Not.Null.And.Not.Empty, $"{q.Id}: the journal's recap for '{e.Key}'");
             }
         }
+    }
+
+    /// <summary>The 1.65 classics retold in the story system (2026-12-05) are turned off as [keyword] quests, so a giver
+    /// never offers both the old and the new telling.</summary>
+    [Test]
+    public void RetoldClassicsAreTurnedOff()
+    {
+        foreach (int id in new[] { 20022, 20207, 20208, 20209, 20211, 20216, 20515, 20516, 21330, 21331,
+                                   20096, 20097, 20102, 20103, 20117, 20118, 20367, 20371, 21146, 21464, 20069, 21397 })
+            Assert.That(DOL.GS.Quests.QuestCleanup.BuiltIn, Does.Contain(id), id.ToString());
+    }
+
+    /// <summary>A speech bubble is only what they say (owner 2026-12-05): no stage directions in it.</summary>
+    /// <summary>Mag Mell's crier (owner 2026-12-05: "a town crier NPC that gives breadcrumb quests that just lead to the
+    /// real quest"): each word of his is offered only until you've found that trouble yourself (Unless names the real
+    /// quest, taken or done), ends with the person it names, and "Any other news?" is there to reach the rest.</summary>
+    [Test]
+    public void CrierWordsGoOnceFound()
+    {
+        var all = Files().ToList();
+        var quests = all.SelectMany(x => x.f.Quests).GroupBy(q => q.Id, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+        var words = quests.Values.Where(q => q.Giver == "crier").ToList();
+        Assert.That(words.Count, Is.GreaterThanOrEqualTo(5), "the crier has word of several people");
+        foreach (StoryQuestDef w in words)
+        {
+            Assert.That(w.Unless, Is.Not.Null.And.Not.Empty, w.Id + ": unless");
+            Terms(w.Id + " unless", w.Unless, quests);
+            string real = w.Unless.Split(',')[0];
+            Assert.That(w.Unless, Does.Contain(real + "/*"), w.Id + ": not while the real one's under way");
+            Assert.That(w.Steps.Last().Npc, Is.EqualTo(quests[real].Giver), w.Id + ": ends with the one who gives " + real);
+            Assert.That(w.Level, Is.EqualTo(quests[real].Level), w.Id + ": offered from the real one's level");
+            Assert.That(w.Talk[0].Replies.Any(r => r.Go == "@more"), w.Id + ": any other news");
+        }
+        Assert.That(quests.Values.Where(q => q.Unless != null).All(q => q.Giver == "crier"), "only the crier's words have unless");
+    }
+
+    [Test]
+    public void BubblesAreOnlySpeech()
+    {
+        Assert.That(DOL.GS.StoryQuests.StoryDialog.Bubble("(Eithne, standing at her door with a bundle.)\n\nThat isn't my baby."),
+            Is.EqualTo("That isn't my baby."));
+        Assert.That(DOL.GS.StoryQuests.StoryDialog.Bubble("(The huldu outside his tent, slate wiped clean.)"), Is.EqualTo(""));
+        Assert.That(DOL.GS.StoryQuests.StoryDialog.Bubble("Carr watch road. (He yawns.) Carr sleep with eyes open."),
+            Is.EqualTo("Carr watch road. Carr sleep with eyes open."));
+        Assert.That(DOL.GS.StoryQuests.StoryDialog.Bubble("Ask about the [ferry]."), Is.EqualTo("Ask about the ferry."));
     }
 }

@@ -11,6 +11,12 @@ extends RefCounted
 const CON := {-3: Color8(170, 170, 170), -2: Color8(80, 220, 80), -1: Color8(90, 150, 255), 0: Color8(240, 230, 60),
 		1: Color8(255, 150, 40), 2: Color8(255, 60, 60), 3: Color8(200, 110, 255)}
 
+# the same cons in ink rich enough to read on parchment (owner 2026-12-07, Bugs & Fixes: "Seeing the color of the item
+# (it's con color) it's hard to see what color the text is on the parchment. Making the color richer would help") - for
+# names written on a parchment card or page; the bright ones stay for rims and the dark windows
+const INK_CON := {-3: Color8(105, 100, 92), -2: Color8(24, 120, 30), -1: Color8(26, 72, 196), 0: Color8(160, 118, 0),
+		1: Color8(200, 88, 0), 2: Color8(185, 24, 20), 3: Color8(128, 36, 186)}
+
 static var _con: Array = []
 const PSkin := preload("res://game/ui/parchment_skin.gd")
 
@@ -109,6 +115,20 @@ static func con_value(item_level: int, player_level: int) -> int:
 	return int(row[item_level]) if item_level >= 0 and item_level < row.size() else 3
 
 
+## A con colour as ink for parchment (INK_CON) - for drawing with no outline (a name on a card or page is the bright
+## colour itself, outlined - PSkin.con_label; owner 2026-12-08: "I still can't really easily tell what color the items are").
+static func ink_con_color(item_level: int, player_level: int) -> Color:
+	return INK_CON.get(con_value(item_level, player_level), INK_CON[3])
+
+
+## The ink for one of the bright con colours (CON), or the colour itself if it is none of them.
+static func ink(c: Color) -> Color:
+	for k in CON:
+		if (CON[k] as Color).is_equal_approx(c):
+			return INK_CON[k]
+	return c
+
+
 static func con_color(item_level: int, player_level: int) -> Color:
 	if _con.is_empty():
 		# the con table (capnbry concolors, pipeline/build_npcs.py) - the same for every zone
@@ -170,6 +190,16 @@ static func card(caption: String, lines: Array, cap_col: Color) -> Control:
 		var line := String(raw).strip_edges()
 		if line == "":
 			continue
+		# the line under the name (DetailDisplayHandler.ItemSubtitle, "~ A level 14 Slashing Large Weapon"; owner
+		# 2026-12-07, Bugs & Fixes): small, in ink, ruled off from what follows
+		if line.begins_with("~ ") and section == "":
+			box.add_child(_text(line.substr(2), 11, Color(PSkin.INK, 0.85), false, w))
+			var under := ColorRect.new()
+			under.color = Color(PSkin.INK, 0.35)
+			under.custom_minimum_size = Vector2(w, 1)
+			under.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			box.add_child(under)
+			continue
 		if line.begins_with("--- Technical"):
 			break                                          # (a GM's technical dump: the information window has it)
 		# a heading: "Magical Bonuses:", "Damage Modifiers:" ...
@@ -225,6 +255,8 @@ static func _text(t: String, px: int, col: Color, bold: bool, w: float) -> Label
 	l.add_theme_font_size_override("font_size", UiArt.tsize(px, "tooltips"))
 	l.add_theme_color_override("font_color", PSkin.ink_of(col))   # (the card is parchment: its colours as ink)
 	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+	if PSkin.con_of(col) != PSkin.NOT_CON:
+		PSkin.con_label(l, col, UiArt.tsize(px, "tooltips"))      # (a con colour: bright, in a dark outline)
 	l.add_theme_constant_override("shadow_offset_x", 1)
 	l.add_theme_constant_override("shadow_offset_y", 1)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

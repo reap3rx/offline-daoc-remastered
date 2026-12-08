@@ -827,7 +827,8 @@ public class PhenomenonFind : GameStaticItem
             case "cache":
             {
                 long copper = 500 + 20L * lvl * lvl;
-                player.AddMoney(copper, "You find {0} in the wisps' cache.");
+                player.AddMoney(copper, "You find {0} in the wisps' cache.", eChatType.CT_Loot, eChatLoc.CL_SystemWindow);
+                LootFeed.Money(player, copper);
                 if (Util.Chance(50) && LootOverhaul.PickDye(0, lvl) is DbItemTemplate dye)
                     Give(player, dye, "Tucked in beside the coins: ");
                 break;
@@ -835,7 +836,11 @@ public class PhenomenonFind : GameStaticItem
             case "gold":
             {
                 long copper = 1000 + 60L * lvl * lvl;
-                player.AddMoney(copper, "The pot is full of gold! You take {0}.");
+                // told on the screen and in the loot window (owner 2026-12-07, Bugs & Fixes: "There should be an
+                // announcement message and a loot window message telling you how much gold you got for looting the rainbow")
+                player.Out.SendMessage($"A pot of gold! You take {Money.GetString(copper)}.", eChatType.CT_ScreenCenter, eChatLoc.CL_SystemWindow);
+                player.AddMoney(copper, "The pot is full of gold! You take {0}.", eChatType.CT_Loot, eChatLoc.CL_SystemWindow);
+                LootFeed.Money(player, copper);
                 player.Out.SendMessage("Somewhere, a small voice curses you in Gaelic.", eChatType.CT_System, eChatLoc.CL_SystemWindow);
                 break;
             }

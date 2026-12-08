@@ -20,6 +20,49 @@ namespace DOL.GS.PacketHandler.Client.v168
 	{
 		protected static readonly Logger log = LoggerManager.Create(MethodBase.GetCurrentMethod().DeclaringType);
 
+		/// <summary>The line under a piece's name in the new client's hover box, "~ " before it (owner 2026-12-07, Bugs &amp;
+		/// Fixes: "a line under the name of the item in the tool tip ... 'A level 14 Slashing Large Weapon' ... so you can
+		/// also see what level the weapon is"): its level, damage and kind; armour its material and place; jewellery its
+		/// place. Null for anything else.</summary>
+		public static string ItemSubtitle(DbInventoryItem it)
+		{
+			if (it?.Template == null)
+				return null;
+			int lvl = Math.Max(1, it.Level);
+			var t = (eObjectType) it.Object_Type;
+			static string Title(string s) => string.Join(" ", s.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+				.Select(w => w.Length > 0 ? char.ToUpper(w[0]) + w[1..] : w));
+			if (t == eObjectType.Shield)
+				return $"A level {lvl} {(it.Type_Damage switch { 1 => "Small", 2 => "Medium", 3 => "Large", _ => "" })} Shield".Replace("  ", " ");
+			if (it.Object_Type >= (int) eObjectType._FirstWeapon && it.Object_Type <= (int) eObjectType._LastWeapon)
+			{
+				string dmg = (eDamageType) it.Type_Damage switch
+				{
+					eDamageType.Crush => "Crushing ", eDamageType.Slash => "Slashing ", eDamageType.Thrust => "Thrusting ", _ => ""
+				};
+				if (t is eObjectType.Longbow or eObjectType.CompositeBow or eObjectType.RecurvedBow or eObjectType.Fired
+				    or eObjectType.Crossbow or eObjectType.Instrument or eObjectType.Staff)
+					dmg = "";
+				string kind = Title(Commissions.TypeName(t, it.Item_Type == (int) eInventorySlot.TwoHandWeapon));
+				return $"A level {lvl} {dmg}{kind}";
+			}
+			string place = it.Item_Type switch
+			{
+				(int) eInventorySlot.HeadArmor => "Helm", (int) eInventorySlot.TorsoArmor => "Chest Armor",
+				(int) eInventorySlot.ArmsArmor => "Sleeves", (int) eInventorySlot.HandsArmor => "Gloves",
+				(int) eInventorySlot.LegsArmor => "Leggings", (int) eInventorySlot.FeetArmor => "Boots",
+				(int) eInventorySlot.Cloak => "Cloak", (int) eInventorySlot.Neck => "Necklace", (int) eInventorySlot.Waist => "Belt",
+				(int) eInventorySlot.Jewelry => "Jewel", (int) eInventorySlot.LeftBracer or (int) eInventorySlot.RightBracer => "Bracer",
+				(int) eInventorySlot.LeftRing or (int) eInventorySlot.RightRing => "Ring",
+				_ => null
+			};
+			if (place == null)
+				return null;
+			if (it.Object_Type >= (int) eObjectType._FirstArmor && it.Object_Type <= (int) eObjectType._LastArmor)
+				return $"A level {lvl} {t} {place}";
+			return $"A level {lvl} {place}";
+		}
+
 		protected override void HandlePacketInternal(GameClient client, GSPacketIn packet)
 		{
 			if (client?.Player == null) 
@@ -62,6 +105,7 @@ namespace DOL.GS.PacketHandler.Client.v168
 					#region Inventory Item
 				case 1: //Display Infos on inventory item
 				case 10: // market search
+				case 11: // your companion's piece in a slot (the new client's EQUIPMENT > Companion page)
 					{
 						if (objectType == 1)
 						{
@@ -73,6 +117,14 @@ namespace DOL.GS.PacketHandler.Client.v168
 								client.Player.ActiveInventoryObject?.GetClientInventory(client.Player)?.TryGetValue(objectId, out invItem);
 
 							// Failed to get any inventory
+							if (invItem == null)
+								return;
+						}
+						else if (objectType == 11)
+						{
+							// (owner 2026-12-07, Bugs & Fixes: "I can't see the tooltip for the item they're wearing, so I
+							// don't know what stats it has")
+							invItem = PersonalCompanions.ShownKept(client.Player, (eInventorySlot) objectId);
 							if (invItem == null)
 								return;
 						}
@@ -112,6 +164,8 @@ namespace DOL.GS.PacketHandler.Client.v168
 
 						// Let the player class create the appropriate item to delve
 						caption = invItem.Name;
+						if (ItemSubtitle(invItem) is string sub)
+							objectInfo.Add("~ " + sub);
 
                         if (RealmExchangeBroker.IsExchangeOwnerLot(invItem.OwnerLot))
                             objectInfo.Add(RealmExchangeExpiry.Describe(invItem, DateTime.UtcNow));

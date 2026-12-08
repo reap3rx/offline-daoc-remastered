@@ -136,7 +136,8 @@ const TEXT_FONT_ORDER := ["classic", "modern", "storybook", "engraved", "old_pri
 const TEXT_PARTS := [["ui", "Windows and menus", 0.85, 1.25], ["events", "Events tracker", 0.8, 1.8],
 		["quests", "Quest journal", 0.8, 1.6], ["chat", "Chat", 0.8, 1.8], ["tooltips", "Tooltips", 0.8, 1.6],
 		["names", "Names over heads", 0.7, 1.8], ["plates", "Nameplate bars", 0.7, 1.8],
-		["damage", "Damage numbers", 0.6, 2.0], ["bubbles", "Speech bubbles", 0.7, 1.8]]
+		["damage", "Combat text: enemies and pets", 0.6, 2.0], ["damage_own", "Combat text: yours", 0.6, 2.0],
+		["bubbles", "Speech bubbles", 0.7, 1.8]]
 const TEXT_WEIGHTS := ["Light", "Regular", "Bold", "Heavy"]
 const _EMBOLDEN := [-0.22, 0.0, 0.45, 0.9]
 const _WGHT := [-100, 0, 150, 250]
@@ -280,6 +281,29 @@ static var _bot_opts := {}
 
 
 ## Options > INTERFACE > BOTS: "names_gamebots", "names_companions", "map_dots" (all on by default). Read once a second.
+## The interface's animations, each on or off (Options > Interface > ANIMATIONS, settings.cfg [animations]; owner
+## 2026-12-06: "An animations button (which would contain options to disable or change any of the UI animations we've
+## made"): read again at most once a second. All on unless turned off.
+static var _anim := {}
+static var _anim_at := -10.0
+
+
+static func anim(key: String) -> bool:
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - _anim_at > 1.0:
+		_anim_at = now
+		_anim.clear()
+		var cfg := load_settings()
+		if cfg.has_section("animations"):
+			for k in cfg.get_section_keys("animations"):
+				_anim[k] = bool(cfg.get_value("animations", k, true))
+	return bool(_anim.get(key, true))
+
+
+static func anim_reload() -> void:
+	_anim_at = -10.0
+
+
 static func bot_option(key: String) -> bool:
 	var now := Time.get_ticks_msec() / 1000.0
 	if now - _bot_opts_at > 1.0:

@@ -140,6 +140,40 @@ static func _combat(list: VBoxContainer) -> void:
 const SPEC_ACTIONS := ["Stealth"]                       # the server's ISpecActionHandler specs (StealthSpecHandler)
 
 
+## The Hero window's abilities in two (owner 2026-12-06: "Active abilities would house all of the abilities you could
+## drag onto your hotbar ... passive abilities, which would be things like your armor ability, weaponry, evade ability
+## level, safe fall, voidstep... anything that's an ability that you can't drag to your hotbar"): the server's
+## abilities with a picture of their own are used (Stealth, Sprint, Distraction, a hero's Stag, Dirty Tricks ...);
+## those without are what you simply have.
+const PASSIVE_NAMES := ["weaponry", "armor ability", "shield ability"]
+
+
+static func is_passive_ability(name: String, icon: int) -> bool:
+	var n := name.to_lower()
+	for p in PASSIVE_NAMES:
+		if n.begins_with(p):
+			return true
+	var ic: Array = Server.skill_icon("icon", icon)
+	return int(ic[0]) < 0 or ItemDb.icon(int(ic[0])) == null     # (as the controller's list has it: PadAssign)
+
+
+static func _server_abilities(active: VBoxContainer, passive: VBoxContainer) -> void:
+	var first := _first_skill()
+	for i in Server.skills.size():
+		var sk: Dictionary = Server.skills[i]
+		var page := int(sk.page)
+		if page == 0:
+			if String(sk.name) in SPEC_ACTIONS and int(sk.level) > 0:
+				active.add_child(_server_row("ability", "srv:spec:%d" % i, String(sk.name), "icon", int(sk.icon), ""))
+		elif page in [1, 5, 6]:
+			var r := _server_row("ability", "srv:skill:%d" % (i - first), String(sk.name), "icon", int(sk.icon), "")
+			if is_passive_ability(String(sk.name), int(sk.icon)):
+				r.passive = true
+				passive.add_child(r)
+			else:
+				active.add_child(r)
+
+
 static func _first_skill() -> int:
 	for i in Server.skills.size():
 		if int(Server.skills[i].page) != 0:
@@ -264,6 +298,28 @@ static func _roman(n: int) -> String:
 ## A spell or style in a list: its icon (+ border) and name; drag it onto a quickbar slot.
 class SkillRow extends Control:
 	var data := {}
+	var passive := false                                 # (a passive ability: shown, never dragged or used)
+
+	## One of our own buttons (a combat-style button, a group order, the orders wheel): its own picture.
+	static func make_entry(e: Dictionary) -> SkillRow:
+		var r := SkillRow.make(String(e.kind), 0, String(e.name), -1, -1, "")
+		r.data = e.duplicate()
+		var ic := r.get_child(0) as TextureRect
+		ic.texture = load("res://game/ui/hotbar_look.gd").art(String(e.get("art", "")))
+		return r
+
+	func _icon_tex() -> Texture2D:
+		if String(data.get("art", "")) != "":
+			return load("res://game/ui/hotbar_look.gd").art(String(data.art))
+		return ItemDb.icon(int(data.icon))
+
+	func _use() -> void:
+		if passive:
+			return
+		if String(data.get("kind", "")) in ["acstyle", "order", "orderwheel"]:
+			Quickbar.use_entry(data)
+		else:
+			PlayerData.use_skill.emit(data)
 
 	static func make(kind: String, id: int, name: String, icon: int, border: int, right: String) -> SkillRow:
 		var r := SkillRow.new()
@@ -312,8 +368,13 @@ class SkillRow extends Control:
 	## that are assignable"): A uses it, X tells what it is, Y puts it on a controller button (PadAssign) - Y only for
 	## what a bar can take (the server's skills).
 	func pad_actions() -> Array:
-		var out := [["a", "USE", func(): PlayerData.use_skill.emit(data)], ["x", "INFO", func(): PlayerData.skill_info.emit(data)]]
-		if Server.active and String(data.get("id", "")).begins_with("srv:"):
+		if passive:
+			return [["x", "INFO", func(): PlayerData.skill_info.emit(data)]]
+		var out := [["a", "USE", _use], ["x", "INFO", func(): PlayerData.skill_info.emit(data)]]
+		var own := String(data.get("kind", "")) in ["acstyle", "order", "orderwheel"]
+		if own:
+			out = [["a", "USE", _use]]
+		if (Server.active and String(data.get("id", "")).begins_with("srv:")) or own:
 			var scene := get_tree().current_scene if is_inside_tree() else null
 			var gui = scene.get("ui") if scene else null
 			out.append(["y", "ASSIGN TO CONTROLLER", func(): load("res://game/input/pad_assign.gd").start(gui, data)])
@@ -327,8 +388,10 @@ class SkillRow extends Control:
 		return ItemTooltip.skill(data)
 
 	func _get_drag_data(_pos: Vector2) -> Variant:
+		if passive:
+			return null
 		var prev := TextureRect.new()
-		prev.texture = ItemDb.icon(int(data.icon))
+		prev.texture = _icon_tex()
 		prev.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		prev.size = Vector2(32, 32) * get_global_transform().get_scale()
 		set_drag_preview(prev)
@@ -336,7 +399,7 @@ class SkillRow extends Control:
 
 	func _gui_input(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.double_click and event.button_index == MOUSE_BUTTON_LEFT:
-			PlayerData.use_skill.emit(data)                  # double-click uses it, like a quickbar slot
+			_use()                                           # double-click uses it, like a quickbar slot
 		elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			PlayerData.skill_info.emit(data)                 # right-click: its information (delve)
 			accept_event()
@@ -417,8 +480,7 @@ static func _group(parent: Control) -> void:
 	empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	parent.add_child(empty)
 	var buttons := [["INVITE", func(): PlayerData.invite_requested.emit("")],
-			["DISBAND", func(): PlayerData.disband_requested.emit()],
-			["MINI GROUP", func(): PlayerData.window_toggle.emit("minigroup")]]
+			["DISBAND", func(): PlayerData.disband_requested.emit()]]
 	for k in buttons.size():
 		var b := UiArt.button(buttons[k][0], Vector2(56, 15), 8)
 		b.position = Vector2(7 + k * 60, 352)

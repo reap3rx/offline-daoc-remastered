@@ -106,16 +106,16 @@
    "disabled": false,
    "done": "2026-11-08",
    "fit": {
-    "depth": 0.48,
-    "flare": -0.44,
-    "fwd": 0.02,
+    "depth": 0.5,
+    "flare": -0.89,
+    "fwd": 0.11,
     "height": 1.21,
     "len": -0.71,
-    "lr": 0.55,
+    "lr": 0.72,
     "size": -0.85,
-    "up": -0.09,
+    "up": 0.04,
     "volume": 2.0,
-    "width": 0.4,
+    "width": 0.51,
     "wrap": -0.41
    },
    "node": "new_hair_22"

@@ -1305,6 +1305,94 @@
    "dress": "bandits"
   },
   {
+   "id": "mulgrut_stone",
+   "kind": "scene",
+   "note": "The Graveyard by the River: the tall stone where Brother Mulgrut preaches to his dead",
+   "at": [
+    21440,
+    41360
+   ],
+   "r": 60,
+   "props": [
+    [
+     1470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "hugrath_pack",
+   "kind": "scene",
+   "note": "The Ruin Upriver: Hugrath's scavenger's pack at the broken tower door",
+   "at": [
+    49760,
+    55200
+   ],
+   "r": 40,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     30,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "cullen_casks",
+   "kind": "scene",
+   "note": "Sunken Cargo: casks from Cullen's boat against the reeds",
+   "at": [
+    12720,
+    40000
+   ],
+   "r": 100,
+   "props": [
+    [
+     1542,
+     0,
+     0
+    ],
+    [
+     1542,
+     40,
+     60
+    ],
+    [
+     1560,
+     -30,
+     90
+    ],
+    [
+     1542,
+     20,
+     -70
+    ]
+   ]
+  },
+  {
+   "id": "cullen_barrel",
+   "kind": "scene",
+   "note": "Sunken Cargo: the barrel Cullen sits on outside the tavern",
+   "at": [
+    11160,
+    26520
+   ],
+   "r": 20,
+   "props": [
+    [
+     1542,
+     0,
+     0
+    ]
+   ]
+  },
+  {
    "id": "ada_fold",
    "kind": "scene",
    "note": "Wolves at the Fold: Goodwife Ada's sheep-fold behind the farmhouse",

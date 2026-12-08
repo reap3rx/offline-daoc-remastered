@@ -116,7 +116,7 @@ namespace DOL.GS
 
         /// <summary>A piece made over as a tier's own (its quality, word, looks); with extras, the tier's extra bonus line and
         /// its chance of a proc - a commissioned piece (Commissions.cs) comes without them, for a spellcrafter to add.</summary>
-        public static Tier ApplyTier(GeneratedUniqueItem g, GamePlayer taker, Tier tier, bool extras = true)
+        public static Tier ApplyTier(GeneratedUniqueItem g, GamePlayer taker, Tier tier, bool extras = true, string family = null)
         {
             var row = Tiers.First(x => x.Tier == tier);
             g.Quality = Util.Random(row.QLo, row.QHi);
@@ -140,12 +140,13 @@ namespace DOL.GS
                     // short of the end-game looks
                     switch (tier)
                     {
-                        case Tier.Shoddy: if (Util.Chance(50)) SpecialLoot.BetterLook(g, level, -15, -3); break;
-                        case Tier.Plain: if (Util.Chance(60)) SpecialLoot.BetterLook(g, level, -6, 3); break;
-                        case Tier.Fine: SpecialLoot.BetterLook(g, level, 3, 12); break;
-                        case Tier.Superior: SpecialLoot.BetterLook(g, level, 10, 25); break;
-                        case Tier.Legendary: SpecialLoot.BetterLook(g, level, 20, 40); break;
+                        case Tier.Shoddy: if (family != null || Util.Chance(50)) SpecialLoot.BetterLook(g, level, -15, -3, family); break;
+                        case Tier.Plain: if (family != null || Util.Chance(60)) SpecialLoot.BetterLook(g, level, -6, 3, family); break;
+                        case Tier.Fine: SpecialLoot.BetterLook(g, level, 3, 12, family); break;
+                        case Tier.Superior: SpecialLoot.BetterLook(g, level, 10, 25, family); break;
+                        case Tier.Legendary: SpecialLoot.BetterLook(g, level, 20, 40, family); break;
                     }
+                    baseName = g.Name;                   // (a weapon named after its model takes its new look's name)
                     int dyeChance = tier switch { Tier.Superior => 15, Tier.Legendary => 40, _ => 0 };
                     if (g.Color == 0 && Util.Chance(dyeChance))
                         g.Color = DyeColorFor(g, level);

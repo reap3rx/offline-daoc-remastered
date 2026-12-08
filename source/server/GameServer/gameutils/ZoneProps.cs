@@ -182,10 +182,11 @@ namespace DOL.GS
         /// <summary>The nearest spot to (x, y), within <paramref name="search"/>, whose ground is level enough over the
         /// piece's footprint: the spot itself when it will do; otherwise the flattest of the rings round it that will
         /// (a nearer one wins a near tie - a camp should not wander off for a degree). Null when nothing near will do.</summary>
-        public static (double X, double Y)? LevelSpot(GroundAt g, double x, double y, double footprint, double maxSlope, double search, double step)
+        public static (double X, double Y)? LevelSpot(GroundAt g, double x, double y, double footprint, double maxSlope, double search, double step,
+            Func<double, double, bool> clear = null)
         {
             double here = Steepness(g, x, y, footprint);
-            if (here <= maxSlope)
+            if (here <= maxSlope && (clear == null || clear(x, y)))
                 return (x, y);
             (double X, double Y)? best = null;
             double bestScore = double.PositiveInfinity;
@@ -196,6 +197,8 @@ namespace DOL.GS
                 {
                     double a = Math.PI * 2 * i / n;
                     double px = x + Math.Cos(a) * d, py = y + Math.Sin(a) * d;
+                    if (clear != null && !clear(px, py))
+                        continue;
                     double s = Steepness(g, px, py, footprint);
                     if (s > maxSlope)
                         continue;
@@ -235,6 +238,14 @@ namespace DOL.GS
                 return (x, y, false, false);
             return (spot.Value.X, spot.Value.Y, Math.Abs(spot.Value.X - x) > 1 || Math.Abs(spot.Value.Y - y) > 1, true);
         }
+
+        /// <summary>The big pieces - tents, carts, a haystack - that must not stand in one another or in the zone's own
+        /// pieces (owner 2026-12-08: a cart "would clip into that tent" at the curmudgeons' store).</summary>
+        public static bool Big(ushort model) => model is TentRound or TentRefugee or TentDark or TentTravel or Cart or CartPlain or Haystack;
+
+        /// <summary>Room to leave round a piece already standing (zone units): one of ours by its footprint, any other world
+        /// object (the old server's tents, banners, fires) a little more, as its size isn't known here.</summary>
+        public static double Room(ushort model, bool ours) => Models.Contains(model) ? Fit(model).Footprint : ours ? 45 : 100;
 
         /// <summary>How far apart a piece wants to be from the others (zone units): tents and carts need room.</summary>
         static double Gap(ushort model) => model is TentRound or TentRefugee or TentDark or TentTravel ? 260 : model is Cart or CartPlain ? 200 : 90;

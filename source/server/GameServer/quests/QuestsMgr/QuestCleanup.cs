@@ -56,6 +56,40 @@ namespace DOL.GS.Quests
             (20076, "Alastriona's Chest: Hughar's part is now Hughar's Ledger; the rest sent you to three other zones"),
             (20868, "Riona's Revenge: now Riona's Revenge, Who Woke the Barrow?"),
             (20075, "Regional Distinctions: the Lough Derg part is now What the Roane Saw; the rest crossed four zones"),
+            // The 1.65 classics retold in the story system (2026-12-05, hib_lough_derg.json, derg_classic)
+            (20069, "The Bug Catcher's Studies: now The Bug Catcher's Studies (Ignius, story)"),
+            (21397, "Spicket, Spackit and Spykit: now Spackit and Spykit (Ignius, story); Spicket is out by Ardee"),
+        };
+
+        /// <summary>Camelot Hills (2026-12-05): the 1.65 classics that start and play out here, retold in the story
+        /// system (alb_camelot_hills.json, camelot_classic) or folded into a story quest that already tells them.</summary>
+        static readonly (int Id, string Why)[] CamelotHills =
+        {
+            (20022, "Lady Leana: now The Lady of the Ring (Nob)"),
+            (20207, "Cleric Mulgrut: now The Graveyard by the River (Bran)"),
+            (20208, "Search for Sil: now Search for Sil (Sir Dorian)"),
+            (20209, "Father Hugrath: now The Ruin Upriver (Frip)"),
+            (20211, "Staff of Life: clashes with Aithne Con's story"),
+            (20216, "The Growling Ghost: clashes with Cyfwlch's story"),
+            (20515, "Zombie Problem: now Zombie Problem (Gronyr Gloyw)"),
+            (20516, "Bandit Ears: now The Bounty Writ (Derwyn)"),
+            (21330, "Heart of Sephucoth: folded into Sunken Cargo"),
+            (21331, "Sunken Cargo: now Sunken Cargo (Cullen)"),
+        };
+
+        /// <summary>Vale of Mularn (2026-12-05): the same, for mid_mularn.json (mularn_classic).</summary>
+        static readonly (int Id, string Why)[] ValeOfMularn =
+        {
+            (20096, "Learn the Hunt: now Learn the Hunt (Aegan)"),
+            (20097, "Rinda's Lost Keys: now Rinda's Lost Keys"),
+            (20102, "Aegan's Letter to Helen: folded into Learn the Hunt"),
+            (20103, "Bolli's Leather Supplies: now Bolli's Knife"),
+            (20117, "Smyga's Raid: now Smyga's Raid (Carr)"),
+            (20118, "Spat the Wild Cat: now Spat the Wild Cat (Vik)"),
+            (20367, "Simple Misgivings: now Simple Misgivings (Hallmund)"),
+            (20371, "Monstrous Beast: now Monstrous Beast (Vik)"),
+            (21146, "Evenings Empty Blessing: its barrow is The Bone-Collectors' now"),
+            (21464, "Defeat the Hobgoblin Anklebiter: now the same (Carr)"),
         };
 
         /// <summary>The guards', merchants' and crafters' old tasks (/task, whisper "task") are retired: repeatable work
@@ -80,7 +114,7 @@ namespace DOL.GS.Quests
 
         static HashSet<int> _ids;
 
-        public static IReadOnlyCollection<int> BuiltIn => LoughDerg.Select(q => q.Id).ToArray();
+        public static IReadOnlyCollection<int> BuiltIn => LoughDerg.Concat(CamelotHills).Concat(ValeOfMularn).Select(q => q.Id).ToArray();
 
         /// <summary>Whether a data quest is turned off.</summary>
         public static bool IsDisabled(int id)

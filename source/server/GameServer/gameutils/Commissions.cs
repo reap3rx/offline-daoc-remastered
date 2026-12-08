@@ -819,7 +819,7 @@ public static class Commissions
         var cls = (eCharacterClass) p.CharacterClass.ID;
         eRealm realm = p.Realm is eRealm.Albion or eRealm.Midgard or eRealm.Hibernia ? p.Realm : eRealm.Albion;
         int top = Math.Clamp((int) p.Level, 1, 50);
-        var piece = new Field { id = "piece", label = "What to make", kind = "one" };
+        var piece = new Field { id = "piece", label = "What to make", kind = "one", refresh = true };
         var weapons = WeaponTypes(realm, cls);
         void AddWeapon(eObjectType t)
         {
@@ -872,23 +872,41 @@ public static class Commissions
             var (f, s, l) = CareOdds((Care) i);
             care.opts.Add(Opt(CareKeys[i], CareNames[i], $"Fine {f}% · Superior {s}% · Legendary {l}%"));
         }
-        plan.Fields.AddRange([piece, level, care]);
+        plan.Fields.Add(piece);
         string what = Pick(piece, plan.Sel);
+        // the kind within a weapon's line (owner 2026-12-07, Bugs & Fixes: "for crafting things like large weapons, you
+        // should be able to choose between greatswords, great hammers, shillelaghs, etc. Same with other weapons that have
+        // different types, like flexables, polearms")
+        List<(string Family, int Damage)> families = new();
+        if (what.StartsWith('w') && WeaponOf(what) is { } ww)
+            families = SpecialLoot.WeaponFamilies(ww.Item1, ww.Item2, realm);
+        Field make = null;
+        if (families.Count > 1)
+        {
+            make = new Field { id = "make", label = "Its make", kind = "one" };
+            for (int i = 0; i < families.Count; i++)
+                make.opts.Add(Opt($"m{i}", FamilyName(families[i])));
+            plan.Fields.Add(make);
+        }
+        plan.Fields.AddRange([level, care]);
+        int mk = make != null ? int.Parse(Pick(make, plan.Sel).AsSpan(1)) : -1;
+        (string Family, int Damage)? choice = mk >= 0 && mk < families.Count ? families[mk] : null;
+        string kindText = choice is { } kd ? " (" + FamilyName(kd) + ")" : "";
         int lvl = Number(level, plan.Sel, top);
         Care c = (Care) Math.Max(0, Array.IndexOf(CareKeys, Pick(care, plan.Sel)));
         plan.Price = GearPrice(lvl, c, ServerProperties.Properties.MONEY_DROP);
         string name = piece.opts.First(o => o["v"] == what)["t"];
         var (pf, ps, pl) = CareOdds(c);
-        plan.Lines.Add($"{name}, level {lvl}, {CareNames[(int) c].ToLower()} work.");
+        plan.Lines.Add($"{name}{kindText}, level {lvl}, {CareNames[(int) c].ToLower()} work.");
         plan.Lines.Add($"Fine {pf}% · Superior {ps}% · Legendary {pl}%.");
         plan.Ok = true;
         plan.Execute = () =>
         {
-            GeneratedUniqueItem g = MakePiece(p, realm, cls, (byte) lvl, what);
+            GeneratedUniqueItem g = MakePiece(p, realm, cls, (byte) lvl, what, choice?.Damage ?? 0);
             if (g == null)
                 return null;
             LootOverhaul.Tier tier = RollCare(c, Util.Random(0, 99));
-            LootOverhaul.ApplyTier(g, p, tier, false);
+            LootOverhaul.ApplyTier(g, p, tier, false, choice?.Family);
             g.PackageID = "ench:0";
             g.Condition = g.MaxCondition;
             g.Description = $"Made to order by {npc.Name}.";
@@ -900,7 +918,26 @@ public static class Commissions
         };
     }
 
-    static GeneratedUniqueItem MakePiece(GamePlayer p, eRealm realm, eCharacterClass cls, byte level, string what)
+    /// <summary>A weapon order's line and slot ("w&lt;type&gt;", "t" on the end for two hands), as MakePiece makes it.</summary>
+    static (eObjectType, eInventorySlot)? WeaponOf(string what)
+    {
+        bool two = what.EndsWith('t');
+        if (!int.TryParse(what.AsSpan(1, what.Length - (two ? 2 : 1)), out int n))
+            return null;
+        var type = (eObjectType) n;
+        return (type, EitherHand.Contains(type) ? (two ? eInventorySlot.TwoHandWeapon : eInventorySlot.RightHandWeapon)
+            : GeneratedUniqueItem.GenerateItemType(type));
+    }
+
+    static string FamilyName((string Family, int Damage) f)
+    {
+        string dmg = f.Damage switch { 1 => "crushing", 2 => "slashing", 3 => "thrusting", _ => "" };
+        if (f.Family == dmg)
+            return char.ToUpper(dmg[0]) + dmg[1..];
+        return $"{f.Family} ({dmg})";
+    }
+
+    static GeneratedUniqueItem MakePiece(GamePlayer p, eRealm realm, eCharacterClass cls, byte level, string what, int damage = 0)
     {
         try
         {
@@ -920,7 +957,9 @@ public static class Commissions
                 eInventorySlot slot = EitherHand.Contains(type)
                     ? (two ? eInventorySlot.TwoHandWeapon : eInventorySlot.RightHandWeapon)
                     : GeneratedUniqueItem.GenerateItemType(type);
-                return new GeneratedUniqueItem(false, realm, cls, level, type, slot);
+                return damage is >= 1 and <= 3
+                    ? new GeneratedUniqueItem(false, realm, cls, level, type, slot, (eDamageType) damage)
+                    : new GeneratedUniqueItem(false, realm, cls, level, type, slot);
             }
         }
         catch (Exception ex)

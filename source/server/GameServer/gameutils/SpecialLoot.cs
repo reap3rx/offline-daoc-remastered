@@ -4,6 +4,7 @@ using System.Linq;
 using DOL.Database;
 using System.Reflection;
 using System.Threading;
+using DOL.Events;
 using DOL.Logging;
 
 namespace DOL.GS
@@ -339,6 +340,8 @@ namespace DOL.GS
                         .And(DB.Column("Model").IsGreaterThan(0));
                     foreach (DbItemTemplate t in GameServer.Database.SelectObjects<DbItemTemplate>(w))
                     {
+                        if (Shapeless(t.Model, t.Object_Type))
+                            continue;
                         if ((t.Realm != u.Realm && t.Realm != 0) || t.Id_nb?.StartsWith("nu", StringComparison.OrdinalIgnoreCase) == true
                             || t.Id_nb?.Contains('#') == true || t.Id_nb?.StartsWith("Unique_") == true || t.Level < 1 || t.Level > 50 || Endgame(t))
                             continue;
@@ -361,11 +364,24 @@ namespace DOL.GS
         /// differs from the one it has (owner 2026-12-02: "random drops have different looks to them, with rarer drops
         /// being the nicer looking armor appearances" - LootOverhaul.Apply asks lower for a plain drop, higher for a rare
         /// one). The nearest ones when none fall in the band.</summary>
-        public static void BetterLook(DbItemTemplate u, int level, int from, int to)
+        /// A weapon only takes the look of one that deals its own damage, and one named for its model (a Big Shillelagh, a
+        /// Falcata) takes the new look's name with it (claude 2026-12-07, Bugs and Fixes: "I received a Shillelagh, but the
+        /// model is a sword" - a crushing large weapon took a two-handed sword's look). `family` (WeaponFamily) keeps it
+        /// to one kind of weapon: a piece made to order of the kind chosen.
+        public static void BetterLook(DbItemTemplate u, int level, int from, int to, string family = null)
         {
-            if (level >= 47 && from > 0)
+            if (level >= 47 && from > 0 && family == null)
                 return;
             List<(string Key, int Level, DbItemTemplate T)> looks = LooksOf(u);
+            if (looks.Count == 0)
+                return;
+            bool weapon = IsWeaponType(u.Object_Type);
+            string oldNoun = weapon && ModelNamed(u.Object_Type) ? GeneratedUniqueItem.WeaponNoun(u.Model) : null;
+            bool renamed = oldNoun != null && u.Name?.Contains(oldNoun) == true;
+            if (weapon)
+                looks = looks.FindAll(l => (u.Type_Damage == 0 || l.T.Type_Damage == u.Type_Damage) &&
+                    (!renamed || GeneratedUniqueItem.WeaponNoun(l.T.Model) != null) &&
+                    (family == null || WeaponFamily(l.T) == family));
             if (looks.Count == 0)
                 return;
             int lo = Math.Max(1, level + from), hi = Math.Min(47, level + to);
@@ -379,6 +395,82 @@ namespace DOL.GS
             u.Model = pick.Model;
             if (u.Item_Type == (int) eInventorySlot.TorsoArmor || (u.Extension == 0 && pick.Extension > 0))
                 u.Extension = pick.Extension;      // (a torso's extension is part of its look: its mesh)
+            if (renamed && GeneratedUniqueItem.WeaponNoun(pick.Model) is string newNoun && newNoun != oldNoun)
+            {
+                int at = u.Name.LastIndexOf(oldNoun, StringComparison.Ordinal);
+                u.Name = u.Name[..at] + newNoun + u.Name[(at + oldNoun.Length)..];
+            }
+        }
+
+        static bool IsWeaponType(int t) => t >= (int) eObjectType._FirstWeapon && t <= (int) eObjectType._LastWeapon;
+
+        /// <summary>Models a few odd items in the database carry that the client draws as a loot bag, or not at all, when
+        /// held or worn (claude 2026-12-07, Bugs and Fixes: "this Firblog is using a bag as a shield" - every look a weapon,
+        /// shield or armour piece can take checked against the client's weapons.json: a quest stone (499), a totem (104),
+        /// a hammer and a club with the bag's NIF (510, 2133) and the bag itself (488) were among them, and a better look
+        /// could pick them).</summary>
+        static readonly HashSet<int> NoShape = [104, 488, 499, 510, 2133];
+
+        static bool GearType(int t) => IsWeaponType(t) || t == (int) eObjectType.Shield ||
+            t >= (int) eObjectType._FirstArmor && t <= (int) eObjectType._LastArmor;
+
+        public static bool Shapeless(int model, int objectType) => NoShape.Contains(model) && GearType(objectType);
+
+        /// <summary>The pieces that already took such a look (hundreds of the bots' swords, hammers and shields) given a
+        /// proper one of their own kind and level, before anyone's bags are loaded.</summary>
+        [ScriptLoadedEvent]
+        public static void RepairShapelessLooks(DOLEvent e, object sender, EventArgs args)
+        {
+            try
+            {
+                int n = 0;
+                foreach (int m in NoShape)
+                    foreach (DbItemUnique u in GameServer.Database.SelectObjects<DbItemUnique>(DB.Column("Model").IsEqualTo(m)).ToList())
+                    {
+                        if (!GearType(u.Object_Type))
+                            continue;
+                        BetterLook(u, Math.Clamp(u.Level, 1, 50), -6, 6);
+                        if (u.Model == m)
+                            continue;
+                        GameServer.Database.SaveObject(u);
+                        n++;
+                    }
+                if (n > 0)
+                    log.Info($"SpecialLoot: {n} pieces given a proper look (they were drawn as a bag)");
+            }
+            catch (Exception ex)
+            {
+                log.Warn("SpecialLoot.RepairShapelessLooks: " + ex.Message);
+            }
+        }
+
+        /// <summary>The kinds of weapon the generator names after their model (GeneratedUniqueItem.GenerateItemNameModel);
+        /// the rest are named by their damage and speed (a Lucerne Hammer, a Flail).</summary>
+        static bool ModelNamed(int t) => (eObjectType) t is eObjectType.Axe or eObjectType.Blades or eObjectType.Blunt
+            or eObjectType.CrushingWeapon or eObjectType.Hammer or eObjectType.HandToHand or eObjectType.LargeWeapons
+            or eObjectType.Piercing or eObjectType.SlashingWeapon or eObjectType.Spear or eObjectType.Sword
+            or eObjectType.ThrustWeapon or eObjectType.TwoHandedWeapon;
+
+        static string DamageWord(int d) => d switch { 1 => "crushing", 2 => "slashing", 3 => "thrusting", _ => "" };
+
+        /// <summary>A weapon's kind within its line, as a smith offers it (owner 2026-12-07, Bugs and Fixes: "for crafting
+        /// things like large weapons, you should be able to choose between greatswords, great hammers, shillelaghs, etc.
+        /// Same with other weapons that have different types, like flexables, polearms"): its name for one named after its
+        /// model, else its damage.</summary>
+        public static string WeaponFamily(DbItemTemplate t) =>
+            (ModelNamed(t.Object_Type) ? GeneratedUniqueItem.WeaponNoun(t.Model) : null) ?? DamageWord(t.Type_Damage);
+
+        /// <summary>The kinds a weapon of this line, slot and realm comes in (each with its damage), as many as its plain
+        /// items show - empty when there is only the one.</summary>
+        public static List<(string Family, int Damage)> WeaponFamilies(eObjectType type, eInventorySlot slot, eRealm realm)
+        {
+            var probe = new DbItemTemplate { Object_Type = (int) type, Item_Type = (int) slot, Realm = (int) realm };
+            var list = LooksOf(probe).Where(l => l.T.Type_Damage is >= 1 and <= 3)
+                .Select(l => (Family: WeaponFamily(l.T), Damage: l.T.Type_Damage, l.Level))
+                .Where(f => f.Family != "" && !(ModelNamed((int) type) && f.Family == DamageWord(f.Damage)))   // (a model with no name of its own)
+                .GroupBy(f => (f.Family, f.Damage)).OrderBy(g => g.Min(x => x.Level)).ThenBy(g => g.Key.Family)
+                .Select(g => g.Key).ToList();
+            return list.Count > 1 ? list : new();
         }
     }
 }

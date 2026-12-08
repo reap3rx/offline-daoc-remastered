@@ -265,6 +265,7 @@ namespace DOL.GS.DynamicEvents
         public long PendingAt;
         public const int RestCapS = 15;                  // the breather between stages, at most
         public string LastOutcome = "";              // shown on the map a little while after it ends
+        public readonly System.Collections.Concurrent.ConcurrentDictionary<GamePlayer, long> NearAt = new();   // a player last at a stage of it
         public long LastOutcomeUntil;
         public EventNpc Giver;
         public readonly List<EventNpc> Guards = new();
@@ -311,6 +312,14 @@ namespace DOL.GS.DynamicEvents
         {
             1 => eRealm.Albion, 2 => eRealm.Midgard, 3 => eRealm.Hibernia,
             _ => Region.ID >= 200 && Region.ID < 300 ? eRealm.Hibernia : Region.ID >= 100 && Region.ID < 200 ? eRealm.Midgard : eRealm.Albion
+        };
+
+        /// <summary>The realm's word in the event sounds' file names (the client's upgradekeeportower_*.wav).</summary>
+        public static string RealmWord(GamePlayer p) => p.Realm switch
+        {
+            eRealm.Albion => "albion",
+            eRealm.Midgard => "midgard",
+            _ => "hibernia",
         };
 
         public IEnumerable<GamePlayer> PlayersInZone() =>
@@ -436,6 +445,7 @@ namespace DOL.GS.DynamicEvents
                 return;
             bool won = Stage.Outcome == StageOutcome.Success;
             StageDef done = Stage.Def;
+            List<GamePlayer> about = Quiet ? new List<GamePlayer>() : Stage.About();
             Stage.Finish(won);
             if (!Private)
                 DynamicEventManager.OnStageEnded(this, done, won);
@@ -445,7 +455,16 @@ namespace DOL.GS.DynamicEvents
             {
                 PendingId = next;                           // a breather: sit, heal, gather up
                 // (owner 2026-11-13: "Catch your breath portion of events shortened to 15 seconds")
-                PendingAt = now + 1000L * Math.Clamp(Def.RestS, 3, RestCapS);
+                int rest = Math.Clamp(Def.RestS, 3, RestCapS);
+                PendingAt = now + 1000L * rest;
+                // said to those there (owner 2026-12-08: "for the catch your breath phase, make it say that as an
+                // announcement for the event you're on"); the compass and tracker count it down
+                StageDef coming = Def.Stages.First(s => s.Id == next);
+                foreach (GamePlayer p in about)
+                {
+                    p.Out.SendMessage("Catch your breath", eChatType.CT_ScreenCenter, eChatLoc.CL_SystemWindow);
+                    p.Out.SendMessage($"{Def.Title}: catch your breath. Next: {coming.Name}, in {rest} seconds.", eChatType.CT_Important, eChatLoc.CL_SystemWindow);
+                }
             }
             else
                 End(won ? "success" : "fail", now);
@@ -469,6 +488,7 @@ namespace DOL.GS.DynamicEvents
             if (!Private)
                 DynamicEventManager.OnStageBeginning(this, sd);
             Stage.Start();
+            Stage.Horn();
             if (!Private)
                 DynamicEventManager.SaveState();
         }
@@ -485,6 +505,19 @@ namespace DOL.GS.DynamicEvents
             Dormant = false;
             _running = false;
             OnEnded?.Invoke(outcome);
+            if (outcome == "success" && !Quiet)
+            {
+                // the victory fanfare for those who were in it (owner 2026-12-08: "the max one can be played at the
+                // successful completion of an event you're participating in"): at one of its stages in the last two
+                // minutes, or holding a share of its spoils
+                var heard = new HashSet<GamePlayer>(NearAt.Where(kv => now - kv.Value < 120000).Select(kv => kv.Key));
+                foreach (GameLiving l in Shares.Keys)
+                    if (l is GamePlayer sp)
+                        heard.Add(sp);
+                foreach (GamePlayer p in heard)
+                    if (p.ObjectState == GameObject.eObjectState.Active && p.CurrentRegion == Region)
+                        NewClient.Send(p, "#EVSND|max|" + RealmWord(p));
+            }
             if (outcome == "success" && Shares.Count > 0 && SpoilsAt is Vector3 spoils)
                 TreasureChests.PlaceReward(Zone, spoils, Def.Title, Shares);
             Shares.Clear();
@@ -957,6 +990,7 @@ namespace DOL.GS.DynamicEvents
         readonly Dictionary<GameLiving, int> _presence = new();
         long _nextWave, _nextAdds, _bossFightFrom, _nextBrood;
         long _nextHold;
+        long _nextWardSay;
         int _waveNo;
         long _now;
         int _pathIndex;
@@ -1079,13 +1113,22 @@ namespace DOL.GS.DynamicEvents
         public void Tick(long now)
         {
             _now = now;
+            if (now >= _nextWardSay)
+            {
+                _nextWardSay = now + 4000;
+                SayWards();
+            }
             if (Boss != null && !Boss.ConLocked && Boss.IsAlive && (Boss.InCombat || (Boss.Brain as StandardMobBrain)?.HasAggro == true))
                 EventCons.Lock(Chain, this, Boss);           // its con by who is there as the fight starts
             if (Def.Type == "escort" && Chain.Leader != null)
                 Center = LeaderSpot;
             Scale = ComputeScale();
             foreach (GameLiving p in Chain.PeopleNear(CenterPoint, RadiusUnits * 1.3))
+            {
                 _presence[p] = _presence.TryGetValue(p, out int s) ? s + 1 : 1;
+                if (p is GamePlayer gp)
+                    Chain.NearAt[gp] = now;
+            }
             Spawned.RemoveAll(n => n == null || n.ObjectState == GameObject.eObjectState.Deleted);
             KeepLeading();
             if (now >= _nextHold)
@@ -1966,11 +2009,13 @@ namespace DOL.GS.DynamicEvents
 
         /// <summary>Where a stage is fought: its circle and a margin, each wave's spot and the wards - the ground the
         /// place's own monsters are held off while it runs (ChainRuntime.HoldResidents). Not a moving fight (an escort,
-        /// a convoy, a hunt) or an occupation, which hold a road for as long as nobody comes.</summary>
+        /// a convoy, a hunt) or an occupation, which hold a road for as long as nobody comes - nor a gathering (owner
+        /// 2026-12-07, Bugs and Fixes, Mushrooms for Mardagh: "It's mainly the boss fights where you'd want to clear out mobs
+        /// from and point holding, not events like this" - picking among the place's own monsters is the gathering).</summary>
         public static List<(Vector3 at, double units)> HoldAreas(StageDef def, Vector3 center, Func<double[], Vector3> toWorld)
         {
             var list = new List<(Vector3, double)>();
-            if (def == null || def.Type is "escort" or "intercept" or "occupy" || def.Path.Count > 1)
+            if (def == null || def.Type is "escort" or "intercept" or "occupy" or "gather" || def.Path.Count > 1)
                 return list;
             if (center != Vector3.Zero)
                 list.Add((center, def.Radius * 40 + 600));
@@ -2110,11 +2155,68 @@ namespace DOL.GS.DynamicEvents
             return GameServer.Database.FindObjectByKey<DbItemTemplate>(id);
         }
 
+        /// <summary>Who hears a stage's words (owner 2026-12-07, Bugs and Fixes: "the announcement only plays if you're in
+        /// the area for that event. That way when a new event step happens, it's obvious it's for the event you're
+        /// participating in"): those about its ground (two and a half times its circle, 100 m at least), and those who
+        /// were at one of its stages in the last two minutes (a stage that moves on - an escort, the next stage's spot).
+        /// The rest of the zone sees it on the map and the tracker.</summary>
+        public bool InArea(GamePlayer p)
+        {
+            if (p == null)
+                return false;
+            if (Chain.NearAt.TryGetValue(p, out long at) && _now - at < 120000)
+                return true;
+            Vector3 c = Center != Vector3.Zero ? Center : LeaderSpot;
+            if (c == Vector3.Zero && Boss != null && Boss.ObjectState == GameObject.eObjectState.Active)
+                c = new Vector3(Boss.X, Boss.Y, Boss.Z);
+            if (c == Vector3.Zero)
+                return true;                                 // (nowhere to measure from: as before)
+            double r = Math.Max(RadiusUnits * 2.5, 4000);
+            return Vector3.DistanceSquared(new Vector3(p.X, p.Y, p.Z), c) <= r * r;
+        }
+
+        /// <summary>Who you keep alive here, for a shield over their heads (owner 2026-12-07, Bugs and Fixes: "for certain
+        /// event steps, like guarding an NPC, put a shield icon over their head"): "#EVWARD|oid,oid" every few seconds to
+        /// those about (the client lets a mark go when it stops hearing of it).</summary>
+        void SayWards()
+        {
+            var oids = new List<int>();
+            if (Protect != null && Protect.IsAlive && Protect.ObjectState == GameObject.eObjectState.Active)
+                oids.Add(Protect.ObjectID);
+            if (Def.Type == "escort" && Chain.Leader is EventNpc l && l != Protect && l.IsAlive && l.ObjectState == GameObject.eObjectState.Active)
+                oids.Add(l.ObjectID);
+            // and the stage's boss, a crest over its head (owner 2026-12-08: "a boss marker over the event boss' head for
+            // those stages along with the guard icon you already made")
+            int boss = Boss != null && Boss.IsAlive && Boss.ObjectState == GameObject.eObjectState.Active ? Boss.ObjectID : 0;
+            if (oids.Count == 0 && boss == 0)
+                return;
+            foreach (GamePlayer p in Chain.PlayersInZone().Where(InArea))
+            {
+                if (oids.Count > 0)
+                    NewClient.Send(p, "#EVWARD|" + string.Join(",", oids));
+                if (boss != 0)
+                    NewClient.Send(p, "#EVBOSS|" + boss);
+            }
+        }
+
+        /// <summary>The event's horn for those about it (owner 2026-12-08): "#EVSND|stage|realm" as a stage begins, the
+        /// keep-upgrade fanfare in their realm's version.</summary>
+        public void Horn()
+        {
+            if (Chain.Quiet)
+                return;
+            foreach (GamePlayer p in Chain.PlayersInZone().Where(InArea))
+                NewClient.Send(p, "#EVSND|stage|" + ChainRuntime.RealmWord(p));
+        }
+
+        /// <summary>Those about it now (InArea), for the breather's words before the stage is let go.</summary>
+        public List<GamePlayer> About() => Chain.PlayersInZone().Where(InArea).ToList();
+
         void Announce(string text, bool start)
         {
             if (string.IsNullOrEmpty(text) || Chain.Quiet)
                 return;
-            foreach (GamePlayer p in Chain.PlayersInZone())
+            foreach (GamePlayer p in Chain.PlayersInZone().Where(InArea))
             {
                 if (start)
                     p.Out.SendMessage($"{Chain.Def.Title}: {Def.Name}", eChatType.CT_ScreenCenter, eChatLoc.CL_SystemWindow);

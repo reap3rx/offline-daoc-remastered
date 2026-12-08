@@ -137,9 +137,10 @@
     "len": 0.38,
     "lr": 0.03,
     "size": 0.43,
-    "up": -0.36,
+    "up": -0.14,
     "width": -0.37
-   }
+   },
+   "node": "new_hair_20"
   },
   "hair:Human/Var 2.obj": {
    "copied_from": "bri_f",

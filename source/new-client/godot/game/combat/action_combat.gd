@@ -58,6 +58,9 @@ var _par_at := 0
 var _taps := {}
 var _dodge_ready_at := 0
 var _ready := "0000"
+var _ready_icons := [-1, -1, -1, -1]      # each lit kind's style icon (the server's "ready|1010|icon,..."): the hotbar
+signal style_used(kind: String)          # a style button pressed and sent (the hotbar's button flares: owner 2026-12-06)
+var row_shown := false                   # the hotbar's style buttons are up: the lights here stay off (owner 2026-12-06)
 var _counter_cost := 0                   # a caster with a staff: the held attack is the staff counter (its power cost; 0 = none)
 var _kstyle_at := -1                       # the keyboard's style button went down (ms; -1 up)
 var _has_anytime := false                 # an anytime style has lit this session (a held attack is then a charge)
@@ -183,6 +186,9 @@ func on_line(text: String) -> void:
 		"ready":
 			if f.size() > 1:
 				_ready = String(f[1])
+				var ic := String(f[2]).split(",") if f.size() > 2 else PackedStringArray()
+				for k in 4:
+					_ready_icons[k] = int(ic[k]) if k < ic.size() else -1
 				if _anytime_ready():
 					_has_anytime = true
 		"timer":
@@ -479,8 +485,7 @@ func _ward_nif(node: Node) -> NifScene:
 func _warded(taken: int, power: int, perfect: bool) -> void:
 	var blue := Color(0.55, 0.75, 1.0)
 	if perfect:
-		_flash("PERFECT WARD  -%d POWER" % power, Color(0.75, 0.9, 1.0))
-		_float_text(0, "PERFECT WARD", Color(0.75, 0.9, 1.0), 46, 0.5)
+		_float_text(0, "PERFECT WARD  -%d POWER" % power, Color(0.75, 0.9, 1.0), 46, 0.5)
 	else:
 		_float_text(0, "WARD  -%d POWER" % power, blue, 34, 0.5)
 	if is_instance_valid(_bubble):
@@ -521,14 +526,11 @@ func _defended(kind: String, dmg: int, saved: int, auto := false) -> void:
 			_float_text(0, "MISSED  -%d END" % dmg, Color(0.75, 0.75, 0.75), 32, 0.5)
 			return
 		"parry":
-			_flash("PARRIED  %d saved" % saved if saved > 0 else "PARRIED", gold)
-			_float_text(0, "PARRY  %d saved" % saved if saved > 0 else "PARRY", gold, 46, 0.5)
+			_float_text(0, "PARRIED  %d saved" % saved if saved > 0 else "PARRIED", gold, 46, 0.5)
 		"block":
-			_flash("BLOCKED  %d saved" % saved if saved > 0 else "BLOCKED", blue)
-			_float_text(0, "BLOCK  %d saved" % saved if saved > 0 else "BLOCK", blue, 46, 0.5)
+			_float_text(0, "BLOCKED  %d saved" % saved if saved > 0 else "BLOCKED", blue, 46, 0.5)
 		"dodge":
-			_flash("DODGED", Color(0.55, 1.0, 0.6))
-			_float_text(0, "DODGE", Color(0.55, 1.0, 0.6), 46, 0.5)
+			_float_text(0, "DODGED", Color(0.55, 1.0, 0.6), 46, 0.5)
 		"tired":
 			_flash("TOO TIRED", Color(1.0, 0.4, 0.3))
 	var now := Time.get_ticks_msec()
@@ -1111,10 +1113,11 @@ func _cancel_windups(oid: int) -> void:
 		mark.set_meta("until", 0)
 
 
+## A word about your own fight (a draw, a stumble, out of power ...): once the defense text in the middle of the screen,
+## now your own combat text (owner 2026-12-06: "can we just wrap that up into the combat text options ... then also get
+## rid of that draggable UI element") - its style, place and size in Options (ui/float_text.gd).
 func _flash(text: String, color: Color) -> void:
-	_flash_text = text
-	_flash_color = color
-	_flash_until = Time.get_ticks_msec() + 900
+	_float_text(0, text, color, 46, 0.5)
 
 
 ## A blow of yours landed (ServerWorld's combat animation): the camera takes a small jolt - the weight of it.
@@ -1323,9 +1326,11 @@ func _input(event: InputEvent) -> void:
 			if _drawn() and _ready.length() > i and _ready[i] == "1":
 				_soft_target()
 				Server.command("/ac style " + kinds[i])
+				style_used.emit(kinds[i])
 			elif not _drawn() and kinds[i] == "position":
 				_soft_target()
 				Server.command("/ac style position")
+				style_used.emit("position")
 			get_viewport().set_input_as_handled()
 			return
 	if Keybinds.pressed(event, "ac_interact"):
@@ -1423,9 +1428,41 @@ func _pad_shot(id: String, down: bool, now: int) -> void:
 		_draw_pending = ""
 
 
-## The style button: the one that is lit - a reaction first (its opening passes quickly), then a chain, then a
-## positional; with the weapon away a positional (the server draws it if it goes). A kind ("reactive", "position",
-## "chain"): that one only (owner 2026-11-10: "the ability to assign the specific reaction/positional/chain styles").
+## The style button: the first lit kind in your order - by default a chain, then a positional, then a reaction, then
+## the anytime style (owner 2026-12-08: "the order in what the button favors should be chain styles - positionals -
+## reactions - anytime"; the Action Combat Styles window sets it); with the weapon away a positional (the server draws it
+## if it goes). A kind ("reactive", "position", "chain"): that one only (owner 2026-11-10: "the ability to assign the
+## specific reaction/positional/chain styles").
+const STYLE_ORDER := ["chain", "position", "reactive", "anytime"]
+static var _order: Array = []
+static var _order_at := -100000
+
+
+## Your style button's order (settings [action_combat] style_order), read again at most once a second.
+static func style_order() -> Array:
+	var now := Time.get_ticks_msec()
+	if now - _order_at > 1000 or _order.is_empty():
+		_order_at = now
+		var got := String(UiArt.load_settings().get_value("action_combat", "style_order", ",".join(STYLE_ORDER))).split(",", false)
+		var out := []
+		for k in got:
+			if k in STYLE_ORDER and not k in out:
+				out.append(k)
+		for k in STYLE_ORDER:                              # (anything missing goes at the end, in the default order)
+			if not k in out:
+				out.append(k)
+		_order = out
+	return _order
+
+
+static func set_style_order(order: Array) -> void:
+	var cfg := UiArt.load_settings()
+	cfg.set_value("action_combat", "style_order", ",".join(order))
+	UiArt.save_settings(cfg)
+	_order = order.duplicate()
+	_order_at = Time.get_ticks_msec()
+
+
 func pad_style(kind := "") -> void:
 	if not pad_ready():
 		return
@@ -1434,11 +1471,11 @@ func pad_style(kind := "") -> void:
 			_soft_target()
 			Server.command("/ac style position")
 		return
-	var kinds := ["position", "reactive", "chain"]
-	for i in ([1, 2, 0] if kind == "" else [kinds.find(kind)]):
-		if _ready.length() > i and _ready[i] == "1":
+	for k in (style_order() if kind == "" else [kind]):
+		if style_lit(String(k)):
 			_soft_target()
-			Server.command("/ac style " + kinds[i])
+			Server.command("/ac style " + String(k))
+			style_used.emit(String(k))
 			return
 
 
@@ -1505,8 +1542,67 @@ func pad_lock_cycle(dir: int) -> void:
 
 ## A style kind's light ("position", "reactive", "chain", "anytime") - the controller bar shows them.
 func style_lit(kind: String) -> bool:
+	if kind == "auto":
+		return auto_kind() != ""
 	var i := ["position", "reactive", "chain", "anytime"].find(kind)
 	return i >= 0 and _ready.length() > i and _ready[i] == "1"
+
+
+## The icon of the style a kind's button would use now (-1: none lit).
+func style_icon(kind: String) -> int:
+	return int(_style_art(kind)[0])
+
+
+## Its border (icons.csv), as the quickbar draws a style's.
+func style_border(kind: String) -> int:
+	return int(_style_art(kind)[1])
+
+
+## The general STYLE button (owner 2026-12-06: "the positional button and the general style button should have the
+## Perforate Artery skill icon there, since that's the style that will use"): whichever kind a press would fire now -
+## the first lit in your order (style_order: chain, positional, reaction, anytime unless you changed it).
+func auto_kind() -> String:
+	for k in style_order():
+		if style_lit(String(k)):
+			return String(k)
+	return ""
+
+
+## The server sends a style's own icon number; the picture is the client's (Server.skill_icon, as the quickbar and the
+## styles window draw it - the raw number drew the wrong one). [icon, border], [-1, -1] when unlit.
+func _style_art(kind: String) -> Array:
+	if kind == "auto":
+		kind = auto_kind()
+	var i := ["position", "reactive", "chain", "anytime"].find(kind)
+	if i < 0 or not style_lit(kind) or int(_ready_icons[i]) < 0:
+		return [-1, -1]
+	return Server.skill_icon("style", int(_ready_icons[i]))
+
+
+## A style button on the hotbar clicked: as its key would (nothing unless it's lit; a positional draws the weapon).
+func use_style(kind: String) -> void:
+	if not pad_ready():
+		return
+	if kind == "auto":
+		var k := auto_kind()
+		if k == "":
+			pad_style("")                                  # (sheathed: a positional draws, as the pad's button)
+			return
+		kind = k
+	if kind == "anytime":
+		if _drawn() and style_lit("anytime"):
+			_soft_target()
+			Server.command("/ac style anytime")
+			style_used.emit("anytime")
+		return
+	if _drawn() and style_lit(kind):
+		_soft_target()
+		Server.command("/ac style " + kind)
+		style_used.emit(kind)
+	elif not _drawn() and kind == "position":
+		_soft_target()
+		Server.command("/ac style position")
+		style_used.emit("position")
 
 
 func _drawn() -> bool:
@@ -1674,7 +1770,9 @@ func _interact() -> void:
 			sw._target_ground(int(best[1]))
 			sw.get_object()
 		"door":
-			if sw and sw.has_method("request_door"):
+			if viewer.has_method("use_door"):
+				viewer.use_door(best[1])                    # (a build-tool door too - it has no server door)
+			elif sw and sw.has_method("request_door"):
 				sw.request_door(best[1])
 		"bind":
 			if viewer.has_method("offer_bind"):
@@ -2603,6 +2701,8 @@ func _hud_input(event: InputEvent) -> void:
 		if event.pressed:
 			_drag = ""
 			for id in DEFAULT_OFFSET:
+				if (String(id) == "lights" and row_shown) or String(id) == "flash":
+					continue
 				if _part_rect(String(id)).has_point(event.position):
 					_drag = String(id)
 					_drag_from = event.position - (_offset[id] as Vector2)
@@ -2789,7 +2889,7 @@ func _draw_hud() -> void:
 			var txt := "NO ARROWS SELECTED (CTRL+Q)" if it.is_empty() else "%s  x%d   [%d/4]" % [String(it.get("name", "")).to_upper(), int(e.get("count", 1)), q]
 			hud.draw_string(font, ar.position + Vector2(0, 15), txt, HORIZONTAL_ALIGNMENT_CENTER, ar.size.x, 12,
 					Color(1.0, 0.45, 0.35) if it.is_empty() else Color(0.9, 0.9, 0.85, 0.9))
-	elif _show.get("lights", true) or _editing:
+	elif (_show.get("lights", true) or _editing) and not row_shown:
 		var lr := _part_rect("lights")
 		var names := [["ac_position", "POSITION", Color(0.45, 0.85, 1.0)], ["ac_reactive", "REACTIVE", Color(1.0, 0.8, 0.3)],
 				["ac_chain", "CHAIN", Color(0.8, 0.55, 1.0)]]
@@ -2803,7 +2903,7 @@ func _draw_hud() -> void:
 			hud.draw_rect(rect, Color(0, 0, 0, (0.45 if lit else 0.25) * dim))
 			hud.draw_rect(rect, col, false, 1.5)
 			var keys: Array = Keybinds.bindings.get(String(names[i][0]), [])
-			var label := "%s %s" % [String(keys[0]) if keys.size() > 0 else "-", String(names[i][1])]
+			var label := "%s %s" % [String(keys[0]), String(names[i][1])] if keys.size() > 0 else String(names[i][1])
 			hud.draw_string(font, rect.position + Vector2(0, 15), label, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, 12, col)
 		if (_ready.length() > 3 and _ready[3] == "1") or _editing:
 			hud.draw_string(font, lr.position + Vector2(69, 38), "HOLD: ANYTIME", HORIZONTAL_ALIGNMENT_CENTER, 120.0, 11,
@@ -2817,14 +2917,10 @@ func _draw_hud() -> void:
 			hud.draw_string(font, lr.position + Vector2(0, 54), "POISONS %d: %s / %s" % [set_i + 1,
 					a_name if a_name != "" else "-", b_name if b_name != "" else "-"], HORIZONTAL_ALIGNMENT_CENTER, lr.size.x, 10,
 					Color(0.6, 0.95, 0.5, 0.8 * dim))
-	if (_show.get("flash", true) and now < _flash_until) or _editing:
-		var fr := _part_rect("flash")
-		var a := clampf((_flash_until - now) / 400.0, 0.0, 1.0) if not _editing else (1.0 if _show.get("flash", true) else 0.35)
-		var fc := _flash_color if not _editing else Color(1.0, 0.85, 0.35)
-		fc.a = a
-		hud.draw_string(font, fr.position + Vector2(0, 22), _flash_text if not _editing else "PARRY  -12",
-				HORIZONTAL_ALIGNMENT_CENTER, fr.size.x, 22, fc)
+	# (the defense text that was drawn here is your own combat text now: _flash)
 	if _editing:
 		for id in DEFAULT_OFFSET:
+			if (String(id) == "lights" and row_shown) or String(id) == "flash":
+				continue                                   # (the style lights are the bars' buttons, the defense text your combat text)
 			var r := _part_rect(String(id))
 			hud.draw_rect(r, Color(1, 1, 1, 0.7 if _drag == id else 0.35), false, 1.0)

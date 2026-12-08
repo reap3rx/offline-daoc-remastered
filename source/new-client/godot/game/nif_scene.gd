@@ -222,6 +222,7 @@ func _bind() -> void:
 			var spec: Dictionary = c.get_meta("nif_spec")
 			_emitters.append({"p": c, "spec": spec})
 			_cycle = maxf(_cycle, float(spec.get("cycle", 0.0)))
+	_hide_particle_sources(by_name.values())
 	for m in _morphs:
 		_cycle = maxf(_cycle, float(m.stop))
 	set_process(not (_morphs.is_empty() and _anims.is_empty() and _alphas.is_empty()
@@ -251,6 +252,45 @@ func seek(t: float) -> void:
 
 func particles() -> Array:
 	return _emitters.map(func(e): return e.p)
+
+
+## A mesh-particle system's own plane (NiParticles drawing each particle as a copy of a flat mesh: nif_particles uses
+## its size, "quad") was converted as a model too and drew on its own - a flat card lying at the effect's feet for its
+## whole life (owner 2026-12-07: the druid heal's "stray little mote of light at the bottom that just sits there").
+## A flat, unanimated mesh the size of a particle quad, with that system's picture, is hidden.
+func _hide_particle_sources(meshes: Array) -> void:
+	var quads := []
+	for e in _emitters:
+		var q = (e.spec as Dictionary).get("quad")
+		if q is Array and (q as Array).size() >= 2:
+			quads.append([Vector2(float(q[0]), float(q[1])), String((e.spec as Dictionary).get("texture", ""))])
+	if quads.is_empty():
+		return
+	var animated := {}
+	for a in _anims:
+		for mi in a.meshes:
+			animated[mi] = true
+	for node in meshes:
+		var mi := node as MeshInstance3D
+		if mi == null or animated.has(mi) or mi.mesh == null or String(mi.name).begins_with("morph_"):
+			continue
+		var bb := mi.mesh.get_aabb()
+		var sz := bb.size
+		var flat := minf(sz.x, minf(sz.y, sz.z))
+		var w := maxf(sz.x, maxf(sz.y, sz.z))
+		var mid := sz.x + sz.y + sz.z - flat - w
+		if w <= 0.0 or flat > w * 0.02:
+			continue
+		var tex := ""
+		var m := mi.mesh.surface_get_material(0) as ShaderMaterial
+		if m and m.has_meta("spec"):
+			tex = String(((m.get_meta("spec") as Dictionary).get("slots", {}) as Dictionary).get("base", {}).get("tex", ""))
+		for q in quads:
+			var qs: Vector2 = q[0]
+			if absf(w - maxf(qs.x, qs.y)) <= w * 0.05 and absf(mid - minf(qs.x, qs.y)) <= w * 0.05 \
+					and (tex == "" or String(q[1]) == "" or tex == String(q[1])):
+				mi.visible = false
+				break
 
 
 ## A NiBillboardNode that has animated parts under it (Arawn's eyes, the blood shield's cross flares): a node turned to
@@ -299,6 +339,25 @@ func _face_pivots() -> void:
 		else:
 			b = Basis(cb.x.normalized(), cb.z.normalized(), -cb.y.normalized())
 		n.global_basis = b * Basis.from_scale(k)
+
+
+## A part's place at t, between its two keys (owner 2026-12-07: the ruby shield "looks low FPS" - its keys are the
+## converter's 30 a second, each held until the next, so it moved in steps at any frame rate). A jump of more than a
+## metre between two keys is a cut, not a move: held, as before.
+static func _frame_at(frames: Array, t: float) -> Transform3D:
+	var k := _key_at(frames, t)
+	var a: Array = frames[k]
+	var ta := Transform3D(Basis(Quaternion(a[4], a[5], a[6], a[7]).normalized()).scaled(Vector3.ONE * float(a[8])), Vector3(a[1], a[2], a[3]))
+	if k + 1 >= frames.size() or t <= float(a[0]):
+		return ta
+	var b: Array = frames[k + 1]
+	var pa := Vector3(a[1], a[2], a[3])
+	var pb := Vector3(b[1], b[2], b[3])
+	if pa.distance_to(pb) > 1.0:
+		return ta
+	var u := clampf((t - float(a[0])) / maxf(float(b[0]) - float(a[0]), 0.0001), 0.0, 1.0)
+	var q := Quaternion(a[4], a[5], a[6], a[7]).normalized().slerp(Quaternion(b[4], b[5], b[6], b[7]).normalized(), u)
+	return Transform3D(Basis(q).scaled(Vector3.ONE * lerpf(float(a[8]), float(b[8]), u)), pa.lerp(pb, u))
 
 
 static func _pose(meshes: Array, f: Array) -> void:
@@ -393,9 +452,7 @@ func _step(delta: float) -> void:
 		var p: GPUParticles3D = e.p
 		var ea: Dictionary = spec.get("emitter_anim", {})
 		if not ea.is_empty():
-			var fr: Array = ea.frames
-			var f: Array = fr[_key_at(fr, _ctl(now, ea))]
-			p.transform = Transform3D(Basis(Quaternion(f[4], f[5], f[6], f[7])).scaled(Vector3.ONE * float(f[8])), Vector3(f[1], f[2], f[3]))
+			p.transform = _frame_at(ea.frames, _ctl(now, ea))
 		var pv: Dictionary = spec.get("vis", {})
 		if not pv.is_empty():                              # drawn or not; it keeps simulating either way
 			var pk: Array = pv.keys
@@ -421,7 +478,9 @@ func _step(delta: float) -> void:
 				(mi as Node3D).visible = shown
 		var frames: Array = d.frames
 		if frames.size() > 1:
-			_pose(a.meshes, frames[_key_at(frames, _ctl(now, d.timing))])
+			var tf := _frame_at(frames, _ctl(now, d.timing))
+			for mi in a.meshes:
+				(mi as Node3D).transform = tf
 	for al in _alphas:
 		var mat := al.mat as ShaderMaterial
 		if not (al.aa as Dictionary).is_empty():

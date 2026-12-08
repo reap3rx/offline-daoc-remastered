@@ -80,9 +80,8 @@ func _ready() -> void:
 			["ac_crit_shot", "Action: Moving Shot (hold to draw while walking; double endurance)", ["Right Mouse"]],
 			["ac_parry", "Action: Parry / Block", ["Right Mouse"]],
 			["ac_parry_only", "Action: Parry (not block, with a shield)", ["Shift+Right Mouse"]],
-			["ac_position", "Action: Position Style", ["Q"]],
-			["ac_reactive", "Action: Reactive Style", ["E"]], ["ac_chain", "Action: Chain Style", ["R"]],
-			["ac_style", "Action: Style (tap: whichever is lit; hold: your sweep) - the controller's X", ["Mouse5"]],
+			# (Position / Reactive / Chain / Style left the keys 2026-12-06 - owner: "Not needed if there are draggable
+			# buttons": they're hotbar buttons now, dragged from the styles window or the Hero window's ACTIVE ABILITIES)
 			["ac_dodge", "Action: Dodge", ["Middle Mouse"]], ["ac_cursor", "Action: Show Cursor (hold)", ["LAlt"]],
 			["ac_interact", "Action: Interact (doors, NPCs, loot)", ["F"]],
 			["ac_lock", "Action: Lock On (tap; hold + mouse to switch)", ["Mouse4"]],

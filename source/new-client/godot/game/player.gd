@@ -602,6 +602,9 @@ func charge_glow(on: bool) -> void:
 	# subtler (owner 2026-10-28: "a smaller one, or dimmer one?"): smaller, see-through, and a faint light
 	_charge_fx.scale *= CHARGE_GLOW_SCALE
 	NifParticles.fit_to_scale(_charge_fx)
+	if _charge_fx.has_meta("remastered"):
+		_charge_fx.set_meta("dim", CHARGE_GLOW_FADE)          # (remastered: built a frame later - dimmed then)
+		return
 	for g in _charge_fx.find_children("*", "GeometryInstance3D", true, false):
 		(g as GeometryInstance3D).transparency = maxf((g as GeometryInstance3D).transparency, CHARGE_GLOW_FADE)
 	for l in _charge_fx.find_children("FxLight*", "OmniLight3D", true, false):

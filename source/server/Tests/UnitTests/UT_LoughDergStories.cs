@@ -52,7 +52,8 @@ public class UT_LoughDergStories
         names.Add("Hughar");                                     // (a named monster of the zone's own, kept by the build)
         foreach (var q in Stories.Quests)
             foreach (var st in q.Steps.Where(s => !string.IsNullOrEmpty(s.Target)))
-                Assert.That(names, Does.Contain(st.Target), $"{q.Id}/{st.Id}");
+                foreach (string t in st.Target.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                    Assert.That(names, Does.Contain(t), $"{q.Id}/{st.Id}");      // (several kinds: "a,b")
     }
 
     [Test]

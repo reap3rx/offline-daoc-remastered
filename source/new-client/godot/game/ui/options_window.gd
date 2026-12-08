@@ -10,7 +10,7 @@ extends ClassicWindow
 
 const HEALTH_PLATES := preload("res://game/npcs/health_plates.gd")
 const FLOAT_TEXT := preload("res://game/ui/float_text.gd")
-const PAGES := ["video", "audio", "controls", "interface", "chat", "tools", "controller", "text", "opacity"]
+const PAGES := ["video", "audio", "controls", "interface", "chat", "tools", "controller", "text", "opacity", "names", "anim", "maps"]
 const PAGE_NAMES := ["VIDEO", "AUDIO", "CONTROLS", "INTERFACE", "CHAT", "TOOLS"]
 ## TOOLS (owner 2026-11-21: "Instead of those windows, I'd like that to be a Tools tab. It will have a button for all of
 ## the tools you've made for me ... The ones that are behind the GM wall can be greyed out unless GM mode is
@@ -18,6 +18,7 @@ const PAGE_NAMES := ["VIDEO", "AUDIO", "CONTROLS", "INTERFACE", "CHAT", "TOOLS"]
 const TOOLS := [
 	["TIER TUNING", "/tier tune", false, true, "EACH CON TIER'S HITS, TAKES AND PRESS, LIVE"],
 	["ZONE MARKS", "/zmark", false, true, "MARK A SPOT FOR THE ZONE'S DESIGN, WITH NOTES"],
+	["BUILD TOOL", "!build_tool_toggle", true, true, "PLACE, NAME AND NOTE BUILDINGS AND PROPS IN THE WORLD"],
 	["EVENTS", "/events", false, true, "THE EVENTS IN THIS ZONE"],
 	["ZONE BUILD REPORT", "/zonebuild", true, false, "WHAT THE ZONE REBUILDS PLACED (CHAT)"],
 	["CLASS GUIDE EXPORT", "/classguide", true, false, "WRITE EVERY CLASS TO CLASS-GUIDE.JSON"]]
@@ -105,6 +106,37 @@ func _edit_ui() -> void:
 	ed.open(ui)
 
 
+## A style picked in UI SETTINGS: everything already on screen takes it now (ParchmentSkin.restyle), the realm stand
+## and the HUD's pieces with it.
+var _restyle_due := false
+
+
+func _restyle() -> void:
+	if not _restyle_due:                                   # (once for a burst: the reset sets every row)
+		_restyle_due = true
+		_restyle_now.call_deferred()
+
+
+func _restyle_now() -> void:
+	_restyle_due = false
+	var gui = _game_ui()
+	if gui == null:
+		return
+	load("res://game/ui/parchment_skin.gd").restyle(gui)
+	if gui.modern:
+		var orb = gui.modern.get("orb")
+		if orb and orb.get("stand") and orb.stand.has_method("build"):
+			orb.stand.build()
+	_hud_relayout()
+
+
+## The modern HUD's pieces laid out again (a hotbar's size, the style buttons shown or hidden).
+func _hud_relayout() -> void:
+	var gui = _game_ui()
+	if gui and gui.modern and gui.modern.has_method("layout"):
+		gui.modern.layout()
+
+
 func _game_ui() -> GameUI:
 	var n: Node = self
 	while n != null and not (n is GameUI):
@@ -161,7 +193,7 @@ func show_page(p: String) -> void:
 	_status.text = ""
 	Pad.cancel_capture()
 	for k in _tabs:
-		var lit: bool = k == p or (k == "controls" and p == "controller") or (k == "interface" and p in ["text", "opacity"])
+		var lit: bool = k == p or (k == "controls" and p == "controller") or (k == "interface" and p in ["text", "opacity", "names", "anim", "maps"])
 		_tabs[k].add_theme_color_override("font_color", Color(1, 0.8, 0.2) if lit else UiArt.CREAM)
 	for c in _list.get_children():
 		c.queue_free()
@@ -175,7 +207,10 @@ func show_page(p: String) -> void:
 		"windows": _tools()
 		"controller": _controller()
 		"text": _text_page()
-		"opacity": _opacity_page()
+		"opacity": _interface()
+		"names": _names_page()
+		"anim": _anim_page()
+		"maps": _maps_page()
 	_scroll.scroll_vertical = 0
 	_fit_rows.call_deferred()
 
@@ -406,6 +441,13 @@ func _video() -> void:
 	_row("FPS TARGET", _choice(targets, maxi(0, Perf.TARGETS.find(Perf.target_fps)), func(i: int):
 		_save("performance", "target_fps", Perf.TARGETS[i])
 		Perf.set_option("target_fps", Perf.TARGETS[i])))
+	var fxd := []
+	for n in Perf.FX_DETAIL_NAMES:
+		fxd.append(n)
+	_row("SPELL EFFECTS", _choice(fxd, Perf.fx_detail, func(i: int):
+		_save("performance", "fx_detail", i)
+		Perf.set_option("fx_detail", i)))
+	_hint("HOW MANY SPELL EFFECTS STAY ON SCREEN WHEN THE GAME IS BUSY: REDUCED CUTS FAR AND EXTRA EFFECTS SOONER, BALANCED LETS THE FPS TARGET DECIDE, HIGH KEEPS A GENEROUS SHARE EVEN UNDER LOAD, MAXIMUM NEVER CUTS SPELL EFFECTS (YOUR OWN ALWAYS SHOW).")
 	_hint("WITH A TARGET SET, DETAIL DROPS ONLY WHILE THE GAME IS BELOW IT (A RAID CROWD): FAR SPELL EFFECTS, FAR ANIMATION RATE, NPC SHADOWS, SOUND VOICES. IT COMES BACK WHEN THE SCENE CALMS.")
 	_hint("OFF: NOTHING IS CULLED OR SIMPLIFIED - FOR HARDWARE THAT CAN BRUTE FORCE A FULL RAID.")
 
@@ -618,6 +660,9 @@ func _controls() -> void:
 	var pad := UiArt.button("CONTROLLER SETTINGS AND BUTTONS", Vector2(344, 20), 9)
 	pad.pressed.connect(show_page.bind("controller"))
 	_list.add_child(pad)
+	_heading("LOOT")
+	_row("AUTO LOOT", _toggle(Loot.autoloot(), func(on: bool): Loot.set_autoloot(on)))
+	_hint("ON: COINS AND ITEMS FROM YOUR KILLS GO STRAIGHT INTO YOUR BACKPACK (NOT IN 1.65 - A QUALITY OF LIFE OPTION). OFF: THEY DROP AT THE MONSTER'S FEET FOR YOU TO PICK UP, AS IN THE ORIGINAL.")
 	_heading("MOVEMENT")
 	var styles := ["modern", "classic"]
 	_row("MOVEMENT STYLE", _choice(["MODERN (FULL-SPEED STRAFE)", "CLASSIC DAOC"],
@@ -694,19 +739,24 @@ func _controls() -> void:
 
 
 func _interface() -> void:
-	var txt := UiArt.button("TEXT AND FONTS", Vector2(344, 20), 9)
-	txt.pressed.connect(show_page.bind("text"))
-	_list.add_child(txt)
-	var op := UiArt.button("UI TRANSPARENCY", Vector2(344, 20), 9)
-	op.pressed.connect(show_page.bind("opacity"))
-	_list.add_child(op)
+	# (owner 2026-12-06: "everything in the UI settings should be in the default Interface page in the options window.
+	# Then, at the top, there should be buttons for Text and Fonts, Nameplates and Names ... An animations button ... A
+	# maps button ... Autoloot would go under controls")
+	var subs := HBoxContainer.new()
+	subs.add_theme_constant_override("separation", 4)
+	for pair in [["TEXT AND FONTS", "text"], ["NAMEPLATES AND NAMES", "names"], ["ANIMATIONS", "anim"], ["MAPS", "maps"]]:
+		# two lines tall, the words wrapped and centred (owner 2026-12-06: "Nameplates and Names button runs out of room
+		# so you can't read it all. Maybe make the buttons two rows big")
+		var b := UiArt.button("", Vector2(82, 30), 8)
+		b.add_theme_font_size_override("font_size", UiArt.tsize(8))
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.text = String(pair[0])
+		b.custom_minimum_size = Vector2(82, 30)
+		b.pressed.connect(show_page.bind(String(pair[1])))
+		subs.add_child(b)
+	_list.add_child(subs)
 	_heading("INTERFACE")
-	# the modern HUD (owner 2026-11-02: a GW2-style layout with a DAoC feel) or the 1.65 windows
-	var style := String(settings.get_value("interface", "style", "classic"))
-	_row("STYLE", _choice(["Classic", "Modern"], 1 if style == "modern" else 0, func(i: int):
-		if ui:
-			ui.set_style("modern" if i == 1 else "classic")))
-	_hint("CLASSIC: THE 1.65 WINDOWS. MODERN: THE HEALTH ORB WITH THE ENDURANCE AND POWER ARCS, THE PARTY TOP LEFT, THE EVENTS AND QUESTS TOP RIGHT, THE MINIMAP BOTTOM RIGHT - OVER THE SAME SHEETS AND CHAT.")
+	# (the Classic / Modern layout choice is gone, owner 2026-12-06 - the look of each piece is in UI SETTINGS)
 	# the scale applies when the slider is let go (a wheel or key step at once): applied while dragging, the whole
 	# interface - this window and its slider too - grew and shrank under the mouse (a player report 2026-10-17)
 	var dragging := [false]
@@ -721,6 +771,33 @@ func _interface() -> void:
 			ui.set_ui_scale(scale_slider.value))
 	_row("UI SCALE", scale_slider)
 	_hint("THE INTERFACE KEEPS ITS SIZE ON SCREEN AT ANY RESOLUTION; UI SCALE MAKES ALL OF IT BIGGER OR SMALLER.")
+	_row("TARGET WINDOW", _toggle(bool(settings.get_value("interface", "orb_target", true)), func(on: bool):
+		_save("interface", "orb_target", on)))
+	_hint("YOUR TARGET'S OWN WINDOW: ITS NAME, LEVEL, HEALTH, AND ITS BUFFS AND DEBUFFS. EDIT UI MOVES IT. OFF: THE NAMEPLATE OVER YOUR TARGET IS ENOUGH.")
+	_row("HEALTH NUMBER ON THE ORB", _toggle(bool(settings.get_value("interface", "orb_hp_number", true)), func(on: bool):
+		_save("interface", "orb_hp_number", on)))
+	_row("ENDURANCE AND POWER NUMBERS", _toggle(bool(settings.get_value("interface", "orb_phial_numbers", true)), func(on: bool):
+		_save("interface", "orb_phial_numbers", on)))
+	_hint("YOUR HEALTH WRITTEN ON THE ORB, AND YOUR ENDURANCE AND POWER IN THE MIDDLE OF THEIR CURVED BARS OVER IT.")
+	# (owner 2026-12-06: "a vignette and reddening of the screen border ... when you start to get close to death")
+	_row("LOW HEALTH VIGNETTE", _toggle(bool(settings.get_value("interface", "low_health_vignette", true)), func(on: bool):
+		_save("interface", "low_health_vignette", on)))
+	_hint("UNDER A THIRD OF YOUR HEALTH THE SCREEN'S CORNERS DARKEN AND ITS EDGES REDDEN, DEEPER THE LOWER YOU GO, WITH A HEARTBEAT WHEN IT'S CLOSE.")
+	_ui_settings()
+	# owner 2026-11-16: new spells go on the hotbar ("the player can always clear them out ... an option in the
+	# Interface to disable the feature")
+	_heading("NEW SPELLS ON THE HOTBARS")
+	_row("DISABLE AUTO SPELL POPULATION ON HOTBAR", _toggle(bool(settings.get_value("interface", "auto_spell_bar_off", false)),
+			func(on: bool): _save("interface", "auto_spell_bar_off", on)))
+	_hint("OFF (THE DEFAULT): A NEW SPELL YOU LEARN TAKES THE FIRST FREE SLOT ON YOUR BARS - A CONTROLLER BUTTON'S FIRST. A NEW CHARACTER'S FIRST SPELLS START ON LB + X (OFFENSIVE), LB + Y (HEALS) AND LB + THE D-PAD (BUFFS).")
+	_row("REPLACE WEAKER SPELLS WITH UPGRADES", _toggle(bool(settings.get_value("interface", "auto_spell_upgrade", true)),
+			func(on: bool): _save("interface", "auto_spell_upgrade", on)))
+	_hint("ON (THE DEFAULT): A STRONGER VERSION OF A SPELL ON YOUR BARS (MOON RAY TO MOON STREAK) TAKES ITS PLACE WHEREVER IT SITS. WORKS WHETHER OR NOT NEW SPELLS ARE PLACED.")
+
+
+## NAMEPLATES AND NAMES: the plates over heads, and the names over the bots.
+func _names_page() -> void:
+	_back_to_interface()
 	# WoW-style nameplates over monsters (HealthPlates; owner 2026-11-13)
 	_heading("NAMEPLATES")
 	_row("SHOW", _choice(["Off", "Target only", "Target, hurt or fighting", "All enemies near"],
@@ -755,63 +832,107 @@ func _interface() -> void:
 	_row("THEIR THICKNESS", _slider(float(HEALTH_PLATES.opt("line_px")), 2.0, 8.0, 0.5, func(x: float): _plate_opt("line_px", x)))
 	_hint("A GREEN ENDURANCE LINE UNDER EVERY PLATE AND A BLUE POWER LINE UNDER IT ON WHAT HAS POWER - WATCH A MONSTER TIRE: LOW ON ENDURANCE IT STOPS USING STYLES AND DEFENDS WORSE.")
 	_hint("FRIENDLY TOO: YOUR GROUP, YOUR REALM'S BOTS AND GUARDS GET PLATES BY THE SAME RULE (HANDY FOR HEALERS). STACK: PLATES MOVE APART INSTEAD OF COVERING EACH OTHER.")
-	_row("TARGET ON THE ORB", _toggle(bool(settings.get_value("interface", "orb_target", true)), func(on: bool):
-		_save("interface", "orb_target", on)
-		preload("res://game/ui/modern_hud.gd").Orb.reload()
-		if ui:
-			for o in ui.find_children("*", "", true, false):
-				if o is CanvasItem and o.get_script() != null and o.has_method("show_target"):
-					(o as CanvasItem).queue_redraw()))
-	_hint("THE MODERN INTERFACE'S TARGET PLATE ABOVE THE HEALTH ORB. OFF: THE NAMEPLATE OVER YOUR TARGET IS ENOUGH.")
-	# owner 2026-11-18 bugs doc: damage numbers that can't overlap, with a choice of how they move (ui/float_text.gd)
-	_heading("DAMAGE NUMBERS")
-	_row("STYLE", _choice(FLOAT_TEXT.STYLES, FLOAT_TEXT.style(), func(i: int):
-		_save("interface", "fct_style", i)
-		FLOAT_TEXT.reload()))
-	_hint("RISE: UP AND FADE. RAINFALL: DROP FROM ABOVE THE HEAD. BLAST: KNOCKED OFF THE HEAD IN AN ARC. SCROLL: A COLUMN BESIDE THE HEAD (DAMAGE YOU TAKE ON THE OTHER SIDE). FOUNTAIN: THROWN UP AND OUT TO EITHER SIDE. NUMBERS NEVER COVER EACH OTHER.")
-	# owner 2026-11-16: new spells go on the hotbar ("the player can always clear them out ... an option in the
-	# Interface to disable the feature")
-	_heading("HOTBAR")
-	_row("DISABLE AUTO SPELL POPULATION ON HOTBAR", _toggle(bool(settings.get_value("interface", "auto_spell_bar_off", false)),
-			func(on: bool): _save("interface", "auto_spell_bar_off", on)))
-	_hint("OFF (THE DEFAULT): A NEW SPELL YOU LEARN TAKES THE FIRST FREE SLOT ON YOUR BARS - A CONTROLLER BUTTON'S FIRST. A NEW CHARACTER'S FIRST SPELLS START ON LB + X (OFFENSIVE), LB + Y (HEALS) AND LB + THE D-PAD (BUFFS).")
-	_row("REPLACE WEAKER SPELLS WITH UPGRADES", _toggle(bool(settings.get_value("interface", "auto_spell_upgrade", true)),
-			func(on: bool): _save("interface", "auto_spell_upgrade", on)))
-	_hint("ON (THE DEFAULT): A STRONGER VERSION OF A SPELL ON YOUR BARS (MOON RAY TO MOON STREAK) TAKES ITS PLACE WHEREVER IT SITS. WORKS WHETHER OR NOT NEW SPELLS ARE PLACED.")
-	_heading("LOOT")
-	_row("AUTO LOOT", _toggle(Loot.autoloot(), func(on: bool): Loot.set_autoloot(on)))
-	_hint("ON: COINS AND ITEMS FROM YOUR KILLS GO STRAIGHT INTO YOUR BACKPACK (NOT IN 1.65 - A QUALITY OF LIFE OPTION). OFF: THEY DROP AT THE MONSTER'S FEET FOR YOU TO PICK UP, AS IN THE ORIGINAL.")
 	# the bots' names and map dots (bot plan phase 3, owner 2026-10-10: all on by default, mix and match)
 	_heading("BOTS")
 	_row("COMPANION NAMES", _toggle(UiArt.bot_option("names_companions"), func(on: bool): _save("bots", "names_companions", on)))
 	_row("GAMEBOT NAMES", _toggle(UiArt.bot_option("names_gamebots"), func(on: bool): _save("bots", "names_gamebots", on)))
 	_hint("SHOW OR HIDE THE NAMES OVER YOUR COMPANIONS AND OVER THE GAMEBOTS, EACH ON ITS OWN. A BOT YOU CLICK ALWAYS SHOWS ITS NAME.")
-	_row("REALM BOTS ON MAP", _toggle(UiArt.bot_option("map_dots"), func(on: bool): _save("bots", "map_dots", on)))
-	_hint("YOUR REALM'S GAMEBOTS AND COMPANIONS AS GREEN DOTS ON YOUR MAP (ALSO IN DUNGEONS). ENEMY BOTS NEVER SHOW.")
 	_hint("THE BOT ROSTER AND THE SERVER SETTINGS (XP RATES, BOT GOALS AND THE REST) ARE IN THE OFFLINE DAOC REBUILT LAUNCHER.")
+
+
+
+
+## ANIMATIONS: the damage numbers' style, and each of the interface's own animations on or off.
+func _anim_page() -> void:
+	_back_to_interface()
+	# owner 2026-11-18 bugs doc: damage numbers that can't overlap, with a choice of how they move (ui/float_text.gd)
+	# (owner 2026-12-06: Action Combat's defense text "wrapped up into the combat text options ... the player's can be
+	# edited separately from the ones that come off of enemy nameplates")
+	_heading("COMBAT TEXT")
+	_row("ENEMIES AND PETS: STYLE", _choice(FLOAT_TEXT.STYLES, FLOAT_TEXT.style(), func(i: int):
+		_save("interface", "fct_style", i)
+		FLOAT_TEXT.reload()))
+	_row("YOURS: STYLE", _choice(FLOAT_TEXT.STYLES, FLOAT_TEXT.own_style(), func(i: int):
+		_save("interface", "fct_style_own", i)
+		FLOAT_TEXT.reload()))
+	_row("YOURS: COMES OFF", _choice(FLOAT_TEXT.FROM, FLOAT_TEXT.own_from(), func(i: int):
+		_save("interface", "fct_own_from", i)
+		FLOAT_TEXT.reload()))
+	_hint("YOURS: THE DAMAGE YOU TAKE AND HOW YOU DEFENDED (PARRIED, BLOCKED, DODGED, PERFECT WARD, TOO TIRED, OUT OF POWER, YOUR BOW'S DRAW ...), FROM YOUR CHARACTER OR YOUR HEALTH ORB. THEIR FONT, WEIGHT AND SIZE: TEXT AND FONTS (COMBAT TEXT: ENEMIES AND PETS / COMBAT TEXT: YOURS).")
+	_hint("RISE: UP AND FADE. RAINFALL: DROP FROM ABOVE. BLAST: KNOCKED OFF IN AN ARC. SCROLL: A COLUMN TO THE SIDE. FOUNTAIN: THROWN UP AND OUT TO EITHER SIDE. DRIP: THE NUMBER WELLS UP, SAGS AND RUNS, DROPS FALLING FROM IT. NUMBERS NEVER COVER EACH OTHER.")
+	_heading("INTERFACE ANIMATIONS")
+	for row in [["HOTBAR FLASH WHEN A SKILL GOES", "hotbar_flash"], ["STYLE BUTTON FLASH AND GLOW", "style_glow"],
+			["HEALTH ORB SLOSHING", "orb_slosh"], ["HEALTH ORB CRACKS AS YOU'RE HURT", "orb_cracks"],
+			["LIQUID HEALTH ON NAMEPLATES", "liquid_plates"], ["EXPERIENCE BUBBLES GLOW AND LEVEL FLASH", "xp_glow"],
+			["COMPASS GLOW INSIDE EVENTS", "compass_glow"]]:
+		var key := String(row[1])
+		_row(String(row[0]), _toggle(UiArt.anim(key), func(on: bool):
+			_save("animations", key, on)
+			UiArt.anim_reload()))
+	_hint("EACH OF THE INTERFACE'S MOVING TOUCHES ON ITS OWN. OFF: IT STAYS STILL (THE INFORMATION IS STILL THERE).")
+
+
+## MAPS: the minimap, and what the maps show.
+func _maps_page() -> void:
+	_back_to_interface()
+	_heading("MINIMAP")
+	_row("SHOW THE MINIMAP", _toggle(bool(settings.get_value("modern_show", "minimap", true)), func(on: bool):
+		_save("modern_show", "minimap", on)
+		_hud_relayout()))
+	_hint("OFF: NO MINIMAP IN THE CORNER (THE MAP WINDOW STILL OPENS WITH ITS KEY).")
+	_heading("ON THE MAPS")
+	_row("REALM BOTS ON MAP", _toggle(UiArt.bot_option("map_dots"), func(on: bool): _save("bots", "map_dots", on)))
+	_hint("YOUR REALM'S GAMEBOTS AND COMPANIONS AS GREEN DOTS ON YOUR MAP AND MINIMAP (ALSO IN DUNGEONS). ENEMY BOTS NEVER SHOW.")
+
+
+func _back_to_interface() -> void:
+	var back := UiArt.button("BACK TO INTERFACE", Vector2(344, 20), 9)
+	back.pressed.connect(show_page.bind("interface"))
+	_list.add_child(back)
 
 
 ## UI TRANSPARENCY (owner 2026-12-04: "a submenu for UI transparency, and when you click on it, it brings up sliders
 ## to adjust the transparency on every window"): a slider per window and panel (UiOpacity) - how solid its parchment
 ## is, the writing on it unchanged. Each shows at once on the window if it is open.
-func _opacity_page() -> void:
+func _ui_settings() -> void:
 	var UiOpacity := load("res://game/ui/ui_opacity.gd")
-	var back := UiArt.button("BACK TO INTERFACE", Vector2(344, 20), 9)
-	back.pressed.connect(show_page.bind("interface"))
-	_list.add_child(back)
-	_heading("UI TRANSPARENCY")
-	_hint("HOW SOLID EACH WINDOW'S PARCHMENT IS: 100% YOU CAN'T SEE THROUGH IT, LOWER LETS THE WORLD SHOW BEHIND. THE WRITING STAYS AS IT IS.")
+	# UI SETTINGS (owner 2026-12-06: "The UI transparency button could instead become a UI Settings button ... it has the
+	# transparency settings that it currently has, and then you could choose the look for each element as well. So the
+	# 'Style' button could just be at the top ... and then underneath you could choose a dropdown under, for example,
+	# Group, and change that to the stone style, and a certain transparency") - ui_skin.gd, ui_opacity.gd
+	var SkinLib = load("res://game/ui/ui_skin.gd")
+	_heading("UI SETTINGS")
+	var picks := []
+	var top := _choice(SkinLib.NAMES, SkinLib.STYLES.find(SkinLib.global()), func(i: int):
+		SkinLib.set_global(SkinLib.STYLES[i])
+		_restyle())
+	_row("STYLE", top)
+	_hint("THE LOOK OF EVERY WINDOW AND PANEL: PARCHMENT, CLASSIC STONE OR SIMPLE (DARK GLASS). EACH ONE BELOW CAN HAVE ITS OWN. IT CHANGES AT ONCE.")
 	var all := _slider(1.0, UiOpacity.LOWEST, 1.0, 0.05, func(_x: float): pass)
-	_row("ALL WINDOWS", all)
+	_row("ALL: HOW SOLID", all)
+	_hint("HOW SOLID EACH ONE'S SHEET IS: 100% YOU CAN'T SEE THROUGH IT, LOWER LETS THE WORLD SHOW BEHIND. THE WRITING STAYS AS IT IS.")
 	var sliders := []
+	var own_names: Array = ["AS ABOVE"] + SkinLib.NAMES
 	for w in UiOpacity.WINDOWS:
 		var id := String(w[0])
 		var s := _slider(UiOpacity.value(id), UiOpacity.LOWEST, 1.0, 0.05, func(x: float):
 			UiOpacity.set_value(id, x, get_tree()))
 		s.tooltip_text = "%d%%" % roundi(UiOpacity.value(id) * 100.0)
 		s.value_changed.connect(func(x: float): s.tooltip_text = "%d%%" % roundi(x * 100.0))
+		s.custom_minimum_size.x = 104
 		sliders.append(s)
-		_row(String(w[1]), s)
+		var own: String = SkinLib.own(id)
+		var pick := _choice(own_names, 0 if own == "" else SkinLib.STYLES.find(own) + 1, func(i: int):
+			SkinLib.set_own(id, "" if i == 0 else String(SkinLib.STYLES[i - 1]))
+			_restyle())
+		pick.custom_minimum_size.x = 104
+		pick.tooltip_text = "ITS LOOK"
+		picks.append(pick)
+		var both := HBoxContainer.new()
+		both.add_theme_constant_override("separation", 4)
+		both.add_child(pick)
+		both.add_child(s)
+		_row(String(w[1]), both)
 	var dragging := [false]
 	var spread := func():
 		for s in sliders:
@@ -823,12 +944,86 @@ func _opacity_page() -> void:
 	all.value_changed.connect(func(_x: float):            # (a wheel, a key or the pad's step: at once)
 		if not dragging[0]:
 			spread.call())
-	var reset := UiArt.button("ALL BACK TO 100%", Vector2(344, 20), 9)
+	var reset := UiArt.button("ALL BACK TO 100%, AS ABOVE", Vector2(344, 20), 9)
 	reset.pressed.connect(func():
 		for s in sliders:
 			(s as HSlider).value = 1.0
-		all.value = 1.0)
+		all.value = 1.0
+		for p in picks:
+			(p as OptionButton).select(0)
+			(p as OptionButton).item_selected.emit(0))
 	_list.add_child(reset)
+	# HOTBARS (owner 2026-12-06: "drag-and-drop lock ... The combat/peace swap could be a toggle per hotbar, and share
+	# the same keybinds" ... "The Style/Reactionary/Positional/Chain buttons could be a core part of the hotbar, and
+	# hidable if you want") - quickbar.gd, style_row.gd, pad_bar.gd
+	_heading("HOTBARS")
+	var hb := UiArt.load_settings()
+	_hint("THE COMBAT-STYLE BUTTONS (POSITION, REACTIVE, CHAIN, STYLE) ARE IN THE STYLES WINDOW (COMBAT > ACTION COMBAT STYLES): DRAG THEM ONTO ANY BAR.")
+	var size := _slider(float(hb.get_value("hotbars", "size", 1.0)), 0.7, 1.5, 0.05, func(x: float):
+		_save("hotbars", "size", x)
+		var gui = _game_ui()
+		if gui:
+			for q in gui.quickbars:
+				if q.has_method("apply_size"):
+					q.apply_size(x)
+		_hud_relayout())
+	_row("HOTBAR SIZE", size)
+	# the sheet round the buttons and the buttons themselves (owner 2026-12-06: "a background size and button size
+	# slider in the hotbar settings")
+	var metrics := func():
+		var c := UiArt.load_settings()
+		var gui2 = _game_ui()
+		if gui2:
+			for q in gui2.quickbars:
+				if q.has_method("set_metrics"):
+					q.set_metrics(float(c.get_value("hotbars", "margin", 7.0)), float(c.get_value("hotbars", "button", 31.0)))
+		_hud_relayout()
+	var frame_sl := _slider(float(hb.get_value("hotbars", "margin", 7.0)), 3.0, 16.0, 1.0, func(x: float):
+		_save("hotbars", "margin", x)
+		metrics.call())
+	frame_sl.tooltip_text = "HOW MUCH OF THE BAR'S SHEET SHOWS ROUND ITS BUTTONS"
+	_row("HOTBAR FRAME", frame_sl)
+	var btn_sl := _slider(float(hb.get_value("hotbars", "button", 31.0)), 24.0, 48.0, 1.0, func(x: float):
+		_save("hotbars", "button", x)
+		metrics.call())
+	btn_sl.tooltip_text = "THE SIZE OF EACH BUTTON ON THE BARS"
+	_row("BUTTON SIZE", btn_sl)
+	var bars: Array = _game_ui().quickbars if _game_ui() else []
+	for i in bars.size():
+		var q = bars[i]
+		if not q.has_method("set_locked"):
+			continue
+		var pair := HBoxContainer.new()
+		pair.add_theme_constant_override("separation", 4)
+		var en := _toggle(bool(q.call("enabled")) if q.has_method("enabled") else true, func(on: bool):
+			if q.has_method("set_enabled"):
+				q.set_enabled(on)
+			_hud_relayout())
+		en.tooltip_text = "SHOW THIS HOTBAR (OFF: HIDDEN, AND ITS KEYS DO NOTHING)"
+		var lk := _toggle(bool(q.get("locked")), func(on: bool): q.set_locked(on))
+		lk.tooltip_text = "LOCKED: ITS SLOTS CAN'T BE DRAGGED OFF OR DROPPED ON"
+		var sw := _toggle(bool(q.get("swap")), func(on: bool): q.set_swap(on))
+		sw.tooltip_text = "COMBAT PAGE: ANOTHER PAGE SHOWS WHILE YOU FIGHT, ON THE SAME KEYS"
+		# (narrow switches: three to a line stayed wider than the window and pushed every row out of it - owner
+		# 2026-12-06: "Everything is sticking outside of it now")
+		for pc in [["ON", en], ["LOCK", lk], ["COMBAT PAGE", sw]]:
+			var l := UiArt.label(String(pc[0]), 8, UiArt.GOLD)
+			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			pair.add_child(l)
+			var t: Button = pc[1]
+			t.custom_minimum_size = Vector2(40, 18)
+			t.size = Vector2(40, 18)
+			pair.add_child(t)
+		_row("BAR %d" % (i + 1), pair)
+		var pr := _slider(float(q.get("per_row")), 2.0, 10.0, 1.0, func(x: float):
+			q.set_per_row(int(x))
+			_hud_relayout())
+		pr.tooltip_text = "%d BUTTONS TO A ROW" % int(q.get("per_row"))
+		pr.value_changed.connect(func(x: float): pr.tooltip_text = "%d BUTTONS TO A ROW" % int(x))
+		_row("   BUTTONS PER ROW", pr)
+	_row("CONTROLLER BAR LOCK", _toggle(bool(hb.get_value("hotbars", "lock_pad", false)), func(on: bool):
+		_save("hotbars", "lock_pad", on)))
+	_hint("LOCK: NOTHING DRAGS OFF OR ONTO THE BAR. COMBAT PAGE: THE BAR TURNS TO ITS COMBAT PAGE WHILE YOU FIGHT AND BACK AFTER (THE SWORD ICON AT ITS END SETS WHICH PAGE). THE MOUSE WHEEL OVER A BAR TURNS ITS PAGES.")
 
 
 ## TEXT AND FONTS (owner 2026-11-16: "text scale/style/weight options in the UI ... The more customization, the
@@ -966,7 +1161,12 @@ func _tools() -> void:
 		var cmd := String(t[1])
 		var opens := bool(t[3])
 		b.pressed.connect(func():
-			Server.command(cmd)
+			if cmd.begins_with("!"):                       # (a tool of the game's own, not the server's)
+				var v := get_tree().current_scene
+				if v and v.has_method(cmd.substr(1)):
+					v.call(cmd.substr(1))
+			else:
+				Server.command(cmd)
 			_status.text = "%s" % String(t[0])
 			if opens:
 				hide_window())

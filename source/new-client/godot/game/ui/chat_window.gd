@@ -66,7 +66,9 @@ func set_frame(frame_bitmap: String, _frame_rect := Rect2()) -> void:
 		frame.queue_free()
 	if size == Vector2.ZERO:
 		size = Vector2(312, 120)
-	frame = load("res://game/ui/parchment_skin.gd").paper(size)
+	var style: String = load("res://game/ui/ui_skin.gd").style_of("chat")   # (UI SETTINGS, owner 2026-12-06)
+	frame = load("res://game/ui/parchment_skin.gd").paper(size) if style == "parchment" \
+			else load("res://game/ui/ui_skin.gd").sheet(style, size)
 	add_child(frame)
 	move_child(frame, 0)
 	_fit_frame()
@@ -220,7 +222,12 @@ func _show_tab(id: String) -> void:
 
 
 ## The tabs' look: the shown one red-inked and underlined, one with unseen lines marked.
+var _tab_style := ""
+
+
 func _style_tabs() -> void:
+	if _tab_style == "":
+		_tab_style = String(load("res://game/ui/ui_skin.gd").style_of("chat"))
 	for t in tabs:
 		var b: Button = t.button
 		if b == null:
@@ -228,11 +235,21 @@ func _style_tabs() -> void:
 		var on := String(t.id) == current
 		b.text = String(t.name) + (" *" if bool(t.unread) and not on else "")
 		var col := Color(0.55, 0.12, 0.06) if on else (Color(0.62, 0.40, 0.06) if bool(t.unread) else Color(0.30, 0.15, 0.08))
-		b.add_theme_color_override("font_color", col)
-		b.add_theme_color_override("font_hover_color", Color(0.55, 0.12, 0.06))
+		var hover := Color(0.55, 0.12, 0.06)
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(0.98, 0.92, 0.76, 0.9) if on else Color(0.86, 0.76, 0.56, 0.55)
 		sb.border_color = Color(0.30, 0.15, 0.08, 0.55)
+		if _tab_style != "parchment":                      # (stone / simple: dark tabs, light writing - UI SETTINGS)
+			col = Color(1.0, 0.86, 0.5) if on else (Color(1.0, 0.7, 0.3) if bool(t.unread) else Color(0.78, 0.74, 0.66))
+			hover = Color(1.0, 0.92, 0.7)
+			if _tab_style == "stone":
+				sb.bg_color = Color(0.25, 0.24, 0.23, 0.95) if on else Color(0.12, 0.12, 0.12, 0.75)
+				sb.border_color = Color(0.62, 0.5, 0.28, 0.8)
+			else:
+				sb.bg_color = Color(0.2, 0.24, 0.3, 0.85) if on else Color(0.04, 0.05, 0.07, 0.55)
+				sb.border_color = Color(0.8, 0.85, 0.95, 0.35)
+		b.add_theme_color_override("font_color", col)
+		b.add_theme_color_override("font_hover_color", hover)
 		sb.set_border_width_all(1)
 		sb.border_width_bottom = 0 if on else 1
 		sb.set_corner_radius_all(2)
@@ -341,7 +358,7 @@ func stop_typing() -> void:
 ## A message of one type, into every tab of this window that shows that type (GameUI sends every message to both
 ## windows; a tab lives in only one of them).
 func add_line(text: String, kind := "system") -> void:
-	var c: Color = COLORS.get(kind, Color(0.30, 0.15, 0.08))
+	var c: Color = load("res://game/ui/parchment_skin.gd").adapt(self, COLORS.get(kind, Color(0.30, 0.15, 0.08)))
 	var line := "[color=#%s]%s[/color]\n" % [c.to_html(false), text.replace("[", "[lb]")]
 	var marked := false
 	for t in tabs:
@@ -534,6 +551,10 @@ func _client_command(text: String) -> bool:
 			var lv := get_tree().current_scene
 			if lv and lv.has_method("toggle_look_panel"):
 				lv.call("toggle_look_panel")
+		"build", "gmbuild":                                # the GM build tool (world/gm_build_tool.gd)
+			var bv := get_tree().current_scene
+			if bv and bv.has_method("build_tool_toggle"):
+				bv.call("build_tool_toggle")
 		"light", "lights":                                 # lights you place yourself (world/placed_lights.gd)
 			var v := get_tree().current_scene
 			if v and v.has_method("light_command"):

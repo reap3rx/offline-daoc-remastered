@@ -623,8 +623,12 @@ func _do(act: String, down: bool) -> void:
 				return
 			if qb >= 0 and qb < PlayerData.pad_bars.size() and sl >= 0 and sl < PlayerData.SLOTS:
 				Server.channel_press(PlayerData.pad_bars[qb][sl], "pad:" + act)   # (held: channelled - ChannelCasting)
+			Quickbar.hold_from = "pad:" + act               # (an orders wheel on the slot: open while it's held)
 			_use_slot(qb, sl)
 		else:
+			if bar and is_instance_valid(bar) and String(bar.get("pad_hold")) == "pad:" + act:
+				bar.radial_close()                         # (the orders wheel's button let go: the order pointed at)
+				return
 			if SongWheelScript.me and SongWheelScript.me.release("pad:" + act):
 				return
 			Server.channel_release("pad:" + act)

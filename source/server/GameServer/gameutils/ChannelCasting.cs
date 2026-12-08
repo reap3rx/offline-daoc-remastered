@@ -19,8 +19,12 @@ namespace DOL.GS
     /// Nothing goes off until the key is let go ("it doesn't cast until you let go of the button even if you get to the
     /// maximum charge"): the gathering holds. The quick mark is the cast time times 0.6, down to 0.4 with dexterity; the
     /// powered mark the cast time times PoweredTimes. No rank before: no quick mark; no rank after: no powered mark.
-    /// Moving or being interrupted breaks the channel; held past MaxHoldMs it fizzles. Each rank costs its own power; the
-    /// one that goes off is cast with no cast time of its own (the channel was its cast).
+    /// Moving breaks the channel (after a short grace at its start: a kite's last steps still arriving); a blow knocks it
+    /// back - 20% of what was gathered for a light one, up to 80% for a heavy one (owner 2026-12-08: "change the interrupt
+    /// on getting hit into a knockback on the spell channel ... The bigger hits knock back more"); held past MaxHoldMs it
+    /// fizzles. Each rank costs its own power; the one that goes off is cast with no cast time of its own (the channel was
+    /// its cast). Heals with ranks are channelled too (owner 2026-12-08: "healer heal spells need to be incorporated").
+    /// The client is told "#CH|back|gatheredMs|percent" for a knockback.
     ///
     /// The client: "/channel hold" just before its UseSpell (the key is down) and "/channel release" when the key comes
     /// up; told "#CH|start|quickMs|normalMs|poweredMs|prev|cur|next|damageType" and "#CH|end|name|how" (how: quick /
@@ -32,6 +36,9 @@ namespace DOL.GS
         public const int MinQuickMs = 300;
         const int HoldPendingMs = 1500;
         public const int MaxHoldMs = 30000;
+        /// <summary>How long after the key goes down the caster may still be settling (owner 2026-12-08: "there are times
+        /// where the hold-to-channel does not happen ... usually after I just get done moving (like I'm kiting)").</summary>
+        public const int SettleMs = 600;
 
         sealed class State
         {
@@ -43,6 +50,9 @@ namespace DOL.GS
             public SpellLine Line;
             public int X, Y;
             public int Serial;
+            public long SeenHitAt;                    // the last blow already answered (GameLiving.LastInterruptedAt)
+            public long BeganAt;                      // (Start moves on with a knockback; this doesn't)
+            public int LastHealth;
         }
 
         static readonly ConditionalWeakTable<GamePlayer, State> _states = new();
@@ -73,7 +83,22 @@ namespace DOL.GS
         // buffs. I don't think it should work for those, only for offensive and crowd control spells")
         static bool Channelable(Spell s) =>
             s != null && CastTimeOf(s) > 0 && !s.NeedInstrument && s is not Song && !s.IsPulsing &&
-            (IsPlaced(s) || s.IsHarmful && !SpellFamilies.IsPet(s));
+            (IsPlaced(s) || IsChannelledHeal(s) || s.IsHarmful && !SpellFamilies.IsPet(s));
+
+        /// <summary>A heal with a cast time (single, group, spread): channelled like a bolt (owner 2026-12-08). Not heals over
+        /// time, regeneration, cures or resurrection.</summary>
+        public static bool IsChannelledHeal(Spell s) =>
+            s != null && s.SpellType is eSpellType.Heal or eSpellType.SpreadHeal or eSpellType.OmniHeal or eSpellType.MercHeal or eSpellType.PBAoEHeal;
+
+        /// <summary>How much of a channel a blow knocks back: 20% for one that took 2% of your health or less, 80% for one that
+        /// took 20% or more, in between by how much it took. A blow that took nothing (missed, absorbed) knocks nothing.</summary>
+        public static double Knockback(int lost, int maxHealth)
+        {
+            if (lost <= 0 || maxHealth <= 0)
+                return 0;
+            double share = lost / (double) maxHealth;
+            return 0.2 + 0.6 * Math.Clamp((share - 0.02) / 0.18, 0, 1);
+        }
 
         // A Necromancer's spells (owner 2026-11-24: "make the upgrades and spell casting work like others (since you can
         // cast some spells as a shade) with the charging"): the shade issues a PetSpell and the servant casts what it
@@ -105,7 +130,9 @@ namespace DOL.GS
                 Cancel(p, st, null);                    // (another spell asked for: the channel gives way)
             if (!held || st.Active || !Channelable(spell) || line == null || !p.IsAlive)
                 return false;
-            if (p.IsCasting || p.IsMoving || p.IsStunned || p.IsMezzed || p.IsSilenced || ManaShield.IsWarding(p))
+            // (not IsMoving: the strafe bit in the key's own UseSpell, or a kite's last step, made it an ordinary cast - the
+            // channel's first SettleMs follows you instead, and only then does moving break it)
+            if (p.IsCasting || p.IsStunned || p.IsMezzed || p.IsSilenced || ManaShield.IsWarding(p))
                 return false;                          // (the ordinary cast says why not)
             if (p.GetSkillDisabledDuration(spell) > 0)
                 return false;
@@ -128,6 +155,7 @@ namespace DOL.GS
             int dex = p.GetModified(eProperty.Dexterity);
             st.Active = true;
             st.Start = GameLoop.GameLoopTime;
+            st.BeganAt = st.Start;
             st.NormalMs = normal;
             st.QuickMs = prev != null ? Math.Max(MinQuickMs, (int) (normal * QuickShare(dex))) : 0;
             st.PoweredMs = next != null ? (int) (normal * PoweredTimes) : 0;
@@ -137,6 +165,8 @@ namespace DOL.GS
             st.Line = line;
             st.X = p.X;
             st.Y = p.Y;
+            st.SeenHitAt = p.LastInterruptedAt;
+            st.LastHealth = p.Health;
             int serial = ++st.Serial;
             p.Out.SendMessage($"You begin channelling {spell.Name}.", eChatType.CT_Spell, eChatLoc.CL_SystemWindow);
             // the gathering, held until the key comes up (its time: the longest a hold may last)
@@ -158,23 +188,45 @@ namespace DOL.GS
                 Cancel(p, st, null);
                 return 0;
             }
+            long now = GameLoop.GameLoopTime;
+            if (now - st.BeganAt < SettleMs)
+            {
+                st.X = p.X;                             // (settling: a kite's last steps still coming in)
+                st.Y = p.Y;
+            }
             long dx = p.X - st.X, dy = p.Y - st.Y;
             if (IsServantSpell(st.Cur) && (p.ControlledBrain?.Body is not GameNPC servant || !servant.IsAlive))
             {
                 Cancel(p, st, "Your servant is gone and your channel breaks!");
                 return 0;
             }
-            if (dx * dx + dy * dy > 24 * 24 || p.IsStunned || p.IsMezzed || p.IsSilenced)
+            if (p.IsStunned || p.IsMezzed || p.IsSilenced)
+            {
+                Cancel(p, st, "Your channel breaks!");
+                return 0;
+            }
+            if (dx * dx + dy * dy > 24 * 24)
             {
                 Cancel(p, st, "You move and your channel breaks!");
                 return 0;
             }
-            if (p.IsBeingInterruptedByOther && p.InterruptTime > st.Start && p.LastInterrupter != p)
+            if (p.LastInterruptedAt > st.SeenHitAt && p.LastInterrupter != p)
             {
-                Cancel(p, st, $"{p.LastInterrupter?.GetName(0, true) ?? "Something"} breaks your channel!");
-                return 0;
+                // a blow: the channel is knocked back by how hard it was (the health it took since the last look)
+                st.SeenHitAt = p.LastInterruptedAt;
+                double k = Knockback(st.LastHealth - p.Health, p.MaxHealth);
+                if (k > 0)
+                {
+                    long gathered = Math.Max(0, now - st.Start);
+                    long kept = (long) (gathered * (1 - k));
+                    st.Start = now - kept;
+                    NewClient.Send(p, $"#CH|back|{kept}|{(int) Math.Round(k * 100)}");
+                    p.Out.SendMessage($"{p.LastInterrupter?.GetName(0, true) ?? "A blow"} knocks your channel back {(int) Math.Round(k * 100)}%!",
+                        eChatType.CT_SpellResisted, eChatLoc.CL_SystemWindow);
+                }
             }
-            if (GameLoop.GameLoopTime - st.Start > MaxHoldMs)
+            st.LastHealth = p.Health;
+            if (GameLoop.GameLoopTime - st.BeganAt > MaxHoldMs)
             {
                 Cancel(p, st, "You hold the spell too long and it fizzles out.");
                 return 0;

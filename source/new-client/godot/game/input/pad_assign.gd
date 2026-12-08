@@ -120,7 +120,7 @@ func _fill() -> void:
 			_list.add_child(hl)
 		var b := Button.new()
 		b.text = String(d.name).to_upper()
-		b.icon = ItemDb.icon(int(d.get("icon", 0)))
+		b.icon = load("res://game/ui/hotbar_look.gd").art(String(d.art)) if String(d.get("art", "")) != "" else ItemDb.icon(int(d.get("icon", 0)))
 		b.expand_icon = false
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size = Vector2(280, 24)
@@ -222,6 +222,20 @@ static func known_skills() -> Array:
 		var d: Dictionary = e[1]
 		d["group"] = e[0]
 		out.append(d)
+	# our own buttons (owner 2026-12-06): the combat-style buttons (for a class with styles), the group's orders
+	var Look = load("res://game/ui/hotbar_look.gd")
+	if not styles.is_empty():
+		for k in ["auto", "position", "reactive", "chain"]:
+			var a: Dictionary = Look.ac_entry(k)
+			a["group"] = "COMBAT STYLE BUTTONS"
+			out.append(a)
+	var w: Dictionary = Look.wheel_entry()
+	w["group"] = "GROUP ORDERS"
+	out.append(w)
+	for o in Look.ORDER_KINDS:
+		var oe: Dictionary = Look.order_entry(String(o[0]))
+		oe["group"] = "GROUP ORDERS"
+		out.append(oe)
 	return out
 
 
@@ -245,6 +259,8 @@ static func _style_specs() -> Dictionary:
 func _assign(d: Dictionary) -> void:
 	PlayerData.pad_bars[_slot.x][_slot.y] = {"kind": String(d.kind), "id": String(d.id), "icon": int(d.icon),
 			"name": String(d.name), "border": int(d.get("border", -1))}
+	if String(d.get("art", "")) != "":                       # (our own buttons keep their pictures)
+		PlayerData.pad_bars[_slot.x][_slot.y]["art"] = String(d.art)
 	PlayerData.save_character()
 	PlayerData.changed.emit()
 	PlayerData.message.emit("%s is on %s." % [String(d.name), Pad.describe(_target)], "system")

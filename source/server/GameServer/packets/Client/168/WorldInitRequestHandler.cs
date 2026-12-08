@@ -37,6 +37,16 @@ namespace DOL.GS.PacketHandler.Client.v168
 
                     foreach (DbInventoryItem item in player.Inventory.AllItems)
                     {
+                        // a piece made with its own emblem keeps it (owner 2026-12-07, Bugs & Fixes: the Cloak of the
+                        // Taken Isle "originally was red with an emblem on the back. After logging out, it was a simple
+                        // grey cloak again") - only a guild's emblem comes off; one already taken off is put back
+                        int own = item?.Template != null && CharacterStyle.EmblemSlot(item.Item_Type, item.Object_Type) ? item.Template.Emblem : 0;
+                        if (own != 0)
+                        {
+                            if (item.Emblem != own && item.Color == 0)
+                                item.Emblem = own;
+                            continue;
+                        }
                         if (item != null && item.Emblem != 0)
                         {
                             if (playerGuild == null || item.Emblem != playerGuild.Emblem)

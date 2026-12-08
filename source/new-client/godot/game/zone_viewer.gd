@@ -24,6 +24,7 @@ var npcs: NpcManager
 var combat = null                          # (these six were the old standalone game's own systems, removed 2026-11-15:
 const ActionCombatMode := preload("res://game/combat/action_combat.gd")   # (preloaded: no class cache needed)
 const Housing := preload("res://game/world/housing.gd")
+const MemTrim := preload("res://game/mem_trim.gd")         # (memory housekeeping: what nothing alive uses, let go)
 var action_combat: ActionCombatMode = null      # Action Combat (the server's game only): F9
 var quests = null                          #  the server runs the game. Always null; what still asks for them finds none)
 var emissaries = null
@@ -55,6 +56,7 @@ var _save_left := 5.0
 
 func _ready() -> void:
 	get_window().title = "Offline DAoC Remastered"            # the root window keeps it (window_set_title alone was reset to the project name)
+	MemTrim.tidy(true)                                     # (the last region's figures, gear and trees: nothing uses them now)
 	for a in OS.get_cmdline_user_args():
 		var kv := a.trim_prefix("--").split("=", true, 1)
 		args[kv[0]] = kv[1] if kv.size() > 1 else ""
@@ -291,6 +293,9 @@ func _ready_rest(loading: LoadingScreen) -> void:
 			SkySystem.tune[p[0]] = float(p[1])
 			SkySystem.cli_tune[p[0]] = float(p[1])
 	Graphics.apply_scene(self)
+	var mt: Node = MemTrim.new()                           # (every couple of minutes: what no one about uses, let go)
+	mt.name = "MemTrim"
+	add_child(mt)
 	if args.has("look"):                                  # test shots: --look opens the look panel
 		toggle_look_panel.call_deferred()
 	hud = Label.new()
@@ -1260,17 +1265,41 @@ func _click_door(screen_pos: Vector2) -> bool:
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
 	if hit.is_empty() or not hit.collider.has_meta("door"):
 		return false
-	var d: ZoneDoor = hit.collider.get_meta("door")
-	if Server.active and npcs is ServerWorld:
+	use_door(hit.collider.get_meta("door"))
+	return true
+
+
+## A door clicked or used (the Interact key): the server's, or a build-tool building's that opens here - unless a story
+## keeps it shut (ServerWorld.build_locks: Ryan's grain store until Short Measures, owner 2026-12-08).
+func use_door(d: ZoneDoor) -> void:
+	if d == null or not is_instance_valid(d):
+		return
+	if Server.active and npcs is ServerWorld and d.door_id >= 0:
+		# (a door the server knows: a zone fixture's. A building placed with the build tool has none on the server -
+		# door_id -1 - and opens here, owner 2026-12-05: "make the door able to open")
 		# the server's game: the server opens it (or not) and keep doors are targeted to be attacked - it checks the
 		# distance itself (DoorRequestHandler: three times the pick-up distance for keep doors)
 		(npcs as ServerWorld).request_door(d)
-		return true
+		return
 	if d.global_position.distance_to(player.global_position) > 8.0:
 		PlayerData.message.emit("You are too far away to open that.", "error")
-		return true
+		return
+	if not d.is_open:
+		var zl := _zone_of(d)
+		if zl:
+			var at := d.global_position - zl.global_position
+			var why := ServerWorld.door_locked(int(zl.info.get("id", -1)), at.x, at.z)
+			if why != "":
+				PlayerData.message.emit(why, "error")
+				return
 	d.toggle()
-	return true
+
+
+func _zone_of(n: Node) -> ZoneLoader:
+	var p := n.get_parent()
+	while p and not (p is ZoneLoader):
+		p = p.get_parent()
+	return p as ZoneLoader
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1667,6 +1696,21 @@ func toggle_look_panel() -> void:
 		add_child(look_panel)
 		look_panel.setup(self)
 	look_panel.toggle()
+
+
+const GmBuildTool := preload("res://game/world/gm_build_tool.gd")
+var build_tool: Node = null
+
+
+## The GM build tool (Options > TOOLS > BUILD TOOL, or /build): buildings and props you place yourself, named and
+## noted, kept in user://world/gm_builds.json (world/gm_build_tool.gd).
+func build_tool_toggle() -> void:
+	if build_tool == null:
+		build_tool = GmBuildTool.new()
+		build_tool.name = "GmBuildTool"
+		build_tool.viewer = self
+		add_child(build_tool)
+	build_tool.call("toggle")
 
 
 ## /light (owner 2026-10-28: lights where the world has no lamp model): add / remove / undo / list - at the spot the

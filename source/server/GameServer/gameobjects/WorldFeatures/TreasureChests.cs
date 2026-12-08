@@ -673,6 +673,14 @@ public static class TreasureChests
                 return null;
             lock (Sync)
                 Rewards.Add(chest);
+            // its column of light (owner 2026-12-07, Bugs & Fixes: "have it also have a large light pillar so it's easier
+            // to see. Sometimes it spawns in an area you don't expect") - "#BEAM|oid|5", the client's tall gold pillar,
+            // to whoever has a share and whoever is about
+            var told = new HashSet<GamePlayer>(shares.Keys.OfType<GamePlayer>());
+            foreach (GamePlayer near in chest.GetPlayersInRadius(WorldMgr.VISIBILITY_DISTANCE))
+                told.Add(near);
+            foreach (GamePlayer p in told)
+                NewClient.Send(p, $"#BEAM|{chest.ObjectID}|5");
             foreach (var (who, share) in shares)
             {
                 if (who is GameBot bot)

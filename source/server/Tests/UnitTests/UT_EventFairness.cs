@@ -76,6 +76,8 @@ public class UT_EventFairness
 
         foreach (string moving in new[] { "escort", "intercept", "occupy" })
             Assert.That(StageRuntime.HoldAreas(new StageDef { Type = moving }, new Vector3(1, 1, 0), w), Is.Empty, moving);
+        // a gathering is picked among the place's own (owner 2026-12-07, Mushrooms for Mardagh)
+        Assert.That(StageRuntime.HoldAreas(new StageDef { Type = "gather", Radius = 60 }, new Vector3(1, 1, 0), w), Is.Empty, "gather");
         var hunt = new StageDef { Type = "boss", Path = { new[] { 1.0, 1.0 }, new[] { 2.0, 2.0 } } };
         Assert.That(StageRuntime.HoldAreas(hunt, new Vector3(1, 1, 0), w), Is.Empty, "a hunt roams");
     }

@@ -222,6 +222,8 @@ namespace DOL.GS.StoryQuests
                 return false;
             if (!string.IsNullOrEmpty(q.Requires) && !Done(p, q.Requires))
                 return false;
+            if (!string.IsNullOrWhiteSpace(q.Unless) && Meets(p, q.Unless))
+                return false;
             return !Done(p, q.Id) && Doing(p, q.Id) == null;
         }
 
@@ -254,6 +256,7 @@ namespace DOL.GS.StoryQuests
             foreach (StoryNpc n in _npcs.Values)
                 if (n.ObjectState == GameObject.eObjectState.Active && n.CurrentRegion == p.CurrentRegion && n.IsWithinRadius(p, 6000))
                     p.Out.SendNPCsQuestEffect(n, n.GetQuestIndicator(p));
+            BuildLocks.Tell(p);                  // (a story taken or done: the build-tool doors it shuts - the grain store)
         }
 
         // ---------------------------------------------------------------- talking
@@ -417,6 +420,18 @@ namespace DOL.GS.StoryQuests
 
         public static TalkNode Node(List<TalkNode> talk, string id) => talk?.FirstOrDefault(n => Same(n.Id, id));
 
+        /// <summary>The quest after q (in the order they were loaded, round in a ring) that this person can give the
+        /// player now, with words to offer it; null when q is the only one.</summary>
+        public static StoryQuestDef NextOffer(GamePlayer p, StoryNpc npc, StoryQuestDef q)
+        {
+            var mine = _quests.Values.Where(x => Same(x.Giver, npc.Def.Id) && x.Talk.Count > 0 && CanTake(p, x)).ToList();
+            int at = mine.FindIndex(x => Same(x.Id, q.Id));
+            for (int k = 1; k < mine.Count; k++)
+                if (!Same(mine[(at + k + mine.Count) % mine.Count].Id, q.Id))
+                    return mine[(at + k + mine.Count) % mine.Count];
+            return null;
+        }
+
         /// <summary>"#r &lt;quest&gt; &lt;step|offer&gt; &lt;node&gt; &lt;n&gt;": a reply picked. Only a reply of the
         /// conversation that is open for you now - the step you're on, or an offer you can take - counts.</summary>
         static void OnReply(GamePlayer p, StoryNpc npc, string text)
@@ -432,6 +447,16 @@ namespace DOL.GS.StoryQuests
                 ReplyDef r = on.Replies[i];
                 if (!Offered(p, r))
                     return;
+                if (Same(r.Go, "@more"))
+                {
+                    // (claude 2026-12-06) "Any other news?": the next quest this person can give you, round in a ring -
+                    // a town crier has word of several people at once, and one offer must not hide the rest
+                    if (NextOffer(p, npc, q) is StoryQuestDef more)
+                        ShowNode(p, npc, more, null, "offer", more.Talk[0], null);
+                    else
+                        StoryDialog.Say(p, npc, "That's all the news there is today.", "talk");
+                    return;
+                }
                 if (!string.IsNullOrEmpty(r.Go) && Node(q.Talk, r.Go) is TalkNode go)
                 {
                     ShowNode(p, npc, q, null, "offer", go, null);
@@ -853,6 +878,22 @@ namespace DOL.GS.StoryQuests
             {
                 region = z.ZoneRegion.ID; x = (int) at.X; y = (int) at.Y; zz = (int) at.Z;
             }
+            if (NewClient.Is(p))
+            {
+                // (claude 2026-12-06, owner: "I would like multiple tracked quests to appear on the map and minimap") -
+                // the new client gets every quest's goal at once, by name ("#QMK|"), and numbers them as its tracker does
+                var mine = _pins.GetOrAdd(p, _ => new ConcurrentDictionary<string, string>(StringComparer.OrdinalIgnoreCase));
+                if (region == 0)
+                    mine.TryRemove(s.QuestId, out _);
+                else
+                    mine[s.QuestId] = JsonConvert.SerializeObject(new
+                    {
+                        q = s.Def.Title, goal = st.Goal ?? "", region, x = x / 80 * 80, y = y / 80 * 80, z = zz / 80 * 80,
+                        r = st.Type is "talk" or "choice" ? 0 : (int) Math.Round(st.Radius),
+                    });
+                PushPins(p);
+                return;
+            }
             if (region == 0)
                 return;
             string sig = $"{s.QuestId}|{s.StepId}|{region}|{x / 200}|{y / 200}";
@@ -862,9 +903,30 @@ namespace DOL.GS.StoryQuests
             p.Out.SendMinotaurRelicMapUpdate(MarkerBase, region, x, y, zz);
         }
 
+        static readonly ConcurrentDictionary<GamePlayer, ConcurrentDictionary<string, string>> _pins = new();
+        static readonly ConcurrentDictionary<GamePlayer, string> _pinsSent = new();
+        public const string PinsPrefix = "#QMK|";
+
+        /// <summary>"#QMK|[{q: the quest's title, goal, region, x, y, z (region units), r (m; 0: a person)}, ...]" - every
+        /// story quest under way's current goal, sent when one changes (rounded to 2 m, so a walking NPC doesn't flood).</summary>
+        static void PushPins(GamePlayer p)
+        {
+            if (!_pins.TryGetValue(p, out var mine))
+                return;
+            var live = Active(p).Select(a => a.QuestId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (string k in mine.Keys.Where(k => !live.Contains(k)).ToList())
+                mine.TryRemove(k, out _);
+            string line = "[" + string.Join(",", mine.OrderBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase).Select(kv => kv.Value)) + "]";
+            if (_pinsSent.TryGetValue(p, out string was) && was == line)
+                return;
+            _pinsSent[p] = line;
+            NewClient.Send(p, PinsPrefix + line);
+        }
+
         static void ClearMarker(GamePlayer p)
         {
             _markers.TryRemove(p, out _);
+            PushPins(p);
             p.Out.SendMinotaurRelicMapRemove(MarkerBase);
             if (Active(p).FirstOrDefault() is StoryQuest other)
                 Look(p, other);
@@ -1062,7 +1124,7 @@ namespace DOL.GS.StoryQuests
                         StepDef st = s.Step_;
                         if (st?.Type != "kill")
                             continue;
-                        bool match = (st.Mob != null && Same(st.Mob.Name, dead.Name)) || (!string.IsNullOrEmpty(st.Target) && Same(st.Target, dead.Name));
+                        bool match = (st.Mob != null && Same(st.Mob.Name, dead.Name)) || (!string.IsNullOrEmpty(st.Target) && st.Target.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Any(t => Same(t, dead.Name)));
                         if (!match || (st.Zone > 0 && dead.CurrentZone?.ID != st.Zone && st.Mob == null))
                             continue;
                         int n = s.Count + 1;
@@ -1205,11 +1267,11 @@ namespace DOL.GS.StoryQuests
                 string key = p.ObjectId + "|" + n.Def.Id;
                 if (_barked.TryGetValue(key, out long t) && now - t < BARK_EVERY_MS)
                     continue;
-                string line = BarkFor(p, n);
+                string line = StoryDialog.Bubble(BarkFor(p, n));
                 if (string.IsNullOrEmpty(line))
-                    continue;
+                    continue;                           // (nothing said: all stage direction)
                 _barked[key] = now;
-                NpcSpeech.SayTo(n, p, StoryDialog.Bubble(line));
+                NpcSpeech.SayTo(n, p, line);
             }
         }
 
@@ -1230,6 +1292,8 @@ namespace DOL.GS.StoryQuests
             foreach (StoryQuest s in Active(p).ToList())
                 ClearStepWorld(p, s);
             _markers.TryRemove(p, out _);
+            _pins.TryRemove(p, out _);
+            _pinsSent.TryRemove(p, out _);
             foreach (string k in _heard.Keys.Where(k => k.StartsWith(p.ObjectId + "|", StringComparison.Ordinal)).ToList())
                 _heard.TryRemove(k, out _);
             foreach (string k in _sight.Keys.Where(k => k.StartsWith(p.ObjectId + "|", StringComparison.Ordinal)).ToList())
@@ -1243,7 +1307,7 @@ namespace DOL.GS.StoryQuests
         static bool OnStep(GamePlayer p, string questStep)
         {
             int slash = questStep.IndexOf('/');
-            return slash > 0 && Doing(p, questStep[..slash]) is StoryQuest s && Same(s.StepId, questStep[(slash + 1)..]);
+            return slash > 0 && Doing(p, questStep[..slash]) is StoryQuest s && (questStep[(slash + 1)..] == "*" || Same(s.StepId, questStep[(slash + 1)..]));
         }
 
         /// <summary>Any of the terms true for them: "quest" (done), "quest:ending" (done that way), "quest/step" (on it).</summary>

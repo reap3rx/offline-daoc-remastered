@@ -71,6 +71,7 @@ namespace DOL.GS
             public string Dress;                               // a set of props round the centre (ZoneProps: "bandits", "druids" ...)
             public List<ZoneProps.Prop> Props = new();         // and props by hand: [model, dx, dy(, heading)] from the centre
             public int[] Centre;                               // a dressed camp's centre on level dry ground (ChooseCentre)
+            public List<int[]> Avoid = new();                  // [x, y, r] zone-local: the zone's own pieces its props keep off
         }
 
         sealed class FactionDef
@@ -133,7 +134,7 @@ namespace DOL.GS
             return defs.Values.ToList();
         }
 
-        static ZoneDef Parse(string json, string from)
+        static ZoneDef Parse(string json, string from, bool quiet = false)
         {
             try
             {
@@ -141,7 +142,7 @@ namespace DOL.GS
                 JsonElement root = doc.RootElement;
                 if (root.TryGetProperty("enabled", out JsonElement en) && en.ValueKind == JsonValueKind.False)
                     return null;
-                var d = new ZoneDef { Zone = root.GetProperty("zone").GetInt32(), Name = Str(root, "name") };
+                var d = new ZoneDef { Zone = I(root.GetProperty("zone")), Name = Str(root, "name") };
                 if (root.TryGetProperty("keep", out JsonElement keep))
                     foreach (JsonElement k in keep.EnumerateArray())
                         d.Keep.Add(k.GetString());
@@ -154,8 +155,8 @@ namespace DOL.GS
                 if (root.TryGetProperty("factions", out JsonElement fs))
                     foreach (JsonProperty f in fs.EnumerateObject())
                     {
-                        var fd = new FactionDef { Id = f.Value.GetProperty("id").GetInt32() };
-                        if (f.Value.TryGetProperty("aggro", out JsonElement a)) fd.Aggro = a.GetInt32();
+                        var fd = new FactionDef { Id = I(f.Value.GetProperty("id")) };
+                        if (f.Value.TryGetProperty("aggro", out JsonElement a)) fd.Aggro = I(a);
                         if (f.Value.TryGetProperty("shared", out JsonElement sh)) fd.Shared = sh.GetBoolean();
                         if (f.Value.TryGetProperty("enemies", out JsonElement e))
                             foreach (JsonElement x in e.EnumerateArray())
@@ -166,17 +167,17 @@ namespace DOL.GS
                 {
                     JsonElement v = m.Value;
                     var md = new MemberDef { From = Str(v, "from") ?? m.Name, Name = Str(v, "name"), Tier = Str(v, "tier"), Faction = Str(v, "faction") };
-                    if (v.TryGetProperty("aggro", out JsonElement ag)) md.Aggro = ag.EnumerateArray().Select(x => x.GetInt32()).ToArray();
-                    if (v.TryGetProperty("roam", out JsonElement ro)) md.Roam = ro.GetInt32();
+                    if (v.TryGetProperty("aggro", out JsonElement ag)) md.Aggro = ag.EnumerateArray().Select(x => I(x)).ToArray();
+                    if (v.TryGetProperty("roam", out JsonElement ro)) md.Roam = I(ro);
                     if (v.TryGetProperty("size", out JsonElement sz)) md.Size = sz.GetDouble();
                     if (v.TryGetProperty("plain", out JsonElement pl)) md.Plain = pl.GetBoolean();
                     if (v.TryGetProperty("spells", out JsonElement spl)) md.Spells = Ints(spl);
                     if (v.TryGetProperty("cc_immune", out JsonElement cci)) md.CcImmune = cci.GetBoolean();
-                    if (v.TryGetProperty("guard_r", out JsonElement gr)) md.GuardR = gr.GetInt32();
+                    if (v.TryGetProperty("guard_r", out JsonElement gr)) md.GuardR = I(gr);
                     if (v.TryGetProperty("guards_follow", out JsonElement gf)) md.GuardsFollow = gf.GetBoolean();
-                    if (v.TryGetProperty("model", out JsonElement mo)) md.Model = mo.GetInt32();
+                    if (v.TryGetProperty("model", out JsonElement mo)) md.Model = I(mo);
                     md.Equipment = Str(v, "equipment");
-                    if (v.TryGetProperty("realm", out JsonElement rl)) md.Realm = rl.GetInt32();
+                    if (v.TryGetProperty("realm", out JsonElement rl)) md.Realm = I(rl);
                     if (v.TryGetProperty("guild", out JsonElement gd)) md.Guild = gd.GetString();
                     if (v.TryGetProperty("drop", out JsonElement dr))
                     {
@@ -184,7 +185,7 @@ namespace DOL.GS
                         md.DropSlot = Str(dr, "slot");
                     }
                     if (v.TryGetProperty("guards", out JsonElement gu))
-                        foreach (JsonProperty p in gu.EnumerateObject()) md.Guards[p.Name] = p.Value.GetInt32();
+                        foreach (JsonProperty p in gu.EnumerateObject()) md.Guards[p.Name] = I(p.Value);
                     d.Members[m.Name] = md;
                 }
                 foreach (JsonElement s in root.GetProperty("sites").EnumerateArray())
@@ -192,10 +193,10 @@ namespace DOL.GS
                     var sd = new SiteDef { Id = Str(s, "id"), Kind = Str(s, "kind") ?? "camp" };
                     if (s.TryGetProperty("at", out JsonElement at)) sd.At = Ints(at);
                     if (s.TryGetProperty("area", out JsonElement ar)) sd.Area = Ints(ar);
-                    if (s.TryGetProperty("r", out JsonElement rr)) sd.R = rr.GetInt32();
+                    if (s.TryGetProperty("r", out JsonElement rr)) sd.R = I(rr);
                     if (s.TryGetProperty("spacing", out JsonElement spc))
                     {
-                        sd.Spacing = spc.GetInt32();
+                        sd.Spacing = I(spc);
                         sd.SpacingSet = true;
                     }
                     if (s.TryGetProperty("ring", out JsonElement rg)) sd.Ring = Ints(rg);
@@ -206,14 +207,16 @@ namespace DOL.GS
                         foreach (JsonElement x in nm.EnumerateArray()) sd.Names.Add(x.GetString());
                     sd.Block = Str(s, "block");
                     sd.Time = Str(s, "time");
-                    if (s.TryGetProperty("respawn", out JsonElement rs)) sd.Respawn = rs.GetInt32();
+                    if (s.TryGetProperty("respawn", out JsonElement rs)) sd.Respawn = I(rs);
                     if (s.TryGetProperty("route", out JsonElement rt)) sd.Route = rt.EnumerateArray().Select(Ints).ToList();
                     if (s.TryGetProperty("points", out JsonElement pt)) sd.Points = pt.EnumerateArray().Select(Ints).ToList();
                     if (s.TryGetProperty("spawn", out JsonElement sp))
-                        foreach (JsonProperty p in sp.EnumerateObject()) sd.Spawn[p.Name] = p.Value.GetInt32();
+                        foreach (JsonProperty p in sp.EnumerateObject()) sd.Spawn[p.Name] = I(p.Value);
                     if (s.TryGetProperty("each", out JsonElement ea))
-                        foreach (JsonProperty p in ea.EnumerateObject()) sd.Each[p.Name] = p.Value.GetInt32();
+                        foreach (JsonProperty p in ea.EnumerateObject()) sd.Each[p.Name] = I(p.Value);
                     sd.Dress = Str(s, "dress");
+                    if (s.TryGetProperty("avoid", out JsonElement av))
+                        sd.Avoid = av.EnumerateArray().Select(Ints).Where(v => v.Length >= 3).ToList();
                     if (s.TryGetProperty("props", out JsonElement pr))
                         foreach (JsonElement x in pr.EnumerateArray())
                         {
@@ -227,13 +230,34 @@ namespace DOL.GS
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"[ZoneBuilds] {from}: {ex.Message}");
+                if (!quiet)
+                    Console.WriteLine($"[ZoneBuilds] {from}: {ex.Message}");
                 return null;
             }
         }
 
         static string Str(JsonElement e, string key) => e.TryGetProperty(key, out JsonElement v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
-        static int[] Ints(JsonElement e) => e.EnumerateArray().Select(x => x.GetInt32()).ToArray();
+        static int[] Ints(JsonElement e) => e.EnumerateArray().Select(I).ToArray();
+
+        /// <summary>A whole number from the file, written either way ("13200" or "13200.0"): a hand-edited site written as a
+        /// decimal made GetInt32 throw, and the whole zone's build was skipped (Lough Derg and Vale of Mularn, 2026-12-05 to
+        /// 12-08: no camps, no props, no patrols - owner 2026-12-08: "The cart actually didn't spawn").</summary>
+        static int I(JsonElement x) => x.TryGetInt32(out int v) ? v : (int) Math.Round(x.GetDouble());
+
+        /// <summary>The built-in zone files that don't load (the unit test keeps this empty).</summary>
+        public static List<string> Unreadable()
+        {
+            var bad = new List<string>();
+            Assembly asm = typeof(ZoneBuilds).Assembly;
+            foreach (string res in asm.GetManifestResourceNames().Where(n => n.StartsWith("ZoneBuilds.") && n.EndsWith(".json")))
+            {
+                using Stream s = asm.GetManifestResourceStream(res);
+                using var r = new StreamReader(s);
+                if (Parse(r.ReadToEnd(), res, quiet: true) == null)
+                    bad.Add(res);
+            }
+            return bad;
+        }
 
         // ------------------------------------------------------------------ building
 
@@ -264,7 +288,17 @@ namespace DOL.GS
                 }
             }
             Done = true;
+            // where every prop went (zone, site, model, name, zone-local x y): zone-props.txt beside the server, to check a
+            // camp's pieces against the zone's own without going there
+            try
+            {
+                lock (_propLog)
+                    File.WriteAllText(Path.Combine(GameServer.Instance.Configuration.RootDirectory, "zone-props.txt"), _propLog.ToString());
+            }
+            catch (Exception) { }
         }
+
+        static readonly System.Text.StringBuilder _propLog = new();
 
         /// <summary>Whether an NPC is one of the zone's ordinary monsters, for the rebuild to take out.</summary>
         static bool Ordinary(GameNPC n, ZoneDef d)
@@ -725,12 +759,37 @@ namespace DOL.GS
                 list.AddRange(ZoneProps.Layout(s.Dress, s.R, ZoneProps.Seed(s.Id)));
             }
             list.AddRange(s.Props);
+            // what is standing there already (zone-local, with the room it wants): the site's "avoid" circles (the zone's
+            // own baked pieces, which the server doesn't hold - the curmudgeons' A-frame tent), every world object near
+            // (the old server's tents and fires) and the pieces placed so far, ours included
+            var standing = new List<(double X, double Y, double R, bool Ours, bool Big)>();
+            foreach (int[] a in s.Avoid)
+                standing.Add((a[0], a[1], a[2], false, true));
+            double reach = s.R + 1600;
+            if (region.Objects is GameObject[] objs)
+                foreach (GameObject o in objs)
+                    if (o is GameStaticItem gi && gi.ObjectState == GameObject.eObjectState.Active && gi is not StoryQuests.StoryClue
+                        && gi.CurrentRegion == region && Math.Abs(gi.X - zone.XOffset - cx) < reach && Math.Abs(gi.Y - zone.YOffset - cy) < reach)
+                    {
+                        bool ours = _props.Contains(gi);
+                        standing.Add((gi.X - zone.XOffset, gi.Y - zone.YOffset, ZoneProps.Room(gi.Model, ours), ours, ZoneProps.Big(gi.Model)));
+                    }
             int dropped = 0;
             foreach (ZoneProps.Prop p in list)
             {
-                // each piece on level, dry ground of its own: where the set put it, or a step or two off; never on a slope
+                // each piece on level, dry ground of its own: where the set put it, or a step or two off; never on a slope -
+                // and never in something already standing (a small piece minds only the big ones and the zone's own)
                 var (foot, max) = ZoneProps.Fit(p.Model);
-                var spot = ZoneProps.LevelSpot(g, cx + p.Dx, cy + p.Dy, foot, max, 240, 60);
+                bool big = ZoneProps.Big(p.Model);
+                bool Clear(double x, double y)
+                {
+                    foreach (var o in standing)
+                        if ((big || o.Big || !o.Ours) && (o.X - x) * (o.X - x) + (o.Y - y) * (o.Y - y) < (o.R + foot) * (o.R + foot))
+                            return false;
+                    return true;
+                }
+                var spot = ZoneProps.LevelSpot(g, cx + p.Dx, cy + p.Dy, foot, max, 240, 60, Clear)
+                    ?? ZoneProps.LevelSpot(g, cx + p.Dx, cy + p.Dy, foot, max, 480, 60, Clear);
                 double? h = spot == null ? null : g(spot.Value.X, spot.Value.Y);
                 if (spot == null || h == null)
                 {
@@ -746,6 +805,9 @@ namespace DOL.GS
                 {
                     rep.Props++;
                     _props.Add(o);
+                    standing.Add((spot.Value.X, spot.Value.Y, foot, true, big));
+                    lock (_propLog)
+                        _propLog.AppendLine($"{zone.ID} {s.Id} {p.Model} {p.Name} {(int) spot.Value.X} {(int) spot.Value.Y}");
                 }
             }
             if (dropped > 0)

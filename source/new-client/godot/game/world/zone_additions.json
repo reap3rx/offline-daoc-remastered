@@ -181,17 +181,6 @@
    "note": "The Roane Wife: the east dock under the high ground - Tadhg's ferry back (owner's /loc 48530,38529)"
   },
   {
-   "file": "models/hcelthut.gltf",
-   "name": "Fergal's hut",
-   "pos": [
-    665.6,
-    1038.0
-   ],
-   "yaw": -264,
-   "sink": 0.3,
-   "note": "The Roane Wife: Fergal the Fisher's thatched hut north of Tir na mBeo, its door behind him (owner's /loc 26067,41578 dir 264); the town's round huts face -yaw"
-  },
-  {
    "file": "models/boulder.gltf",
    "name": "Sabha's rock",
    "pos": [
@@ -217,8 +206,8 @@
    "file": "models/boulder.gltf",
    "name": "rocks by the spring-well",
    "pos": [
-    682.0,
-    120.0
+    650.0,
+    61.0
    ],
    "yaw": 10,
    "sink": 0.7,
@@ -228,8 +217,8 @@
    "file": "models/boulder.gltf",
    "name": "rocks by the spring-well",
    "pos": [
-    680.0,
-    116.0
+    648.0,
+    57.0
    ],
    "yaw": 140,
    "sink": 0.8,
@@ -239,8 +228,8 @@
    "file": "models/boulder.gltf",
    "name": "rocks by the spring-well",
    "pos": [
-    684.0,
-    124.0
+    652.0,
+    65.0
    ],
    "yaw": 250,
    "sink": 0.8,
@@ -250,12 +239,342 @@
    "file": "models/hceltwell.gltf",
    "name": "the old spring-well",
    "pos": [
-    700.0,
-    115.0
+    668.0,
+    56.0
    ],
    "yaw": 30,
    "sink": 0.2,
    "note": "The Hill War: the spring-well just north of Cormac's plot, that the little folk fight over"
+  },
+  {
+   "file": "models/hcelthut.gltf",
+   "name": "Fergal's hut",
+   "pos": [
+    665.6,
+    132.95,
+    1038.0
+   ],
+   "yaw": -84.0,
+   "note": "The Roane Wife: Fergal the Fisher's thatched hut north of Tir na mBeo, its door to the lough (owner 2026-12-05: 'partially underground and facing the wrong direction. The door needs to face the sea, rotated 180 degrees')"
+  },
+  {
+   "zone": 200,
+   "file": "models/hceltcottage.gltf",
+   "name": "Mandra's cottage",
+   "pos": [
+    592.0,
+    264.0
+   ],
+   "yaw": -38.1,
+   "note": "Youth Gone Wrong: Mandra's cottage, the last on the south-west road out of Mag Mell, towards the youths' woods"
+  },
+  {
+   "file": "models/hcelthut.gltf",
+   "name": "Nessa's hut",
+   "pos": [
+    745.0,
+    265.0
+   ],
+   "yaw": 52.1,
+   "scale": 0.85,
+   "sink": -0.3,
+   "note": "Balm Hunt: Bonesetter Nessa's hut, down towards the lough shore south-east of Mag Mell"
+  },
+  {
+   "zone": 151,
+   "file": "models/vallogbench.gltf",
+   "name": "Nessa's bench",
+   "pos": [
+    740.27,
+    261.31
+   ],
+   "yaw": 142.1,
+   "note": "Balm Hunt: the bench outside Nessa's door, where she sets bones"
+  },
+  {
+   "zone": 4,
+   "file": "models/item_tool_alchemy.gltf",
+   "name": "Nessa's table",
+   "pos": [
+    743.09,
+    258.79
+   ],
+   "yaw": 52.1,
+   "note": "Balm Hunt: Nessa's table of jars and pestles"
+  },
+  {
+   "zone": 2,
+   "file": "models/item_spring_flowers.gltf",
+   "name": "Nessa's herbs",
+   "pos": [
+    739.07,
+    268.72
+   ],
+   "yaw": 0,
+   "note": "Balm Hunt: Nessa's herb patch"
+  },
+  {
+   "file": "models/hcelthut.gltf",
+   "name": "Oran's house",
+   "pos": [
+    803.0,
+    105.0
+   ],
+   "scale": 0.8,
+   "sink": -0.3,
+   "yaw": 148.0,
+   "note": "Bones on the Road: Seanchai Oran's house, by the waystone fire on the ridge east of town"
+  },
+  {
+   "zone": 151,
+   "file": "models/vallogbench.gltf",
+   "name": "Oran's bench",
+   "pos": [
+    795.5,
+    111.5
+   ],
+   "yaw": 45,
+   "note": "Bones on the Road: the log by the waystone fire where Oran tells his stories"
+  },
+  {
+   "zone": 55,
+   "file": "models/hstone2.gltf",
+   "name": "the waystone",
+   "pos": [
+    793.0,
+    117.0
+   ],
+   "yaw": 20,
+   "scale": 0.8,
+   "note": "Bones on the Road: the old waystone on the ridge east of Mag Mell"
+  },
+  {
+   "zone": 4,
+   "file": "models/item_tool_alchemy.gltf",
+   "name": "Oran's table",
+   "pos": [
+    801.5,
+    110.5
+   ],
+   "yaw": 30,
+   "note": "The Summoner: the table outside Oran's door, where Dergal's vest is spread and weighted with stones"
+  },
+  {
+   "zone": 0,
+   "file": "models/item_grain_sack.gltf",
+   "name": "grain sacks",
+   "pos": [
+    722.46,
+    207.47
+   ],
+   "yaw": 10,
+   "note": "Short Measures: Mag Mell's grain, inside Ryan's grain store"
+  },
+  {
+   "zone": 0,
+   "file": "models/item_grain_sack.gltf",
+   "name": "grain sacks",
+   "pos": [
+    721.46,
+    206.0
+   ],
+   "yaw": 70,
+   "note": "Short Measures"
+  },
+  {
+   "zone": 0,
+   "file": "models/item_grain_sack.gltf",
+   "name": "grain sacks",
+   "pos": [
+    722.33,
+    209.25
+   ],
+   "yaw": 140,
+   "note": "Short Measures"
+  },
+  {
+   "zone": 207,
+   "file": "models/hmudpile.gltf",
+   "name": "the hole under the sacks",
+   "pos": [
+    721.01,
+    207.86
+   ],
+   "yaw": 0,
+   "scale": 0.6,
+   "note": "Short Measures: wet clay pushed up from below, in the grain store floor"
+  },
+  {
+   "file": "models/hcart.gltf",
+   "name": "the reeve's cart",
+   "pos": [
+    715.72,
+    214.38
+   ],
+   "yaw": 105.0,
+   "note": "Short Measures: Reeve Cathbad's cart outside the grain store (owner 2026-12-05: 'Have the quest giver with their cart outside of the granary building')"
+  },
+  {
+   "zone": 201,
+   "file": "models/cauldren.gltf",
+   "name": "Fainne's dye-vat",
+   "pos": [
+    734.0,
+    196.0
+   ],
+   "yaw": 0,
+   "note": "Three Kinds of Trouble: Fainne the dyer's vat"
+  },
+  {
+   "zone": 4,
+   "file": "models/item_t_loom.gltf",
+   "name": "Fainne's loom",
+   "pos": [
+    737.5,
+    194.0
+   ],
+   "yaw": 200,
+   "note": "Three Kinds of Trouble: Fainne's loom"
+  },
+  {
+   "zone": 4,
+   "file": "models/item_t_hidestretch.gltf",
+   "name": "Fainne's drying frame",
+   "pos": [
+    731.0,
+    193.0
+   ],
+   "yaw": 160,
+   "note": "Three Kinds of Trouble: dyed cloth drying"
+  },
+  {
+   "zone": 4,
+   "file": "models/bbarrel.gltf",
+   "name": "Fainne's barrels",
+   "pos": [
+    736.0,
+    198.5
+   ],
+   "yaw": 0,
+   "note": "Short Measures: the bucket of blue water she scrubs her arms in"
+  },
+  {
+   "file": "models/hcart.gltf",
+   "name": "the grain cart",
+   "pos": [
+    830.0,
+    758.5
+   ],
+   "yaw": 15,
+   "note": "The Watch's New Armour: the grain cart the watch guard on the Mardagh road"
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Ronnat's rock",
+   "pos": [
+    1170.3,
+    1025.2
+   ],
+   "yaw": 30,
+   "scale": 0.8,
+   "sink": 0.6,
+   "note": "What the Roane Saw: the rocks Ronnat sits on, half in the water"
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "the roane's rocks",
+   "pos": [
+    1171.3,
+    1033.2
+   ],
+   "yaw": 110,
+   "scale": 0.7,
+   "sink": 0.6,
+   "note": "The Roane Captives: a freed roane's rock by Ronnat"
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "the roane's rocks",
+   "pos": [
+    1177.3,
+    1039.2
+   ],
+   "yaw": 200,
+   "scale": 0.7,
+   "sink": 0.6,
+   "note": "The Roane Captives: a freed roane's rock by Ronnat"
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Bebhinn's rock",
+   "pos": [
+    1162.7,
+    1030.2
+   ],
+   "yaw": 290,
+   "scale": 0.7,
+   "sink": 0.6,
+   "note": "The Roane Captives: Bebhinn's rock, away from the others"
+  },
+  {
+   "zone": 207,
+   "file": "models/hmudpile.gltf",
+   "name": "dug-up rows",
+   "pos": [
+    702.0,
+    127.5
+   ],
+   "yaw": 0,
+   "scale": 0.45,
+   "note": "Three Kinds of Trouble: Cormac's turnip rows, dug up and bitten"
+  },
+  {
+   "zone": 207,
+   "file": "models/hmudpile.gltf",
+   "name": "dug-up rows",
+   "pos": [
+    706.5,
+    130.0
+   ],
+   "yaw": 60,
+   "scale": 0.45,
+   "note": "Three Kinds of Trouble: Cormac's turnip rows, dug up and bitten"
+  },
+  {
+   "zone": 207,
+   "file": "models/hmudpile.gltf",
+   "name": "dug-up rows",
+   "pos": [
+    710.5,
+    126.5
+   ],
+   "yaw": 120,
+   "scale": 0.45,
+   "note": "Three Kinds of Trouble: Cormac's turnip rows, dug up and bitten"
+  },
+  {
+   "zone": 207,
+   "file": "models/hmudpile.gltf",
+   "name": "dug-up rows",
+   "pos": [
+    704.0,
+    132.5
+   ],
+   "yaw": 200,
+   "scale": 0.45,
+   "note": "Three Kinds of Trouble: Cormac's turnip rows, dug up and bitten"
+  },
+  {
+   "zone": 207,
+   "file": "models/hmudpile.gltf",
+   "name": "dug-up rows",
+   "pos": [
+    709.0,
+    133.5
+   ],
+   "yaw": 300,
+   "scale": 0.45,
+   "note": "Three Kinds of Trouble: Cormac's turnip rows, dug up and bitten"
   }
  ],
  "100": [
@@ -411,6 +730,77 @@
   },
   {
    "file": "models/log1.gltf",
+   "name": "hollow log",
+   "pos": [
+    494.0,
+    898.5
+   ],
+   "yaw": 140,
+   "sink": 0.1,
+   "note": "Bolli's Knife: the hollow log where the lurkers keep their cache, near Hallvard's spruce"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Spat's rocks",
+   "pos": [
+    855.0,
+    1020.0
+   ],
+   "yaw": 30,
+   "sink": 0.5,
+   "note": "Spat the Wild Cat: the high rocks Spat drops from"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Spat's rocks",
+   "pos": [
+    846.0,
+    1028.5
+   ],
+   "yaw": 190,
+   "sink": 0.7,
+   "note": "Spat the Wild Cat"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Spat's rocks",
+   "pos": [
+    858.5,
+    1030.0
+   ],
+   "yaw": 280,
+   "sink": 0.8,
+   "note": "Spat the Wild Cat"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Hrrgyf's den",
+   "pos": [
+    254.0,
+    546.0
+   ],
+   "yaw": 70,
+   "sink": 0.4,
+   "note": "Monstrous Beast: the rocks Hrrgyf's den is under"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Hrrgyf's den",
+   "pos": [
+    245.5,
+    547.0
+   ],
+   "yaw": 220,
+   "sink": 0.6,
+   "note": "Monstrous Beast"
+  },
+  {
+   "file": "models/log1.gltf",
    "name": "gnawed logs",
    "pos": [
     852.0,
@@ -476,6 +866,29 @@
    "yaw": 20,
    "sink": 0.5,
    "note": "Wolves at the Fold: the boulder Old Greymuzzle's den is dug under, on the downs"
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Leana's stone",
+   "pos": [
+    637.3,
+    425.8
+   ],
+   "yaw": 0,
+   "sink": 0.7,
+   "note": "The Lady of the Ring: the stone Leana sits on like a throne"
+  },
+  {
+   "zone": 200,
+   "file": "models/b-boatovr.gltf",
+   "name": "Cullen's sunken boat",
+   "pos": [
+    340.0,
+    1000.0
+   ],
+   "yaw": 35,
+   "sink": 1.2,
+   "note": "Sunken Cargo: Cullen Smyth's river-boat on her side in the river south of Cotswold"
   }
  ]
 }

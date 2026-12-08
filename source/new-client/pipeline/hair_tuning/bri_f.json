@@ -211,10 +211,13 @@
    "disabled": false,
    "done": "2026-11-07",
    "fit": {
-    "depth": -0.37,
+    "depth": -0.7,
+    "flare": -0.7,
     "fwd": -0.14,
     "size": 0.88,
+    "tilt": -0.5,
     "up": -0.56,
+    "volume": 0.36,
     "width": -0.81
    },
    "node": "new_hair_25"

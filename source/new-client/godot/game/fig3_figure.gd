@@ -215,6 +215,7 @@ static func loops(clip: String) -> bool:
 
 func load_figure(prefix: String, texture_set := "x4plus") -> bool:
 	race = prefix
+	add_to_group("fig3_figures")                     # (MemTrim keeps the race scenes of figures about)
 	var dir := "%s/races/%s" % [ROOT, prefix]
 	_shape_keys = {}
 	_hd_cache = []
@@ -1860,6 +1861,7 @@ var _helm_hides_hair := false
 var _helm_hair := 0                         # the helm's 'Cata Helm Hair' type: the hair takes its helm morph (-1/-2/-3)
 static var _helms := {}
 static var _helm_scenes := {}
+static var _helm_used := {}                     # path -> msec last put on (MemTrim lets go of long-unworn ones)
 
 
 ## The worn cloak on the race's cloak meshes (build_races: cloak_1 hood down, cloak_2 hood up, cloak_3 hoodless):
@@ -2021,6 +2023,7 @@ func set_helm(model: int, hidden := false, color := 0) -> void:
 			var path := "res://content/helms/" + String(e.file)
 			if not _helm_scenes.has(path):
 				_helm_scenes[path] = pack_helm(path)
+			_helm_used[path] = Time.get_ticks_msec()
 			var ps: PackedScene = _helm_scenes[path]
 			if ps:
 				var at := BoneAttachment3D.new()

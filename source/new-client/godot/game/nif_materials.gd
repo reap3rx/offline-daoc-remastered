@@ -240,7 +240,10 @@ func texture(tex_name: String) -> Texture2D:
 		var t0 := Time.get_ticks_usec()
 		load_count += 1
 		var path := _path(tex_name)
-		var img := load_image(path)
+		# spell effects' pictures are never block-compressed: their glows and rings are smooth gradients, which BC3's
+		# four colours a 4x4 block turned into steps and blocks once a 32-pixel picture is stretched over two metres
+		# (owner 2026-12-07: the heal's rainbow ring and sparkles "look pixelated"). They are small - a few MB in all.
+		var img := load_image(path, not path.contains("/effects/"))
 		if img == null:
 			push_warning("missing texture " + path)
 			_textures[key] = null

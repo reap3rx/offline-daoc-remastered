@@ -9,8 +9,10 @@
    "model": 312,
    "level": 6,
    "pos": [
-    675,
-    194
+    622.5,
+    160.5,
+    129.95,
+    3236
    ],
    "idle": "He doesn't cry like my baby. He doesn't smell like my baby. He's not my baby.",
    "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
@@ -24,9 +26,10 @@
    "model": 957,
    "level": 20,
    "pos": [
-    692,
-    176,
-    133.3
+    749.4,
+    56.2,
+    132.44,
+    498
    ],
    "idle": "Brew water in an eggshell in front of a changeling and it'll speak. Ask me how I know.",
    "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
@@ -57,10 +60,10 @@
    "model": 305,
    "level": 13,
    "pos": [
-    651.7,
-    1039.5,
-    133.6,
-    956
+    672.56,
+    1037.27,
+    132.25,
+    3041
    ],
    "idle": "Have you seen a woman out on the water? Grey eyes. Grey and silver in her hair.",
    "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
@@ -115,13 +118,16 @@
    "model": 541,
    "level": 4,
    "pos": [
-    702,
-    175
+    597.02,
+    260.19,
+    129.7,
+    2144
    ],
    "idle": "Sixteen, and he thinks he knows the world. I was sixteen once. I know better.",
    "size": 48,
    "replaces": true,
-   "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609"
+   "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
+   "pose": "sit"
   },
   {
    "id": "dallan",
@@ -150,8 +156,10 @@
    "model": 539,
    "level": 18,
    "pos": [
-    640.0,
-    192.0
+    740.27,
+    261.31,
+    129.83,
+    1466
    ],
    "idle": "Bites, breaks and bad luck. Mostly bites, this season.",
    "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9",
@@ -165,8 +173,10 @@
    "model": 288,
    "level": 12,
    "pos": [
-    706,
-    140
+    706.0,
+    136.5,
+    130.38,
+    2048
    ],
    "idle": "Turnips. A whole field. Dug up, bitten once each, and dropped.",
    "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
@@ -180,8 +190,10 @@
    "model": 329,
    "level": 14,
    "pos": [
-    697,
-    207
+    732.5,
+    197.0,
+    131.9,
+    744
    ],
    "idle": "Woad for blue, weld for yellow, madder for red. And for pests - well. Ask me.",
    "replaces": true,
@@ -262,8 +274,10 @@
    "model": 307,
    "level": 20,
    "pos": [
-    714,
-    214
+    715.12,
+    209.44,
+    131.99,
+    1138
    ],
    "idle": "Every sack counted in. Every sack counted out. And still the numbers lie.",
    "equipment": "Lysagh"
@@ -294,12 +308,15 @@
    "model": 962,
    "level": 30,
    "pos": [
-    664,
-    213
+    795.5,
+    111.5,
+    149.51,
+    3424
    ],
    "idle": "Every barrow has a story. That one's story was 'stay shut'.",
    "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
-   "hidden_if": "the_summoner"
+   "hidden_if": "the_summoner",
+   "pose": "sit"
   },
   {
    "id": "riona",
@@ -325,8 +342,10 @@
    "model": 310,
    "level": 20,
    "pos": [
-    1180,
-    1028
+    1168.5,
+    1024.0,
+    115.53,
+    2799
    ],
    "guild": "the Roane",
    "idle": "Boats cross to the island every night. Barley going over. Men coming back with empty hands and full belts.",
@@ -358,7 +377,7 @@
     222
    ],
    "guild": "Mag Mell Guard",
-   "idle": "Mag Mell has walls on three sides. The fourth side is the lake. Think about that.",
+   "idle": "Mag Mell has three towers and no wall. Anyone with a boat and a night can walk in. Think about that.",
    "equipment": "Guardian"
   },
   {
@@ -403,10 +422,10 @@
    "model": 310,
    "level": 14,
    "pos": [
-    655.3,
-    1040.6,
-    133.4,
-    956
+    671.76,
+    1035.27,
+    132.31,
+    3068
    ],
    "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
    "pose": "mez",
@@ -422,10 +441,10 @@
    "level": 4,
    "size": 34,
    "pos": [
-    654.5,
-    1037.7,
-    133.4,
-    956
+    673.56,
+    1039.47,
+    132.15,
+    3009
    ],
    "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
    "shown_if": "roane:home,roane/s12b",
@@ -586,8 +605,10 @@
    "model": 312,
    "level": 5,
    "pos": [
-    675,
-    194
+    622.5,
+    160.5,
+    129.95,
+    3236
    ],
    "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
    "shown_if": "changeling:swapped",
@@ -601,13 +622,15 @@
    "model": 312,
    "level": 5,
    "pos": [
-    675,
-    194
+    622.5,
+    160.5,
+    129.95,
+    3236
    ],
    "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
    "shown_if": "changeling:both",
    "pose": "sit",
-   "idle": "(She's sitting on her step with two babies, one at each breast. One is pink. One is small and grey and very old in the eyes, and he's getting fatter.)\n\nUntil spring. He bites. I'm getting fond of him. Don't tell anyone."
+   "idle": "(She's sitting on her porch with two babies, one at each breast. One is pink. One is small and grey and very old in the eyes, and he's getting fatter.)\n\nUntil spring. He bites. I'm getting fond of him. Don't tell anyone."
   },
   {
    "id": "dallan_home",
@@ -617,8 +640,10 @@
    "model": 304,
    "level": 6,
    "pos": [
-    704.5,
-    176.0
+    598.22,
+    261.25,
+    129.7,
+    2102
    ],
    "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
    "shown_if": "the_paymaster",
@@ -637,8 +662,10 @@
    "model": 962,
    "level": 20,
    "pos": [
-    706.0,
-    176.5
+    599.63,
+    261.73,
+    129.7,
+    1238
    ],
    "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
    "pose": "sit",
@@ -653,8 +680,10 @@
    "model": 304,
    "level": 6,
    "pos": [
-    704.5,
-    176.0
+    598.22,
+    261.25,
+    129.7,
+    2102
    ],
    "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
    "shown_if": "break_the_gang",
@@ -669,8 +698,10 @@
    "model": 304,
    "level": 6,
    "pos": [
-    704.5,
-    176.0
+    598.22,
+    261.25,
+    129.7,
+    2102
    ],
    "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
    "shown_if": "mandras_boy:home",
@@ -739,8 +770,10 @@
    "model": 309,
    "level": 2,
    "pos": [
-    641.0,
-    192.5
+    741.5699999999999,
+    260.91,
+    129.82,
+    1438
    ],
    "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
    "size": 34,
@@ -756,8 +789,10 @@
    "model": 309,
    "level": 2,
    "pos": [
-    641.0,
-    192.5
+    741.5699999999999,
+    260.91,
+    129.82,
+    1438
    ],
    "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
    "size": 34,
@@ -774,8 +809,10 @@
    "model": 302,
    "level": 6,
    "pos": [
-    711.0,
-    146.0
+    710.5,
+    137.0,
+    130.59,
+    2012
    ],
    "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
    "shown_if": "the_spring_runs_dry:war",
@@ -789,8 +826,10 @@
    "model": 306,
    "level": 6,
    "pos": [
-    714.0,
-    143.0
+    713.0,
+    137.0,
+    130.74,
+    1838
    ],
    "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
    "shown_if": "the_spring_runs_dry:war",
@@ -804,8 +843,8 @@
    "model": 0,
    "level": 9,
    "pos": [
-    704.0,
-    110.0
+    672.0,
+    51.0
    ],
    "equipment": null,
    "template": 60166491,
@@ -826,8 +865,8 @@
    "model": 0,
    "level": 5,
    "pos": [
-    700.0,
-    112.0
+    668.0,
+    53.0
    ],
    "equipment": null,
    "template": 60166472,
@@ -845,8 +884,8 @@
    "model": 0,
    "level": 5,
    "pos": [
-    708.0,
-    113.0
+    676.0,
+    54.0
    ],
    "equipment": null,
    "template": 60166472,
@@ -864,8 +903,8 @@
    "model": 0,
    "level": 5,
    "pos": [
-    701.0,
-    106.0
+    669.0,
+    47.0
    ],
    "equipment": null,
    "template": 60166472,
@@ -883,8 +922,8 @@
    "model": 0,
    "level": 5,
    "pos": [
-    707.0,
-    106.0
+    675.0,
+    47.0
    ],
    "equipment": null,
    "template": 60166472,
@@ -902,8 +941,8 @@
    "model": 0,
    "level": 5,
    "pos": [
-    682.0,
-    120.0
+    650.0,
+    61.0
    ],
    "equipment": null,
    "template": 60165164,
@@ -922,8 +961,8 @@
    "model": 0,
    "level": 5,
    "pos": [
-    680.0,
-    116.0
+    648.0,
+    57.0
    ],
    "equipment": null,
    "template": 60167940,
@@ -942,8 +981,8 @@
    "model": 0,
    "level": 5,
    "pos": [
-    684.0,
-    124.0
+    652.0,
+    65.0
    ],
    "equipment": null,
    "template": 60165164,
@@ -962,8 +1001,8 @@
    "model": 0,
    "level": 9,
    "pos": [
-    704.0,
-    110.0
+    672.0,
+    51.0
    ],
    "equipment": null,
    "template": 60166491,
@@ -980,8 +1019,8 @@
    "model": 0,
    "level": 9,
    "pos": [
-    698.0,
-    114.0
+    666.0,
+    55.0
    ],
    "equipment": null,
    "template": 60166491,
@@ -998,8 +1037,10 @@
    "model": 288,
    "level": 8,
    "pos": [
-    706,
-    140
+    706.0,
+    136.5,
+    130.38,
+    2048
    ],
    "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
    "shown_if": "grubbs_truce",
@@ -1013,8 +1054,10 @@
    "model": 288,
    "level": 8,
    "pos": [
-    690.0,
-    158.0
+    716.0,
+    161.0,
+    131.02,
+    1869
    ],
    "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
    "during": [
@@ -1089,7 +1132,7 @@
    "size": 40,
    "pose": "sit",
    "shown_if": "the_ladys_bargain:asked",
-   "idle": "(Orlaith's apprentice, kneeling on the mere shore with a trowel and a sack of seedlings.)\n\nFoxglove does well here. Who knew? Orlaith can't come any more. So I do."
+   "idle": "(Orlaith's apprentice, sitting on the mere shore with a trowel and a sack of seedlings.)\n\nFoxglove does well here. Who knew? Orlaith can't come any more. So I do."
   },
   {
    "id": "lady_garden",
@@ -1119,7 +1162,7 @@
    ],
    "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
    "shown_if": "the_ladys_bargain:asked",
-   "idle": "I don't go west any more. Every season there's a phial of dew on my step, cold as winter. Every child in Tir na mBeo is well.\n\n...Everything worth having grew out there. I'm learning to grow it here."
+   "idle": "I don't go west any more. Every season there's a phial of dew by my fire, cold as winter. Every child in Tir na mBeo is well.\n\n...Everything worth having grew out there. I'm learning to grow it here."
   },
   {
    "id": "orlaith_took",
@@ -1194,8 +1237,10 @@
    "model": 962,
    "level": 30,
    "pos": [
-    919.0,
-    301.0
+    925.0,
+    289.5,
+    118.45,
+    2529
    ],
    "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
    "pose": "sit",
@@ -1210,8 +1255,10 @@
    "model": 962,
    "level": 30,
    "pos": [
-    664,
-    213
+    800.62,
+    108.82,
+    149.48,
+    365
    ],
    "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
    "shown_if": "the_summoner&rionas_revenge:oran",
@@ -1225,8 +1272,10 @@
    "model": 962,
    "level": 30,
    "pos": [
-    919.0,
-    301.0
+    925.5,
+    290.5,
+    118.42,
+    2560
    ],
    "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
    "during": [
@@ -1314,7 +1363,7 @@
    ],
    "equipment": "fbaeab15-8c02-4618-b174-a4f6aa9601e6",
    "shown_if": "rionas_revenge:oran",
-   "idle": "(Watching the door. Always watching the door.)\n\nYou gave it to the old man. I know. I know why. I'd have liked to watch it burn, that's all."
+   "idle": "(Watching the road. Always watching the road.)\n\nYou gave it to the old man. I know. I know why. I'd have liked to watch it burn, that's all."
   },
   {
    "id": "fiachna_kneel",
@@ -1342,8 +1391,10 @@
    "model": 336,
    "level": 19,
    "pos": [
-    668.0,
-    228.0
+    662.6,
+    217.4,
+    129.71,
+    3471
    ],
    "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
    "pose": "sit",
@@ -1358,8 +1409,10 @@
    "model": 307,
    "level": 20,
    "pos": [
-    686.0,
-    216.0
+    663.5,
+    212.0,
+    129.88,
+    3512
    ],
    "equipment": "Guardian",
    "shown_if": "orders_from_the_outpost:orders",
@@ -1373,8 +1426,10 @@
    "model": 304,
    "level": 20,
    "pos": [
-    689.0,
-    219.0
+    662.0,
+    210.0,
+    129.9,
+    3534
    ],
    "equipment": "Guardian",
    "shown_if": "orders_from_the_outpost:orders",
@@ -1445,8 +1500,10 @@
    "model": 310,
    "level": 16,
    "pos": [
-    1170,
-    1034
+    1170.0,
+    1034.0,
+    115.62,
+    2787
    ],
    "equipment": "5d0a3d5d-da66-4372-8402-4941a1197a0c",
    "pose": "sit",
@@ -1461,8 +1518,10 @@
    "model": 310,
    "level": 16,
    "pos": [
-    1176,
-    1040
+    1176.0,
+    1040.0,
+    116.0,
+    2619
    ],
    "equipment": "5d0a3d5d-da66-4372-8402-4941a1197a0c",
    "pose": "sit",
@@ -1477,8 +1536,10 @@
    "model": 310,
    "level": 16,
    "pos": [
-    1164,
-    1031
+    1164.0,
+    1031.0,
+    115.11,
+    3054
    ],
    "equipment": "14f0eba1-48f2-448d-9fd5-88d209707609",
    "pose": "sit",
@@ -1549,6 +1610,100 @@
    "equipment": "5d0a3d5d-da66-4372-8402-4941a1197a0c",
    "shown_if": "roane:sea&the_roane_captives/s1,roane:sea&the_roane_captives/s2,roane:sea&the_roane_captives/s3",
    "idle": "(Muirne, waist-deep in the shallows off the pens.)\n\nI said I'd be in the water beside you. Cut the nets."
+  },
+  {
+   "id": "ld_kept_spackit",
+   "zone": 200,
+   "realm": 3,
+   "name": "Spackit",
+   "model": 112,
+   "level": 1,
+   "pos": [
+    955.1,
+    28.1
+   ],
+   "equipment": null,
+   "replaces": true,
+   "shown_if": "ld_cq_spraggons&!ld_cq_spraggons"
+  },
+  {
+   "id": "ld_kept_spykit",
+   "zone": 200,
+   "realm": 3,
+   "name": "Spykit",
+   "model": 112,
+   "level": 1,
+   "pos": [
+    693.7,
+    11.8
+   ],
+   "equipment": null,
+   "replaces": true,
+   "shown_if": "ld_cq_spraggons&!ld_cq_spraggons"
+  },
+  {
+   "id": "ld_ignius",
+   "zone": 200,
+   "realm": 3,
+   "name": "Ignius",
+   "model": 381,
+   "level": 5,
+   "pos": [
+    330.0,
+    80.0
+   ],
+   "equipment": "32f87060-704e-4b4b-bd9c-8b4355b3f958",
+   "replaces": true,
+   "hidden_if": "ld_cq_spraggons",
+   "idle": "(A thin man at a stall of jars, each with something small and alive in it, talking to himself.)\n\nEyes. It always comes down to eyes."
+  },
+  {
+   "id": "ld_ignius_big",
+   "zone": 200,
+   "realm": 3,
+   "name": "Ignius",
+   "model": 381,
+   "level": 5,
+   "pos": [
+    330.0,
+    80.0
+   ],
+   "equipment": "32f87060-704e-4b4b-bd9c-8b4355b3f958",
+   "size": 72,
+   "shown_if": "ld_cq_spraggons:sold",
+   "idle": "(Ignius, a head taller than he was, with a ring of black thorn-wood on one finger. His jars are all empty. He doesn't seem to need them.)\n\nBigger. Everything should be bigger. Why did I ever bother with SMALL things?"
+  },
+  {
+   "id": "ld_ignius_sulk",
+   "zone": 200,
+   "realm": 3,
+   "name": "Ignius",
+   "model": 381,
+   "level": 5,
+   "pos": [
+    330.0,
+    80.0
+   ],
+   "equipment": "32f87060-704e-4b4b-bd9c-8b4355b3f958",
+   "pose": "sit",
+   "shown_if": "ld_cq_spraggons:returned",
+   "idle": "(Ignius, sitting behind his stall with the bug-glass in his lap, not looking through it.)\n\nThe best thing I ever saw through it, and it's in a hedge. With the faeries. Because YOU said so."
+  },
+  {
+   "id": "crier",
+   "zone": 200,
+   "realm": 3,
+   "name": "Ruarc the Crier",
+   "model": 304,
+   "level": 20,
+   "pos": [
+    652.0,
+    186.5,
+    130.1,
+    3908
+   ],
+   "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
+   "idle": "(A big man with a bell on a strap and a voice that could call cows home from the far side of the lough.)\n\nNews at the bindstone! Ask, if you want it."
   }
  ],
  "quests": [
@@ -1585,12 +1740,31 @@
     },
     {
      "id": "changeling",
-     "say": "The good folk - the fae, the sidhe, whatever you call them where you're from - steal a human baby and leave one of theirs in its cradle. Brid says. She's delivered every baby in Mag Mell for forty years.\n\nWill you find my Oisin? Please. Everyone else thinks I'm mad.",
+     "say": "The good folk. The fae, the sidhe, whatever you call them where you're from. Brid says they steal a human baby and leave one of theirs in its cradle. She's delivered every baby in Mag Mell for forty years.\n\nWill you find my Oisin? Please. Everyone else thinks I'm mad.",
+     "replies": [
+      {
+       "text": "Why would they do that?",
+       "go": "why"
+      },
+      {
+       "text": "I'll find Oisin.",
+       "accept": true,
+       "say": "Talk to Brid first. She lives out past the north fields, beyond Cormac's plot, in the old stump. She knows where they take them."
+      },
+      {
+       "text": "I'm sorry. I can't.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "why",
+     "say": "(She looks down at the bundle at last, and away again.)\n\nI don't know. I don't know anything about them, only the stories. Brid might. She knows more than she says about most things.\n\nWill you find him?",
      "replies": [
       {
        "text": "I'll find Oisin.",
        "accept": true,
-       "say": "Talk to Brid first - she lives just there, across the lane. She knows where they take them."
+       "say": "Talk to Brid first. She lives out past the north fields, beyond Cormac's plot, in the old stump. She knows where they take them."
       },
       {
        "text": "I'm sorry. I can't.",
@@ -1604,11 +1778,11 @@
      "id": "s1",
      "type": "talk",
      "npc": "brid",
-     "goal": "Ask Wise-Woman Brid, across the lane, about changelings",
+     "goal": "Ask Wise-Woman Brid, in the old stump north of town, about changelings",
      "talk": [
       {
        "id": "start",
-       "say": "(An old woman with a pipe, sitting in her doorway.)\n\nEithne sent you. Good. Someone who can fight, at last.",
+       "say": "(An old woman with a pipe, sitting in the doorway of a house grown out of a great dead stump.)\n\nEithne sent you. Good. Someone who can fight, at last.",
        "replies": [
         {
          "text": "Is it really a changeling?",
@@ -2595,7 +2769,7 @@
    "talk": [
     {
      "id": "start",
-     "say": "(A tired woman on the step of a hall, with a poker across her knees.)\n\nOh - you're not one of them. Good.",
+     "say": "(A tired woman on the step of her cottage, with a poker across her knees.)\n\nOh - you're not one of them. Good.",
      "replies": [
       {
        "text": "One of whom?",
@@ -2619,12 +2793,12 @@
     },
     {
      "id": "yes",
-     "say": "Would you? Just tonight. Just till they've gone. Wait with me behind the hall.",
+     "say": "Would you? Just tonight. Just till they've gone. Wait behind the house - they come up across the fields at the back, from the woods down the road.",
      "replies": [
       {
        "text": "I'll wait with you.",
        "accept": true,
-       "say": "Behind the hall. They come round the back, past the shack."
+       "say": "Behind the house. I'll be at the door with this."
       }
      ]
     }
@@ -2634,11 +2808,11 @@
      "type": "encounter",
      "zone": 200,
      "at": [
-      706,
-      168
+      586.45,
+      271.08
      ],
      "wake_m": 30,
-     "goal": "Stand with Mandra behind the hall",
+     "goal": "Wait behind Mandra's cottage for the youths",
      "text": "The last of them runs for the trees, shouting that Dallan will hear of this. Mandra sits down hard on the step.",
      "stages": [
       {
@@ -2646,8 +2820,8 @@
        "type": "defend",
        "name": "Keep Mandra safe",
        "center": [
-        706,
-        168
+        586.45,
+        271.08
        ],
        "radius": 30,
        "duration_s": 60,
@@ -2665,12 +2839,12 @@
         "count": 1,
         "from": [
          [
-          718,
-          174
+          598.45,
+          277.08
          ],
          [
-          696,
-          158
+          576.45,
+          261.08
          ]
         ],
         "mobs": [
@@ -2695,8 +2869,8 @@
        "type": "boss",
        "name": "Scab",
        "center": [
-        706,
-        168
+        586.45,
+        271.08
        ],
        "radius": 30,
        "time_s": 480,
@@ -2713,7 +2887,7 @@
       }
      ],
      "id": "s1",
-     "scene": "The last of them runs for the trees, shouting that Dallan will hear of this. Mandra sits down hard on the step with the poker across her knees, and she's shaking, and she's laughing."
+     "scene": "The last of them runs for the trees, shouting that Dallan will hear of this. Mandra comes round the side of the house with the poker still raised, and sits down hard on her step, and she's shaking, and she's laughing."
     },
     {
      "id": "s2",
@@ -2814,7 +2988,7 @@
    },
    "accept": "-",
    "chain": "The Red-Hand Silver",
-   "waiting": "Behind the hall. They come round the back."
+   "waiting": "Behind the house. They come across the fields at the back."
   },
   {
    "id": "mandras_boy",
@@ -2939,7 +3113,7 @@
         },
         {
          "text": "Stay inside. Find the man with the ring.",
-         "say": "Right. I'll leave a white pebble on her gatepost every night I'm safe. Tell her to look.",
+         "say": "Right. I'll leave a white pebble on her doorstep every night I'm safe. Tell her to look.",
          "next": "s5",
          "mark": "inside"
         }
@@ -2947,7 +3121,7 @@
       },
       {
        "id": "home",
-       "say": "Then you'll be gone, and I'll be home, and the youths will be at the back of the hall every night, and nobody will ever know who's paying them.",
+       "say": "Then you'll be gone, and I'll be home, and the youths will be at the back of the house every night, and nobody will ever know who's paying them.",
        "replies": [
         {
          "text": "What if they find out you're spying?",
@@ -2955,7 +3129,7 @@
         },
         {
          "text": "Stay inside. Find the man with the ring.",
-         "say": "Right. I'll leave a white pebble on her gatepost every night I'm safe. Tell her to look.",
+         "say": "Right. I'll leave a white pebble on her doorstep every night I'm safe. Tell her to look.",
          "next": "s5",
          "mark": "inside"
         },
@@ -3007,7 +3181,7 @@
      "talk": [
       {
        "id": "start",
-       "say": "(She has a white pebble in her hand.)\n\nThere was one on the gatepost this morning. What does it mean?",
+       "say": "(She has a white pebble in her hand.)\n\nThere was one on the doorstep this morning. What does it mean?",
        "replies": [
         {
          "text": "He's staying inside, to spy on them. A pebble means he's safe that night.",
@@ -3048,7 +3222,7 @@
     },
     "inside": {
      "text": "Take this. For watching over him.",
-     "recap": "Dallan told you the youths' lieutenant is paid in red-hand silver by a man who talks like the folk across the lake. You told him to stay inside and spy; he leaves a white pebble on his mother's gatepost every night he's safe.",
+     "recap": "Dallan told you the youths' lieutenant is paid in red-hand silver by a man who talks like the folk across the lake. You told him to stay inside and spy; he leaves a white pebble on his mother's doorstep every night he's safe.",
      "rewards": {
       "xp_pct": 80,
       "copper_per_level": 65,
@@ -3582,12 +3756,12 @@
     },
     {
      "id": "yes",
-     "say": "She's in town, by the stables, up to her elbows in woad. Tell her I said yes. She'll be unbearable.",
+     "say": "She's in her dye-yard by the grain store, on the east side of town, up to her elbows in woad. Tell her I said yes. She'll be unbearable.",
      "replies": [
       {
        "text": "I'll find Fainne.",
        "accept": true,
-       "say": "In town. Blue hands. You can't miss her."
+       "say": "By the grain store. Blue hands. You can't miss her."
       }
      ]
     }
@@ -3616,7 +3790,7 @@
         {
          "text": "Where do I find them?",
          "done": true,
-         "say": "Lucradans at their warren west of town. Spraggons at their den north-east. Go!"
+         "say": "Lucradans are all round town - the little annoying ones will do, there's a pack of them just below the spring-well and more in the fields south-west. Spraggons at their den north-east, up the hill. Go!"
         }
        ]
       }
@@ -3627,13 +3801,13 @@
      "type": "kill",
      "zone": 200,
      "at": [
-      488,
-      88
+      676,
+      84
      ],
      "radius": 25,
-     "goal": "Gather hair from wild lucradans at their warren west of town",
+     "goal": "Gather hair from lucradans round Mag Mell - the annoying little ones will do",
      "count": 2,
-     "target": "wild lucradan",
+     "target": "annoying lucradan,wild lucradan,feckless lucragan",
      "scene": "A fistful of moulted lucradan hair, red-gold and greasy. Fainne will want it all."
     },
     {
@@ -3645,10 +3819,10 @@
       100
      ],
      "radius": 25,
-     "goal": "Take a bone charm from a spraggonoll at the spraggons' den north-east of town",
+     "goal": "Take bone charms from the spraggons at their den north-east of town",
      "count": 2,
-     "target": "spraggonoll",
-     "scene": "The spraggonoll's charm: a knucklebone on a thong, scratched with something that might be a face."
+     "target": "spraggon,spraggonite,spraggonoll",
+     "scene": "A spraggon's charm: a knucklebone on a thong, scratched with something that might be a face."
     },
     {
      "id": "s4",
@@ -3674,15 +3848,15 @@
      "type": "kill",
      "zone": 200,
      "at": [
-      710.0,
-      134.0
+      707.0,
+      129.0
      ],
      "radius": 25,
      "goal": "Splash the reek in Cormac's furrows, and see who comes",
      "count": 1,
      "from": [
-      746.0,
-      144.0
+      743.0,
+      139.0
      ],
      "mob": {
       "template": 60159539,
@@ -3763,7 +3937,7 @@
     }
    },
    "accept": "-",
-   "waiting": "Fainne's in town. Blue hands.",
+   "waiting": "Fainne's by the grain store. Blue hands.",
    "requires": "balm_hunt"
   },
   {
@@ -3801,8 +3975,8 @@
      "type": "search",
      "zone": 200,
      "at": [
-      710.0,
-      117.0
+      669.5,
+      58.5
      ],
      "goal": "Look at the spring-well just north of Cormac's plot",
      "scene": "The water in the old well-head is low and muddy, the ground round it churned by a hundred small feet. The bucket-rope has been cut, and the well-cover pulled aside.\n\nIn the mud, a ditch-digger's spade with a little round scowling face carved on the handle: the curmudgeons' mark. Its blade is wet. Someone's been carting the water off by the keg.",
@@ -4025,8 +4199,8 @@
      "type": "reach",
      "zone": 200,
      "at": [
-      690.0,
-      123.0
+      658.0,
+      64.0
      ],
      "radius": 20,
      "goal": "Go to the spring-well",
@@ -4113,8 +4287,8 @@
      "type": "encounter",
      "zone": 200,
      "at": [
-      704,
-      110
+      672.0,
+      51.0
      ],
      "wake_m": 30,
      "goal": "Beat Grubb Bigfist at the spring-well",
@@ -4125,8 +4299,8 @@
        "type": "boss",
        "name": "Grubb Bigfist",
        "center": [
-        704,
-        110
+        672.0,
+        51.0
        ],
        "radius": 30,
        "time_s": 600,
@@ -4777,7 +4951,7 @@
       }
      ],
      "id": "s4",
-     "scene": "The drumming rolls out over the water. One by one the sprites stop and sit down in the shallows to listen.\n\nOut on the mere, a tall pale woman stands up out of the water."
+     "scene": "The drumming rolls out over the water. One by one the sprites stop, and sink back into the reeds to listen.\n\nOut on the mere, a tall pale woman stands up out of the water."
     },
     {
      "id": "s5",
@@ -5073,7 +5247,7 @@
      "talk": [
       {
        "id": "start",
-       "say": "(She takes the phial. Then she hears the rest, and sits down.)\n\nNever.",
+       "say": "(She takes the phial. Then she hears the rest, and goes very still.)\n\nNever.",
        "replies": [
         {
          "text": "Ailbhe can go in your place. And the dew comes to you.",
@@ -5172,15 +5346,16 @@
      "type": "search",
      "zone": 200,
      "at": [
-      725.0,
-      228.0
+      721.01,
+      207.86
      ],
      "goal": "Search the granary floor",
      "scene": "Under the last row of sacks, a hole - not dug from inside, but from below. The earth round it is wet clay, and it smells of the marsh.",
      "clue": {
       "name": "a hole under the sacks",
       "model": 3470
-     }
+     },
+     "radius": 4
     },
     {
      "id": "s2",
@@ -5190,7 +5365,7 @@
      "talk": [
       {
        "id": "start",
-       "say": "(Fainne, scrubbing blue off her arms in a bucket.)\n\nThe granary? I'm up half the night with my pots. I see things.",
+       "say": "(Fainne, scrubbing blue off her arms over her dye-vat.)\n\nThe granary? I'm up half the night with my pots. I see things.",
        "replies": [
         {
          "text": "Did you see anything by the granary at night?",
@@ -5941,7 +6116,7 @@
    "talk": [
     {
      "id": "start",
-     "say": "(An old man with a storyteller's staff and a storyteller's habit of waiting until you're listening.)\n\nSkeletons on the north road. The roadwardens have lost two good men.",
+     "say": "(An old man by the waystone fire on the ridge east of town, with a storyteller's staff and a storyteller's habit of waiting until you're listening.)\n\nSkeletons on the north road. The roadwardens have lost two good men.",
      "replies": [
       {
        "text": "Where are they coming from?",
@@ -6013,7 +6188,7 @@
      "id": "s3",
      "type": "talk",
      "npc": "oran",
-     "goal": "Bring the ring-print to Oran in Mag Mell",
+     "goal": "Bring the ring-print to Oran at the waystone fire",
      "talk": [
       {
        "id": "start",
@@ -6288,7 +6463,7 @@
    "talk": [
     {
      "id": "start",
-     "say": "(A woman with rope scars on both wrists, who doesn't sit with her back to the door.)\n\nYou're the one who found the letter? The fee at the outpost? Then hear me.",
+     "say": "(A woman with rope scars on both wrists, who keeps her back to the tower and her eyes on the road.)\n\nYou're the one who found the letter? The fee at the outpost? Then hear me.",
      "replies": [
       {
        "text": "I'm listening.",
@@ -7086,7 +7261,7 @@
     },
     {
      "id": "need",
-     "say": "Before I can move the guard off the walls, I need his orders. In his hand. A muster roll could be anyone's. A warlord's seal on a warlord's orders is a war.\n\nThe Dergan outpost on the east shore carries his orders to the bands. Their quartermaster keeps them.",
+     "say": "Before I can move the guard off the towers, I need his orders. In his hand. A muster roll could be anyone's. A warlord's seal on a warlord's orders is a war.\n\nThe Dergan outpost on the east shore carries his orders to the bands. Their quartermaster keeps them.",
      "replies": [
       {
        "text": "I'll take the orders.",
@@ -7275,7 +7450,7 @@
       },
       {
        "id": "ash",
-       "say": "A Dergan's word against nothing. I can't move the guard off the walls on that.\n\n...But I can put every bow I have on the shore on the night he names, and see if he's lying.\n\nChain him by the tower.",
+       "say": "A Dergan's word against nothing. I can't move the guard off the towers on that.\n\n...But I can put every bow I have on the shore on the night he names, and see if he's lying.\n\nChain him by the tower.",
        "replies": [
         {
          "text": "He'll keep.",
@@ -7559,6 +7734,778 @@
    "waiting": "Ask the roane on the rocks to carry you over.",
    "requires": "orders_from_the_outpost",
    "group": true
+  },
+  {
+   "id": "ld_cq_bugs",
+   "title": "The Bug Catcher's Studies",
+   "level": 6,
+   "giver": "ld_ignius",
+   "summary": "Ignius, a hedge-enchanter outside Tir na Nog, is building a glass to see through glamour. He needs eyes and a shell.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(A thin man at a stall of jars. He holds one up to the light, and the thing in it holds up its legs back at him.)\n\nYou've seen them, haven't you? Out there. Things that are there and then aren't.",
+     "replies": [
+      {
+       "text": "What sort of things?",
+       "go": "glamour"
+      },
+      {
+       "text": "Not today.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "glamour",
+     "say": "Glamour. The fae have it, the little folk borrow it, and the rest of us walk past it every day. A stone that's a spraggon. A hedge that's a door.\n\nI'm building a glass that sees through it. I need two things for it.",
+     "replies": [
+      {
+       "text": "What things?",
+       "go": "things"
+      }
+     ]
+    },
+    {
+     "id": "things",
+     "say": "The eyes of an eirebug - they see in the dark, and in the dim, and in the in-between. And the shell of a water beetle collector, the clear part over the back, for the lens.\n\nEirebugs in the long grass east along the road. The collectors on the lough shore south-east of Mag Mell, where the land runs down to the water.",
+     "replies": [
+      {
+       "text": "I'll get your eyes and your shell.",
+       "accept": true,
+       "say": "Eirebug in the long grass east along the road. A collector on the lough shore - go by day; the dead walk that shore at night. Mind the other beetles - they come when one calls."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "kill",
+     "zone": 200,
+     "at": [
+      452.0,
+      236.0
+     ],
+     "radius": 25,
+     "goal": "Kill an eirebug in the long grass east of Ignius's stall",
+     "count": 1,
+     "mob": {
+      "template": 60160382,
+      "name": "eirebug",
+      "level": 5,
+      "tier": "green"
+     },
+     "scene": "The eirebug's eyes are huge and many-faceted, and even dead they catch the light strangely, as if they're still looking.",
+     "ambush": true,
+     "give": {
+      "name": "a set of eirebug eyes"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "kill",
+     "zone": 200,
+     "at": [
+      760.0,
+      299.0
+     ],
+     "radius": 25,
+     "goal": "Take a water beetle collector's shell on the lough shore south-east of Mag Mell (by day)",
+     "count": 1,
+     "mob": {
+      "template": 60167800,
+      "name": "water beetle collector",
+      "level": 6,
+      "tier": "green"
+     },
+     "scene": "The collector's back-shell comes away whole: a clear dome like a fingernail of glass, with the lough showing through it upside down.",
+     "ambush": true,
+     "with": [
+      {
+       "template": 60167798,
+       "name": "water beetle",
+       "level": 5,
+       "tier": "green"
+      }
+     ],
+     "give": {
+      "name": "a collector's carapace"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "talk",
+     "npc": "ld_ignius",
+     "goal": "Bring the eyes and the shell to Ignius outside Tir na Nog",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He takes them with tweezers, and sets the shell over the eyes in a brass ring, and holds it up.)\n\n...Oh. Oh, there you are.",
+       "replies": [
+        {
+         "text": "What do you see?",
+         "go": "see"
+        }
+       ]
+      },
+      {
+       "id": "see",
+       "say": "(He sweeps it slowly along the hills to the east.)\n\nThe stones are stones. The hedges are hedges. And out north of Mag Mell, a spraggon with something on its hand burning like a coal. Fae work. On a SPRAGGON.\n\n(He lowers the glass.)\n\nHere - for the eyes. Come back when you've a day free. I may have a use for you.",
+       "replies": [
+        {
+         "text": "I'll come back.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ],
+     "ending": "default"
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "For the eyes. And the shell.",
+     "recap": "Ignius, a hedge-enchanter outside Tir na Nog, wanted to see through glamour. You brought him an eirebug's eyes and a water beetle collector's shell, and he made a glass of them. The first thing he saw through it was a spraggon wearing something that glowed.",
+     "rewards": {
+      "xp_pct": 65,
+      "copper_per_level": 55,
+      "marks": 6,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "Eirebug in the long grass east along the road. A collector on the lough shore.",
+   "chain": "Ignius's Glass"
+  },
+  {
+   "id": "ld_cq_spraggons",
+   "title": "Spackit and Spykit",
+   "level": 8,
+   "giver": "ld_ignius",
+   "summary": "Through his new glass, Ignius has seen two spraggons that keep growing. He wants to know why, and he wants whatever it is.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(He's looking through the bug-glass before you reach the stall.)\n\nTwo of them. Not one - two. Spraggons, the squat green kind, that should come up to your knee. One of them came up to a horse's.",
+     "replies": [
+      {
+       "text": "How?",
+       "go": "how"
+      }
+     ]
+    },
+    {
+     "id": "how",
+     "say": "Something they're wearing. Through the glass it glows - on the one, a ring; on the other, a band round the wrist. Fae work. You don't see glamour like that on a spraggon unless he stole it.\n\nThe farmers out on the Tir na Nog road call them Spykit and Spackit. They raid the outlying farms at night - my side of town, which is why I looked.",
+     "replies": [
+      {
+       "text": "Where are they?",
+       "go": "where"
+      },
+      {
+       "text": "What about the fat one at Mag Mell's well?",
+       "go": "grubb"
+      }
+     ]
+    },
+    {
+     "id": "grubb",
+     "say": "Grubb Bigfist? I looked. Through the glass and without it.\n\nHe's just fat.",
+     "replies": [
+      {
+       "text": "Where are the other two?",
+       "go": "where"
+      }
+     ]
+    },
+    {
+     "id": "where",
+     "say": "Spykit's out in the open fields north of Mag Mell, past the last of the farms. Spackit's further, up on the high ground north-east, past the spraggons' den.\n\nBring me what they're wearing. I'll pay you for your trouble, and you can keep whichever one I don't want.",
+     "replies": [
+      {
+       "text": "I'll bring them.",
+       "accept": true,
+       "say": "Spykit in the open fields north of Mag Mell, past the last of the farms. Spackit on the high ground north-east, past the den."
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "kill",
+     "zone": 200,
+     "at": [
+      640.0,
+      12.0
+     ],
+     "radius": 25,
+     "goal": "Find Spykit in the open fields north of Mag Mell, past the last of the farms",
+     "count": 1,
+     "mob": {
+      "template": 60166498,
+      "name": "Spykit",
+      "level": 8,
+      "tier": "yellow",
+      "size": 50
+     },
+     "scene": "Spykit goes down, and as he falls he shrinks - knee-high, then smaller, until he's just a spraggon with a ring on his thumb, a ring of black thorn-wood that's warm to the touch.",
+     "ambush": true,
+     "give": {
+      "name": "Spykit's ring"
+     }
+    },
+    {
+     "id": "s2",
+     "type": "kill",
+     "zone": 200,
+     "at": [
+      952.0,
+      31.0
+     ],
+     "radius": 25,
+     "goal": "Find Spackit, on the high ground north-east of Mag Mell",
+     "count": 1,
+     "mob": {
+      "template": 60166414,
+      "name": "Spackit",
+      "level": 9,
+      "tier": "yellow",
+      "size": 58
+     },
+     "scene": "Spackit grows as he fights you - you can see it happen, his shoulders swelling like bread rising - and when he falls he shrinks back down to a spraggon with a band of thorn-wood round one wrist.",
+     "ambush": true,
+     "give": {
+      "name": "Spackit's bracer"
+     }
+    },
+    {
+     "id": "s3",
+     "type": "choice",
+     "npc": "ld_ignius",
+     "goal": "Bring the ring and the bracer to Ignius",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(He looks at them through the glass, and then without it, and then through it again.)\n\nBlackthorn. They're blackthorn work - the faerie fort south of Mag Mell. Spykit and Spackit stole them out of a faerie mound, the little thieves.\n\nGive them here.",
+       "replies": [
+        {
+         "text": "What will you do with them?",
+         "go": "do"
+        },
+        {
+         "text": "Here.",
+         "say": "(He slides the ring on at once, and flexes his fingers, and laughs. He tosses the bracer back to you.)\n\nKeep that one. I only need the one.",
+         "ending": "sold"
+        }
+       ]
+      },
+      {
+       "id": "do",
+       "say": "Wear one. Study the other. Find out how a thing gets bigger by wearing a ring - and sell it, obviously. I have rent.\n\n(He holds out his hand.)",
+       "replies": [
+        {
+         "text": "(Give him the ring. Keep the bracer.)",
+         "say": "(He slides the ring on at once, and flexes his fingers, and laughs.)",
+         "ending": "sold"
+        },
+        {
+         "text": "They're stolen. They should go back to the thorns.",
+         "go": "back"
+        }
+       ]
+      },
+      {
+       "id": "back",
+       "say": "BACK? To the faeries? Who'll do what with them - nothing? Sit on them in a hole?\n\n(He glares at you.)\n\nI had a buyer in Tir na Nog. Wise-Woman Brid in Mag Mell takes things back to the thorns, if you're that sort. Don't expect me to pay you for it.",
+       "replies": [
+        {
+         "text": "Then I'll take them to Brid.",
+         "say": "Fine. FINE. Go.",
+         "next": "s4"
+        },
+        {
+         "text": "(Give him the ring. Keep the bracer.)",
+         "say": "(He slides the ring on at once, and flexes his fingers, and laughs.)",
+         "ending": "sold"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "type": "talk",
+     "npc": "brid",
+     "goal": "Take the ring and the bracer to Wise-Woman Brid in Mag Mell",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(She looks at what's in your hand, and doesn't touch it.)\n\nBlackthorn. Where did you get those?",
+       "replies": [
+        {
+         "text": "Off two spraggons who'd grown too big. They stole them from the fort.",
+         "go": "fort"
+        }
+       ]
+      },
+      {
+       "id": "fort",
+       "say": "And you brought them to me, and not to the man with the jars.\n\n(She wraps them in a dock leaf without touching them.)\n\nI'll take them to the thorns at dusk. The blackthorn folk will be glad, and when they're glad they're easier neighbours, and Mag Mell needs easy neighbours. Here - it isn't much.\n\nThey'll come and look at you, some night, to see who handled their work. Don't be afraid of it.",
+       "replies": [
+        {
+         "text": "It's enough.",
+         "done": true,
+         "say": null
+        }
+       ],
+       "says": [
+        {
+         "if": "changeling:both",
+         "say": "And you brought them to me, and not to the man with the jars.\n\n(She wraps them in a dock leaf without touching them.)\n\nSiofra's people. She'll know who sent them home - that's a debt in your favour, with them, and they remember debts. Here - it isn't much."
+        },
+        {
+         "if": "changeling:swapped",
+         "say": "And you brought them to me, and not to the man with the jars.\n\n(She wraps them in a dock leaf without touching them.)\n\nThey've little reason to love Mag Mell this winter. This will help. Here - it isn't much.\n\nThey'll come and look at you, some night. Don't be afraid of it."
+        }
+       ]
+      }
+     ],
+     "ending": "returned"
+    }
+   ],
+   "endings": {
+    "sold": {
+     "text": "For your trouble. And keep the bracer - I only need the one.",
+     "recap": "Two spraggons, Spykit and Spackit, had stolen blackthorn charms from the faerie fort and grown with them. You gave the ring to Ignius and kept the bracer. He wears the ring, and he's bigger every week.",
+     "rewards": {
+      "xp_pct": 75,
+      "copper_per_level": 62,
+      "marks": 8,
+      "items": [
+       "cq_hib_spackit_s_bracer"
+      ],
+      "choice": []
+     },
+     "tragic": false
+    },
+    "returned": {
+     "text": "It isn't much.",
+     "recap": "Two spraggons, Spykit and Spackit, had stolen blackthorn charms from the faerie fort and grown with them. You took the charms off them and gave them to Wise-Woman Brid to take back to the thorns. Ignius hasn't forgiven you.",
+     "rewards": {
+      "xp_pct": 75,
+      "copper_per_level": 40,
+      "marks": 8,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "Spykit in the open fields north of Mag Mell, past the last of the farms. Spackit on the high ground north-east, past the den.",
+   "requires": "ld_cq_bugs"
+  },
+  {
+   "id": "word_eithne",
+   "title": "Word for Eithne",
+   "level": 7,
+   "giver": "crier",
+   "summary": "Ruarc the Crier says Eithne, out on the west lane, says her baby isn't her baby.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(He rings the bell once, for you.)\n\nA young mother out west of town, Eithne, in the house with the porch on the lane. She's had no sleep in three weeks, and she says her baby isn't her baby. Folk cross the road rather than pass her door. Somebody with a strong arm and a kind word might do better.",
+     "replies": [
+      {
+       "text": "I'll go.",
+       "accept": true,
+       "say": "West along the lane. The house with the porch. Be gentle."
+      },
+      {
+       "text": "Any other news?",
+       "go": "@more"
+      },
+      {
+       "text": "Not today.",
+       "leave": true
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "eithne",
+     "goal": "Find Eithne at her house on the west lane",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(A young mother on her porch, holding a bundle that won't stop crying. She looks at you like a woman who's been laughed at all week.)\n\nWhat do you want?",
+       "replies": [
+        {
+         "text": "Ruarc the Crier sent me.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "(Whatever they need, it starts now.)",
+     "recap": "Eithne, out on the west lane, says her baby isn't her baby.",
+     "rewards": {
+      "xp_pct": 10,
+      "copper_per_level": 5,
+      "marks": 1,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "West along the lane. The house with the porch. Be gentle.",
+   "unless": "changeling,changeling/*"
+  },
+  {
+   "id": "word_mandra",
+   "title": "Word for Mandra",
+   "level": 4,
+   "giver": "crier",
+   "summary": "Ruarc the Crier says Mandra, in the last cottage on the south-west road, is being troubled by the villainous youths.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(He rings the bell.)\n\nMandra, in the last cottage on the south-west road, where it runs into the woods. Her boy's gone off with the villainous youths, and now there are lads coming round her house at night. The watch won't go out that far.",
+     "replies": [
+      {
+       "text": "I'll go.",
+       "accept": true,
+       "say": "South-west road, the last cottage before the woods."
+      },
+      {
+       "text": "Any other news?",
+       "go": "@more"
+      },
+      {
+       "text": "Not today.",
+       "leave": true
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "mandra",
+     "goal": "Find Mandra at her cottage on the south-west road",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(A tired woman on her step, with a poker across her knees. She grips it when she sees you, then lets go.)\n\nOh. Ruarc sent you, did he.",
+       "replies": [
+        {
+         "text": "Ruarc the Crier sent me.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "(Whatever they need, it starts now.)",
+     "recap": "Mandra, in the last cottage on the south-west road, is being troubled by the villainous youths.",
+     "rewards": {
+      "xp_pct": 10,
+      "copper_per_level": 5,
+      "marks": 1,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "South-west road, the last cottage before the woods.",
+   "unless": "youth_gone_wrong,youth_gone_wrong/*"
+  },
+  {
+   "id": "word_nessa",
+   "title": "Word for Nessa",
+   "level": 3,
+   "giver": "crier",
+   "summary": "Ruarc the Crier says Bonesetter Nessa, at her hut south-east of town, needs someone to fetch for her.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(He rings the bell.)\n\nNessa the bonesetter wants legs. Her hut's south-east of town, out on the path towards the lough. Farmer Cormac's boy's been bitten by something nasty, and she's no time to fetch what she needs.",
+     "replies": [
+      {
+       "text": "I'll go.",
+       "accept": true,
+       "say": "South-east of town, towards the water. Look for the bench outside a hut."
+      },
+      {
+       "text": "Any other news?",
+       "go": "@more"
+      },
+      {
+       "text": "Not today.",
+       "leave": true
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "nessa",
+     "goal": "Find Bonesetter Nessa at her hut towards the lough",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(A bonesetter on a bench outside her hut, with a boy's bad leg across her knees.)\n\nRuarc sent you? Good. You'll do.",
+       "replies": [
+        {
+         "text": "Ruarc the Crier sent me.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "(Whatever they need, it starts now.)",
+     "recap": "Bonesetter Nessa, at her hut south-east of town, needs someone to fetch for her.",
+     "rewards": {
+      "xp_pct": 10,
+      "copper_per_level": 5,
+      "marks": 1,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "South-east of town, towards the water. Look for the bench outside a hut.",
+   "unless": "balm_hunt,balm_hunt/*"
+  },
+  {
+   "id": "word_oran",
+   "title": "Word for Oran",
+   "level": 10,
+   "giver": "crier",
+   "summary": "Ruarc the Crier says Seanchai Oran, at the waystone fire on the ridge east of town, knows something about the bones on the north road.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(He rings the bell, slower.)\n\nThe roadwardens have lost two men on the north road. Bones walking, they say. Old Oran the storyteller sits by the waystone fire on the ridge east of town. If anyone knows what's woken, he does.",
+     "replies": [
+      {
+       "text": "I'll go.",
+       "accept": true,
+       "say": "East of town, up on the ridge. Look for the smoke by the waystone."
+      },
+      {
+       "text": "Any other news?",
+       "go": "@more"
+      },
+      {
+       "text": "Not today.",
+       "leave": true
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "oran",
+     "goal": "Find Seanchai Oran at the waystone fire on the ridge east of town",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(An old man by the fire, who looks up as if he's been expecting you for an hour.)\n\nRuarc's bell. I heard it from here.",
+       "replies": [
+        {
+         "text": "Ruarc the Crier sent me.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "(Whatever they need, it starts now.)",
+     "recap": "Seanchai Oran, at the waystone fire on the ridge east of town, knows something about the bones on the north road.",
+     "rewards": {
+      "xp_pct": 10,
+      "copper_per_level": 5,
+      "marks": 1,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "East of town, up on the ridge. Look for the smoke by the waystone.",
+   "unless": "bones_on_the_road,bones_on_the_road/*"
+  },
+  {
+   "id": "word_ignius",
+   "title": "Word for Ignius",
+   "level": 6,
+   "giver": "crier",
+   "summary": "Ruarc the Crier says Ignius, who keeps a stall of jars outside Tir na Nog's east gate, wants odd bits of beetles and bugs.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(He rings the bell, and grins.)\n\nA strange one, this. A man called Ignius keeps a stall of jars outside the east gate of Tir na Nog, far to the west, along the road past the fields. Beetles and bugs and the like. He'll pay for odd bits of them. Takes all sorts.",
+     "replies": [
+      {
+       "text": "I'll go.",
+       "accept": true,
+       "say": "West, all the way to the east gate of Tir na Nog. His stall's outside it."
+      },
+      {
+       "text": "Any other news?",
+       "go": "@more"
+      },
+      {
+       "text": "Not today.",
+       "leave": true
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "ld_ignius",
+     "goal": "Find Ignius at his stall outside Tir na Nog's east gate",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(A thin man at a stall of jars, holding one up to the light.)\n\nThe crier? Ruarc sends me all the curious ones. Good.",
+       "replies": [
+        {
+         "text": "Ruarc the Crier sent me.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "(Whatever they need, it starts now.)",
+     "recap": "Ignius, who keeps a stall of jars outside Tir na Nog's east gate, wants odd bits of beetles and bugs.",
+     "rewards": {
+      "xp_pct": 10,
+      "copper_per_level": 5,
+      "marks": 1,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "West, all the way to the east gate of Tir na Nog. His stall's outside it.",
+   "unless": "ld_cq_bugs,ld_cq_bugs/*"
+  },
+  {
+   "id": "word_fergal",
+   "title": "Word for Fergal",
+   "level": 14,
+   "giver": "crier",
+   "summary": "Ruarc the Crier says Fergal the Fisher, at his hut north of Tir na mBeo, has lost his wife.",
+   "talk": [
+    {
+     "id": "start",
+     "say": "(He rings the bell, and doesn't shout this one.)\n\nFergal the Fisher's wife has gone. Four nights. He lives far south, on the high ground north of Tir na mBeo, looking out on the lough. He's asking everyone who passes. Somebody should go and listen to him.",
+     "replies": [
+      {
+       "text": "I'll go.",
+       "accept": true,
+       "say": "Far south, towards Tir na mBeo. His hut looks out on the lough."
+      },
+      {
+       "text": "Any other news?",
+       "go": "@more"
+      },
+      {
+       "text": "Not today.",
+       "leave": true
+      }
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "type": "talk",
+     "npc": "fergal",
+     "goal": "Find Fergal the Fisher at his hut above the lough, north of Tir na mBeo",
+     "talk": [
+      {
+       "id": "start",
+       "say": "(A fisherman at his door with a net in his hands that's already mended.)\n\nRuarc sent you? Then you've heard.",
+       "replies": [
+        {
+         "text": "Ruarc the Crier sent me.",
+         "done": true,
+         "say": null
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "endings": {
+    "default": {
+     "text": "(Whatever they need, it starts now.)",
+     "recap": "Fergal the Fisher, at his hut north of Tir na mBeo, has lost his wife.",
+     "rewards": {
+      "xp_pct": 10,
+      "copper_per_level": 5,
+      "marks": 1,
+      "items": [],
+      "choice": []
+     },
+     "tragic": false
+    }
+   },
+   "accept": "-",
+   "waiting": "Far south, towards Tir na mBeo. His hut looks out on the lough.",
+   "unless": "roane,roane/*"
   }
  ]
 }

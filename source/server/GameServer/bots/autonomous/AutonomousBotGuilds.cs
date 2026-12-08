@@ -47,7 +47,8 @@ namespace DOL.GS
         /// <summary>The cloak or shield texture a bot shows: its shown guild's emblem, otherwise the item's own.</summary>
         public static int Texture(GameLiving living, DbInventoryItem item)
         {
-            int own = item.Emblem != 0 ? item.Emblem : item.Color;
+            int shown = CharacterStyle.ShownEmblem(item);    // (a look's emblem - a unique cloak's - or the item's own)
+            int own = shown != 0 ? shown : item.Color;
             if (living is not GameBot bot || !CarriesEmblem(item)) return own;
             int emblem = ShownGuild(bot)?.Emblem ?? 0;
             return emblem != 0 ? emblem : own;
