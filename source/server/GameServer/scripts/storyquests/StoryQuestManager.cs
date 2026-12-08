@@ -355,6 +355,9 @@ namespace DOL.GS.StoryQuests
                     {
                         string ended = s.Choosing;
                         s.Complete(ended, pick);
+                        // (owner's list 2026-12-08: "Completed quest staying on the compass and keeping it's number" - a
+                        // story ended by picking its reward kept its pin: only the plain ending cleared it)
+                        ClearMarker(p);
                         CompanionSays(p, s.Def.Endings.TryGetValue(ended, out EndingDef ed) ? ed.Companion : null);
                     }
                     else
@@ -921,6 +924,16 @@ namespace DOL.GS.StoryQuests
                 return;
             _pinsSent[p] = line;
             NewClient.Send(p, PinsPrefix + line);
+        }
+
+        /// <summary>A story given up (the journal's Abandon, /quest abandon): its pin leaves the map and compass, and the
+        /// people and doors it touched show as they now are.</summary>
+        public static void GaveUp(GamePlayer p)
+        {
+            if (p?.Client == null)
+                return;
+            ClearMarker(p);
+            RefreshIndicators(p);
         }
 
         static void ClearMarker(GamePlayer p)

@@ -18,7 +18,7 @@ namespace DOL.GS;
 /// radial options"). /order &lt;what&gt;; the controller's order wheel (hold d-pad up) sends the same.
 ///   formation column | line | spread | normal - where each bot walks behind you (BotBrain.FollowFormation asks Slot);
 ///   wait - they stay where they stand until you order follow (they still fight what comes);
-///   follow - back at your side, the formation as it was;
+///   follow - back at your side in the usual loose follow, whatever formation was ordered before (owner 2026-12-08);
 ///   rest - they sit where they are until they're recovered, then follow;
 ///   camp - one of them builds a campfire of your level's kit, the rest sit around it and talk now and then; they stay
 ///          until you walk off (CampLeash) or order follow;
@@ -83,9 +83,9 @@ public static class PlayerPartyOrders
                     Holds.TryRemove(b, out _);
                 return f switch
                 {
-                    Formation.Column => "Your group falls in behind you in single file.",
-                    Formation.Line => "Your group walks abreast of you in a line.",
-                    Formation.Spread => "Your group spreads out around you.",
+                    Formation.Column => "Your group falls in behind you, in files of four.",
+                    Formation.Line => "Your group walks abreast of you, in ranks of four.",
+                    Formation.Spread => "Your group spreads out behind you.",
                     _ => "Your group keeps its usual places.",
                 };
             }
@@ -102,6 +102,9 @@ public static class PlayerPartyOrders
                 Say(bots, "Waiting here.", "We'll hold.", "Right here, then.");
                 return "Your group waits where it stands. Order follow to bring them along.";
             case "follow":
+                // (owner 2026-12-08: "When you issue this command, they go into a standard follow pattern (rather than
+                // the line or column)")
+                Formations[player] = Formation.Normal;
                 foreach (GameBot b in bots)
                 {
                     StandUp(b);
@@ -294,19 +297,43 @@ public static class PlayerPartyOrders
         int i = Math.Max(0, line.IndexOf(bot));
         double heading = leader.Heading * Math.PI * 2 / 4096.0;
         Vector2 fwd = new((float)-Math.Sin(heading), (float)Math.Cos(heading));
-        Vector2 side = new(fwd.Y, -fwd.X);
-        Vector2 p = f switch
-        {
-            Formation.Column => -fwd * (110 + 95 * i),
-            Formation.Line => side * (95 * ((i / 2) + 1) * (i % 2 == 0 ? 1 : -1)) - fwd * 30,
-            _ => Rotate(fwd, Math.PI * 2 * i / Math.Max(1, line.Count)) * 330,
-        };
+        Vector2 left = new(fwd.Y, -fwd.X);                   // (heading turns clockwise: this is the leader's left hand)
+        (double back, double toLeft) = Place(f, i);
+        Vector2 p = -fwd * (float)back + left * (float)toLeft;
         at = new Vector3(leader.X + p.X, leader.Y + p.Y, leader.Z);
         return true;
     }
 
-    private static Vector2 Rotate(Vector2 v, double a) =>
-        new((float)(v.X * Math.Cos(a) - v.Y * Math.Sin(a)), (float)(v.X * Math.Sin(a) + v.Y * Math.Cos(a)));
+    public const int FileDepth = 4;                         // the leader and three behind (or beside) before a second
+    public const double RankGap = 110, FileGap = 100;
+
+    /// <summary>Where the i-th bot following you stands (0: the group's second member): how far behind you and how far to
+    /// your left. Owner 2026-12-08: column - "only go 4 back before starting a second row, which would make the 5th member
+    /// end up at the player's left, and group members 6, 7, and 8 would be behind them"; line - "the 2nd member would be
+    /// at your left, and then the 5th member would be behind you, with 6, 7, and 8 to their left"; spread - "behind the
+    /// player in a non-organized pattern, rather than circling around the player".</summary>
+    public static (double Back, double Left) Place(Formation f, int i)
+    {
+        int k = i + 1;                                       // (you are place 0)
+        switch (f)
+        {
+            case Formation.Column:
+                return (RankGap * (k % FileDepth), FileGap * (k / FileDepth));
+            case Formation.Line:
+                return (RankGap * (k / FileDepth), FileGap * (k % FileDepth));
+            default:
+            {
+                // scattered in the arc behind you: a fixed, uneven place for each (the golden ratio keeps any two apart)
+                double a = Frac(0.31 + i * 0.6180339887) * 2.0 - 1.0;   // -1..1 across the arc
+                double d = Frac(0.57 + i * 0.3819660113);
+                double angle = a * 65.0 * Math.PI / 180.0;              // up to 65 degrees off straight behind
+                double dist = 170.0 + d * 260.0 + 40.0 * Math.Sin(i * 2.3);
+                return (Math.Cos(angle) * dist, Math.Sin(angle) * dist);
+            }
+        }
+    }
+
+    private static double Frac(double v) => v - Math.Floor(v);
 
     // ---------------------------------------------------------------- camp
 

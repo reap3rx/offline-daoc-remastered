@@ -1724,6 +1724,10 @@ namespace DOL.GS.ServerRules
                     GamePlayer taker = killer as GamePlayer;
                     foreach (ItemOwnerTotalDamagePair o in itemOwners)
                         if (o.Owner is GamePlayer p) { taker = p; break; }
+                    // a group's drop made for one of its world bots goes to that bot (GroupLoot): not fitted to the player
+                    GameBot forBot = GroupLoot.IntendedBot(drop, killedNpc);
+                    if (forBot != null)
+                        taker = null;
                     // a random drop's quality tier, its word, a proc and its glow, its look (LootOverhaul.cs)
                     LootOverhaul.Tier tier = LootOverhaul.Tier.Plain;
                     bool rog = drop is GeneratedUniqueItem;
@@ -1740,7 +1744,7 @@ namespace DOL.GS.ServerRules
                         if (!rog)
                             LootOverhaul.MarkQuality(drop);
                     }
-                    WorldInventoryItem onGround = CreateItem(killedNpc, drop, itemOwners, playersInRadius);
+                    WorldInventoryItem onGround = CreateItem(killedNpc, drop, itemOwners, playersInRadius, forBot);
                     if (onGround != null)
                         LootOverhaul.Beam(onGround, tier, playersInRadius);
                     if (tier == LootOverhaul.Tier.Legendary)
@@ -1786,7 +1790,8 @@ namespace DOL.GS.ServerRules
                 money.AddToWorld();
             }
 
-            static WorldInventoryItem CreateItem(GameNPC killedNpc, DbItemTemplate itemTemplate, SortedSet<ItemOwnerTotalDamagePair> itemOwners, List<GamePlayer> nearbyPlayers)
+            static WorldInventoryItem CreateItem(GameNPC killedNpc, DbItemTemplate itemTemplate, SortedSet<ItemOwnerTotalDamagePair> itemOwners, List<GamePlayer> nearbyPlayers,
+                GameBot forBot = null)
             {
                 GameInventoryItem inventoryItem;
 
@@ -1820,6 +1825,15 @@ namespace DOL.GS.ServerRules
                 };
 
                 NotifyNearbyPlayers(killedNpc, item, nearbyPlayers);
+
+                // made for a world bot in the group: it takes it (wears it if it's better)
+                if (forBot != null && item.TryAutoPickUp(forBot) is TryPickUpResult.Success)
+                {
+                    foreach (GamePlayer player in nearbyPlayers)
+                        if (player.Group != null && player.Group == forBot.Group)
+                            player.Out.SendMessage($"{forBot.Name} takes {item.GetName(1, false)}.", eChatType.CT_Loot, eChatLoc.CL_SystemWindow);
+                    return null;
+                }
 
                 // Attempt auto pick up.
                 foreach (ItemOwnerTotalDamagePair itemOwner in itemOwners)

@@ -244,6 +244,53 @@ namespace DOL.UnitTests
         }
 
         [Test]
+        public void AGroupDropIsMadeForWhoeverRolledIt_ABotsGoesToTheBot()
+        {
+            // (owner 2026-12-08: "I don't want the players to have to manage all of their group gear themselves")
+            LootPlayer player = Inert<LootPlayer>();
+            player.Level = 10;
+            player.Realm = eRealm.Hibernia;
+            player.TestClass = new ClassFighter();
+            Group group = new(player);
+            var members = (List<GameLiving>)typeof(Group).GetField("_groupMembers", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(group);
+            members.Add(player);
+            player.Group = group;
+            var bots = new List<LootBot>();
+            for (int i = 0; i < 4; i++)
+            {
+                LootBot b = Bot();
+                b.Group = group;
+                members.Add(b);
+                bots.Add(b);
+            }
+            FixedDropGenerator generator = new();
+            DbItemTemplate[] loot = generator.GenerateLoot(Mob(), player).GetLoot();
+            Assert.That(loot, Has.Length.EqualTo(2), "five members: two drops at most");
+            Assert.That(generator.Classes, Is.EqualTo(new[] { eCharacterClass.Fighter, eCharacterClass.Enchanter }), "each made for the one who rolled it");
+            Assert.That(GroupLoot.IntendedFor(loot[0]), Is.Null, "the player's own drop goes the usual way");
+            Assert.That(GroupLoot.IntendedFor(loot[1]), Is.SameAs(bots[0]), "the bot's drop is the bot's");
+        }
+
+        [Test]
+        public void TheCompanionFindsWeaponsCloaksAndJewellery_NotJustArmour()
+        {
+            // (owner 2026-12-08: "for their companion ... they find weapons gear, and the jewelry/cloaks as well")
+            LootBot companion = Bot(true);
+            DbItemTemplate sword = Pants();
+            sword.Item_Type = (int) eInventorySlot.RightHandWeapon;
+            sword.Object_Type = (int) eObjectType.Blades;
+            Assert.That(companion.Inventory.AddItem(eInventorySlot.RightHandWeapon, GameInventoryItem.Create(sword)), Is.True);
+            var slots = PersonalCompanions.FindSlots(companion);
+            Assert.That(slots, Does.Contain(eInventorySlot.TorsoArmor), "armour as before");
+            Assert.That(slots, Does.Contain(eInventorySlot.RightHandWeapon), "the weapon it carries");
+            Assert.That(slots, Does.Not.Contain(eInventorySlot.TwoHandWeapon).And.Not.Contain(eInventorySlot.DistanceWeapon),
+                "never a kind of weapon it doesn't carry");
+            foreach (eInventorySlot s in new[] { eInventorySlot.Cloak, eInventorySlot.Neck, eInventorySlot.Jewelry, eInventorySlot.Waist,
+                         eInventorySlot.LeftBracer, eInventorySlot.RightBracer, eInventorySlot.LeftRing, eInventorySlot.RightRing })
+                Assert.That(slots, Does.Contain(s), "its cloak and jewellery, an empty slot too");
+        }
+
+        [Test]
         public void HumanAndHelperPetRetainHumanLootOwner()
         {
             LootPlayer player = Inert<LootPlayer>();

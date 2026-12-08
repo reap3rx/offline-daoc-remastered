@@ -329,35 +329,66 @@ namespace DOL.GS
             return null;
         }
 
-        /// <summary>Now and then, after a fight, it finds something better for itself and puts it on.</summary>
+        static readonly eInventorySlot[] FindArmor = { eInventorySlot.HeadArmor, eInventorySlot.TorsoArmor, eInventorySlot.ArmsArmor,
+            eInventorySlot.HandsArmor, eInventorySlot.LegsArmor, eInventorySlot.FeetArmor };
+        static readonly eInventorySlot[] FindWeapons = { eInventorySlot.RightHandWeapon, eInventorySlot.LeftHandWeapon,
+            eInventorySlot.TwoHandWeapon, eInventorySlot.DistanceWeapon };
+        // (owner 2026-12-08: "they find weapons gear, and the jewelry/cloaks as well")
+        static readonly eInventorySlot[] FindTrinkets = { eInventorySlot.Cloak, eInventorySlot.Neck, eInventorySlot.Jewelry,
+            eInventorySlot.Waist, eInventorySlot.LeftBracer, eInventorySlot.RightBracer, eInventorySlot.LeftRing, eInventorySlot.RightRing };
+
+        /// <summary>The slots it can find something for: its armour, the weapons (and shield) it carries, and its cloak and
+        /// jewellery (an empty one too).</summary>
+        public static List<eInventorySlot> FindSlots(GameBot bot)
+        {
+            var slots = new List<eInventorySlot>(FindArmor);
+            foreach (eInventorySlot w in FindWeapons)
+                if (bot.Inventory?.GetItem(w) is DbInventoryItem held &&
+                    (GlobalConstants.IsWeapon(held.Object_Type) || held.Object_Type == (int) eObjectType.Shield))
+                    slots.Add(w);
+            slots.AddRange(FindTrinkets);
+            return slots;
+        }
+
+        /// <summary>Now and then, after a fight, it finds something better for itself and puts it on: armour, a weapon or
+        /// shield of the kind it carries, a cloak or a piece of jewellery.</summary>
         static void MaybeFind(GamePlayer p, GameBot bot)
         {
             long now = GameLoop.GameLoopTime;
+            var slots = bot.Inventory == null ? new List<eInventorySlot>() : FindSlots(bot);
             lock (_lastFind)
             {
                 if (_lastFind.TryGetValue(p, out long last) && now - last < 600_000)
                     return;
-                // (its kit no longer changes with its level: a find is likelier once its armour is 5+ levels behind)
-                int behind = bot.Inventory == null ? 0 : bot.Level - new[] { eInventorySlot.HeadArmor, eInventorySlot.TorsoArmor,
-                    eInventorySlot.ArmsArmor, eInventorySlot.HandsArmor, eInventorySlot.LegsArmor, eInventorySlot.FeetArmor }
-                    .Select(a => bot.Inventory.GetItem(a)?.Level ?? bot.Level).DefaultIfEmpty(bot.Level).Min();
+                // (its kit no longer changes with its level: a find is likelier once something it wears is 5+ levels
+                // behind, or a cloak / jewellery slot is empty)
+                int behind = bot.Inventory == null ? 0 : bot.Level - slots
+                    .Select(a => bot.Inventory.GetItem(a)?.Level ?? 0).DefaultIfEmpty(bot.Level).Min();
                 if (Random.Shared.NextDouble() > (behind >= 5 ? 0.12 : 0.03))
                     return;
                 _lastFind[p] = now;
             }
-            var armor = new[] { eInventorySlot.HeadArmor, eInventorySlot.TorsoArmor, eInventorySlot.ArmsArmor,
-                eInventorySlot.HandsArmor, eInventorySlot.LegsArmor, eInventorySlot.FeetArmor };
-            // the piece furthest behind (any of them while all are level)
-            eInventorySlot slot = armor.OrderBy(a => (bot.Inventory?.GetItem(a)?.Level ?? 0) + Random.Shared.NextDouble()).First();
             var kept = Kept(p);
-            if (kept.Any(x => x.SlotPosition == (int) slot && Given(x)))
-                return;                                            // what you gave it stays on
+            // the piece furthest behind (an empty cloak or jewellery slot first; any while all are level) - never one
+            // you gave it
+            eInventorySlot slot = slots.Where(s => !kept.Any(x => x.SlotPosition == (int) s && Given(x)))
+                .OrderBy(a => (bot.Inventory?.GetItem(a)?.Level ?? 0) + Random.Shared.NextDouble()).FirstOrDefault();
+            if (slot == default)
+                return;
             DbInventoryItem current = bot.Inventory?.GetItem(slot);
-            if (current == null || !GlobalConstants.IsArmor(current.Object_Type))
+            eObjectType type;
+            if (Array.IndexOf(FindTrinkets, slot) >= 0)
+                type = eObjectType.Magical;                        // (a cloak, a necklace, a ring ...)
+            else if (current != null && (GlobalConstants.IsArmor(current.Object_Type) || GlobalConstants.IsWeapon(current.Object_Type) ||
+                     current.Object_Type == (int) eObjectType.Shield))
+                type = (eObjectType) current.Object_Type;          // (the kind it already wears or carries)
+            else
                 return;
             var found = new GeneratedUniqueItem(false, bot.Realm, (eCharacterClass) bot.CharacterClass.ID,
-                (byte) Math.Clamp((int) bot.Level, 1, 50), (eObjectType) current.Object_Type, slot);
-            if (Score(found) <= Score(current) + 2)
+                (byte) Math.Clamp((int) bot.Level, 1, 50), type, slot);
+            if (current != null && Score(found) <= Score(current) + 2)
+                return;
+            if (CantUse(bot, GameInventoryItem.Create(found)) != null)
                 return;
             found.AllowAdd = true;
             GameServer.Database.AddObject(found);

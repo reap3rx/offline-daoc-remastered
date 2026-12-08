@@ -100,7 +100,8 @@ namespace DOL.GS {
                         chance -= 3;
 
                     int numDrops = 0;
-                    //roll for an item for each player in the group
+                    //roll for an item for each player in the group - made for the one who rolled it, and theirs
+                    //(owner 2026-12-08: a world bot's drop goes to that bot - GroupLoot)
                     foreach (GameLiving groupPlayer in GetLootParticipants(owner.Group))
                     {
                         if(groupPlayer.GetDistance(owner) > WorldMgr.VISIBILITY_DISTANCE)
@@ -108,8 +109,9 @@ namespace DOL.GS {
                         
                         if (RollDropChance(chance) && numDrops < MaxDropCap)
                         {
-                            classForLoot = GetRandomClassFromGroup(owner.Group);
+                            classForLoot = GetLootClass(groupPlayer);
                             var item = GenerateItemTemplate(owner, classForLoot, (byte)(mob.Level + 1), killedcon);
+                            GroupLoot.Intend(item, groupPlayer);
                             loot.AddFixed(item, 1);
                             numDrops++;
                         }
@@ -118,8 +120,11 @@ namespace DOL.GS {
                     //if we're under the cap, add in the guaranteed drop
                     if (numDrops < MaxDropCap && guaranteedDrop > 0)
                     {
-                        classForLoot = GetRandomClassFromGroup(owner.Group);
+                        List<GameLiving> near = GetLootParticipants(owner.Group).Where(m => m.GetDistance(owner) <= WorldMgr.VISIBILITY_DISTANCE).ToList();
+                        GameLiving whose = near.Count > 0 ? near[Util.Random(near.Count - 1)] : null;
+                        classForLoot = whose != null ? GetLootClass(whose) : GetRandomClassFromGroup(owner.Group);
                         var item = GenerateItemTemplate(owner, classForLoot, (byte)(mob.Level + 1), killedcon);
+                        GroupLoot.Intend(item, whose);
                         loot.AddFixed(item, 1);
                     }
 

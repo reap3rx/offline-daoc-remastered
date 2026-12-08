@@ -88,6 +88,29 @@ public class UT_DayFixes
     }
 
     [Test]
+    public void GroupFormationsGoFourDeep_SpreadStaysBehind()
+    {
+        // (owner 2026-12-08) column: members 2-4 behind you, the 5th at your left, 6-8 behind them
+        var F = PlayerPartyOrders.Formation.Column;
+        Assert.That(PlayerPartyOrders.Place(F, 0), Is.EqualTo((110.0, 0.0)), "2nd: behind you");
+        Assert.That(PlayerPartyOrders.Place(F, 2), Is.EqualTo((330.0, 0.0)), "4th: three back");
+        Assert.That(PlayerPartyOrders.Place(F, 3), Is.EqualTo((0.0, 100.0)), "5th: at your left");
+        Assert.That(PlayerPartyOrders.Place(F, 6), Is.EqualTo((330.0, 100.0)), "8th: behind the 5th");
+        // line: the 2nd at your left, the 5th behind you, 6-8 to its left
+        F = PlayerPartyOrders.Formation.Line;
+        Assert.That(PlayerPartyOrders.Place(F, 0), Is.EqualTo((0.0, 100.0)), "2nd: at your left");
+        Assert.That(PlayerPartyOrders.Place(F, 3), Is.EqualTo((110.0, 0.0)), "5th: behind you");
+        Assert.That(PlayerPartyOrders.Place(F, 6), Is.EqualTo((110.0, 300.0)), "8th: left of the 5th");
+        // spread: everyone behind you (never round you), no two on top of each other
+        var spots = Enumerable.Range(0, 7).Select(i => PlayerPartyOrders.Place(PlayerPartyOrders.Formation.Spread, i)).ToList();
+        Assert.That(spots.All(s => s.Back > 60), Is.True, "behind the player");
+        for (int a = 0; a < spots.Count; a++)
+            for (int b = a + 1; b < spots.Count; b++)
+                Assert.That(Math.Sqrt(Math.Pow(spots[a].Back - spots[b].Back, 2) + Math.Pow(spots[a].Left - spots[b].Left, 2)),
+                    Is.GreaterThan(70), $"{a} and {b} apart");
+    }
+
+    [Test]
     public void TheGrainStoreLockNamesItsStory()
     {
         var l = BuildLocks.All.Single(x => x.Quest == "short_measures");

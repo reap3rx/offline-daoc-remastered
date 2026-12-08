@@ -599,14 +599,14 @@ namespace DOL.GS;
         /// in the shared crash-safe persistence batch.
         /// It deliberately never sells equipped, usable upgrades, material stacks, or exchange goods.
         /// </summary>
-        public static bool TrySellToVendor(GameBot bot, GameMerchant merchant, DbInventoryItem item, out long copper)
+        public static bool TrySellToVendor(GameBot bot, GameMerchant merchant, DbInventoryItem item, out long copper, int reach = 0)
         {
             copper = 0;
             if (bot?.IsAutonomousWorldBot != true || bot.IsTemporaryGroupHelper || bot.Inventory == null ||
                 merchant == null || item == null || !item.IsDropable || item.OwnerLot != 0 ||
                 !bot.Inventory.AllItems.Contains(item) ||
                 item.SlotPosition is < (int)eInventorySlot.FirstBackpack or > (int)eInventorySlot.LastBackpack ||
-                !merchant.IsWithinRadius(bot, GS.ServerProperties.Properties.WORLD_PICKUP_DISTANCE))
+                !merchant.IsWithinRadius(bot, reach > 0 ? reach : GS.ServerProperties.Properties.WORLD_PICKUP_DISTANCE))
                 return false;
 
             bool trainedCrafter = !string.IsNullOrWhiteSpace(bot.PersistentRecord?.SerializedCraftingSkills);
@@ -661,12 +661,12 @@ namespace DOL.GS;
         /// The item is first inserted into the finite backpack, charged from saved copper, and
         /// immediately equipped through the same owned-upgrade path used by dropped equipment.
         /// </summary>
-        public static bool TryBuyUsefulVendorUpgrade(GameBot bot, GameMerchant merchant, out DbInventoryItem purchased, out long copper)
+        public static bool TryBuyUsefulVendorUpgrade(GameBot bot, GameMerchant merchant, out DbInventoryItem purchased, out long copper, int reach = 0)
         {
             purchased = null;
             copper = 0;
             if (bot?.IsAutonomousWorldBot != true || bot.IsTemporaryGroupHelper || bot.Inventory == null ||
-                merchant?.TradeItems == null || !merchant.IsWithinRadius(bot, GS.ServerProperties.Properties.WORLD_PICKUP_DISTANCE) ||
+                merchant?.TradeItems == null || !merchant.IsWithinRadius(bot, reach > 0 ? reach : GS.ServerProperties.Properties.WORLD_PICKUP_DISTANCE) ||
                 bot.Inventory.FindFirstEmptySlot(eInventorySlot.FirstBackpack, eInventorySlot.LastBackpack) == eInventorySlot.Invalid)
                 return false;
 

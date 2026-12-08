@@ -66,6 +66,13 @@ namespace DOL.GS.StoryQuests
 
         public override void Notify(DOLEvent e, object sender, EventArgs args) { }
 
+        public override void AbortQuest()
+        {
+            GamePlayer p = QuestPlayer;
+            base.AbortQuest();
+            StoryQuestManager.GaveUp(p);                       // (its pin off the compass, like a story finished)
+        }
+
         public override void OnQuestAssigned(GamePlayer player)
         {
             player.Out.SendMessage($"You have begun {Name}.", eChatType.CT_ScreenCenter, eChatLoc.CL_SystemWindow);

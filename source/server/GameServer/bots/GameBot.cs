@@ -3178,13 +3178,13 @@ namespace DOL.GS
             return 0;
         }
 
-        public bool TrainPendingSpecializations(GameTrainer trainer)
+        public bool TrainPendingSpecializations(GameTrainer trainer, int reach = 350)
         {
             if (!HasPendingAutonomousTraining && !AutonomousBotRealmAbilities.HasPurchase(this))
                 return false;
             if (trainer == null ||
                 trainer.ObjectState != eObjectState.Active || trainer.CurrentRegionID != CurrentRegionID ||
-                !IsWithinRadius(trainer, 350) ||
+                !IsWithinRadius(trainer, reach) ||
                 trainer.TrainedClass != eCharacterClass.Unknown && trainer.TrainedClass != (eCharacterClass)CharacterClass.ID)
                 return false;
 
