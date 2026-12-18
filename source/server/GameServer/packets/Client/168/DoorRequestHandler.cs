@@ -146,7 +146,9 @@ namespace DOL.GS.PacketHandler.Client.v168
                     {
                         GameKeepDoor keepDoor = door as GameKeepDoor;
 
-                        if (keepDoor.Component.Keep is GameKeepTower && keepDoor.Component.Keep.KeepComponents.Count > 1)
+                        // (claude 2026-12-13, frontier bugs) every keep door, not only towers': the new client sends
+                        // only this request for a door, never an interact, so a keep's own gates never let its realm through
+                        if (keepDoor.Component?.Keep != null)
                             keepDoor.Interact(player);
                     }
                     else

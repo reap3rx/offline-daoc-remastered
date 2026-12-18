@@ -45,6 +45,9 @@ var _controls: Array[int] = []               # the control bones the chains hang
 var _held := {}                              # cloak bone -> its idle rotation
 var _covered: Array = []                     # per chain, per joint: under the gear on the back
 var _spines: Array = []                      # the back, for the hair: [bone, a, e (bone space), radius (skeleton units)]
+var _front: Array = []                       # (claude 2026-12-15) the chest, for locks falling in front: as _spines (last:
+                                             # the shader takes the first 16 capsules)
+var _hood: Array = []                        # (claude 2026-12-15) the cloak's hood and collar, for the hair: as _spines
 var _gear: Array = []                        # the back gear: {node, bone, base, pivot, box, ax_back, ax_side}
 var _swayed := false                         # the gear is off its place (sway_gear)
 var _back_s := Vector3(0, 0, -1)             # behind the figure, in the skeleton's space
@@ -65,6 +68,13 @@ var _move_w := 0.0                           # 0..1: a moving clip plays (the cl
 const MOVE_CLIPS := ["run", "walk", "walk_back", "strafe_left", "strafe_right"]
 var _quiet := false                          # standing with nothing swinging: nothing done (see tick)
 var _quiet_n := 0
+# (claude 2026-12-14, cloak cloth) the player's own figure and their companion's (Fig3Figure.cloth_sim): a real cloth
+# drives the cloak's bones instead of the swing below (cloak_cloth.gd); the ponytail and the gear keep this one's
+const CloakCloth := preload("res://game/cloak_cloth.gd")
+var _sim = null                              # its CloakCloth, made the first time it is wanted
+const HairSim := preload("res://game/hair_sim.gd")
+var _hair = null                             # (claude 2026-12-14, hair) its HairSim: the long hair a cloth too
+var _sim_on := false                         # this frame the cloth has the cloak (the gear swings on its strap only)
 
 
 func setup(sk: Skeleton3D) -> bool:
@@ -167,7 +177,13 @@ func tick(dt: float, v: Vector3, fresh: bool) -> void:
 	# crowd standing; 1.5 ms of a 32-figure crowd's frame)
 	var cur := String(fig.anim.current_animation) if fig and fig.anim else ""
 	_move_w = move_toward(_move_w, 1.0 if cur in MOVE_CLIPS or Fig3Figure.is_stop_clip(cur) else 0.0, dt * 4.0)
-	if _move_w <= 0.0 and want_b == 0.0 and absf(want_s) < 1e-3 \
+	# (claude 2026-12-14, cloak cloth) the player's / companion's cloak a real cloth: never left quiet (it settles itself)
+	var use_sim := _sim_wanted(cur)
+	if not use_sim and _sim_on and _sim:
+		_sim.reset_next()                                # (hung afresh when it is wanted again)
+		_sim.grid_off()                                  # (claude 2026-12-14, cloak cloth round 2: its own meshes back)
+	_sim_on = use_sim
+	if not use_sim and _move_w <= 0.0 and want_b == 0.0 and absf(want_s) < 1e-3 \
 			and absf(_b1) + absf(_b2) + absf(_s1) + absf(_s2) < 2e-3 \
 			and absf(_b1v) + absf(_b2v) + absf(_s1v) + absf(_s2v) < 2e-2:
 		# (the gear still lies on the cloak as the standing clip has it - a weapon stance's idle hangs it further
@@ -185,7 +201,20 @@ func tick(dt: float, v: Vector3, fresh: bool) -> void:
 	var fwd := (to_skel * Vector3(0, 0, 1)).normalized()
 	var up := (to_skel * Vector3.UP).normalized()
 	var axis_back := up.cross(fwd).normalized()
-	if cloak_on:
+	var t := Time.get_ticks_msec() / 1000.0
+	var stride := sin(t * 10.0 + _phase) * minf(Vector2(v.x, v.z).length(), 7.0) * 0.0025
+	var simmed := false
+	if use_sim:
+		# (claude 2026-12-14, cloak cloth) the gear first, about its strap: the cloth keeps under it where it is now
+		sway_gear(_b1 * GEAR_BACK, _s1 * GEAR_SIDE, stride)
+		if _sim == null:
+			_sim = CloakCloth.new()
+			_sim.fc = self
+			_sim.sk = _sk
+		simmed = _sim.tick(dt, fresh, cur.begins_with("ride"))
+		if not simmed:
+			_sim_on = false                              # (it can't be built for this cloak: the swing below)
+	if cloak_on and not simmed:
 		var geared := false                              # a broad piece holds some of it still (refresh_gear)
 		for cov0 in _covered:
 			if (cov0 as Array).has(true):
@@ -225,9 +254,20 @@ func tick(dt: float, v: Vector3, fresh: bool) -> void:
 					_turn(b, axis_back, bk, fwd, sd)
 	if _tail >= 0:
 		_turn(_tail, axis_back, _b2 * 0.8, fwd, _s2 * 1.2)
-	var t := Time.get_ticks_msec() / 1000.0
-	var stride := sin(t * 10.0 + _phase) * minf(Vector2(v.x, v.z).length(), 7.0) * 0.0025
-	sway_gear(_b1 * GEAR_BACK, _s1 * GEAR_SIDE, stride)
+	if not use_sim:
+		sway_gear(_b1 * GEAR_BACK, _s1 * GEAR_SIDE, stride)
+
+
+## (claude 2026-12-14, cloak cloth) The cloth wanted this frame: the player's own figure or their companion's
+## (Fig3Figure.cloth_sim), a cloak showing with its three chains, and not lying dead (the death and lying clips lay the
+## cloak out their own way: the swing's path keeps them).
+func _sim_wanted(cur: String) -> bool:
+	if not cloak_on or _cloak_n < 3 or fig == null or not bool(fig.get("cloth_sim")):
+		return false
+	for p in ["death", "die", "dead", "lie"]:
+		if cur.begins_with(p):
+			return false
+	return true
 
 
 ## A cloak bone under the gear: only a part of the clip's own flap kept.
@@ -263,6 +303,10 @@ func _still() -> void:
 func rest() -> void:
 	_still()
 	_yaw = INF
+	if _sim:
+		_sim.reset_next()                                # (claude 2026-12-14, cloak cloth)
+		_sim.grid_off()
+	_sim_on = false
 	if _swayed:
 		_swayed = false
 		for g in _gear:
@@ -273,6 +317,8 @@ func rest() -> void:
 ## After a teleport.
 func jumped() -> void:
 	_still()
+	if _sim:
+		_sim.reset_next()                                # (claude 2026-12-14, cloak cloth)
 
 
 # ---------------------------------------------------------------- the back (for the hair)
@@ -280,6 +326,9 @@ func jumped() -> void:
 ## The back's capsules from the figure's own meshes (the armour it wears too): the hair lies outside them.
 func refresh_body() -> void:
 	_spines.clear()
+	_front.clear()
+	if _sim:
+		_sim.rebuild()                                   # (claude 2026-12-14, cloak cloth: a cloak, hood or armour change)
 	if _sk == null or fig == null:
 		return
 	var frame := _frame()
@@ -300,6 +349,33 @@ func refresh_body() -> void:
 		var r := _spread(pp, a, e, back_b)
 		if r > 0.0:
 			_spines.append([b, a, e, r])
+		# (claude 2026-12-15, hair round 3: locks fall over the chest) the front: a capsule forward of the spine, as far
+		# as the body reaches in front
+		var rf := _spread(pp, a, e, -back_b)
+		if rf > 0.0:
+			var off := -back_b * rf * 0.45
+			_front.append([b, a + off, e + off, rf * 0.6])
+	# (claude 2026-12-15, owner: the hair should lie over the hood) the cloak's hood and collar - its points on the neck,
+	# head and upper back - as capsules the hair keeps outside when the cloak is shown
+	_hood.clear()
+	var cp := _body_points(true)
+	for nm in ["Bip01 Spine2", "Bip01 Neck"]:
+		var b := _sk.find_bone(nm)
+		var c := _sk.find_bone("Bip01 Neck" if nm == "Bip01 Spine2" else "Bip01 Head")
+		if b < 0 or c < 0:
+			continue
+		var pp: Array = (cp.get(b, []) as Array).duplicate()
+		if nm == "Bip01 Neck":                           # (the hood's back over the head goes on the neck's line too)
+			var conv := _sk.get_bone_global_rest(b).affine_inverse() * _sk.get_bone_global_rest(c)
+			for q in cp.get(c, []):
+				pp.append(conv * (q as Vector3))
+		var e := _sk.get_bone_global_rest(b).affine_inverse() * _sk.get_bone_global_rest(c).origin
+		if pp.size() < 12 or e.length() < 1e-4:
+			continue
+		var back_b := (_sk.get_bone_global_rest(b).basis.inverse() * (frame.back as Vector3)).normalized()
+		var r := _spread(pp, Vector3.ZERO, e, back_b)
+		if r > 0.0:
+			_hood.append([b, Vector3.ZERO, e, r])
 
 
 func _child_on_chain(b: int) -> int:
@@ -351,7 +427,7 @@ func _body_points(cloak := false) -> Dictionary:
 		for mi in parts[k]:
 			if String(k).begins_with("cloak"):
 				cloak_meshes[mi] = true
-			elif String(k).begins_with("hair") or String(k) in ["head", "beard", "moustache"] or String(k).begins_with("fullhelm"):
+			elif String(k).begins_with("hair") or String(k).begins_with("new_hair") or String(k) in ["head", "beard", "moustache"] or String(k).begins_with("fullhelm"):
 				hair_meshes[mi] = true
 	for n in fig.find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
@@ -548,7 +624,8 @@ func _cloak_key() -> String:
 			for x in parts[k]:
 				var mi := x as MeshInstance3D
 				if mi.visible and mi.mesh and mi.skin:
-					key = "%d|%d" % [mi.mesh.get_rid().get_id(), mi.skin.get_rid().get_id()]
+					var own := _own_mesh(mi)                     # (claude 2026-12-14, cloak cloth round 2)
+					key = "%d|%d" % [(own[0] as Mesh).get_rid().get_id(), (own[1] as Skin).get_rid().get_id()]
 	return key
 
 
@@ -608,7 +685,10 @@ func _cloak_surface() -> PackedVector3Array:
 					mi = x
 	if mi == null:
 		return PackedVector3Array()
-	var key := "%d|%d" % [mi.mesh.get_rid().get_id(), mi.skin.get_rid().get_id()]
+	# (claude 2026-12-14, cloak cloth round 2) the cloak's own mesh and skin, not the cloth grid's re-skinned copy
+	var own := _own_mesh(mi)
+	var own_mesh := own[0] as Mesh
+	var key := "%d|%d" % [own_mesh.get_rid().get_id(), (own[1] as Skin).get_rid().get_id()]
 	if _cloak_cache.has(key):
 		return _cloak_cache[key]
 	var idle := {}                                      # cloak bone -> where it is standing
@@ -624,15 +704,15 @@ func _cloak_surface() -> PackedVector3Array:
 		for b in ch:
 			g = g * Transform3D(Basis(_held[int(b)] as Quaternion), _sk.get_bone_rest(int(b)).origin)
 			idle[int(b)] = g
-	var skin := mi.skin
+	var skin := own[1] as Skin
 	var mats: Array[Transform3D] = []
 	for i in skin.get_bind_count():
 		var nm := String(skin.get_bind_name(i))
 		var b := _sk.find_bone(nm) if nm != "" else skin.get_bind_bone(i)
 		mats.append(((idle[b] as Transform3D) if idle.has(b) else (_sk.get_bone_global_rest(b) if b >= 0 else Transform3D.IDENTITY)) * skin.get_bind_pose(i))
 	var pts := PackedVector3Array()
-	for s in mi.mesh.get_surface_count():
-		var arr := mi.mesh.surface_get_arrays(s)
+	for s in own_mesh.get_surface_count():
+		var arr := own_mesh.surface_get_arrays(s)
 		var vs = arr[Mesh.ARRAY_VERTEX]
 		var bs = arr[Mesh.ARRAY_BONES]
 		var ws = arr[Mesh.ARRAY_WEIGHTS]
@@ -655,6 +735,13 @@ func _cloak_surface() -> PackedVector3Array:
 		_over_triangles(skinned, arr[Mesh.ARRAY_INDEX], 1.0, pts)
 	_cloak_cache[key] = pts
 	return pts
+
+
+## (claude 2026-12-14, cloak cloth round 2) A cloak instance's own mesh and skin: [mesh, skin] (the player's and
+## companion's cloth puts a re-skinned copy on it while it runs - cloak_cloth.gd).
+static func _own_mesh(mi: MeshInstance3D) -> Array:
+	var own: Array = mi.get_meta("cloak_cloth_orig", [])
+	return own if own.size() == 2 and own[0] != null and own[1] != null else [mi.mesh, mi.skin]
 
 
 ## A piece's footprint on the back (skeleton space, rest): its middle, the two ways it spreads across the back (u its
@@ -764,7 +851,7 @@ func sway_gear(back: float, side: float, bob: float) -> void:
 		if not is_instance_valid(w):
 			continue
 		var r := Basis(g.ax_back as Vector3, back) * Basis(g.ax_side as Vector3, side + bob)
-		if int(g.ride) > 0 and cloak_on:
+		if int(g.ride) > 0 and cloak_on and not _sim_on:     # (claude 2026-12-14, cloak cloth: on its strap under the cloth)
 			# riding on the cloak: turned as the cloak is, from where it hangs at rest, down to the piece's lower end
 			var ch: Array = _chains[0]
 			var k := int(g.ride)
@@ -794,6 +881,32 @@ func sway_gear(back: float, side: float, bob: float) -> void:
 		(w as Node3D).transform = Transform3D(r, piv - r * piv) * (g.base as Transform3D)
 
 
+# ---------------------------------------------------------------- the hair as cloth (hair_sim.gd)
+
+## After the cloak (Sway): the player's / companion's long hair, or its own meshes back when not wanted.
+func tick_hair(dt: float, fresh: bool) -> void:
+	var want := fig != null and bool(fig.get("cloth_sim"))
+	if want:
+		var cur := String(fig.anim.current_animation) if fig.anim else ""
+		for p in ["death", "die", "dead", "lie"]:
+			if cur.begins_with(p):
+				want = false
+	if not want:
+		if _hair:
+			_hair.off()
+		return
+	if _hair == null:
+		_hair = HairSim.new()
+		_hair.fc = self
+		_hair.fig = fig
+		_hair.sk = _sk
+	_hair.tick(dt, fresh)
+
+
+func hair_live() -> bool:
+	return _hair != null and _hair.live()
+
+
 # ---------------------------------------------------------------- for the hair (Fig3Figure.HairCollide)
 
 ## The back's and the cloak's capsules as they are now (after Sway's pass), world: [a, b, radius m]. The hair lies
@@ -806,6 +919,9 @@ func hair_capsules() -> Array:
 		var g := xf * _sk.get_bone_global_pose(int(s[0]))
 		out.append([g * (s[1] as Vector3), g * (s[2] as Vector3), float(s[3]) / m])
 	if cloak_on:
+		for s in _hood:
+			var g := xf * _sk.get_bone_global_pose(int(s[0]))
+			out.append([g * (s[1] as Vector3), g * (s[2] as Vector3), float(s[3]) / m + 0.012])
 		for i in _cloak_n:
 			var prev := Vector3.INF
 			var before := Vector3.INF
@@ -817,6 +933,9 @@ func hair_capsules() -> Array:
 				prev = p
 			if before != Vector3.INF:
 				out.append([prev, prev + (prev - before), JOINT_R + 0.02])
+	for s in _front:
+		var g := xf * _sk.get_bone_global_pose(int(s[0]))
+		out.append([g * (s[1] as Vector3), g * (s[2] as Vector3), float(s[3]) / m])
 	return out
 
 

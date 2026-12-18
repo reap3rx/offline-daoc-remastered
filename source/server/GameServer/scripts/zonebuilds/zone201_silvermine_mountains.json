@@ -495,6 +495,16 @@
    "guards": {
     "deamhan aeir": 2
    }
+  },
+  "gang youth": {
+   "from": "villainous youth",
+   "tier": "green",
+   "faction": "bandits",
+   "aggro": [
+    60,
+    450
+   ],
+   "name": "villainous youth"
   }
  },
  "sites": [
@@ -542,9 +552,7 @@
    ],
    "r": 320,
    "respawn": 300,
-   "spawn": {
-    "rat boy": 5
-   }
+   "spawn": {}
   },
   {
    "id": "rat_warren",
@@ -633,10 +641,7 @@
    ],
    "r": 320,
    "respawn": 300,
-   "spawn": {
-    "small walking rock": 4,
-    "small walking boulder": 2
-   },
+   "spawn": {},
    "time": "night"
   },
   {
@@ -648,10 +653,7 @@
    ],
    "r": 320,
    "respawn": 300,
-   "spawn": {
-    "small walking rock": 4,
-    "small walking boulder": 2
-   },
+   "spawn": {},
    "time": "night"
   },
   {
@@ -679,9 +681,7 @@
    "r": 480,
    "respawn": 300,
    "spawn": {
-    "villainous youth": 5,
-    "rowdy": 3,
-    "gang lookout": 1
+    "gang youth": 6
    },
    "dress": "outlaws"
   },
@@ -707,8 +707,7 @@
     ]
    ],
    "spawn": {
-    "villainous youth": 2,
-    "rowdy": 1
+    "gang youth": 3
    }
   },
   {
@@ -739,8 +738,7 @@
    "respawn": 300,
    "spawn": {
     "spraggonilt": 4,
-    "spraggonoll": 3,
-    "spraggon tinker": 1
+    "spraggonoll": 3
    },
    "dress": "pests"
   },
@@ -753,10 +751,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "spraggonite": 4,
-    "spraggonoll": 2
-   }
+   "spawn": {}
   },
   {
    "id": "west_burrow",
@@ -912,18 +907,6 @@
    "dress": "sheevra_camp"
   },
   {
-   "id": "dergal_goes",
-   "kind": "clear",
-   "at": [
-    59160,
-    27880
-   ],
-   "r": 600,
-   "names": [
-    "Chieftain Dergal"
-   ]
-  },
-  {
    "id": "camlin_goes",
    "kind": "clear",
    "at": [
@@ -944,8 +927,12 @@
      28000
     ],
     [
+     53200,
+     34400
+    ],
+    [
      50000,
-     35200
+     38400
     ],
     [
      44800,
@@ -953,7 +940,11 @@
     ],
     [
      50000,
-     35200
+     38400
+    ],
+    [
+     53200,
+     34400
     ]
    ],
    "spawn": {
@@ -1002,10 +993,7 @@
    ],
    "r": 480,
    "respawn": 360,
-   "spawn": {
-    "rogue druid": 5,
-    "enchanted luricaduane": 2
-   }
+   "spawn": {}
   },
   {
    "id": "broker",
@@ -1016,9 +1004,7 @@
    ],
    "r": 320,
    "respawn": 1500,
-   "spawn": {
-    "Moon-Silver Broker": 1
-   },
+   "spawn": {},
    "dress": "caravan"
   },
   {
@@ -1063,10 +1049,7 @@
    ],
    "r": 480,
    "respawn": 300,
-   "spawn": {
-    "gray spectre": 5,
-    "skeletal pawn": 4
-   },
+   "spawn": {},
    "dress": "miners"
   },
   {
@@ -1078,10 +1061,7 @@
    ],
    "r": 400,
    "respawn": 360,
-   "spawn": {
-    "deamhan creig": 4,
-    "mountain mephit": 2
-   }
+   "spawn": {}
   },
   {
    "id": "sealed_vein",
@@ -1092,9 +1072,7 @@
    ],
    "r": 320,
    "respawn": 3600,
-   "spawn": {
-    "Thing in the Vein": 1
-   }
+   "spawn": {}
   },
   {
    "id": "storm_peak",
@@ -1105,9 +1083,7 @@
    ],
    "r": 400,
    "respawn": 1800,
-   "spawn": {
-    "Stormlord": 1
-   },
+   "spawn": {},
    "time": "night"
   },
   {
@@ -1147,6 +1123,1600 @@
      0,
      0
     ]
+   ]
+  },
+  {
+   "id": "sm_road_stone",
+   "kind": "scene",
+   "note": "The Road to Howth: a standing stone of Tola's grandfather's circle, stopped in the road along the lough's west shore",
+   "at": [
+    24000,
+    34000
+   ],
+   "r": 60,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ],
+    [
+     3405,
+     170,
+     -170
+    ],
+    [
+     3470,
+     200,
+     -130
+    ]
+   ]
+  },
+  {
+   "id": "sm_road_stone_clear",
+   "kind": "clear",
+   "at": [
+    24080,
+    33920
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_cuimin_crate",
+   "kind": "scene",
+   "note": "Moon-Lung: Old Cuimin's crate outside Howth's ring fort",
+   "at": [
+    23320,
+    44000
+   ],
+   "r": 20,
+   "props": [
+    [
+     3473,
+     30,
+     -25
+    ]
+   ]
+  },
+  {
+   "id": "sm_stores",
+   "kind": "scene",
+   "note": "Rats in the Stores: the miners' stores by the trees, south-east of the fort - crates, sacks of flour, barrels of lamp-oil",
+   "at": [
+    25600,
+    46400
+   ],
+   "r": 280,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ],
+    [
+     3473,
+     50,
+     30
+    ],
+    [
+     3470,
+     60,
+     40
+    ],
+    [
+     3470,
+     -40,
+     60
+    ],
+    [
+     3470,
+     -70,
+     10
+    ],
+    [
+     1542,
+     90,
+     -40
+    ],
+    [
+     1542,
+     110,
+     -10
+    ],
+    [
+     1560,
+     -60,
+     -50
+    ],
+    [
+     3473,
+     -20,
+     -90
+    ],
+    [
+     3470,
+     30,
+     100
+    ]
+   ]
+  },
+  {
+   "id": "sm_stores_clear",
+   "kind": "clear",
+   "at": [
+    25600,
+    46400
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_little_ring",
+   "kind": "scene",
+   "note": "Creeping Stones / The Warm Stone: the little ring of seven stones on the flat by the shore",
+   "at": [
+    24000,
+    31200
+   ],
+   "r": 320,
+   "props": [
+    [
+     1468,
+     240,
+     0
+    ],
+    [
+     1469,
+     150,
+     188
+    ],
+    [
+     1470,
+     -53,
+     234
+    ],
+    [
+     1471,
+     -216,
+     104
+    ],
+    [
+     1468,
+     -216,
+     -104
+    ],
+    [
+     1469,
+     -53,
+     -234
+    ],
+    [
+     1470,
+     150,
+     -188
+    ]
+   ]
+  },
+  {
+   "id": "sm_little_ring_clear",
+   "kind": "clear",
+   "at": [
+    24000,
+    31200
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_gang_edge",
+   "kind": "scene",
+   "note": "The Sentinel Post: the lookouts' spot at the trees' edge, west of the keep",
+   "at": [
+    18880,
+    25280
+   ],
+   "r": 60,
+   "props": [
+    [
+     32011,
+     -120,
+     40
+    ],
+    [
+     1565,
+     -150,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "sm_gang_edge_clear",
+   "kind": "clear",
+   "at": [
+    18880,
+    25280
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_seireadan_clear",
+   "kind": "clear",
+   "at": [
+    7680,
+    35920
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_field_clear",
+   "kind": "clear",
+   "at": [
+    23600,
+    18800
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_grugoch_clear",
+   "kind": "clear",
+   "at": [
+    20800,
+    20000
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_stinky_goes",
+   "kind": "clear",
+   "at": [
+    20240,
+    14320
+   ],
+   "r": 1000,
+   "names": [
+    "Stinky"
+   ]
+  },
+  {
+   "id": "sm_sett_clear",
+   "kind": "clear",
+   "at": [
+    20280,
+    14400
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_dairine_dig",
+   "kind": "scene",
+   "note": "Stinky: Miner Dairine's diggings at the foot of the circle hill",
+   "at": [
+    24800,
+    17600
+   ],
+   "r": 80,
+   "props": [
+    [
+     3473,
+     90,
+     40
+    ],
+    [
+     3470,
+     110,
+     70
+    ],
+    [
+     32011,
+     -60,
+     100
+    ],
+    [
+     32021,
+     -40,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "sm_dairine_clear",
+   "kind": "clear",
+   "at": [
+    24800,
+    17600
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_cache",
+   "kind": "scene",
+   "note": "Stolen Tools: the spraggons' cache of Ardagh's tools below the ruined hut - crates and sacks heaped against the hillside",
+   "at": [
+    10800,
+    9360
+   ],
+   "r": 160,
+   "props": [
+    [
+     3473,
+     60,
+     40
+    ],
+    [
+     3473,
+     90,
+     0
+    ],
+    [
+     3473,
+     70,
+     80
+    ],
+    [
+     3470,
+     30,
+     100
+    ],
+    [
+     3470,
+     -30,
+     60
+    ],
+    [
+     1542,
+     120,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "sm_cache_clear",
+   "kind": "clear",
+   "at": [
+    10800,
+    9360
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_tinker_post",
+   "kind": "scene",
+   "note": "The Spraggon Tinker: the tinker's counter of crates and his sacks",
+   "at": [
+    7600,
+    23800
+   ],
+   "r": 80,
+   "props": [
+    [
+     3473,
+     0,
+     -60
+    ],
+    [
+     3473,
+     40,
+     -60
+    ],
+    [
+     3470,
+     -50,
+     -40
+    ],
+    [
+     3470,
+     -70,
+     0
+    ],
+    [
+     1561,
+     80,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "sm_tinker_clear",
+   "kind": "clear",
+   "at": [
+    7600,
+    23800
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_boss_goes",
+   "kind": "clear",
+   "at": [
+    11160,
+    8160
+   ],
+   "r": 1000,
+   "names": [
+    "Boss"
+   ]
+  },
+  {
+   "id": "sm_boss_throne",
+   "kind": "scene",
+   "note": "Boss: the throne of stolen kegs in the ruined hut's doorway",
+   "at": [
+    11160,
+    8240
+   ],
+   "r": 80,
+   "props": [
+    [
+     1559,
+     0,
+     -40
+    ],
+    [
+     1560,
+     40,
+     -50
+    ],
+    [
+     1560,
+     -40,
+     -50
+    ],
+    [
+     1542,
+     60,
+     -10
+    ]
+   ]
+  },
+  {
+   "id": "sm_boss_clear",
+   "kind": "clear",
+   "at": [
+    11160,
+    8240
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_road_post",
+   "kind": "scene",
+   "note": "Archers on the Spoil Heaps: Foreman Cronan's road post - a torch-pole, a crate, barrels",
+   "at": [
+    44000,
+    46000
+   ],
+   "r": 120,
+   "props": [
+    [
+     1561,
+     40,
+     -40
+    ],
+    [
+     3473,
+     -60,
+     80
+    ],
+    [
+     1542,
+     -150,
+     200
+    ],
+    [
+     1542,
+     -180,
+     250
+    ]
+   ]
+  },
+  {
+   "id": "sm_road_post_clear",
+   "kind": "clear",
+   "at": [
+    44000,
+    46000
+   ],
+   "r": 600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_heaps_lip_clear",
+   "kind": "clear",
+   "at": [
+    48600,
+    34000
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_tents_clear",
+   "kind": "clear",
+   "at": [
+    61040,
+    59840
+   ],
+   "r": 1120,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_ualtar_goes",
+   "kind": "clear",
+   "at": [
+    20160,
+    56920
+   ],
+   "r": 1600,
+   "names": [
+    "Ualtar"
+   ]
+  },
+  {
+   "id": "sm_lassar_clear",
+   "kind": "clear",
+   "at": [
+    19840,
+    57800
+   ],
+   "r": 640,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_digs_clear",
+   "kind": "clear",
+   "at": [
+    58200,
+    42200
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_boulder_clear",
+   "kind": "clear",
+   "at": [
+    49000,
+    18200
+   ],
+   "r": 960,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_mochta_clear",
+   "kind": "clear",
+   "at": [
+    46000,
+    25600
+   ],
+   "r": 480,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_camlin_carts",
+   "kind": "scene",
+   "note": "The Overseer: Camlin's loaded carts on the track below the far diggings",
+   "at": [
+    55800,
+    46400
+   ],
+   "r": 200,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3406,
+     200,
+     -160
+    ],
+    [
+     3470,
+     -80,
+     60
+    ],
+    [
+     3470,
+     -110,
+     30
+    ],
+    [
+     3473,
+     120,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "sm_camlin_clear",
+   "kind": "clear",
+   "at": [
+    55800,
+    46400
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_parley_banner",
+   "kind": "scene",
+   "note": "Morc's Parley: the herald's planted war banner above the lake camp",
+   "at": [
+    42080,
+    42000
+   ],
+   "r": 40,
+   "props": [
+    [
+     4276,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sm_parley_clear",
+   "kind": "clear",
+   "at": [
+    42040,
+    42160
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_druid_ring",
+   "kind": "scene",
+   "note": "The Druid Stones: the old Rowan ring in the Hollow",
+   "at": [
+    32800,
+    58800
+   ],
+   "r": 400,
+   "props": [
+    [
+     1468,
+     360,
+     0
+    ],
+    [
+     1469,
+     224,
+     281
+    ],
+    [
+     1470,
+     -80,
+     351
+    ],
+    [
+     1471,
+     -324,
+     156
+    ],
+    [
+     1468,
+     -324,
+     -156
+    ],
+    [
+     1469,
+     -80,
+     -351
+    ],
+    [
+     1470,
+     224,
+     -281
+    ]
+   ]
+  },
+  {
+   "id": "sm_split_stone",
+   "kind": "scene",
+   "note": "Forty-One Names: the split seal-stone at the shaft mouth, its two halves",
+   "at": [
+    52120,
+    50480
+   ],
+   "r": 60,
+   "props": [
+    [
+     1468,
+     -30,
+     0
+    ],
+    [
+     1470,
+     30,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "sm_nictol_goes",
+   "kind": "clear",
+   "at": [
+    4920,
+    63720
+   ],
+   "r": 800,
+   "names": [
+    "Nictol the Unkempt"
+   ]
+  },
+  {
+   "id": "sm_sargoth_goes",
+   "kind": "clear",
+   "at": [
+    5960,
+    21000
+   ],
+   "r": 800,
+   "names": [
+    "Sargoth"
+   ]
+  },
+  {
+   "id": "sm_pick_cart",
+   "kind": "scene",
+   "note": "the pick-caller's hand-cart below the High Pastures (#25)",
+   "at": [
+    46800,
+    7920
+   ],
+   "r": 160,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3470,
+     70,
+     40
+    ],
+    [
+     3470,
+     -60,
+     50
+    ],
+    [
+     3473,
+     40,
+     -70
+    ]
+   ]
+  },
+  {
+   "id": "sm_flannan_cairn",
+   "kind": "scene",
+   "note": "Flannan's cairn above the river at Ardagh (#25)",
+   "at": [
+    36160,
+    3840
+   ],
+   "r": 80,
+   "dress": "cairn"
+  },
+  {
+   "id": "sm_far_bank_clear",
+   "kind": "clear",
+   "at": [
+    46400,
+    7520
+   ],
+   "r": 1280,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_berach_bank_clear",
+   "kind": "clear",
+   "at": [
+    36400,
+    4200
+   ],
+   "r": 600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_knot_cart",
+   "kind": "scene",
+   "note": "the knot-singer's cart on the spoil heaps' west lip (#26)",
+   "at": [
+    47840,
+    34720
+   ],
+   "r": 120,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3470,
+     60,
+     30
+    ],
+    [
+     3473,
+     -50,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "sm_heaps_clear",
+   "kind": "clear",
+   "at": [
+    47720,
+    35120
+   ],
+   "r": 960,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_peak_clear",
+   "kind": "clear",
+   "at": [
+    44320,
+    55920
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_slope_body_clear",
+   "kind": "clear",
+   "at": [
+    46320,
+    51600
+   ],
+   "r": 480,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_coffle_clear",
+   "kind": "clear",
+   "at": [
+    56080,
+    11200
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_pass_road_clear",
+   "kind": "clear",
+   "at": [
+    54880,
+    3400
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_vein_clear",
+   "kind": "clear",
+   "at": [
+    54080,
+    52880
+   ],
+   "r": 1120,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_shaft_ring_clear",
+   "kind": "clear",
+   "at": [
+    52160,
+    50280
+   ],
+   "r": 960,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_cairn_stones_clear",
+   "kind": "clear",
+   "at": [
+    48600,
+    47400
+   ],
+   "r": 600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_spot_cronan",
+   "kind": "clear",
+   "at": [
+    44000,
+    46000
+   ],
+   "r": 2600,
+   "names": [
+    "deamhan aeir",
+    "deamhan creig",
+    "sheevra archer",
+    "sheevra skirmisher"
+   ]
+  },
+  {
+   "id": "sm_spot_fearan",
+   "kind": "clear",
+   "at": [
+    42400,
+    46000
+   ],
+   "r": 2600,
+   "names": [
+    "deamhan aeir",
+    "deamhan creig",
+    "sheevra archer",
+    "sheevra skirmisher"
+   ]
+  },
+  {
+   "id": "sm_spot_ailis",
+   "kind": "clear",
+   "at": [
+    48200,
+    46880
+   ],
+   "r": 3280,
+   "names": [
+    "deamhan aeir",
+    "deamhan creig"
+   ]
+  },
+  {
+   "id": "sm_spot_tola_road",
+   "kind": "clear",
+   "at": [
+    47280,
+    49440
+   ],
+   "r": 2600,
+   "names": [
+    "deamhan aeir",
+    "deamhan creig"
+   ]
+  },
+  {
+   "id": "sm_spot_shaft",
+   "kind": "clear",
+   "at": [
+    52080,
+    50320
+   ],
+   "r": 3000,
+   "names": [
+    "deamhan aeir",
+    "deamhan creig"
+   ]
+  },
+  {
+   "id": "sm_spot_deep_working",
+   "kind": "clear",
+   "at": [
+    54200,
+    52720
+   ],
+   "r": 3040,
+   "names": [
+    "deamhan aeir",
+    "deamhan creig",
+    "gray spectre",
+    "mountain mephit"
+   ]
+  },
+  {
+   "id": "sm_spot_gray_miners",
+   "kind": "clear",
+   "at": [
+    61040,
+    59840
+   ],
+   "r": 3400,
+   "names": [
+    "gray spectre",
+    "mountain mephit"
+   ]
+  },
+  {
+   "id": "sm_spot_boulder_field",
+   "kind": "clear",
+   "at": [
+    48560,
+    18080
+   ],
+   "r": 3200,
+   "names": [
+    "silvermine badger"
+   ]
+  },
+  {
+   "id": "sm_spot_mochta",
+   "kind": "clear",
+   "at": [
+    46000,
+    25600
+   ],
+   "r": 2600,
+   "names": [
+    "sheevra archer",
+    "sheevra skirmisher",
+    "silvermine badger"
+   ]
+  },
+  {
+   "id": "sm_spot_scar_nose",
+   "kind": "clear",
+   "at": [
+    48200,
+    24600
+   ],
+   "r": 3200,
+   "names": [
+    "Pebble",
+    "Scar-nose"
+   ]
+  },
+  {
+   "id": "sm_spot_berach",
+   "kind": "clear",
+   "at": [
+    46200,
+    7280
+   ],
+   "r": 3120,
+   "names": [
+    "silvermine badger"
+   ]
+  },
+  {
+   "id": "sm_spot_pass_road",
+   "kind": "clear",
+   "at": [
+    54880,
+    3680
+   ],
+   "r": 2600,
+   "names": [
+    "silvermine badger"
+   ]
+  },
+  {
+   "id": "sm_spot_heather",
+   "kind": "clear",
+   "at": [
+    54600,
+    9800
+   ],
+   "r": 2600,
+   "names": [
+    "silvermine badger"
+   ]
+  },
+  {
+   "id": "sm_spot_seireadan",
+   "kind": "clear",
+   "at": [
+    7920,
+    35440
+   ],
+   "r": 2600,
+   "names": [
+    "Seireadan"
+   ]
+  },
+  {
+   "id": "sm_spot_heaps_lip",
+   "kind": "clear",
+   "at": [
+    48200,
+    33680
+   ],
+   "r": 2480,
+   "names": [
+    "sheevra archer",
+    "sheevra skirmisher"
+   ]
+  },
+  {
+   "id": "sm_spot_manus_ridge",
+   "kind": "clear",
+   "at": [
+    46480,
+    30480
+   ],
+   "r": 2600,
+   "names": [
+    "sheevra archer",
+    "sheevra skirmisher"
+   ]
+  },
+  {
+   "id": "sm_spot_fiachra",
+   "kind": "clear",
+   "at": [
+    47840,
+    35040
+   ],
+   "r": 2720,
+   "names": [
+    "sheevra archer",
+    "sheevra skirmisher"
+   ]
+  },
+  {
+   "id": "sm_spot_manus",
+   "kind": "clear",
+   "at": [
+    58560,
+    41200
+   ],
+   "r": 2800,
+   "names": [
+    "sheevra archer",
+    "sheevra skirmisher"
+   ]
+  },
+  {
+   "id": "sm_spot_camlin",
+   "kind": "clear",
+   "at": [
+    55800,
+    46400
+   ],
+   "r": 2600,
+   "names": [
+    "sheevra archer",
+    "sheevra skirmisher"
+   ]
+  },
+  {
+   "id": "sm_spot_parley",
+   "kind": "clear",
+   "at": [
+    42040,
+    42160
+   ],
+   "r": 2600,
+   "names": [
+    "sheevra archer",
+    "sheevra skirmisher"
+   ]
+  },
+  {
+   "id": "dergal_goes",
+   "kind": "clear",
+   "at": [
+    59160,
+    27880
+   ],
+   "r": 600,
+   "names": [
+    "Chieftain Dergal"
+   ],
+   "note": "the database's Chieftain Dergal by the mine huts (the stories' Chieftain Morc), gone when the mine is taken"
+  },
+  {
+   "id": "sm_spot_blue_0",
+   "kind": "clear",
+   "at": [
+    32600,
+    4800
+   ],
+   "r": 1220,
+   "names": [
+    "wild crouch"
+   ]
+  },
+  {
+   "id": "sm_spot_blue_1",
+   "kind": "clear",
+   "at": [
+    24160,
+    33840
+   ],
+   "r": 1220,
+   "names": [
+    "wild crouch"
+   ]
+  },
+  {
+   "id": "sm_spot_blue_2",
+   "kind": "clear",
+   "at": [
+    20560,
+    24280
+   ],
+   "r": 1220,
+   "names": [
+    "wild crouch"
+   ]
+  },
+  {
+   "id": "sm_spot_blue_3",
+   "kind": "clear",
+   "at": [
+    18960,
+    25320
+   ],
+   "r": 1300,
+   "names": [
+    "wild crouch"
+   ]
+  },
+  {
+   "id": "sm_spot_blue_4",
+   "kind": "clear",
+   "at": [
+    24800,
+    17600
+   ],
+   "r": 1220,
+   "names": [
+    "wild crouch"
+   ]
+  },
+  {
+   "id": "sm_spot_blue_5",
+   "kind": "clear",
+   "at": [
+    24080,
+    31200
+   ],
+   "r": 1320,
+   "names": [
+    "wild crouch"
+   ]
+  },
+  {
+   "id": "sm_spot_blue_6",
+   "kind": "clear",
+   "at": [
+    58560,
+    41200
+   ],
+   "r": 1220,
+   "names": [
+    "sheevra miner"
+   ]
+  },
+  {
+   "id": "sm_spot_blue_7",
+   "kind": "clear",
+   "at": [
+    32880,
+    4360
+   ],
+   "r": 1220,
+   "names": [
+    "wild crouch"
+   ]
+  },
+  {
+   "id": "sm_spot_blue_8",
+   "kind": "clear",
+   "at": [
+    20320,
+    14400
+   ],
+   "r": 1340,
+   "names": [
+    "wild crouch"
+   ]
+  },
+  {
+   "id": "sm_spot_blue_9",
+   "kind": "clear",
+   "at": [
+    25200,
+    14400
+   ],
+   "r": 1220,
+   "names": [
+    "wild crouch"
+   ]
+  },
+  {
+   "id": "sm_spot_blue_10",
+   "kind": "clear",
+   "at": [
+    23600,
+    18800
+   ],
+   "r": 1220,
+   "names": [
+    "wild crouch"
+   ]
+  },
+  {
+   "id": "sm_spot_blue_11",
+   "kind": "clear",
+   "at": [
+    20800,
+    20000
+   ],
+   "r": 1220,
+   "names": [
+    "wild crouch"
+   ]
+  },
+  {
+   "id": "sm_spot_blue_12",
+   "kind": "clear",
+   "at": [
+    48200,
+    33680
+   ],
+   "r": 1220,
+   "names": [
+    "sheevra miner"
+   ]
+  },
+  {
+   "id": "sm_spot_blue_13",
+   "kind": "clear",
+   "at": [
+    46480,
+    30480
+   ],
+   "r": 1220,
+   "names": [
+    "sheevra miner"
+   ]
+  },
+  {
+   "id": "sm_y_gormghlaith_fire",
+   "kind": "scene",
+   "note": "Stolen Tools (classic pass): Gormghlaith's cookfire south of Howth's fort",
+   "at": [
+    21736,
+    45004
+   ],
+   "r": 80,
+   "props": [
+    [
+     32011,
+     60,
+     -80
+    ],
+    [
+     32021,
+     70,
+     -60
+    ]
+   ]
+  },
+  {
+   "id": "sm_y_clik_crouch",
+   "kind": "clear",
+   "at": [
+    35480,
+    8560
+   ],
+   "r": 1600,
+   "names": [
+    "wild crouch",
+    "feckless lucragan"
+   ]
+  },
+  {
+   "id": "sm_y_scuttle_nest",
+   "kind": "scene",
+   "note": "Little Thieves: the bear cub's nest of trodden rushes on the lough shore",
+   "at": [
+    28320,
+    36080
+   ],
+   "r": 60,
+   "props": [
+    [
+     3480,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sm_y_scuttle_shore",
+   "kind": "clear",
+   "at": [
+    28200,
+    36200
+   ],
+   "r": 1400,
+   "names": [
+    "small walking rock"
+   ]
+  },
+  {
+   "id": "sm_y_scuttle_goes",
+   "kind": "clear",
+   "at": [
+    15680,
+    52760
+   ],
+   "r": 1000,
+   "names": [
+    "Scuttle"
+   ]
+  },
+  {
+   "id": "sm_y_seana_crouch",
+   "kind": "clear",
+   "at": [
+    32720,
+    5060
+   ],
+   "r": 1220,
+   "names": [
+    "wild crouch"
+   ]
+  },
+  {
+   "id": "sm_y_road_badgers",
+   "kind": "clear",
+   "at": [
+    50720,
+    4000
+   ],
+   "r": 2480,
+   "names": [
+    "silvermine badger"
+   ]
+  },
+  {
+   "id": "sm_y_waymark",
+   "kind": "scene",
+   "note": "Coilin's Curse: the waymark stone on the court's road below the pass",
+   "at": [
+    51600,
+    2880
+   ],
+   "r": 40,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sm_y_waymark_clear",
+   "kind": "clear",
+   "at": [
+    51600,
+    2880
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sm_y_banba_basket",
+   "kind": "scene",
+   "note": "Banba's Cloak: Banba's basket of wool by the fort wall",
+   "at": [
+    22052,
+    42372
+   ],
+   "r": 40,
+   "props": [
+    [
+     3470,
+     40,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "sm_y_promise_stones",
+   "kind": "scene",
+   "note": "Freeing Osier: the Promise Stones, four old stones on the Stone Fields' west edge",
+   "at": [
+    15200,
+    30400
+   ],
+   "r": 320,
+   "props": [
+    [
+     1468,
+     260,
+     0
+    ],
+    [
+     1469,
+     0,
+     260
+    ],
+    [
+     1470,
+     -260,
+     0
+    ],
+    [
+     1471,
+     0,
+     -260
+    ]
+   ]
+  },
+  {
+   "id": "sm_y_rionach_lantern",
+   "kind": "scene",
+   "note": "Freeing Osier: Rionach's lantern on her doorstep",
+   "at": [
+    31440,
+    5200
+   ],
+   "r": 30,
+   "props": [
+    [
+     1561,
+     40,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sm_y_dew_deamhans",
+   "kind": "clear",
+   "at": [
+    46000,
+    50000
+   ],
+   "r": 2480,
+   "names": [
+    "deamhan aeir",
+    "deamhan creig"
    ]
   }
  ]

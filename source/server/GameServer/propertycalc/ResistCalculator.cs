@@ -50,6 +50,8 @@ namespace DOL.GS.PropertyCalc
 
             // http://www.postcount.net/forum/showthread.php?192979-Primary-Secondary-and-Tertiary-resist-graphs-plus-racial-resist-oddities
             result += racialBonus;
+            if (!forCrowdControlDuration)
+                result += WeatherEffects.Resist(living, property);   // (bitter cold, the heat)
             return Math.Min(result, HardCap);
         }
 

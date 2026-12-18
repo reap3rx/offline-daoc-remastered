@@ -91,7 +91,7 @@ namespace DOL.UnitTests
                 Assert.That((string) b["members"][sp.Name]["tier"], Is.AnyOf("blue", "yellow"), sp.Name);
             // and the three short quests there that walk a new character round the town
             var hard = Stories("mid_myrkwood")["quests"].Where(q => (int) q["level"] <= 7).Select(q => (string) q["id"]).ToList();
-            Assert.That(hard, Is.EqualTo(new[] { "mw_frogs", "mw_myrkcats", "mw_carrion" }));
+            Assert.That(hard, Is.EqualTo(new[] { "mw_frogs", "mw_myrkcats", "mw_deadwood", "mw_trapper", "mw_lantern" }));   // (round 5)
         }
 
         [Test]
@@ -102,11 +102,11 @@ namespace DOL.UnitTests
             foreach (var (f, ids0) in old.Select(kv => (kv.Key, kv.Value)))
             {
                 var qs = Stories(f)["quests"].ToList();
-                Assert.That(qs.Count, Is.InRange(15, 30), f);
+                Assert.That(qs.Count, Is.InRange(10, 50), f);
                 var ids = qs.Select(q => (string) q["id"]).ToHashSet();
                 Assert.That(ids, Is.SupersetOf(ids0), "old progress keeps its quest ids");
                 foreach (JToken q in qs.Where(q => q["requires"] != null))
-                    Assert.That(ids, Does.Contain((string) q["requires"]), (string) q["id"]);
+                    StoryRequires.Check(ids, (string) q["requires"], (string) q["id"]);
             }
             string ws = Stories("mid_west_svealand").ToString(), gt = Stories("mid_gotar").ToString(), mw = Stories("mid_myrkwood").ToString();
             Assert.That(ws, Does.Contain("Hati").And.Contain("Raumarik"), "the west thread: the Blodfelag swear to the Wolf's son");

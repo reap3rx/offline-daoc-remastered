@@ -214,7 +214,15 @@
   "bl_keepers_hut": "muintir_etaine",
   "bl_hru": "muintir_etaine",
   "bl_niy": "muintir_etaine",
-  "bl_fuamnach": "muintir_etaine"
+  "bl_fuamnach": "muintir_etaine",
+  "bl_keep_cows_in": "muintir_etaine",
+  "bl_harvest_play": "muintir_etaine",
+  "bl_mag_mell_cart": "rangers_druim_cain",
+  "bl_etains_lines": "muintir_etaine",
+  "bl_ring_offering": "muintir_etaine",
+  "bl_rt_coffle_road": "rangers_druim_cain",
+  "bl_rt_more_hands": "rangers_druim_cain",
+  "bl_rt_into_the_thorns": "rangers_druim_cain"
  },
  "events": {
   "bri_coruscating_mine": "rangers_druim_cain",

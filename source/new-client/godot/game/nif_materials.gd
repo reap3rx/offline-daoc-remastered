@@ -48,6 +48,8 @@ func _init(folders: Dictionary, initial_set: String) -> void:
 
 
 static var WEB := RegEx.create_from_string("(?i)spiderweb|cob_crnr|cobweb")
+## the snow caps' pictures (the -s models: the plain model and a cap of snow; owner 2026-12-18)
+static var SNOW_CAP := RegEx.create_from_string("(?i)nor_snow0_sample|m_snow_detail|m_icicles")
 
 
 ## Material for one spec (a Dictionary from extras.nif_materials); identical specs share one material.
@@ -102,6 +104,8 @@ func material(spec: Dictionary) -> ShaderMaterial:
 	mat.set_shader_parameter("detail_x2", bool(spec.get("detail_x2", false)))
 	mat.set_shader_parameter("dark_plain", bool(spec.get("dark_plain", false)))
 	mat.set_shader_parameter("billboard", {"face": 1, "up": 2}.get(String(spec.get("billboard", "")), 0))
+	if SNOW_CAP.search(String((spec.get("slots", {}) as Dictionary).get("base", {}).get("tex", ""))):
+		mat.set_shader_parameter("snow_cap", true)          # (see the shader: SNOW CAPS)
 	var scroll: Dictionary = spec.get("uv_scroll", {})        # NiTextureTransformController: looping scrolls
 	for slot in scroll:
 		var sc: Array = scroll[slot]
@@ -382,6 +386,8 @@ global uniform vec2 wind_dir;          // where the wind blows (SkySystem): the 
 global uniform float foliage_light;    // canopies shaded as rounded shapes
 global uniform float wetness;          // rain-soaked surfaces: darker, glossy (project.godot [shader_globals])
 global uniform float snow_cover;       // snow lying on everything facing up (SkySystem / WeatherModel, owner 2026-11-29)
+global uniform float snow_seasonal;    // 1: the permanent snow goes with the weather (Remastered and the seasons on)
+uniform bool snow_cap = false;         // a model's own snow cap (the -s rocks, roofs, ruins): there as far as snow lies
 global uniform vec4 season_leaf;       // the season's leaf colour, how far (the classic trees' leaves, a touch of it)
 varying vec3 fol_n;
 uniform sampler2D base_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -562,6 +568,16 @@ void fragment() {
 	ROUGHNESS = 0.9;
 	SPECULAR = has_gloss ? texture(gloss_tex, pick(gloss_uv, gloss_wrap, vec2(textureSize(gloss_tex, 0)))).r * 0.8 : specular_amount;
 #ifdef WORLD
+	// SNOW CAPS (owner 2026-12-18: "replace the permanent snow textures with non snowy versions"): Midgard's snowy rocks,
+	// cabins and ruins are the plain model with a cap of snow on top - real depth on a roof or a boulder. With the
+	// seasons on the cap is there as far as snow lies (the snow map), thinning out in patches as it melts.
+	if (snow_cap && snow_seasonal > 0.5) {
+		vec3 cap_w = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		float cap_s = snow_at(cap_w, snow_cover);
+		if (snow_map_noise(cap_w.xz * 0.6) * 0.75 + snow_map_noise(cap_w.xz * 2.3) * 0.25 > smoothstep(0.1, 0.55, cap_s) * 1.02) {
+			discard;
+		}
+	}
 	if (remaster_fx > 0.5) {
 		EMISSION += ALBEDO * zone_fill;                  // (zero unless bounce light is on)
 		float lum = dot(ALBEDO, vec3(0.3, 0.59, 0.11));
@@ -595,7 +611,7 @@ void fragment() {
 #endif
 		if (wetness > 0.0) {                             // the rain: darker, and glossy where it faces up
 			float up = smoothstep(0.2, 0.8, dot(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
-			float w = wetness * mix(0.4, 1.0, up);
+			float w = wetness * mix(0.4, 1.0, up) * (1.0 - shelter_at((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz));   // (dry under a roof)
 			ALBEDO *= 1.0 - 0.3 * w;
 #ifndef FOLIAGE
 			ROUGHNESS = mix(ROUGHNESS, 0.32, w * 0.8);

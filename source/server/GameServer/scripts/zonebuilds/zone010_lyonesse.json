@@ -22,7 +22,6 @@
   "Priest of Arawn": "red",
   "Knight": "red",
   "Arawnite warrior": "red",
-  "Unnatural Storm Controller": "purple",
   "Cailleach Uragaig": "purple"
  },
  "factions": {
@@ -545,6 +544,738 @@
    ],
    "r": 160,
    "dress": "wreckage"
+  },
+  {
+   "id": "ly_rise_camp",
+   "kind": "scene",
+   "note": "The Rise: the Remnant's camp - three tents, the fire and its pot, sacks, a barrel, a cart, rugs",
+   "at": [
+    53800,
+    45400
+   ],
+   "r": 1100,
+   "props": [
+    [
+     1600,
+     -720,
+     -480
+    ],
+    [
+     1600,
+     400,
+     560
+    ],
+    [
+     1600,
+     720,
+     -640
+    ],
+    [
+     32011,
+     -120,
+     440
+    ],
+    [
+     32021,
+     -60,
+     480
+    ],
+    [
+     3470,
+     -600,
+     -240
+    ],
+    [
+     3470,
+     520,
+     360
+    ],
+    [
+     1542,
+     -480,
+     0
+    ],
+    [
+     3406,
+     -780,
+     80
+    ],
+    [
+     1563,
+     -240,
+     -188
+    ],
+    [
+     1563,
+     -420,
+     380
+    ]
+   ]
+  },
+  {
+   "id": "ly_nets",
+   "kind": "scene",
+   "note": "The north strand: the drowned fishers' net-rack, and the rug and sack Morvah sits by",
+   "at": [
+    54000,
+    18800
+   ],
+   "r": 200,
+   "props": [
+    [
+     4222,
+     60,
+     -80
+    ],
+    [
+     1563,
+     -40,
+     40
+    ],
+    [
+     3470,
+     -140,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "ly_c_strand",
+   "kind": "clear",
+   "at": [
+    53840,
+    18600
+   ],
+   "r": 1800,
+   "names": [
+    "peallaidh",
+    "freybug",
+    "giant lizard",
+    "hamadryad"
+   ]
+  },
+  {
+   "id": "ly_c_lookout",
+   "kind": "clear",
+   "at": [
+    52040,
+    14480
+   ],
+   "r": 2000,
+   "names": [
+    "peallaidh",
+    "freybug",
+    "giant lizard"
+   ]
+  },
+  {
+   "id": "ly_c_dogs",
+   "kind": "clear",
+   "at": [
+    52160,
+    17280
+   ],
+   "r": 1400,
+   "names": [
+    "peallaidh",
+    "freybug",
+    "giant lizard"
+   ]
+  },
+  {
+   "id": "ly_c_shore",
+   "kind": "clear",
+   "at": [
+    49040,
+    28320
+   ],
+   "r": 1520,
+   "names": [
+    "peallaidh",
+    "freybug",
+    "giant lizard",
+    "moorlich",
+    "bone snapper",
+    "shepherd",
+    "farmer",
+    "townsman",
+    "hamadryad"
+   ]
+  },
+  {
+   "id": "ly_c_market",
+   "kind": "clear",
+   "at": [
+    46000,
+    24960
+   ],
+   "r": 2080,
+   "names": [
+    "townsman",
+    "shepherd",
+    "farmer",
+    "peallaidh",
+    "freybug",
+    "giant lizard",
+    "moorlich",
+    "bone snapper",
+    "hamadryad"
+   ]
+  },
+  {
+   "id": "ly_c_farm2",
+   "kind": "clear",
+   "at": [
+    44840,
+    32320
+   ],
+   "r": 1520,
+   "names": [
+    "shepherd",
+    "farmer",
+    "townsman",
+    "moorlich",
+    "bone snapper",
+    "archer",
+    "fitful bwca"
+   ]
+  },
+  {
+   "id": "ly_c_farm",
+   "kind": "clear",
+   "at": [
+    47960,
+    31000
+   ],
+   "r": 1400,
+   "names": [
+    "shepherd",
+    "farmer",
+    "townsman",
+    "hamadryad",
+    "moorlich",
+    "bone snapper"
+   ]
+  },
+  {
+   "id": "ly_farmyard",
+   "kind": "scene",
+   "note": "The Day the Sea Came: a drowned farm's yard - broken fence, hay-rick, cart, barrel",
+   "at": [
+    47960,
+    31000
+   ],
+   "r": 280,
+   "props": [
+    [
+     4222,
+     -160,
+     -160
+    ],
+    [
+     4222,
+     180,
+     160
+    ],
+    [
+     3480,
+     80,
+     -180
+    ],
+    [
+     3406,
+     -120,
+     140
+    ],
+    [
+     1542,
+     -40,
+     220
+    ]
+   ]
+  },
+  {
+   "id": "ly_c_wood",
+   "kind": "clear",
+   "at": [
+    58160,
+    33720
+   ],
+   "r": 1400,
+   "names": [
+    "hamadryad"
+   ]
+  },
+  {
+   "id": "ly_halt",
+   "kind": "scene",
+   "note": "With the Remnant: the skull's block at the West Tower, a hide over what's on it",
+   "at": [
+    19280,
+    39920
+   ],
+   "r": 30,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ],
+    [
+     1565,
+     0,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "ly_b_ebrel_bag",
+   "kind": "scene",
+   "note": "With the Remnant: Ebrel's saddle-bag at her place on the Rise",
+   "at": [
+    54620,
+    45380
+   ],
+   "r": 10,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ly_ww_fire",
+   "kind": "scene",
+   "note": "The White Wind: Senara's people's fire below the north rock",
+   "at": [
+    44000,
+    22400
+   ],
+   "r": 60,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1563,
+     -110,
+     120
+    ],
+    [
+     1563,
+     140,
+     120
+    ],
+    [
+     3470,
+     200,
+     -80
+    ]
+   ]
+  },
+  {
+   "id": "ly_b_torches",
+   "kind": "scene",
+   "note": "The Moorlich Mire: the Arawnites' torches staked across the mire's east side",
+   "at": [
+    37120,
+    29080
+   ],
+   "r": 40,
+   "props": [
+    [
+     1561,
+     0,
+     0
+    ],
+    [
+     1561,
+     800,
+     -60
+    ]
+   ]
+  },
+  {
+   "id": "ly_tristan_cairn",
+   "kind": "scene",
+   "note": "Tristan's Harp / The Black Sail: Tristan's cairn on the north-west strand",
+   "at": [
+    15400,
+    11000
+   ],
+   "r": 20,
+   "dress": "cairn"
+  },
+  {
+   "id": "ly_c_watch",
+   "kind": "clear",
+   "at": [
+    41600,
+    47200
+   ],
+   "r": 1600,
+   "names": [
+    "shepherd",
+    "farmer",
+    "townsman",
+    "bone snapper",
+    "archer",
+    "fitful bwca"
+   ]
+  },
+  {
+   "id": "ly_c_watch2",
+   "kind": "clear",
+   "at": [
+    42480,
+    47920
+   ],
+   "r": 1400,
+   "names": [
+    "shepherd",
+    "farmer",
+    "townsman",
+    "bone snapper",
+    "archer",
+    "fitful bwca"
+   ]
+  },
+  {
+   "id": "ly_c_halt",
+   "kind": "clear",
+   "at": [
+    19200,
+    39800
+   ],
+   "r": 2400,
+   "names": [
+    "bone snapper",
+    "archer",
+    "fitful bwca",
+    "moorlich"
+   ]
+  },
+  {
+   "id": "ly_c_halt2",
+   "kind": "clear",
+   "at": [
+    21800,
+    41200
+   ],
+   "r": 1400,
+   "names": [
+    "bone snapper",
+    "archer",
+    "fitful bwca",
+    "moorlich"
+   ]
+  },
+  {
+   "id": "ly_c_rock",
+   "kind": "clear",
+   "at": [
+    47160,
+    18680
+   ],
+   "r": 1200,
+   "names": [
+    "storm-caller",
+    "peallaidh"
+   ]
+  },
+  {
+   "id": "ly_c_controller",
+   "kind": "clear",
+   "at": [
+    47160,
+    18680
+   ],
+   "r": 400,
+   "names": [
+    "Unnatural Storm Controller"
+   ]
+  },
+  {
+   "id": "ly_b_dunes",
+   "kind": "clear",
+   "at": [
+    42240,
+    49600
+   ],
+   "r": 1400,
+   "names": [
+    "bone snapper",
+    "archer",
+    "fitful bwca",
+    "pygmy goblin"
+   ]
+  },
+  {
+   "id": "ly_b_hoard",
+   "kind": "clear",
+   "at": [
+    44000,
+    52000
+   ],
+   "r": 1280,
+   "names": [
+    "bone snapper",
+    "archer",
+    "fitful bwca",
+    "pygmy goblin",
+    "pygmy goblin tangler"
+   ]
+  },
+  {
+   "id": "ly_b_rock",
+   "kind": "clear",
+   "at": [
+    47040,
+    19040
+   ],
+   "r": 1400,
+   "names": [
+    "freybug",
+    "giant lizard",
+    "moorlich",
+    "bone snapper",
+    "archer",
+    "fitful bwca"
+   ]
+  },
+  {
+   "id": "ly_b_rockfoot",
+   "kind": "clear",
+   "at": [
+    46000,
+    21200
+   ],
+   "r": 1400,
+   "names": [
+    "freybug",
+    "giant lizard",
+    "moorlich",
+    "bone snapper",
+    "archer",
+    "fitful bwca"
+   ]
+  },
+  {
+   "id": "ly_b_pike",
+   "kind": "clear",
+   "at": [
+    32280,
+    42400
+   ],
+   "r": 1440,
+   "names": [
+    "bone snapper",
+    "archer",
+    "fitful bwca"
+   ]
+  },
+  {
+   "id": "ly_b_mire",
+   "kind": "clear",
+   "at": [
+    36680,
+    29120
+   ],
+   "r": 1680,
+   "names": [
+    "moorlich",
+    "bone snapper",
+    "archer",
+    "fitful bwca"
+   ]
+  },
+  {
+   "id": "ly_b_strand",
+   "kind": "clear",
+   "at": [
+    15640,
+    10640
+   ],
+   "r": 2080,
+   "names": [
+    "bone snapper",
+    "archer",
+    "fitful bwca"
+   ]
+  },
+  {
+   "id": "ly_b_approach",
+   "kind": "clear",
+   "at": [
+    37800,
+    42400
+   ],
+   "r": 1280,
+   "names": [
+    "bone snapper",
+    "archer",
+    "fitful bwca"
+   ]
+  },
+  {
+   "id": "ly_b_cath",
+   "kind": "clear",
+   "at": [
+    36400,
+    41520
+   ],
+   "r": 1440,
+   "names": [
+    "bone snapper",
+    "archer",
+    "fitful bwca"
+   ]
+  },
+  {
+   "id": "ly_c_ww",
+   "kind": "clear",
+   "at": [
+    44000,
+    22400
+   ],
+   "r": 2000,
+   "names": [
+    "peallaidh",
+    "freybug",
+    "giant lizard",
+    "moorlich",
+    "bone snapper",
+    "archer",
+    "fitful bwca"
+   ]
+  },
+  {
+   "id": "ly_c_gate_stones",
+   "kind": "scene",
+   "note": "The castle-mound's west gate: its two gate-stones, all that's left of the gate",
+   "at": [
+    47920,
+    50000
+   ],
+   "r": 120,
+   "props": [
+    [
+     1470,
+     -120,
+     120
+    ],
+    [
+     1471,
+     120,
+     -120
+    ]
+   ]
+  },
+  {
+   "id": "ly_c_road_cart",
+   "kind": "scene",
+   "note": "The Great Ebb: the Remnant's spare cart on the old sea road above the Roman fort",
+   "at": [
+    55680,
+    47120
+   ],
+   "r": 60,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ly_c_huts",
+   "kind": "clear",
+   "at": [
+    39040,
+    35200
+   ],
+   "r": 2000,
+   "names": [
+    "moorlich",
+    "bone snapper",
+    "archer",
+    "fitful bwca",
+    "shepherd",
+    "farmer",
+    "townsman"
+   ]
+  },
+  {
+   "id": "ly_c_fields",
+   "kind": "clear",
+   "at": [
+    46000,
+    39200
+   ],
+   "r": 1280,
+   "names": [
+    "moorlich",
+    "bone snapper",
+    "shepherd",
+    "farmer",
+    "townsman",
+    "hamadryad"
+   ]
+  },
+  {
+   "id": "ly_c_wither",
+   "kind": "clear",
+   "at": [
+    32760,
+    28400
+   ],
+   "r": 1680,
+   "names": [
+    "moorlich",
+    "bone snapper",
+    "archer",
+    "fitful bwca"
+   ]
+  },
+  {
+   "id": "ly_c_gate",
+   "kind": "clear",
+   "at": [
+    47440,
+    49720
+   ],
+   "r": 1680,
+   "names": [
+    "shepherd",
+    "farmer",
+    "townsman",
+    "hamadryad",
+    "pygmy goblin",
+    "pygmy goblin tangler"
+   ]
+  },
+  {
+   "id": "ly_c_ring",
+   "kind": "clear",
+   "at": [
+    29760,
+    33840
+   ],
+   "r": 1680,
+   "names": [
+    "cailleach guard",
+    "cailleach priest",
+    "Cailleach Uragaig",
+    "archer",
+    "moorlich",
+    "bone snapper",
+    "fitful bwca"
+   ]
   }
  ]
 }

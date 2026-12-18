@@ -2,7 +2,7 @@
  "zone": 104,
  "region": 100,
  "name": "Muspelheim",
- "lore": "Muspelheim: the realm of fire beyond the Vale, with Brika's camp at the way in and the dverge forge of Khizil in the south. Gjalpinulva's drakulv keep a hatchery in the wyrm hills, warming the dragon's fire-wyrm brood for the day she wakes; renegade dverge sell them fire-salt; the fire giants of the east hate the dragon's kin and burn everything near.",
+ "lore": "Muspelheim: the realm of fire beyond the Vale, with Brika's camp at the way in and the dverge forge of Khizil in the south. Gjalpinulva's drakulv keep a hatchery on the lava's lip in the wyrm hills, with pens above it, warming the dragon's fire-wyrm brood for the day she wakes; renegade dverge sell them fire-salt; the fire giants of the east hate the dragon's kin and burn everything near.",
  "chains": [
   {
    "id": "muspelheim_fire_giant_outpost",
@@ -30,9 +30,9 @@
      "objective": "Clear the giant outpost",
      "announce": "Surt's giants have built a new outpost and lit its beacon. Throw it down before the host answers.",
      "center": [
-      1498,
-      268,
-      188.5
+      1450,
+      960,
+      154.5
      ],
      "radius": 60,
      "time_s": 1200,
@@ -80,9 +80,9 @@
      "objective": "Defeat Surtling Brann",
      "announce": "Surtling Brann stands at the giant outpost. Bring friends.",
      "center": [
-      1498,
-      268,
-      188.5
+      1450,
+      960,
+      154.5
      ],
      "radius": 70,
      "time_s": 1200,
@@ -92,9 +92,9 @@
       "level": 32,
       "size": 53,
       "pos": [
-       1498,
-       268,
-       188.5
+       1450,
+       960,
+       154.5
       ],
       "health_mult": 2.5
      },
@@ -135,9 +135,9 @@
      "objective": "Drive the fire giant lookouts off the road",
      "announce": "With The Fire Giant Outpost lost, the fire giant lookouts have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1314,
-      253,
-      128.4
+      1300,
+      565,
+      78.9
      ],
      "radius": 70,
      "count": 10,
@@ -173,9 +173,9 @@
       "name": "Fire giant lookout warleader",
       "level": 31,
       "pos": [
-       1314,
-       253,
-       128.4
+       1300,
+       565,
+       78.9
       ],
       "health_mult": 2
      },
@@ -193,22 +193,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hild has come out to set the road right. The fire giant lookouts are coming back for it!",
+     "objective": "Protect Roadwarden Halldora, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Halldora has come out to set the road right. The fire giant lookouts are coming back for it!",
      "center": [
-      1314,
-      253,
-      128.4
+      1300,
+      565,
+      78.9
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Hild",
+      "name": "Roadwarden Halldora",
       "level": 30,
       "pos": [
-       1314,
-       253,
-       128.4
+       1300,
+       565,
+       78.9
       ],
       "health_mult": 10,
       "model": 163,
@@ -219,19 +219,19 @@
       "count": 2,
       "from": [
        [
-        1321,
-        323,
-        116.5
+        1311.0,
+        628.1,
+        108.8
        ],
        [
-        1244,
-        246,
-        126.1
+        1230,
+        558,
+        54.6
        ],
        [
-        1279,
-        192,
-        128.7
+        1265,
+        504,
+        135.5
        ]
       ],
       "mobs": [
@@ -263,7 +263,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The fire giant lookouts break and scatter. The road is open again.",
-     "fail": "Roadwarden Hild falls, and the fire giant lookouts take the road back.",
+     "fail": "Roadwarden Halldora falls, and the fire giant lookouts take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -479,9 +479,9 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Burnt Skeletal Sentrys Hold the Road",
-     "objective": "Drive the burnt skeletal sentrys off the road",
-     "announce": "With The Burnt Sentries lost, the burnt skeletal sentrys have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "The Burnt Skeletal Sentries Hold the Road",
+     "objective": "Drive the burnt skeletal sentries off the road",
+     "announce": "With The Burnt Sentries lost, the burnt skeletal sentries have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
       532,
       760,
@@ -519,7 +519,7 @@
       ],
       "health_mult": 2
      },
-     "success": "The burnt skeletal sentrys are gone from the road. It will need setting right.",
+     "success": "The burnt skeletal sentries are gone from the road. It will need setting right.",
      "fail": "",
      "on_success": "o2",
      "on_fail": "o1",
@@ -533,8 +533,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Gunnar, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Gunnar has come out to set the road right. The burnt skeletal sentrys are coming back for it!",
+     "objective": "Protect Roadwarden Saxi, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Saxi has come out to set the road right. The burnt skeletal sentries are coming back for it!",
      "center": [
       532,
       760,
@@ -543,7 +543,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Gunnar",
+      "name": "Roadwarden Saxi",
       "level": 25,
       "pos": [
        532,
@@ -595,8 +595,8 @@
       ]
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
-     "success": "The burnt skeletal sentrys break and scatter. The road is open again.",
-     "fail": "Roadwarden Gunnar falls, and the burnt skeletal sentrys take the road back.",
+     "success": "The burnt skeletal sentries break and scatter. The road is open again.",
+     "fail": "Roadwarden Saxi falls, and the burnt skeletal sentries take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -633,9 +633,9 @@
      "objective": "Clear the wyrm's nest",
      "announce": "A cinder drake is raising a brood of fire wyrms. Break the nest before they fly.",
      "center": [
-      334,
-      220,
-      123.2
+      975,
+      400,
+      157.3
      ],
      "radius": 60,
      "time_s": 1200,
@@ -675,9 +675,9 @@
      "objective": "Defeat Glodr the Cinder Drake",
      "announce": "Glodr the Cinder Drake stands at the wyrm's nest. Bring friends.",
      "center": [
-      334,
-      220,
-      123.2
+      975,
+      400,
+      157.3
      ],
      "radius": 70,
      "time_s": 1200,
@@ -687,9 +687,9 @@
       "level": 30,
       "size": 110,
       "pos": [
-       334,
-       220,
-       123.2
+       975,
+       400,
+       157.3
       ],
       "health_mult": 2.5
      },
@@ -730,9 +730,9 @@
      "objective": "Drive the young fire wyrms off the road",
      "announce": "With The Wyrm's Nest lost, the young fire wyrms have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      866,
-      350,
-      160.5
+      1175,
+      450,
+      165.3
      ],
      "radius": 70,
      "count": 10,
@@ -760,9 +760,9 @@
       "name": "Young fire wyrm warleader",
       "level": 29,
       "pos": [
-       866,
-       350,
-       160.5
+       1175,
+       450,
+       165.3
       ],
       "health_mult": 2
      },
@@ -780,22 +780,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hild has come out to set the road right. The young fire wyrms are coming back for it!",
+     "objective": "Protect Roadwarden Halldora, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Halldora has come out to set the road right. The young fire wyrms are coming back for it!",
      "center": [
-      866,
-      350,
-      160.5
+      1175,
+      450,
+      165.3
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Hild",
+      "name": "Roadwarden Halldora",
       "level": 28,
       "pos": [
-       866,
-       350,
-       160.5
+       1175,
+       450,
+       165.3
       ],
       "health_mult": 10,
       "model": 163,
@@ -806,19 +806,19 @@
       "count": 2,
       "from": [
        [
-        849,
-        428,
-        234.2
+        1120,
+        500,
+        173.5
        ],
        [
-        796,
-        357,
-        160.9
+        1100,
+        420,
+        179.5
        ],
        [
-        877,
-        296,
-        141.9
+        1240,
+        480,
+        152.7
        ]
       ],
       "mobs": [
@@ -842,7 +842,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The young fire wyrms break and scatter. The road is open again.",
-     "fail": "Roadwarden Hild falls, and the young fire wyrms take the road back.",
+     "fail": "Roadwarden Halldora falls, and the young fire wyrms take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -973,9 +973,9 @@
      "objective": "Clear the fire ant mound",
      "announce": "They came from the fire ant mound. Follow them back and clear it out.",
      "center": [
-      432,
-      1044,
-      125.4
+      800,
+      1020,
+      151.7
      ],
      "radius": 60,
      "time_s": 1200,
@@ -1023,9 +1023,9 @@
      "objective": "Defeat the Ember Queen",
      "announce": "The Ember Queen stands at the fire ant mound. Bring friends.",
      "center": [
-      432,
-      1044,
-      125.4
+      800,
+      1020,
+      151.7
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1035,9 +1035,9 @@
       "level": 24,
       "size": 65,
       "pos": [
-       432,
-       1044,
-       125.4
+       800,
+       1020,
+       151.7
       ],
       "health_mult": 2.5
      },
@@ -1091,9 +1091,9 @@
      "objective": "Drive the fire ant gatherers off the old road",
      "announce": "With The Fire Ant Swarm lost, the fire ant gatherers have spread down onto the old road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      317,
-      1208,
-      112.4
+      1000,
+      1140,
+      97.6
      ],
      "radius": 70,
      "count": 10,
@@ -1129,9 +1129,9 @@
       "name": "Fire ant gatherer warleader",
       "level": 23,
       "pos": [
-       317,
-       1208,
-       112.4
+       1000,
+       1140,
+       97.6
       ],
       "health_mult": 2
      },
@@ -1149,22 +1149,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hild has come out to set the old road right. The fire ant gatherers are coming back for it!",
+     "objective": "Protect Roadwarden Halldora, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Halldora has come out to set the old road right. The fire ant gatherers are coming back for it!",
      "center": [
-      317,
-      1208,
-      112.4
+      1000,
+      1140,
+      97.6
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Hild",
+      "name": "Roadwarden Halldora",
       "level": 22,
       "pos": [
-       317,
-       1208,
-       112.4
+       1000,
+       1140,
+       97.6
       ],
       "health_mult": 10,
       "template": 60167667,
@@ -1176,19 +1176,19 @@
       "count": 2,
       "from": [
        [
-        289,
-        1272,
-        116.2
+        978.1,
+        1198.9,
+        94.5
        ],
        [
-        256,
-        1243,
-        124.5
+        926.0,
+        1152.5,
+        180.4
        ],
        [
-        282,
-        1147,
-        124.8
+        959.0,
+        1089.4,
+        113.6
        ]
       ],
       "mobs": [
@@ -1220,7 +1220,7 @@
      },
      "thanks": "\"That's done - the old road is safe again. Thank you.\"",
      "success": "The fire ant gatherers break and scatter. The old road is open again.",
-     "fail": "Roadwarden Hild falls, and the fire ant gatherers take the road back.",
+     "fail": "Roadwarden Halldora falls, and the fire ant gatherers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1255,7 +1255,7 @@
      "type": "cull",
      "name": "The Hatchlings",
      "objective": "Break the swarm of hatchlings boiling out of the wyrm hills",
-     "announce": "The hatchery's brood is loose in the wyrm hills! Break the hatchlings before they reach Brika's camp!",
+     "announce": "The wyrm hills' young are loose and running east! Break the hatchlings before they reach Brika's camp!",
      "center": [
       570,
       256,
@@ -1318,7 +1318,7 @@
      "type": "boss",
      "name": "the Brood-Sire",
      "objective": "Hunt down the Brood-Sire",
-     "announce": "The Brood-Sire: a fire wyrm the size of a longhouse, the brood's father, lava dripping from its jaws. It ranges the wyrm hills - hunt it down. A fight for many: bring friends.",
+     "announce": "The Brood-Sire: a fire wyrm the size of a longhouse, the eldest of the hills' young, lava dripping from its jaws. It ranges the wyrm hills - hunt it down. A fight for many: bring friends.",
      "center": [
       570,
       256,
@@ -1334,8 +1334,8 @@
       ],
       [
        450,
-       250,
-       167.3
+       320,
+       230.0
       ],
       [
        330,
@@ -1348,14 +1348,14 @@
        198.0
       ],
       [
-       760,
-       380,
-       156.5
+       767.5,
+       382.7,
+       150.2
       ],
       [
-       950,
-       300,
-       101.2
+       959.0,
+       315.6,
+       112.4
       ],
       [
        800,
@@ -1379,7 +1379,7 @@
        96.0
       ],
       "health_mult": 2.6,
-      "guild": "Father of the Brood"
+      "guild": "Eldest of the Hills"
      },
      "adds": {
       "every_s": 40,
@@ -1418,8 +1418,8 @@
        "say": "The Brood-Sire roars - hatchlings crawl up out of the warm ash!"
       }
      },
-     "success": "The Brood-Sire falls in the ash, and its fire goes out. In the hatchery, the eggs go quiet.",
-     "fail": "The Brood-Sire flies back to the hatchery, and the hills burn.",
+     "success": "The Brood-Sire falls in the ash, and its fire goes out, and for a while the hills go quiet.",
+     "fail": "The Brood-Sire flies back into the smoke, and the hills burn.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -1465,14 +1465,14 @@
      "id": "f1",
      "type": "defend",
      "name": "The Bellows",
-     "objective": "Keep Bellows-Master Durin alive at Khizil's forge",
-     "announce": "The fire giants have come down on Khizil's forge - they blame every dverge for the fire sold to the brood! Bellows-Master Durin won't leave the bellows - keep him alive!",
+     "objective": "Keep Bellows-Master Durin alive at the hold's lower forge",
+     "announce": "The fire giants have come down on the hold's lower forge - they blame every dverge for the fire sold to the brood! Bellows-Master Durin won't leave the bellows - keep him alive!",
      "center": [
-      538,
-      1378,
-      65.4
+      550,
+      1430,
+      84.3
      ],
-     "radius": 70,
+     "radius": 50,
      "duration_s": 180,
      "protect": {
       "template": 60157473,
@@ -1481,9 +1481,9 @@
       "name": "Bellows-Master Durin",
       "level": 25,
       "pos": [
-       538,
-       1378,
-       65.4
+       550,
+       1430,
+       84.3
       ],
       "health_mult": 8,
       "equipment": "MidSmith"
@@ -1493,19 +1493,19 @@
       "count": 3,
       "from": [
        [
-        578,
-        1447,
-        29.9
+        610,
+        1380,
+        85.5
        ],
        [
-        468,
-        1371,
-        33.5
+        525,
+        1438,
+        84.3
        ],
        [
-        503,
-        1317,
-        25.2
+        553.4,
+        1428.4,
+        84.5
        ]
       ],
       "mobs": [
@@ -1559,11 +1559,11 @@
      "objective": "Defeat Jarl Surtling of the fire giants",
      "announce": "Jarl Surtling, a fire giant in a crown of black iron: 'The dragon's brood is warmed by your fire, little smiths. We'll put it out.'",
      "center": [
-      538,
-      1378,
-      65.4
+      550,
+      1430,
+      84.3
      ],
-     "radius": 80,
+     "radius": 50,
      "time_s": 1200,
      "boss": {
       "template": 60160877,
@@ -1571,9 +1571,9 @@
       "level": 28,
       "size": 70,
       "pos": [
-       538,
-       1378,
-       65.4
+       550,
+       1430,
+       84.3
       ],
       "health_mult": 2.6,
       "guild": "of the fire giants"

@@ -10,7 +10,12 @@ extends NpcManager
 const ActionCombatMode := preload("res://game/combat/action_combat.gd")
 const Housing := preload("res://game/world/housing.gd")      # player housing: houses, lot markers (no class cache needed)
 const CampObjects := preload("res://game/world/camp_objects.gd")   # campfires, cooking pots, soulbind stones (2026-11-11)
-const GraveObjects := preload("res://game/world/grave_objects.gd")   # the Hardcore world's graveyards (2026-11-30)
+const GraveObjects := preload("res://game/world/grave_objects.gd")
+const GroundFitS := preload("res://game/world/ground_fit.gd")   # props fitted to the ground (owner 2026-12-18)   # the Hardcore world's graveyards (2026-11-30)
+const TreeSwapP := preload("res://game/tree_swap.gd")
+## Item models the client has no picture for that the story scenes stand up as trees (claude 2026-12-16: 4210
+## Spring_TreeWhite, the thorn trees of the sheerie rings, Merlin's thorn ... drew as tan slabs): model -> [species, metres]
+const PROP_TREES := {4210: ["hollytree", 7.5]}
 const HcUi := preload("res://game/ui/hc_ui.gd")                     # the Hardcore world's windows (2026-11-30)
 const Mounts := preload("res://game/world/mounts.gd")        # personal horses (ControlledHorse)
 const RUN_UNITS := 150.0                     # a mover faster than this (units / s) runs, slower walks
@@ -657,6 +662,7 @@ func _ground(st: NpcState) -> void:
 ## 2 a player.
 func _remove(oid: int, park := true, kind := 1, why := "") -> void:
 	_obj_wait.erase(oid)
+	NamePlates.bots.erase(oid)                           # (its id may be something else's next)
 	if door_oids.has(oid):
 		doors.erase(door_oids[oid])
 		door_oids.erase(oid)
@@ -943,6 +949,7 @@ func select(n: Npc) -> void:
 		return
 	target = n
 	target_object = 0
+	target_door = 0                                          # (claude 2026-12-13: a door's health filled this bar)
 	var nm := String(n.spawn.name)
 	var lower := nm.length() > 0 and nm[0] == nm[0].to_lower()
 	PlayerData.message.emit(("You target the [%s]." % nm) if lower else ("You target [%s]." % nm), "system")
@@ -1334,6 +1341,9 @@ func _message(d: Dictionary) -> void:
 		return
 	if String(d.text).begins_with("#SNG|"):               # the Song Wheel's songs (HibernianKits.cs)
 		preload("res://game/ui/song_wheel.gd").receive(String(d.text).substr(5))
+		return
+	if String(d.text).begins_with("#BOT|"):               # this object is a bot (PacketLib1124.SendNPCCreate; names options)
+		NamePlates.bots[int(String(d.text).substr(5))] = true
 		return
 	if String(d.text).begins_with("#BOTN|"):              # a realm bot's map dot: its name (AutonomousBotMapMarkers)
 		var bn := String(d.text).substr(6).split("|", true, 1)
@@ -2133,6 +2143,17 @@ func sees(a: Vector3, b: Vector3) -> bool:
 ## Your target in view, for the position packets' action flags (the server's melee needs it: AttackComponent's
 ## "IsObjectInFront && TargetInView", set from every position update - ProcessActionFlags).
 func target_in_view(from: Vector3) -> bool:
+	if target_door != 0:
+		# a keep door (claude 2026-12-13, frontier bugs): it is not an Npc, so this said "not in view" and the server
+		# refused melee and siege aim at any door more than a step away
+		var info: Dictionary = doors.get(int(door_oids.get(target_door, -1)), {})
+		if not info.has("pos"):
+			return false
+		var dp: Vector3 = info.pos
+		var toward := Vector3(from.x - dp.x, 0, from.z - dp.z)
+		if toward.length() > 0.01:
+			dp += toward.normalized() * 1.2                  # (a step on this side of the leaf: the ray must not hit the door itself)
+		return sees(from, dp + Vector3(0, 1.0, 0))
 	if target == null or not is_instance_valid(target):
 		return false
 	return sees(from, target.global_position)
@@ -2158,7 +2179,8 @@ var _obj_wait := {}                          # oid -> [its create packet, the mo
 func _add_object(d: Dictionary) -> void:
 	var t_obj := Time.get_ticks_usec()
 	var model := int(d.model) & 0x7FFF
-	if int(d.door) < 0 and not Housing.has_object(model) and not CampObjects.is_custom(model) and not GraveObjects.is_custom(model):
+	if int(d.door) < 0 and not Housing.has_object(model) and not CampObjects.is_custom(model) and not GraveObjects.is_custom(model) \
+			and not PROP_TREES.has(model):
 		var wp := WeaponModels.path_of(model)
 		if wp != "" and not WeaponModels._scenes.has(wp):
 			_remove(int(d.oid))
@@ -2199,6 +2221,8 @@ func _add_object_inner(d: Dictionary) -> void:
 		return                                                     # the zone already has it (baked, with its fixes)
 		# (never a relic: it lies on its pad - a baked world object right under it)
 	var m: Node3D = Housing.make_object(model) if Housing.has_object(model) else null   # lot markers (housing)
+	if m == null and PROP_TREES.has(model):
+		m = TreeSwapP.single(String(PROP_TREES[model][0]), oid, float(PROP_TREES[model][1]))   # a scene's thorn tree
 	if m == null and GraveObjects.is_custom(model):
 		m = GraveObjects.make(model)                               # a monument, tomb, mausoleum, the wall (grave_objects.gd)
 	if m == null and CampObjects.is_custom(model):
@@ -2212,11 +2236,35 @@ func _add_object_inner(d: Dictionary) -> void:
 	var holder := Node3D.new()
 	add_child(holder)
 	holder.add_child(m)
+	var yaw := float(Server.yaw_of(int(d.heading)))
 	var g := ground_at(p)
-	if g > -INF and absf(g - p.y) < 4.0:
-		p.y = maxf(p.y, g)
 	holder.position = p
-	holder.rotation.y = Server.yaw_of(int(d.heading))
+	holder.rotation.y = yaw
+	# ON THE GROUND (owner 2026-12-18: the scripts' props "quit floating"; the fit survey: half of them hung 10 cm or
+	# more over the ground - the server's own ground sits a little above ours, and a piece set by the ground under its
+	# middle floats downhill). Within a metre of our ground - not on a floor, a roof, a cart - it is fitted to the ground
+	# under its whole base (GroundFit: laid along it, tilted along a slope or kept upright, by its kind); else where the
+	# server says.
+	var on_land := g > -INF and p.y - g < 1.0 and p.y - g > -4.0 and absf(_grid_at(p) - g) < 0.05
+	if not on_land and g > -INF and p.y - g >= 1.0 and absf(_grid_at(p) - g) < 0.05:
+		# higher than that: on something - a floor, a rock, a roof - if there is anything under it here; nothing (the
+		# server's own ground found a crown or a ledge ours hasn't got): on the ground after all
+		var q := PhysicsRayQueryParameters3D.create(p + Vector3(0, 0.6, 0), p - Vector3(0, 1.5, 0),
+				ZoneLoader.LAYER_FLOOR | ZoneLoader.LAYER_SCENERY | ZoneLoader.LAYER_WALL)
+		var hit := holder.get_world_3d().direct_space_state.intersect_ray(q)
+		if hit.is_empty():
+			on_land = true
+		else:
+			holder.position.y = float(hit.position.y)
+	if on_land and not GraveObjects.is_custom(model) and not (model in GraveObjects.STOCK_STONES) and not (model in RELIC_MODELS):
+		var box := GroundFitS.box_of(m)
+		if box.size != Vector3.ZERO:
+			holder.transform = GroundFitS.fit(box, p, yaw, GroundFitS.kind_of(model, box),
+					func(x: float, z: float) -> float: return _grid_at(Vector3(x, 0.0, z)))
+		else:
+			holder.position.y = g
+	elif g > -INF and p.y < g and g - p.y < 4.0:
+		holder.position.y = g
 	var body := StaticBody3D.new()
 	body.collision_layer = OBJECT_PICK
 	body.collision_mask = 0
@@ -3088,10 +3136,20 @@ func _bind_door(id: int) -> void:
 	var loaders: Array = (viewer.region.zones.values() if viewer and viewer.get("region") and viewer.region else [])
 	if loaders.is_empty() and zone:
 		loaders = [zone]
+	var at: Vector3 = info.pos
 	for zl in loaders:
 		if zl and (zl as ZoneLoader).door_by_id.has(id):
-			return                                           # (the zone already knows it by that id)
-	var at: Vector3 = info.pos
+			# (the zone already knows it by that id - but only if that door stands here: claude 2026-12-13, frontier
+			# bugs - Breifine's fixture 61 is another keep's gate, so the server's door 61 took the wrong leaf)
+			var known = (zl as ZoneLoader).door_by_id[id]
+			var kd: ZoneDoor = (known[0] if known is Array and not known.is_empty() else known) as ZoneDoor
+			if kd == null or not is_instance_valid(kd):
+				return
+			var kw := kd.doorway()
+			if kw == Vector3.INF:
+				kw = kd.global_position
+			if Vector2(kw.x - at.x, kw.z - at.z).length() < DOOR_BIND_M:
+				return
 	var best: ZoneDoor = null
 	var bd := DOOR_BIND_M
 	for zl in loaders:
@@ -3116,6 +3174,13 @@ func _bind_door(id: int) -> void:
 		if by.has(old):
 			var leaves: Array = by[old]
 			by.erase(old)
+			if by.has(id):
+				# (the leaves that had this id stand elsewhere - another keep's gate: they step aside under a spare id,
+				# same piece, so their own server door can still find them)
+				var spare := 900000000 + id
+				for leaf in by[id]:
+					(leaf as ZoneDoor).door_id = spare
+				by[spare] = by[id]
 			for leaf in leaves:
 				(leaf as ZoneDoor).door_id = id
 			by[id] = leaves
@@ -3138,6 +3203,11 @@ func _door_state(d: Dictionary) -> void:
 func _siege_window(kind: String, d: Dictionary) -> void:
 	if viewer == null or viewer.ui == null:
 		return
+	# (claude 2026-12-13, siege controls) the action-combat siege controls follow the window (SiegeControl); in action
+	# combat the classic window stays hidden (GameUI.siege_window_open)
+	var ac = viewer.get("action_combat")
+	if ac != null and ac.get("siege") != null:
+		ac.siege.on_window(kind, d)
 	if kind == "siege_close":
 		viewer.ui.siege_window_close()
 	else:

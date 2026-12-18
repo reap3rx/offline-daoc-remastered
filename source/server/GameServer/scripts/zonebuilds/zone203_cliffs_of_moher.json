@@ -838,9 +838,7 @@
    ],
    "r": 560,
    "respawn": 360,
-   "spawn": {
-    "vehement guardian": 4
-   },
+   "spawn": {},
    "dress": "stone_ring"
   },
   {
@@ -924,10 +922,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "koalinth sentinel": 2,
-    "koalinth slinker": 2
-   }
+   "spawn": {}
   },
   {
    "id": "west_cliff_tops",
@@ -1003,11 +998,7 @@
    ],
    "r": 400,
    "respawn": 360,
-   "spawn": {
-    "cliff dweller elder": 1,
-    "cliff dweller hunter": 2,
-    "cliff hanger": 2
-   },
+   "spawn": {},
    "dress": "lookouts"
   },
   {
@@ -1019,11 +1010,7 @@
    ],
    "r": 400,
    "respawn": 360,
-   "spawn": {
-    "cliff dweller elder": 1,
-    "cliff dweller spearman": 3,
-    "cliff dweller": 1
-   },
+   "spawn": {},
    "dress": "trappers"
   },
   {
@@ -1035,25 +1022,8 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "fetch": 3
-   },
+   "spawn": {},
    "dress": "cairn"
-  },
-  {
-   "id": "middle_cove",
-   "kind": "wildlife",
-   "area": [
-    4000,
-    19200,
-    10400,
-    30400
-   ],
-   "spawn": {
-    "cliff dweller spearman": 5,
-    "tidal sheerie": 5
-   },
-   "spacing": 280
   },
   {
    "id": "north_cove_drowned",
@@ -1109,29 +1079,8 @@
    ],
    "r": 400,
    "respawn": 360,
-   "spawn": {
-    "koalinth tidecaller": 1,
-    "koalinth slinker": 3,
-    "tidal sheerie": 2
-   },
+   "spawn": {},
    "dress": "pests"
-  },
-  {
-   "id": "longphort",
-   "kind": "camp",
-   "at": [
-    7600,
-    9600
-   ],
-   "r": 720,
-   "respawn": 300,
-   "spawn": {
-    "Norse hersir": 1,
-    "Norse raider": 6,
-    "Norse bowman": 3,
-    "Norse skald": 1
-   },
-   "dress": "dergans"
   },
   {
    "id": "longphort_ships",
@@ -1163,32 +1112,6 @@
     "Norse raider": 3
    },
    "dress": "war_squad"
-  },
-  {
-   "id": "longphort_shingle",
-   "kind": "patrol",
-   "route": [
-    [
-     8000,
-     13600
-    ],
-    [
-     7600,
-     17200
-    ],
-    [
-     8000,
-     20800
-    ],
-    [
-     7600,
-     17200
-    ]
-   ],
-   "spawn": {
-    "Norse raider": 2,
-    "Norse huscarl": 1
-   }
   },
   {
    "id": "dummies_go",
@@ -1241,6 +1164,478 @@
    ],
    "r": 240,
    "dress": "lookouts"
+  },
+  {
+   "id": "middle_cove",
+   "kind": "wildlife",
+   "area": [
+    4000,
+    19200,
+    10400,
+    30400
+   ],
+   "spawn": {
+    "tidal sheerie": 5
+   },
+   "spacing": 280
+  },
+  {
+   "id": "longphort_shingle",
+   "kind": "patrol",
+   "route": [
+    [
+     8000,
+     13600
+    ],
+    [
+     7800,
+     15600
+    ]
+   ],
+   "spawn": {
+    "Norse raider": 2,
+    "Norse huscarl": 1
+   }
+  },
+  {
+   "id": "longphort",
+   "kind": "camp",
+   "at": [
+    7600,
+    9600
+   ],
+   "r": 720,
+   "respawn": 300,
+   "spawn": {
+    "Norse hersir": 1,
+    "Norse raider": 6,
+    "Norse bowman": 3
+   },
+   "dress": "dergans"
+  },
+  {
+   "id": "cm_a_netframe",
+   "kind": "scene",
+   "note": "Cut Nets: Nuala of the Coves's net-frame, a net on it, in Tir Urphost",
+   "at": [
+    27040,
+    19760
+   ],
+   "r": 40,
+   "props": [
+    [
+     479,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cm_a_south_rack",
+   "kind": "scene",
+   "note": "Cut Nets: the net rack at the south fishers' camp, hung with cut nets",
+   "at": [
+    8360,
+    35000
+   ],
+   "r": 40,
+   "props": [
+    [
+     479,
+     0,
+     0
+    ],
+    [
+     3470,
+     50,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "cm_a_seal_stone",
+   "kind": "scene",
+   "note": "The Broken Seal: the druids' seal-stone at the mouth of the koalinth caverns",
+   "at": [
+    25800,
+    54200
+   ],
+   "r": 30,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cm_a_burnt_farm",
+   "kind": "scene",
+   "note": "Raiders on the Cliff Tops: what's left of the last farm before the ravine",
+   "at": [
+    22600,
+    27800
+   ],
+   "r": 160,
+   "props": [
+    [
+     4222,
+     -120,
+     -60
+    ],
+    [
+     4222,
+     -40,
+     -130
+    ],
+    [
+     3480,
+     100,
+     -40
+    ],
+    [
+     3406,
+     20,
+     110
+    ]
+   ]
+  },
+  {
+   "id": "cm_overlook",
+   "kind": "clear",
+   "at": [
+    12800,
+    11600
+   ],
+   "r": 1600,
+   "names": [
+    "cliff dweller",
+    "cliff dweller hunter"
+   ]
+  },
+  {
+   "id": "cm_cairn",
+   "kind": "clear",
+   "at": [
+    15800,
+    18200
+   ],
+   "r": 1800,
+   "names": [
+    "cliff dweller",
+    "cliff dweller hunter",
+    "Grey Man"
+   ]
+  },
+  {
+   "id": "cm_ravine_head",
+   "kind": "clear",
+   "at": [
+    20800,
+    24600
+   ],
+   "r": 1600,
+   "names": [
+    "cliff dweller",
+    "cliff dweller hunter",
+    "cliff dweller spearman"
+   ]
+  },
+  {
+   "id": "cm_burnt_fields",
+   "kind": "clear",
+   "at": [
+    22400,
+    27600
+   ],
+   "r": 1400,
+   "names": [
+    "cliff dweller",
+    "cliff dweller hunter",
+    "cliff dweller spearman"
+   ]
+  },
+  {
+   "id": "cm_south_camp",
+   "kind": "clear",
+   "at": [
+    8520,
+    34800
+   ],
+   "r": 1600,
+   "names": [
+    "koalinth slinker",
+    "phaeghoul"
+   ]
+  },
+  {
+   "id": "cm_seal",
+   "kind": "clear",
+   "at": [
+    25720,
+    53880
+   ],
+   "r": 1800,
+   "names": [
+    "juvenile megafelid",
+    "moheran beast",
+    "koalinth sentinel",
+    "koalinth slinker"
+   ]
+  },
+  {
+   "id": "cm_brazier",
+   "kind": "scene",
+   "note": "The Anxious Healer: Cinead's brazier at the foot of Moher Watchtower - coals in an iron pot, a torch",
+   "at": [
+    32400,
+    15360
+   ],
+   "r": 60,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     32021,
+     0,
+     0
+    ],
+    [
+     1561,
+     60,
+     -30
+    ]
+   ]
+  },
+  {
+   "id": "cm_spring",
+   "kind": "scene",
+   "note": "The Thralls: the water-barrel and casks at the spring at the north cove's foot",
+   "at": [
+    7120,
+    18320
+   ],
+   "r": 60,
+   "props": [
+    [
+     1542,
+     0,
+     0
+    ],
+    [
+     1560,
+     50,
+     30
+    ],
+    [
+     1560,
+     -40,
+     45
+    ]
+   ]
+  },
+  {
+   "id": "cm_lookout",
+   "kind": "clear",
+   "at": [
+    14000,
+    21200
+   ],
+   "r": 1600,
+   "names": [
+    "cliff dweller",
+    "cliff dweller hunter"
+   ]
+  },
+  {
+   "id": "cm_south_rocks",
+   "kind": "clear",
+   "at": [
+    6800,
+    42000
+   ],
+   "r": 1600,
+   "names": [
+    "koalinth slinker",
+    "phaeghoul"
+   ]
+  },
+  {
+   "id": "cm_brarn",
+   "kind": "clear",
+   "at": [
+    7760,
+    49920
+   ],
+   "r": 1600,
+   "names": [
+    "koalinth slinker",
+    "phaeghoul",
+    "Brarn"
+   ]
+  },
+  {
+   "id": "cm_stacks",
+   "kind": "clear",
+   "at": [
+    4880,
+    55080
+   ],
+   "r": 1600,
+   "names": [
+    "koalinth slinker",
+    "phaeghoul"
+   ]
+  },
+  {
+   "id": "cm_moor_heart",
+   "kind": "clear",
+   "at": [
+    31600,
+    45600
+   ],
+   "r": 1400,
+   "names": [
+    "grovewood"
+   ]
+  },
+  {
+   "id": "cm_rift_edge",
+   "kind": "clear",
+   "at": [
+    51000,
+    20280
+   ],
+   "r": 1800,
+   "names": [
+    "cliff beetle"
+   ]
+  },
+  {
+   "id": "cm_grove_edge",
+   "kind": "clear",
+   "at": [
+    28000,
+    36800
+   ],
+   "r": 1400,
+   "names": [
+    "grovewood"
+   ]
+  },
+  {
+   "id": "cm_circle",
+   "kind": "clear",
+   "at": [
+    20600,
+    41400
+   ],
+   "r": 2800,
+   "names": [
+    "cliff dweller",
+    "cliff dweller hunter",
+    "phaeghoul",
+    "grovewood",
+    "Coimirceoir"
+   ]
+  },
+  {
+   "id": "cm_aoife",
+   "kind": "clear",
+   "at": [
+    45800,
+    39480
+   ],
+   "r": 1600,
+   "names": [
+    "aughisky",
+    "cliff beetle",
+    "Aoife"
+   ]
+  },
+  {
+   "id": "cm_nets",
+   "kind": "clear",
+   "at": [
+    14400,
+    40000
+   ],
+   "r": 1600,
+   "names": [
+    "cliff dweller",
+    "cliff dweller hunter",
+    "phaeghoul"
+   ]
+  },
+  {
+   "id": "cm_whelihan_gone",
+   "kind": "clear",
+   "at": [
+    25840,
+    31560
+   ],
+   "r": 480,
+   "names": [
+    "Chief Whelihan"
+   ]
+  },
+  {
+   "id": "cm_salvage_heap",
+   "kind": "scene",
+   "note": "The Gold-Lined Horn: the wreckers' salvage heap behind the dwellers' nets - crates (one burned GANNET) and sacks",
+   "at": [
+    14640,
+    39840
+   ],
+   "r": 80,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ],
+    [
+     3473,
+     40,
+     25
+    ],
+    [
+     3470,
+     -35,
+     30
+    ],
+    [
+     3470,
+     -20,
+     -40
+    ],
+    [
+     1542,
+     55,
+     -30
+    ]
+   ]
+  },
+  {
+   "id": "cm_pethos_crate",
+   "kind": "scene",
+   "note": "Pethos sits on an empty crate in town (The Gold-Lined Horn)",
+   "at": [
+    26680,
+    19520
+   ],
+   "r": 20,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ]
+   ]
   }
  ]
 }

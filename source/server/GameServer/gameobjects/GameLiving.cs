@@ -270,18 +270,8 @@ namespace DOL.GS
                 return spell.CastTime;
             }
 
-            if (spellHandler.IsQuickCasting)
-            {
-                // Most casters have access to the Quickcast ability (or the Necromancer equivalent, Facilitate Painworking).
-                // This ability will allow you to cast a spell without interruption.
-                // http://support.darkageofcamelot.com/kb/article.php?id=022
-
-                // A: You're right. The answer I should have given was that Quick Cast reduces the time needed to cast to a flat two seconds,
-                // and that a spell that has been quick casted cannot be interrupted. ...
-                // http://www.camelotherald.com/news/news_article.php?storyid=1383
-
-                return 2000;
-            }
+            // (claude 2026-12-11, bug doc: quickcast toggle) Quickcast no longer sets a flat 2 s: it is applied at the end,
+            // after dexterity, casting speed and the 40% floor (below).
 
             // Q: Would you please give more detail as to how dex affects a caster?
             // For instance, I understand that when I have my dex maxed I will cast 25% faster.
@@ -298,7 +288,8 @@ namespace DOL.GS
             double dexterityModifier = 1 - (GetModified(eProperty.Dexterity) - 60) / 600.0;
             double bonusModifier = 1 - GetModified(eProperty.CastingSpeed) * 0.01;
             castTime *= dexterityModifier * bonusModifier;
-            return (int) Math.Max(castTime, spell.CastTime * 0.4); // Capped at 40% of the delve speed.
+            int capped = (int) Math.Max(castTime, spell.CastTime * 0.4); // Capped at 40% of the delve speed.
+            return spellHandler.IsQuickCasting ? QuickCastECSGameEffect.Faster(capped) : capped;   // (claude 2026-12-11, bug doc: quickcast toggle - x1.5 speed)
         }
 
         public virtual int MeleeAttackRange => 200 + DragonCombatGeometry.TargetReach(TargetObject);

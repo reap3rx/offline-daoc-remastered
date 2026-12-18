@@ -16,6 +16,9 @@ var _ammo_list: ItemList
 var _ammo: Array = []
 var _time_left := 0.0
 var _action := 0
+var _move_buttons: Array = []           # MOVE / STOP: off for a weapon that can't move (claude 2026-12-13, siege controls)
+var _queued := 0                        # the server's queued aim (1) / fire (2)
+var _quiet_hide := false                # hidden by the server's close (or the action-combat HUD): not a release
 
 
 func build() -> void:
@@ -44,7 +47,23 @@ func build() -> void:
 		var action: int = buttons[i][1]
 		b.pressed.connect(func(): _command(action))
 		add_child(b)
+		if action == 5 or action == 9:
+			_move_buttons.append(b)
 	set_window_size(BODY)
+	closed.connect(_on_closed)              # (claude 2026-12-13, siege controls) the X lets go of the weapon
+
+
+## Closed by you (its X, Esc): you let go of the weapon (RELEASE). Closed by the server or hidden for the action-combat
+## siege HUD: nothing sent. (claude 2026-12-13, siege controls)
+func _on_closed() -> void:
+	if not _quiet_hide and Server.client != null:
+		Server.client.call("SiegeCommand", 8, 0)
+
+
+func server_hide() -> void:
+	_quiet_hide = true
+	hide_window()
+	_quiet_hide = false
 
 
 func _command(action: int) -> void:
@@ -59,7 +78,7 @@ func _command(action: int) -> void:
 
 
 ## The server's SiegeWeaponInterface packet (DaocClient: siege_window).
-func show_siege(d: Dictionary) -> void:
+func show_siege(d: Dictionary, open_it := true) -> void:
 	var nm := String(d.get("name", "siege weapon"))
 	_title.text = nm.to_upper()
 	_action = int(d.get("action", 0))
@@ -73,14 +92,22 @@ func show_siege(d: Dictionary) -> void:
 		_ammo_list.select(int(keep[0]))
 	elif _ammo_list.item_count > 0:
 		_ammo_list.select(0)
+	# (claude 2026-12-13, siege controls) the packet's can_move: MOVE / STOP only for a catapult or ballista
+	for b in _move_buttons:
+		(b as Button).disabled = not bool(d.get("can_move", true))
+	_queued = int(d.get("queued", 0))
 	_show_state()
-	if not visible:
+	if open_it and not visible:
 		show_window()
 
 
 func _show_state() -> void:
 	var what: String = ACTIONS[_action] if _action >= 0 and _action < ACTIONS.size() else "BUSY"
 	_state.text = what if _time_left <= 0.05 else "%s  %.1fS" % [what, _time_left]
+	if _queued & 1:
+		_state.text += "  AIM NEXT"
+	if _queued & 2:
+		_state.text += "  FIRE NEXT"
 
 
 func _process(delta: float) -> void:

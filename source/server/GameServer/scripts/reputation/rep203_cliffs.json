@@ -192,7 +192,6 @@
   "cm_brarn": "seers_of_moher",
   "cm_dweller_raids": "watch_of_moher",
   "cm_norse_silver": "watch_of_moher",
-  "cm_spearmen": "watch_of_moher",
   "cm_whelihan": "watch_of_moher",
   "cm_longphort_scout": "watch_of_moher",
   "cm_thralls": "watch_of_moher",
@@ -201,7 +200,12 @@
   "cm_rift": "seers_of_moher",
   "cm_aoife": "seers_of_moher",
   "cm_fog_stone": "seers_of_moher",
-  "cm_grey_man": "seers_of_moher"
+  "cm_grey_man": "watch_of_moher",
+  "cm_broken_seal": "seers_of_moher",
+  "cm_anxious_healer": "watch_of_moher",
+  "cm_rt_envoy": "seers_of_moher",
+  "cm_drinking_horn": "watch_of_moher",
+  "cm_clear_day": "watch_of_moher"
  },
  "events": {
   "cliffs_of_moher_cliff_dwellers": "watch_of_moher",

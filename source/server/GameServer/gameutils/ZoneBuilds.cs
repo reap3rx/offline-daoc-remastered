@@ -288,7 +288,7 @@ namespace DOL.GS
                 }
             }
             Done = true;
-            // where every prop went (zone, site, model, name, zone-local x y): zone-props.txt beside the server, to check a
+            // where every prop went (zone, site, model, zone-local x y z, heading, name): zone-props.txt beside the server, to check a
             // camp's pieces against the zone's own without going there
             try
             {
@@ -465,6 +465,8 @@ namespace DOL.GS
                     bool night = region.IsNightTime;
                     foreach (var (n, atNight) in rep.Timed)
                     {
+                        if (SteppedAside.ContainsKey(n))
+                            continue;                        // (a story person stands in its place - StoryQuestManager.StepAside)
                         bool want = atNight == night;
                         if (!want && n.ObjectState == GameObject.eObjectState.Active && n.IsAlive && !n.InCombat)
                             n.RemoveFromWorld();
@@ -477,6 +479,10 @@ namespace DOL.GS
                 }, 5000);
             return rep;
         }
+
+        /// <summary>The zone's own that a story person has replaced (claude 2026-12-09: Lough Derg's Gravewarden came back
+        /// at night beside the story's, because the night timer put it back) - the timer leaves these alone.</summary>
+        public static readonly System.Collections.Concurrent.ConcurrentDictionary<GameNPC, bool> SteppedAside = new();
 
         // ------------------------------------------------------------------ a roaming leader's companions
 
@@ -788,8 +794,13 @@ namespace DOL.GS
                             return false;
                     return true;
                 }
-                var spot = ZoneProps.LevelSpot(g, cx + p.Dx, cy + p.Dy, foot, max, 240, 60, Clear)
-                    ?? ZoneProps.LevelSpot(g, cx + p.Dx, cy + p.Dy, foot, max, 480, 60, Clear);
+                bool scene = s.Kind == "scene";
+                var spot = scene
+                    ? ZoneProps.LevelSpot(g, cx + p.Dx, cy + p.Dy, foot, max, 120, 30, Clear)
+                      ?? ZoneProps.LevelSpot(g, cx + p.Dx, cy + p.Dy, foot, max * 1.5, 160, 40, Clear)
+                      ?? (g(cx + p.Dx, cy + p.Dy) != null ? ((double X, double Y)?) (cx + p.Dx, cy + p.Dy) : null)   // (a scene's piece stays put)
+                    : ZoneProps.LevelSpot(g, cx + p.Dx, cy + p.Dy, foot, max, 240, 60, Clear)
+                      ?? ZoneProps.LevelSpot(g, cx + p.Dx, cy + p.Dy, foot, max, 480, 60, Clear);
                 double? h = spot == null ? null : g(spot.Value.X, spot.Value.Y);
                 if (spot == null || h == null)
                 {
@@ -807,7 +818,7 @@ namespace DOL.GS
                     _props.Add(o);
                     standing.Add((spot.Value.X, spot.Value.Y, foot, true, big));
                     lock (_propLog)
-                        _propLog.AppendLine($"{zone.ID} {s.Id} {p.Model} {p.Name} {(int) spot.Value.X} {(int) spot.Value.Y}");
+                        _propLog.AppendLine($"{zone.ID} {s.Id} {p.Model} {(int) spot.Value.X} {(int) spot.Value.Y} {(int) h.Value} {p.Heading} {p.Name}");   // (zone units; the client's ground-fit survey reads it)
                 }
             }
             if (dropped > 0)
@@ -822,6 +833,14 @@ namespace DOL.GS
         {
             if (s.At == null || s.Dress == null && s.Props.Count == 0)
                 return;
+            // a story's scene stands where the story put it, beside its people (claude 2026-12-10: the photo tour found
+            // Old Penry's stone and fire, the ford cairn and others moved ~10 m off to level ground, away from the person
+            // the page puts beside them); only its pieces settle, a step or two, onto footing of their own
+            if (s.Kind == "scene")
+            {
+                s.Centre = s.At;
+                return;
+            }
             Vector3 c0 = Ground(zone, pool, zone.XOffset + s.At[0], zone.YOffset + s.At[1]);
             var (cx, cy, moved, level) = ZoneProps.CampCentre(LevelGround(zone, c0.Z), s.At[0], s.At[1], s.R, s.Dress);
             s.Centre = new[] { (int) cx, (int) cy };

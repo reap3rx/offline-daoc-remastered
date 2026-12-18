@@ -112,15 +112,23 @@ public class UT_StoryRework
                             if (r.If != null || r.Unless != null)
                                 conditional++;
                         }
-                        // a conditional reply is never the only way on
+                        // a conditional reply is never the only way on - unless its twin is there for everyone else
+                        // (the same terms as If on one and Unless on the other: "I'll go" to Granny, "I'll go" to Lilib)
                         var on = n.Replies.Where(r => r.Role != "leave").ToList();
                         if (on.Count > 0)
-                            Assert.That(on.Any(r => r.If == null && r.Unless == null), $"{file} {q.Id}/{where}/{n.Id}: a way on for everyone");
+                            Assert.That(on.Any(r => r.If == null && r.Unless == null)
+                                        || on.Any(a => a.If != null && a.Unless == null && on.Any(b => b.If == null && b.Unless == a.If)),
+                                $"{file} {q.Id}/{where}/{n.Id}: a way on for everyone");
                     }
             foreach (StoryNpcDef d in f.Npcs)
             {
                 Terms($"{file} {d.Id} shown_if", d.ShownIf, quests);
                 Terms($"{file} {d.Id} hidden_if", d.HiddenIf, quests);
+                foreach (AltSay a in d.Idles ?? new List<AltSay>())
+                {
+                    Terms($"{file} {d.Id} idles", a.If, quests);
+                    Assert.That(a.Say, Is.Not.Null.And.Not.Empty, $"{file} {d.Id}: an afterwards line");
+                }
             }
         }
         Assert.That(conditional, Is.GreaterThan(0), "some replies only for some characters");
@@ -192,7 +200,8 @@ public class UT_StoryRework
             Assert.That(w.Level, Is.EqualTo(quests[real].Level), w.Id + ": offered from the real one's level");
             Assert.That(w.Talk[0].Replies.Any(r => r.Go == "@more"), w.Id + ": any other news");
         }
-        Assert.That(quests.Values.Where(q => q.Unless != null).All(q => q.Giver == "crier"), "only the crier's words have unless");
+        // (round 3: a story quest may have its own unless - not offered while another quest is under way - so this
+        // only checks the crier's words above)
     }
 
     [Test]

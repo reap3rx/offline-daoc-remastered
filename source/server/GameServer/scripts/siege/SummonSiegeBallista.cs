@@ -10,6 +10,8 @@ namespace DOL.GS.Spells
             : base(caster, spell, line) { }
 
 
+        private Point3D _spot; // (claude 2026-12-13, siege controls) where the engine is set up
+
         public override bool StartSpell(GameLiving target)
         {
             if (!Caster.CurrentZone.IsOF || Caster.CurrentRegion.IsDungeon)
@@ -17,6 +19,14 @@ namespace DOL.GS.Spells
 			    MessageToCaster("You cannot use siege weapons here!", PacketHandler.eChatType.CT_SpellResisted);
 			    return false;
 		    }
+            // (claude 2026-12-13, siege controls) set up where the client chose (/siegeplace), within 20 m - or at the
+            // caster's feet as always when no point was sent
+            if (!PlayerSiegeControls.TryTakePlacement(Caster, out _spot, out string placeError))
+            {
+                MessageToCaster(placeError, PacketHandler.eChatType.CT_SpellResisted);
+                return false;
+            }
+
             
             foreach (AbstractArea area in Caster.CurrentAreas)
             {
@@ -43,18 +53,18 @@ namespace DOL.GS.Spells
             base.ApplyEffectOnTarget(target);
             
             GameSiegeBallista bal = new GameSiegeBallista();
-            bal.X = Caster.X;
-            bal.Y = Caster.Y;
-            bal.Z = Caster.Z;
-            bal.Heading = Caster.Heading;
+            Point3D spot = _spot ?? new Point3D(Caster.X, Caster.Y, Caster.Z); // (claude 2026-12-13, siege controls)
+            bal.X = spot.X;
+            bal.Y = spot.Y;
+            bal.Z = spot.Z;
+            bal.Heading = PlayerSiegeControls.PlacedHeading(Caster, spot);
             bal.CurrentRegion = Caster.CurrentRegion;
             bal.Model = 0x0A55;
             bal.Level = 3;
             bal.Name = "field ballista";
             bal.Realm = Caster.Realm;
             bal.AddToWorld();
-            if(Caster is GamePlayer player)
-                bal.TakeControl(player);
+            PlayerSiegeControls.ControlIfNear(bal, Caster); // (claude 2026-12-13, siege controls) placed away: walk to it
         }
 
         public override bool CheckBeginCast(GameLiving selectedTarget)

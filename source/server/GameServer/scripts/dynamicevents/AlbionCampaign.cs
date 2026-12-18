@@ -81,7 +81,7 @@ namespace DOL.GS.DynamicEvents
             },
             Seat = new[] { 760.0, 1230.0, 117.7 },
             MarshalName = "Sir Percival", MarshalGuild = "Marshal of the Lake Host", MarshalAt = new[] { 905.0, 760.0, 53.1, 1024 },
-            MarshalGreet = "Morgana sits at the Gate of Annwn on the south shore, and every hound and cythraul in this valley is hers. The Lady's knights have come " +
+            MarshalGreet = "Morgana holds the Gate of Annwn on the south shore, and every hound and cythraul in this valley is hers. The Lady's knights have come " +
                            "from every hall in Albion, and we take the lake back a shore at a time - the Afanc's shore, the bwgan hills, the western shore, the fay wood - " +
                            "then the Gate itself. It all goes back if we stop. Will you give the word? Say [for the Lady].",
             MarshalShout = "Horns! The Lake Host marches! North shore first - and no one turns back!",
@@ -89,8 +89,8 @@ namespace DOL.GS.DynamicEvents
             TooLow = "Morgana's hounds would have your bones before the first shore. Come back at level {0}, and the Host will march behind you.",
             Marching = "The Lake Host is already on the shore. Go and join it.",
             NoOne = "No one went up the north shore. The Lake Host stands down at the merchants.",
-            Victorious = "Morgana le Fay is broken at the Gate of Annwn! The Lake Host holds Llyn Barfog, and her mist is lifting off the water. The Gate is shut - for now.",
-            Expired = "The mist comes back over Llyn Barfog, shore by shore. Morgana has mended her gate, and the Host must march again.",
+            Victorious = "Morgana le Fay is broken at the Gate of Annwn! The Lake Host holds Llyn Barfog, and her mist is lifting off the water. Her two stones stand empty - for now.",
+            Expired = "The mist comes back over Llyn Barfog, shore by shore. Morgana's host has the shores again, and the Host must march again.",
             PushedOut = "The Lake Host has been driven off the shores of Llyn Barfog. It falls back on the merchants.",
             CounterWord = "Morgana's host strikes back at {0}!", HeldWord = "Holding {0} - {1} in {2}",
             Started = "The Lake Host marches on Llyn Barfog! {0} has Sir Percival's word. The Banner-Knight forms up for the Afanc's Shore - every sword is wanted.",
@@ -98,8 +98,8 @@ namespace DOL.GS.DynamicEvents
             {
                 new SiegeNpcDef
                 {
-                    Kind = "marks", Name = "Quartermaster Elaine of the Lake", Guild = "the Knights of the Lake", Model = 38, Pos = new[] { -6.0, 4.0 },
-                    Greet = "The Gate of Annwn, shut, and us standing on it. Marks of Valor, and the Lake's best - take it before the mist comes back.",
+                    Kind = "marks", Name = "Quartermaster Gwenddydd of the Lake", Guild = "the Knights of the Lake", Model = 38, Pos = new[] { -6.0, 4.0 },
+                    Greet = "Her stones on the crest, empty, and us standing by them. Marks of Valor, and the Lake's best - take it before the mist comes back.",
                     Stock = new()
                     {
                         new SiegeStockDef { Item = "lb007_mantle_of_the_lake_host", Price = 260 },
@@ -112,8 +112,8 @@ namespace DOL.GS.DynamicEvents
                 },
                 new SiegeNpcDef
                 {
-                    Kind = "idle", Name = "Maiden Nimue's Herald", Guild = "the Maidens of the Lake", Model = 38, Pos = new[] { 5.0, 5.0 },
-                    Greet = "Listen. No hounds. For the first time in a hundred years the lake is only a lake. My Lady sends her thanks - and says Morgana is not dead, only beaten."
+                    Kind = "idle", Name = "the Lady's Herald", Guild = "the Maidens of the Lake", Model = 38, Pos = new[] { 5.0, 5.0 },
+                    Greet = "Listen. No hounds. For the first time in a hundred years the lake is only a lake. The Maidens send their thanks - and say Morgana is not dead, only beaten."
                 }
             }
         };
@@ -171,7 +171,7 @@ namespace DOL.GS.DynamicEvents
                 },
                 new SiegeNpcDef
                 {
-                    Kind = "idle", Name = "Sir Wystan", Guild = "the Dragon-Watch", Model = 9, Pos = new[] { 5.0, 5.0 },
+                    Kind = "idle", Name = "Sir Hereward", Guild = "the Dragon-Watch", Model = 9, Pos = new[] { 5.0, 5.0 },
                     Greet = "Hear that? Nothing. No drums. South of here, past the knockers' hollow, Golestandt's lair is open, and he knows it. " +
                             "I'd wait for friends, if I were you. I didn't, once."
                 }
@@ -404,7 +404,7 @@ namespace DOL.GS.DynamicEvents
             long now = Environment.TickCount64;
             if (!_giverSince.TryGetValue(c, out long since))
                 _giverSince[c] = since = now;
-            if (!near.Any(p => p is GamePlayer) && now - since < 15 * 60_000)
+            if (!near.Any(p => p is GamePlayer) && (c.Def.Id == RaidChain || now - since < 15 * 60_000))   // a raid always needs a player to lead it (its arena is a story scene)
                 return "We wait for someone to lead it.";
             return null;
         }

@@ -92,11 +92,16 @@
    "disabled": false,
    "done": "2026-11-08",
    "fit": {
+    "depth": -0.21,
+    "flare": 0.54,
     "fwd": 0.45,
     "height": 0.34,
-    "lr": 0.69,
+    "lr": 0.48,
     "size": -0.56,
-    "up": 1.0
+    "tilt": -0.33,
+    "up": 1.0,
+    "volume": 2.0,
+    "width": -0.38
    },
    "node": "new_hair_22"
   },

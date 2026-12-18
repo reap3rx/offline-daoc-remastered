@@ -634,17 +634,6 @@
    "dress": "trappers"
   },
   {
-   "id": "bounty_camp",
-   "kind": "scene",
-   "note": "Out of the Red Daggers: the bounty hunters' camp on Sigrid's trail",
-   "at": [
-    31600,
-    41920
-   ],
-   "r": 200,
-   "dress": "bandits"
-  },
-  {
    "id": "fenrir_hunt_camp",
    "kind": "scene",
    "note": "Sleipnir's Get: the fenrir hunting camp at the plain's edge",
@@ -689,17 +678,6 @@
    "dress": "cairn"
   },
   {
-   "id": "mystic_fire",
-   "kind": "scene",
-   "note": "The Mystics: the fenrir mystics' reading-fire",
-   "at": [
-    15680,
-    35520
-   ],
-   "r": 200,
-   "dress": "wicker_circle"
-  },
-  {
    "id": "frost_stone",
    "kind": "scene",
    "note": "The Frost-Stones: a frost-stone on the Wraith Moor",
@@ -720,6 +698,379 @@
    ],
    "r": 200,
    "dress": "outlaws"
+  },
+  {
+   "id": "rk_host_line",
+   "kind": "scene",
+   "note": "The King's Host's line beside the trappers' camp: two tents, the Host's banner, the Host's fire",
+   "at": [
+    45600,
+    35200
+   ],
+   "r": 400,
+   "props": [
+    [
+     1600,
+     -200,
+     -400
+    ],
+    [
+     1600,
+     240,
+     0
+    ],
+    [
+     4276,
+     -400,
+     0
+    ],
+    [
+     32011,
+     0,
+     320
+    ]
+   ]
+  },
+  {
+   "id": "rk_host_stake",
+   "kind": "scene",
+   "note": "The Host's stake at the east edge of the camp: a fence the prisoners sit by",
+   "at": [
+    46000,
+    35920
+   ],
+   "r": 80,
+   "props": [
+    [
+     4222,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "rk_halldis_fire",
+   "kind": "scene",
+   "note": "Seithkona Halldis's fire at the trappers' camp's south-west edge",
+   "at": [
+    43320,
+    36840
+   ],
+   "r": 60,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bounty_camp",
+   "kind": "scene",
+   "note": "Out of the Red Daggers: the Red Dagger hunters' camp at the Run's east edge, waiting on Thyri",
+   "at": [
+    31600,
+    41920
+   ],
+   "r": 200,
+   "dress": "bandits"
+  },
+  {
+   "id": "rk_c_fells",
+   "kind": "clear",
+   "at": [
+    56800,
+    25000
+   ],
+   "r": 2000,
+   "names": [
+    "icestrider chiller",
+    "icestrider frostweaver",
+    "icestrider interceptor",
+    "winter wolf"
+   ]
+  },
+  {
+   "id": "rk_c_den",
+   "kind": "clear",
+   "at": [
+    39800,
+    50000
+   ],
+   "r": 2200,
+   "names": [
+    "frost bound bear"
+   ]
+  },
+  {
+   "id": "rk_c_rise",
+   "kind": "clear",
+   "at": [
+    40000,
+    33200
+   ],
+   "r": 1800,
+   "names": [
+    "windswept wraith",
+    "chillsome wight",
+    "frore lich"
+   ]
+  },
+  {
+   "id": "rk_c_bounty",
+   "kind": "clear",
+   "at": [
+    31600,
+    41920
+   ],
+   "r": 1800,
+   "names": [
+    "savage winterwolf",
+    "windswept wraith",
+    "frost bound bear"
+   ]
+  },
+  {
+   "id": "rk_c_ridge",
+   "kind": "clear",
+   "at": [
+    16400,
+    25800
+   ],
+   "r": 2000,
+   "names": [
+    "fenrir soldier",
+    "fenrir mystic",
+    "savage winterwolf"
+   ]
+  },
+  {
+   "id": "rk_c_climb",
+   "kind": "clear",
+   "at": [
+    17320,
+    26720
+   ],
+   "r": 1400,
+   "names": [
+    "fenrir soldier",
+    "fenrir mystic",
+    "savage winterwolf"
+   ]
+  },
+  {
+   "id": "rk_c_bowlpath",
+   "kind": "clear",
+   "at": [
+    12800,
+    27600
+   ],
+   "r": 1800,
+   "names": [
+    "fenrir soldier",
+    "fenrir mystic",
+    "savage winterwolf"
+   ]
+  },
+  {
+   "id": "rk_c_run",
+   "kind": "clear",
+   "at": [
+    28000,
+    40000
+   ],
+   "r": 2000,
+   "names": [
+    "savage winterwolf",
+    "windswept wraith"
+   ]
+  },
+  {
+   "id": "rk_c_trap",
+   "kind": "clear",
+   "at": [
+    34000,
+    37600
+   ],
+   "r": 2000,
+   "names": [
+    "windswept wraith",
+    "chillsome wight",
+    "frore lich",
+    "savage winterwolf",
+    "windswept wraith",
+    "frost bound bear"
+   ]
+  },
+  {
+   "id": "rk_c_barrow",
+   "kind": "clear",
+   "at": [
+    31000,
+    23680
+   ],
+   "r": 2200,
+   "names": [
+    "windswept wraith",
+    "chillsome wight",
+    "frore lich"
+   ]
+  },
+  {
+   "id": "rk_pens",
+   "kind": "scene",
+   "note": "The Pens: the fenrir's thrall-pen in the Fenrir Camp - three lengths of fence and a hide rack",
+   "at": [
+    13400,
+    33400
+   ],
+   "r": 320,
+   "props": [
+    [
+     4222,
+     160,
+     0
+    ],
+    [
+     4222,
+     -80,
+     139
+    ],
+    [
+     4222,
+     -80,
+     -139
+    ],
+    [
+     479,
+     -200,
+     280
+    ]
+   ]
+  },
+  {
+   "id": "rk_c_pens",
+   "kind": "clear",
+   "at": [
+    13400,
+    33400
+   ],
+   "r": 1800,
+   "names": [
+    "fenrir soldier",
+    "fenrir mystic",
+    "savage winterwolf",
+    "dire wolverine"
+   ]
+  },
+  {
+   "id": "rk_c_ford",
+   "kind": "clear",
+   "at": [
+    22400,
+    34400
+   ],
+   "r": 1800,
+   "names": [
+    "fenrir soldier",
+    "fenrir mystic",
+    "savage winterwolf",
+    "windswept wraith"
+   ]
+  },
+  {
+   "id": "rk_c_reading",
+   "kind": "clear",
+   "at": [
+    15680,
+    35520
+   ],
+   "r": 1800,
+   "names": [
+    "fenrir soldier",
+    "fenrir mystic",
+    "savage winterwolf"
+   ]
+  },
+  {
+   "id": "mystic_fire",
+   "kind": "scene",
+   "note": "The Moon-Reader: the fenrir mystics' reading-fire in the Fenrir Camp, where the Moonbinder comes",
+   "at": [
+    15680,
+    35520
+   ],
+   "r": 200,
+   "dress": "wicker_circle"
+  },
+  {
+   "id": "rk_barrow",
+   "kind": "scene",
+   "note": "The First Holders: Jarl Heming's barrow on the Wraith Moor - a cairn, and its torch",
+   "at": [
+    31680,
+    23400
+   ],
+   "r": 200,
+   "props": [
+    [
+     1561,
+     160,
+     120
+    ]
+   ],
+   "dress": "cairn"
+  },
+  {
+   "id": "rk_foal_pen",
+   "kind": "scene",
+   "note": "Sleipnir's Get: Hroald's pen for the foal at the trappers' camp's west edge",
+   "at": [
+    42760,
+    37280
+   ],
+   "r": 120,
+   "props": [
+    [
+     4222,
+     -120,
+     -80
+    ],
+    [
+     4222,
+     120,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "rk_c_watch",
+   "kind": "clear",
+   "at": [
+    16160,
+    14400
+   ],
+   "r": 1800,
+   "names": [
+    "sleipneirsson",
+    "frost stallion",
+    "mature wyvern"
+   ]
+  },
+  {
+   "id": "rk_c_huntcamp",
+   "kind": "clear",
+   "at": [
+    20200,
+    19400
+   ],
+   "r": 1400,
+   "names": [
+    "fenrir soldier",
+    "fenrir mystic",
+    "savage winterwolf"
+   ]
   }
  ]
 }

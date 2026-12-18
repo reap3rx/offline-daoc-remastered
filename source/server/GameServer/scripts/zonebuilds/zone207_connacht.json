@@ -150,7 +150,11 @@
   "lough wolf": {
    "from": "lough wolf",
    "tier": "blue",
-   "roam": 450
+   "roam": 450,
+   "aggro": [
+    0,
+    0
+   ]
   },
   "fishing bear forager": {
    "from": "fishing bear forager",
@@ -560,6 +564,47 @@
    "from": "merucha",
    "tier": "yellow",
    "roam": 350
+  },
+  "tent raider": {
+   "from": "siabra raider",
+   "tier": "blue",
+   "faction": "raiders",
+   "aggro": [
+    85,
+    500
+   ],
+   "name": "siabra raider"
+  },
+  "circle idolater": {
+   "from": "azure idolater",
+   "tier": "blue",
+   "faction": "azure",
+   "aggro": [
+    90,
+    500
+   ],
+   "name": "azure idolater"
+  },
+  "circle wickerman": {
+   "from": "phantom wickerman",
+   "tier": "blue",
+   "faction": "azure",
+   "aggro": [
+    90,
+    500
+   ],
+   "roam": 200,
+   "name": "phantom wickerman"
+  },
+  "cart harvester": {
+   "from": "curmudgeon harvester",
+   "tier": "green",
+   "faction": "curmudgeons",
+   "aggro": [
+    80,
+    450
+   ],
+   "name": "curmudgeon harvester"
   }
  },
  "sites": [
@@ -652,7 +697,7 @@
     ]
    ],
    "spawn": {
-    "curmudgeon harvester": 2
+    "cart harvester": 2
    }
   },
   {
@@ -704,7 +749,7 @@
    "r": 240,
    "respawn": 240,
    "spawn": {
-    "lugradan whelp": 6
+    "lugradan whelp": 9
    }
   },
   {
@@ -716,9 +761,7 @@
    ],
    "r": 240,
    "respawn": 240,
-   "spawn": {
-    "lugradan whelp": 6
-   }
+   "spawn": {}
   },
   {
    "id": "whelp_den_2",
@@ -730,7 +773,7 @@
    "r": 240,
    "respawn": 240,
    "spawn": {
-    "lugradan whelp": 6
+    "lugradan whelp": 9
    }
   },
   {
@@ -787,7 +830,6 @@
    "spawn": {
     "villainous youth": 6,
     "rowdy": 3,
-    "gang boss": 1,
     "gang hound": 2
    },
    "dress": "outlaws"
@@ -802,8 +844,7 @@
    "r": 280,
    "respawn": 300,
    "spawn": {
-    "villainous youth": 3,
-    "rowdy": 1
+    "villainous youth": 4
    },
    "dress": "lookouts"
   },
@@ -817,8 +858,7 @@
    "r": 280,
    "respawn": 300,
    "spawn": {
-    "villainous youth": 3,
-    "gang hound": 1
+    "villainous youth": 3
    },
    "dress": "lookouts"
   },
@@ -844,8 +884,7 @@
     ]
    ],
    "spawn": {
-    "rowdy": 1,
-    "villainous youth": 2
+    "villainous youth": 3
    }
   },
   {
@@ -941,8 +980,7 @@
    "respawn": 300,
    "spawn": {
     "skeletal pawn": 5,
-    "skeletal minion": 2,
-    "ghostly siabra": 1
+    "skeletal minion": 2
    },
    "dress": "stone_ring"
   },
@@ -1041,28 +1079,20 @@
    },
    "route": [
     [
-     32800,
-     40000
+     18800,
+     38400
     ],
     [
-     36000,
-     35200
+     21600,
+     40400
     ],
     [
-     40000,
-     30400
+     24000,
+     38800
     ],
     [
-     42400,
-     25600
-    ],
-    [
-     40000,
-     30400
-    ],
-    [
-     36000,
-     35200
+     21600,
+     40400
     ]
    ]
   },
@@ -1210,9 +1240,7 @@
    ],
    "r": 240,
    "respawn": 900,
-   "spawn": {
-    "Broc the Woodcutter": 1
-   },
+   "spawn": {},
    "dress": "woodcutter"
   },
   {
@@ -1225,9 +1253,9 @@
    "r": 560,
    "respawn": 360,
    "spawn": {
-    "azure idolater": 5,
+    "circle idolater": 5,
     "azure acolyte": 3,
-    "phantom wickerman": 2
+    "circle wickerman": 2
    },
    "dress": "wicker_circle"
   },
@@ -1241,8 +1269,8 @@
    "r": 480,
    "respawn": 360,
    "spawn": {
-    "phantom wickerman": 3,
-    "azure idolater": 3
+    "circle wickerman": 3,
+    "circle idolater": 3
    },
    "dress": "wicker_circle"
   },
@@ -1270,8 +1298,16 @@
      10960
     ],
     [
+     23600,
+     9200
+    ],
+    [
+     25600,
+     7680
+    ],
+    [
      27600,
-     8000
+     7400
     ],
     [
      31600,
@@ -1279,11 +1315,19 @@
     ],
     [
      27600,
-     8000
+     7400
+    ],
+    [
+     25600,
+     7680
+    ],
+    [
+     23600,
+     9200
     ]
    ],
    "spawn": {
-    "azure idolater": 1,
+    "circle idolater": 1,
     "azure acolyte": 2
    }
   },
@@ -1294,7 +1338,7 @@
     28200,
     7800
    ],
-   "r": 1200,
+   "r": 1600,
    "names": [
     "Voice of the Azure"
    ]
@@ -1364,22 +1408,22 @@
    "r": 240,
    "respawn": 300,
    "spawn": {
-    "manes demon": 3,
-    "grumoz demon": 1
+    "manes demon": 4,
+    "grumoz demon": 2
    }
   },
   {
    "id": "demon_pack_1",
    "kind": "camp",
    "at": [
-    42400,
-    14400
+    43000,
+    16000
    ],
    "r": 240,
    "respawn": 300,
    "spawn": {
-    "manes demon": 3,
-    "grumoz demon": 1
+    "manes demon": 4,
+    "grumoz demon": 2
    }
   },
   {
@@ -1392,23 +1436,9 @@
    "r": 240,
    "respawn": 300,
    "spawn": {
-    "manes demon": 3,
-    "grumoz demon": 1
+    "manes demon": 4,
+    "grumoz demon": 2
    }
-  },
-  {
-   "id": "demon_gate_lord",
-   "kind": "camp",
-   "at": [
-    39000,
-    16800
-   ],
-   "r": 240,
-   "respawn": 1200,
-   "spawn": {
-    "Grimlach of the Gate": 1
-   },
-   "time": "night"
   },
   {
    "id": "gate_spill",
@@ -1420,7 +1450,7 @@
     20000
    ],
    "spawn": {
-    "manes demon": 8,
+    "manes demon": 13,
     "anger sprite": 11
    },
    "spacing": 260
@@ -1435,8 +1465,7 @@
    "r": 480,
    "respawn": 360,
    "spawn": {
-    "siabra raider": 6,
-    "siabra raid-captain": 1
+    "tent raider": 4
    }
   },
   {
@@ -1452,8 +1481,8 @@
      26000
     ],
     [
-     50000,
-     27200
+     46000,
+     28000
     ],
     [
      40000,
@@ -1461,7 +1490,7 @@
     ]
    ],
    "spawn": {
-    "siabra raider": 2
+    "tent raider": 2
    }
   },
   {
@@ -1580,6 +1609,1042 @@
    ],
    "r": 400,
    "dress": "thorn_court"
+  },
+  {
+   "id": "cn_beetle_heap",
+   "kind": "scene",
+   "note": "The Magpie Beetles: the collectors' heap of glittering rubbish south-east of Ardee",
+   "at": [
+    58080,
+    57840
+   ],
+   "r": 60,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3473,
+     70,
+     40
+    ],
+    [
+     3470,
+     -50,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "cn_odhran_field",
+   "kind": "scene",
+   "note": "Dig, Dig, Dig: Odhran's dug-up field west of Ardee - haystacks, a broken fence, split seed sacks, his cart",
+   "at": [
+    48240,
+    53520
+   ],
+   "r": 260,
+   "props": [
+    [
+     3480,
+     160,
+     -120
+    ],
+    [
+     3480,
+     -170,
+     -90
+    ],
+    [
+     4222,
+     210,
+     60
+    ],
+    [
+     4222,
+     230,
+     140
+    ],
+    [
+     3470,
+     260,
+     -230
+    ],
+    [
+     3405,
+     300,
+     -200
+    ],
+    [
+     3470,
+     -120,
+     150
+    ],
+    [
+     3470,
+     -40,
+     190
+    ]
+   ]
+  },
+  {
+   "id": "cn_lochlann_bench",
+   "kind": "scene",
+   "note": "The Lost Flock: the crate Diarmuid sits on in Basar, his leg strapped up",
+   "at": [
+    51000,
+    27840
+   ],
+   "r": 20,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cn_finnegas_fire",
+   "kind": "scene",
+   "note": "The Salmon of Knowledge: Finnegas's fire on the river bank",
+   "at": [
+    56720,
+    41040
+   ],
+   "r": 60,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     3470,
+     -60,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "cn_finnegas_stool",
+   "kind": "scene",
+   "note": "The Salmon of Knowledge: the crate Finnegas sits on to fish",
+   "at": [
+    56600,
+    41120
+   ],
+   "r": 20,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cn_broc_stack",
+   "kind": "scene",
+   "note": "Forty Cartloads: the last ten cartloads, roped under an oiled hide",
+   "at": [
+    19440,
+    21280
+   ],
+   "r": 80,
+   "props": [
+    [
+     1565,
+     0,
+     0
+    ],
+    [
+     3473,
+     60,
+     30
+    ],
+    [
+     1565,
+     -40,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "cn_fianna_post",
+   "kind": "scene",
+   "note": "The Watch on the Gate / Close the Gate: the Fianna's watch-post north-east of the demon gate - a fire, torches, a tent",
+   "at": [
+    41200,
+    13200
+   ],
+   "r": 200,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1561,
+     120,
+     -60
+    ],
+    [
+     1561,
+     -110,
+     -80
+    ],
+    [
+     1600,
+     80,
+     150
+    ],
+    [
+     3470,
+     -90,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "cn_famine_feast",
+   "kind": "scene",
+   "note": "Famine's Feast: the fool-king's steward's feast - casks, kegs, crates heaped with food",
+   "at": [
+    59280,
+    19320
+   ],
+   "r": 200,
+   "props": [
+    [
+     1560,
+     0,
+     0
+    ],
+    [
+     1559,
+     90,
+     40
+    ],
+    [
+     1542,
+     -80,
+     60
+    ],
+    [
+     3473,
+     40,
+     -90
+    ],
+    [
+     3473,
+     -60,
+     -70
+    ],
+    [
+     1542,
+     120,
+     -30
+    ],
+    [
+     4210,
+     230,
+     -170
+    ],
+    [
+     4210,
+     -250,
+     -130
+    ],
+    [
+     4210,
+     70,
+     260
+    ]
+   ]
+  },
+  {
+   "id": "cn_ruairc_fire",
+   "kind": "scene",
+   "note": "Two Brothers: Ruairc's own fire on the rise, away from the gang's lookout",
+   "at": [
+    36000,
+    41600
+   ],
+   "r": 160,
+   "dress": "lookouts"
+  },
+  {
+   "id": "cn_ruairc_crate",
+   "kind": "scene",
+   "note": "Two Brothers ('one'): the crate Ruairc sits on by the west road",
+   "at": [
+    40000,
+    50400
+   ],
+   "r": 20,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cn_rowan_grove",
+   "kind": "scene",
+   "note": "The Irewood: the Rowan's grove where Elder Ruadhnait sits - a lean-to, a fire, bedrolls",
+   "at": [
+    13200,
+    32800
+   ],
+   "r": 200,
+   "props": [
+    [
+     32011,
+     120,
+     60
+    ],
+    [
+     1600,
+     -160,
+     -120
+    ],
+    [
+     1563,
+     220,
+     160
+    ],
+    [
+     1563,
+     -60,
+     240
+    ],
+    [
+     3470,
+     -220,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "cn_rowan_grove_clear",
+   "kind": "clear",
+   "at": [
+    13200,
+    32800
+   ],
+   "r": 1600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cn_mac_cellar",
+   "kind": "scene",
+   "note": "The Cluricaun Lodge: Mac an Ol's old cellar in the bank - kegs, barrels, a crate",
+   "at": [
+    8000,
+    41600
+   ],
+   "r": 160,
+   "props": [
+    [
+     1559,
+     0,
+     -120
+    ],
+    [
+     1560,
+     80,
+     -100
+    ],
+    [
+     1542,
+     -90,
+     -80
+    ],
+    [
+     1542,
+     -130,
+     10
+    ],
+    [
+     3473,
+     120,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "cn_prunar_thorns",
+   "kind": "scene",
+   "note": "The Blackthorn Wand: the blackthorn round Prunar in the thorn country",
+   "at": [
+    12000,
+    51000
+   ],
+   "r": 300,
+   "props": [
+    [
+     4210,
+     280,
+     0
+    ],
+    [
+     4210,
+     87,
+     266
+    ],
+    [
+     4210,
+     -227,
+     165
+    ],
+    [
+     4210,
+     -227,
+     -165
+    ],
+    [
+     4210,
+     87,
+     -266
+    ]
+   ]
+  },
+  {
+   "id": "cn_azure_stones",
+   "kind": "scene",
+   "note": "Blue Robes / The Wicker Man: the ring of old standing stones the Azure chant in",
+   "at": [
+    27600,
+    8000
+   ],
+   "r": 400,
+   "dress": "stone_ring"
+  },
+  {
+   "id": "cn_azure_edge_clear",
+   "kind": "clear",
+   "at": [
+    26480,
+    9120
+   ],
+   "r": 640,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cn_muadhan_farm",
+   "kind": "scene",
+   "note": "The Touched: Farmer Muadhan's farm south of the thorn woods - haystacks, a cart, broken fences",
+   "at": [
+    55200,
+    25600
+   ],
+   "r": 360,
+   "dress": "farmyard",
+   "props": [
+    [
+     4222,
+     300,
+     -80
+    ],
+    [
+     4222,
+     320,
+     40
+    ],
+    [
+     4222,
+     -280,
+     140
+    ]
+   ]
+  },
+  {
+   "id": "cn_muadhan_farm_clear",
+   "kind": "clear",
+   "at": [
+    55200,
+    25600
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cn_witheat_clear",
+   "kind": "clear",
+   "at": [
+    32600,
+    6400
+   ],
+   "r": 480,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cn_picket_clear",
+   "kind": "clear",
+   "at": [
+    33680,
+    23360
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cn_windaille_thorns",
+   "kind": "scene",
+   "note": "Windaille and Bas: the thorn-brakes on the ghoul hollow's north lip",
+   "at": [
+    30400,
+    25840
+   ],
+   "r": 240,
+   "props": [
+    [
+     4210,
+     -200,
+     0
+    ],
+    [
+     4210,
+     -60,
+     -60
+    ],
+    [
+     4210,
+     90,
+     -40
+    ],
+    [
+     4210,
+     220,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "cn_ronan_crate",
+   "kind": "scene",
+   "note": "The Wicker Man ('home'): the upturned crate Ronan sits on by the well",
+   "at": [
+    54280,
+    50280
+   ],
+   "r": 20,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cn_donnacha_bucket",
+   "kind": "scene",
+   "note": "The Great Burning ('freed'): Donnacha's bucket of cold water on the shack step",
+   "at": [
+    54800,
+    49860
+   ],
+   "r": 20,
+   "props": [
+    [
+     1542,
+     30,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "cn_fianna_post_clear",
+   "kind": "clear",
+   "at": [
+    41200,
+    13200
+   ],
+   "r": 600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cn_gogarty_clear",
+   "kind": "clear",
+   "at": [
+    36520,
+    40640
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cn_gogarty_blanket",
+   "kind": "scene",
+   "note": "Rest in Peace: the blanket Gogarty Muire sits on at the mouth of Muire's Tomb",
+   "at": [
+    36520,
+    40640
+   ],
+   "r": 20,
+   "props": [
+    [
+     1563,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cn_keara_thorns",
+   "kind": "scene",
+   "note": "Keara's Enchantment: the sprite-thorns where the changeling sits",
+   "at": [
+    24000,
+    21600
+   ],
+   "r": 300,
+   "props": [
+    [
+     4210,
+     -240,
+     -60
+    ],
+    [
+     4210,
+     -90,
+     -230
+    ],
+    [
+     4210,
+     160,
+     -180
+    ],
+    [
+     4210,
+     250,
+     70
+    ],
+    [
+     4210,
+     -60,
+     250
+    ]
+   ]
+  },
+  {
+   "id": "cn_dallan_crate",
+   "kind": "scene",
+   "note": "Cristin's Supplies: the crate Bresal sits on by Cristin's stall",
+   "at": [
+    51428,
+    27540
+   ],
+   "r": 20,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cn_clear_ghouls",
+   "kind": "clear",
+   "at": [
+    34120,
+    20960
+   ],
+   "r": 1200,
+   "names": [
+    "Windaille",
+    "Bas"
+   ]
+  },
+  {
+   "id": "cn_clear_famine",
+   "kind": "clear",
+   "at": [
+    59280,
+    19320
+   ],
+   "r": 1200,
+   "names": [
+    "Famine"
+   ]
+  },
+  {
+   "id": "cn_clear_amadan",
+   "kind": "clear",
+   "at": [
+    59800,
+    15200
+   ],
+   "r": 3600,
+   "names": [
+    "Amadan Dubh",
+    "Amadan"
+   ]
+  },
+  {
+   "id": "cn_clear_dorbal",
+   "kind": "clear",
+   "at": [
+    59520,
+    7400
+   ],
+   "r": 1200,
+   "names": [
+    "Dorbal"
+   ]
+  },
+  {
+   "id": "cn_clear_juliy",
+   "kind": "clear",
+   "at": [
+    48640,
+    17960
+   ],
+   "r": 1200,
+   "names": [
+    "Juliy the Jester"
+   ]
+  },
+  {
+   "id": "cn_clear_spykit",
+   "kind": "clear",
+   "at": [
+    59520,
+    65360
+   ],
+   "r": 1000,
+   "names": [
+    "Spykit"
+   ]
+  },
+  {
+   "id": "cn_rt_buyer_cart",
+   "kind": "scene",
+   "at": [
+    33680,
+    23360
+   ],
+   "r": 100,
+   "props": [
+    [
+     3405,
+     0,
+     0
+    ],
+    [
+     3470,
+     70,
+     40
+    ],
+    [
+     3470,
+     90,
+     -20
+    ],
+    [
+     1561,
+     -60,
+     50
+    ]
+   ],
+   "note": "Mortal-Born (broken): the child-buyer's cart, its baskets empty, two sacks by the wheel and a torch on the path"
+  },
+  {
+   "id": "spot_207_basar",
+   "kind": "clear",
+   "at": [
+    51280,
+    27760
+   ],
+   "r": 3360,
+   "names": [
+    "fishing bear"
+   ],
+   "note": "spot-safety 2026-12-10: Basar: Brona, Bresal, Reeve Conall, Grania"
+  },
+  {
+   "id": "spot_207_bridge",
+   "kind": "clear",
+   "at": [
+    49280,
+    30040
+   ],
+   "r": 2600,
+   "names": [
+    "fishing bear"
+   ],
+   "note": "spot-safety 2026-12-10: Eoghan on Basar's bridge"
+  },
+  {
+   "id": "spot_207_cristin",
+   "kind": "clear",
+   "at": [
+    47400,
+    30800
+   ],
+   "r": 2600,
+   "names": [
+    "fishing bear"
+   ],
+   "note": "spot-safety 2026-12-10: Cristin's errand: the meadow below Basar"
+  },
+  {
+   "id": "spot_207_watch_post",
+   "kind": "clear",
+   "at": [
+    41240,
+    13160
+   ],
+   "r": 2640,
+   "names": [
+    "manes demon",
+    "merucha"
+   ],
+   "note": "spot-safety 2026-12-10: The Watch on the Gate: the watch-post"
+  },
+  {
+   "id": "spot_207_heather",
+   "kind": "clear",
+   "at": [
+    39000,
+    19440
+   ],
+   "r": 2480,
+   "names": [
+    "manes demon"
+   ],
+   "note": "spot-safety 2026-12-10: Mortal-Born: Tiernan in the heather south-east of the gate"
+  },
+  {
+   "id": "spot_207_horn",
+   "kind": "clear",
+   "at": [
+    59520,
+    7400
+   ],
+   "r": 2720,
+   "names": [
+    "Touched"
+   ],
+   "note": "spot-safety 2026-12-10: The Pookha's Bargain: Dorbal's horn"
+  },
+  {
+   "id": "spot_207_clodagh",
+   "kind": "clear",
+   "at": [
+    51000,
+    20960
+   ],
+   "r": 2600,
+   "names": [
+    "fishing bear"
+   ],
+   "note": "spot-safety 2026-12-10: Seer Clodagh"
+  },
+  {
+   "id": "spot_207_jester",
+   "kind": "clear",
+   "at": [
+    48640,
+    17960
+   ],
+   "r": 2600,
+   "names": [
+    "fishing bear"
+   ],
+   "note": "spot-safety 2026-12-10: The Jester: the bank"
+  },
+  {
+   "id": "spot_207_pookha",
+   "kind": "clear",
+   "at": [
+    62400,
+    22400
+   ],
+   "r": 2600,
+   "names": [
+    "fishing bear"
+   ],
+   "note": "spot-safety 2026-12-10: the Grey Pookha"
+  },
+  {
+   "id": "spot_207_maille",
+   "kind": "clear",
+   "at": [
+    59080,
+    19480
+   ],
+   "r": 2880,
+   "names": [
+    "fishing bear"
+   ],
+   "note": "spot-safety 2026-12-10: Maille of Basar, Famine's Feast"
+  },
+  {
+   "id": "spot_207_donnchadh",
+   "kind": "clear",
+   "at": [
+    57400,
+    18600
+   ],
+   "r": 2960,
+   "names": [
+    "fishing bear"
+   ],
+   "note": "spot-safety 2026-12-10: The Touched: Donnchadh"
+  },
+  {
+   "id": "spot_207_muadhan",
+   "kind": "clear",
+   "at": [
+    55200,
+    25600
+   ],
+   "r": 2600,
+   "names": [
+    "fishing bear"
+   ],
+   "note": "spot-safety 2026-12-10: Farmer Muadhan"
+  },
+  {
+   "id": "spot_207_bead_man",
+   "kind": "clear",
+   "at": [
+    39200,
+    41800
+   ],
+   "r": 2800,
+   "names": [
+    "Lucan"
+   ],
+   "note": "spot-safety 2026-12-10: The Bead Man"
+  },
+  {
+   "id": "spot_207_blue_0",
+   "kind": "clear",
+   "at": [
+    51280,
+    27680
+   ],
+   "r": 1440,
+   "names": [
+    "faerie beetle",
+    "fishing bear forager",
+    "large eirebug"
+   ],
+   "note": "spot-safety 2026-12-10: blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_207_blue_1",
+   "kind": "clear",
+   "at": [
+    51800,
+    28000
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle",
+    "fishing bear forager",
+    "large eirebug"
+   ],
+   "note": "spot-safety 2026-12-10: blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_207_blue_2",
+   "kind": "clear",
+   "at": [
+    18120,
+    23680
+   ],
+   "r": 1208,
+   "names": [
+    "faerie beetle"
+   ],
+   "note": "spot-safety 2026-12-10: blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_207_blue_3",
+   "kind": "clear",
+   "at": [
+    16120,
+    23880
+   ],
+   "r": 1208,
+   "names": [
+    "faerie beetle"
+   ],
+   "note": "spot-safety 2026-12-10: blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_207_blue_4",
+   "kind": "clear",
+   "at": [
+    16920,
+    22280
+   ],
+   "r": 1208,
+   "names": [
+    "faerie beetle"
+   ],
+   "note": "spot-safety 2026-12-10: blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_207_blue_5",
+   "kind": "clear",
+   "at": [
+    47400,
+    30800
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle",
+    "fishing bear forager",
+    "large eirebug"
+   ],
+   "note": "spot-safety 2026-12-10: blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_207_blue_6",
+   "kind": "clear",
+   "at": [
+    24000,
+    21600
+   ],
+   "r": 1220,
+   "names": [
+    "anger sprite",
+    "large eirebug"
+   ],
+   "note": "spot-safety 2026-12-10: blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "solo_207_gate",
+   "kind": "clear",
+   "at": [
+    38280,
+    16560
+   ],
+   "r": 2480,
+   "names": [
+    "grumoz demon",
+    "manes demon"
+   ],
+   "note": "solo pass 2026-12-11: cn_watch_on_the_gate s2/s3, the gate's demons"
   }
  ]
 }

@@ -55,7 +55,7 @@ namespace DOL.GS
 			if (DOL.GS.DynamicEvents.AlbionCampaign.GolestandtSealed)
 			{
 				if ((source as GamePlayer ?? (source as GameSummonedPet)?.Owner as GamePlayer) is GamePlayer sealedFor)
-					sealedFor.Out.SendMessage("Your blow rings off granite. Golestandt sleeps in the giants' stone while their king's throne is filled.", eChatType.CT_System, eChatLoc.CL_ChatWindow);
+					sealedFor.Out.SendMessage("Your blow rings off granite. Golestandt lies walled in the giants' stone, awake, while their king's throne is filled.", eChatType.CT_System, eChatLoc.CL_ChatWindow);
 				return;
 			}
 			if (DragonLairPlacement.CanReceiveDamageFrom(source))

@@ -45,7 +45,7 @@
     "venomspitter"
    ],
    "quartermaster": {
-    "name": "Woodward-Quartermaster Leif",
+    "name": "Woodward-Quartermaster Ogmund",
     "guild": "the Galplen Woodwards",
     "model": 213,
     "anchor": "mw_thora",
@@ -98,7 +98,7 @@
     "Dream-Walker",
     "Keeper of the Volva"
    ],
-   "speaker": "mw_groa",
+   "speaker": "mw_hallveig",
    "town": "the volva's hut",
    "kills": [
     "willow",
@@ -111,10 +111,10 @@
     "soul sinker"
    ],
    "quartermaster": {
-    "name": "Seidr-Woman Ylva",
+    "name": "Seidr-Woman Torfa",
     "guild": "the Seidr-Folk",
     "model": 168,
-    "anchor": "mw_groa",
+    "anchor": "mw_hallveig",
     "offset": [
      4,
      3
@@ -168,7 +168,23 @@
   "mw_werewolves": "seidr_folk",
   "mw_mora_dancers": "seidr_folk",
   "mw_watchers": "galplen_woodwards",
-  "mw_missionaries": "galplen_woodwards"
+  "mw_missionaries": "galplen_woodwards",
+  "mw_deadwood": "galplen_woodwards",
+  "mw_trapper": "galplen_woodwards",
+  "mw_lantern": "galplen_woodwards",
+  "mw_hair": "seidr_folk",
+  "mw_howl": "galplen_woodwards",
+  "mw_carvers": "galplen_woodwards",
+  "mw_creatures": "galplen_woodwards",
+  "mw_lanterns": "seidr_folk",
+  "mw_grave_gold": "galplen_woodwards",
+  "mw_sunniva": "seidr_folk",
+  "mw_bones": "galplen_woodwards",
+  "mw_west_wood": "galplen_woodwards",
+  "mw_sleepless": "galplen_woodwards",
+  "mw_groa_sleeps": "seidr_folk",
+  "mw_scale_purse": "seidr_folk",
+  "mw_two_answers": "galplen_woodwards"
  },
  "events": {
   "mw_blood_moon": "galplen_woodwards",

@@ -16,13 +16,9 @@
  "notes": "Zone brief 2026-11-23 (Zone Reviews, Shannon Estuary tab), owner's notes: Wild, blending to a deadly feel toward Lough Gur; about 750 monsters; Connla a starting zone; Sinann the purple at Connla's Well. Coordinates are zone-local units (metres x 40).",
  "keep": [],
  "tiers": {
-  "Kirwyn": "yellow",
   "Srandamar": "orange",
   "Lethe": "orange",
   "Muir": "orange",
-  "Danderpaw": "orange",
-  "Nasco": "orange",
-  "Solas": "orange",
   "Arracht": "red"
  },
  "factions": {
@@ -647,10 +643,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "haunted driftwood": 3,
-    "sandman": 1
-   }
+   "spawn": {}
   },
   {
    "id": "strand_drowned_n",
@@ -661,9 +654,7 @@
    ],
    "r": 480,
    "respawn": 300,
-   "spawn": {
-    "drowned sailor": 3
-   },
+   "spawn": {},
    "time": "night"
   },
   {
@@ -675,9 +666,7 @@
    ],
    "r": 480,
    "respawn": 300,
-   "spawn": {
-    "drowned sailor": 3
-   },
+   "spawn": {},
    "time": "night"
   },
   {
@@ -689,9 +678,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "drowned sailor": 2
-   },
+   "spawn": {},
    "time": "night"
   },
   {
@@ -756,11 +743,7 @@
    ],
    "r": 480,
    "respawn": 300,
-   "spawn": {
-    "villainous youth": 4,
-    "rowdy": 3,
-    "toll-keeper": 1
-   },
+   "spawn": {},
    "dress": "outlaws"
   },
   {
@@ -772,10 +755,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "villainous youth": 4,
-    "rowdy": 2
-   },
+   "spawn": {},
    "dress": "bandits"
   },
   {
@@ -787,10 +767,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "villainous youth": 3,
-    "rowdy": 3
-   },
+   "spawn": {},
    "dress": "outlaws"
   },
   {
@@ -815,8 +792,7 @@
     ]
    ],
    "spawn": {
-    "rowdy": 2,
-    "villainous youth": 1
+    "villainous youth": 2
    }
   },
   {
@@ -829,8 +805,7 @@
    "r": 480,
    "respawn": 300,
    "spawn": {
-    "skeletal minion": 5,
-    "skeletal pawn": 2
+    "skeletal minion": 4
    }
   },
   {
@@ -842,9 +817,7 @@
    ],
    "r": 320,
    "respawn": 300,
-   "spawn": {
-    "skeletal minion": 3
-   },
+   "spawn": {},
    "time": "night"
   },
   {
@@ -880,8 +853,8 @@
    "id": "pier_reeds",
    "kind": "camp",
    "at": [
-    8600,
-    40000
+    6000,
+    41600
    ],
    "r": 400,
    "respawn": 300,
@@ -949,10 +922,7 @@
    ],
    "r": 560,
    "respawn": 300,
-   "spawn": {
-    "moss sheerie": 5,
-    "ring-dancer": 2
-   }
+   "spawn": {}
   },
   {
    "id": "ring_night",
@@ -963,9 +933,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "ring-dancer": 3
-   },
+   "spawn": {},
    "time": "night"
   },
   {
@@ -1143,8 +1111,7 @@
    "r": 400,
    "respawn": 300,
    "spawn": {
-    "eriu fiscere": 4,
-    "eriu ambusher": 1
+    "eriu fiscere": 4
    },
    "dress": "trappers"
   },
@@ -1173,9 +1140,7 @@
    ],
    "r": 400,
    "respawn": 3600,
-   "spawn": {
-    "Sinann": 1
-   },
+   "spawn": {},
    "dress": "stone_group"
   },
   {
@@ -1187,10 +1152,7 @@
    ],
    "r": 320,
    "respawn": 300,
-   "spawn": {
-    "eriu well-caller": 2,
-    "eriu kedger": 1
-   },
+   "spawn": {},
    "dress": "stone_group"
   },
   {
@@ -1202,10 +1164,7 @@
    ],
    "r": 320,
    "respawn": 300,
-   "spawn": {
-    "water elemental": 2,
-    "hazel sprite": 2
-   },
+   "spawn": {},
    "dress": "stone_group"
   },
   {
@@ -1217,10 +1176,7 @@
    ],
    "r": 320,
    "respawn": 360,
-   "spawn": {
-    "greater water elemental": 1,
-    "water elemental": 1
-   },
+   "spawn": {},
    "dress": "stone_group"
   },
   {
@@ -1258,9 +1214,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "hazel sprite": 4
-   }
+   "spawn": {}
   },
   {
    "id": "abbadona_goes",
@@ -1328,10 +1282,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "giant ant": 3,
-    "ant worker": 2
-   }
+   "spawn": {}
   },
   {
    "id": "ant_hill_1",
@@ -1398,9 +1349,7 @@
    ],
    "r": 560,
    "respawn": 3600,
-   "spawn": {
-    "The Old Queen": 1
-   }
+   "spawn": {}
   },
   {
    "id": "great_hill_guard",
@@ -1411,10 +1360,7 @@
    ],
    "r": 400,
    "respawn": 360,
-   "spawn": {
-    "ant soldier": 2,
-    "giant ant": 2
-   }
+   "spawn": {}
   },
   {
    "id": "eriu_woods_n",
@@ -1493,8 +1439,7 @@
    "r": 640,
    "respawn": 300,
    "spawn": {
-    "eriu huscarl": 2,
-    "eriu henter": 4,
+    "eriu henter": 2,
     "eriu kedger": 2
    },
    "dress": "dergans"
@@ -1552,9 +1497,7 @@
    ],
    "r": 400,
    "respawn": 360,
-   "spawn": {
-    "eriu waylayer": 2
-   },
+   "spawn": {},
    "dress": "trappers"
   },
   {
@@ -1566,9 +1509,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "eriu henter": 3
-   },
+   "spawn": {},
    "dress": "trappers"
   },
   {
@@ -1580,10 +1521,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "eriu ambusher": 2,
-    "eriu henter": 1
-   },
+   "spawn": {},
    "dress": "lookouts"
   },
   {
@@ -1595,9 +1533,7 @@
    ],
    "r": 480,
    "respawn": 900,
-   "spawn": {
-    "eriu warlord": 1
-   },
+   "spawn": {},
    "dress": "trappers"
   },
   {
@@ -1644,9 +1580,7 @@
      38000
     ]
    ],
-   "spawn": {
-    "eriu henter": 3
-   }
+   "spawn": {}
   },
   {
    "id": "south_road",
@@ -1677,10 +1611,7 @@
      56000
     ]
    ],
-   "spawn": {
-    "eriu waylayer": 1,
-    "eriu henter": 1
-   }
+   "spawn": {}
   },
   {
    "id": "kedger_goes",
@@ -1760,6 +1691,1065 @@
    ],
    "r": 200,
    "dress": "totem_stones"
+  },
+  {
+   "id": "sh_connla_clear",
+   "kind": "clear",
+   "at": [
+    9200,
+    27040
+   ],
+   "r": 2000,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_cian_barrels",
+   "kind": "scene",
+   "note": "The Salt in the Barrels: Harbourmaster Cian's barrels of Flann's eels",
+   "at": [
+    9180,
+    26760
+   ],
+   "r": 60,
+   "props": [
+    [
+     1542,
+     0,
+     0
+    ],
+    [
+     1542,
+     40,
+     10
+    ],
+    [
+     1542,
+     20,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "sh_dearbhail_crate",
+   "kind": "scene",
+   "note": "Salt in the River: the upturned crate by Dearbhail's door (the bell, then the tally)",
+   "at": [
+    10520,
+    26840
+   ],
+   "r": 60,
+   "props": [
+    [
+     3473,
+     60,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "sh_bell_cart",
+   "kind": "scene",
+   "note": "The Tide-Bell: the handcart up-ended at the quay's seaward end, the Morning Star's bell hung from its shafts",
+   "at": [
+    5120,
+    27600
+   ],
+   "r": 60,
+   "props": [
+    [
+     3405,
+     -40,
+     0
+    ],
+    [
+     1561,
+     -20,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "sh_bell_clear",
+   "kind": "clear",
+   "at": [
+    5120,
+    27600
+   ],
+   "r": 1040,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_quay_nets",
+   "kind": "scene",
+   "note": "Somebody's Sons: the nets on Connla quay",
+   "at": [
+    6800,
+    27600
+   ],
+   "r": 120,
+   "props": [
+    [
+     479,
+     0,
+     -80
+    ],
+    [
+     3470,
+     80,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "sh_flann_nets",
+   "kind": "scene",
+   "note": "Old Flann's nets drying on a frame, and the Sentinels' pennant on its pole",
+   "at": [
+    25600,
+    21400
+   ],
+   "r": 80,
+   "props": [
+    [
+     479,
+     -80,
+     40
+    ],
+    [
+     4276,
+     120,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "sh_flann_clear",
+   "kind": "clear",
+   "at": [
+    25680,
+    21600
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_trap_clear",
+   "kind": "clear",
+   "at": [
+    26680,
+    22840
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_barrow_stone",
+   "kind": "scene",
+   "note": "The Barrow Stone: the carved stone on top of the barrow mound",
+   "at": [
+    34320,
+    9120
+   ],
+   "r": 60,
+   "props": [
+    [
+     1470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sh_barrow_clear",
+   "kind": "clear",
+   "at": [
+    34120,
+    9280
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_chain_clear",
+   "kind": "clear",
+   "at": [
+    27440,
+    25680
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_den_clear",
+   "kind": "clear",
+   "at": [
+    19120,
+    15320
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_new_gate",
+   "kind": "scene",
+   "note": "Breandan: the runaways' half-built gate of hurdles on the toll road",
+   "at": [
+    21800,
+    17200
+   ],
+   "r": 120,
+   "props": [
+    [
+     4222,
+     -120,
+     0
+    ],
+    [
+     4222,
+     0,
+     20
+    ],
+    [
+     4222,
+     120,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sh_gate_clear",
+   "kind": "clear",
+   "at": [
+    21800,
+    17200
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_drowned_clear",
+   "kind": "clear",
+   "at": [
+    6080,
+    18880
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_strand_clear",
+   "kind": "clear",
+   "at": [
+    9000,
+    17600
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_wreck_clear",
+   "kind": "clear",
+   "at": [
+    7680,
+    23040
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_ruairi_post",
+   "kind": "scene",
+   "note": "Flooded Out: Sentinel-Scout Ruairi's fire and bedroll",
+   "at": [
+    34000,
+    33200
+   ],
+   "r": 80,
+   "props": [
+    [
+     32011,
+     60,
+     40
+    ],
+    [
+     1563,
+     -40,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "sh_ruairi_clear",
+   "kind": "clear",
+   "at": [
+    34000,
+    33200
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_hill0_clear",
+   "kind": "clear",
+   "at": [
+    39120,
+    30120
+   ],
+   "r": 1800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_b_ring_thorns",
+   "kind": "scene",
+   "note": "The Failing Dance / The Ring-Dancers: the sheerie ring of thorn trees",
+   "at": [
+    13200,
+    44800
+   ],
+   "r": 480,
+   "props": [
+    [
+     4210,
+     420,
+     0
+    ],
+    [
+     4210,
+     262,
+     328
+    ],
+    [
+     4210,
+     -93,
+     409
+    ],
+    [
+     4210,
+     -378,
+     182
+    ],
+    [
+     4210,
+     -378,
+     -182
+    ],
+    [
+     4210,
+     -93,
+     -409
+    ],
+    [
+     4210,
+     262,
+     -328
+    ]
+   ]
+  },
+  {
+   "id": "sh_b_ring_clear",
+   "kind": "clear",
+   "at": [
+    13200,
+    44800
+   ],
+   "r": 960,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_b_keep_clear",
+   "kind": "clear",
+   "at": [
+    23400,
+    30480
+   ],
+   "r": 1600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_b_fidelma_crate",
+   "kind": "scene",
+   "note": "Fidelma the Seanchai's crate by the keep, her table",
+   "at": [
+    23400,
+    30480
+   ],
+   "r": 80,
+   "props": [
+    [
+     3473,
+     50,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "sh_b_march_clear",
+   "kind": "clear",
+   "at": [
+    34400,
+    36800
+   ],
+   "r": 1000,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_b_hill_clear",
+   "kind": "clear",
+   "at": [
+    37040,
+    38640
+   ],
+   "r": 1520,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_b_shore_clear",
+   "kind": "clear",
+   "at": [
+    8000,
+    38960
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_b_kirwyn_goes",
+   "kind": "clear",
+   "at": [
+    10240,
+    39600
+   ],
+   "r": 1200,
+   "names": [
+    "Kirwyn"
+   ]
+  },
+  {
+   "id": "sh_b_stones_w_clear",
+   "kind": "clear",
+   "at": [
+    48880,
+    27600
+   ],
+   "r": 1000,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_b_hermitage",
+   "kind": "scene",
+   "note": "The Words Went Out: the filid's guest hut - crate by the door (the slate), fire, bedroll",
+   "at": [
+    61480,
+    26520
+   ],
+   "r": 200,
+   "props": [
+    [
+     3473,
+     50,
+     70
+    ],
+    [
+     32011,
+     -120,
+     -60
+    ],
+    [
+     1565,
+     -60,
+     -150
+    ]
+   ]
+  },
+  {
+   "id": "sh_b_hermitage_clear",
+   "kind": "clear",
+   "at": [
+    61800,
+    26200
+   ],
+   "r": 1800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_b_camp_clear",
+   "kind": "clear",
+   "at": [
+    42000,
+    44000
+   ],
+   "r": 1400,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_b_tipped_cart",
+   "kind": "scene",
+   "note": "The War-Arrow: the Ceannai cart tipped across the south road, its grain left",
+   "at": [
+    38400,
+    58000
+   ],
+   "r": 200,
+   "props": [
+    [
+     3406,
+     200,
+     80
+    ],
+    [
+     3470,
+     120,
+     180
+    ],
+    [
+     3470,
+     170,
+     210
+    ],
+    [
+     3470,
+     260,
+     160
+    ]
+   ]
+  },
+  {
+   "id": "sh_b_road_clear",
+   "kind": "clear",
+   "at": [
+    38400,
+    58000
+   ],
+   "r": 1000,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_b_solas_goes",
+   "kind": "clear",
+   "at": [
+    36480,
+    60360
+   ],
+   "r": 1000,
+   "names": [
+    "Solas"
+   ]
+  },
+  {
+   "id": "sh_b_nasco_goes",
+   "kind": "clear",
+   "at": [
+    26640,
+    60480
+   ],
+   "r": 1000,
+   "names": [
+    "Nasco"
+   ]
+  },
+  {
+   "id": "sh_b_danderpaw_goes",
+   "kind": "clear",
+   "at": [
+    51280,
+    61560
+   ],
+   "r": 1000,
+   "names": [
+    "Danderpaw"
+   ]
+  },
+  {
+   "id": "sh_b_solas_clear",
+   "kind": "clear",
+   "at": [
+    36480,
+    60360
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_b_nasco_clear",
+   "kind": "clear",
+   "at": [
+    26640,
+    60480
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_b_danderpaw_clear",
+   "kind": "clear",
+   "at": [
+    51280,
+    61560
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_b_eriu_hunt",
+   "kind": "patrol",
+   "route": [
+    [
+     51600,
+     43600
+    ],
+    [
+     52000,
+     39200
+    ],
+    [
+     55200,
+     37200
+    ],
+    [
+     52000,
+     39200
+    ]
+   ],
+   "spawn": {
+    "eriu henter": 3
+   }
+  },
+  {
+   "id": "sh_b_south_road",
+   "kind": "patrol",
+   "route": [
+    [
+     36000,
+     56000
+    ],
+    [
+     34000,
+     52000
+    ],
+    [
+     32000,
+     48000
+    ],
+    [
+     34000,
+     52000
+    ]
+   ],
+   "spawn": {
+    "eriu waylayer": 1,
+    "eriu henter": 1
+   }
+  },
+  {
+   "id": "sh_c_hut_packing",
+   "kind": "scene",
+   "note": "Ceallach's chest and sack by the guest hut (#31-#32)",
+   "at": [
+    61120,
+    27080
+   ],
+   "r": 100,
+   "props": [
+    [
+     3474,
+     0,
+     0
+    ],
+    [
+     3470,
+     70,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "sh_c_fisceres_sacks",
+   "kind": "scene",
+   "note": "the fisceres' sacks of green hazelnuts (#23)",
+   "at": [
+    51200,
+    19200
+   ],
+   "r": 160,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     70,
+     40
+    ],
+    [
+     3470,
+     -60,
+     60
+    ],
+    [
+     3470,
+     30,
+     -80
+    ]
+   ]
+  },
+  {
+   "id": "sh_c_fisc_shore_clear",
+   "kind": "clear",
+   "at": [
+    51200,
+    19200
+   ],
+   "r": 1000,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_c_grove_clear",
+   "kind": "clear",
+   "at": [
+    61200,
+    32800
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_c_north_bank_clear",
+   "kind": "clear",
+   "at": [
+    53520,
+    24240
+   ],
+   "r": 1280,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_c_west_bracken_clear",
+   "kind": "clear",
+   "at": [
+    48400,
+    27360
+   ],
+   "r": 400,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_c_east_stones_clear",
+   "kind": "clear",
+   "at": [
+    59200,
+    27200
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_c_south_stones_clear",
+   "kind": "clear",
+   "at": [
+    52000,
+    31000
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_c_gate_watch_clear",
+   "kind": "clear",
+   "at": [
+    45000,
+    44320
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_c_north_path_clear",
+   "kind": "clear",
+   "at": [
+    48480,
+    40600
+   ],
+   "r": 1040,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_c_azure_cart",
+   "kind": "scene",
+   "note": "the Azure brothers' handcart of furze and stakes and their fire, left at the sheerie ring (#26)",
+   "at": [
+    13880,
+    44000
+   ],
+   "r": 120,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3470,
+     60,
+     40
+    ],
+    [
+     3470,
+     -50,
+     50
+    ],
+    [
+     32011,
+     -200,
+     260
+    ]
+   ]
+  },
+  {
+   "id": "sh_c_ring_furze",
+   "kind": "scene",
+   "note": "the Azure's cut furze heaped against the sheerie ring's thorn trees (#26)",
+   "at": [
+    13200,
+    44800
+   ],
+   "r": 440,
+   "props": [
+    [
+     3480,
+     360,
+     0
+    ],
+    [
+     3480,
+     -80,
+     351
+    ],
+    [
+     3480,
+     -324,
+     -156
+    ],
+    [
+     3480,
+     -80,
+     -351
+    ]
+   ]
+  },
+  {
+   "id": "sh_c_reed_edge_clear",
+   "kind": "clear",
+   "at": [
+    22600,
+    50000
+   ],
+   "r": 1040,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_c_warlord_hall_clear",
+   "kind": "clear",
+   "at": [
+    58000,
+    62400
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sh_c_arracht_goes",
+   "kind": "clear",
+   "at": [
+    16120,
+    52280
+   ],
+   "r": 1600,
+   "names": [
+    "Arracht"
+   ]
+  },
+  {
+   "id": "sh_spot_danderpaw",
+   "kind": "clear",
+   "at": [
+    51280,
+    61560
+   ],
+   "r": 2600,
+   "names": [
+    "eriu henter",
+    "eriu huscarl"
+   ]
+  },
+  {
+   "id": "sh_spot_solas",
+   "kind": "clear",
+   "at": [
+    36480,
+    60360
+   ],
+   "r": 2600,
+   "names": [
+    "eriu ambusher"
+   ]
+  },
+  {
+   "id": "sh_spot_war_arrow",
+   "kind": "clear",
+   "at": [
+    38400,
+    58000
+   ],
+   "r": 2760,
+   "names": [
+    "eriu ambusher"
+   ]
+  },
+  {
+   "id": "sh_spot_nasco",
+   "kind": "clear",
+   "at": [
+    26640,
+    60480
+   ],
+   "r": 2600,
+   "names": [
+    "eriu ambusher"
+   ]
+  },
+  {
+   "id": "sh_spot_orla",
+   "kind": "clear",
+   "at": [
+    41840,
+    44160
+   ],
+   "r": 3000,
+   "names": [
+    "eriu ambusher",
+    "eriu henter",
+    "eriu kedger"
+   ]
+  },
+  {
+   "id": "sh_spot_scouts_rise",
+   "kind": "clear",
+   "at": [
+    44240,
+    44960
+   ],
+   "r": 2600,
+   "names": [
+    "eriu ambusher",
+    "eriu henter",
+    "eriu kedger"
+   ]
+  },
+  {
+   "id": "sh_spot_north_path",
+   "kind": "clear",
+   "at": [
+    48200,
+    41600
+   ],
+   "r": 2600,
+   "names": [
+    "eriu ambusher",
+    "eriu henter",
+    "eriu kedger"
+   ]
+  },
+  {
+   "id": "sh_y_gaeth_camp",
+   "kind": "scene",
+   "note": "The Eriu Hostage (classic pass): the house of Gaeth's burned camp by the ferry road",
+   "at": [
+    38400,
+    53200
+   ],
+   "r": 200,
+   "props": [
+    [
+     1565,
+     60,
+     -40
+    ],
+    [
+     1565,
+     -70,
+     30
+    ],
+    [
+     1565,
+     20,
+     90
+    ],
+    [
+     1468,
+     -30,
+     -60
+    ],
+    [
+     1469,
+     0,
+     -75
+    ],
+    [
+     1470,
+     30,
+     -60
+    ]
+   ]
+  },
+  {
+   "id": "sh_y_gaeth_clear",
+   "kind": "clear",
+   "at": [
+    38400,
+    53200
+   ],
+   "r": 2480,
+   "names": [
+    "giant ant",
+    "eriu ambusher"
+   ]
   }
  ]
 }

@@ -11,7 +11,7 @@ namespace DOL.GS.PropertyCalc
             int itemBonus = Math.Min(10, living.ItemBonus[property]);
             int buffBonus = living.BaseBuffBonusCategory[property] + living.SpecBuffBonusCategory[property];
             int debuffMalus = Math.Abs(living.DebuffCategory[property]);
-            return abilityBonus + buffBonus + itemBonus - debuffMalus;
+            return abilityBonus + buffBonus + itemBonus - debuffMalus + WeatherEffects.RangedPct(living);   // (rain, wind, still air)
         }
     }
 }

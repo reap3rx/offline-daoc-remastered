@@ -1535,6 +1535,11 @@ func use_entry(id: String, player: Node3D, zone_id: int, target_in_view: bool) -
 	var parts := id.split(":")
 	var v := viewer()
 	var ac = v.get("action_combat") if v else null
+	# (claude 2026-12-13, siege controls) a catapult / trebuchet / ballista deploy kit from the bags: placed first (its
+	# preview), then set up with /siegeplace - SiegeControl.try_place says no for anything else
+	var sc = ac.get("siege") if ac != null else null
+	if parts.size() == 2 and parts[1].is_valid_int() and sc != null and sc.try_place(int(parts[1])):
+		return true
 	if smart:
 		pass
 	elif parts.size() >= 4 and parts[1] == "spell" and _friendly_at_crosshair(int(parts[2]), int(parts[3]), ac):
@@ -1553,6 +1558,12 @@ func use_entry(id: String, player: Node3D, zone_id: int, target_in_view: bool) -
 			ac.before_use(faces)                         # (action combat: the reticle's target - faced for such a spell)
 		elif faces and player.has_method("face_lock"):
 			player.face_lock()                           # (locked on: turn to the target before the server checks)
+	# a turret in action combat: its ground target where the reticle points first (claude 2026-12-11, bug doc: turret
+	# ground target - ZoneViewer.place_ground_at_reticle; a channelled one is placed again as its key comes up)
+	if parts.size() >= 4 and parts[1] == "spell" and ac != null and bool(ac.get("on")) and v and v.has_method("place_ground_at_reticle"):
+		var tsp := _spell_of(int(parts[2]), int(parts[3]))
+		if String(tsp.get("type", "")) in PLACED_SPELL_TYPES:
+			v.place_ground_at_reticle(int(tsp.get("range", 0)))
 	var r := to_region(zone_id, player.global_position)
 	var heading := heading_of(fposmod(-rad_to_deg(player.facing()), 360.0))
 	var speed := Vector2(player.velocity.x, player.velocity.z).length() / 0.025
@@ -1567,6 +1578,12 @@ func use_entry(id: String, player: Node3D, zone_id: int, target_in_view: bool) -
 	else:
 		return false
 	return true
+
+
+## Spells set down at your ground target - every turret kind (ChannelCasting.IsPlaced on the server). (claude 2026-12-11,
+## bug doc: turret ground target)
+const PLACED_SPELL_TYPES := ["SummonAnimistPet", "SummonAnimistFnF", "SummonAnimistFnFCustom", "SummonAnimistAmbusher",
+		"SummonTheurgistPet"]
 
 
 ## Single-target heals pick their own target (owner 2026-11-01): the group member or pet with the least health

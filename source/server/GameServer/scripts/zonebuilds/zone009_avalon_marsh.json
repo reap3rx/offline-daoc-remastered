@@ -15,7 +15,6 @@
  "keep": [],
  "tiers": {
   "Dooben": "yellow",
-  "Marsh Lord": "purple",
   "Undead Knight Fiedel": "red",
   "Borwyr the Cursed": "yellow",
   "Vagdush": "orange",
@@ -550,15 +549,15 @@
    "kind": "wildlife",
    "area": [
     33600,
-    5600,
+    27600,
     64000,
     35200
    ],
    "spawn": {
-    "bogman": 35,
-    "bogman grappler": 22,
-    "spiny eel": 19,
-    "giant frog": 11
+    "bogman": 18,
+    "bogman grappler": 11,
+    "spiny eel": 10,
+    "giant frog": 6
    },
    "spacing": 260
   },
@@ -568,16 +567,16 @@
    "area": [
     22000,
     9600,
-    56000,
+    34400,
     36000
    ],
    "spawn": {
-    "mist sprite": 40,
-    "rot worm": 27,
-    "river racer": 19,
-    "bloody-bones": 14,
-    "death grip vines": 14,
-    "bogman gatherer": 22
+    "mist sprite": 16,
+    "rot worm": 10,
+    "river racer": 7,
+    "bloody-bones": 5,
+    "death grip vines": 5,
+    "bogman gatherer": 8
    },
    "spacing": 260
   },
@@ -615,13 +614,13 @@
    "kind": "wildlife",
    "area": [
     36000,
-    21600,
+    27600,
     52000,
     36000
    ],
    "spawn": {
-    "decayed zombie": 14,
-    "putrid zombie": 14
+    "decayed zombie": 8,
+    "putrid zombie": 8
    },
    "spacing": 260
   },
@@ -681,10 +680,7 @@
    ],
    "r": 400,
    "respawn": 420,
-   "spawn": {
-    "ghostly knight": 4,
-    "phantom squire": 3
-   }
+   "spawn": {}
   },
   {
    "id": "chapel_yard",
@@ -900,9 +896,7 @@
    ],
    "r": 400,
    "respawn": 360,
-   "spawn": {
-    "ghoul footman": 6
-   },
+   "spawn": {},
    "dress": "drill_ground"
   },
   {
@@ -928,17 +922,6 @@
    "dress": "wreckage"
   },
   {
-   "id": "shambler_load",
-   "kind": "scene",
-   "note": "The Shambling Road: what the shamblers carried, dropped on the road",
-   "at": [
-    13600,
-    44800
-   ],
-   "r": 160,
-   "dress": "wreckage"
-  },
-  {
    "id": "grey_hand_meet",
    "kind": "scene",
    "note": "The Grey Hand (companion story): their meeting fire in the north-east",
@@ -948,6 +931,807 @@
    ],
    "r": 200,
    "dress": "lookouts"
+  },
+  {
+   "id": "am_isle_mists_south",
+   "kind": "wildlife",
+   "area": [
+    35200,
+    27600,
+    56000,
+    36000
+   ],
+   "spawn": {
+    "mist sprite": 8,
+    "rot worm": 5,
+    "river racer": 4,
+    "bloody-bones": 3,
+    "death grip vines": 3,
+    "bogman gatherer": 4
+   },
+   "spacing": 260
+  },
+  {
+   "id": "am_sluice",
+   "kind": "scene",
+   "note": "Dry, Mostly: the Retreat's east sluice - the gate-boards across the ditch mouth, the tar barrel by the windlass post",
+   "at": [
+    56160,
+    13360
+   ],
+   "r": 60,
+   "props": [
+    [
+     4222,
+     60,
+     -40
+    ],
+    [
+     4222,
+     60,
+     40
+    ],
+    [
+     1542,
+     -40,
+     -30
+    ],
+    [
+     1561,
+     -40,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "am_granfer_stall",
+   "kind": "scene",
+   "note": "Eels for Salt: Granfer Sedge's stall - sacks of salt and a keg of eels in brine",
+   "at": [
+    55500,
+    14640
+   ],
+   "r": 40,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     40,
+     20
+    ],
+    [
+     1560,
+     -40,
+     10
+    ],
+    [
+     3473,
+     20,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "am_eel_pool",
+   "kind": "scene",
+   "note": "Eels for Salt: the outcast rogues' fire at Granfer's eel-pool, his baskets broken round it",
+   "at": [
+    58840,
+    17520
+   ],
+   "r": 50,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     3470,
+     60,
+     -30
+    ],
+    [
+     3470,
+     -50,
+     40
+    ],
+    [
+     1565,
+     40,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "am_net_stakes",
+   "kind": "scene",
+   "note": "The Bogmen's Nets: the net-stakes strung across the channel",
+   "at": [
+    50000,
+    22400
+   ],
+   "r": 80,
+   "props": [
+    [
+     4222,
+     -120,
+     0
+    ],
+    [
+     4222,
+     -60,
+     20
+    ],
+    [
+     4222,
+     60,
+     30
+    ],
+    [
+     4222,
+     120,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "am_landing",
+   "kind": "clear",
+   "at": [
+    43800,
+    18880
+   ],
+   "r": 1000,
+   "names": [
+    "mist sprite"
+   ]
+  },
+  {
+   "id": "am_b_lectern",
+   "kind": "scene",
+   "note": "The Black Barge: the shore watch's lectern-stone by the chapel porch (the register)",
+   "at": [
+    40000,
+    47520
+   ],
+   "r": 60,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "am_b_fishers_camp",
+   "kind": "scene",
+   "note": "Scrags in the Reeds: the fishers' camp on the south pools",
+   "at": [
+    42800,
+    54000
+   ],
+   "r": 160,
+   "props": [
+    [
+     1600,
+     0,
+     0
+    ],
+    [
+     32011,
+     120,
+     80
+    ],
+    [
+     3470,
+     -70,
+     90
+    ],
+    [
+     3470,
+     -40,
+     120
+    ],
+    [
+     3473,
+     90,
+     -70
+    ],
+    [
+     1542,
+     -110,
+     -30
+    ]
+   ]
+  },
+  {
+   "id": "am_b_scraek_hoard",
+   "kind": "scene",
+   "note": "Scrags in the Reeds: the fishers' salt sacks heaped where Scraek sleeps",
+   "at": [
+    44960,
+    41720
+   ],
+   "r": 80,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     40,
+     25
+    ],
+    [
+     3473,
+     -45,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "shambler_load",
+   "kind": "scene",
+   "note": "The Shambling Road: the dressed block a shambler dropped, in its carrying-frame",
+   "at": [
+    13600,
+    44800
+   ],
+   "r": 100,
+   "props": [
+    [
+     1470,
+     0,
+     0
+    ],
+    [
+     4222,
+     -50,
+     30
+    ],
+    [
+     1471,
+     140,
+     -90
+    ]
+   ]
+  },
+  {
+   "id": "am_b_dig",
+   "kind": "scene",
+   "note": "Here Lies Arthur: the dig below Caer Witrin - the cross-stone cairn, a crate, torches",
+   "at": [
+    20800,
+    38400
+   ],
+   "r": 160,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ],
+    [
+     1469,
+     30,
+     25
+    ],
+    [
+     1471,
+     -28,
+     22
+    ],
+    [
+     3473,
+     90,
+     -40
+    ],
+    [
+     1561,
+     -80,
+     -60
+    ],
+    [
+     1561,
+     80,
+     70
+    ]
+   ]
+  },
+  {
+   "id": "am_b_guardpost",
+   "kind": "scene",
+   "note": "The Ghoul Court: the Vigil's guard-post, the duty-chest with the roll in it",
+   "at": [
+    17600,
+    14800
+   ],
+   "r": 80,
+   "props": [
+    [
+     3474,
+     0,
+     0
+    ],
+    [
+     1561,
+     50,
+     30
+    ],
+    [
+     4222,
+     -60,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "am_b_fog_markers",
+   "kind": "scene",
+   "note": "What Walks in the Fog: the Wardens' marker-torches at the fog's old edge",
+   "at": [
+    12000,
+    22880
+   ],
+   "r": 80,
+   "props": [
+    [
+     1561,
+     0,
+     0
+    ],
+    [
+     1561,
+     90,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "am_b_kerb",
+   "kind": "scene",
+   "note": "The Giants' Causeway: the kerb-stone and the unfinished road north-east",
+   "at": [
+    8800,
+    46000
+   ],
+   "r": 320,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ],
+    [
+     1469,
+     140,
+     -130
+    ],
+    [
+     1470,
+     280,
+     -260
+    ],
+    [
+     1471,
+     -120,
+     90
+    ]
+   ]
+  },
+  {
+   "id": "am_chapel_yard",
+   "kind": "clear",
+   "at": [
+    41400,
+    46400
+   ],
+   "r": 4400,
+   "names": [
+    "bogman fisher",
+    "death grip vines",
+    "marsh worm",
+    "phantom page",
+    "phantom squire",
+    "pixie",
+    "scragling",
+    "water leaper",
+    "will o' wisp"
+   ]
+  },
+  {
+   "id": "am_south_pools",
+   "kind": "clear",
+   "at": [
+    42800,
+    54000
+   ],
+   "r": 2880,
+   "names": [
+    "bogman fisher",
+    "death grip vines",
+    "marsh worm",
+    "pixie",
+    "scragling",
+    "water leaper",
+    "will o' wisp"
+   ]
+  },
+  {
+   "id": "am_scraek",
+   "kind": "clear",
+   "at": [
+    44800,
+    41520
+   ],
+   "r": 2800,
+   "names": [
+    "bogman fisher",
+    "death grip vines",
+    "marsh worm",
+    "phantom page",
+    "phantom squire",
+    "pixie",
+    "scragling",
+    "water leaper",
+    "will o' wisp"
+   ]
+  },
+  {
+   "id": "am_shambler_load",
+   "kind": "clear",
+   "at": [
+    13600,
+    44200
+   ],
+   "r": 3000,
+   "names": [
+    "death grip vines",
+    "marsh scrag",
+    "shambler"
+   ]
+  },
+  {
+   "id": "am_bog_towers",
+   "kind": "clear",
+   "at": [
+    32320,
+    44400
+   ],
+   "r": 4200,
+   "names": [
+    "bogman fisher",
+    "death grip vines",
+    "marsh scrag",
+    "marsh worm",
+    "pixie",
+    "scragling",
+    "shambler",
+    "water leaper",
+    "will o' wisp"
+   ]
+  },
+  {
+   "id": "am_crag",
+   "kind": "clear",
+   "at": [
+    13480,
+    25000
+   ],
+   "r": 3200,
+   "names": [
+    "black bear",
+    "giant wolf"
+   ]
+  },
+  {
+   "id": "am_fog_edge",
+   "kind": "clear",
+   "at": [
+    11600,
+    22640
+   ],
+   "r": 3000,
+   "names": [
+    "black bear",
+    "giant wolf"
+   ]
+  },
+  {
+   "id": "am_caer_witrin",
+   "kind": "clear",
+   "at": [
+    19920,
+    37400
+   ],
+   "r": 4800,
+   "names": [
+    "black bear",
+    "bloody-bones",
+    "bogman gatherer",
+    "death grip vines",
+    "giant wolf",
+    "marsh scrag",
+    "mist sprite",
+    "shambler"
+   ]
+  },
+  {
+   "id": "am_vigil_south",
+   "kind": "clear",
+   "at": [
+    16800,
+    16000
+   ],
+   "r": 4800,
+   "names": [
+    "black bear",
+    "ghoul footman",
+    "ghoul knight",
+    "giant wolf"
+   ]
+  },
+  {
+   "id": "am_drill_ground",
+   "kind": "clear",
+   "at": [
+    16400,
+    13200
+   ],
+   "r": 2600,
+   "names": [
+    "ghoul footman",
+    "ghoul knight"
+   ]
+  },
+  {
+   "id": "am_kerb",
+   "kind": "clear",
+   "at": [
+    8800,
+    46000
+   ],
+   "r": 2600,
+   "names": [
+    "death grip vines",
+    "marsh scrag",
+    "shambler"
+   ]
+  },
+  {
+   "id": "am_road_bearers",
+   "kind": "clear",
+   "at": [
+    10000,
+    47200
+   ],
+   "r": 2600,
+   "names": [
+    "death grip vines",
+    "marsh scrag",
+    "shambler"
+   ]
+  },
+  {
+   "id": "am_road_camp",
+   "kind": "clear",
+   "at": [
+    7000,
+    49400
+   ],
+   "r": 2600,
+   "names": [
+    "death grip vines",
+    "marsh scrag",
+    "shambler"
+   ]
+  },
+  {
+   "id": "am_c_road_camp",
+   "kind": "scene",
+   "note": "Trethowan's Mark: Carnek's road-camp on the western heights - his notched tally-stone, sacks, a cook-fire",
+   "at": [
+    7080,
+    49280
+   ],
+   "r": 200,
+   "props": [
+    [
+     1470,
+     140,
+     -120
+    ],
+    [
+     3470,
+     -120,
+     60
+    ],
+    [
+     3470,
+     -150,
+     20
+    ],
+    [
+     3470,
+     -90,
+     100
+    ],
+    [
+     32011,
+     -40,
+     -110
+    ]
+   ]
+  },
+  {
+   "id": "am_golems_road",
+   "kind": "clear",
+   "at": [
+    23600,
+    41600
+   ],
+   "r": 2600,
+   "names": [
+    "bloody-bones",
+    "bogman fisher",
+    "death grip vines",
+    "marsh scrag",
+    "marsh worm",
+    "shambler",
+    "water leaper",
+    "will o' wisp"
+   ]
+  },
+  {
+   "id": "am_marsh_lord",
+   "kind": "clear",
+   "at": [
+    11920,
+    54320
+   ],
+   "r": 2600,
+   "names": [
+    "death grip vines",
+    "marsh scrag",
+    "shambler"
+   ]
+  },
+  {
+   "id": "am_marsh_lord_kept",
+   "kind": "clear",
+   "at": [
+    11920,
+    54320
+   ],
+   "r": 400,
+   "names": [
+    "Marsh Lord"
+   ]
+  },
+  {
+   "id": "am_aryon_water",
+   "kind": "clear",
+   "at": [
+    41000,
+    49000
+   ],
+   "r": 2600,
+   "names": [
+    "water leaper",
+    "death grip vines",
+    "will o' wisp",
+    "marsh worm",
+    "bogman fisher"
+   ]
+  },
+  {
+   "id": "am_pond",
+   "kind": "clear",
+   "at": [
+    37200,
+    49600
+   ],
+   "r": 2600,
+   "names": [
+    "bogman fisher",
+    "death grip vines",
+    "marsh worm",
+    "phantom squire",
+    "water leaper",
+    "will o' wisp"
+   ]
+  },
+  {
+   "id": "am_c_dai_cage",
+   "kind": "scene",
+   "note": "The Crowned Man: the broken hurdles of the net cage the Crowned Man kept Dai in",
+   "at": [
+    31800,
+    44560
+   ],
+   "r": 80,
+   "props": [
+    [
+     4222,
+     50,
+     0
+    ],
+    [
+     4222,
+     -30,
+     45
+    ]
+   ]
+  },
+  {
+   "id": "am_c_muster_stone",
+   "kind": "scene",
+   "note": "Relieved: the Vigil's muster-stone by the torch-ring",
+   "at": [
+    16000,
+    17000
+   ],
+   "r": 20,
+   "props": [
+    [
+     1471,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "am_singing_stone",
+   "kind": "clear",
+   "at": [
+    37040,
+    35960
+   ],
+   "r": 2600,
+   "names": [
+    "bloody-bones",
+    "bogman fisher",
+    "death grip vines",
+    "marsh worm",
+    "phantom squire",
+    "water leaper",
+    "will o' wisp"
+   ]
+  },
+  {
+   "id": "am_c_singing_ground",
+   "kind": "scene",
+   "note": "Twelve Verses: Hellawes's practice ground round the singing-stone - torches on poles",
+   "at": [
+    37040,
+    35960
+   ],
+   "r": 260,
+   "props": [
+    [
+     1561,
+     200,
+     120
+    ],
+    [
+     1561,
+     -180,
+     150
+    ],
+    [
+     1561,
+     60,
+     240
+    ]
+   ]
   }
  ]
 }

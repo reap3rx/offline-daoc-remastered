@@ -309,9 +309,17 @@ static func bot_option(key: String) -> bool:
 	if now - _bot_opts_at > 1.0:
 		_bot_opts_at = now
 		var cfg := load_settings()
-		for k in ["names_gamebots", "names_companions", "map_dots"]:
+		for k in ["names_gamebots", "names_companions", "map_dots", "names_all"]:
 			_bot_opts[k] = bool(cfg.get_value("bots", k, true))
+		_bot_opts["names_cone"] = bool(cfg.get_value("bots", "names_cone", false))
+		_bot_opts["names_cone_deg"] = float(cfg.get_value("bots", "names_cone_deg", 30.0))
 	return bool(_bot_opts.get(key, true))
+
+
+## Options > NAMES > ONLY IN FRONT: the cone's width in degrees (owner 2026-12-18).
+static func names_cone_deg() -> float:
+	bot_option("names_cone")
+	return float(_bot_opts.get("names_cone_deg", 30.0))
 
 
 static func warm_fonts() -> void:

@@ -61,7 +61,7 @@ namespace DOL.GS.DynamicEvents
         // the Marshal of the Muster, at the Healers' Camp
         public const string MarshalName = "Marshal Fionnuala";
         public const string MarshalGuild = "Marshal of the Southern Muster";
-        public static readonly double[] MarshalAt = { 170, 880, 89.4, 1024 };
+        public static readonly double[] MarshalAt = { 170, 880, 94.2, 1024 };   // (claude: was 89.4, 4.8 m under the floor per the R9 tour)
         public const int SoldierTemplate = 60165769;           // the Sentinels' look
         public const ushort SoldierModel = 328;
         public const string MusterEquipment = "0b7ecfe0-b579-44bc-819f-753a18263762";
@@ -282,7 +282,7 @@ namespace DOL.GS.DynamicEvents
             long now = Environment.TickCount64;
             if (!_giverSince.TryGetValue(c, out long since))
                 _giverSince[c] = since = now;
-            if (!near.Any(p => p is GamePlayer) && now - since < 15 * 60_000)
+            if (!near.Any(p => p is GamePlayer) && (c.Def.Id == RaidChain || now - since < 15 * 60_000))   // a raid always needs a player to lead it (its arena is a story scene)
                 return "We wait for someone to lead it.";
             return null;
         }
@@ -298,7 +298,7 @@ namespace DOL.GS.DynamicEvents
                 return false;
             }
             S = Begin(S, DateTime.UtcNow, p.Name);
-            Realm($"The Southern Muster marches into the Sheeroe Hills! {p.Name} has the Marshal's word. Captain Brogan forms up for the Glimmering Upland - every sword is wanted.");
+            Realm($"The Southern Muster marches into the Sheeroe Hills! {p.Name} has the Marshal's word. Captain Conaing forms up for the Glimmering Upland - every sword is wanted.");
             Save();
             return true;
         }
@@ -600,7 +600,7 @@ namespace DOL.GS.DynamicEvents
         {
             new SiegeNpcDef
             {
-                Kind = "marks", Name = "Quartermaster Eithne of the Muster", Guild = MusterGuild, Model = 328, Pos = new[] { -6.0, 4.0 },
+                Kind = "marks", Name = "Quartermaster Ainnir of the Muster", Guild = MusterGuild, Model = 328, Pos = new[] { -6.0, 4.0 },
                 Greet = "The Prince's own hollow, and us standing in it. Marks of Valor, and the Muster's best - take it before the light comes back.",
                 Stock = new()
                 {
@@ -614,8 +614,8 @@ namespace DOL.GS.DynamicEvents
             },
             new SiegeNpcDef
             {
-                Kind = "idle", Name = "Keener Brid", Guild = MusterGuild, Model = 365, Pos = new[] { 5.0, 5.0 },
-                Greet = "Listen. Nothing humming. For the first time since I was a girl the hills are just hills. South-east, past the valley, the King's ring is open - " +
+                Kind = "idle", Name = "Keener Faithleann", Guild = MusterGuild, Model = 365, Pos = new[] { 5.0, 5.0 },
+                Greet = "Listen. Nothing humming - not tonight. South-east, past the valley, the King's ring is open - " +
                         "and he's in it, and awake. Ailill's people are waiting there for anyone mad enough."
             }
         };

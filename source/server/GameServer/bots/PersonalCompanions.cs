@@ -609,6 +609,8 @@ namespace DOL.GS
                 kinds.Add(() => news);
             if (Wish(p, bot) is string wish)
                 kinds.Add(() => wish);                       // (its kit has fallen behind: a hint)
+            if (WeatherModel.Here(bot) is { } wx && Random.Shared.Next(3) == 0)
+                kinds.Add(() => AutonomousWorldTalk.Prediction(wx).Item1);   // (a guess at the weather, owner 2026-12-18)
             return kinds[Random.Shared.Next(kinds.Count)]();
         }
 

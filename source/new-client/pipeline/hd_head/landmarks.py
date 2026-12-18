@@ -32,6 +32,23 @@ def common(P, eyeL, eyeR, mouthL, mouthR, front_sel, skull_sel):
     # chin: the midline's low forward corner below the mouth
     s = mid & (P[:, 2] < mm[2] - 0.35 * E) & (P[:, 2] > mm[2] - 1.6 * E) & front_sel
     L['chin'] = P[s][np.argmin(P[s, 2] + 1.5 * P[s, 1])]
+    # (claude 2026-12-17, owner: the Firbolg man's HD chin "pulled down to a point into the neck": his classic neck
+    # comes forward again down at the collar, and that low forward point was taken for the chin.) Walking down the
+    # midline's front from the mouth, the face's profile steps back where the chin ends and the throat begins: a chin
+    # found below that step is the collar's, and the last forward point above it is the chin.
+    prev, last = None, None
+    for k in np.arange(0.0, 1.6, 0.1):
+        b = mid & (np.abs(P[:, 2] - (mm[2] - k * E)) < 0.06 * E) & front_sel
+        if not b.any():
+            continue
+        q = P[b][np.argmin(P[b, 1])]
+        if prev is not None and q[1] - prev[1] > 0.5 * E:
+            if L['chin'][2] < q[2] and last is not None:
+                L['chin'] = last
+            break
+        prev = q
+        if k >= 0.35:
+            last = q
     # brows: above each eye, the most forward point
     for k, e in (('browL', eyeL), ('browR', eyeR)):
         s = (np.abs(P[:, 0] - e[0]) < 0.2 * E) & (P[:, 2] > e[2] + 0.2 * E) & (P[:, 2] < e[2] + 0.9 * E) & front_sel

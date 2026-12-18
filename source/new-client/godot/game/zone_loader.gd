@@ -77,6 +77,7 @@ func load_zone(content_dir: String, terrain_set_name := "blend", texture_set_nam
 	var t0 := Time.get_ticks_msec()
 	var t := Time.get_ticks_usec()
 	_load_heights()
+	_fit_additions()                                       # (pads under the added buildings: before anything reads the ground)
 	prof["heights"] = Time.get_ticks_usec() - t
 	if not city:                                           # a city (Tir na Nog...) is all city chunks: no terrain, no water
 		t = Time.get_ticks_usec()
@@ -353,6 +354,7 @@ func set_terrain_set(set_name: String) -> void:
 		mat.set_shader_parameter("tile_tex", _terrain_textures.get(painted))
 		mat.set_shader_parameter("detail_tex", detail)
 		mat.set_shader_parameter("detail_mean", _detail_mean)
+		_bind_seasonal_painted(mat)
 		if blend:
 			_bind_splat(mat)
 
@@ -371,6 +373,8 @@ func skirt_material() -> ShaderMaterial:
 	if detail_name != "":
 		mat.set_shader_parameter("detail_tex", materials.texture(detail_name))
 	mat.set_shader_parameter("detail_mean", _detail_mean)
+	_bind_seasonal_painted(mat)
+	_season_mats.append(mat)
 	return mat
 
 
@@ -408,6 +412,7 @@ func _bind_splat(mat: ShaderMaterial) -> void:
 	mat.set_shader_parameter("layer_tiles", tiles)
 	mat.set_shader_parameter("layer_tileable", tileable)
 	mat.set_shader_parameter("layer_count", mini(layers.size() - 1, 8))
+	_bind_seasonal_layers(mat, layers)
 	var weights: Array = patch.weights
 	for k in 2:
 		var key := String(weights[k])
@@ -415,6 +420,123 @@ func _bind_splat(mat: ShaderMaterial) -> void:
 			var img := Image.load_from_file(dir.path_join(key))
 			_terrain_textures[key] = ImageTexture.create_from_image(img)
 		mat.set_shader_parameter("weights%d" % k, _terrain_textures[key])
+
+
+# ---------------------------------------------------------------- seasonal baked snow
+
+## SEASONAL BAKED SNOW (owner 2026-12-18: "I want [Midgard] following Scandinavian weather. So it'll be more snowy than
+## the other realms and have longer and harsher winters, but the snow should be gone and melt when the climate says it
+## should"): the zones listed in content/weather/seasonal_snow.json had their snow painted into the ground - splat
+## layers named *snow*, white on the zone colour map and the far ground - so they stayed white all year under the
+## weather's own snow. Here those layers are marked and given their summer ground; terrain.gdshader blends the painted
+## snow away as the snow lying (snow_at) goes. Only with the remastered look and SEASONS on (else: as painted).
+const SEASONAL_SNOW_FILE := "res://content/weather/seasonal_snow.json"
+static var _seasonal_cfg = null
+var _season_mats: Array[ShaderMaterial] = []          # the skirts (EdgeVeil): told when the seasons go on / off
+var _season_on := false
+var _season_check := 0.0
+
+
+static func seasonal_config() -> Dictionary:
+	if _seasonal_cfg == null:
+		_seasonal_cfg = {}
+		if FileAccess.file_exists(SEASONAL_SNOW_FILE):
+			var d = JSON.parse_string(FileAccess.get_file_as_string(SEASONAL_SNOW_FILE))
+			if d is Dictionary:
+				_seasonal_cfg = d
+	return _seasonal_cfg
+
+
+## This zone's entry in seasonal_snow.json ({} when its snow stays all year).
+func _seasonal_zone() -> Dictionary:
+	var z = seasonal_config().get("zones", {}).get(str(int(info.get("id", -1))))
+	if not (z is Dictionary) or not bool(z.get("on", true)):
+		return {}
+	return z
+
+
+## Whether the painted snow follows the seasons now: the remastered look (flicker_enabled, set with it) and SEASONS on.
+static func seasons_live() -> bool:
+	return flicker_enabled and float(SkySystem.opts.get("seasons", 1.0)) > 0.5
+
+
+## A summer ground texture: "name" from this zone's textures, "zoneNNN:name" from another zone's.
+func _summer_texture(tex_name: String) -> Texture2D:
+	if not tex_name.contains(":"):
+		return materials.texture(tex_name)
+	var parts := tex_name.split(":")
+	var base := dir.get_base_dir().path_join(parts[0]).path_join("textures")
+	var path := base.path_join(texture_set).path_join(parts[1] + ".png")
+	if not FileAccess.file_exists(path):
+		path = base.path_join("original").path_join(parts[1] + ".png")
+	if not _terrain_textures.has(path):
+		_terrain_textures[path] = _load_texture(path) if FileAccess.file_exists(path) else null
+	return _terrain_textures[path]
+
+
+## The far (painted) ground's summer version: terrain/<set>/lod_summer.png beside the lod (the x4plus set falls back to
+## the original's), only for the baked lod the blend fades to.
+func _bind_seasonal_painted(mat: ShaderMaterial) -> void:
+	var z := _seasonal_zone()
+	var path := ""
+	if not z.is_empty() and _painted.begins_with("lod"):
+		for k in [_painted, "lod"]:
+			if info.terrain_sets.has(k):
+				var p := dir.path_join(String(info.terrain_sets[k]).get_basename() + "_summer.png")
+				if FileAccess.file_exists(p):
+					path = p
+					break
+	if path != "" and not _terrain_textures.has(path):
+		_terrain_textures[path] = _load_texture(path)
+	var tex: Texture2D = _terrain_textures.get(path) if path != "" else null
+	mat.set_shader_parameter("tile_summer", tex)
+	mat.set_shader_parameter("has_tile_summer", tex != null)
+	mat.set_shader_parameter("seasonal", not z.is_empty() and seasons_live())
+	var mr: Array = seasonal_config().get("melt", [0.12, 0.7])
+	mat.set_shader_parameter("melt_range", Vector2(float(mr[0]), float(mr[1])))
+
+
+## The splat layers' part: which are snow (1) and which colour map has a summer version (2), and the summer ground.
+func _bind_seasonal_layers(mat: ShaderMaterial, layers: Array) -> void:
+	var z := _seasonal_zone()
+	var marks := PackedFloat32Array()
+	marks.resize(8)
+	var any := false
+	if not z.is_empty():
+		for i in mini(layers.size() - 1, 8):
+			var l: Dictionary = layers[i + 1]
+			var tn := String(l.tex)
+			if l.tileable and tn.to_lower().contains("snow"):
+				marks[i] = 1.0
+				any = true
+			elif not l.tileable and FileAccess.file_exists(materials._path(tn + "_summer")):
+				marks[i] = 2.0
+				mat.set_shader_parameter("macro_summer", materials.texture(tn + "_summer"))
+				any = true
+	mat.set_shader_parameter("layer_snow", marks)
+	if any:
+		var summer: Array = z.get("summer", ["grassdry", "rock2"])
+		mat.set_shader_parameter("snow_alt_ground", _summer_texture(String(summer[0])))
+		mat.set_shader_parameter("snow_alt_rock", _summer_texture(String(summer[1] if summer.size() > 1 else summer[0])))
+		var tiles: Array = z.get("tiles", [256.0, 64.0])
+		mat.set_shader_parameter("snow_alt_tiles", Vector2(float(tiles[0]), float(tiles[1])))
+		var tint: Array = z.get("tint", [1.0, 1.0, 1.0])
+		mat.set_shader_parameter("snow_alt_tint", Vector3(float(tint[0]), float(tint[1]), float(tint[2])))
+		var rt: Array = z.get("rock_tint", [0.82, 0.78, 0.72])
+		mat.set_shader_parameter("snow_alt_rock_tint", Vector3(float(rt[0]), float(rt[1]), float(rt[2])))
+	if not z.is_empty():
+		mat.set_shader_parameter("seasonal", seasons_live())
+
+
+## The seasons going on / off (the remastered look, SEASONS): every terrain and skirt material told.
+func _update_seasonal() -> void:
+	var on := seasons_live() and not _seasonal_zone().is_empty()
+	_season_on = on
+	for mat in _terrain_mats:
+		mat.set_shader_parameter("seasonal", on)
+	for mat in _season_mats:
+		if is_instance_valid(mat):
+			mat.set_shader_parameter("seasonal", on)
 
 
 func set_detail_strength(v: float) -> void:
@@ -632,6 +754,7 @@ static var flicker_enabled := false
 
 
 func set_remastered_lights(on: bool) -> void:
+	_update_seasonal.call_deferred()                       # (flicker_enabled is set with the remastered look)
 	for o in _lights:
 		if is_instance_valid(o) and o.has_meta("fixture"):
 			o.visible = on                                 # (the world's own light sources: remastered only)
@@ -642,7 +765,12 @@ func set_remastered_lights(on: bool) -> void:
 	set_light_level(_light_level)                          # (shadows by the hour; steady again when off)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_season_check -= delta
+	if _season_check <= 0.0:                               # (Options: SEASONS - a cheap look once a second)
+		_season_check = 1.0
+		if not _seasonal_zone().is_empty() and seasons_live() != _season_on:
+			_update_seasonal()
 	if not flicker_enabled or _lights.is_empty():
 		return
 	var t := Time.get_ticks_msec() / 1000.0
@@ -940,31 +1068,25 @@ var _src_mats := {}
 
 
 func _add_buildings() -> void:
-	if _additions == null:
-		_additions = {}
-		if FileAccess.file_exists(ADDITIONS):
-			var all = JSON.parse_string(FileAccess.get_file_as_string(ADDITIONS))
-			if all is Dictionary:
-				_additions = all
-	var mine = (_additions as Dictionary).get(str(int(info.get("id", -1))), [])
-	if not (mine is Array):
-		return
-	for a in mine:
+	var mine := _my_additions()
+	var zid := int(info.get("id", -1))
+	for i in mine.size():
+		var a = mine[i]
 		if not (a is Dictionary) or not a.has("file") or not a.has("pos"):
 			continue
-		var src := int(a.get("zone", info.get("id", -1)))
-		var file := String(a.file) if src == int(info.get("id", -1)) else "../zone%03d/%s" % [src, String(a.file)]
+		var src := int(a.get("zone", zid))
+		var file := _addition_file(a)
 		if not FileAccess.file_exists(dir.path_join(file)):
 			push_warning("zone_additions: no %s" % dir.path_join(file))
 			continue
 		var m := -1
-		for i in info.models.size():
-			if String(info.models[i].file) == file:
-				m = i
+		for k in info.models.size():
+			if String(info.models[k].file) == file:
+				m = k
 				break
 		if m < 0:
 			var entry := {"name": String(a.get("name", file.get_file().get_basename())), "file": file, "ambient_only": false}
-			if src != int(info.get("id", -1)):
+			if src != zid:
 				entry["src_zone"] = src
 			info.models.append(entry)
 			m = info.models.size() - 1
@@ -973,11 +1095,320 @@ func _add_buildings() -> void:
 					or absf(float(f.pos[2]) - float(r[1])) > 1.0)
 		var p: Array = a.pos
 		var at := Vector3(float(p[0]), 0.0, float(p[1])) if p.size() == 2 else Vector3(float(p[0]), float(p[1]), float(p[2]))
+		var fixture := {"m": m, "name": String(a.get("name", "")), "yaw": float(a.get("yaw", 0.0)),
+				"scale": float(a.get("scale", 1.0)), "collide": bool(a.get("collide", true)), "source": "added", "id": -1}
+		var how := "authored height"
 		if p.size() == 2:
 			at.y = _grid_height(at.x, at.z) - float(a.get("sink", 0.0))
-		info.fixtures.append({"m": m, "name": String(a.get("name", "")), "pos": [at.x, at.y, at.z],
-				"yaw": float(a.get("yaw", 0.0)), "scale": float(a.get("scale", 1.0)),
-				"collide": bool(a.get("collide", true)), "source": "added", "id": -1})
+			how = "as before"
+			if _add_place.has(i):                          # a building on its pad (_fit_additions)
+				at = _add_place[i].pos
+				how = String(_add_place[i].how)
+			elif not city:
+				var xf = _fit_small(a, dir.path_join(file), at)
+				if xf is Transform3D:
+					at = (xf as Transform3D).origin
+					var b: Basis = (xf as Transform3D).basis
+					if not b.orthonormalized().is_equal_approx(Basis(Vector3.UP, deg_to_rad(float(fixture.yaw)))):
+						fixture["basis"] = [b.x.x, b.x.y, b.x.z, b.y.x, b.y.y, b.y.z, b.z.x, b.z.y, b.z.z]
+					how = "fitted"
+		fixture["pos"] = [at.x, at.y, at.z]
+		fit_log.append("%d|%s|%s|%s" % [i, file.get_file().get_basename(), String(a.get("name", "")), how])
+		info.fixtures.append(fixture)
+
+
+## A collision shape's transform for a placed fixture: turned by its yaw, or by its full basis (dungeon pieces as given;
+## an added piece tilted to the ground: its basis without the scale, which the shapes' faces already carry).
+func _shape_xf(f: Dictionary, xf: Transform3D) -> Transform3D:
+	if not f.has("basis"):
+		return Transform3D(Basis(Vector3.UP, deg_to_rad(float(f.yaw))), xf.origin)
+	if String(f.get("source", "")) == "added":
+		return Transform3D(xf.basis.orthonormalized(), xf.origin)
+	return xf
+
+
+## This zone's entries in zone_additions.json.
+func _my_additions() -> Array:
+	if _additions == null:
+		var loaded := {}
+		if FileAccess.file_exists(ADDITIONS):
+			var all = JSON.parse_string(FileAccess.get_file_as_string(ADDITIONS))
+			if all is Dictionary:
+				loaded = all
+		_additions = loaded
+	var mine = (_additions as Dictionary).get(str(int(info.get("id", -1))), [])
+	return mine if mine is Array else []
+
+
+## An addition's model file, relative to this zone's folder.
+func _addition_file(a: Dictionary) -> String:
+	var src := int(a.get("zone", info.get("id", -1)))
+	return String(a.file) if src == int(info.get("id", -1)) else "../zone%03d/%s" % [src, String(a.file)]
+
+
+# ---------------------------------------------------------------- the additions fitted to the ground
+
+## GROUND FIT for the added pieces (owner 2026-12-18: "the objects we placed via the scripts quit floating"; the
+## survey: stood by the ground under their middle, logs hung up to 1.6 m over a slope at one end and halls were buried
+## on one side and floated on the other). After Margo Mundi's terrain fitting (claude-work/qa/fitpads):
+##   a building (upright, 6 m or more across both ways, not a dock, gate, boat, tree or rock) gets a PAD: the ground
+##     under its footprint (its box turned by its yaw, 90 %, plus one grid cell all round) levelled at the footprint's
+##     average height, banked back to the land with a smoothstep no steeper than ~40 degrees; the building stands at
+##     that level less its "sink" (never so high its base shows). Refused - left as before, with a warning - when the
+##     cut or fill would pass PAD_MAX_EARTHWORK, the footprint is in water, or the bank would reach the zone's edge.
+##     The zone's own fixtures standing on ground a pad reshaped go up or down with it.
+##   anything else that hangs over the ground somewhere as it was placed (more than FIT_FLOAT_M) is fitted by GroundFit:
+##     tilted along the ground for its kind (a log along its length), lowered until no part of its base hangs over the
+##     ground, min(sink, FIT_SINK_MAX) further in. Pieces that already reach the ground everywhere stay as authored
+##     (their sink is how far the author buried them: a slab, a root going under the moss), and so do pieces with a
+##     negative sink (raised on purpose: logs stacked on logs, the carved king on his throne), long walls, and pieces
+##     on a drop over three times their height (lowered, they would be buried).
+## The pads change only this loader's heights (the files are untouched): same data in, same land out.
+const GroundFit := preload("res://game/world/ground_fit.gd")
+const PAD_MAX_EARTHWORK := 6.0          # metres of cut or fill under a footprint, at most
+const PAD_MAX_BANK_SLOPE := 0.85        # ~40 degrees
+const PAD_MAX_BANK := 30.0
+const PAD_SHRINK := 0.9                 # the box less its roof's overhang
+const PAD_MIN_SIDE := 6.0
+const PAD_NOT := ["dock", "gate", "ship", "boat", "tree", "stmp", "stump", "rock", "pile", "mud", "well", "stone", "rnstn"]
+const FIT_FLOAT_M := 0.05
+const FIT_MAX_SIDE := 40.0              # longer (a 125 m graveyard wall and gate) stays as authored
+const FIT_SINK_MAX := 0.15              # GroundFit already sets the lowest corner on the ground: more sinks the high side
+var _add_place := {}                    # this zone's additions' index -> {"pos": Vector3, "how": String} (pads)
+var pads: Array = []                    # each pad: {"c": Vector2, "h": Vector2 (half size), "yaw", "level", "bank", "name"}
+var fit_log := PackedStringArray()   # (tests) how each addition was placed
+var _box_memo := {}
+
+
+func _fit_additions() -> void:
+	_add_place.clear()
+	pads.clear()
+	fit_log.clear()
+	if city or heights.size() < hsize * hsize:
+		return
+	var mine := _my_additions()
+	var before := heights.duplicate()
+	for i in mine.size():
+		var a = mine[i]
+		if not (a is Dictionary) or not a.has("file") or not a.has("pos") or (a.pos as Array).size() != 2:
+			continue
+		var path := dir.path_join(_addition_file(a))
+		if not FileAccess.file_exists(path):
+			continue
+		var box := _model_box(path)
+		var sc := float(a.get("scale", 1.0))
+		if not _wants_pad(path, box, sc):
+			continue
+		_pad(i, a, box, sc)
+	if not pads.is_empty():
+		_follow_ground(before)
+
+
+## Whether an addition gets a pad: a building - at least PAD_MIN_SIDE across both ways, 4 m high, and not one of
+## the pieces that stand over water or gaps or belong on rough ground (PAD_NOT, by its model's name).
+func _wants_pad(path: String, box: AABB, sc: float) -> bool:
+	var nm := path.get_file().get_basename().to_lower()
+	for k in PAD_NOT:
+		if nm.contains(k):
+			return false
+	var s := box.size * sc
+	return minf(s.x, s.z) >= PAD_MIN_SIDE and s.y >= 4.0
+
+
+## The box of a model's visible parts in its own frame (collision and ladder pieces left out), from the model cache.
+func _model_box(path: String) -> AABB:
+	if _box_memo.has(path):
+		return _box_memo[path]
+	var data := model_data(path)
+	var out := AABB()
+	var first := true
+	for nd in data.get("nodes", []):
+		var nm := String(nd.name)
+		if nm.begins_with("collision") or nm.begins_with("climb_") or nm.begins_with("doorcol"):
+			continue
+		var xf: Transform3D = nd.xform if nm.begins_with("door") else Transform3D.IDENTITY   # (door leaves: own frame)
+		for v in (nd.faces as PackedVector3Array):
+			var w: Vector3 = xf * v
+			if first:
+				out = AABB(w, Vector3.ZERO)
+				first = false
+			else:
+				out = out.expand(w)
+	_box_memo[path] = out
+	return out
+
+
+func _pad_local(pad: Dictionary, w: Vector2) -> Vector2:
+	var d: Vector2 = w - pad.c
+	var l: Vector3 = Basis(Vector3.UP, float(pad.yaw)).transposed() * Vector3(d.x, 0.0, d.y)
+	return Vector2(l.x, l.z)
+
+
+## Distance from a point (x, z) to a pad's footprint; 0 inside.
+func _pad_dist(pad: Dictionary, w: Vector2) -> float:
+	var l := _pad_local(pad, w)
+	var q := Vector2(absf(l.x) - pad.h.x, absf(l.y) - pad.h.y)
+	return Vector2(maxf(q.x, 0.0), maxf(q.y, 0.0)).length()
+
+
+## Points over a pad's footprint, edges and corners included, about `step` apart (at most 64 a side).
+func _pad_samples(pad: Dictionary, step: float) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	var b := Basis(Vector3.UP, float(pad.yaw))
+	var nx := clampi(ceili(pad.h.x * 2.0 / step), 1, 64)
+	var nz := clampi(ceili(pad.h.y * 2.0 / step), 1, 64)
+	for iz in nz + 1:
+		for ix in nx + 1:
+			var l := Vector3(lerpf(-pad.h.x, pad.h.x, float(ix) / nx), 0.0, lerpf(-pad.h.y, pad.h.y, float(iz) / nz))
+			var w: Vector3 = b * l
+			out.append(pad.c + Vector2(w.x, w.z))
+	return out
+
+
+## One building's pad: measured, refused or stamped into `heights` (and the apron), the building's place stored.
+func _pad(i: int, a: Dictionary, box: AABB, sc: float) -> void:
+	var yaw := deg_to_rad(float(a.get("yaw", 0.0)))
+	var p: Array = a.pos
+	var at := Vector3(float(p[0]), 0.0, float(p[1]))
+	var mid := at + Basis(Vector3.UP, yaw) * Vector3((box.position.x + box.size.x * 0.5) * sc, 0.0,
+			(box.position.z + box.size.z * 0.5) * sc)
+	var nm := String(a.get("name", ""))
+	var pad := {"c": Vector2(mid.x, mid.z), "h": Vector2(box.size.x, box.size.z) * 0.5 * sc * PAD_SHRINK, "yaw": yaw,
+			"name": nm}
+	var refuse := func(why: String) -> void:
+		push_warning("zone_additions: no pad for %s (%s) - placed as before" % [nm, why])
+		_add_place[i] = {"pos": Vector3(at.x, _grid_height(at.x, at.z) - float(a.get("sink", 0.0)), at.z),
+				"how": "as before (no pad: %s)" % why}
+	# the level: the average ground under the footprint; not where water stands
+	var total := 0.0
+	var n := 0
+	for s in _pad_samples(pad, 1.0):
+		var g := _grid_height(s.x, s.y)
+		if water_level_at(s.x, s.y) > g:
+			refuse.call("in water")
+			return
+		total += g
+		n += 1
+	var level := total / n
+	# the earthwork, over the footprint and one grid cell round it
+	var core := cell
+	var reach: float = pad.h.length() + core
+	var cut := 0.0
+	var fill := 0.0
+	for pz in range(floori((pad.c.y - reach) / cell), ceili((pad.c.y + reach) / cell) + 1):
+		for px in range(floori((pad.c.x - reach) / cell), ceili((pad.c.x + reach) / cell) + 1):
+			if _pad_dist(pad, Vector2(px * cell, pz * cell)) <= core:
+				var d := _h(px, pz) - level
+				cut = maxf(cut, d)
+				fill = maxf(fill, -d)
+	if maxf(cut, fill) > PAD_MAX_EARTHWORK:
+		refuse.call("%.1f m cut, %.1f m fill" % [cut, fill])
+		return
+	var r: float = pad.h.length()
+	var slope := Vector2(_grid_height(pad.c.x + r, pad.c.y) - _grid_height(pad.c.x - r, pad.c.y),
+			_grid_height(pad.c.x, pad.c.y + r) - _grid_height(pad.c.x, pad.c.y - r)).length() / (2.0 * r)
+	var headroom := maxf(PAD_MAX_BANK_SLOPE - 1.25 * slope, 0.1)
+	var bank := clampf(1.5 * maxf(cut, fill) / headroom, maxf(4.0, 2.0 * cell), PAD_MAX_BANK)
+	reach = pad.h.length() + core + bank
+	var x0 := floori((pad.c.x - reach) / cell)
+	var x1 := ceili((pad.c.x + reach) / cell)
+	var z0 := floori((pad.c.y - reach) / cell)
+	var z1 := ceili((pad.c.y + reach) / cell)
+	if x0 < 1 or z0 < 1 or x1 > hsize - 2 or z1 > hsize - 2:
+		refuse.call("too near the zone's edge")
+		return
+	var an := hsize + 2
+	var changed := 0
+	for pz in range(z0, z1 + 1):
+		for px in range(x0, x1 + 1):
+			var w2 := Vector2(px * cell, pz * cell)
+			var d := _pad_dist(pad, w2)
+			if d >= core + bank:
+				continue
+			var kept := false
+			for q in pads:                                 # an earlier pad's level ground stays as it is
+				if _pad_dist(q, w2) <= core:
+					kept = true
+					break
+			if kept:
+				continue
+			var k := pz * hsize + px
+			var old := heights[k]
+			var h := lerpf(old, level, 1.0 - smoothstep(core, core + bank, d))
+			if h == old:
+				continue
+			heights[k] = h
+			if apron.size() == an * an:
+				apron[(pz + 1) * an + px + 1] += h - old
+			changed += 1
+	pad["level"] = level
+	pad["bank"] = bank
+	pads.append(pad)
+	var sink := float(a.get("sink", 0.0))
+	var y := minf(level - sink, level - 0.05 - box.position.y * sc)     # (its base never shows on its own pad)
+	_add_place[i] = {"pos": Vector3(at.x, y, at.z),
+			"how": "pad at %.2f (cut %.2f, fill %.2f, bank %.1f m, %d cells)" % [level, cut, fill, bank, changed]}
+
+
+## The zone's own fixtures standing on ground a pad reshaped (within 3 m of it) go up or down with it.
+func _follow_ground(before: PackedFloat32Array) -> void:
+	var moved := 0
+	for f in info.fixtures:
+		var pp: Array = f.pos
+		var x := float(pp[0])
+		var z := float(pp[2])
+		var gx := clampf(x / cell, 0.0, hsize - 1.001)
+		var gz := clampf(z / cell, 0.0, hsize - 1.001)
+		var ix := int(gx)
+		var iz := int(gz)
+		var old := lerpf(lerpf(before[iz * hsize + ix], before[iz * hsize + ix + 1], gx - ix),
+				lerpf(before[(iz + 1) * hsize + ix], before[(iz + 1) * hsize + ix + 1], gx - ix), gz - iz)
+		var d := _grid_height(x, z) - old
+		if absf(d) < 0.01 or absf(float(pp[1]) - old) > 3.0:
+			continue
+		pp[1] = float(pp[1]) + d
+		moved += 1
+	if moved > 0:
+		fit_log.append("followed|%d of the zone's own fixtures moved with the pads' ground" % moved)
+
+
+## How far a piece's base hangs over the ground at most (m; <= 0: it reaches the ground everywhere), sampled every
+## half metre over its box's base.
+func base_gap(box: AABB, xf: Transform3D) -> float:
+	var nx := clampi(ceili(box.size.x / 0.5), 1, 24)
+	var nz := clampi(ceili(box.size.z / 0.5), 1, 24)
+	var worst := -INF
+	for ix in nx + 1:
+		for iz in nz + 1:
+			var w := xf * Vector3(box.position.x + box.size.x * ix / nx, box.position.y, box.position.z + box.size.z * iz / nz)
+			worst = maxf(worst, w.y - _grid_height(w.x, w.z))
+	return worst
+
+
+## A small addition's place fitted to the ground (GroundFit), or null when it stays as authored (see above).
+func _fit_small(a: Dictionary, path: String, at: Vector3):
+	var box := _model_box(path)
+	var sink := float(a.get("sink", 0.0))
+	var sc := float(a.get("scale", 1.0))
+	if box.size == Vector3.ZERO or sink < 0.0 or maxf(box.size.x, box.size.z) * sc > FIT_MAX_SIDE:
+		return null
+	var yaw := deg_to_rad(float(a.get("yaw", 0.0)))
+	var today := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc), at)
+	if base_gap(box, today) <= FIT_FLOAT_M:
+		return null
+	# on a drop over three times its own height (a cairn on a cliff's edge) lowering it would bury it: left as it was
+	var lo := INF
+	var hi := -INF
+	for ix in 5:
+		for iz in 5:
+			var w := today * Vector3(box.position.x + box.size.x * ix / 4.0, 0.0, box.position.z + box.size.z * iz / 4.0)
+			var g := _grid_height(w.x, w.z)
+			lo = minf(lo, g)
+			hi = maxf(hi, g)
+	if hi - lo > 3.0 * box.size.y * sc:
+		push_warning("zone_additions: %s stands on a %.1f m drop - placed as before" % [String(a.get("name", "")), hi - lo])
+		return null
+	return GroundFit.fit(box, at, yaw, GroundFit.kind_of(-1, box), _grid_height, minf(sink, FIT_SINK_MAX), sc)
 
 
 ## An added building's materials: its own zone's textures, in this zone's texture set.
@@ -1120,7 +1551,7 @@ func _build_fixtures() -> void:
 				floor_cache[fk] = fs
 			var fcs := CollisionShape3D.new()
 			fcs.shape = floor_cache[fk]
-			fcs.transform = xforms[i] if per_model[m][i].has("basis") else Transform3D(Basis(Vector3.UP, deg_to_rad(float(per_model[m][i].yaw))), xforms[i].origin)
+			fcs.transform = _shape_xf(per_model[m][i], xforms[i])
 			(floor_body if picked(per_model[m][i]) else scenery_body).add_child(fcs)
 		# trees: the client's stand-in box around the trunk (proxy_faces), for fixtures it doesn't collide with - or,
 		# for a new tree, a post the width of its own trunk (owner 2026-11-17: the old box was an invisible wall)
@@ -1169,7 +1600,7 @@ func _build_fixtures() -> void:
 				shape_cache[key] = s
 			var cs := CollisionShape3D.new()
 			cs.shape = shape_cache[key]
-			cs.transform = xforms[i] if f.has("basis") else Transform3D(Basis(Vector3.UP, deg_to_rad(float(f.yaw))), xforms[i].origin)
+			cs.transform = _shape_xf(f, xforms[i])
 			body.add_child(cs)
 		var cfaces: PackedVector3Array = parts.climb
 		for i in xforms.size():
@@ -1188,7 +1619,7 @@ func _build_fixtures() -> void:
 				climb_cache[ckey] = csh
 			var ccs := CollisionShape3D.new()
 			ccs.shape = climb_cache[ckey]
-			ccs.transform = xforms[i] if f.has("basis") else Transform3D(Basis(Vector3.UP, deg_to_rad(float(f.yaw))), xforms[i].origin)
+			ccs.transform = _shape_xf(f, xforms[i])
 			climb_body.add_child(ccs)
 
 

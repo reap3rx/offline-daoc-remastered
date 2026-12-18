@@ -145,12 +145,11 @@
   "lg_road_to_the_lake": "sentinels_of_ceannai",
   "lg_granaries": "sentinels_of_ceannai",
   "lg_luchtigern": "sentinels_of_ceannai",
-  "cluricaun": "sentinels_of_ceannai",
+  "cluricaun": "aines_circle",
   "lg_harp_tune": "aines_circle",
   "lg_south_road": "sentinels_of_ceannai",
   "lg_carried_south": "sentinels_of_ceannai",
   "lg_bear_trade": "sentinels_of_ceannai",
-  "lg_gurite_captains": "sentinels_of_ceannai",
   "lg_gurite_king": "sentinels_of_ceannai",
   "lg_touched_walk": "aines_circle",
   "amadan": "aines_circle",
@@ -165,7 +164,12 @@
   "lg_crannog": "aines_circle",
   "lg_azure_welcome": "aines_circle",
   "lg_azure_wisps": "aines_circle",
-  "lg_azure_burning": "aines_circle"
+  "lg_azure_burning": "aines_circle",
+  "lg_eoins_pages": "aines_circle",
+  "lg_pipers_price": "aines_circle",
+  "lg_rt_song_came_south": "aines_circle",
+  "lg_ceannai_cart": "sentinels_of_ceannai",
+  "lg_greenbark_heart": "aines_circle"
  },
  "events": {
   "lough_gur_gurite_raiders": "sentinels_of_ceannai",

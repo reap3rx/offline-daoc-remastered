@@ -170,7 +170,14 @@
   "sk_maulers": "wolfsbane_rangers",
   "sk_skogsfru": "wolfsbane_rangers",
   "sk_orm_mother": "wolfsbane_rangers",
-  "sk_old_gluttons": "wolfsbane_rangers"
+  "sk_old_gluttons": "wolfsbane_rangers",
+  "sk_furf": "wolfsbane_rangers",
+  "sk_rt_gothi_fire": "wolfsbane_rangers",
+  "sk_rt_closing_moon": "wolfsbane_rangers",
+  "sk_other_one": "seithkona_circle",
+  "sk_cargila": "wolfsbane_rangers",
+  "sk_rt_thirty": "wolfsbane_rangers",
+  "sk_muster": "wolfsbane_rangers"
  },
  "events": {
   "sk_red_moon": "seithkona_circle",

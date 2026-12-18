@@ -26,6 +26,9 @@ namespace DOL.GS.StoryQuests
         public int Realm;                              // 1-3 (0: the zone's realm); a hostile one is set by Hostile
         public bool Hostile;                           // a monster (it can be a kill step's target)
         public string Idle;                            // said on a click when it has nothing for you
+        /// <summary>What they say instead once something's happened (an ending's mark on someone who still gives quests):
+        /// the first whose If the player meets (AltSay: "quest", "quest:ending", ...), else Idle.</summary>
+        public List<AltSay> Idles = new();
         public List<string> During = new();            // "<quest>/<step>": there only then (empty: always)
         [JsonProperty("brain")] public string Brain;   // "peace" (default for friendly), "wander"
         public bool Replaces;                          // the zone's old NPC of this name (an old quest's giver) steps aside
@@ -34,6 +37,9 @@ namespace DOL.GS.StoryQuests
         /// ("quest/step" -> pose).</summary>
         public string Pose;
         public Dictionary<string, string> Poses = new();
+        /// <summary>Where it looks: [x, y] in the zone's metres (claude 2026-12-09: the builds wrote "face" and nothing read
+        /// it, so Camelot Hills' and Mularn's people all faced north). A heading in Pos (its fourth number) comes first.</summary>
+        public double[] Face;
         /// <summary>Who sees it (owner 2026-12-04: "Muirne should only appear once the correct quest completion flags
         /// have been met"; endings that leave a mark on the world): a list of terms, any one will do - "quest" (done),
         /// "quest:ending" (done that way), "quest/step" (on that step). ShownIf: only those; HiddenIf: not them.</summary>
@@ -115,6 +121,7 @@ namespace DOL.GS.StoryQuests
         public List<StageDef> Stages = new();          // encounter: a dynamic-event chain of your own (boss, defend ...)
         public string Start;                           // encounter: its first stage (default the first)
         [JsonProperty("wake_m")] public double WakeM = 40; // encounter: how near starts it
+        [JsonProperty("boss_tier")] public string BossTier; // encounter: its bosses' con, as written (default EventCons.StoryBoss)
         public List<OptionDef> Options = new();        // choice: the answers
         public string Next;                            // the step after this one (default: the next in the list)
         public string Ending;                          // this step ends the quest (an Endings key, or "default")

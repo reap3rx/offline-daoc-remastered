@@ -43,6 +43,7 @@ const DEFAULTS := {
 	"seasons": true,               # the seasons and the snow on the ground (SkySystem, owner 2026-11-29)
 	"night_sky": true,             # the real stars and the Milky Way (SkySystem); off: the classic stars
 	"cloud_shadows": true,         # the clouds' shadows sliding over the land (SkySystem, owner 2026-11-30)
+	"low_clouds": true,            # low cloud on the hills and fog in the valleys, with the weather (LowClouds, owner 2026-12-17)
 }
 const PRESET_NAMES := ["low", "medium", "high", "ultra", "extreme"]
 ## AMD FidelityFX Super Resolution, built into the engine (DLSS is not - owner 2026-11-08, after the benchmark: at
@@ -113,6 +114,7 @@ func _statics() -> void:
 	SkySystem.opts["seasons"] = 1.0 if bool(value("seasons")) else 0.0
 	SkySystem.opts["star_map"] = 1.0 if bool(value("night_sky")) else 0.0
 	SkySystem.opts["cloud_shadows"] = 1.0 if bool(value("cloud_shadows")) else 0.0
+	SkySystem.LowCloudsS.enabled = bool(value("low_clouds"))
 	NifMaterials.compress = bool(value("compressed_textures"))
 	TreeSwap.enabled = bool(value("remastered_trees"))
 	TreeSwap.set_detail(float(value("tree_detail")))

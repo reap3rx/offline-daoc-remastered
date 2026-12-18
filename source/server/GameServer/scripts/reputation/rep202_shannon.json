@@ -60,7 +60,7 @@
     "bodachan"
    ],
    "quartermaster": {
-    "name": "Quartermaster Ronan",
+    "name": "Quartermaster Moling",
     "guild": "Sentinels of Ceannai",
     "model": 337,
     "anchor": "sh_fionn",
@@ -145,7 +145,7 @@
     "captain"
    ],
    "quartermaster": {
-    "name": "Hazel-Keeper Doireann",
+    "name": "Hazel-Keeper Creidne",
     "guild": "Lucht an Tobair",
     "model": 365,
     "anchor": "sh_ciar",
@@ -188,10 +188,10 @@
  "event_default": "sentinels_of_ceannai",
  "quest_default": "lucht_an_tobair",
  "quests": {
-  "sh_welcome_to_connla": "sentinels_of_ceannai",
-  "sh_toll": "sentinels_of_ceannai",
-  "sh_runaway_sons": "sentinels_of_ceannai",
-  "sh_hazel_smuggler": "sentinels_of_ceannai",
+  "sh_welcome_to_connla": "lucht_an_tobair",
+  "sh_toll": "lucht_an_tobair",
+  "sh_runaway_sons": "lucht_an_tobair",
+  "sh_hazel_smuggler": "lucht_an_tobair",
   "sh_toll_master": "sentinels_of_ceannai",
   "sh_salt_river": "lucht_an_tobair",
   "false_light": "lucht_an_tobair",
@@ -213,8 +213,15 @@
   "sh_hazel_thieves": "lucht_an_tobair",
   "sh_well_callers": "lucht_an_tobair",
   "sh_serpent_upriver": "lucht_an_tobair",
-  "sh_orla_at_the_well": "lucht_an_tobair",
-  "sh_sinann": "lucht_an_tobair"
+  "sh_orla_at_the_well": "sentinels_of_ceannai",
+  "sh_sinann": "lucht_an_tobair",
+  "sh_barrow_stone": "lucht_an_tobair",
+  "sh_rt_lost_words": "lucht_an_tobair",
+  "sh_azure_pyre": "lucht_an_tobair",
+  "sh_rt_borrowed_voice": "lucht_an_tobair",
+  "sh_rt_words_come_home": "lucht_an_tobair",
+  "sh_warlords_road": "sentinels_of_ceannai",
+  "sh_siles_sight": "lucht_an_tobair"
  },
  "events": {
   "shannon_estuary_giant_ants": "sentinels_of_ceannai",

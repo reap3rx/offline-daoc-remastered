@@ -1,3 +1,4 @@
+using System;
 using DOL.GS;
 using DOL.GS.DynamicEvents;
 using NUnit.Framework;
@@ -76,6 +77,43 @@ public sealed class UT_GreenFodder
         Assert.That(EventCons.StoryBoss(ZoneRates.Rating.Peaceful, true, true), Is.EqualTo(MonsterTiers.Red));
         Assert.That(EventCons.StoryBoss(ZoneRates.Rating.Deadly, true, false), Is.EqualTo(MonsterTiers.Red));
         Assert.That(EventCons.Trash(ZoneRates.Rating.Peaceful), Is.EqualTo(MonsterTiers.Green));
+    }
+
+    [Test]
+    public void AStoryBossGrowsWithTheQuestsLevel()
+    {
+        // (owner 2026-12-08: "not overwhelming lower level quests with too difficult encounters, while increasing the
+        // difficulty for higher level quests")
+        Assert.That(EventCons.StoryBoss(ZoneRates.Rating.Peaceful, 4, false), Is.EqualTo(MonsterTiers.Blue));
+        Assert.That(EventCons.StoryBoss(ZoneRates.Rating.Peaceful, 12, false), Is.EqualTo(MonsterTiers.Yellow));
+        Assert.That(EventCons.StoryBoss(ZoneRates.Rating.Peaceful, 40, false), Is.EqualTo(MonsterTiers.Orange));
+        Assert.That(EventCons.StoryBoss(ZoneRates.Rating.Peaceful, 40, true), Is.EqualTo(MonsterTiers.Purple));
+        Assert.That(EventCons.StoryBoss(ZoneRates.Rating.Dangerous, 10, false), Is.EqualTo(MonsterTiers.Yellow));
+        Assert.That(EventCons.StoryBoss(ZoneRates.Rating.Dangerous, 45, false), Is.EqualTo(MonsterTiers.Red));
+        foreach (ZoneRates.Rating r in Enum.GetValues<ZoneRates.Rating>())
+            for (int l = 1; l < 50; l++)
+                Assert.That(EventCons.StoryBoss(r, l + 1, false), Is.GreaterThanOrEqualTo(EventCons.StoryBoss(r, l, false)), $"{r} L{l}: never easier higher up");
+    }
+
+    [Test]
+    public void AStorysFightsGoByTheQuestsLevel()
+    {
+        // (owner 2026-12-09: bosses "yellows in lower levels, oranges in mid ranged levels, and reds in the 40+"; grunts
+        // "below level 20 ... green, then can step up in con by one with each stage")
+        Assert.That(EventCons.StoryBoss(4, false), Is.EqualTo(MonsterTiers.Blue));
+        Assert.That(EventCons.StoryBoss(7, false), Is.EqualTo(MonsterTiers.Yellow));
+        Assert.That(EventCons.StoryBoss(25, false), Is.EqualTo(MonsterTiers.Orange));
+        Assert.That(EventCons.StoryBoss(42, false), Is.EqualTo(MonsterTiers.Red));
+        Assert.That(EventCons.StoryBoss(42, true), Is.EqualTo(MonsterTiers.Purple));
+        Assert.That(EventCons.StoryGrunt(12), Is.EqualTo(MonsterTiers.Green));
+        Assert.That(EventCons.StoryGrunt(30), Is.EqualTo(MonsterTiers.Blue));
+        Assert.That(EventCons.StoryGrunt(45), Is.EqualTo(MonsterTiers.Yellow));
+        for (int l = 1; l < 50; l++)
+        {
+            Assert.That(EventCons.StoryBoss(l + 1, false), Is.GreaterThanOrEqualTo(EventCons.StoryBoss(l, false)), $"L{l}");
+            Assert.That(EventCons.StoryGrunt(l + 1), Is.GreaterThanOrEqualTo(EventCons.StoryGrunt(l)), $"L{l}");
+            Assert.That(EventCons.StoryGrunt(l), Is.LessThan(EventCons.StoryBoss(l, false)), $"L{l}: grunts under the boss");
+        }
     }
 
     [TestCase(ZoneRates.Rating.Peaceful, MonsterTiers.Green)] [TestCase(ZoneRates.Rating.Wild, MonsterTiers.Blue)]

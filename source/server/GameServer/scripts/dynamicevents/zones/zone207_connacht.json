@@ -127,9 +127,9 @@
      "objective": "Drive the phantom wickermen off the road to Druim Ligen",
      "announce": "With The Phantom Wickermen lost, the phantom wickermen have spread down onto the road to Druim Ligen and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      960,
-      220,
-      120.2
+      1300,
+      240,
+      127.5
      ],
      "radius": 70,
      "count": 10,
@@ -157,9 +157,9 @@
       "name": "Phantom wickerman warleader",
       "level": 31,
       "pos": [
-       960,
-       220,
-       120.2
+       1300,
+       240,
+       127.5
       ],
       "health_mult": 2
      },
@@ -177,22 +177,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Aine, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Aine has come out to set the road to Druim Ligen right. The phantom wickermen are coming back for it!",
+     "objective": "Protect Roadwarden Mughain, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Mughain has come out to set the road to Druim Ligen right. The phantom wickermen are coming back for it!",
      "center": [
-      960,
-      220,
-      120.2
+      1300,
+      240,
+      127.5
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Aine",
+      "name": "Roadwarden Mughain",
       "level": 30,
       "pos": [
-       960,
-       220,
-       120.2
+       1300,
+       240,
+       127.5
       ],
       "health_mult": 10,
       "model": 314,
@@ -203,19 +203,19 @@
       "count": 2,
       "from": [
        [
-        900,
-        250,
-        128.3
+        1330.0,
+        300.0,
+        128.2
        ],
        [
-        950,
-        280,
-        147.4
+        1260.0,
+        180.0,
+        128.7
        ],
        [
-        1000,
-        260,
-        129.9
+        1330.0,
+        180.0,
+        135.2
        ]
       ],
       "mobs": [
@@ -239,7 +239,7 @@
      },
      "thanks": "\"That's done - the road to Druim Ligen is safe again. Thank you.\"",
      "success": "The phantom wickermen break and scatter. The road to Druim Ligen is open again.",
-     "fail": "Roadwarden Aine falls, and the phantom wickermen take the road back.",
+     "fail": "Roadwarden Mughain falls, and the phantom wickermen take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -475,9 +475,9 @@
      "objective": "Drive the streaming wisps off the road to Basar",
      "announce": "With The Woodward lost, the streaming wisps have spread down onto the road to Basar and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      759,
-      641,
-      134.6
+      1160,
+      890,
+      127.0
      ],
      "radius": 70,
      "count": 10,
@@ -513,9 +513,9 @@
       "name": "Streaming wisp warleader",
       "level": 29,
       "pos": [
-       759,
-       641,
-       134.6
+       1160,
+       890,
+       127.0
       ],
       "health_mult": 2
      },
@@ -533,22 +533,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Cormac, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Cormac has come out to set the road to Basar right. The streaming wisps are coming back for it!",
+     "objective": "Protect Roadwarden Niall, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Niall has come out to set the road to Basar right. The streaming wisps are coming back for it!",
      "center": [
-      759,
-      641,
-      134.6
+      1160,
+      890,
+      127.0
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Cormac",
+      "name": "Roadwarden Niall",
       "level": 28,
       "pos": [
-       759,
-       641,
-       134.6
+       1160,
+       890,
+       127.0
       ],
       "health_mult": 10,
       "template": 60163820,
@@ -560,19 +560,19 @@
       "count": 2,
       "from": [
        [
-        682,
-        678,
-        146.0
+        1083,
+        927,
+        127.6
        ],
        [
-        679,
-        612,
-        144.4
+        1080,
+        861,
+        129.9
        ],
        [
-        725,
-        564,
-        133.9
+        1126,
+        813,
+        127.2
        ]
       ],
       "mobs": [
@@ -604,7 +604,7 @@
      },
      "thanks": "\"That's done - the road to Basar is safe again. Thank you.\"",
      "success": "The streaming wisps break and scatter. The road to Basar is open again.",
-     "fail": "Roadwarden Cormac falls, and the streaming wisps take the road back.",
+     "fail": "Roadwarden Niall falls, and the streaming wisps take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -757,7 +757,7 @@
        ]
       }
      ],
-     "success": "You have cleared the ghoul moor. Cathal of the Four Winds comes out to fight.",
+     "success": "You have cleared the ghoul moor. Windaille's Get comes out to fight.",
      "fail": "They hold the ghoul moor. They will be bolder next time.",
      "on_success": "g3",
      "on_fail": "end",
@@ -769,9 +769,9 @@
     {
      "id": "g3",
      "type": "boss",
-     "name": "Cathal of the Four Winds",
-     "objective": "Defeat Cathal of the Four Winds",
-     "announce": "Cathal of the Four Winds stands at the ghoul moor. Bring friends.",
+     "name": "Windaille's Get",
+     "objective": "Defeat Windaille's Get",
+     "announce": "Windaille's Get stands at the ghoul moor. Bring friends.",
      "center": [
       1324,
       883,
@@ -781,7 +781,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60167968,
-      "name": "Cathal of the Four Winds",
+      "name": "Windaille's Get",
       "level": 8,
       "size": 67,
       "pos": [
@@ -805,8 +805,8 @@
        }
       ]
      },
-     "success": "Cathal of the Four Winds falls. Basar will hear of this in the taverns tonight.",
-     "fail": "Cathal of the Four Winds slips away - for now.",
+     "success": "Windaille's Get falls. Basar will hear of this in the taverns tonight.",
+     "fail": "Windaille's Get slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -828,9 +828,9 @@
      "objective": "Drive the wind ghouls off the road to Basar",
      "announce": "With The Wind Ghouls lost, the wind ghouls have spread down onto the road to Basar and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1050,
-      863,
-      129.1
+      1225,
+      1000,
+      125.3
      ],
      "radius": 70,
      "count": 10,
@@ -866,9 +866,9 @@
       "name": "Wind ghoul warleader",
       "level": 8,
       "pos": [
-       1050,
-       863,
-       129.1
+       1225,
+       1000,
+       125.3
       ],
       "health_mult": 2
      },
@@ -886,22 +886,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Ruadh, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Ruadh has come out to set the road to Basar right. The wind ghouls are coming back for it!",
+     "objective": "Protect Roadwarden Becan, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Becan has come out to set the road to Basar right. The wind ghouls are coming back for it!",
      "center": [
-      1050,
-      863,
-      129.1
+      1225,
+      1000,
+      125.3
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Ruadh",
+      "name": "Roadwarden Becan",
       "level": 7,
       "pos": [
-       1050,
-       863,
-       129.1
+       1225,
+       1000,
+       125.3
       ],
       "health_mult": 10,
       "template": 60165770,
@@ -913,19 +913,19 @@
       "count": 2,
       "from": [
        [
-        1113,
-        806,
-        127.6
+        1300.3,
+        932.7,
+        116.8
        ],
        [
-        1135,
-        869,
-        127.6
+        1310,
+        1006,
+        121.2
        ],
        [
-        1104,
-        928,
-        127.6
+        1279,
+        1065,
+        126.3
        ]
       ],
       "mobs": [
@@ -957,7 +957,7 @@
      },
      "thanks": "\"That's done - the road to Basar is safe again. Thank you.\"",
      "success": "The wind ghouls break and scatter. The road to Basar is open again.",
-     "fail": "Roadwarden Ruadh falls, and the wind ghouls take the road back.",
+     "fail": "Roadwarden Becan falls, and the wind ghouls take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1044,8 +1044,8 @@
      "id": "a2",
      "type": "defend",
      "name": "Cut the Blackthorn",
-     "objective": "Keep Thorn-Cutter Sadhbh alive while she cuts the blackthorn down",
-     "announce": "Thorn-Cutter Sadhbh of the Rowan comes up from the fields with a billhook and a sack of salt. 'Hold them off me. Cut it, salt it, and it won't grow back angry.'",
+     "objective": "Keep Thorn-Cutter Siobhan alive while she cuts the blackthorn down",
+     "announce": "Thorn-Cutter Siobhan of the Rowan comes up from the fields with a billhook and a sack of salt. 'Hold them off me. Cut it, salt it, and it won't grow back angry.'",
      "center": [
       453,
       277,
@@ -1055,7 +1055,7 @@
      "duration_s": 120,
      "protect": {
       "template": 60167226,
-      "name": "Thorn-Cutter Sadhbh",
+      "name": "Thorn-Cutter Siobhan",
       "level": 13,
       "model": 346,
       "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
@@ -1117,7 +1117,7 @@
      },
      "thanks": "Down, and salted. It'll be a meadow by spring, and nothing in it will scream at you.",
      "success": "The last of the blackthorn comes down. The sprites drift off, sulking, with nothing left to be angry in.",
-     "fail": "Sadhbh drops her billhook and runs. The blackthorn shrieks behind her.",
+     "fail": "Siobhan drops her billhook and runs. The blackthorn shrieks behind her.",
      "on_success": "end",
      "on_fail": "o1"
     },
@@ -1178,8 +1178,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Ruadh, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Ruadh has come out to set the road to Druim Ligen right. The anger sprites are coming back for it!",
+     "objective": "Protect Roadwarden Bairre, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Bairre has come out to set the road to Druim Ligen right. The anger sprites are coming back for it!",
      "center": [
       605,
       382,
@@ -1188,7 +1188,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Ruadh",
+      "name": "Roadwarden Bairre",
       "level": 13,
       "pos": [
        605,
@@ -1240,7 +1240,7 @@
      },
      "thanks": "\"That's done - the road to Druim Ligen is safe again. Thank you.\"",
      "success": "The anger sprites break and scatter. The road to Druim Ligen is open again.",
-     "fail": "Roadwarden Ruadh falls, and the anger sprites take the road back.",
+     "fail": "Roadwarden Bairre falls, and the anger sprites take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1276,7 +1276,7 @@
      "type": "defend",
      "name": "The Watch-Post",
      "objective": "Keep Sentinel Cathbarr alive at the gate watch-post",
-     "announce": "The demon gate flares blue - azure fire, fed from somewhere west. Manes pour out at the Fianna's watch-post. Hold it!",
+     "announce": "The demon gate flares again - the old fire, remembering. Manes pour out at the Fianna's watch-post. Hold it!",
      "center": [
       1030,
       330,
@@ -1362,9 +1362,9 @@
     {
      "id": "g2",
      "type": "boss",
-     "name": "Morcant of the Gate",
-     "objective": "Defeat Morcant of the Gate",
-     "announce": "Morcant of the Gate steps out of the fire, wreathed in blue. 'The fires in the west feed me. Every wicker they burn opens the door a little wider.' Bring friends.",
+     "name": "Ghastrach the Gate-Keeper",
+     "objective": "Defeat Ghastrach the Gate-Keeper",
+     "announce": "Ghastrach the Gate-Keeper steps out of the fire, wreathed in blue. 'Something fed me once. I remember the taste.' Bring friends.",
      "center": [
       1000,
       380,
@@ -1374,7 +1374,7 @@
      "time_s": 1200,
      "boss": {
       "template": 12359,
-      "name": "Morcant of the Gate",
+      "name": "Ghastrach the Gate-Keeper",
       "level": 35,
       "size": 75,
       "health_mult": 1.8,
@@ -1394,8 +1394,8 @@
        }
       ]
      },
-     "success": "Morcant falls back into the fire, and the gate dims to embers. For tonight.",
-     "fail": "Morcant holds the gate, and the night belongs to the demons.",
+     "success": "Ghastrach falls back into the fire, and the gate dims to embers. For tonight.",
+     "fail": "Ghastrach holds the gate, and the night belongs to the demons.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1417,9 +1417,9 @@
      "objective": "Drive the demons off the north road",
      "announce": "The demons hold the north road between the gate and Druim Ligen. Nothing gets through to the keep.",
      "center": [
-      1100,
-      320,
-      130.6
+      1345,
+      420,
+      128.9
      ],
      "radius": 70,
      "count": 10,
@@ -1447,9 +1447,9 @@
       "name": "gate-warden demon",
       "level": 33,
       "pos": [
-       1100,
-       320,
-       130.6
+       1345,
+       420,
+       128.9
       ],
       "health_mult": 2
      },
@@ -1467,8 +1467,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Relieve the Watch-Post",
-     "objective": "Keep Sentinel Orlaith alive while she re-lights the watch-fire",
-     "announce": "Sentinel Orlaith of the Fianna is re-lighting the watch-fire. The gate sends what it has left!",
+     "objective": "Keep Sentinel Ide alive while she re-lights the watch-fire",
+     "announce": "Sentinel Ide of the Fianna is re-lighting the watch-fire. The gate sends what it has left!",
      "center": [
       1030,
       330,
@@ -1481,7 +1481,7 @@
       "model": 384,
       "equipment": "531ea627-7d84-40c4-9f95-fb5eef66bc8f",
       "guild": "Fianna of Druim Ligen",
-      "name": "Sentinel Orlaith",
+      "name": "Sentinel Ide",
       "level": 30,
       "pos": [
        1030,
@@ -1518,7 +1518,7 @@
      },
      "thanks": "\"The watch-fire burns. Druim Ligen sees the gate again.\"",
      "success": "The watch-post is the Fianna's again.",
-     "fail": "Sentinel Orlaith falls, and the demons take the road back.",
+     "fail": "Sentinel Ide falls, and the demons take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1711,8 +1711,8 @@
      "id": "m1",
      "type": "defend",
      "name": "The Mill",
-     "objective": "Keep Miller Fionnuala alive at Basar's mill",
-     "announce": "Siabra raiders are coming up the river bank to burn Basar's mill. Miller Fionnuala won't leave her stones!",
+     "objective": "Keep Miller Ethniu alive at Basar's mill",
+     "announce": "Siabra raiders are coming up the river bank to burn Basar's mill. Miller Ethniu won't leave her stones!",
      "center": [
       1238,
       700,
@@ -1722,7 +1722,7 @@
      "duration_s": 150,
      "protect": {
       "template": 0,
-      "name": "Miller Fionnuala",
+      "name": "Miller Ethniu",
       "level": 16,
       "model": 317,
       "pos": [
@@ -1776,9 +1776,9 @@
        "say": "Siabra recruits come swarming in - a whole rabble of them!"
       }
      },
-     "thanks": "\"My stones are whole. Go - they're at the ferry!\"",
-     "success": "The raiders break off from the mill - and make for the ferry.",
-     "fail": "Miller Fionnuala falls, and the mill burns.",
+     "thanks": "\"My stones are whole. Go - they're at the bridge!\"",
+     "success": "The raiders break off from the mill - and make for the bridge.",
+     "fail": "Miller Ethniu falls, and the mill burns.",
      "on_success": "m2",
      "on_fail": "o1",
      "reward": {
@@ -1789,25 +1789,25 @@
     {
      "id": "m2",
      "type": "defend",
-     "name": "The Ferry",
-     "objective": "Keep Ferryman Breasal alive at the ferry",
-     "announce": "The siabra want the ferry - with it they can cross whenever they like. Hold it!",
+     "name": "The Bridge",
+     "objective": "Keep Bridge-Warden Breasal alive at Basar's bridge",
+     "announce": "The siabra want the bridge - with it they can cross whenever they like. Hold it!",
      "center": [
-      1242,
-      653,
-      120.3
+      1240,
+      735,
+      121.8
      ],
      "radius": 60,
      "duration_s": 150,
      "protect": {
       "template": 0,
-      "name": "Ferryman Breasal",
+      "name": "Bridge-Warden Breasal",
       "level": 17,
       "model": 363,
       "pos": [
-       1242,
-       653,
-       120.3
+       1240,
+       735,
+       121.8
       ],
       "health_mult": 10,
       "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
@@ -1817,19 +1817,19 @@
       "count": 2,
       "from": [
        [
-        1255,
-        615,
-        121.4
+        1253,
+        697,
+        123.8
        ],
        [
-        1300,
-        620,
-        126.2
+        1298,
+        702,
+        126.8
        ],
        [
-        1290,
-        600,
-        125.3
+        1288,
+        682,
+        126.5
        ]
       ],
       "mobs": [
@@ -1865,9 +1865,9 @@
        "say": "Siabra recruits come swarming in - a whole rabble of them!"
       }
      },
-     "thanks": "\"Not my ferry, you pale devils. Not today.\"",
+     "thanks": "\"Not my bridge, you pale devils. Not today.\"",
      "success": "The raiders fall back to their boats, and their captain comes ashore himself.",
-     "fail": "Ferryman Breasal falls. The siabra have the river crossing.",
+     "fail": "Bridge-Warden Breasal falls. The siabra have the river crossing.",
      "on_success": "m3",
      "on_fail": "o1",
      "reward": {
@@ -1882,9 +1882,9 @@
      "objective": "Defeat Captain Scathach of the siabra raiders",
      "announce": "Captain Scathach wades out of the shallows, a bag of blue-glass beads at her belt. 'Paid in advance. Burn the mill.' Bring friends.",
      "center": [
-      1242,
-      653,
-      120.3
+      1240,
+      735,
+      121.8
      ],
      "radius": 70,
      "time_s": 900,
@@ -1930,15 +1930,15 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Raiders Hold Basar's Crossing",
-     "objective": "Drive the siabra off Basar's crossing",
-     "announce": "The siabra raiders hold Basar's river crossing. Every cart over it pays them - in blood.",
+     "name": "The Raiders Hold Basar",
+     "objective": "Drive the siabra out of Basar",
+     "announce": "The siabra raiders hold Basar and its river crossing. Every cart over it pays them - in blood.",
      "center": [
-      1242,
-      653,
-      120.3
+      1290,
+      680,
+      126.5
      ],
-     "radius": 60,
+     "radius": 55,
      "count": 10,
      "reinforce_s": 90,
      "mobs": [
@@ -1966,14 +1966,14 @@
       "name": "siabra toll-taker",
       "level": 19,
       "pos": [
-       1242,
-       653,
-       120.3
+       1293,
+       677,
+       126.6
       ],
       "health_mult": 2,
       "model": 336
      },
-     "success": "The crossing is clear. Basar will want its ferry back.",
+     "success": "The crossing is clear. Basar will want its bridge mended.",
      "fail": "",
      "on_success": "o2",
      "on_fail": "o1",
@@ -1987,24 +1987,24 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Keep Ferryman Breasal alive while he raises the ferry",
-     "announce": "Ferryman Breasal is raising his sunken ferry. The raiders come back for it!",
+     "objective": "Keep Bridge-Warden Breasal alive while he mends the bridge",
+     "announce": "Bridge-Warden Breasal is mending the broken planks of Basar's bridge. The raiders come back for it!",
      "center": [
-      1242,
-      653,
-      120.3
+      1240,
+      735,
+      121.8
      ],
      "radius": 60,
      "duration_s": 120,
      "protect": {
       "template": 0,
-      "name": "Ferryman Breasal",
+      "name": "Bridge-Warden Breasal",
       "level": 17,
       "model": 363,
       "pos": [
-       1242,
-       653,
-       120.3
+       1240,
+       735,
+       121.8
       ],
       "health_mult": 10,
       "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b"
@@ -2014,14 +2014,14 @@
       "count": 2,
       "from": [
        [
-        1255,
-        615,
-        121.4
+        1253,
+        697,
+        123.8
        ],
        [
-        1290,
-        600,
-        125.3
+        1288,
+        682,
+        126.5
        ]
       ],
       "mobs": [
@@ -2035,9 +2035,9 @@
        }
       ]
      },
-     "thanks": "\"She floats! Basar's crossing is open again.\"",
-     "success": "The ferry is back on the river.",
-     "fail": "Ferryman Breasal falls, and the raiders take the crossing back.",
+     "thanks": "\"She holds! Basar's crossing is open again.\"",
+     "success": "The bridge is mended.",
+     "fail": "Bridge-Warden Breasal falls, and the raiders take the crossing back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -2206,7 +2206,7 @@
    "rest_s": 15,
    "start": "w1",
    "giver": {
-    "name": "Bebhinn of the Rowan",
+    "name": "Liadan of the Rowan",
     "model": 343,
     "level": 30,
     "pos": [
@@ -2325,9 +2325,9 @@
     {
      "id": "w2",
      "type": "boss",
-     "name": "the Voice of the Azure",
-     "objective": "Defeat the Voice of the Azure in the burning wicker",
-     "announce": "The Voice of the Azure steps out of the burning wicker, robes alight and unharmed. 'The fool-king promised me the gate. You'll make a fine wicker.'",
+     "name": "the Voice's champion",
+     "objective": "Defeat the Voice's champion in the burning wicker",
+     "announce": "The Voice's champion steps out of the burning wicker, robes alight and unharmed. 'The Voice hears what must burn. Tonight it's you.'",
      "center": [
       720,
       185,
@@ -2337,7 +2337,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60167712,
-      "name": "the Voice of the Azure",
+      "name": "the Voice's champion",
       "level": 31,
       "size": 68,
       "guild": "Azure Order"
@@ -2373,8 +2373,8 @@
        }
       ]
      },
-     "success": "The Voice falls into the fire it lit. The wicker collapses into ash, and the fields are quiet for the first time in years.",
-     "fail": "The Voice holds the fields. The war band breaks for the grove.",
+     "success": "The champion falls into the fire he lit. The wicker collapses into ash, and the fields are quiet for the first time in years.",
+     "fail": "The Voice's champion holds the fields. The war band breaks for the grove.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -2509,7 +2509,7 @@
      "type": "boss",
      "name": "the Fire-Priest",
      "objective": "Defeat the Azure fire-priest",
-     "announce": "An idolater in a burning mask: 'The Voice is ash, but the fire remembers. Burn it all!'",
+     "announce": "An idolater in a burning mask: 'Whatever the Voice says now, the fire remembers. Burn it all!'",
      "center": [
       720,
       185,
@@ -2599,7 +2599,7 @@
   ],
   "criers": [],
   "bots_go_after_m": 30,
-  "open_text": "Hear me! The Order of the Rowan says the Azure Order can be driven from the Wicker Fields! Bebhinn of the Rowan waits at the edge of the fields for a war band. If no one leads them within the half-hour, they'll go without you.",
+  "open_text": "Hear me! The Order of the Rowan says the Azure Order can be driven from the Wicker Fields! Liadan of the Rowan waits at the edge of the fields for a war band. If no one leads them within the half-hour, they'll go without you.",
   "taken_text": "The Wicker Fields are free! The Order of the Rowan is planting a grove where the circles stood - go and see.",
   "repelled_text": "The assault on the Wicker Fields has been thrown back. The Azure fires burn higher.",
   "raid_text": "The Azure Order is coming back to burn the Rowan grove!",

@@ -157,7 +157,7 @@ namespace DOL.GS.Scripts
                 message += "\n\nThe fallen of the realm rest in the [Graveyards].";
             message += BattlegroundTeleportOptions.MenuLine;
 
-            SayTo(player, message);
+            SayTo(player, ClosedLands.StripMenu(message));      // (owner 2026-12-13: the Shrouded Isles are closed)
 
             return true;
         }
@@ -172,6 +172,12 @@ namespace DOL.GS.Scripts
 
             if (GameRelic.IsPlayerCarryingRelic(player))
                 return false;
+
+            if (ClosedLands.IsClosedChoice(str))
+            {
+                SayTo(player, ClosedLands.Line);
+                return false;
+            }
 
             return GetTeleportLocation(player, str);
 

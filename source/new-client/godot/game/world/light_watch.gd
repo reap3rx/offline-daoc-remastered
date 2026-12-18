@@ -14,6 +14,7 @@ const KEEP := 1800                               # frames of lighting values kep
 const JUMP := 0.10                               # a 10% change of the whole picture's brightness in one sample
 const STILL_DEG := 4.0                           # the camera turned less than this between the samples
 const STILL_M := 1.0                             # and moved less than this
+const LOG_MAX := 4 * 1024 * 1024               # bytes: the log starts again past this
 const MAX_REPORTS := 20                          # per session (a storm's lightning is not 200 reports)
 
 var sky: SkySystem
@@ -174,7 +175,13 @@ func _write(why: String, before: Dictionary, after: Dictionary) -> String:
 	var stamp := "%s_%02d" % [Time.get_datetime_string_from_system().replace(":", "-"), _reports]
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://light_watch"))
 	var path := "user://light_watch.log"
-	var f := FileAccess.open(path, FileAccess.READ_WRITE) if FileAccess.file_exists(path) else FileAccess.open(path, FileAccess.WRITE)
+	# (claude 2026-12-16: the log only grew - 68 MB by mid-December: past LOG_MAX it starts again)
+	var big := false
+	if FileAccess.file_exists(path):
+		var probe := FileAccess.open(path, FileAccess.READ)
+		big = probe != null and probe.get_length() > LOG_MAX
+		probe = null
+	var f := FileAccess.open(path, FileAccess.READ_WRITE) if FileAccess.file_exists(path) and not big else FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
 		return "Could not write user://light_watch.log."
 	f.seek_end()

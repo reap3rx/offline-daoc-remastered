@@ -287,6 +287,7 @@ namespace DOL.GS
         private void ReleaseControlCore()
 		{
 			if (Owner == null) return;
+			ClearQueuedActions(); // (claude 2026-12-13, siege controls)
 			if (Owner is GameBot) { SiegeWeaponTimer?.Stop(); _botShotGeneration++; StopMovingOnPath(); }
 			OwnerOut?.SendMessage("You are no longer controlling " + GetName(0, false) + ".", eChatType.CT_Say, eChatLoc.CL_SystemWindow);
 			OwnerOut?.SendSiegeWeaponCloseInterface();
@@ -307,6 +308,7 @@ namespace DOL.GS
 		public virtual void Aim()
 		{
 			if (!CanUse()) return;
+			if (TryQueueAim()) return; // (claude 2026-12-13, siege controls) aim as soon as arming / aiming ends
 			if(SiegeWeaponTimer.IsAlive || this.IsMoving)
 			{
 				OwnerOut?.SendMessage(GetName(0, true) +" isn't ready to be aimed yet!", eChatType.CT_Say, eChatLoc.CL_SystemWindow);
@@ -317,7 +319,7 @@ namespace DOL.GS
 				OwnerOut?.SendMessage("You must have a target!", eChatType.CT_Say, eChatLoc.CL_SystemWindow);
 				return;
 			} 
-			if (!GameServer.ServerRules.IsAllowedToAttack(Owner, ((GameLiving)Owner.TargetObject), true))
+			if (Owner.TargetObject is not GameLiving aimed || !GameServer.ServerRules.IsAllowedToAttack(Owner, aimed, true))
 			{
 				OwnerOut?.SendMessage("You cannot attack that!", eChatType.CT_Say, eChatLoc.CL_SystemWindow);
 				return;
@@ -402,6 +404,7 @@ namespace DOL.GS
 			}
    
 			//unarmed & unaim siege weapon
+			ClearQueuedActions(); // (claude 2026-12-13, siege controls)
 			CurrentState &= ~eState.Armed;
 			TargetObject = null;
 			CurrentState &= ~eState.Aimed;
@@ -438,6 +441,7 @@ namespace DOL.GS
 		public virtual void Fire()
 		{
 			if (!CanUse()) return;
+			if (CurrentState != eState.Ready && TryQueueFire()) return; // (claude 2026-12-13, siege controls)
 			if (CurrentState != eState.Ready)
 			{
 				if (Owner != null)
@@ -522,11 +526,18 @@ namespace DOL.GS
 		public void TryRepair()
 		{
 			if (Owner is not GamePlayer player) return;
+			// (claude 2026-12-13, siege controls) a field siege repair kit (the bots' kit, sold by the siege merchants)
+			// repairs without the woodworking skill: 15% for one kit, as the bots do; no kit - the woodworker's repair
+			if (TimesRepaired <= 3 && PlayerSiegeControls.FindRepairKit(player) is DbInventoryItem kit)
+			{
+				PlayerSiegeControls.RepairWithKit(player, this, kit);
+				return;
+			}
 			if (TimesRepaired <= 3)
 			{
 				if (player.GetCraftingSkillValue(eCraftingSkill.WoodWorking) < 301)
 				{
-					player.Out.SendMessage("You must have woodworking skill to repair a siege weapon.", eChatType.CT_Say, eChatLoc.CL_SystemWindow);
+					player.Out.SendMessage("You must have woodworking skill or a field siege repair kit to repair a siege weapon.", eChatType.CT_Say, eChatLoc.CL_SystemWindow);
 					return;
 				}
 			}
@@ -566,6 +577,88 @@ namespace DOL.GS
 			}
 			player.SalvageSiegeWeapon(this);
 		}
+		// (claude 2026-12-13, siege controls) Aim / Fire pressed while the weapon is still arming or aiming are queued
+		// and run as soon as the timer ends (SiegeTimer.OnTick -> RunQueuedActions), the way the bots' loop works
+		// (aim when armed, fire when ready). Only for players: bots only act on an idle timer. The aim takes the
+		// operator's target as it is when the aim actually starts. Release / move drops anything queued.
+		private bool m_aimQueued;
+		private bool m_fireQueued;
+		public bool AimQueued => m_aimQueued;
+		public bool FireQueued => m_fireQueued;
+
+		protected bool TryQueueAim()
+		{
+			if (Owner is not GamePlayer || IsMoving || !SiegeWeaponTimer.IsAlive)
+				return false;
+			if (!m_aimQueued)
+				OwnerOut?.SendMessage(GetName(0, true) + " will aim as soon as it is ready.", eChatType.CT_System, eChatLoc.CL_SystemWindow);
+			m_aimQueued = true;
+			OwnerOut?.SendSiegeWeaponInterface(this, Math.Max(0, SiegeWeaponTimer.TimeUntilElapsed / 100));
+			return true;
+		}
+
+		protected bool TryQueueFire()
+		{
+			if (Owner is not GamePlayer || IsMoving || !(SiegeWeaponTimer.IsAlive || m_aimQueued))
+				return false;
+			if (!m_fireQueued)
+				OwnerOut?.SendMessage(GetName(0, true) + " will fire as soon as it is ready.", eChatType.CT_System, eChatLoc.CL_SystemWindow);
+			m_fireQueued = true;
+			OwnerOut?.SendSiegeWeaponInterface(this, SiegeWeaponTimer.IsAlive ? Math.Max(0, SiegeWeaponTimer.TimeUntilElapsed / 100) : 0);
+			return true;
+		}
+
+		public void ClearQueuedActions()
+		{
+			m_aimQueued = false;
+			m_fireQueued = false;
+		}
+
+		/// <summary>
+		/// Runs what was queued once the siege timer is idle. Called from a fresh one-shot timer: a siege action
+		/// started inside SiegeTimer.OnTick would be stopped again by that tick's return value.
+		/// </summary>
+		internal void RunQueuedActions()
+		{
+			if (Owner is not GamePlayer || ObjectState != eObjectState.Active || IsMoving)
+			{
+				ClearQueuedActions();
+				return;
+			}
+			if (SiegeWeaponTimer.IsAlive)
+				return;                     // something else started: its own tick runs this again
+			if (m_aimQueued)
+			{
+				m_aimQueued = false;
+				Aim();
+				if (!SiegeWeaponTimer.IsAlive)
+					m_fireQueued = false;   // the aim failed (no target, out of range ...): nothing to fire at
+				return;                     // a queued fire waits for the aim's own tick
+			}
+			if (m_fireQueued)
+			{
+				m_fireQueued = false;
+				Fire();
+			}
+		}
+
+		internal void ScheduleAfterTick()
+		{
+			new ECSGameTimer(this, _ =>
+			{
+				if (Owner == null || ObjectState != eObjectState.Active)
+					return 0;
+				if ((CurrentState & eState.Armed) != eState.Armed)
+				{
+					if (!SiegeWeaponTimer.IsAlive)
+						Arm();
+				}
+				else
+					RunQueuedActions();
+				return 0;
+			}, 1);
+		}
+
 		#endregion
 		#region private methods
 		private void BroadcastAnimation()
@@ -731,7 +824,11 @@ namespace DOL.GS
 				return false;
 
 			if (Owner == player)
-				return false;
+			{
+				// (claude 2026-12-13, siege controls) using your own engine again brings its window back
+				player.Out.SendSiegeWeaponInterface(this, SiegeWeaponTimer.IsAlive ? Math.Max(0, SiegeWeaponTimer.TimeUntilElapsed / 100) : 0);
+				return true;
+			}
 
 			TakeControl(player);
 			return true;
@@ -890,8 +987,9 @@ namespace DOL.GS
 			{
 				player.Out.SendSiegeWeaponInterface(this.SiegeWeapon, 0);
 			}
-			if ((SiegeWeapon.CurrentState & GameSiegeWeapon.eState.Armed) != GameSiegeWeapon.eState.Armed)
-				SiegeWeapon.Arm();
+			// (claude 2026-12-13, siege controls) re-arming and anything queued run on a fresh one-shot timer: an
+			// action started inside this tick restarted this same timer, which the 0 returned below stopped again
+			SiegeWeapon.ScheduleAfterTick();
 			
 			return 0;
 		}

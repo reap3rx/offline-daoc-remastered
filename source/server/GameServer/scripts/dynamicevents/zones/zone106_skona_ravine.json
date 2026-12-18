@@ -2,7 +2,7 @@
  "zone": 106,
  "region": 100,
  "name": "Skona Ravine",
- "lore": "Skona Ravine: the Stor Gothi's camp and the Seithkona Circle on the edges of a deep, wooded ravine. In its middle stands Ulfhamr, the werewolf hold, where the wolfaur headsmen and the warders gather Fenrir's kin for Hati's host in Raumarik. The seithkona read the moon's road, and the moon is afraid. From the south the first silverscale drakes creep up out of Malmohus.",
+ "lore": "Skona Ravine: the Stor Gothi's camp and the Seithkona Circle on the edges of a deep, wooded ravine. In its middle stands Ulfhamr, the werewolf hold, where the wolfaur headsmen and the warders gather Fenrir's kin and the hame-sworn for Hati's host in Raumarik. The seithkona read the moon's road, and the moon is afraid. From the south the first silverscale drakes creep up out of Malmohus.",
  "chains": [
   {
    "id": "skona_ravine_werewolf_warders",
@@ -177,8 +177,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Gunnar, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Gunnar has come out to set the road right. The werewolf warders are coming back for it!",
+     "objective": "Protect Roadwarden Thorleif, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Thorleif has come out to set the road right. The werewolf warders are coming back for it!",
      "center": [
       1348,
       793,
@@ -187,7 +187,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Gunnar",
+      "name": "Roadwarden Thorleif",
       "level": 33,
       "pos": [
        1348,
@@ -239,7 +239,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The werewolf warders break and scatter. The road is open again.",
-     "fail": "Roadwarden Gunnar falls, and the werewolf warders take the road back.",
+     "fail": "Roadwarden Thorleif falls, and the werewolf warders take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -272,9 +272,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Runa the Herbalist",
-     "objective": "Protect Runa the Herbalist, who is cutting rare herbs",
-     "announce": "Runa the herbalist is cutting the ravine's rarest herbs, and the dryads want her rooted to the spot - forever.",
+     "name": "Protect Eldrid the Herbalist",
+     "objective": "Protect Eldrid the Herbalist, who is cutting rare herbs",
+     "announce": "Eldrid the herbalist is cutting the ravine's rarest herbs, and the dryads want her rooted to the spot - forever.",
      "center": [
       1238,
       1405,
@@ -283,7 +283,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Runa the Herbalist",
+      "name": "Eldrid the Herbalist",
       "template": 60167667,
       "level": 22,
       "model": 163,
@@ -354,8 +354,8 @@
        "say": "Dryad seedlings come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Runa the Herbalist. \"They came from over there - let's finish this.\"",
-     "fail": "Runa the Herbalist falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Eldrid the Herbalist. \"They came from over there - let's finish this.\"",
+     "fail": "Eldrid the Herbalist falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -370,9 +370,9 @@
      "objective": "Clear the herb garden",
      "announce": "They came from the herb garden. Follow them back and clear it out.",
      "center": [
-      1451,
-      1307,
-      142.7
+      1450,
+      1495,
+      138.5
      ],
      "radius": 60,
      "time_s": 1200,
@@ -420,9 +420,9 @@
      "objective": "Defeat Mother Oak",
      "announce": "Mother Oak stands at the herb garden. Bring friends.",
      "center": [
-      1451,
-      1307,
-      142.7
+      1450,
+      1495,
+      138.5
      ],
      "radius": 70,
      "time_s": 1200,
@@ -432,9 +432,9 @@
       "level": 24,
       "size": 66,
       "pos": [
-       1451,
-       1307,
-       142.7
+       1450,
+       1495,
+       138.5
       ],
       "health_mult": 2.5
      },
@@ -533,8 +533,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Ylva, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Ylva has come out to set the road right. The dryad blossoms are coming back for it!",
+     "objective": "Protect Roadwarden Gyrd, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Gyrd has come out to set the road right. The dryad blossoms are coming back for it!",
      "center": [
       1461,
       1062,
@@ -543,7 +543,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Ylva",
+      "name": "Roadwarden Gyrd",
       "level": 22,
       "pos": [
        1461,
@@ -604,7 +604,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The dryad blossoms break and scatter. The road is open again.",
-     "fail": "Roadwarden Ylva falls, and the dryad blossoms take the road back.",
+     "fail": "Roadwarden Gyrd falls, and the dryad blossoms take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -730,9 +730,9 @@
      "objective": "Drive the wolfaur headsmen off the old road",
      "announce": "With The Wolfaur Headsmen lost, the wolfaur headsmen have spread down onto the old road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      540,
-      905,
-      51.7
+      600,
+      970,
+      88.8
      ],
      "radius": 70,
      "count": 10,
@@ -752,9 +752,9 @@
       "name": "Wolfaur headsman warleader",
       "level": 37,
       "pos": [
-       540,
-       905,
-       51.7
+       600,
+       970,
+       88.8
       ],
       "health_mult": 2
      },
@@ -772,22 +772,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Ylva, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Ylva has come out to set the old road right. The wolfaur headsmen are coming back for it!",
+     "objective": "Protect Roadwarden Torgils, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Torgils has come out to set the old road right. The wolfaur headsmen are coming back for it!",
      "center": [
-      540,
-      905,
-      51.7
+      600,
+      970,
+      88.8
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Ylva",
+      "name": "Roadwarden Torgils",
       "level": 36,
       "pos": [
-       540,
-       905,
-       51.7
+       600,
+       970,
+       88.8
       ],
       "health_mult": 10,
       "model": 161,
@@ -798,19 +798,19 @@
       "count": 2,
       "from": [
        [
-        480,
-        890,
-        42.5
+        540,
+        955,
+        75.7
        ],
        [
-        600,
-        870,
-        47.0
+        660,
+        935,
+        88.6
        ],
        [
-        500,
-        950,
-        54.1
+        560,
+        1015,
+        80.4
        ]
       ],
       "mobs": [
@@ -826,7 +826,7 @@
      },
      "thanks": "\"That's done - the old road is safe again. Thank you.\"",
      "success": "The wolfaur headsmen break and scatter. The old road is open again.",
-     "fail": "Roadwarden Ylva falls, and the wolfaur headsmen take the road back.",
+     "fail": "Roadwarden Torgils falls, and the wolfaur headsmen take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1045,7 +1045,7 @@
     "health_mult": 3,
     "greet": "The Rangers are here, and every one of them has lost someone to that hold. Four at least, bots and all - say [for the Rangers].",
     "accept": "for the Rangers",
-    "reply": "Wolfsbane on your blades! Clear the yard, break their moon-stones, and drag their warden out!",
+    "reply": "Wolfsbane on your blades! Clear the yard, break their ward-stones, and drag their warden out!",
     "busy": "Not yet. The Rangers are still coming in from the woods. Rest, and gather.",
     "cooldown_s": 120,
     "thanks": "Ulfhamr is broken! Hati's host will have to gather somewhere else.",
@@ -1139,9 +1139,9 @@
     {
      "id": "u2",
      "type": "wards",
-     "name": "The Moon-Stones",
-     "objective": "Hold the three moon-stones at once while the seithkona break them",
-     "announce": "Three moon-stones feed the hold's wards! Stand at all three at once and the seithkona will break them!",
+     "name": "The Ward-Stones",
+     "objective": "Hold the three ward-stones at once while the seithkona break them",
+     "announce": "Three ward-stones feed the hold's wards! Stand at all three at once and the seithkona will break them!",
      "center": [
       755,
       808,
@@ -1197,7 +1197,7 @@
      "reinforce_s": 40,
      "flag": 466,
      "flag_name": "banner of the Rangers",
-     "success": "The moon-stones crack - and out of the hold comes its warden, howling.",
+     "success": "The ward-stones crack - and out of the hold comes its warden, howling.",
      "fail": "The stones hold. The Rangers fall back.",
      "on_success": "u3",
      "on_fail": "end",
@@ -1212,7 +1212,7 @@
      "type": "boss",
      "name": "Hold-Jarl Ulfgrim",
      "objective": "Defeat Hold-Jarl Ulfgrim",
-     "announce": "Hold-Jarl Ulfgrim, a werewolf in a jarl's mail with a wolf-skull helm: 'When the moon runs red we go north to Hati. You'll be the meat we bring.'",
+     "announce": "Hold-Jarl Ulfgrim, a werewolf in a jarl's mail with a wolf-skull helm: 'At the hunter's moon we go north-west to Hati. You'll be the meat we bring.'",
      "center": [
       755,
       808,
@@ -1273,7 +1273,7 @@
   },
   {
    "id": "sk_ulfhamr_return",
-   "title": "The Moon-Mother",
+   "title": "The Moonbinder",
    "levels": [
     34,
     37
@@ -1281,7 +1281,7 @@
    "manual": true,
    "bots": 8,
    "bot_min_level": 25,
-   "hint": "Howling from every side of the ravine: the Moon-Mother has come for Ulfhamr.",
+   "hint": "Howling from every side of the ravine: the Moonbinder has come for Ulfhamr.",
    "wake_m": 200,
    "auto_fail_s": 900,
    "start": "x1",
@@ -1384,7 +1384,7 @@
        "say": "Werewolf whelps come swarming in - a whole rabble of them!"
       }
      },
-     "success": "The first rush breaks - and the Moon-Mother comes over the wall.",
+     "success": "The first rush breaks - and the Moonbinder comes over the wall.",
      "fail": "Ranger Ketilridr falls at the gate.",
      "on_success": "x2",
      "on_fail": "end",
@@ -1397,9 +1397,9 @@
     {
      "id": "x2",
      "type": "boss",
-     "name": "the Moon-Mother",
-     "objective": "Defeat the Moon-Mother",
-     "announce": "The Moon-Mother - a she-wolf taller than the gate, her fur white as the moon she hunts: 'My cubs were promised this hold, and the north after it.'",
+     "name": "the Moonbinder",
+     "objective": "Drive off the Moonbinder",
+     "announce": "The Moonbinder - a white she-wolf taller than a man: 'This hold is my muster. My road is north-west.'",
      "center": [
       755,
       808,
@@ -1409,11 +1409,12 @@
      "time_s": 900,
      "boss": {
       "template": 60167849,
-      "name": "the Moon-Mother",
+      "name": "the Moonbinder",
       "level": 38,
       "size": 80,
       "health_mult": 2.5,
-      "guild": "Mother of Fenrir's Kin"
+      "guild": "Eldest of Fenrir's Kin",
+      "model": 459
      },
      "adds": {
       "every_s": 35,
@@ -1439,8 +1440,8 @@
        }
       ]
      },
-     "success": "The Moon-Mother falls. Ulfhamr holds - for now.",
-     "fail": "The Moon-Mother takes Ulfhamr back.",
+     "success": "The Moonbinder goes back over the wall and away north-west, and the howling goes with her. Ulfhamr holds - for now.",
+     "fail": "The Moonbinder takes Ulfhamr back.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -1454,7 +1455,14 @@
         "silver_chance": 20
        }
       ]
-     }
+     },
+     "yield_at": 25,
+     "yield_says": "Keep your hold tonight. My road doesn't run through it.",
+     "yield_to": [
+      700.0,
+      760.0,
+      63.8
+     ]
     }
    ]
   }
@@ -1476,12 +1484,13 @@
   "quests": {
    "sk_skulkers": 5,
    "sk_wolverines": 5,
-   "sk_moon_stone": 10,
    "sk_guards": 10,
+   "sk_moon_stone": 10,
    "sk_warders": 15,
    "sk_headsmen": 15,
    "sk_ulfhamr": 25,
-   "moonbound": 10
+   "moonbound": 10,
+   "sk_muster": 25
   },
   "enemy_feeds": {
    "sk_red_moon": 15
@@ -1499,7 +1508,7 @@
   ],
   "criers": [
    "sk_jodur",
-   "sk_saga"
+   "sk_arnora"
   ],
   "bots_go_after_m": 30,
   "open_text": "Hear me! The Wolfsbane Rangers mean to break Ulfhamr, the werewolf hold! Ranger-Marshal Hjordis waits on the slope north-west of the hold. If no one leads within the half-hour, the Rangers go without you.",
@@ -1507,7 +1516,7 @@
   "repelled_text": "The Rangers have been thrown back from Ulfhamr. The werewolves grow bolder.",
   "raid_text": "Howling on every side of the ravine: the werewolves are coming back for Ulfhamr!",
   "held_text": "The werewolves are thrown back from the walls. Ulfhamr holds.",
-  "fall_text": "Ulfhamr has fallen to the Moon-Mother. The werewolves have their hold again, and the Rangers must rebuild their resolve.",
+  "fall_text": "Ulfhamr has fallen to the Moonbinder's packs. The werewolves have their hold again, and the Rangers must rebuild their resolve.",
   "carry_text": "Ranger-Marshal Hjordis leads you down the slope at a run.",
   "carried_cry": "The Rangers wouldn't wait any longer - they have stormed {0}!",
   "hostile_tier": "yellow",
@@ -1576,7 +1585,7 @@
     "model": 168,
     "guild": "the Seithkona Circle",
     "kind": "coin",
-    "name": "Herb-Wife Gro",
+    "name": "Herb-Wife Ragnheid",
     "level": 33,
     "pos": [
      940,

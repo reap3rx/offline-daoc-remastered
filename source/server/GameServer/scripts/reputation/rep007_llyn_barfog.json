@@ -3,7 +3,7 @@
  "name": "Llyn Barfog",
  "levels": [
   44,
-  55
+  50
  ],
  "realm": 1,
  "factions": [
@@ -43,7 +43,10 @@
     "bear",
     "boar",
     "gorger",
-    "adder"
+    "adder",
+    "gate-warden",
+    "fay-captain",
+    "ward-singer"
    ],
    "quartermaster": {
     "name": "Lake-Quartermaster Ector",
@@ -103,7 +106,7 @@
     "Friend of the Lady",
     "Daughter of the Lake"
    ],
-   "speaker": "lb_lunete",
+   "speaker": "lb_nefyn",
    "town": "the Barfog merchants",
    "kills": [
     "hound",
@@ -122,10 +125,10 @@
     "cyclops"
    ],
    "quartermaster": {
-    "name": "Maiden Elaine",
+    "name": "Maiden Creirwy",
     "guild": "the Maidens of the Lake",
     "model": 38,
-    "anchor": "lb_lunete",
+    "anchor": "lb_nefyn",
     "offset": [
      -4,
      3
@@ -176,9 +179,13 @@
   "psalter": "maidens_of_the_lake",
   "lb_legion": "maidens_of_the_lake",
   "lb_letters": "maidens_of_the_lake",
-  "lb_fay_knights": "knights_of_the_lake",
   "lb_branwen": "knights_of_the_lake",
-  "lb_lady": "maidens_of_the_lake"
+  "lb_lady": "maidens_of_the_lake",
+  "lb_red_key": "knights_of_the_lake",
+  "lb_rt_lake_host": "knights_of_the_lake",
+  "lb_rt_cousin": "knights_of_the_lake",
+  "lb_rt_still_water": "knights_of_the_lake",
+  "lb_deep_line": "maidens_of_the_lake"
  },
  "events": {
   "lb_cp1_assault": "knights_of_the_lake",

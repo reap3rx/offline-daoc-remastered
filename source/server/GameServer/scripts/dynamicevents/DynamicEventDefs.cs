@@ -46,6 +46,12 @@ namespace DOL.GS.DynamicEvents
         [JsonProperty("min_people")] public int MinPeople;               // a giver sets out only with this many (players
                                                                           // and bots) at hand, a player among them
         public string Start;
+        // (claude 2026-12-18, the events quality pass - owner: "variance in the same events can make them even more
+        // exciting ... not variance for variance sake, but where it makes sense for the event's own story/gameplay"):
+        // one of these is the first stage, picked at each start (weighted by repeats), in place of Start
+        [JsonProperty("start_any")] public List<string> StartAny = new();
+        // a season's or a weather's event (owner: "Seasonal events are a great idea"): it only stirs while this holds
+        public WhenDef When;
         public GiverDef Giver;                     // set: started by talking to this NPC, not by the timer
         public List<NpcDef> Guards = new();        // the giver's party (with a giver): they follow and fight with them
         public List<StageDef> Stages = new();
@@ -98,6 +104,9 @@ namespace DOL.GS.DynamicEvents
         public string Thanks;                      // defend: what the one you kept alive says when it's over
         public string Success;
         public string Fail;
+        // won, one of these comes next instead of OnSuccess (a run's own shape: two steps one night, four the next);
+        // "end" among them ends it there
+        [JsonProperty("next_any")] public List<string> NextAny = new();
         [JsonProperty("on_success")] public string OnSuccess = "end";
         [JsonProperty("on_fail")] public string OnFail = "end";
         public RewardDef Reward;
@@ -121,6 +130,13 @@ namespace DOL.GS.DynamicEvents
         [JsonProperty("stop_s")] public int StopS = 75;
         [JsonProperty("stop_count")] public int StopCount = 4;
         [JsonProperty("stop_says")] public List<string> StopSays = new();
+        // intercept (claude 2026-12-09, review_ch_late_2: "the run never happens" - the first blow stopped him for good): at
+        // each of these health percents he breaks off and runs on, taking blows as he goes, till the next of Stops
+        [JsonProperty("break_at")] public List<int> BreakAt = new();
+        [JsonProperty("break_says")] public List<string> BreakSays = new();
+        [JsonProperty("yield_at")] public int YieldAt;            // boss: at this health %, it yields instead of dying - out of the fight, its yield_says, and it walks off (a recurring person the stories need alive)
+        [JsonProperty("yield_says")] public string YieldSays;
+        [JsonProperty("yield_to")] public double[] YieldTo;       // boss: where it walks when it yields (zone metres; default: away from the fight)
         // wards: Wards are the places to take (Boss: each one's keeper, Alive of Mobs guarding it); a ward is taken when
         // none of its guards stand within WardRadius and one of you does, lost again when they return and none of you
         // is there; all of them taken at once for HoldS wins. While a ward is held they push back every ReinforceS.
@@ -128,6 +144,9 @@ namespace DOL.GS.DynamicEvents
         [JsonProperty("ward_names")] public List<string> WardNames = new();
         [JsonProperty("ward_radius")] public double WardRadius = 22;
         [JsonProperty("hold_s")] public int HoldS = 25;
+        // the stage's own words for a ward taken, lost, and all held (claude 2026-12-09): {name}, {n} held, {count}, {hold} s;
+        // and Flag -1: no banner on a taken ward (a stone that falls silent needn't sprout a pennant)
+        [JsonProperty("ward_says")] public List<string> WardSays = new();
         // defend with repairs (owner 2026-11-30, the Curmudgeon Harvest's Set It Right: "Place overturned carts when the
         // event starts; he moves to each while you defend him as he fixes them"): the one kept alive walks to each of
         // these spots in turn and works there RepairS seconds; every one mended wins (DurationS is then only the limit)
@@ -138,6 +157,51 @@ namespace DOL.GS.DynamicEvents
         [JsonProperty("repair_name")] public string RepairName = "overturned cart";
         [JsonProperty("repaired_name")] public string RepairedName = "righted cart";
         [JsonProperty("repair_says")] public List<string> RepairSays = new();
+
+        // ---- the events quality pass (claude 2026-12-18): new stage types and twists, DynamicEventMarks.cs ----
+        // Marks: the places a stage is done AT - a cage to open (rescue), a beacon to light (beacons), a thing to carry off
+        // (carry), a track to follow (track), a caster's spot (disrupt), a tent or a boat to fire (burn). Anyone - a
+        // player, a bot - who stands at a mark with no enemy at it works it (ChannelS seconds); enemies at it undo it.
+        public List<MarkDef> Marks = new();
+        [JsonProperty("channel_s")] public int ChannelS = 4;
+        public double[] Safe;                      // rescue, carry: where the freed / the carried are brought
+        public int Need;                           // rescue, carry, beacons, burn: how many make it (0: all - rescue 60%)
+        public NpcDef Captive;                     // rescue: who is in each cage
+        [JsonProperty("cast_s")] public int CastS = 120;   // disrupt: a caster's rite, start to finish
+        public bool Order;                         // beacons, track: one after another, in the file's order
+        public DropsDef Drops;                     // cull: the fallen drop things to pick up, Need of them to win too
+        [JsonProperty("flee_at")] public int FleeAt;       // boss: at this health % it breaks away and runs to FleeTo
+        [JsonProperty("flee_to")] public double[] FleeTo;
+        [JsonProperty("flee_says")] public string FleeSays;
+        [JsonProperty("hold_need")] public int HoldNeed;   // wards: this many held at once is enough (0: all) - control points
+        [JsonProperty("ward_model")] public ushort WardModel;   // wards: an object standing at each (a faerie ring: 32098)
+    }
+
+    /// <summary>One place a stage is done at (see StageDef.Marks).</summary>
+    public class MarkDef
+    {
+        public double[] At;
+        public string Name;
+        public ushort Model;                       // what stands there (0: the type's own - DynamicEventMarks.ModelFor)
+        [JsonProperty("done_model")] public ushort DoneModel;   // and after (0: the type's own; burn: the fire)
+    }
+
+    /// <summary>A cull's fallen drop something (stolen grain, a hive's honeycomb) - picked up, it counts toward Need.</summary>
+    public class DropsDef
+    {
+        public MobDef Node;                        // what lies there (a peaceful thing to use, like a gather node)
+        public int Chance = 35;                    // % of the fallen
+        public string Picked;                      // "You pick up {name}." ({n}/{need})
+    }
+
+    /// <summary>When a chain may stir (all given must hold): seasons, months (1-12), the weather where it starts, a moon.</summary>
+    public class WhenDef
+    {
+        public List<string> Seasons = new();       // "spring" "summer" "autumn" "winter"
+        public List<int> Months = new();
+        public List<string> Weather = new();       // WeatherModel.Kind names, or "wet" "snowy" "severe" "foggy" "windy" "hot" "cold"
+        public string Moon;                        // "full" or "new"
+        public string Hint;                        // the disturbance's words while it waits (else the chain's Hint)
     }
 
     public class MobDef

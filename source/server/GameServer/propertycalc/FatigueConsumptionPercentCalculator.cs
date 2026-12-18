@@ -38,7 +38,8 @@ namespace DOL.GS.PropertyCalc
 				- living.BaseBuffBonusCategory[property] // less is faster = buff
 				- living.AbilityBonus[property] // (Warden's Vigor - HibernianKits)
 				+ living.DebuffCategory[property] // more is slower = debuff
-				- Math.Min(10, living.ItemBonus[property])); // ?
+				- Math.Min(10, living.ItemBonus[property]) // ?
+				+ WeatherEffects.FatiguePct(living)); // (the heat, fine weather: WeatherEffects)
 		}
 	}
 }

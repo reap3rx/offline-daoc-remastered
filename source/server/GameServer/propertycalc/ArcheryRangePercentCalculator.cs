@@ -23,7 +23,7 @@ namespace DOL.GS.PropertyCalc
             if (living.rangeAttackComponent.RangedAttackType is eRangedAttackType.Long)
                 ability = 50;
 
-            return item + ability;
+            return Math.Max(0, item + ability + WeatherEffects.ArcheryRangePct(living));   // (fog, wind, still air)
         }
     }
 }

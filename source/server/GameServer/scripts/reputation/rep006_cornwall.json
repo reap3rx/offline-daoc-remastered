@@ -42,7 +42,7 @@
     "rooter"
    ],
    "quartermaster": {
-    "name": "Sergeant-Quartermaster Hedra",
+    "name": "Sergeant-Quartermaster Tressa",
     "guild": "the Men of Tintagel",
     "model": 38,
     "anchor": "cw_jory",
@@ -106,7 +106,7 @@
     "legionnaire",
     "centurion",
     "legate",
-    "aquilifer",
+    "signifer",
     "ninth",
     "cirfans",
     "drake",
@@ -118,7 +118,7 @@
     "tusker"
    ],
    "quartermaster": {
-    "name": "Oath-Keeper Wenna",
+    "name": "Oath-Keeper Carne",
     "guild": "the Oath of Corineus",
     "model": 38,
     "anchor": "cw_gerens",
@@ -169,20 +169,25 @@
   "cw_cliff_spiders": "men_of_tintagel",
   "cw_gorlois_men": "men_of_tintagel",
   "cw_muryans": "oath_of_corineus",
-  "cw_buccas": "oath_of_corineus",
-  "cw_wolf_dens": "men_of_tintagel",
+  "cw_buccas": "men_of_tintagel",
   "cw_old_beeches": "oath_of_corineus",
-  "cw_rooters": "oath_of_corineus",
   "cw_ninth_road": "oath_of_corineus",
   "cw_favius": "oath_of_corineus",
   "cw_eagle": "oath_of_corineus",
-  "cw_giant_graves": "oath_of_corineus",
   "cw_quarry_road": "oath_of_corineus",
   "cw_cirfans": "oath_of_corineus",
   "cw_boogeys": "men_of_tintagel",
   "cw_stream_works": "men_of_tintagel",
   "cw_greater_boogeys": "men_of_tintagel",
-  "cw_bucca_dhu": "oath_of_corineus"
+  "cw_bucca_dhu": "oath_of_corineus",
+  "cw_the_leap": "men_of_tintagel",
+  "cw_jacks_spade": "men_of_tintagel",
+  "cw_station": "men_of_tintagel",
+  "cw_herald": "oath_of_corineus",
+  "cw_held_door": "men_of_tintagel",
+  "cw_red_cords": "oath_of_corineus",
+  "cw_jacks_pit": "men_of_tintagel",
+  "cw_sea_road": "men_of_tintagel"
  },
  "events": {
   "cw_eagle_marches": "oath_of_corineus",

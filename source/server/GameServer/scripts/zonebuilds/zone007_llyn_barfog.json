@@ -284,23 +284,6 @@
    ],
    "roam": 120
   },
-  "Gate-Captain Branwen": {
-   "from": "Crimson Initiate",
-   "tier": "purple",
-   "name": "Gate-Captain Branwen",
-   "model": 1900,
-   "size": 1.2,
-   "faction": "crimson",
-   "guild": "Morgana's Guard",
-   "aggro": [
-    95,
-    700
-   ],
-   "roam": 40,
-   "guards": {
-    "guardian of Morgana": 2
-   }
-  },
   "Huntsman of Annwn": {
    "from": "cwn annwn",
    "tier": "purple",
@@ -315,7 +298,24 @@
    ],
    "roam": 300,
    "guards": {
-    "hound of Annwn": 3
+    "hound of Annwn": 2
+   }
+  },
+  "the Gate-Warden": {
+   "from": "Crimson Initiate",
+   "tier": "purple",
+   "name": "the Gate-Warden",
+   "model": 1900,
+   "size": 1.2,
+   "faction": "crimson",
+   "guild": "Morgana's Guard",
+   "aggro": [
+    95,
+    700
+   ],
+   "roam": 40,
+   "guards": {
+    "guardian of Morgana": 2
    }
   }
  },
@@ -369,14 +369,13 @@
    "id": "pocket_monastery",
    "kind": "camp",
    "at": [
-    52000,
-    7400
+    49600,
+    10200
    ],
    "r": 360,
    "respawn": 420,
    "spawn": {
-    "undead monk": 6,
-    "skeletal legionnaire": 4
+    "skeletal legionnaire": 8
    }
   },
   {
@@ -597,7 +596,7 @@
    "r": 480,
    "respawn": 1200,
    "spawn": {
-    "Gate-Captain Branwen": 1,
+    "the Gate-Warden": 1,
     "fay knight": 2
    }
   },
@@ -630,8 +629,10 @@
     "cythraul",
     "crimson acolyte",
     "lake adder",
-    "Gate-Captain Branwen",
-    "fay knight"
+    "the Gate-Warden",
+    "fay knight",
+    "wicked cythraul",
+    "gwr-drwgiaid"
    ]
   },
   {
@@ -723,6 +724,403 @@
    ],
    "r": 200,
    "dress": "order_camp"
+  },
+  {
+   "id": "lb_a_camp",
+   "kind": "scene",
+   "note": "The Host's camp: the Host's banner, two tents, the fire",
+   "at": [
+    35960,
+    32240
+   ],
+   "r": 320,
+   "props": [
+    [
+     4276,
+     40,
+     -240
+    ],
+    [
+     1600,
+     -240,
+     240
+    ],
+    [
+     1600,
+     240,
+     240
+    ],
+    [
+     32011,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "lb_a_carn",
+   "kind": "scene",
+   "note": "Carn March Arthur: the Crimson ward-stone raised beside the hoof-print",
+   "at": [
+    42520,
+    13720
+   ],
+   "r": 80,
+   "props": [
+    [
+     1470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "lb_carn",
+   "kind": "clear",
+   "at": [
+    42400,
+    13600
+   ],
+   "r": 2000,
+   "names": [
+    "gwr-drwgiaid",
+    "hound of Annwn",
+    "huge boar",
+    "cyclops",
+    "bwgan",
+    "bwgan hunter"
+   ]
+  },
+  {
+   "id": "lb_a_road_cart",
+   "kind": "scene",
+   "note": "The north shore road: a Host cart in the ditch, two split sacks",
+   "at": [
+    35280,
+    19040
+   ],
+   "r": 160,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3470,
+     120,
+     -60
+    ],
+    [
+     3470,
+     80,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "lb_pens",
+   "kind": "clear",
+   "at": [
+    17600,
+    16800
+   ],
+   "r": 1400,
+   "names": [
+    "cythraul",
+    "crimson acolyte",
+    "diamondback toad",
+    "bwgan"
+   ]
+  },
+  {
+   "id": "lb_east_stones",
+   "kind": "clear",
+   "at": [
+    55800,
+    25000
+   ],
+   "r": 1400,
+   "names": [
+    "gwr-drwgiaid",
+    "hound of Annwn",
+    "black bear",
+    "huge boar"
+   ]
+  },
+  {
+   "id": "lb_b_stall",
+   "kind": "scene",
+   "note": "The Red Key: Hopcyn the Sutler's stall at the Host's camp - cart and crate",
+   "at": [
+    36280,
+    31680
+   ],
+   "r": 120,
+   "props": [
+    [
+     3406,
+     -40,
+     80
+    ],
+    [
+     3473,
+     40,
+     -80
+    ]
+   ]
+  },
+  {
+   "id": "lb_b_landing",
+   "kind": "scene",
+   "note": "The Deep Line: Tathal's line-stake bundle at the top of the old landing's shingle",
+   "at": [
+    20480,
+    22400
+   ],
+   "r": 20,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "lb_abbey",
+   "kind": "clear",
+   "at": [
+    52720,
+    6800
+   ],
+   "r": 1600,
+   "names": [
+    "undead monk",
+    "legionary of the pact",
+    "gwr-drwgiaid",
+    "hound of Annwn"
+   ]
+  },
+  {
+   "id": "lb_landing",
+   "kind": "clear",
+   "at": [
+    20320,
+    22480
+   ],
+   "r": 1400,
+   "names": [
+    "bwgan",
+    "crimson acolyte",
+    "cythraul",
+    "diamondback toad"
+   ]
+  },
+  {
+   "id": "lb_red_key",
+   "kind": "clear",
+   "at": [
+    36880,
+    27600
+   ],
+   "r": 1200,
+   "names": [
+    "diamondback toad",
+    "afanc hatchling",
+    "hound of Annwn",
+    "crimson acolyte"
+   ]
+  },
+  {
+   "id": "lb_b_optio",
+   "kind": "clear",
+   "at": [
+    50880,
+    9120
+   ],
+   "r": 1400,
+   "names": [
+    "gwr-drwgiaid",
+    "hound of Annwn"
+   ]
+  },
+  {
+   "id": "lb_b_roadwatch",
+   "kind": "clear",
+   "at": [
+    49600,
+    10200
+   ],
+   "r": 1280,
+   "names": [
+    "gwr-drwgiaid",
+    "hound of Annwn"
+   ]
+  },
+  {
+   "id": "lb_b_landfight",
+   "kind": "clear",
+   "at": [
+    20880,
+    23120
+   ],
+   "r": 1200,
+   "names": [
+    "bwgan",
+    "crimson acolyte",
+    "cythraul",
+    "diamondback toad"
+   ]
+  },
+  {
+   "id": "lb_b_abbey_gate",
+   "kind": "clear",
+   "at": [
+    51840,
+    8000
+   ],
+   "r": 1000,
+   "names": [
+    "gwr-drwgiaid",
+    "hound of Annwn",
+    "undead monk",
+    "legionary of the pact"
+   ]
+  },
+  {
+   "id": "lb_c_gate",
+   "kind": "scene",
+   "note": "The Gate: two tall stones on the south crest, the frame Morgana set over the far door",
+   "at": [
+    30080,
+    50160
+   ],
+   "r": 200,
+   "props": [
+    [
+     1468,
+     -160,
+     0
+    ],
+    [
+     1469,
+     160,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "lb_c_truce",
+   "kind": "scene",
+   "note": "Her Cousin: Guiomar's banner and the two truce torches in the Fay Wood's clearing",
+   "at": [
+    16760,
+    51200
+   ],
+   "r": 240,
+   "props": [
+    [
+     4276,
+     -120,
+     160
+    ],
+    [
+     1561,
+     200,
+     -160
+    ],
+    [
+     1561,
+     -200,
+     -160
+    ]
+   ]
+  },
+  {
+   "id": "lb_c_branwen_post",
+   "kind": "scene",
+   "note": "The Gate-Captain: Dame Branwen's banner and torch on her terrace east of the Gate",
+   "at": [
+    33520,
+    48840
+   ],
+   "r": 120,
+   "props": [
+    [
+     4276,
+     -80,
+     120
+    ],
+    [
+     1561,
+     80,
+     -120
+    ]
+   ]
+  },
+  {
+   "id": "lb_letterpost",
+   "kind": "clear",
+   "at": [
+    24960,
+    15120
+   ],
+   "r": 1600,
+   "names": [
+    "bwgan",
+    "crimson acolyte",
+    "cythraul",
+    "diamondback toad"
+   ]
+  },
+  {
+   "id": "lb_wood_edge",
+   "kind": "clear",
+   "at": [
+    23600,
+    47600
+   ],
+   "r": 1200,
+   "names": [
+    "lake adder",
+    "diamondback toad",
+    "fay knight",
+    "wicked cythraul",
+    "hound of Annwn",
+    "gwr-drwgiaid"
+   ]
+  },
+  {
+   "id": "lb_fay_truce",
+   "kind": "clear",
+   "at": [
+    17280,
+    50880
+   ],
+   "r": 1800,
+   "names": [
+    "fay knight",
+    "wicked cythraul",
+    "hound of Annwn",
+    "gwr-drwgiaid"
+   ]
+  },
+  {
+   "id": "lb_branwen_post",
+   "kind": "clear",
+   "at": [
+    33360,
+    48720
+   ],
+   "r": 1400,
+   "names": [
+    "hound of Annwn",
+    "cythraul",
+    "crimson acolyte",
+    "lake adder",
+    "fay knight"
+   ]
   }
  ]
 }

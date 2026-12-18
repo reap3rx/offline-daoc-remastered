@@ -274,6 +274,8 @@ func set_figure(c: Dictionary) -> void:
 		fig.queue_free()
 		return
 	fig.set_hd(true)                                     # (your own figure: the HD head, where the race has one)
+	fig.cloth_sim = true                                 # (claude 2026-12-14, cloak cloth) your cloak a real cloth
+	fig.set_meta("cloth_ticked", true)                   # (round 3) moved in physics ticks: the cloth steps with them
 	fig.apply(c.get("look", {}))
 	_model = fig
 	_anim = fig.anim
@@ -368,12 +370,12 @@ func _play(clip: String, speed := 1.0) -> void:
 		var stop := fig.stop_clip_for(cur, _anim.current_animation_position, clip) if fig and Fig3Figure.idle_like(clip) \
 				and (cur == "run" or cur == "walk") else ""
 		if stop != "":
-			_anim.play(stop, 0.1)
+			_anim.play(stop, Fig3Figure.xfade(_model, 0.1))
 			_anim.queue(clip)
 			_anim.speed_scale = 1.0
 			return
 		# (between the stances - the idle and a guard - a slower blend: the weapon comes up, not snaps)
-		_anim.play(clip, 0.3 if Fig3Figure.idle_like(clip) and Fig3Figure.idle_like(cur) else 0.15)
+		_anim.play(clip, Fig3Figure.xfade(_model, 0.3 if Fig3Figure.idle_like(clip) and Fig3Figure.idle_like(cur) else 0.15))
 		var at := fig.lower_phase(clip) if fig else -1.0
 		if at < 0.0 and fig and (clip == "run" or clip == "walk") and (Fig3Figure.idle_like(cur) or Fig3Figure.is_stop_clip(cur)):
 			at = fig.start_phase(clip)                     # starting: from the stride's passing pose
@@ -589,9 +591,11 @@ func charge_glow(on: bool) -> void:
 	if is_instance_valid(_charge_fx) or _model == null or not in_combat:
 		return
 	var holder: Node3D = null
+	# (a staff or scythe is held in the left hand: its glow goes there - claude 2026-12-11, bug doc: staff hands)
+	var main_bones: Array = ["Bip01 L Held", "Bip01 R Held"] if combat_stance == "staff" else ["Bip01 R Held", "Bip01 R Hand"]   # (a drawn scythe is in the right)
 	for h in _model.find_children("Weapon_*", "", true, false):
 		var at := (h as Node).get_parent()
-		if at is BoneAttachment3D and String((at as BoneAttachment3D).bone_name) in ["Bip01 R Held", "Bip01 R Hand"]:
+		if at is BoneAttachment3D and String((at as BoneAttachment3D).bone_name) in main_bones:
 			holder = h
 			break
 	if holder == null:
@@ -712,7 +716,7 @@ func _one_shot(clip: String) -> void:
 	_action = clip
 	_action_left = clip_seconds(clip)
 	_anim.clear_queue()
-	_anim.play(clip, 0.1)
+	_anim.play(clip, Fig3Figure.xfade(_model, 0.1))
 	_anim.seek(0.0, true)
 	_anim.speed_scale = 1.0
 
@@ -1027,6 +1031,14 @@ static func dress(model: Node3D, item_at: Callable, active_weapon: String, comba
 				bone = "Bip01 L Shield" if slot == 11 or slot == 13 else "Bip01 R Shield"
 			else:
 				bone = "Bip01 L Held" if slot == 11 or slot == 13 else "Bip01 R Held"
+				# staves and scythes in the left hand (owner 2026-12-11, bug doc: "All staves are held in the wrong hands,
+				# they should be held in the left hand, as well as scythes. Pole arms and spears are held in the right
+				# hand") - objects.csv's Left Hand flag is 1 on every staff, as the old client held them; polearms and
+				# spears stay on R Held (claude 2026-12-11, bug doc: staff hands)
+				# a scythe only while carried: drawn, it goes to the right hand the attack animations are made for
+				# (owner 2026-12-14: "held in the left hand when sheathed ... the right hand like default, when in combat")
+				if (stance == "staff" or (stance == "scy" and not combat)) and skel.find_bone("Bip01 L Held") >= 0:
+					bone = "Bip01 L Held"                      # (a monster without one: as before)
 		elif ranged:
 			bone = "Bip01 L Back" if not back_taken.has("Bip01 L Back") else "Bip01 R Back"
 			slung = true
@@ -1057,7 +1069,10 @@ static func dress(model: Node3D, item_at: Callable, active_weapon: String, comba
 		# but their arm swing is wider for their size); the two-handed guard keeps the client's grip
 		if in_hand and stance == "staff" and not combat and model is Fig3Figure \
 				and STAFF_TILT.has((model as Fig3Figure).race):
-			w.rotate_object_local(Vector3(1, 0, 0), deg_to_rad(float(STAFF_TILT[(model as Fig3Figure).race])))
+			# (in the left hand the held frame is the right's mirror image: the same tilt out from the body is the
+			# opposite turn - claude 2026-12-11, bug doc: staff hands)
+			var tilt := float(STAFF_TILT[(model as Fig3Figure).race]) * (-1.0 if bone == "Bip01 L Held" else 1.0)
+			w.rotate_object_local(Vector3(1, 0, 0), deg_to_rad(tilt))
 		var at := BoneAttachment3D.new()
 		at.bone_name = bone
 		if in_hand and bone == "Bip01 R Held" and stance == "" and model is Fig3Figure \
@@ -1369,14 +1384,30 @@ func face(yaw_radians: float) -> void:
 	char_yaw = yaw_radians
 	cam_yaw = yaw_radians
 	_body_offset = 0.0
+	_vis_yaw = NAN                                       # (a set facing: at once)
 	_apply_model_yaw()
 
 
+## (owner 2026-12-16: the moves "feel instantaneous ... snappy") The model turns to where you face quickly, not in one
+## frame: char_yaw - where you face, aim and move - changes at once as before; the body you see follows it over about
+## a tenth of a second (TURN_EASE), so a snap to the camera's heading in action combat turns rather than pops.
+const TURN_EASE := 0.035                         # s: the time constant (about 0.1 s to all but there)
+var _vis_yaw := NAN
+var _vis_at := 0
+
+
 func _apply_model_yaw() -> void:
+	var now := Time.get_ticks_usec()
+	var dt := clampf((now - _vis_at) / 1e6, 0.0, 0.1)
+	_vis_at = now
+	if is_nan(_vis_yaw) or dead or not is_inside_tree():
+		_vis_yaw = char_yaw
+	elif dt > 0.0:
+		_vis_yaw = lerp_angle(_vis_yaw, char_yaw, 1.0 - exp(-dt / TURN_EASE))
 	if _model:
-		_model.rotation.y = char_yaw + PI + _body_offset   # the converted model faces +Z
+		_model.rotation.y = _vis_yaw + PI + _body_offset   # the converted model faces +Z
 	if mount and is_instance_valid(mount):
-		mount.rotation.y = char_yaw + PI + _body_offset    # (the horse model faces +Z too)
+		mount.rotation.y = _vis_yaw + PI + _body_offset    # (the horse model faces +Z too)
 
 
 ## A fight from the saddle gets you off it (as the server does on an attack - AttackComponent.StartAttack - and on a
@@ -1730,6 +1761,7 @@ func _physics_process(delta: float) -> void:
 	if lantern and torch:                                 # the belt lantern rides on your hip as you turn
 		torch.position = LANTERN_AT.rotated(Vector3.UP, char_yaw + PI)
 	_belt_tick()
+	_lamp_tick()
 	Perf.phys_add("player", Time.get_ticks_usec() - t0)        # (Perf's live log: the physics tick by part)
 
 
@@ -1755,7 +1787,7 @@ func _physics_step(delta: float) -> void:
 		var clip := ride_clip if _anim and _anim.has_animation(ride_clip) else "ride_horse"
 		if _anim and _anim.has_animation(clip) and _anim.current_animation != clip:
 			_anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
-			_anim.play(clip, 0.2)
+			_anim.play(clip, Fig3Figure.xfade(_model, 0.2))
 		_pivot.rotation = Vector3(cam_pitch, cam_yaw, 0.0)
 		_set_arm_length(delta)
 		return
@@ -2129,7 +2161,10 @@ func set_lantern(on: bool) -> void:
 		torch.shadow_blur = 3.0
 		torch.shadow_opacity = 0.85
 		torch.shadow_caster_mask = 0xFFFFF & ~SELF_LAYER & ~BELT_LAYER
-		torch.light_cull_mask = 0xFFFFF & ~BELT_LAYER         # (not the lantern itself: the light is inside it)
+		# (owner 2026-12-16: on you, the lantern made "unappealing lighting" - a point light a hand's width from your hip
+		# blew out what was next to it, lit the face from below, streaked the clothes with shine. It lights the world
+		# now, not you: you have your own lantern light - _lamp_tick)
+		torch.light_cull_mask = 0xFFFFF & ~BELT_LAYER & ~SELF_LAYER
 		torch.light_volumetric_fog_energy = 0.04         # (no ball of glowing haze round you)
 		torch.light_size = 0.3                           # a lamp's flame, not a point: soft shadow edges
 		torch.set_meta("base_energy", SkySystem._t("lantern", LANTERN_ENERGY) * torch_brightness())
@@ -2179,6 +2214,52 @@ const BELT_GLASS := Vector3(0.0, 0.2, 0.28)            # the glass's middle in t
 var _belt: Node3D
 var _belt_failed := false
 var _layer_tick := 0
+
+
+## The lantern's light on you (owner 2026-12-16): a soft warm key in front of and above the face - where a film's key
+## light sits - and a faint glow from the lantern's side, on your own figure only (SELF_LAYER), the lantern's colour and
+## flicker, as bright however near (no fall-off: nothing next to it blows out) and with no shine (no streaks).
+const LAMP_KEY_AT := Vector3(0.28, 1.95, 0.75)          # (in the turned model: x to the lantern's side, +z ahead of you)
+const LAMP_KEY := 0.28                                  # of the lantern's own brightness
+const LAMP_SIDE := 0.12
+var _lamp_key: OmniLight3D
+var _lamp_side: OmniLight3D
+
+
+func _lamp_light(nm: String, rng: float) -> OmniLight3D:
+	var l := OmniLight3D.new()
+	l.name = nm
+	l.light_cull_mask = SELF_LAYER
+	l.light_specular = 0.0
+	l.omni_range = rng
+	l.omni_attenuation = 0.0
+	l.shadow_enabled = false
+	l.light_volumetric_fog_energy = 0.0
+	l.visible = false
+	add_child(l)
+	return l
+
+
+func _lamp_tick() -> void:
+	var on := lantern and torch_on and torch != null and torch.visible and not flying
+	if not on:
+		if _lamp_key and _lamp_key.visible:
+			_lamp_key.visible = false
+			_lamp_side.visible = false
+		return
+	if _lamp_key == null or not is_instance_valid(_lamp_key):
+		_lamp_key = _lamp_light("LanternOnYou", 3.0)
+		_lamp_side = _lamp_light("LanternGlowOnYou", 1.1)
+	var yaw := (_vis_yaw if not is_nan(_vis_yaw) else char_yaw) + PI
+	var side := 1.0 if LANTERN_AT.x >= 0.0 else -1.0
+	_lamp_key.position = Vector3(LAMP_KEY_AT.x * side, LAMP_KEY_AT.y, LAMP_KEY_AT.z).rotated(Vector3.UP, yaw)
+	var hip := _light_at if _light_at != Vector3.INF else torch.global_position
+	_lamp_side.global_position = hip + (hip - global_position * Vector3(1, 0, 1) - Vector3(0, hip.y, 0)).normalized() * 0.45
+	for l in [_lamp_key, _lamp_side]:
+		(l as OmniLight3D).light_color = torch.light_color
+		(l as OmniLight3D).visible = true
+	_lamp_key.light_energy = torch.light_energy * LAMP_KEY
+	_lamp_side.light_energy = torch.light_energy * LAMP_SIDE
 
 
 func _belt_tick() -> void:

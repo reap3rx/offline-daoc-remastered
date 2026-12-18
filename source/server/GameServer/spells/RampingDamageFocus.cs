@@ -61,9 +61,8 @@ namespace DOL.GS.Spells
 				return false;
 
             if (Caster.effectListComponent.ContainsEffectForEffectType(eEffect.MasteryOfConcentration)
-                || Caster.effectListComponent.ContainsEffectForEffectType(eEffect.FacilitatePainworking)
-                || Caster.effectListComponent.ContainsEffectForEffectType(eEffect.QuickCast))
-                return false;
+                || Caster.effectListComponent.ContainsEffectForEffectType(eEffect.FacilitatePainworking))
+                return false;   // (claude 2026-12-11, bug doc: quickcast toggle - quickcast no longer uninterruptible)
 
 			if (IsInCastingPhase)
 			{

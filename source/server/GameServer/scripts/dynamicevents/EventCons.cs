@@ -57,8 +57,42 @@ namespace DOL.GS.DynamicEvents
             return (tier, Math.Min(8.0, health));
         }
 
+        /// <summary>A story quest's boss by the quest's level (owner 2026-12-08: "not overwhelming lower level quests with too
+        /// difficult encounters, while increasing the difficulty for higher level quests"; every zone now has quests from
+        /// low to high levels): Peaceful blue below 9, yellow to 24, orange from 25; Wild yellow below 20, orange from 20;
+        /// Dangerous yellow below 16, orange to 35, red from 36; Deadly orange below 31, red from 31; Elite red. Two cons
+        /// more when the quest is made for a group.</summary>
+        /// <summary>A story quest's boss by the quest's level alone (owner 2026-12-09: "harder single enemies like yellows in
+        /// lower levels, oranges in mid ranged levels, and reds in the 40+ ... since we'd expect the player to have their
+        /// companion"): blue before the companion comes (below 7), yellow to 19, orange to 39, red from 40; two cons more
+        /// for a group quest, purple at most.</summary>
+        public static sbyte StoryBoss(int level, bool group)
+        {
+            sbyte t = level < 7 ? MonsterTiers.Blue : level < 20 ? MonsterTiers.Yellow : level < 40 ? MonsterTiers.Orange : MonsterTiers.Red;
+            return (sbyte) Math.Min(MonsterTiers.Purple, t + (group ? 2 : 0));
+        }
+
+        /// <summary>A story quest's grunts - a kill step's foes, a boss's adds, a stage's ordinary enemies (owner 2026-12-09:
+        /// "Below level 20, the adds and grunt, non boss fights should probably be green, then can step up in con by one
+        /// with each stage"): green below 20, blue to 39, yellow from 40.</summary>
+        public static sbyte StoryGrunt(int level) =>
+            level < 20 ? MonsterTiers.Green : level < 40 ? MonsterTiers.Blue : MonsterTiers.Yellow;
+
+        public static sbyte StoryBoss(ZoneRates.Rating r, int level, bool group)
+        {
+            sbyte t = r switch
+            {
+                ZoneRates.Rating.Peaceful => level < 9 ? MonsterTiers.Blue : level < 25 ? MonsterTiers.Yellow : MonsterTiers.Orange,
+                ZoneRates.Rating.Wild => level < 20 ? MonsterTiers.Yellow : MonsterTiers.Orange,
+                ZoneRates.Rating.Dangerous => level < 16 ? MonsterTiers.Yellow : level < 36 ? MonsterTiers.Orange : MonsterTiers.Red,
+                ZoneRates.Rating.Deadly => level < 31 ? MonsterTiers.Orange : MonsterTiers.Red,
+                _ => MonsterTiers.Red                              // (Elite)
+            };
+            return (sbyte) Math.Min(MonsterTiers.Purple, t + (group ? 2 : 0));
+        }
+
         /// <summary>A story quest's boss: the zone's rating, the lower or upper half of the zone's quest levels, and two
-        /// cons more when the quest is made for a group.</summary>
+        /// cons more when the quest is made for a group (the rule before 2026-12-08, kept for the events' own uses).</summary>
         public static sbyte StoryBoss(ZoneRates.Rating r, bool upperHalf, bool group)
         {
             sbyte t = r switch

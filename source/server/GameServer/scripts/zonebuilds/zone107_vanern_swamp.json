@@ -275,7 +275,7 @@
    "name": "Barrow-Thane Hrodgeir",
    "size": 1.2,
    "faction": "hagbui",
-   "guild": "Warden of Hrafnsholm",
+   "guild": "Thane of the Barrow-Jarl",
    "aggro": [
     90,
     600
@@ -533,17 +533,6 @@
    }
   },
   {
-   "id": "hrolf_camp",
-   "kind": "scene",
-   "note": "Orm-Hunter Hrolf's camp by the bog tower in Vanern's north: hides, a fire, a cart",
-   "at": [
-    40200,
-    8000
-   ],
-   "r": 340,
-   "dress": "trappers"
-  },
-  {
    "id": "hagbui_mounds",
    "kind": "scene",
    "note": "The Unburied Thane: the hagbui barrow-mounds in the north-west",
@@ -579,13 +568,807 @@
   {
    "id": "hrafnsholm_banner",
    "kind": "scene",
-   "note": "Hrafnsholm: below the hold's walls, the Wardens' banner nailed upside down",
+   "note": "The Wardens' last camp on the ridge, east of the hold.",
    "at": [
     16000,
     7200
    ],
    "r": 160,
    "dress": "war_squad"
+  },
+  {
+   "id": "vn_camp",
+   "kind": "scene",
+   "note": "The Wardens' camp on its knoll: the raven banner, tents, the stores (crates, barrel)",
+   "at": [
+    49280,
+    44720
+   ],
+   "r": 400,
+   "props": [
+    [
+     1600,
+     720,
+     -560
+    ],
+    [
+     1600,
+     -560,
+     320
+    ],
+    [
+     3473,
+     920,
+     240
+    ],
+    [
+     3473,
+     1000,
+     140
+    ],
+    [
+     1542,
+     800,
+     200
+    ]
+   ],
+   "dress": "war_squad"
+  },
+  {
+   "id": "vn_landing",
+   "kind": "scene",
+   "note": "Oddrun's landing on the south lake's north shore: her net-rack, her fire, a sack, a barrel",
+   "at": [
+    47040,
+    46880
+   ],
+   "r": 120,
+   "props": [
+    [
+     479,
+     -80,
+     80
+    ],
+    [
+     3470,
+     120,
+     -40
+    ],
+    [
+     1542,
+     80,
+     120
+    ],
+    [
+     32011,
+     80,
+     -160
+    ]
+   ]
+  },
+  {
+   "id": "vn_lone_howe",
+   "kind": "scene",
+   "note": "The lone howe: the Wardens' nearest howe, a ring of six stones round its cairn and door-stone, the howe-light by the door",
+   "at": [
+    39600,
+    40000
+   ],
+   "r": 200,
+   "props": [
+    [
+     1468,
+     200,
+     0
+    ],
+    [
+     1469,
+     100,
+     173
+    ],
+    [
+     1470,
+     -100,
+     173
+    ],
+    [
+     1471,
+     -200,
+     0
+    ],
+    [
+     1468,
+     -100,
+     -173
+    ],
+    [
+     1469,
+     100,
+     -173
+    ]
+   ],
+   "dress": "cairn"
+  },
+  {
+   "id": "hrolf_camp",
+   "kind": "scene",
+   "note": "Orm-Hunter Agnar's camp by the bog tower in Vanern's north: hides, a fire, a cart",
+   "at": [
+    40200,
+    8000
+   ],
+   "r": 340,
+   "dress": "trappers"
+  },
+  {
+   "id": "vn_k_tower",
+   "kind": "clear",
+   "at": [
+    40200,
+    8200
+   ],
+   "r": 1400,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "vn_c_noma",
+   "kind": "clear",
+   "at": [
+    52840,
+    43880
+   ],
+   "r": 600,
+   "names": [
+    "Noma Rindasdottir"
+   ]
+  },
+  {
+   "id": "vn_c_frogs",
+   "kind": "clear",
+   "at": [
+    44160,
+    57280
+   ],
+   "r": 1600,
+   "names": [
+    "mud frog",
+    "mud crab",
+    "mud crab warrior",
+    "forest viper"
+   ]
+  },
+  {
+   "id": "vn_c_flats",
+   "kind": "clear",
+   "at": [
+    54000,
+    50000
+   ],
+   "r": 1600,
+   "names": [
+    "mud frog",
+    "mud crab",
+    "mud crab warrior",
+    "forest viper"
+   ]
+  },
+  {
+   "id": "vn_c_rivermouth",
+   "kind": "clear",
+   "at": [
+    57200,
+    46000
+   ],
+   "r": 1600,
+   "names": [
+    "mud frog",
+    "mud crab",
+    "mud crab warrior",
+    "forest viper"
+   ]
+  },
+  {
+   "id": "vn_c_reedroad",
+   "kind": "clear",
+   "at": [
+    36000,
+    44000
+   ],
+   "r": 1600,
+   "names": [
+    "mud frog",
+    "mud crab",
+    "mud crab warrior",
+    "forest viper"
+   ]
+  },
+  {
+   "id": "vn_c_lonehowe",
+   "kind": "clear",
+   "at": [
+    39360,
+    40960
+   ],
+   "r": 2400,
+   "names": [
+    "mud frog",
+    "mud crab",
+    "mud crab warrior",
+    "forest viper"
+   ]
+  },
+  {
+   "id": "vn_c_landing",
+   "kind": "clear",
+   "at": [
+    47200,
+    46720
+   ],
+   "r": 1400,
+   "names": [
+    "mud frog",
+    "mud crab",
+    "mud crab warrior",
+    "forest viper"
+   ]
+  },
+  {
+   "id": "vn_c_brood",
+   "kind": "clear",
+   "at": [
+    38400,
+    7000
+   ],
+   "r": 1400,
+   "names": [
+    "black orm",
+    "small black orm"
+   ]
+  },
+  {
+   "id": "vn_c_bog",
+   "kind": "clear",
+   "at": [
+    36600,
+    8000
+   ],
+   "r": 1600,
+   "names": [
+    "black orm",
+    "small black orm"
+   ]
+  },
+  {
+   "id": "vn_c_spiders",
+   "kind": "clear",
+   "at": [
+    55440,
+    15640
+   ],
+   "r": 1600,
+   "names": [
+    "black orm",
+    "small black orm",
+    "forest spider",
+    "forest viper"
+   ]
+  },
+  {
+   "id": "vn_thorgunna_tent",
+   "kind": "scene",
+   "note": "Thorgunna's tent below the Wardens' camp, her cook-pot on the fire",
+   "at": [
+    47840,
+    46200
+   ],
+   "r": 160,
+   "props": [
+    [
+     1600,
+     -80,
+     80
+    ],
+    [
+     32011,
+     80,
+     -80
+    ],
+    [
+     32021,
+     80,
+     -80
+    ]
+   ]
+  },
+  {
+   "id": "vn_drowned_howe",
+   "kind": "scene",
+   "note": "The drowned howe at the river's bend below the Bog Tower",
+   "at": [
+    43120,
+    25600
+   ],
+   "r": 300,
+   "props": [
+    [
+     1468,
+     200,
+     0
+    ],
+    [
+     1469,
+     100,
+     173
+    ],
+    [
+     1470,
+     -100,
+     173
+    ],
+    [
+     1471,
+     -200,
+     0
+    ],
+    [
+     1468,
+     -100,
+     -173
+    ],
+    [
+     1469,
+     100,
+     -173
+    ],
+    [
+     3470,
+     -320,
+     240
+    ],
+    [
+     3470,
+     -240,
+     320
+    ]
+   ]
+  },
+  {
+   "id": "vn_eleven_cairn",
+   "kind": "scene",
+   "note": "The broken jotuns' cairn for the King's eleven huscarls, by the hovels",
+   "at": [
+    9200,
+    42640
+   ],
+   "r": 200,
+   "dress": "cairn"
+  },
+  {
+   "id": "vn_chain_post",
+   "kind": "scene",
+   "note": "The chain-post where the dead kept a crippled jotun chained",
+   "at": [
+    8000,
+    38000
+   ],
+   "r": 120,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "vn_c_ford",
+   "kind": "clear",
+   "at": [
+    42000,
+    44400
+   ],
+   "r": 1600,
+   "names": [
+    "mud frog",
+    "mud crab",
+    "mud crab warrior",
+    "forest viper"
+   ]
+  },
+  {
+   "id": "vn_c_trail",
+   "kind": "clear",
+   "at": [
+    34400,
+    42400
+   ],
+   "r": 1600,
+   "names": [
+    "mud frog",
+    "mud crab",
+    "mud crab warrior",
+    "forest viper",
+    "clay jotun"
+   ]
+  },
+  {
+   "id": "vn_c_pit",
+   "kind": "clear",
+   "at": [
+    25600,
+    38400
+   ],
+   "r": 1600,
+   "names": [
+    "clay jotun"
+   ]
+  },
+  {
+   "id": "vn_c_shaper",
+   "kind": "clear",
+   "at": [
+    28000,
+    38000
+   ],
+   "r": 1800,
+   "names": [
+    "clay jotun"
+   ]
+  },
+  {
+   "id": "vn_c_firering",
+   "kind": "clear",
+   "at": [
+    26880,
+    41480
+   ],
+   "r": 1600,
+   "names": [
+    "clay jotun",
+    "clay jotun guard"
+   ]
+  },
+  {
+   "id": "vn_c_harness",
+   "kind": "clear",
+   "at": [
+    36000,
+    9600
+   ],
+   "r": 1600,
+   "names": [
+    "black orm",
+    "small black orm"
+   ]
+  },
+  {
+   "id": "vn_c_broken",
+   "kind": "clear",
+   "at": [
+    10000,
+    34000
+   ],
+   "r": 1600,
+   "names": [
+    "broken jotun",
+    "crippled jotun"
+   ]
+  },
+  {
+   "id": "vn_c_hovels",
+   "kind": "clear",
+   "at": [
+    8880,
+    42880
+   ],
+   "r": 1800,
+   "names": [
+    "broken jotun",
+    "crippled jotun"
+   ]
+  },
+  {
+   "id": "vn_c_chainpost",
+   "kind": "clear",
+   "at": [
+    8000,
+    38000
+   ],
+   "r": 1600,
+   "names": [
+    "broken jotun",
+    "crippled jotun"
+   ]
+  },
+  {
+   "id": "vn_c_bend",
+   "kind": "clear",
+   "at": [
+    42600,
+    25800
+   ],
+   "r": 1800,
+   "names": [
+    "small black orm",
+    "forest viper",
+    "forest spider"
+   ]
+  },
+  {
+   "id": "vn_c_below",
+   "kind": "clear",
+   "at": [
+    9600,
+    17600
+   ],
+   "r": 1600,
+   "names": [
+    "hagbui berserker",
+    "hagbui spiritmaster",
+    "hagbui shaman",
+    "reincarnate orm"
+   ]
+  },
+  {
+   "id": "vn_singers_stone",
+   "kind": "scene",
+   "note": "The Singers: the singers' stone on the slope above the lake, runes cut fresh over old",
+   "at": [
+    6400,
+    20800
+   ],
+   "r": 60,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ],
+    [
+     1561,
+     80,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "vn_c_singers",
+   "kind": "clear",
+   "at": [
+    6640,
+    21280
+   ],
+   "r": 1920,
+   "names": [
+    "hagbui berserker",
+    "hagbui spiritmaster",
+    "hagbui shaman",
+    "reincarnate orm"
+   ]
+  },
+  {
+   "id": "vn_cart_landing",
+   "kind": "scene",
+   "note": "The Ice Road: the cart-landing - two ice carts, sacking, the haulers' fire",
+   "at": [
+    32800,
+    8000
+   ],
+   "r": 240,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     3406,
+     -280,
+     -160
+    ],
+    [
+     3406,
+     240,
+     -240
+    ],
+    [
+     3470,
+     120,
+     120
+    ],
+    [
+     3470,
+     160,
+     80
+    ],
+    [
+     3470,
+     -200,
+     200
+    ]
+   ]
+  },
+  {
+   "id": "vn_c_cartlanding",
+   "kind": "clear",
+   "at": [
+    32800,
+    8000
+   ],
+   "r": 1800,
+   "names": [
+    "jotun outcast",
+    "large enslaved orm runner",
+    "black orm",
+    "small black orm"
+   ]
+  },
+  {
+   "id": "vn_c_ridgecamp",
+   "kind": "clear",
+   "at": [
+    15720,
+    7200
+   ],
+   "r": 1800,
+   "names": [
+    "reincarnate orm",
+    "hagbui berserker",
+    "hagbui thane"
+   ]
+  },
+  {
+   "id": "vn_ford_torch",
+   "kind": "scene",
+   "note": "The First Rain: a torch by the reeds at the western ford",
+   "at": [
+    41860,
+    44100
+   ],
+   "r": 40,
+   "props": [
+    [
+     1561,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "vn_c_northroad",
+   "kind": "clear",
+   "at": [
+    29600,
+    4600
+   ],
+   "r": 1800,
+   "names": [
+    "jotun outcast",
+    "large enslaved orm runner"
+   ]
+  },
+  {
+   "id": "vn_c_roadtop",
+   "kind": "clear",
+   "at": [
+    29600,
+    2880
+   ],
+   "r": 1200,
+   "names": [
+    "jotun outcast",
+    "large enslaved orm runner"
+   ]
+  },
+  {
+   "id": "vn_jarl_howe",
+   "kind": "scene",
+   "note": "The Dark of the Moon: the Barrow-Jarl Hjalmvar's howe - eight standing stones, the cairn's door-stone, the Wardens' two torches",
+   "at": [
+    4600,
+    6000
+   ],
+   "r": 400,
+   "props": [
+    [
+     1468,
+     280,
+     0
+    ],
+    [
+     1469,
+     198,
+     198
+    ],
+    [
+     1470,
+     0,
+     280
+    ],
+    [
+     1471,
+     -198,
+     198
+    ],
+    [
+     1468,
+     -280,
+     0
+    ],
+    [
+     1469,
+     -198,
+     -198
+    ],
+    [
+     1470,
+     0,
+     -280
+    ],
+    [
+     1471,
+     198,
+     -198
+    ],
+    [
+     1561,
+     120,
+     440
+    ],
+    [
+     1561,
+     -280,
+     320
+    ]
+   ],
+   "dress": "cairn"
+  },
+  {
+   "id": "vn_c_howe",
+   "kind": "clear",
+   "at": [
+    4720,
+    6080
+   ],
+   "r": 2000,
+   "names": [
+    "reincarnate orm",
+    "hagbui berserker",
+    "hagbui thane"
+   ]
+  },
+  {
+   "id": "vn_c_mounds",
+   "kind": "clear",
+   "at": [
+    10320,
+    14200
+   ],
+   "r": 2200,
+   "names": [
+    "hagbui berserker",
+    "hagbui spiritmaster",
+    "hagbui shaman",
+    "reincarnate orm",
+    "hagbui thane"
+   ]
+  },
+  {
+   "id": "vn_c_chanters",
+   "kind": "clear",
+   "at": [
+    8800,
+    15400
+   ],
+   "r": 1600,
+   "names": [
+    "hagbui berserker",
+    "hagbui spiritmaster",
+    "hagbui shaman",
+    "reincarnate orm",
+    "hagbui thane"
+   ]
   }
  ]
 }

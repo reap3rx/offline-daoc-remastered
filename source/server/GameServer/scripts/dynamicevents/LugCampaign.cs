@@ -280,7 +280,7 @@ namespace DOL.GS.DynamicEvents
             long now = Environment.TickCount64;
             if (!_giverSince.TryGetValue(c, out long since))
                 _giverSince[c] = since = now;
-            if (!near.Any(p => p is GamePlayer) && now - since < 15 * 60_000)
+            if (!near.Any(p => p is GamePlayer) && (c.Def.Id == "cf_queens_seat" || now - since < 15 * 60_000))   // a raid always needs a player to lead it (its arena is a story scene)
                 return "We wait for someone to lead it.";
             return null;
         }

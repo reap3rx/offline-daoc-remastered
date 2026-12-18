@@ -16,12 +16,9 @@
   "Golestandt"
  ],
  "tiers": {
-  "Tegbuk": "red",
   "Trahern": "red",
   "Borimo": "red",
   "Agidad": "red",
-  "Brannoc": "red",
-  "Kez": "red",
   "Moran the Mighty": "purple",
   "Dartmoor pony": "orange"
  },
@@ -245,7 +242,7 @@
   "the Stone-Herald": {
    "from": "granite giant stonecaller",
    "tier": "purple",
-   "name": "the Stone-Herald",
+   "name": "the Stone-Voice",
    "size": 1.35,
    "faction": "giants",
    "guild": "Voice of Golestandt",
@@ -419,9 +416,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "ruthless brigand": 6
-   }
+   "spawn": {}
   },
   {
    "id": "cp3_garrison",
@@ -624,8 +619,8 @@
    "kind": "camp",
    "note": "The Stone-Herald among the old standing stones east of the stonecallers' ring",
    "at": [
-    33400,
-    34000
+    24800,
+    39200
    ],
    "r": 240,
    "respawn": 1200,
@@ -643,6 +638,735 @@
    ],
    "r": 240,
    "dress": "stone_ring"
+  },
+  {
+   "id": "dm_a_drovers",
+   "kind": "clear",
+   "at": [
+    56320,
+    5480
+   ],
+   "r": 1520,
+   "names": [
+    "dartmoor pony",
+    "granite giant herdsman",
+    "granite giant"
+   ]
+  },
+  {
+   "id": "dm_a_run",
+   "kind": "clear",
+   "at": [
+    53200,
+    3600
+   ],
+   "r": 1200,
+   "names": [
+    "dartmoor pony",
+    "granite giant herdsman",
+    "granite giant"
+   ]
+  },
+  {
+   "id": "dm_a_wreck",
+   "kind": "clear",
+   "at": [
+    50080,
+    9200
+   ],
+   "r": 1440,
+   "names": [
+    "dartmoor pony",
+    "granite giant herdsman",
+    "granite giant"
+   ]
+  },
+  {
+   "id": "dm_a_flats",
+   "kind": "clear",
+   "at": [
+    47200,
+    10000
+   ],
+   "r": 1400,
+   "names": [
+    "dartmoor pony",
+    "granite giant herdsman",
+    "granite giant"
+   ]
+  },
+  {
+   "id": "dm_a_wreck_block",
+   "kind": "scene",
+   "note": "The Broken Carts: the block of moorstone the giants left as payment for forty ponies",
+   "at": [
+    50360,
+    9320
+   ],
+   "r": 80,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "dm_a_dig",
+   "kind": "clear",
+   "at": [
+    5400,
+    22600
+   ],
+   "r": 1400,
+   "names": [
+    "Stonecrush excavator",
+    "Stonecrush rockgrinder"
+   ]
+  },
+  {
+   "id": "dm_a_dighead",
+   "kind": "clear",
+   "at": [
+    6480,
+    19320
+   ],
+   "r": 1440,
+   "names": [
+    "Stonecrush excavator",
+    "Stonecrush rockgrinder",
+    "dartmoor pony"
+   ]
+  },
+  {
+   "id": "dm_a_dighead_cart",
+   "kind": "scene",
+   "note": "The Dragon's Road: the diggers' cart and a crate of wedges at the dig-head",
+   "at": [
+    6520,
+    19360
+   ],
+   "r": 120,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3473,
+     100,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "dm_a_ambush",
+   "kind": "clear",
+   "at": [
+    12000,
+    33200
+   ],
+   "r": 1440,
+   "names": [
+    "Stonecrush excavator",
+    "Stonecrush rockgrinder"
+   ]
+  },
+  {
+   "id": "dm_a_brannoc",
+   "kind": "clear",
+   "at": [
+    12840,
+    34840
+   ],
+   "r": 600,
+   "names": [
+    "Brannoc"
+   ]
+  },
+  {
+   "id": "dm_a_cut",
+   "kind": "clear",
+   "at": [
+    12840,
+    34840
+   ],
+   "r": 1400,
+   "names": [
+    "Stonecrush excavator",
+    "Stonecrush rockgrinder"
+   ]
+  },
+  {
+   "id": "dm_a_stores",
+   "kind": "clear",
+   "at": [
+    27520,
+    20640
+   ],
+   "r": 1280,
+   "names": [
+    "granite giant",
+    "granite giant herdsman",
+    "granite giant gatherer",
+    "granite giant stonecaller",
+    "granite giant stoneshaper",
+    "dartmoor pony"
+   ]
+  },
+  {
+   "id": "dm_a_brigands",
+   "kind": "clear",
+   "at": [
+    39920,
+    20680
+   ],
+   "r": 2000,
+   "names": [
+    "granite giant",
+    "granite giant herdsman",
+    "granite giant gatherer",
+    "granite giant stonecaller",
+    "granite giant stoneshaper",
+    "dartmoor pony"
+   ]
+  },
+  {
+   "id": "dm_a_circle",
+   "kind": "clear",
+   "at": [
+    51560,
+    33480
+   ],
+   "r": 1800,
+   "names": [
+    "granite giant stoneshaper",
+    "granite giant gatherer",
+    "granite giant outlooker"
+   ]
+  },
+  {
+   "id": "dm_b_speak",
+   "kind": "clear",
+   "at": [
+    33600,
+    33920
+   ],
+   "r": 1400,
+   "names": [
+    "granite giant gatherer",
+    "granite giant stonecaller",
+    "granite giant stoneshaper"
+   ]
+  },
+  {
+   "id": "dm_b_cairns",
+   "kind": "scene",
+   "note": "The tithe-cairns on the south road: two standing stones, a sack of the giants' tithe at each foot",
+   "at": [
+    35200,
+    47200
+   ],
+   "r": 600,
+   "props": [
+    [
+     1468,
+     -240,
+     -160
+    ],
+    [
+     1470,
+     280,
+     240
+    ],
+    [
+     3470,
+     -180,
+     -68
+    ],
+    [
+     3470,
+     336,
+     328
+    ]
+   ]
+  },
+  {
+   "id": "dm_b_cairns_c",
+   "kind": "clear",
+   "at": [
+    35240,
+    47280
+   ],
+   "r": 1680,
+   "names": [
+    "granite giant outlooker",
+    "granite giant pounder"
+   ]
+  },
+  {
+   "id": "dm_b_kez",
+   "kind": "clear",
+   "at": [
+    6720,
+    54280
+   ],
+   "r": 600,
+   "names": [
+    "Kez"
+   ]
+  },
+  {
+   "id": "dm_b_digs",
+   "kind": "clear",
+   "at": [
+    6840,
+    54160
+   ],
+   "r": 1600,
+   "names": [
+    "Stonecrush demolisher",
+    "Stonecrush rockgrinder"
+   ]
+  },
+  {
+   "id": "dm_b_kez_cart",
+   "kind": "scene",
+   "note": "The demolishers' digs: Kez's cart, a hide roped over its load",
+   "at": [
+    6960,
+    54000
+   ],
+   "r": 160,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     1565,
+     12,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "dm_b_kez_fires",
+   "kind": "scene",
+   "note": "Kez's digs: the demolishers' fires",
+   "at": [
+    6720,
+    54400
+   ],
+   "r": 200,
+   "props": [
+    [
+     32011,
+     -160,
+     40
+    ],
+    [
+     32011,
+     160,
+     160
+    ]
+   ]
+  },
+  {
+   "id": "dm_b_vents_cart",
+   "kind": "scene",
+   "note": "The smoking ground: Grimspound's cart, and two sacks of stopping-stones",
+   "at": [
+    41800,
+    40200
+   ],
+   "r": 240,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3470,
+     112,
+     80
+    ],
+    [
+     3470,
+     144,
+     -32
+    ]
+   ]
+  },
+  {
+   "id": "dm_b_vents",
+   "kind": "clear",
+   "at": [
+    41800,
+    40200
+   ],
+   "r": 1280,
+   "names": [
+    "granite giant outlooker",
+    "granite giant pounder",
+    "granite giant gatherer",
+    "granite giant stonecaller",
+    "granite giant stoneshaper"
+   ]
+  },
+  {
+   "id": "dm_b_vents_e",
+   "kind": "clear",
+   "at": [
+    42880,
+    39600
+   ],
+   "r": 1280,
+   "names": [
+    "granite giant outlooker",
+    "granite giant pounder",
+    "granite giant gatherer",
+    "granite giant stonecaller",
+    "granite giant stoneshaper"
+   ]
+  },
+  {
+   "id": "dm_b_vents_w",
+   "kind": "clear",
+   "at": [
+    40840,
+    40880
+   ],
+   "r": 1280,
+   "names": [
+    "granite giant outlooker",
+    "granite giant pounder",
+    "granite giant gatherer",
+    "granite giant stonecaller",
+    "granite giant stoneshaper",
+    "granite knocker"
+   ]
+  },
+  {
+   "id": "dm_b_vents_s",
+   "kind": "clear",
+   "at": [
+    41840,
+    41400
+   ],
+   "r": 1280,
+   "names": [
+    "granite giant outlooker",
+    "granite giant pounder",
+    "granite knocker"
+   ]
+  },
+  {
+   "id": "dm_b_yard",
+   "kind": "clear",
+   "at": [
+    27880,
+    20000
+   ],
+   "r": 1680,
+   "names": [
+    "granite giant",
+    "granite giant herdsman",
+    "dartmoor pony",
+    "granite giant gatherer",
+    "granite giant stonecaller",
+    "granite giant stoneshaper"
+   ]
+  },
+  {
+   "id": "dm_b_tegbuk",
+   "kind": "clear",
+   "at": [
+    33840,
+    23240
+   ],
+   "r": 600,
+   "names": [
+    "Tegbuk"
+   ]
+  },
+  {
+   "id": "dm_b_fold",
+   "kind": "clear",
+   "at": [
+    33840,
+    23240
+   ],
+   "r": 1400,
+   "names": [
+    "granite giant gatherer",
+    "granite giant stonecaller",
+    "granite giant stoneshaper"
+   ]
+  },
+  {
+   "id": "dm_b_fold_fence",
+   "kind": "scene",
+   "note": "Tegbuk's fold: two lengths of fence the ponies stand behind",
+   "at": [
+    33920,
+    23600
+   ],
+   "r": 200,
+   "props": [
+    [
+     4222,
+     -120,
+     20
+    ],
+    [
+     4222,
+     120,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "dm_c_muster",
+   "kind": "scene",
+   "note": "The Dragon-Watch's muster at Grimspound: the Watch's banner, a tent, the fire",
+   "at": [
+    5040,
+    14080
+   ],
+   "r": 360,
+   "props": [
+    [
+     4276,
+     0,
+     -120
+    ],
+    [
+     1600,
+     -320,
+     0
+    ],
+    [
+     32011,
+     200,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "dm_c_sack",
+   "kind": "scene",
+   "note": "Find Me on the Moor: Ebrel's saddle-bag, at her feet in the west valley",
+   "at": [
+    4080,
+    19320
+   ],
+   "r": 40,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "dm_c_west",
+   "kind": "clear",
+   "at": [
+    4000,
+    19200
+   ],
+   "r": 1400,
+   "names": [
+    "Stonecrush excavator",
+    "Stonecrush rockgrinder"
+   ]
+  },
+  {
+   "id": "dm_c_road_below",
+   "kind": "clear",
+   "at": [
+    8000,
+    18960
+   ],
+   "r": 1680,
+   "names": [
+    "Stonecrush excavator",
+    "Stonecrush rockgrinder",
+    "dartmoor pony"
+   ]
+  },
+  {
+   "id": "dm_c_carrow",
+   "kind": "clear",
+   "at": [
+    8120,
+    19680
+   ],
+   "r": 1280,
+   "names": [
+    "Stonecrush excavator",
+    "Stonecrush rockgrinder",
+    "dartmoor pony"
+   ]
+  },
+  {
+   "id": "dm_c_halt_fire",
+   "kind": "scene",
+   "note": "Find Me on the Moor: the bearers' fire-pit and pot at the outcrop on the west road",
+   "at": [
+    12200,
+    45200
+   ],
+   "r": 80,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     32021,
+     60,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "dm_c_halt",
+   "kind": "clear",
+   "at": [
+    12040,
+    45040
+   ],
+   "r": 1400,
+   "names": [
+    "Stonecrush excavator",
+    "Stonecrush rockgrinder"
+   ]
+  },
+  {
+   "id": "dm_c_sroad",
+   "kind": "clear",
+   "at": [
+    37600,
+    52000
+   ],
+   "r": 1400,
+   "names": [
+    "granite giant outlooker",
+    "granite giant pounder"
+   ]
+  },
+  {
+   "id": "dm_c_rubble",
+   "kind": "clear",
+   "at": [
+    41240,
+    56160
+   ],
+   "r": 1400,
+   "names": [
+    "granite giant outlooker",
+    "granite giant pounder"
+   ]
+  },
+  {
+   "id": "dm_c_minster",
+   "kind": "clear",
+   "at": [
+    44640,
+    46320
+   ],
+   "r": 1680,
+   "names": [
+    "granite giant outlooker",
+    "granite giant pounder",
+    "granite knocker"
+   ]
+  },
+  {
+   "id": "dm_c_hill",
+   "kind": "clear",
+   "at": [
+    45240,
+    52400
+   ],
+   "r": 1520,
+   "names": [
+    "granite giant outlooker",
+    "granite giant pounder",
+    "granite knocker",
+    "granite giant stonelord"
+   ]
+  },
+  {
+   "id": "dm_c_kingstone",
+   "kind": "scene",
+   "note": "The king-stone below Gogmagog's throne, with the bearers' wrapping-hide over its face",
+   "at": [
+    49600,
+    57080
+   ],
+   "r": 80,
+   "props": [
+    [
+     1471,
+     0,
+     40
+    ],
+    [
+     1565,
+     0,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "dm_c_foot",
+   "kind": "clear",
+   "at": [
+    45400,
+    56000
+   ],
+   "r": 1200,
+   "names": [
+    "granite giant stonelord",
+    "granite giant pounder",
+    "granite giant outlooker"
+   ]
+  },
+  {
+   "id": "dm_c_stone",
+   "kind": "clear",
+   "at": [
+    33840,
+    34080
+   ],
+   "r": 1400,
+   "names": [
+    "granite giant gatherer",
+    "granite giant stonecaller",
+    "granite giant stoneshaper"
+   ]
+  },
+  {
+   "id": "dm_c_lair",
+   "kind": "clear",
+   "at": [
+    37200,
+    55920
+   ],
+   "r": 1400,
+   "names": [
+    "granite giant outlooker",
+    "granite giant pounder"
+   ]
   }
  ]
 }

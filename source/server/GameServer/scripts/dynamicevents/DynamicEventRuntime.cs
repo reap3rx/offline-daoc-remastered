@@ -71,7 +71,8 @@ namespace DOL.GS.DynamicEvents
             {
                 if (!base.Interact(player))
                     return false;
-                Stage.OnGathered(this, player);
+                if (!Stage.OnDropUsed(this, player))
+                    Stage.OnGathered(this, player);
                 return true;
             }
             if (Role != EventRole.Giver || Chain == null)
@@ -352,6 +353,58 @@ namespace DOL.GS.DynamicEvents
         /// the broadcast stopped every event's timer.)</summary>
         public Vector3 WakePoint => StartPoint(Def.Stages.FirstOrDefault(s => s.Id == Def.Start));
 
+        /// <summary>The stage it opens with this time (ChainDef.StartAny: picked at each start; else Start).</summary>
+        public string FirstStage => Def.StartAny.Count > 0 ? Def.StartAny[Util.Random(Def.StartAny.Count - 1)] : Def.Start;
+
+        /// <summary>A seasonal or weather chain's time (ChainDef.When; claude 2026-12-18): the date and the weather at its
+        /// waking place now.</summary>
+        public bool WhenHolds()
+        {
+            WhenDef w = Def.When;
+            if (w == null)
+                return true;
+            try
+            {
+                var date = WorldCalendar.DateOf(WorldCalendar.UnixNow);
+                if (w.Months.Count > 0 && !w.Months.Contains(date.Month + 1))
+                    return false;
+                if (w.Seasons.Count > 0 && !w.Seasons.Contains(WeatherModel.SeasonOf(date.Month).ToString().ToLowerInvariant()))
+                    return false;
+                if (!string.IsNullOrEmpty(w.Moon))
+                {
+                    double age = ((date.DayNo - WorldCalendar.NewMoonDay) % WorldCalendar.Synodic + WorldCalendar.Synodic) % WorldCalendar.Synodic;
+                    bool full = Math.Abs(age - WorldCalendar.Synodic / 2) < 1.6, dark = age < 1.6 || age > WorldCalendar.Synodic - 1.6;
+                    if (w.Moon == "full" ? !full : w.Moon == "new" && !dark)
+                        return false;
+                }
+                if (w.Weather.Count > 0)
+                {
+                    Vector3 at = WakePoint;
+                    var wx = WeatherModel.At(Zone.ID, at.X, at.Y, at.Z * 0.025, WorldCalendar.UnixNow);
+                    if (!w.Weather.Any(k => WeatherIs(wx, k)))
+                        return false;
+                }
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        static bool WeatherIs(WeatherModel.Weather wx, string k) => k.ToLowerInvariant() switch
+        {
+            "wet" => WeatherModel.IsWet(wx.Kind),
+            "snowy" => WeatherModel.IsSnowy(wx.Kind) || wx.SnowDepth > 0.05,
+            "severe" => wx.Severe || wx.Kind is WeatherModel.Kind.SevereStorm or WeatherModel.Kind.StormGale or WeatherModel.Kind.Blizzard,
+            "foggy" => wx.Kind == WeatherModel.Kind.Mist || wx.Fog > 0.5,
+            "windy" => wx.Wind > 0.6 || wx.Kind is WeatherModel.Kind.Gale or WeatherModel.Kind.StormGale,
+            "hot" => wx.Temp >= 27,
+            "cold" => wx.Temp <= -5,
+            "thunder" => wx.Kind == WeatherModel.Kind.Thunder || wx.CellThunder,
+            var name => string.Equals(wx.Kind.ToString(), name, StringComparison.OrdinalIgnoreCase)
+        };
+
         Vector3 StartPoint(StageDef s)
         {
             if (s?.Center != null && s.Center.Length >= 2)
@@ -367,6 +420,7 @@ namespace DOL.GS.DynamicEvents
 
         public void Tick(long now)
         {
+            ReturnHeld(now);                            // (claude 2026-12-11, bug doc: respawn after events)
             for (int i = Lingering.Count - 1; i >= 0; i--)
                 if (now >= Lingering[i].until)
                 {
@@ -410,6 +464,11 @@ namespace DOL.GS.DynamicEvents
                         NextStart = now + 60_000;           // not its hour: look again in a minute
                         return;
                     }
+                    if (!WhenHolds())
+                    {
+                        NextStart = now + 120_000;          // not its season or its weather: look again in two
+                        return;
+                    }
                     if (!AnyoneInZone())
                     {
                         NextStart = now + 60_000;           // nobody about: look again in a minute
@@ -437,7 +496,7 @@ namespace DOL.GS.DynamicEvents
                 }
                 Vector3 w = WakePoint;
                 if (PeopleNear(new Point3D((int) w.X, (int) w.Y, (int) w.Z), WakeUnits).Any())
-                    Begin(Def.Start, now);
+                    Begin(FirstStage, now);
                 return;
             }
             Stage.Tick(now);
@@ -450,7 +509,7 @@ namespace DOL.GS.DynamicEvents
             if (!Private)
                 DynamicEventManager.OnStageEnded(this, done, won);
             Stage = null;
-            string next = won ? done.OnSuccess : done.OnFail;
+            string next = won ? (done.NextAny.Count > 0 ? done.NextAny[Util.Random(done.NextAny.Count - 1)] : done.OnSuccess) : done.OnFail;
             if (!string.IsNullOrEmpty(next) && next != "end" && Def.Stages.Any(s => s.Id == next))
             {
                 PendingId = next;                           // a breather: sit, heal, gather up
@@ -498,6 +557,7 @@ namespace DOL.GS.DynamicEvents
             Stage?.Finish(false);
             Stage = null;
             PendingId = null;
+            Hostages.Release(this);                     // (claude 2026-12-11, bug doc: captured towns) freed
             RestoreDisplaced();
             RestoreHeld();
             if (!Private)
@@ -599,7 +659,7 @@ namespace DOL.GS.DynamicEvents
             }
             if (!string.IsNullOrEmpty(Def.Giver.Reply))
                 NpcSpeech.Say(Giver, Def.Giver.Reply);
-            Begin(Def.Start, now);
+            Begin(FirstStage, now);
         }
 
         /// <summary>A bot standing by the giver when the chain could start takes them up on it (bots answer the call too).</summary>
@@ -610,7 +670,7 @@ namespace DOL.GS.DynamicEvents
                 return false;
             if (Gate?.Invoke() != null)
                 return false;                       // (a siege's war band: they wait for enough people, and for you)
-            Begin(Def.Start, now);
+            Begin(FirstStage, now);
             return true;
         }
 
@@ -727,23 +787,77 @@ namespace DOL.GS.DynamicEvents
                     n.RemoveFromWorld();
                     if (!Held.Contains(n))
                         Held.Add(n);
+                    _heldWhere[n] = ((int) at.X, (int) at.Y, (int) at.Z, units);
                 }
         }
 
+        // (claude 2026-12-11, bug doc: respawn after events) "I would clear a hard event, and as soon as it was over an
+        // entire camp of regular mobs would respawn and kill me": the place's own monsters come back only once nobody -
+        // no player, no player's grouped bot - has been within the held ground and ReturnClearM more for ReturnQuietMs
+        public const double ReturnClearM = 40;
+        public const long ReturnQuietMs = 20_000;
+        public static double ReturnUnits(double heldUnits) => heldUnits + ReturnClearM * 40;
+        readonly Dictionary<GameNPC, (int x, int y, int z, double units)> _heldWhere = new();
+        readonly List<(GameNPC npc, (int x, int y, int z, double units) area)> _returning = new();
+        readonly Dictionary<(int x, int y, int z, double units), long> _quietSince = new();
+        public int Returning => _returning.Count;
+
+        /// <summary>A player, or a bot in a player's group, about the ground (an autonomous bot passing doesn't keep
+        /// the camp away for ever).</summary>
+        bool Watched(Point3D at, double units)
+        {
+            ushort ur = (ushort) Math.Min(65000, units);
+            if (Region.GetPlayersInRadius(at, ur).Any(p => p.ObjectState == GameObject.eObjectState.Active))
+                return true;
+            return Region.GetNPCsInRadius(at, ur).Any(n => n is GameBot b && b.Group != null && b.Group.GetPlayersInTheGroup().Count > 0);
+        }
+
+        /// <summary>Held monsters whose ground has been left alone a while come back (ChainRuntime.Tick).</summary>
+        void ReturnHeld(long now)
+        {
+            if (_returning.Count == 0 || Region == null)
+                return;
+            foreach (var area in _returning.Select(r => r.area).Distinct().ToList())
+            {
+                if (Watched(new Point3D(area.x, area.y, area.z), ReturnUnits(area.units)))
+                {
+                    _quietSince.Remove(area);
+                    continue;
+                }
+                if (!_quietSince.TryGetValue(area, out long since))
+                {
+                    _quietSince[area] = now;
+                    continue;
+                }
+                if (now - since < ReturnQuietMs)
+                    continue;
+                foreach (var r in _returning.Where(r => r.area == area).ToList())
+                {
+                    if (r.npc.ObjectState != GameObject.eObjectState.Active && r.npc.ObjectState != GameObject.eObjectState.Deleted)
+                    {
+                        r.npc.Health = r.npc.MaxHealth;
+                        r.npc.AddToWorld();
+                    }
+                    _returning.Remove(r);
+                }
+                _quietSince.Remove(area);
+            }
+        }
+
         static bool Holdable(GameNPC n) =>
-            n != null && n is not EventNpc && n is not GameBot && n is not GameMovingObject && n.Realm == eRealm.None &&
+            n != null && n is not EventNpc && n is not DOL.GS.StoryQuests.StoryMob && n is not GameBot && n is not GameMovingObject && n.Realm == eRealm.None &&
             n.IsAlive && !n.InCombat && n.ObjectState == GameObject.eObjectState.Active && n.Brain is not IControlledBrain &&
             (n.Flags & GameNPC.eFlags.PEACE) == 0 && n.HouseNumber == 0;
 
+        /// <summary>The chain is over: its held monsters wait to come back until their ground is left alone (ReturnHeld).
+        /// (claude 2026-12-11, bug doc: respawn after events - they came back the moment it ended.)</summary>
         public void RestoreHeld()
         {
             foreach (GameNPC n in Held)
-                if (n.ObjectState != GameObject.eObjectState.Active)
-                {
-                    n.Health = n.MaxHealth;
-                    n.AddToWorld();
-                }
+                if (n.ObjectState != GameObject.eObjectState.Active && !_returning.Any(r => r.npc == n))
+                    _returning.Add((n, _heldWhere.TryGetValue(n, out var w) ? w : (n.SpawnPoint.X, n.SpawnPoint.Y, n.SpawnPoint.Z, 0.0)));
             Held.Clear();
+            _heldWhere.Clear();
         }
 
         public void RestoreDisplaced()
@@ -971,7 +1085,7 @@ namespace DOL.GS.DynamicEvents
     public enum StageOutcome { None, Success, Fail }
 
     /// <summary>A stage running: its spawns, progress, contributions and rewards.</summary>
-    public class StageRuntime
+    public partial class StageRuntime
     {
         public readonly ChainRuntime Chain;
         public readonly StageDef Def;
@@ -995,6 +1109,9 @@ namespace DOL.GS.DynamicEvents
         long _now;
         int _pathIndex;
         long _rideHoldUntil;                                 // intercept with stops: halted until then
+        int _breakIndex;                                     // intercept: the next of break_at
+        bool _breaking;                                      // intercept: broken away, running for the next stop
+        long _yieldedAt;                                     // boss (yield_at): when it gave up the fight
         readonly HashSet<int> _ridesHalted = new();
         long _waitSaidAt;
         Vector3? _leadTo;                            // the giver's party is on its way to this stage's spot
@@ -1090,6 +1207,9 @@ namespace DOL.GS.DynamicEvents
                     // bandits taking the pipes: they hold the place, and stay until they are driven out)
                     if (Def.DisplaceM > 0)
                         Chain.Displace(Center, Def.DisplaceM * 40);
+                    // (claude 2026-12-11, bug doc: captured towns) the realm's people left in the place are captives
+                    // till it's won back (Hostages): sitting, "Captured", no talk/trade/train/quests; its guards are gone
+                    Hostages.Take(Chain, CenterPoint, RadiusUnits);
                     // the garrison: the full count for a group, three fifths of it for one or two people (they are
                     // dug in and fight at your pace, but all of them is still a wall to a pair)
                     for (int i = 0; i < GarrisonSize(); i++)
@@ -1101,6 +1221,10 @@ namespace DOL.GS.DynamicEvents
                             bb.Post = new Point3D(Boss.X, Boss.Y, Boss.Z);
                     }
                     _nextWave = _now + 1000L * Math.Max(20, Def.ReinforceS);
+                    break;
+                default:
+                    if (IsMarkType(Def.Type))
+                        StartMarks();            // (DynamicEventMarks.cs: rescue, beacons, carry, track, disrupt, burn)
                     break;
             }
             LeadPartyHere();
@@ -1135,14 +1259,20 @@ namespace DOL.GS.DynamicEvents
             {
                 _nextHold = now + 5000;                      // (one of the place's own come back meanwhile: off again)
                 Chain.HoldResidents(HoldAreas(Def, Center, p => Chain.ToWorld(p)));
+                if (Def.Type == "occupy")              // (claude 2026-12-11, bug doc: captured towns) one who came back meanwhile
+                    Hostages.Take(Chain, CenterPoint, RadiusUnits);
             }
             switch (Def.Type)
             {
                 case "cull":
-                    if (Kills >= Def.Kill) { Outcome = StageOutcome.Success; return; }
+                    BotsPickDrops();
+                    if (Kills >= Def.Kill && !DropsWanted) { Outcome = StageOutcome.Success; return; }
                     if (Elapsed >= Def.TimeS) { Outcome = StageOutcome.Fail; return; }
                     int alive = Spawned.Count(n => n.IsAlive && n.Role == EventRole.Hostile);
-                    int want = Math.Min(Def.Alive + AddsFor(PeopleHere), Def.Kill - Kills);
+                    // (a cull with drops wants its things too: while too few lie about, a couple more keep coming)
+                    int dropsLying = Spawned.Count(n => n.IsAlive && n.Role == EventRole.Node);
+                    int want = Math.Min(Def.Alive + AddsFor(PeopleHere),
+                        Math.Max(Def.Kill - Kills, DropsWanted && dropsLying + _dropsPicked < Math.Max(1, Def.Need) ? 2 : 0));
                     for (int i = alive; i < want; i++)
                         SpawnHostile(Pick(Def.Mobs), Chain.Around(Center, RadiusUnits * 0.85), null);
                     if (alive <= 3)
@@ -1184,6 +1314,31 @@ namespace DOL.GS.DynamicEvents
                     break;
                 case "boss":
                     if (Boss == null || !Boss.IsAlive) { Outcome = StageOutcome.Success; return; }
+                    MaybeFlee();                         // (DynamicEventMarks.cs: one that breaks and runs)
+                    if (_yieldedAt > 0)
+                    {
+                        // (claude 2026-12-09, round 3: Bolster and Cormoran are in later stories - beaten, not killed) it
+                        // walks off out of the fight; the stage is won a few seconds on, and the stage's end takes it away
+                        if (now - _yieldedAt >= 8000) { Outcome = StageOutcome.Success; return; }
+                        break;
+                    }
+                    if (Def.YieldAt > 0 && Boss.HealthPercent <= Def.YieldAt)
+                    {
+                        _yieldedAt = now;
+                        Announce(Def.YieldSays ?? $"{Boss.Name} lowers his weapon and walks out of the fight.", false);
+                        (Boss.Brain as StandardMobBrain)?.ClearAggroList();
+                        if (Boss.IsAttacking)
+                            Boss.StopAttack();
+                        Boss.StopMoving();
+                        Boss.Flags |= GameNPC.eFlags.PEACE;
+                        foreach (var h in Spawned.Where(x => x.IsAlive && x.Role == EventRole.Hostile).ToList())
+                            h.Flags |= GameNPC.eFlags.PEACE;
+                        var away = Def.YieldTo != null && Def.YieldTo.Length >= 2
+                            ? Chain.ToWorld(Def.YieldTo)
+                            : new Vector3(Boss.X + (Boss.X - CenterPoint.X) * 4 + 1, Boss.Y + (Boss.Y - CenterPoint.Y) * 4 + 1, Boss.Z);
+                        Boss.PathTo(new Point3D((int) away.X, (int) away.Y, (int) away.Z), (short) Math.Max(120, (int) Boss.MaxSpeedBase));
+                        break;
+                    }
                     if (Elapsed >= Def.TimeS) { Outcome = StageOutcome.Fail; return; }
                     if (Def.Path.Count > 1 && !Boss.InCombat && (Boss.Brain as StandardMobBrain)?.HasAggro != true)
                         Roam(Boss);                          // a hunt: it walks its range until someone finds it
@@ -1198,7 +1353,9 @@ namespace DOL.GS.DynamicEvents
                             _nextAdds = now + 1000L * Math.Max(25, Def.Adds.EveryS / 2);
                         }
                         var engaged = Chain.PeopleNear(CenterPoint, RadiusUnits * 1.5).ToList();
-                        int cap = AddsFor(engaged.Count);
+                        // (owner 2026-12-09: a story quest's boss brings its written one or two even against one player -
+                        // "we'd expect the player to have their companion" - and the crowd's extra on top)
+                        int cap = (Chain.Private ? Math.Min(2, Math.Max(0, Def.Adds.Count)) : 0) + AddsFor(engaged.Count);
                         int up = Spawned.Count(x => x.IsAlive && x.Role == EventRole.Hostile && !x.Swarmling);
                         if (now >= _nextAdds && up < cap)
                         {
@@ -1280,6 +1437,10 @@ namespace DOL.GS.DynamicEvents
                         if (garrison < GarrisonSize() && !Chain.PeopleNear(CenterPoint, RadiusUnits * 2.5).Any())
                             Garrison(Pick(Def.Mobs));
                     }
+                    break;
+                default:
+                    if (IsMarkType(Def.Type))
+                        TickMarks();
                     break;
             }
         }
@@ -1529,6 +1690,7 @@ namespace DOL.GS.DynamicEvents
             }
             Spawned.Clear();
             ClearWards();
+            ClearMarks();
             if (Chain.Leader?.Brain is EventAllyBrain lb)
                 lb.Steered = false;
             foreach (EventNpc ally in Chain.Guards.Append(Chain.Leader).Where(a => a != null && a.IsAlive))
@@ -1551,6 +1713,7 @@ namespace DOL.GS.DynamicEvents
             "occupy" => 1.0 - Math.Min(1.0, Spawned.Count(n => n.IsAlive && n.IsEnemy) / (double) Math.Max(1, Def.Count + (Def.Boss != null ? 1 : 0))),
             "gather" or "clash" => Math.Min(1.0, Kills / (double) Math.Max(1, Def.Kill)),
             "intercept" => Math.Min(1.0, _pathIndex / (double) Math.Max(1, Def.Path.Count)),
+            var t when IsMarkType(t) => MarksProgress,
             "wards" => _wards.Count == 0 ? 0 : Math.Min(1.0, (_wards.Count(w => w.Held) +
                 (_allHeldSince > 0 ? Math.Min(1.0, (_now - _allHeldSince) / (1000.0 * Math.Max(1, Def.HoldS))) : 0)) / (_wards.Count + 1.0)),
             _ => 0
@@ -1560,7 +1723,8 @@ namespace DOL.GS.DynamicEvents
 
         public string ProgressLine => Def.Type switch
         {
-            "cull" => $"{Kills} / {Def.Kill} defeated",
+            "cull" => $"{Kills} / {Def.Kill} defeated" + (Def.Drops != null ? $" - {_dropsPicked} / {Math.Max(1, Def.Need)} {Def.Drops.Node?.Name ?? "found"}" : ""),
+            var t when IsMarkType(t) => MarksLine,
             "defend" => Protect != null ? $"{Protect.Name}: {Protect.HealthPercent}% health" +
                 (_repairs.Count > 0 ? $" - {_repairAt} / {_repairs.Count} {Def.RepairName}s set right" : "") : "",
             "boss" => Boss != null ? $"{Boss.Name}: {Boss.HealthPercent}% health" : "",
@@ -1782,7 +1946,22 @@ namespace DOL.GS.DynamicEvents
             Center = new Vector3(Boss.X, Boss.Y, Boss.Z);
             if (Environment.TickCount64 < _rideHoldUntil)
                 return;                                      // a ride's halt: his host is down off their horses
-            if (Boss.InCombat || (Boss.Brain as StandardMobBrain)?.HasAggro == true)
+            // (break_at: hurt enough, he breaks off and runs on to the next stop, taking your blows as he goes)
+            if (!_breaking && _breakIndex < Def.BreakAt.Count && Boss.HealthPercent <= Def.BreakAt[_breakIndex])
+            {
+                _breaking = true;
+                Announce(_breakIndex < Def.BreakSays.Count ? Def.BreakSays[_breakIndex] : $"{Boss.Name} breaks away!", false);
+                _breakIndex++;
+                Boss.StopAttack();
+                Boss.StopMoving();
+            }
+            if (_breaking)
+            {
+                (Boss.Brain as StandardMobBrain)?.ClearAggroList();
+                if (Boss.IsAttacking)
+                    Boss.StopAttack();
+            }
+            else if (Boss.InCombat || (Boss.Brain as StandardMobBrain)?.HasAggro == true)
                 return;
             if (_pathIndex >= Def.Path.Count)
                 _pathIndex = Def.Path.Count - 1;
@@ -1790,6 +1969,8 @@ namespace DOL.GS.DynamicEvents
             if (Boss.IsWithinRadius(new Point3D((int) to.X, (int) to.Y, (int) to.Z), 200))
             {
                 int stop = Def.Stops.IndexOf(_pathIndex);
+                if (stop >= 0)
+                    _breaking = false;                       // (at bay again)
                 if (stop >= 0 && _ridesHalted.Add(_pathIndex))
                 {
                     _rideHoldUntil = Environment.TickCount64 + Def.StopS * 1000L;
@@ -1861,10 +2042,14 @@ namespace DOL.GS.DynamicEvents
             public bool Held;
             public long NextPush;
             public GameStaticItem Banner;
+            public GameStaticItem Marker;            // (ward_model: what shows where the ward is - a faerie ring)
         }
 
         readonly List<Ward> _wards = new();
         long _allHeldSince;
+
+        /// <summary>The wards and whether each is held (the fight sim walks its party to the next one).</summary>
+        public List<(Vector3 At, bool Held)> WardSpots => _wards.Select(w => (w.At, w.Held)).ToList();
 
         double WardUnits => Math.Max(8, Def.WardRadius) * 40;
 
@@ -1879,6 +2064,15 @@ namespace DOL.GS.DynamicEvents
                     Name = i < Def.WardNames.Count ? Def.WardNames[i] : (i == 0 ? "first" : i == 1 ? "second" : i == 2 ? "third" : $"ward {i + 1}")
                 };
                 _wards.Add(w);
+                if (Def.WardModel > 0)
+                {
+                    w.Marker = new GameStaticItem
+                    {
+                        Model = Def.WardModel, Name = w.Name, X = (int) w.At.X, Y = (int) w.At.Y, Z = (int) w.At.Z, CurrentRegion = Chain.Region
+                    };
+                    if (!w.Marker.AddToWorld())
+                        w.Marker = null;
+                }
                 if (Def.Boss != null)
                 {
                     EventNpc keeper = SpawnNpc(Def.Boss, EventRole.Hostile, Chain.Around(w.At, WardUnits * 0.3));
@@ -1909,14 +2103,17 @@ namespace DOL.GS.DynamicEvents
                 {
                     w.Held = true;
                     w.NextPush = _now + 1000L * Math.Max(20, Def.ReinforceS);
-                    w.Banner = new GameStaticItem
+                    if (Def.Flag >= 0)
                     {
-                        Model = (ushort) (Def.Flag > 0 ? Def.Flag : 466), Name = Def.FlagName ?? "Hibernian banner",
-                        X = (int) w.At.X, Y = (int) w.At.Y, Z = (int) w.At.Z, CurrentRegion = Chain.Region
-                    };
-                    if (!w.Banner.AddToWorld())
-                        w.Banner = null;
-                    Announce($"The {w.Name} ward is ours! ({_wards.Count(x => x.Held)} of {_wards.Count})", false);
+                        w.Banner = new GameStaticItem
+                        {
+                            Model = (ushort) (Def.Flag > 0 ? Def.Flag : 466), Name = Def.FlagName ?? "Hibernian banner",
+                            X = (int) w.At.X, Y = (int) w.At.Y, Z = (int) w.At.Z, CurrentRegion = Chain.Region
+                        };
+                        if (!w.Banner.AddToWorld())
+                            w.Banner = null;
+                    }
+                    Announce(WardSay(0, w.Name) ?? $"The {w.Name} ward is ours! ({_wards.Count(x => x.Held)} of {_wards.Count})", false);
                 }
                 else if (w.Held && foes > 0 && !ours)
                 {
@@ -1924,7 +2121,7 @@ namespace DOL.GS.DynamicEvents
                     if (w.Banner?.ObjectState == GameObject.eObjectState.Active)
                         w.Banner.RemoveFromWorld();
                     w.Banner = null;
-                    Announce($"They have taken back the {w.Name} ward!", false);
+                    Announce(WardSay(1, w.Name) ?? $"They have taken back the {w.Name} ward!", false);
                 }
                 if (w.Held && _now >= w.NextPush)
                 {
@@ -1940,12 +2137,12 @@ namespace DOL.GS.DynamicEvents
                     }
                 }
             }
-            if (_wards.Count > 0 && _wards.All(w => w.Held))
+            if (_wards.Count > 0 && _wards.Count(w => w.Held) >= (Def.HoldNeed > 0 ? Math.Min(Def.HoldNeed, _wards.Count) : _wards.Count))
             {
                 if (_allHeldSince == 0)
                 {
                     _allHeldSince = _now;
-                    Announce($"Every ward is ours - hold them for {Def.HoldS} seconds!", false);
+                    Announce(WardSay(2, "") ?? $"Every ward is ours - hold them for {Def.HoldS} seconds!", false);
                 }
                 else if (_now - _allHeldSince >= 1000L * Math.Max(1, Def.HoldS))
                     Outcome = StageOutcome.Success;
@@ -1954,11 +2151,21 @@ namespace DOL.GS.DynamicEvents
                 _allHeldSince = 0;
         }
 
+        /// <summary>The stage's own line for a ward taken (0), lost (1), all held (2) - or null for the usual one.</summary>
+        string WardSay(int i, string name) => i < Def.WardSays.Count && !string.IsNullOrWhiteSpace(Def.WardSays[i])
+            ? Def.WardSays[i].Replace("{name}", name).Replace("{n}", _wards.Count(x => x.Held).ToString())
+                .Replace("{count}", _wards.Count.ToString()).Replace("{hold}", Def.HoldS.ToString())
+            : null;
+
         void ClearWards()
         {
             foreach (Ward w in _wards)
+            {
                 if (w.Banner?.ObjectState == GameObject.eObjectState.Active)
                     w.Banner.RemoveFromWorld();
+                if (w.Marker?.ObjectState == GameObject.eObjectState.Active)
+                    w.Marker.RemoveFromWorld();
+            }
             _wards.Clear();
         }
 
@@ -1987,6 +2194,8 @@ namespace DOL.GS.DynamicEvents
             GameLiving who = Credit(killer);
             if (npc.Role == EventRole.Hostile && (Def.Type != "clash" || who is GamePlayer || who is GameBot))
                 Kills++;
+            if (Def.Type == "cull")
+                MaybeDrop(npc);
             if (who is GamePlayer || who is GameBot)
                 _credit[who] = (_credit.TryGetValue(who, out double c) ? c : 0) + npc.MaxHealth * 0.1;
         }
@@ -2023,6 +2232,8 @@ namespace DOL.GS.DynamicEvents
                 list.Add((toWorld(f), 1400));
             foreach (double[] w in def.Wards)
                 list.Add((toWorld(w), def.WardRadius * 40 + 600));
+            foreach (MarkDef m in def.Marks.Where(m => m?.At != null))
+                list.Add((toWorld(m.At), 900));
             return list;
         }
 

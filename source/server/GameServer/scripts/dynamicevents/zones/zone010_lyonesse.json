@@ -2,7 +2,7 @@
  "zone": 10,
  "region": 1,
  "name": "Lyonesse",
- "lore": "Lyonesse, Tristan's country, drowned by the sea - and the sea is rising again under a white storm out of the south, the white dragon's weather. The drowned folk live their last day over and over, the priests of Arawn bargain at the ruined cathedral, and the cailleach keeps her ring in the mire. Only the Remnant's camp on the south-east rise is quiet.",
+ "lore": "Lyonesse, Tristan's country, drowned in one night four hundred years ago - and the sea is rising again under the white storm out of the south, the white dragon's weather. The drowned live their last day over and over, the priests of Arawn bargain at the ruined cathedral, the cailleach keeps her ring in the mire, and the White Wind sing on the north rock. Only the Remnant's Rise in the south-east is quiet.",
  "chains": [
   {
    "id": "lyonesse_drowned_knights",
@@ -30,9 +30,9 @@
      "objective": "Clear the sunken keep",
      "announce": "The Black Knight has mustered the drowned garrison. Break it before it marches inland.",
      "center": [
-      1124,
-      1183,
-      74.6
+      1145,
+      1145,
+      74.9
      ],
      "radius": 60,
      "time_s": 1200,
@@ -83,9 +83,9 @@
      "objective": "Defeat the Black Knight of Lyonesse",
      "announce": "The Black Knight of Lyonesse stands at the sunken keep. Bring friends.",
      "center": [
-      1124,
-      1183,
-      74.6
+      1145,
+      1145,
+      74.9
      ],
      "radius": 70,
      "time_s": 1200,
@@ -95,9 +95,9 @@
       "level": 51,
       "size": 78,
       "pos": [
-       1124,
-       1183,
-       74.6
+       1145,
+       1145,
+       74.9
       ],
       "health_mult": 2.5,
       "model": 652
@@ -136,13 +136,13 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Footmans Hold the Road",
-     "objective": "Drive the footmans off the road",
-     "announce": "With The Drowned Knights lost, the footmans have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "The Footmen Hold the Road",
+     "objective": "Drive the footmen off the road",
+     "announce": "With The Drowned Knights lost, the footmen have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
       822,
       1076,
-      69.3
+      69.2
      ],
      "radius": 70,
      "count": 10,
@@ -183,12 +183,12 @@
       "pos": [
        822,
        1076,
-       69.3
+       69.2
       ],
       "health_mult": 2,
       "model": 32
      },
-     "success": "The footmans are gone from the road. It will need setting right.",
+     "success": "The footmen are gone from the road. It will need setting right.",
      "fail": "",
      "on_success": "o2",
      "on_fail": "o1",
@@ -203,11 +203,11 @@
      "type": "defend",
      "name": "Set It Right",
      "objective": "Protect Roadwarden Hal, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hal has come out to set the road right. The footmans are coming back for it!",
+     "announce": "Roadwarden Hal has come out to set the road right. The footmen are coming back for it!",
      "center": [
       822,
       1076,
-      69.3
+      69.2
      ],
      "radius": 70,
      "duration_s": 120,
@@ -217,7 +217,7 @@
       "pos": [
        822,
        1076,
-       69.3
+       69.2
       ],
       "health_mult": 10
      },
@@ -231,14 +231,14 @@
         68.9
        ],
        [
-        903,
-        1104,
-        65.6
+        878.6,
+        1095.1,
+        67.2
        ],
        [
-        858,
-        1153,
-        64.8
+        845.0,
+        1130.5,
+        67.2
        ]
       ],
       "mobs": [
@@ -272,8 +272,8 @@
       ]
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
-     "success": "The footmans break and scatter. The road is open again.",
-     "fail": "Roadwarden Hal falls, and the footmans take the road back.",
+     "success": "The footmen break and scatter. The road is open again.",
+     "fail": "Roadwarden Hal falls, and the footmen take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -306,9 +306,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Old Tamsin",
-     "objective": "Protect Old Tamsin, who is driving her flock to higher ground",
-     "announce": "The peallaidh are raising the water. Old Tamsin is driving her flock to higher ground - keep them off her.",
+     "name": "Protect Old Lowena",
+     "objective": "Protect Old Lowena, who is driving her flock to higher ground",
+     "announce": "The peallaidh are raising the water. Old Lowena is driving her flock to higher ground - keep them off her.",
      "center": [
       1178,
       378,
@@ -317,7 +317,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Old Tamsin",
+      "name": "Old Lowena",
       "template": 60167630,
       "level": 39,
       "model": 28,
@@ -380,8 +380,8 @@
        "say": "Dryad seedlings come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Old Tamsin. \"They came from over there - let's finish this.\"",
-     "fail": "Old Tamsin falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Old Lowena. \"They came from over there - let's finish this.\"",
+     "fail": "Old Lowena falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -643,9 +643,9 @@
      "objective": "Clear the moorlich mire",
      "announce": "The moorliches have gathered in the mire around their master. Put him down.",
      "center": [
-      1037,
-      933,
-      68.9
+      1062,
+      950,
+      69.5
      ],
      "radius": 60,
      "time_s": 1200,
@@ -685,9 +685,9 @@
      "objective": "Defeat the Lich of the Sunken Moor",
      "announce": "The Lich of the Sunken Moor stands at the moorlich mire. Bring friends.",
      "center": [
-      1037,
-      933,
-      68.9
+      1062,
+      950,
+      69.5
      ],
      "radius": 70,
      "time_s": 1200,
@@ -697,9 +697,9 @@
       "level": 50,
       "size": 110,
       "pos": [
-       1037,
-       933,
-       68.9
+       1062,
+       950,
+       69.5
       ],
       "health_mult": 2.5
      },
@@ -740,9 +740,9 @@
      "objective": "Drive the moorliches off the road",
      "announce": "With The Moorlich Mire lost, the moorliches have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      643,
-      910,
-      74.4
+      1010,
+      1000,
+      70.7
      ],
      "radius": 70,
      "count": 10,
@@ -770,9 +770,9 @@
       "name": "Moorlich warleader",
       "level": 49,
       "pos": [
-       643,
-       910,
-       74.4
+       1010,
+       1000,
+       70.7
       ],
       "health_mult": 2
      },
@@ -793,9 +793,9 @@
      "objective": "Protect Roadwarden Cuthbert, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Cuthbert has come out to set the road right. The moorliches are coming back for it!",
      "center": [
-      643,
-      910,
-      74.4
+      1010,
+      1000,
+      70.7
      ],
      "radius": 70,
      "duration_s": 120,
@@ -803,9 +803,9 @@
       "name": "Roadwarden Cuthbert",
       "level": 48,
       "pos": [
-       643,
-       910,
-       74.4
+       1010,
+       1000,
+       70.7
       ],
       "health_mult": 10
      },
@@ -814,19 +814,19 @@
       "count": 2,
       "from": [
        [
-        705,
-        853,
-        67.5
+        1072,
+        943,
+        69.7
        ],
        [
-        728,
-        915,
-        72.4
+        1095,
+        1005,
+        68.7
        ],
        [
-        698,
-        974,
-        72.8
+        1065,
+        1064,
+        70.1
        ]
       ],
       "mobs": [
@@ -883,9 +883,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Shepherd Elowen",
-     "objective": "Protect Shepherd Elowen, who is driving her flock to the fold",
-     "announce": "The Gabriel hounds are hunting on the moor tonight, and Elowen is still out with her flock. Keep them off her.",
+     "name": "Protect Shepherd Kerensa",
+     "objective": "Protect Shepherd Kerensa, who is driving her flock to the fold",
+     "announce": "The Gabriel hounds are hunting on the moor tonight, and Kerensa is still out with her flock. Keep them off her.",
      "center": [
       561,
       647,
@@ -894,7 +894,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Shepherd Elowen",
+      "name": "Shepherd Kerensa",
       "template": 60167630,
       "level": 44,
       "model": 28,
@@ -957,8 +957,8 @@
        "say": "Gabriel pups come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Shepherd Elowen. \"They came from over there - let's finish this.\"",
-     "fail": "Shepherd Elowen falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Shepherd Kerensa. \"They came from over there - let's finish this.\"",
+     "fail": "Shepherd Kerensa falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -973,9 +973,9 @@
      "objective": "Clear the hounds' den",
      "announce": "They came from the hounds' den. Follow them back and clear it out.",
      "center": [
-      452,
-      1053,
-      72.2
+      531,
+      775,
+      69.5
      ],
      "radius": 60,
      "time_s": 1200,
@@ -1015,9 +1015,9 @@
      "objective": "Defeat the Black Hound",
      "announce": "The Black Hound stands at the hounds' den. Bring friends.",
      "center": [
-      452,
-      1053,
-      72.2
+      531,
+      775,
+      69.5
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1027,9 +1027,9 @@
       "level": 46,
       "size": 71,
       "pos": [
-       452,
-       1053,
-       72.2
+       531,
+       775,
+       69.5
       ],
       "health_mult": 2.5
      },
@@ -1070,9 +1070,9 @@
      "objective": "Drive the gabriel hounds off the old road",
      "announce": "With The Black Hound of Lyonesse lost, the gabriel hounds have spread down onto the old road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      282,
-      1208,
-      72.4
+      515,
+      900,
+      68.7
      ],
      "radius": 70,
      "count": 10,
@@ -1100,9 +1100,9 @@
       "name": "Gabriel hound warleader",
       "level": 45,
       "pos": [
-       282,
-       1208,
-       72.4
+       515,
+       900,
+       68.7
       ],
       "health_mult": 2
      },
@@ -1123,9 +1123,9 @@
      "objective": "Protect Roadwarden Mabyn, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Mabyn has come out to set the old road right. The gabriel hounds are coming back for it!",
      "center": [
-      282,
-      1208,
-      72.4
+      515,
+      900,
+      68.7
      ],
      "radius": 70,
      "duration_s": 120,
@@ -1133,9 +1133,9 @@
       "name": "Roadwarden Mabyn",
       "level": 44,
       "pos": [
-       282,
-       1208,
-       72.4
+       515,
+       900,
+       68.7
       ],
       "health_mult": 10,
       "template": 60167630,
@@ -1147,19 +1147,19 @@
       "count": 2,
       "from": [
        [
-        285,
-        1123,
-        74.3
+        518,
+        815,
+        72.7
        ],
        [
-        345,
-        1151,
-        71.2
+        578,
+        843,
+        69.9
        ],
        [
-        367,
-        1213,
-        71.9
+        600,
+        905,
+        71.0
        ]
       ],
       "mobs": [
@@ -1344,9 +1344,9 @@
      "objective": "Drive the storm's creatures off the north shore",
      "announce": "The white storm's creatures have come ashore and hold the north shore.",
      "center": [
-      1250,
-      620,
-      82.5
+      1110,
+      330,
+      73.0
      ],
      "radius": 70,
      "count": 10,
@@ -1376,9 +1376,9 @@
       "level": 48,
       "health_mult": 2,
       "pos": [
-       1250,
-       620,
-       82.5
+       1110,
+       330,
+       73.0
       ]
      },
      "success": "The road is clear again.",
@@ -1400,7 +1400,7 @@
     44,
     48
    ],
-   "hint": "A ship with a sail half black, half white, is coming in to the old harbour - and it's crewed by the drowned...",
+   "hint": "A ship with a sail half black, half white, is coming in to the north-west strand - and it's crewed by the drowned...",
    "rest_s": 45,
    "first_delay_s": [
     300,
@@ -1416,8 +1416,8 @@
      "id": "b1",
      "type": "defend",
      "name": "The Harbour",
-     "objective": "Keep Harper Morwenna alive while she sings the ship in",
-     "announce": "Isolde's ghost-ship is coming in to the old harbour, as it does once a year! Harper Morwenna of the Harpers has gone to sing it in - and its drowned crew will take her for an enemy.",
+     "objective": "Keep Harper Demelza alive while she sings the ship in",
+     "announce": "Isolde's ghost-ship is coming in to the north-west strand, as it does once a year! Harper Demelza of the Harpers has gone to sing it in - and its drowned crew will take her for an enemy.",
      "center": [
       403,
       250,
@@ -1430,7 +1430,7 @@
       "model": 38,
       "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
       "guild": "the Harpers of Tristan",
-      "name": "Harper Morwenna",
+      "name": "Harper Demelza",
       "level": 46,
       "pos": [
        403,
@@ -1494,7 +1494,7 @@
      },
      "thanks": "\"She's in. She's always in, in the song. Now she's in, in the world.\"",
      "success": "The ship grinds onto the sand - and its drowned captain steps down, still waiting for Tristan.",
-     "fail": "Morwenna falls, and the ship sails out again.",
+     "fail": "Demelza falls, and the ship sails out again.",
      "on_success": "b2",
      "on_fail": "end",
      "reward": {
@@ -1508,7 +1508,7 @@
      "type": "boss",
      "name": "the Black Sail's Captain",
      "objective": "Lay the Black Sail's captain to rest",
-     "announce": "The ship's captain, drowned three hundred years: 'Is he alive? She bade me hurry. Is he alive?' He won't hear the answer. Bring friends.",
+     "announce": "The ship's captain, drowned thirty years: 'Is he alive? She bade me hurry. Is he alive?' He won't hear the answer. Bring friends.",
      "center": [
       403,
       250,

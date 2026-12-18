@@ -83,6 +83,22 @@ snow_cover={
 "type": "float",
 "value": 0.0
 }
+snow_seasonal={
+"type": "float",
+"value": 0.0
+}
+snow_dust={
+"type": "float",
+"value": 0.0
+}
+shelter_map={
+"type": "vec4",
+"value": Vector4(0, 0, 64, 0)
+}
+shelter_tex={
+"type": "sampler2D",
+"value": ""
+}
 snow_map={
 "type": "vec4",
 "value": Vector4(0, 0, 8000, 0)

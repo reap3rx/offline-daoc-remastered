@@ -25,6 +25,7 @@ namespace DOL.GS.PacketHandler.Client.v168
                 // This should be fine as long as snapMaxDistance isn't too high.
                 player.GroundTargetInView = (flag & 0x100) != 0;
                 player.SetGroundTarget(groundX, groundY, groundZ);
+                PlayerSiegeControls.NoteGroundTarget(player); // (claude 2026-12-13, siege controls) newest aim wins
             }
             else
                 player.GroundTarget.Unset();
@@ -32,11 +33,11 @@ namespace DOL.GS.PacketHandler.Client.v168
             if (!player.GroundTargetInView)
                 player.Out.SendMessage("Your ground target is not visible!", eChatType.CT_System, eChatLoc.CL_SystemWindow);
 
+            // (claude 2026-12-13, siege controls) a ground target no longer rolls the siege weapon you control there
+            // (it is also the catapult's aim point): only its MOVE command (SiegeWeaponActionHandler 5) moves it. Still
+            // returns here, so a ram you ride and control isn't walked to the ground target as a steed.
             if (player.SiegeWeapon != null && player.SiegeWeapon.Owner == player)
-            {
-                player.SiegeWeapon.Move();
                 return;
-            }
 
             if (player.Steed != null && player.Steed.MAX_PASSENGERS >= 1 && player.Steed.OwnerID == player.InternalID)
             {

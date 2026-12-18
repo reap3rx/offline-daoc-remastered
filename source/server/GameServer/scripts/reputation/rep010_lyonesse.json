@@ -117,7 +117,7 @@
     "bwca"
    ],
    "quartermaster": {
-    "name": "Harper Elowen",
+    "name": "Harper Bryluen",
     "guild": "the Harpers of Tristan",
     "model": 38,
     "anchor": "ly_gwennol",
@@ -163,16 +163,13 @@
   "last_evening": "harpers_of_tristan",
   "arawn_sacrament": "lyonesse_remnant",
   "ly_peallaidh": "lyonesse_remnant",
-  "ly_bone_snappers": "lyonesse_remnant",
   "ly_moorlich": "lyonesse_remnant",
-  "ly_tristans_harp": "harpers_of_tristan",
+  "ly_tristans_harp": "lyonesse_remnant",
   "ly_black_sail": "harpers_of_tristan",
   "ly_hamadryads": "harpers_of_tristan",
-  "ly_gabriel_hounds": "harpers_of_tristan",
   "ly_witherwoode": "harpers_of_tristan",
   "ly_last_day": "harpers_of_tristan",
   "ly_storm_callers": "lyonesse_remnant",
-  "ly_storm_controller": "lyonesse_remnant",
   "ly_pike_line": "lyonesse_remnant",
   "ly_drowned_knights": "lyonesse_remnant",
   "ly_meliodas": "lyonesse_remnant",
@@ -180,7 +177,13 @@
   "ly_drowned_market": "harpers_of_tristan",
   "ly_dunters": "lyonesse_remnant",
   "ly_freybugs": "lyonesse_remnant",
-  "ly_lookout": "lyonesse_remnant"
+  "ly_lookout": "lyonesse_remnant",
+  "ly_remnant": "lyonesse_remnant",
+  "ly_arawn_grove": "lyonesse_remnant",
+  "ly_white_wind": "lyonesse_remnant",
+  "ly_herald": "lyonesse_remnant",
+  "ly_great_ebb": "lyonesse_remnant",
+  "ly_after_water": "harpers_of_tristan"
  },
  "events": {
   "ly_white_storm": "lyonesse_remnant",

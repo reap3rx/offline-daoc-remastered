@@ -18,7 +18,6 @@
   "Pawper": "orange",
   "Fridgeir Gestsson": "orange",
   "Golga": "yellow",
-  "Old Smoke": "yellow",
   "Modervarg": "yellow"
  },
  "factions": {
@@ -386,27 +385,6 @@
  },
  "sites": [
   {
-   "id": "huginfel",
-   "kind": "clear",
-   "at": [
-    56160,
-    46640
-   ],
-   "r": 4800,
-   "names": [
-    "grass cat",
-    "grass viper",
-    "ribbon toad",
-    "blodfelag oathbreaker",
-    "blodfelag henchman",
-    "mindless thrall",
-    "large sveawolf",
-    "black mauler",
-    "lake serpent"
-   ],
-   "block": "all"
-  },
-  {
    "id": "vindsaul_faste",
    "kind": "clear",
    "at": [
@@ -491,9 +469,8 @@
    "r": 480,
    "respawn": 360,
    "spawn": {
-    "blodfelag oathbreaker": 5,
-    "blodfelag henchman": 3,
-    "mindless thrall": 4
+    "blodfelag oathbreaker": 2,
+    "mindless thrall": 2
    },
    "dress": "outlaws"
   },
@@ -681,11 +658,7 @@
    ],
    "r": 480,
    "respawn": 600,
-   "spawn": {
-    "frosty colt": 3,
-    "cold light": 3,
-    "snow imp": 3
-   }
+   "spawn": {}
   },
   {
    "id": "deserters_hideout",
@@ -699,17 +672,6 @@
    "dress": "lookouts"
   },
   {
-   "id": "frozen_watering",
-   "kind": "scene",
-   "note": "The Frozen Gully: the sheep-watering at the gully's edge, iced over",
-   "at": [
-    15400,
-    58200
-   ],
-   "r": 160,
-   "dress": "sheepfold"
-  },
-  {
    "id": "patrol_camp",
    "kind": "scene",
    "note": "The Wolf-Cord: the patrol's last camp by the north bridge",
@@ -719,6 +681,1887 @@
    ],
    "r": 160,
    "dress": "lookouts"
+  },
+  {
+   "id": "md_haxa_clear",
+   "kind": "clear",
+   "at": [
+    14000,
+    15000
+   ],
+   "r": 600,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag warhound",
+    "blodfelag partisan",
+    "blodfelag windcaller"
+   ],
+   "note": "Widower Hunt (Mularn): the haxa gathering bones below the circle - a solo L24's fight"
+  },
+  {
+   "id": "ws_rune_stone",
+   "kind": "scene",
+   "note": "The Long Mound (ws_long_mound): Besje's rune-stone for Huginfel's dead of the raid thirty winters back",
+   "at": [
+    56280,
+    54240
+   ],
+   "r": 80,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ws_long_mound_clear",
+   "kind": "clear",
+   "at": [
+    56400,
+    54800
+   ],
+   "r": 1800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_viper_grass_clear",
+   "kind": "clear",
+   "at": [
+    52720,
+    41680
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_thing_post",
+   "kind": "scene",
+   "note": "Huginfel's Thing-post by Besje's stone-yard (ws_henchmen)",
+   "at": [
+    58680,
+    44560
+   ],
+   "r": 40,
+   "props": [
+    [
+     1561,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ws_tally_board",
+   "kind": "scene",
+   "note": "The oathbreakers' tally-board (ws_oathbreakers)",
+   "at": [
+    50880,
+    37360
+   ],
+   "r": 60,
+   "props": [
+    [
+     1561,
+     0,
+     0
+    ],
+    [
+     3473,
+     40,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "ws_cooper_yard",
+   "kind": "scene",
+   "note": "The cooper's house on the thrall road (ws_helda): barrels and Helda's porridge-pot",
+   "at": [
+    54240,
+    35040
+   ],
+   "r": 120,
+   "props": [
+    [
+     1542,
+     -90,
+     20
+    ],
+    [
+     1542,
+     -110,
+     -10
+    ],
+    [
+     1559,
+     -70,
+     -40
+    ],
+    [
+     1542,
+     100,
+     10
+    ],
+    [
+     1560,
+     120,
+     -20
+    ],
+    [
+     32011,
+     60,
+     90
+    ],
+    [
+     32021,
+     75,
+     100
+    ]
+   ]
+  },
+  {
+   "id": "ws_cooper_clear",
+   "kind": "clear",
+   "at": [
+    54280,
+    35600
+   ],
+   "r": 1280,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_cooper_helda",
+   "kind": "clear",
+   "at": [
+    54280,
+    35600
+   ],
+   "r": 1800,
+   "names": [
+    "Helda",
+    "Squirt"
+   ]
+  },
+  {
+   "id": "ws_salt_cart",
+   "kind": "scene",
+   "note": "Arnkel the salt-man's cart, overturned on the southern road (ws_svartalf_hunters)",
+   "at": [
+    44520,
+    55040
+   ],
+   "r": 100,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3470,
+     60,
+     40
+    ],
+    [
+     3470,
+     90,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "ws_hideout_clear",
+   "kind": "clear",
+   "at": [
+    46960,
+    53600
+   ],
+   "r": 1280,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_ragnfrid_fence",
+   "kind": "scene",
+   "note": "The Fence: the fence at the bottom of Ragnfrid's yard, the last farm",
+   "at": [
+    7840,
+    28720
+   ],
+   "r": 200,
+   "props": [
+    [
+     4222,
+     0,
+     -360
+    ],
+    [
+     4222,
+     0,
+     -120
+    ],
+    [
+     4222,
+     0,
+     120
+    ],
+    [
+     4222,
+     0,
+     360
+    ],
+    [
+     3480,
+     -1300,
+     -500
+    ],
+    [
+     3406,
+     -1500,
+     200
+    ],
+    [
+     3470,
+     -1400,
+     -300
+    ]
+   ]
+  },
+  {
+   "id": "ws_ragnfrid_fence_clear",
+   "kind": "clear",
+   "at": [
+    8200,
+    28800
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_snorri_field",
+   "kind": "scene",
+   "note": "An Ill Wind: Snorri's barley, below the wood south of Vindsaul Faste",
+   "at": [
+    46000,
+    10000
+   ],
+   "r": 200,
+   "props": [
+    [
+     3480,
+     200,
+     -200
+    ],
+    [
+     3480,
+     500,
+     100
+    ],
+    [
+     3480,
+     300,
+     500
+    ],
+    [
+     4222,
+     -300,
+     -400
+    ],
+    [
+     4222,
+     -300,
+     400
+    ],
+    [
+     3406,
+     800,
+     -300
+    ]
+   ]
+  },
+  {
+   "id": "ws_snorri_clear",
+   "kind": "clear",
+   "at": [
+    45760,
+    10240
+   ],
+   "r": 600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_wolf_troughs",
+   "kind": "scene",
+   "note": "Fed: troughs and bowls set out for the wolves at the middle wood's west edge",
+   "at": [
+    29000,
+    35800
+   ],
+   "r": 120,
+   "props": [
+    [
+     32021,
+     0,
+     0
+    ],
+    [
+     32021,
+     90,
+     50
+    ],
+    [
+     1542,
+     -120,
+     60
+    ],
+    [
+     1542,
+     -150,
+     -40
+    ],
+    [
+     3470,
+     60,
+     -100
+    ]
+   ]
+  },
+  {
+   "id": "ws_windcaller_rise",
+   "kind": "scene",
+   "note": "Snow in the Barley: the windcallers' bowl on the rise east of the Blood-Hall",
+   "at": [
+    21600,
+    28000
+   ],
+   "r": 120,
+   "props": [
+    [
+     32021,
+     0,
+     0
+    ],
+    [
+     1561,
+     160,
+     0
+    ],
+    [
+     1561,
+     -80,
+     140
+    ],
+    [
+     1561,
+     -80,
+     -140
+    ]
+   ]
+  },
+  {
+   "id": "ws_coffle_stone",
+   "kind": "scene",
+   "note": "Count Them: the stone with iron rings where the thralls are chained coming in",
+   "at": [
+    21040,
+    31680
+   ],
+   "r": 80,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ],
+    [
+     3470,
+     80,
+     60
+    ],
+    [
+     3473,
+     -90,
+     70
+    ]
+   ]
+  },
+  {
+   "id": "ws_grimhild_fire",
+   "kind": "scene",
+   "note": "The Wolf-Cord: Haxa Grimhild's fire between the round halls",
+   "at": [
+    16680,
+    9200
+   ],
+   "r": 120,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1565,
+     120,
+     60
+    ],
+    [
+     32021,
+     -80,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "ws_valbrand_chest",
+   "kind": "scene",
+   "note": "The Wolf-Cord / The Girl from Ulfrstead: the chest by Valbrand's chair",
+   "at": [
+    49000,
+    2620
+   ],
+   "r": 20,
+   "props": [
+    [
+     3474,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ws_old_smoke_den",
+   "kind": "clear",
+   "at": [
+    25000,
+    25920
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_fold_hurdles",
+   "kind": "clear",
+   "at": [
+    15600,
+    57800
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_big_spruce",
+   "kind": "clear",
+   "at": [
+    30640,
+    14000
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "frozen_watering",
+   "kind": "scene",
+   "note": "The Frozen Gully: Torvard laid on the frozen sheep-watering at the gully's foot",
+   "at": [
+    15400,
+    58200
+   ],
+   "r": 160,
+   "dress": "sheepfold"
+  },
+  {
+   "id": "ws_c_ragnfrid_hearth",
+   "kind": "scene",
+   "note": "Ragnfrid's yard fire: Ingrith and Torvard sit by it",
+   "at": [
+    6200,
+    28240
+   ],
+   "r": 160,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1565,
+     -110,
+     90
+    ],
+    [
+     1563,
+     120,
+     -80
+    ],
+    [
+     3470,
+     150,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "ws_c_skald_cairn",
+   "kind": "scene",
+   "note": "the old skald's cairn on the south road",
+   "at": [
+    34960,
+    54600
+   ],
+   "r": 80,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ],
+    [
+     1470,
+     35,
+     20
+    ],
+    [
+     1469,
+     -30,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "ws_c_moon_saddle",
+   "kind": "scene",
+   "note": "the readers' fire on the saddle of the north fells",
+   "at": [
+    8920,
+    3600
+   ],
+   "r": 120,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1565,
+     -130,
+     40
+    ],
+    [
+     1565,
+     120,
+     60
+    ],
+    [
+     32021,
+     30,
+     -45
+    ]
+   ]
+  },
+  {
+   "id": "ws_c_bridge_east",
+   "kind": "clear",
+   "at": [
+    20160,
+    14640
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_c_bridge_west",
+   "kind": "clear",
+   "at": [
+    18960,
+    14600
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_c_fold",
+   "kind": "clear",
+   "at": [
+    15400,
+    58400
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_c_saddle",
+   "kind": "clear",
+   "at": [
+    8920,
+    3600
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_c_coffle",
+   "kind": "clear",
+   "at": [
+    42920,
+    55840
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_c_kethrek_pitch",
+   "kind": "scene",
+   "note": "Kethrek's tent and the coffle's stake, east of the chanters' camp",
+   "at": [
+    43320,
+    55960
+   ],
+   "r": 120,
+   "props": [
+    [
+     1600,
+     0,
+     120
+    ],
+    [
+     32011,
+     -200,
+     60
+    ],
+    [
+     3473,
+     80,
+     -40
+    ],
+    [
+     3470,
+     110,
+     -10
+    ]
+   ]
+  },
+  {
+   "id": "ws_c_cabin",
+   "kind": "clear",
+   "at": [
+    33360,
+    39120
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "ws_spot_1a",
+   "kind": "clear",
+   "at": [
+    15320,
+    58360
+   ],
+   "r": 3280,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_cold_lights, ws_frozen_gully, ws_eyes_open"
+  },
+  {
+   "id": "ws_spot_1b",
+   "kind": "clear",
+   "at": [
+    15760,
+    57640
+   ],
+   "r": 2600,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_snow_imps"
+  },
+  {
+   "id": "ws_spot_1c",
+   "kind": "clear",
+   "at": [
+    12880,
+    61120
+   ],
+   "r": 2600,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_door_holder"
+  },
+  {
+   "id": "ws_spot_1d",
+   "kind": "clear",
+   "at": [
+    15200,
+    59200
+   ],
+   "r": 2600,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_door_holder"
+  },
+  {
+   "id": "ws_spot_2a",
+   "kind": "clear",
+   "at": [
+    16160,
+    15440
+   ],
+   "r": 2800,
+   "names": [
+    "blodfelag wolfwarrior",
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: ws_wolfwarriors, ws_girl_ulfrstead s2b - the skinners' camp's wolfwarriors"
+  },
+  {
+   "id": "ws_spot_2b",
+   "kind": "clear",
+   "at": [
+    12960,
+    13440
+   ],
+   "r": 2800,
+   "names": [
+    "blodfelag haxa",
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: ws_haxa, ws_girl_ulfrstead s2a-s4 - the haxa circle's own haxa"
+  },
+  {
+   "id": "ws_spot_2c",
+   "kind": "clear",
+   "at": [
+    18960,
+    14600
+   ],
+   "r": 2800,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: ws_haxa_price (Vargfostra at the keep)"
+  },
+  {
+   "id": "ws_spot_2d",
+   "kind": "clear",
+   "at": [
+    14000,
+    15000
+   ],
+   "r": 2600,
+   "names": [
+    "blodfelag haxa",
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: md_cq_widower s2"
+  },
+  {
+   "id": "ws_spot_2e",
+   "kind": "clear",
+   "at": [
+    20240,
+    14720
+   ],
+   "r": 2720,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: ws_haxa_price (Asny on the bridge, s6r)"
+  },
+  {
+   "id": "ws_spot_4",
+   "kind": "clear",
+   "at": [
+    30480,
+    14160
+   ],
+   "r": 3240,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_skogsfru"
+  },
+  {
+   "id": "ws_spot_5a",
+   "kind": "clear",
+   "at": [
+    46880,
+    53760
+   ],
+   "r": 3000,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: oathbreaker, md_cq_family"
+  },
+  {
+   "id": "ws_spot_5a_blue",
+   "kind": "clear",
+   "at": [
+    46880,
+    53760
+   ],
+   "r": 1560,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: oathbreaker, md_cq_family (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_5b",
+   "kind": "clear",
+   "at": [
+    49600,
+    51600
+   ],
+   "r": 2600,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: oathbreaker"
+  },
+  {
+   "id": "ws_spot_5b_blue",
+   "kind": "clear",
+   "at": [
+    49600,
+    51600
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: oathbreaker (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_5c",
+   "kind": "clear",
+   "at": [
+    48880,
+    52240
+   ],
+   "r": 2600,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: oathbreaker"
+  },
+  {
+   "id": "ws_spot_5c_blue",
+   "kind": "clear",
+   "at": [
+    48880,
+    52240
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: oathbreaker (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_5d",
+   "kind": "clear",
+   "at": [
+    44000,
+    54480
+   ],
+   "r": 3400,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_svartalf_hunters"
+  },
+  {
+   "id": "ws_spot_5d_blue",
+   "kind": "clear",
+   "at": [
+    44000,
+    54480
+   ],
+   "r": 1920,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: ws_svartalf_hunters (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_5e",
+   "kind": "clear",
+   "at": [
+    45000,
+    54720
+   ],
+   "r": 2600,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: md_cq_family (Graesen)"
+  },
+  {
+   "id": "ws_spot_6",
+   "kind": "clear",
+   "at": [
+    36000,
+    28000
+   ],
+   "r": 2600,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_she_wolves"
+  },
+  {
+   "id": "ws_spot_7",
+   "kind": "clear",
+   "at": [
+    29000,
+    35800
+   ],
+   "r": 2600,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller",
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_she_wolves"
+  },
+  {
+   "id": "ws_spot_8a",
+   "kind": "clear",
+   "at": [
+    43680,
+    11720
+   ],
+   "r": 2600,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_wind_sprites"
+  },
+  {
+   "id": "ws_spot_8a_blue",
+   "kind": "clear",
+   "at": [
+    43680,
+    11720
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: ws_wind_sprites (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_8b",
+   "kind": "clear",
+   "at": [
+    45760,
+    10240
+   ],
+   "r": 2600,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_wind_sprites (Snorri)"
+  },
+  {
+   "id": "ws_spot_8b_blue",
+   "kind": "clear",
+   "at": [
+    45760,
+    10240
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: ws_wind_sprites (Snorri) (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_8c",
+   "kind": "clear",
+   "at": [
+    40080,
+    10080
+   ],
+   "r": 2600,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_white_tracks"
+  },
+  {
+   "id": "ws_spot_9a",
+   "kind": "clear",
+   "at": [
+    6000,
+    28000
+   ],
+   "r": 2960,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: ws_warhounds (Ragnfrid)"
+  },
+  {
+   "id": "ws_spot_9b",
+   "kind": "clear",
+   "at": [
+    8200,
+    28800
+   ],
+   "r": 2600,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: ws_warhounds"
+  },
+  {
+   "id": "ws_spot_10a",
+   "kind": "clear",
+   "at": [
+    56120,
+    53960
+   ],
+   "r": 2960,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_long_mound"
+  },
+  {
+   "id": "ws_spot_10a_blue",
+   "kind": "clear",
+   "at": [
+    56120,
+    53960
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: ws_long_mound (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_10b",
+   "kind": "clear",
+   "at": [
+    56680,
+    55560
+   ],
+   "r": 3320,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_long_mound"
+  },
+  {
+   "id": "ws_spot_10b_blue",
+   "kind": "clear",
+   "at": [
+    56680,
+    55560
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: ws_long_mound (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_11a",
+   "kind": "clear",
+   "at": [
+    60760,
+    35240
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad",
+    "lake serpent"
+   ],
+   "note": "spot-safety 2026-12-10: ws_thralls (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_11b",
+   "kind": "clear",
+   "at": [
+    58080,
+    35360
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad",
+    "lake serpent",
+    "blodfelag henchman",
+    "blodfelag oathbreaker"
+   ],
+   "note": "spot-safety 2026-12-10: ws_thralls (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_11c",
+   "kind": "clear",
+   "at": [
+    59440,
+    35960
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad",
+    "lake serpent",
+    "blodfelag henchman",
+    "blodfelag oathbreaker"
+   ],
+   "note": "spot-safety 2026-12-10: ws_thralls (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_12",
+   "kind": "clear",
+   "at": [
+    17040,
+    9080
+   ],
+   "r": 3000,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: wolf_cord (Kolskegg)"
+  },
+  {
+   "id": "ws_spot_13",
+   "kind": "clear",
+   "at": [
+    31320,
+    54720
+   ],
+   "r": 2640,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_sold_south"
+  },
+  {
+   "id": "ws_spot_14a",
+   "kind": "clear",
+   "at": [
+    43280,
+    55680
+   ],
+   "r": 3200,
+   "names": [
+    "Chaes",
+    "Golga",
+    "Kelda",
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_sold_south"
+  },
+  {
+   "id": "ws_spot_14b",
+   "kind": "clear",
+   "at": [
+    40720,
+    55440
+   ],
+   "r": 2920,
+   "names": [
+    "Chaes",
+    "Golga",
+    "Kelda",
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_svartalf_chanters"
+  },
+  {
+   "id": "ws_spot_15",
+   "kind": "clear",
+   "at": [
+    42440,
+    49960
+   ],
+   "r": 2600,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: md_cq_family (Piercer)"
+  },
+  {
+   "id": "ws_spot_16a",
+   "kind": "clear",
+   "at": [
+    51240,
+    37200
+   ],
+   "r": 1800,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad",
+    "blodfelag henchman",
+    "blodfelag oathbreaker",
+    "mindless thrall"
+   ],
+   "note": "spot-safety 2026-12-10: ws_oathbreakers - and the oathbreaker_camp's own members (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_16b",
+   "kind": "clear",
+   "at": [
+    54320,
+    36080
+   ],
+   "r": 1840,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad",
+    "blodfelag henchman",
+    "blodfelag oathbreaker",
+    "mindless thrall"
+   ],
+   "note": "spot-safety 2026-12-10: ws_helda (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_16c",
+   "kind": "clear",
+   "at": [
+    54240,
+    35040
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad",
+    "blodfelag henchman",
+    "blodfelag oathbreaker",
+    "mindless thrall"
+   ],
+   "note": "spot-safety 2026-12-10: ws_helda (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_16d",
+   "kind": "clear",
+   "at": [
+    52080,
+    35240
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad",
+    "blodfelag henchman",
+    "blodfelag oathbreaker",
+    "mindless thrall"
+   ],
+   "note": "spot-safety 2026-12-10: ws_henchmen (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_17a",
+   "kind": "clear",
+   "at": [
+    62400,
+    48600
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: ws_summer_cloaks (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_17b",
+   "kind": "clear",
+   "at": [
+    63400,
+    47040
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: ws_summer_cloaks (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_18",
+   "kind": "clear",
+   "at": [
+    33040,
+    38840
+   ],
+   "r": 3040,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_fellowship"
+  },
+  {
+   "id": "ws_spot_19",
+   "kind": "clear",
+   "at": [
+    52800,
+    41640
+   ],
+   "r": 1280,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad",
+    "blodfelag henchman",
+    "blodfelag oathbreaker",
+    "mindless thrall"
+   ],
+   "note": "spot-safety 2026-12-10: ws_runner (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_20a",
+   "kind": "clear",
+   "at": [
+    52080,
+    46000
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: ws_runner (Saeunn) (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_20b",
+   "kind": "clear",
+   "at": [
+    54680,
+    44680
+   ],
+   "r": 1160,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: ws_summer_cloaks (Olgara) (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_20c",
+   "kind": "clear",
+   "at": [
+    54080,
+    43200
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: ws_helda (Ingunn) (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_21a",
+   "kind": "clear",
+   "at": [
+    24960,
+    25840
+   ],
+   "r": 3320,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: ws_old_smoke"
+  },
+  {
+   "id": "ws_spot_21b",
+   "kind": "clear",
+   "at": [
+    21920,
+    28080
+   ],
+   "r": 2960,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: ws_windcallers"
+  },
+  {
+   "id": "ws_spot_22",
+   "kind": "clear",
+   "at": [
+    20400,
+    15600
+   ],
+   "r": 2600,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: wolf_cord s2"
+  },
+  {
+   "id": "ws_spot_23a",
+   "kind": "clear",
+   "at": [
+    17200,
+    25600
+   ],
+   "r": 2600,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: wolf_cord s3"
+  },
+  {
+   "id": "ws_spot_23b",
+   "kind": "clear",
+   "at": [
+    17880,
+    22280
+   ],
+   "r": 2600,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: wolf_cord s4"
+  },
+  {
+   "id": "ws_spot_24a",
+   "kind": "clear",
+   "at": [
+    20800,
+    30400
+   ],
+   "r": 2600,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: ws_blood_hall"
+  },
+  {
+   "id": "ws_spot_24b",
+   "kind": "clear",
+   "at": [
+    21040,
+    31680
+   ],
+   "r": 2960,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "spot-safety 2026-12-10: ws_blood_hall"
+  },
+  {
+   "id": "ws_spot_25",
+   "kind": "clear",
+   "at": [
+    64480,
+    43800
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: md_cq_brack (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_26",
+   "kind": "clear",
+   "at": [
+    36680,
+    56720
+   ],
+   "r": 2600,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: md_cq_family s4"
+  },
+  {
+   "id": "ws_spot_27",
+   "kind": "clear",
+   "at": [
+    58440,
+    44920
+   ],
+   "r": 1600,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "spot-safety 2026-12-10: ws_henchmen s5 (Besje) (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "ws_spot_28",
+   "kind": "clear",
+   "at": [
+    40000,
+    10000
+   ],
+   "r": 2600,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "spot-safety 2026-12-10: ws_white_tracks s1"
+  },
+  {
+   "id": "ws_huginfel_core",
+   "kind": "clear",
+   "at": [
+    56160,
+    46640
+   ],
+   "r": 3000,
+   "block": "all",
+   "names": [],
+   "note": "spot-safety 2026-12-10: Huginfel itself"
+  },
+  {
+   "id": "ws_y_swift_cairn",
+   "kind": "scene",
+   "note": "Sugnhild: Swift's cairn on the hilltop east of Vindsaul Faste, in sight of its gate",
+   "at": [
+    55400,
+    6080
+   ],
+   "r": 120,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ],
+    [
+     1470,
+     50,
+     10
+    ],
+    [
+     1469,
+     -50,
+     -10
+    ],
+    [
+     1471,
+     100,
+     20
+    ],
+    [
+     1561,
+     -100,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "ws_y_redhands_fire",
+   "kind": "scene",
+   "note": "Sugnhild: Konung Botolf Redhands's fire between the two cabins and the tower",
+   "at": [
+    6000,
+    7680
+   ],
+   "r": 120,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1565,
+     120,
+     60
+    ],
+    [
+     1560,
+     -100,
+     80
+    ],
+    [
+     3470,
+     -80,
+     -90
+    ]
+   ]
+  },
+  {
+   "id": "ws_y_valbrand_torch",
+   "kind": "scene",
+   "note": "The Haxa: the torch beside Gothi Valbrand's chair (he burns the book av den dode)",
+   "at": [
+    48800,
+    2540
+   ],
+   "r": 20,
+   "props": [
+    [
+     1561,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "ws_y_wiley_goes",
+   "kind": "clear",
+   "at": [
+    61328,
+    44320
+   ],
+   "r": 400,
+   "names": [
+    "Wiley"
+   ]
+  },
+  {
+   "id": "ws_y_swift_goes",
+   "kind": "clear",
+   "at": [
+    55280,
+    7064
+   ],
+   "r": 400,
+   "names": [
+    "Swift"
+   ]
+  },
+  {
+   "id": "ws_y_ulga_goes",
+   "kind": "clear",
+   "at": [
+    34756,
+    23100
+   ],
+   "r": 400,
+   "names": [
+    "Ulga"
+   ]
+  },
+  {
+   "id": "ws_y_wildtooth_goes",
+   "kind": "clear",
+   "at": [
+    5000,
+    13000
+   ],
+   "r": 400,
+   "names": [
+    "Wildtooth"
+   ]
+  },
+  {
+   "id": "ws_y_spot_bank",
+   "kind": "clear",
+   "at": [
+    61760,
+    44120
+   ],
+   "r": 1440,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "classic pass 2026-12-10: ws_silent_death s2, s7 (the reed-bank)"
+  },
+  {
+   "id": "ws_y_spot_lynx",
+   "kind": "clear",
+   "at": [
+    50480,
+    47840
+   ],
+   "r": 1240,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "classic pass 2026-12-10: ws_silent_death s5 (the west road)"
+  },
+  {
+   "id": "ws_y_spot_tower",
+   "kind": "clear",
+   "at": [
+    6000,
+    7760
+   ],
+   "r": 2480,
+   "names": [
+    "blodfelag dreng",
+    "blodfelag partisan",
+    "blodfelag warhound",
+    "blodfelag windcaller"
+   ],
+   "note": "classic pass 2026-12-10: ws_sugnhild s4 (Redhands's tower)"
+  },
+  {
+   "id": "ws_y_spot_ulga",
+   "kind": "clear",
+   "at": [
+    31640,
+    19840
+   ],
+   "r": 2480,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "classic pass 2026-12-10: ws_haxa s0 (Ulga's fire)"
+  },
+  {
+   "id": "ws_y_spot_ridge",
+   "kind": "clear",
+   "at": [
+    39720,
+    49520
+   ],
+   "r": 2680,
+   "names": [
+    "savage lynx",
+    "svartalf hunter"
+   ],
+   "note": "classic pass 2026-12-10: ws_healer_of_eir s4, s5 (the ridge)"
+  },
+  {
+   "id": "ws_y_spot_healer",
+   "kind": "clear",
+   "at": [
+    53920,
+    47360
+   ],
+   "r": 1680,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "classic pass 2026-12-10: ws_healer_of_eir s1-s3, Trustan (the healer's end of town)"
+  },
+  {
+   "id": "ws_y_spot_samlauf",
+   "kind": "clear",
+   "at": [
+    54640,
+    45120
+   ],
+   "r": 1280,
+   "names": [
+    "black mauler",
+    "grass viper",
+    "ribbon toad"
+   ],
+   "note": "classic pass 2026-12-10: ws_healer_of_eir (Samlauf)"
+  },
+  {
+   "id": "ws_y_spot_wildtooth",
+   "kind": "clear",
+   "at": [
+    36480,
+    27520
+   ],
+   "r": 2480,
+   "names": [
+    "savage lynx"
+   ],
+   "note": "classic pass 2026-12-10: ws_she_wolves s1b (Wildtooth)"
   }
  ]
 }

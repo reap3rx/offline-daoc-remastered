@@ -57,7 +57,9 @@ namespace DOL.UnitTests
             Assert.That((string) bs["rating"], Is.EqualTo("peaceful"));
             Assert.That(Placed(ch), Is.InRange(800, 1100));
             Assert.That(Placed(bs), Is.InRange(700, 1000));
-            Assert.That((string) bs["tiers"]["Dark Bishop Burhoff"], Is.EqualTo("red"), "the Bishop is the zone's top");
+            // (round 2, 2026-12-08: the Bishop is the story's - bs_dark_bishop fights him - so the zone's own is cleared)
+            Assert.That(bs["tiers"]["Dark Bishop Burhoff"], Is.Null, "the Bishop is the story's, not the zone's");
+            Assert.That(Stories("alb_black_mtns_south").ToString(), Does.Contain("Burhoff"));
         }
 
         [Test]
@@ -65,15 +67,15 @@ namespace DOL.UnitTests
         {
             var ch = Stories("alb_camelot_hills")["quests"].ToList();
             var bs = Stories("alb_black_mtns_south")["quests"].ToList();
-            Assert.That(ch.Count, Is.InRange(17, 30));
-            Assert.That(bs.Count, Is.InRange(17, 30));
+            Assert.That(ch.Count, Is.InRange(17, 50));              // (round 2: 36 with the late chapter; the middle levels come next)
+            Assert.That(bs.Count, Is.InRange(17, 40));              // (round 2: 34, with the classics retold)
             var chIds = ch.Select(q => (string) q["id"]).ToHashSet();
             var bsIds = bs.Select(q => (string) q["id"]).ToHashSet();
             Assert.That(chIds, Is.SupersetOf(new[] { "tomb_keeps", "pilgrims", "bell_price" }), "old progress keeps its quest ids");
             Assert.That(bsIds, Is.SupersetOf(new[] { "singing_bridge", "willing_heart" }));
             foreach (var (qs, ids) in new[] { (ch, chIds), (bs, bsIds) })
                 foreach (JToken q in qs.Where(q => q["requires"] != null))
-                    Assert.That(ids, Does.Contain((string) q["requires"]), (string) q["id"]);
+                    StoryRequires.Check(ids, (string) q["requires"], (string) q["id"]);
             Assert.That(ch.Single(q => (string) q["id"] == "ch_tomb_warden").ToString(), Does.Contain("Go north to the Bishop"),
                 "the tomb's letter points to Vetusta");
             Assert.That(bs.Single(q => (string) q["id"] == "bs_dark_bishop").ToString(), Does.Contain("Giants' Dance"),
@@ -85,7 +87,7 @@ namespace DOL.UnitTests
         {
             ZoneEventsDef ch = Events("zone000_camelot_hills"), bs = Events("zone002_black_mountains_south");
             Assert.That(ch.Chains.Select(c => c.Id), Is.Unique.And.Contains("ch_crimson_rite"));
-            Assert.That(ch.Chains.Count, Is.EqualTo(7));
+            Assert.That(ch.Chains.Count, Is.EqualTo(12));      // (2026-12-18, the events pilot: four new, and the old fort)
             Assert.That(bs.Chains.Count, Is.EqualTo(7));
             SiegeDef d = bs.Siege;
             Assert.That(d, Is.Not.Null);

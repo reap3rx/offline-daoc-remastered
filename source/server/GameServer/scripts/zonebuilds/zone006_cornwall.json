@@ -20,7 +20,6 @@
   "Addard Yarley": "red",
   "Cornish hen": "orange",
   "Tusker": "red",
-  "Cirfans": "purple",
   "Brother Jarrel": "orange",
   "Aricoer": "red",
   "Centurion Favius": "red",
@@ -505,40 +504,6 @@
    }
   },
   {
-   "id": "the_ninth_marches",
-   "kind": "patrol",
-   "route": [
-    [
-     54000,
-     50480
-    ],
-    [
-     46000,
-     50000
-    ],
-    [
-     38000,
-     49600
-    ],
-    [
-     32000,
-     49200
-    ],
-    [
-     38000,
-     49600
-    ],
-    [
-     46000,
-     50000
-    ]
-   ],
-   "spawn": {
-    "skeletal legionnaire": 3,
-    "skeletal centurion": 1
-   }
-  },
-  {
    "id": "giant_graves",
    "kind": "wildlife",
    "area": [
@@ -646,6 +611,840 @@
    ],
    "r": 200,
    "dress": "trappers"
+  },
+  {
+   "id": "cw_town",
+   "kind": "clear",
+   "at": [
+    56320,
+    21360
+   ],
+   "r": 1800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cw_town_south",
+   "kind": "clear",
+   "at": [
+    56400,
+    24000
+   ],
+   "r": 3600,
+   "names": [
+    "forest cat",
+    "death stalker"
+   ]
+  },
+  {
+   "id": "cw_town_ring",
+   "kind": "clear",
+   "at": [
+    56400,
+    21280
+   ],
+   "r": 2320,
+   "names": [
+    "cliff spiderling"
+   ]
+  },
+  {
+   "id": "cw_swill_barrels",
+   "kind": "scene",
+   "note": "The Swill Barrels: the Station's swill barrels past its east side, tipped, and the hurdle the cubs knocked flat",
+   "at": [
+    58200,
+    20360
+   ],
+   "r": 40,
+   "props": [
+    [
+     1542,
+     0,
+     0
+    ],
+    [
+     1542,
+     40,
+     30
+    ],
+    [
+     1560,
+     -30,
+     50
+    ],
+    [
+     3470,
+     60,
+     -40
+    ],
+    [
+     4222,
+     -80,
+     -60
+    ]
+   ]
+  },
+  {
+   "id": "cw_swill_pit",
+   "kind": "clear",
+   "at": [
+    58080,
+    20480
+   ],
+   "r": 1280,
+   "names": [
+    "cliff spiderling"
+   ]
+  },
+  {
+   "id": "cw_jacca_seat",
+   "kind": "scene",
+   "note": "Jack's Spade: the upturned crate old Jacca Hosken sits on by the forge",
+   "at": [
+    55920,
+    21200
+   ],
+   "r": 10,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cw_cove_path",
+   "kind": "clear",
+   "at": [
+    55200,
+    12000
+   ],
+   "r": 1200,
+   "names": [
+    "cliff spiderling"
+   ]
+  },
+  {
+   "id": "cw_oath_stone",
+   "kind": "scene",
+   "note": "The Leap: the oath-stone near the headland's edge - Corineus's hand, and the giants' thumb cut out",
+   "at": [
+    46680,
+    4520
+   ],
+   "r": 20,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cw_west_post",
+   "kind": "scene",
+   "note": "The Dusk Watch: the west watch-post's fire and torch by Kerra's fold",
+   "at": [
+    54000,
+    18800
+   ],
+   "r": 20,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1561,
+     70,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "cw_moor_watch",
+   "kind": "clear",
+   "at": [
+    54040,
+    18840
+   ],
+   "r": 1320,
+   "names": [
+    "cliff spiderling"
+   ]
+  },
+  {
+   "id": "cw_heather",
+   "kind": "clear",
+   "at": [
+    60840,
+    12040
+   ],
+   "r": 1320,
+   "names": [
+    "cliff spiderling"
+   ]
+  },
+  {
+   "id": "cw_mothers_nest",
+   "kind": "clear",
+   "at": [
+    40000,
+    13200
+   ],
+   "r": 2800,
+   "names": [
+    "cliff spider"
+   ]
+  },
+  {
+   "id": "cw_nest_spiderlings",
+   "kind": "clear",
+   "at": [
+    39920,
+    13280
+   ],
+   "r": 1360,
+   "names": [
+    "cliff spiderling"
+   ]
+  },
+  {
+   "id": "cw_cliff_watch",
+   "kind": "clear",
+   "at": [
+    45360,
+    9520
+   ],
+   "r": 2880,
+   "names": [
+    "cliff spider",
+    "cliff spiderling"
+   ]
+  },
+  {
+   "id": "cw_fold",
+   "kind": "clear",
+   "at": [
+    54080,
+    19920
+   ],
+   "r": 1200,
+   "names": [
+    "cliff spiderling"
+   ]
+  },
+  {
+   "id": "cw_tregarth_moor",
+   "kind": "clear",
+   "at": [
+    50080,
+    30480
+   ],
+   "r": 1200,
+   "names": [
+    "cliff spiderling"
+   ]
+  },
+  {
+   "id": "cw_tregarth",
+   "kind": "clear",
+   "at": [
+    50080,
+    30480
+   ],
+   "r": 2400,
+   "names": [
+    "forest cat",
+    "death stalker"
+   ]
+  },
+  {
+   "id": "cw_den",
+   "kind": "clear",
+   "at": [
+    35200,
+    35520
+   ],
+   "r": 3800,
+   "names": [
+    "forest cat",
+    "death stalker"
+   ]
+  },
+  {
+   "id": "cw_mound",
+   "kind": "clear",
+   "at": [
+    39400,
+    33760
+   ],
+   "r": 2400,
+   "names": [
+    "forest cat",
+    "death stalker"
+   ]
+  },
+  {
+   "id": "cw_trickster",
+   "kind": "clear",
+   "at": [
+    53200,
+    36960
+   ],
+   "r": 2720,
+   "names": [
+    "forest cat",
+    "death stalker"
+   ]
+  },
+  {
+   "id": "cw_knoll",
+   "kind": "clear",
+   "at": [
+    53200,
+    36960
+   ],
+   "r": 800,
+   "names": [
+    "muryan trickster"
+   ]
+  },
+  {
+   "id": "cw_b_bettany",
+   "kind": "scene",
+   "note": "The Bucca's Fish: Bettany Kemp's two fish-crates",
+   "at": [
+    57460,
+    21080
+   ],
+   "r": 60,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ],
+    [
+     3473,
+     50,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "cw_bucca_hollow",
+   "kind": "clear",
+   "at": [
+    45440,
+    37160
+   ],
+   "r": 2800,
+   "names": [
+    "forest cat",
+    "death stalker"
+   ]
+  },
+  {
+   "id": "cw_b_bucca_stone",
+   "kind": "scene",
+   "note": "The Bucca's Fish: the old bucca's grey stone at the hollow's edge",
+   "at": [
+    45680,
+    37440
+   ],
+   "r": 80,
+   "props": [
+    [
+     1470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cw_old_beeches",
+   "kind": "clear",
+   "at": [
+    59600,
+    39000
+   ],
+   "r": 2400,
+   "names": [
+    "forest cat",
+    "death stalker",
+    "giant rooter",
+    "moor boogey"
+   ]
+  },
+  {
+   "id": "cw_walking_beeches",
+   "kind": "clear",
+   "at": [
+    44000,
+    32000
+   ],
+   "r": 2880,
+   "names": [
+    "forest cat",
+    "death stalker"
+   ]
+  },
+  {
+   "id": "cw_milestones",
+   "kind": "clear",
+   "at": [
+    39000,
+    49920
+   ],
+   "r": 3600,
+   "names": [
+    "giant rooter",
+    "moor boogey"
+   ]
+  },
+  {
+   "id": "cw_ninth_road",
+   "kind": "clear",
+   "at": [
+    35000,
+    48600
+   ],
+   "r": 2880,
+   "names": [
+    "giant rooter",
+    "moor boogey"
+   ]
+  },
+  {
+   "id": "cw_b_stone_line",
+   "kind": "scene",
+   "note": "The Drowned Ninth: road-stones the line dropped along the legion's road, east of the milestones",
+   "at": [
+    39400,
+    50000
+   ],
+   "r": 400,
+   "props": [
+    [
+     1468,
+     -480,
+     80
+    ],
+    [
+     1469,
+     -80,
+     -60
+    ],
+    [
+     1471,
+     360,
+     60
+    ],
+    [
+     1470,
+     640,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "cw_polglaze",
+   "kind": "clear",
+   "at": [
+    39840,
+    54880
+   ],
+   "r": 2600,
+   "names": [
+    "giant rooter",
+    "moor boogey"
+   ]
+  },
+  {
+   "id": "cw_stream_works",
+   "kind": "clear",
+   "at": [
+    42400,
+    53600
+   ],
+   "r": 2720,
+   "names": [
+    "giant rooter",
+    "moor boogey"
+   ]
+  },
+  {
+   "id": "cw_boogey_downs",
+   "kind": "clear",
+   "at": [
+    36000,
+    56000
+   ],
+   "r": 2400,
+   "names": [
+    "giant rooter",
+    "moor boogey"
+   ]
+  },
+  {
+   "id": "cw_boogey_edge_east",
+   "kind": "clear",
+   "at": [
+    33200,
+    58000
+   ],
+   "r": 2720,
+   "names": [
+    "giant rooter",
+    "moor boogey"
+   ]
+  },
+  {
+   "id": "cw_b_boogey_sacks",
+   "kind": "scene",
+   "note": "The Big Ones: the greater boogeys' sacks of Polglaze tin, dropped at the far edge",
+   "at": [
+    33040,
+    57840
+   ],
+   "r": 160,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     60,
+     50
+    ],
+    [
+     3470,
+     -50,
+     70
+    ]
+   ]
+  },
+  {
+   "id": "cw_bucca_dhu",
+   "kind": "clear",
+   "at": [
+    24000,
+    59200
+   ],
+   "r": 2880,
+   "names": [
+    "giant rooter",
+    "moor boogey"
+   ]
+  },
+  {
+   "id": "cw_b_dhu_stone",
+   "kind": "scene",
+   "note": "The Bucca Dhu: the lone standing stone at the downs' far west end",
+   "at": [
+    24000,
+    59480
+   ],
+   "r": 80,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cw_fort",
+   "kind": "clear",
+   "at": [
+    54000,
+    50400
+   ],
+   "r": 2720,
+   "names": [
+    "giant rooter",
+    "moor boogey"
+   ]
+  },
+  {
+   "id": "cw_favius_kept",
+   "kind": "clear",
+   "at": [
+    54000,
+    50320
+   ],
+   "r": 400,
+   "names": [
+    "Centurion Favius"
+   ]
+  },
+  {
+   "id": "cw_fort_century",
+   "kind": "clear",
+   "at": [
+    54000,
+    50480
+   ],
+   "r": 1600,
+   "names": [
+    "skeletal legionnaire",
+    "skeletal centurion"
+   ]
+  },
+  {
+   "id": "cw_c_boundary",
+   "kind": "scene",
+   "note": "The Edge of the Map: the boundary stone on the giants' edge, and Bolster's truce-stone on its end",
+   "at": [
+    16800,
+    32000
+   ],
+   "r": 60,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ],
+    [
+     1470,
+     120,
+     -120
+    ]
+   ]
+  },
+  {
+   "id": "cw_c_ebrel_camp",
+   "kind": "scene",
+   "note": "The Edge of the Map: the toll-men's camp in the lee of the boundary stone (Ebrel's after #19) - tent, fire, sack",
+   "at": [
+    16480,
+    32320
+   ],
+   "r": 60,
+   "props": [
+    [
+     1600,
+     -60,
+     60
+    ],
+    [
+     32011,
+     40,
+     -20
+    ],
+    [
+     3470,
+     90,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "cw_c_crimson_packs",
+   "kind": "scene",
+   "note": "Thirteen Knots: the Crimson mule's two packs, red cord at their mouths",
+   "at": [
+    13000,
+    34600
+   ],
+   "r": 40,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     50,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "cw_c_mount_seat",
+   "kind": "scene",
+   "note": "Under the Herald's Stone: Cormoran's slab of granite on the Mount's top",
+   "at": [
+    2080,
+    59960
+   ],
+   "r": 20,
+   "props": [
+    [
+     1471,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cw_c_skull_block",
+   "kind": "scene",
+   "note": "Under the Herald's Stone: the squat granite block with a hide thrown over the skull",
+   "at": [
+    2720,
+    60000
+   ],
+   "r": 30,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ],
+    [
+     1565,
+     30,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cw_c_jacks_pit",
+   "kind": "scene",
+   "note": "Under the Herald's Stone / Jack's Pit: the ring of stones round Jack's pit",
+   "at": [
+    1920,
+    58800
+   ],
+   "r": 200,
+   "props": [
+    [
+     1468,
+     170,
+     0
+    ],
+    [
+     1469,
+     120,
+     120
+    ],
+    [
+     1470,
+     0,
+     170
+    ],
+    [
+     1471,
+     -120,
+     120
+    ],
+    [
+     1468,
+     -170,
+     0
+    ],
+    [
+     1469,
+     -120,
+     -120
+    ],
+    [
+     1470,
+     0,
+     -170
+    ],
+    [
+     1471,
+     120,
+     -120
+    ]
+   ]
+  },
+  {
+   "id": "cw_c_cutting",
+   "kind": "scene",
+   "note": "The Quarry Road: the cutting's spoil - cut blocks, a cart, crates of picks, the hide bundle",
+   "at": [
+    10840,
+    55600
+   ],
+   "r": 160,
+   "props": [
+    [
+     1468,
+     -120,
+     40
+    ],
+    [
+     1469,
+     -60,
+     150
+    ],
+    [
+     1470,
+     120,
+     120
+    ],
+    [
+     3406,
+     160,
+     -60
+    ],
+    [
+     3473,
+     60,
+     -110
+    ],
+    [
+     3470,
+     -40,
+     -110
+    ],
+    [
+     1565,
+     -110,
+     190
+    ]
+   ]
+  },
+  {
+   "id": "cw_c_cutting_clear",
+   "kind": "clear",
+   "at": [
+    11280,
+    55200
+   ],
+   "r": 3000,
+   "names": [
+    "giant rooter",
+    "moor boogey"
+   ]
+  },
+  {
+   "id": "cw_c_cirfans_kept",
+   "kind": "clear",
+   "at": [
+    4480,
+    50120
+   ],
+   "r": 400,
+   "names": [
+    "Cirfans"
+   ]
+  },
+  {
+   "id": "cw_c_milestones",
+   "kind": "clear",
+   "at": [
+    38480,
+    49600
+   ],
+   "r": 1600,
+   "names": [
+    "giant rooter",
+    "moor boogey"
+   ]
   }
  ]
 }

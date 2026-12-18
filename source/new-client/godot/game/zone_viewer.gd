@@ -553,7 +553,7 @@ func _switch_audio() -> void:
 	audio.name = "ZoneAudio"
 	add_child(audio)
 	audio.setup(zone.dir, sky, player, false)
-	audio.begin(old.hand_over(audio))                      # the old zone fades out; its music carries on
+	audio.begin(old.hand_over(audio), ZoneAudio.CROSS_FADE_S)   # the old zone fades out, the new fades in (claude 2026-12-11, bug doc: zone music crossfade); the same track carries on
 	if (combat and combat.attack_mode) or _battle_on:
 		audio.set_battle(true)
 
@@ -1118,6 +1118,8 @@ func _gt_follow() -> void:
 		return
 	var pos: Vector3 = hit
 	var reach := _gt_reach_m()
+	if action_combat and action_combat.siege and action_combat.siege.controlling():
+		reach = 0.0                                     # (claude 2026-12-13, siege controls) a catapult's aim: no spell reach
 	var flat := pos - player.global_position
 	flat.y = 0.0
 	if reach > 0.0 and flat.length() > reach:
@@ -1145,9 +1147,19 @@ func _channel_gt_follow() -> void:
 			if _chan_gt != Vector3.INF and Server.client and npcs is ServerWorld:
 				_send_gt(_chan_gt)
 			_chan_gt = Vector3.INF)
-	if player == null or player.camera == null:
+	var pos := _reticle_ground(float(int(Server.channel.get("ground", 0))) * 0.025)
+	if pos == Vector3.INF:
 		return
-	var reach := float(int(Server.channel.get("ground", 0))) * 0.025
+	_chan_gt = pos
+	show_ground_target(pos)
+
+
+## Where the reticle points on the ground, held within reach (m; 0 = no limit): the sky or past the reach, the floor
+## under the edge of the reach the way you look. INF when there is no floor there. (claude 2026-12-11, bug doc: turret
+## ground target - split out of _channel_gt_follow so an unchannelled turret cast can use it too)
+func _reticle_ground(reach: float) -> Vector3:
+	if player == null or player.camera == null:
+		return Vector3.INF
 	var hit = _gt_ray(_gt_screen())
 	var pos: Vector3
 	if hit != null:
@@ -1156,7 +1168,7 @@ func _channel_gt_follow() -> void:
 		var fwd := -player.camera.global_transform.basis.z
 		fwd.y = 0.0
 		if fwd.length() < 0.01:
-			return
+			return Vector3.INF
 		pos = player.global_position + fwd.normalized() * reach
 	var flat := pos - player.global_position
 	flat.y = 0.0
@@ -1166,10 +1178,24 @@ func _channel_gt_follow() -> void:
 				ZoneLoader.LAYER_FLOOR)
 		var down := get_world_3d().direct_space_state.intersect_ray(q)
 		if down.is_empty():
-			return
+			return Vector3.INF
 		pos = down.position
-	_chan_gt = pos
-	show_ground_target(pos)
+	return pos
+
+
+## A turret (any placed spell) cast in action combat (owner 2026-12-11, bug doc: "all turret spells should automatically
+## place a ground target when attempting to cast them"): the ground target goes where the reticle points, within the
+## spell's range, before its UseSpell (Server.use_entry). Only a spell with ranks was channelled - and placed on release -
+## so a turret with none (an Animist's main pets, Grove's Assaillant ...) was cast on whatever ground target was left.
+## (claude 2026-12-11, bug doc: turret ground target)
+func place_ground_at_reticle(range_units: int) -> bool:
+	if not (Server.client and npcs is ServerWorld):
+		return false
+	var pos := _reticle_ground(float(range_units) * 0.025)
+	if pos == Vector3.INF:
+		return false
+	_send_gt(pos)
+	return true
 
 
 func _gt_release() -> void:

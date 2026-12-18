@@ -256,16 +256,7 @@ namespace DOL.GS.Spells
 
 			//the quick cast is unallowed whenever you miss the spell
 			//set the time when casting to can not quickcast during a minimum time
-			if (m_caster is GamePlayer)
-			{
-				QuickCastECSGameEffect quickcast = (QuickCastECSGameEffect)EffectListService.GetAbilityEffectOnTarget(m_caster, eEffect.QuickCast);
-				if (quickcast != null && Spell.CastTime > 0)
-				{
-					m_caster.TempProperties.SetProperty(GamePlayer.QUICK_CAST_CHANGE_TICK, m_caster.CurrentRegion.Time);
-					m_caster.DisableSkill(SkillBase.GetAbility(Abilities.Quickcast), QuickCastAbilityHandler.DISABLE_DURATION);
-					quickcast.Cancel(false);
-				}
-			}
+			// (claude 2026-12-11, bug doc: quickcast toggle) quickcast is a toggle now: it stays on, no 30 s lockout
 		}
 
 		public override int OnEffectExpires(GameSpellEffect effect, bool noMessages)

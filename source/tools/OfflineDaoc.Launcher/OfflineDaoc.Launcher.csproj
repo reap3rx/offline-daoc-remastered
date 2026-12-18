@@ -5,9 +5,11 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- the file name stays OfflineDAoC.exe: install paths, shortcuts and the updater's manifests name it -->
     <AssemblyName>OfflineDAoC</AssemblyName>
-    <Product>Offline DAoC Remastered</Product>
-    <AssemblyTitle>Offline DAoC Remastered Launcher</AssemblyTitle>
+    <!-- (owner 2026-12-14: "Dark Age of Camelot Offline", subtitle "Remastered") -->
+    <Product>Dark Age of Camelot Offline: Remastered</Product>
+    <AssemblyTitle>Dark Age of Camelot Offline: Remastered Launcher</AssemblyTitle>
     <!-- the realm crest, as in the launcher's header and the game's window (owner 2026-11-11) -->
     <ApplicationIcon>Assets\offline-daoc.ico</ApplicationIcon>
     <!-- Windows enlarges fonts for display scaling; UiScale scales the pixel layout to match. -->
@@ -15,10 +17,10 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
-    <Compile Include="../../server/GameServer/bots/autonomous/BotGoalSettings.cs" Link="Configuration/BotGoalSettings.cs" />
+    <!-- (BotGoalSettings.cs and RealmEventRecordStore.cs are no longer linked: the Bot Playstyle and Realm Records
+         pages they served were removed 2026-12-14) -->
     <Compile Include="../../server/GameServer/bots/autonomous/BotPopulationModel.cs" Link="Population/BotPopulationModel.cs" />
     <Compile Include="../../server/GameServer/bots/autonomous/BotLoreNames.cs" Link="Population/BotLoreNames.cs" />
-    <Compile Include="../../server/GameServer/bots/autonomous/RealmEventRecordStore.cs" Link="Records/RealmEventRecordStore.cs" />
     <Compile Include="../../server/GameServer/Managers/GameLoop/BotAiDelayReport.cs" Link="Records/BotAiDelayReport.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -26,5 +28,14 @@
                       LogicalName="OfflineDaoc.Launcher.Assets.offline-daoc-header.png" />
     <EmbeddedResource Include="Assets\offline-daoc-realm-emblem.png"
                       LogicalName="OfflineDaoc.Launcher.Assets.offline-daoc-realm-emblem.png" />
+    <!-- New art (supplied later): built in when the file is there; the launcher falls back without it. -->
+    <EmbeddedResource Include="Assets\header-standard.png" Condition="Exists('Assets\header-standard.png')"
+                      LogicalName="OfflineDaoc.Launcher.Assets.header-standard.png" />
+    <EmbeddedResource Include="Assets\header-hardcore.png" Condition="Exists('Assets\header-hardcore.png')"
+                      LogicalName="OfflineDaoc.Launcher.Assets.header-hardcore.png" />
+    <!-- button art: Assets\button-start.png, button-stop.png, button-enter.png, button-update.png, button-cloud.png,
+         button-reset.png (a wildcard matches nothing when there are none) -->
+    <EmbeddedResource Include="Assets\button-*.png"
+                      LogicalName="OfflineDaoc.Launcher.Assets.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

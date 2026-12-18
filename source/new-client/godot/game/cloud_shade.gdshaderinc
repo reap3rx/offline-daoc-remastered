@@ -17,7 +17,9 @@ varying float cloud_spec;
 // own place on it, the map's points blended into each other and its edges wavered, so a snowfall thins out over a
 // border instead of stopping at it. Off (dungeons, no map yet): the one amount everywhere (`fallback`, snow_cover).
 global uniform vec4 snow_map;              // xy the map's middle (world x, z), z its size in metres, w 1 while in use
-global uniform sampler2D snow_map_tex;     // r: the snow lying there (0..1)
+global uniform sampler2D snow_map_tex;     // r: the snow lying there at the zone's middle height (0..1); g how much more per
+                                           // metre above it, b how much less per metre below it, a that height (m)
+                                           // (owner 2026-12-18: snow lines - the tops white, the valleys bare)
 
 float snow_map_noise(vec2 p) {
 	vec2 i = floor(p);
@@ -31,13 +33,37 @@ float snow_map_noise(vec2 p) {
 	return mix(mix(a, b, f.x), mix(c, e, f.x), f.y);
 }
 
-float snow_at(vec3 wp, float fallback) {
+// SHELTER (owner 2026-12-18: "rain and weather does not go through buildings/roofs"): world/shelter.gd maps the roofs
+// round you - for each metre the height of the first thing over the ground (the ground's own where it's open) - and a
+// spot well under one is out of the weather: no snow lying there, no rain-wet floor.
+global uniform vec4 shelter_map;           // xy the map's middle (world x, z), z its size in metres, w 1 while in use
+global uniform sampler2D shelter_tex;      // r: the top of whatever is over each spot (m)
+
+float shelter_at(vec3 wp) {
+	if (shelter_map.w <= 0.0) {
+		return 0.0;
+	}
+	vec2 uv = (wp.xz - shelter_map.xy) / shelter_map.z + 0.5;
+	if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) {
+		return 0.0;
+	}
+	float edge = smoothstep(0.0, 0.06, min(min(uv.x, uv.y), min(1.0 - uv.x, 1.0 - uv.y)));   // (fades out at its rim)
+	return smoothstep(0.35, 0.9, texture(shelter_tex, uv).r - wp.y) * edge;
+}
+
+float snow_at_open(vec3 wp, float fallback) {
 	if (snow_map.w <= 0.0) {
 		return fallback;
 	}
 	vec2 uv = (wp.xz - snow_map.xy) / snow_map.z + 0.5;
 	uv += (vec2(snow_map_noise(wp.xz * 0.004), snow_map_noise(wp.xz * 0.004 + vec2(41.0, 17.0))) - 0.5) * 0.05;
-	return texture(snow_map_tex, clamp(uv, vec2(0.0), vec2(1.0))).r;
+	vec4 sm = texture(snow_map_tex, clamp(uv, vec2(0.0), vec2(1.0)));
+	float dh = wp.y + (snow_map_noise(wp.xz * 0.02) - 0.5) * 14.0 - sm.a;   // (a ragged snow line)
+	return clamp(sm.r + (dh > 0.0 ? sm.g * dh : sm.b * dh), 0.0, 1.0);
+}
+
+float snow_at(vec3 wp, float fallback) {
+	return snow_at_open(wp, fallback) * (1.0 - shelter_at(wp));
 }
 
 float cloud_shade(vec3 wp) {

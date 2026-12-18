@@ -483,8 +483,8 @@
     33600
    ],
    "spawn": {
-    "enraged cockatrice": 29,
-    "gray warg": 16,
+    "enraged cockatrice": 31,
+    "gray warg": 17,
     "forest lion": 13,
     "goblin scout": 10
    },
@@ -494,8 +494,8 @@
    "id": "old_mine",
    "kind": "camp",
    "at": [
-    26360,
-    24320
+    28800,
+    25600
    ],
    "r": 360,
    "respawn": 300,
@@ -542,8 +542,8 @@
     44000
    ],
    "spawn": {
-    "forest smuggler": 26,
-    "forest tracker": 26,
+    "forest smuggler": 27,
+    "forest tracker": 27,
     "bear": 16,
     "large boulderling": 10
    },
@@ -558,11 +558,7 @@
    ],
    "r": 480,
    "respawn": 600,
-   "spawn": {
-    "forest chief": 1,
-    "forest smuggler": 4,
-    "forest tracker": 2
-   },
+   "spawn": {},
    "dress": "outlaws"
   },
   {
@@ -590,7 +586,7 @@
    "spawn": {
     "small bear": 16,
     "bear": 13,
-    "giant spider": 13,
+    "giant spider": 15,
     "pixie": 10
    },
    "spacing": 260
@@ -744,9 +740,7 @@
    ],
    "r": 320,
    "respawn": 1800,
-   "spawn": {
-    "Pit-Warden of Dinas Emrys": 1
-   }
+   "spawn": {}
   },
   {
    "id": "necromancers_cairn",
@@ -757,10 +751,7 @@
    ],
    "r": 360,
    "respawn": 600,
-   "spawn": {
-    "necromancer": 2,
-    "undead druid": 3
-   },
+   "spawn": {},
    "dress": "cairn"
   },
   {
@@ -795,6 +786,1238 @@
    ],
    "r": 160,
    "dress": "caravan"
+  },
+  {
+   "id": "bn_enid_station_clear",
+   "kind": "clear",
+   "at": [
+    39000,
+    39920
+   ],
+   "r": 2400,
+   "names": [
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling",
+    "giant spider",
+    "forest lion",
+    "dryad",
+    "pixie scout",
+    "undead druid"
+   ]
+  },
+  {
+   "id": "bn_station_town",
+   "kind": "clear",
+   "at": [
+    40000,
+    40200
+   ],
+   "r": 1800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "bn_station_ring",
+   "kind": "clear",
+   "at": [
+    40000,
+    40400
+   ],
+   "r": 4000,
+   "names": [
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling",
+    "giant spider",
+    "forest lion",
+    "undead druid"
+   ]
+  },
+  {
+   "id": "bn_swanton_town",
+   "kind": "clear",
+   "at": [
+    27600,
+    13600
+   ],
+   "r": 2200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "bn_swanton_ring",
+   "kind": "clear",
+   "at": [
+    27600,
+    13520
+   ],
+   "r": 4000,
+   "names": [
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion",
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling"
+   ]
+  },
+  {
+   "id": "bn_west_picket_s",
+   "kind": "scene",
+   "note": "Wargs on the West Road: the garrison's west picket - fire, bedroll, torch, the supply crate",
+   "at": [
+    20600,
+    15520
+   ],
+   "r": 80,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1563,
+     60,
+     50
+    ],
+    [
+     1561,
+     -70,
+     -60
+    ],
+    [
+     3473,
+     110,
+     -50
+    ]
+   ]
+  },
+  {
+   "id": "bn_west_picket",
+   "kind": "clear",
+   "at": [
+    20200,
+    15600
+   ],
+   "r": 1680,
+   "names": [
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion"
+   ]
+  },
+  {
+   "id": "bn_west_picket_p",
+   "kind": "clear",
+   "at": [
+    20400,
+    15600
+   ],
+   "r": 1800,
+   "names": [
+    "poacher"
+   ]
+  },
+  {
+   "id": "bn_magus_bench",
+   "kind": "scene",
+   "note": "The magus's bench: the grinding pot, crates of cockatrice shell, his chest and a sack",
+   "at": [
+    26560,
+    14160
+   ],
+   "r": 80,
+   "props": [
+    [
+     32021,
+     0,
+     0
+    ],
+    [
+     3473,
+     60,
+     30
+    ],
+    [
+     3473,
+     90,
+     -20
+    ],
+    [
+     3474,
+     -60,
+     40
+    ],
+    [
+     3470,
+     -50,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "bn_mine_mouth_s",
+   "kind": "scene",
+   "note": "The Last Shift: the old mine's mouth - ore-carts, sacks and a chest left by the diggers",
+   "at": [
+    25120,
+    23520
+   ],
+   "r": 200,
+   "dress": "diggings"
+  },
+  {
+   "id": "bn_workings_s",
+   "kind": "scene",
+   "note": "The Last Shift: the old workings - a plain ore-cart, two torches, a sack",
+   "at": [
+    26080,
+    24480
+   ],
+   "r": 80,
+   "props": [
+    [
+     3405,
+     80,
+     60
+    ],
+    [
+     1561,
+     -60,
+     40
+    ],
+    [
+     1561,
+     40,
+     -70
+    ],
+    [
+     3470,
+     -90,
+     -30
+    ]
+   ]
+  },
+  {
+   "id": "bn_salt_circle",
+   "kind": "clear",
+   "at": [
+    24160,
+    22240
+   ],
+   "r": 1600,
+   "names": [
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion",
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling"
+   ]
+  },
+  {
+   "id": "bn_mine_mouth",
+   "kind": "clear",
+   "at": [
+    25120,
+    23520
+   ],
+   "r": 1600,
+   "names": [
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion",
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling"
+   ]
+  },
+  {
+   "id": "bn_workings",
+   "kind": "clear",
+   "at": [
+    26240,
+    24440
+   ],
+   "r": 1600,
+   "names": [
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion",
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling"
+   ]
+  },
+  {
+   "id": "bn_trimbeak_kept",
+   "kind": "clear",
+   "at": [
+    25960,
+    25120
+   ],
+   "r": 200,
+   "names": [
+    "Trimbeak"
+   ]
+  },
+  {
+   "id": "bn_llinos_hill",
+   "kind": "scene",
+   "note": "The Thinking Cap: Llinos's rug by the lone stone, four prophecy-stones set round it, the scribe's crate",
+   "at": [
+    18720,
+    46000
+   ],
+   "r": 120,
+   "props": [
+    [
+     1563,
+     0,
+     0
+    ],
+    [
+     1468,
+     100,
+     -60
+    ],
+    [
+     1469,
+     110,
+     70
+    ],
+    [
+     1470,
+     -40,
+     120
+    ],
+    [
+     1471,
+     -110,
+     20
+    ],
+    [
+     3473,
+     60,
+     150
+    ]
+   ]
+  },
+  {
+   "id": "bn_llinos",
+   "kind": "clear",
+   "at": [
+    18640,
+    46080
+   ],
+   "r": 1600,
+   "names": [
+    "giant spider",
+    "forest lion",
+    "undead druid",
+    "gray warg",
+    "hill avenger",
+    "filidh",
+    "devout filidh",
+    "filidh sacrificer"
+   ]
+  },
+  {
+   "id": "bn_bounds_posts",
+   "kind": "clear",
+   "at": [
+    8000,
+    25000
+   ],
+   "r": 1600,
+   "names": [
+    "hill warrior",
+    "hill guard",
+    "hill avenger",
+    "hill shaman",
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion"
+   ]
+  },
+  {
+   "id": "bn_alrek_fire",
+   "kind": "scene",
+   "note": "The Crimson Bargain: Alrek's fire before the tribe's huts - fire, his hides, a pot",
+   "at": [
+    4480,
+    44160
+   ],
+   "r": 80,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1565,
+     60,
+     40
+    ],
+    [
+     32021,
+     -40,
+     -60
+    ]
+   ]
+  },
+  {
+   "id": "bn_alrek_huts",
+   "kind": "clear",
+   "at": [
+    4400,
+    44240
+   ],
+   "r": 1600,
+   "names": [
+    "hill warrior",
+    "hill guard",
+    "hill avenger",
+    "hill shaman",
+    "gray warg"
+   ]
+  },
+  {
+   "id": "bn_vael_kept",
+   "kind": "clear",
+   "at": [
+    5640,
+    46120
+   ],
+   "r": 200,
+   "names": [
+    "Crimson Initiate"
+   ]
+  },
+  {
+   "id": "bn_ant_knoll",
+   "kind": "clear",
+   "at": [
+    32360,
+    26920
+   ],
+   "r": 1600,
+   "names": [
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion",
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling"
+   ]
+  },
+  {
+   "id": "bn_brood_nest_s",
+   "kind": "scene",
+   "note": "The Beaked Brood: Trimbeak's nest of hay, and the egg-man's sack",
+   "at": [
+    31600,
+    17600
+   ],
+   "r": 60,
+   "props": [
+    [
+     3480,
+     0,
+     0
+    ],
+    [
+     3470,
+     90,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "bn_brood_nest",
+   "kind": "clear",
+   "at": [
+    31600,
+    17600
+   ],
+   "r": 1600,
+   "names": [
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion",
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling"
+   ]
+  },
+  {
+   "id": "bn_brood_nest_p",
+   "kind": "clear",
+   "at": [
+    31600,
+    17600
+   ],
+   "r": 1400,
+   "names": [
+    "poacher"
+   ]
+  },
+  {
+   "id": "bn_redroad_load",
+   "kind": "scene",
+   "note": "The Red Road: the cart's load - three sacks of bones, two grey jars",
+   "at": [
+    35320,
+    27720
+   ],
+   "r": 60,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     40,
+     30
+    ],
+    [
+     3470,
+     -30,
+     40
+    ],
+    [
+     32021,
+     60,
+     -30
+    ],
+    [
+     32021,
+     90,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bn_redroad_cart",
+   "kind": "clear",
+   "at": [
+    35200,
+    27600
+   ],
+   "r": 1600,
+   "names": [
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion",
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling"
+   ]
+  },
+  {
+   "id": "bn_student_graves_s",
+   "kind": "scene",
+   "note": "The Prophet's Graves: Merlin's students' graves - five grave-stones in a row, gaps where four more stood",
+   "at": [
+    17200,
+    42000
+   ],
+   "r": 200,
+   "props": [
+    [
+     1468,
+     -320,
+     0
+    ],
+    [
+     1469,
+     -240,
+     0
+    ],
+    [
+     1470,
+     0,
+     0
+    ],
+    [
+     1471,
+     160,
+     0
+    ],
+    [
+     1469,
+     320,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bn_student_graves",
+   "kind": "clear",
+   "at": [
+    17200,
+    42000
+   ],
+   "r": 1600,
+   "names": [
+    "giant spider",
+    "forest lion",
+    "undead druid",
+    "gray warg",
+    "hill avenger"
+   ]
+  },
+  {
+   "id": "bn_bleeding_bowl",
+   "kind": "scene",
+   "note": "Red Cords in the South Woods: the filidh's bleeding-bowl (the pot), its ring of three stones and a torch",
+   "at": [
+    36000,
+    53600
+   ],
+   "r": 240,
+   "props": [
+    [
+     32021,
+     0,
+     0
+    ],
+    [
+     1468,
+     130,
+     0
+    ],
+    [
+     1469,
+     -65,
+     113
+    ],
+    [
+     1470,
+     -65,
+     -113
+    ],
+    [
+     1561,
+     -60,
+     180
+    ]
+   ]
+  },
+  {
+   "id": "bn_bleeding_bowl_c",
+   "kind": "clear",
+   "at": [
+    36000,
+    53600
+   ],
+   "r": 1600,
+   "names": [
+    "giant spider",
+    "forest lion",
+    "undead druid",
+    "filidh",
+    "devout filidh",
+    "filidh sacrificer"
+   ]
+  },
+  {
+   "id": "bn_rhydian_hide",
+   "kind": "scene",
+   "note": "Trackers in the Trees: Rhydian's hide in the woods north of the Station",
+   "at": [
+    38400,
+    34400
+   ],
+   "r": 200,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1563,
+     80,
+     80
+    ],
+    [
+     1565,
+     -120,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "bn_rhydian",
+   "kind": "clear",
+   "at": [
+    38400,
+    34400
+   ],
+   "r": 1600,
+   "names": [
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling",
+    "giant spider",
+    "forest lion",
+    "undead druid",
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion"
+   ]
+  },
+  {
+   "id": "bn_den_back",
+   "kind": "clear",
+   "at": [
+    34320,
+    22520
+   ],
+   "r": 1200,
+   "names": [
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling",
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion"
+   ]
+  },
+  {
+   "id": "bn_den",
+   "kind": "clear",
+   "at": [
+    36160,
+    22800
+   ],
+   "r": 1400,
+   "names": [
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling",
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion"
+   ]
+  },
+  {
+   "id": "bn_bounds_warriors",
+   "kind": "clear",
+   "at": [
+    7400,
+    26000
+   ],
+   "r": 1600,
+   "names": [
+    "hill warrior",
+    "hill guard",
+    "hill avenger",
+    "hill shaman",
+    "gray warg",
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion"
+   ]
+  },
+  {
+   "id": "bn_bounds_totem",
+   "kind": "clear",
+   "at": [
+    6600,
+    24800
+   ],
+   "r": 1600,
+   "names": [
+    "hill warrior",
+    "hill guard",
+    "hill avenger",
+    "hill shaman",
+    "gray warg",
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion"
+   ]
+  },
+  {
+   "id": "bn_totem",
+   "kind": "scene",
+   "note": "The Red-Corded Tribes: the shamans' totem stones on the low side of the bounds, where Brannoc sits",
+   "at": [
+    6600,
+    24800
+   ],
+   "r": 120,
+   "props": [
+    [
+     1469,
+     -60,
+     -40
+    ],
+    [
+     1471,
+     50,
+     -70
+    ],
+    [
+     1470,
+     0,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "bn_afanc",
+   "kind": "clear",
+   "at": [
+    48200,
+    31400
+   ],
+   "r": 1600,
+   "names": [
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling",
+    "giant spider",
+    "forest lion",
+    "undead druid"
+   ]
+  },
+  {
+   "id": "bn_eurig_stores",
+   "kind": "scene",
+   "note": "The Cauld Lad: Storekeeper Eurig's crate and sacks at the Supply Station's west door",
+   "at": [
+    39640,
+    40500
+   ],
+   "r": 120,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ],
+    [
+     3470,
+     50,
+     -60
+    ],
+    [
+     3470,
+     90,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "bn_cauld",
+   "kind": "clear",
+   "at": [
+    45600,
+    38720
+   ],
+   "r": 1680,
+   "names": [
+    "forest smuggler",
+    "forest tracker",
+    "large boulderling",
+    "giant spider",
+    "forest lion",
+    "undead druid"
+   ]
+  },
+  {
+   "id": "bn_cauld_kept",
+   "kind": "clear",
+   "at": [
+    45000,
+    37920
+   ],
+   "r": 200,
+   "names": [
+    "Cauld Lad"
+   ]
+  },
+  {
+   "id": "bn_cairn",
+   "kind": "clear",
+   "at": [
+    11600,
+    49360
+   ],
+   "r": 1600,
+   "names": [
+    "giant spider",
+    "forest lion",
+    "undead druid",
+    "filidh",
+    "devout filidh",
+    "filidh sacrificer"
+   ]
+  },
+  {
+   "id": "bn_alrek_lookout_s",
+   "kind": "scene",
+   "note": "Hill Chief Alrek: the old lookout over Dinas Emrys - a standing stone and a torch",
+   "at": [
+    10000,
+    12000
+   ],
+   "r": 200,
+   "props": [
+    [
+     1468,
+     0,
+     -140
+    ],
+    [
+     1561,
+     160,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "bn_alrek_lookout",
+   "kind": "clear",
+   "at": [
+    10000,
+    12000
+   ],
+   "r": 1600,
+   "names": [
+    "hill warrior",
+    "hill guard",
+    "hill avenger",
+    "hill shaman",
+    "gray warg",
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion",
+    "crimson acolyte"
+   ]
+  },
+  {
+   "id": "bn_alrek_kept",
+   "kind": "clear",
+   "at": [
+    5720,
+    14440
+   ],
+   "r": 200,
+   "names": [
+    "Hill Chief Alrek"
+   ]
+  },
+  {
+   "id": "bn_tower_stones",
+   "kind": "scene",
+   "note": "Dinas Emrys: Vortigern's tower-stones, fallen in a low heap on the pit-mouth",
+   "at": [
+    4880,
+    16960
+   ],
+   "r": 100,
+   "props": [
+    [
+     1468,
+     0,
+     -70
+    ],
+    [
+     1469,
+     60,
+     -35
+    ],
+    [
+     1470,
+     60,
+     40
+    ],
+    [
+     1471,
+     0,
+     75
+    ],
+    [
+     1469,
+     -65,
+     35
+    ],
+    [
+     1470,
+     -60,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "bn_diggings",
+   "kind": "scene",
+   "note": "Dinas Emrys: the Crimson's diggings round the foot of the tower-stones",
+   "at": [
+    4720,
+    17320
+   ],
+   "r": 120,
+   "props": [
+    [
+     1561,
+     -40,
+     80
+    ],
+    [
+     1561,
+     90,
+     -30
+    ]
+   ],
+   "dress": "diggings"
+  },
+  {
+   "id": "bn_path_stones",
+   "kind": "scene",
+   "note": "Dinas Emrys: the two way-stones at the head of the tribe's path",
+   "at": [
+    8000,
+    19200
+   ],
+   "r": 60,
+   "props": [
+    [
+     1468,
+     -40,
+     0
+    ],
+    [
+     1470,
+     40,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "bn_ridge_camp",
+   "kind": "scene",
+   "note": "Dinas Emrys: the garrison's ridge camp east of the gate - tent, banner, fire, crate",
+   "at": [
+    15600,
+    16200
+   ],
+   "r": 480,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1600,
+     -320,
+     -340
+    ],
+    [
+     4276,
+     160,
+     -320
+    ],
+    [
+     3473,
+     -140,
+     -220
+    ]
+   ]
+  },
+  {
+   "id": "bn_last_cart",
+   "kind": "scene",
+   "note": "Without Leave: the magus's cart on the west road below the ridge - grey jars, a sack",
+   "at": [
+    13800,
+    16800
+   ],
+   "r": 160,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     32021,
+     90,
+     70
+    ],
+    [
+     32021,
+     120,
+     30
+    ],
+    [
+     3470,
+     -80,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "bn_three_stones_bowl",
+   "kind": "scene",
+   "note": "The Red Filidh: Carwyn's bowl at the foot of the Three Stones, two torches",
+   "at": [
+    43000,
+    63800
+   ],
+   "r": 140,
+   "props": [
+    [
+     32021,
+     0,
+     80
+    ],
+    [
+     1561,
+     -120,
+     40
+    ],
+    [
+     1561,
+     120,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "bn_pit",
+   "kind": "clear",
+   "at": [
+    4960,
+    16960
+   ],
+   "r": 1800,
+   "names": [
+    "hill warrior",
+    "hill guard",
+    "hill avenger",
+    "hill shaman",
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion"
+   ]
+  },
+  {
+   "id": "bn_hill_path",
+   "kind": "clear",
+   "at": [
+    8000,
+    19200
+   ],
+   "r": 1400,
+   "names": [
+    "hill warrior",
+    "hill guard",
+    "hill avenger",
+    "hill shaman",
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion"
+   ]
+  },
+  {
+   "id": "bn_dig_fight",
+   "kind": "clear",
+   "at": [
+    4640,
+    17480
+   ],
+   "r": 1600,
+   "names": [
+    "hill warrior",
+    "hill guard",
+    "hill avenger",
+    "hill shaman",
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion"
+   ]
+  },
+  {
+   "id": "bn_shelf",
+   "kind": "clear",
+   "at": [
+    5840,
+    17760
+   ],
+   "r": 1400,
+   "names": [
+    "hill warrior",
+    "hill guard",
+    "hill avenger",
+    "hill shaman",
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion"
+   ]
+  },
+  {
+   "id": "bn_ridge",
+   "kind": "clear",
+   "at": [
+    15600,
+    16200
+   ],
+   "r": 1400,
+   "names": [
+    "hill warrior",
+    "hill guard",
+    "hill avenger",
+    "hill shaman",
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion"
+   ]
+  },
+  {
+   "id": "bn_cart_hill",
+   "kind": "clear",
+   "at": [
+    13800,
+    16800
+   ],
+   "r": 1600,
+   "names": [
+    "hill warrior",
+    "hill guard",
+    "hill avenger",
+    "hill shaman",
+    "enraged cockatrice",
+    "gray warg",
+    "forest lion"
+   ]
+  },
+  {
+   "id": "bn_three_stones",
+   "kind": "clear",
+   "at": [
+    43000,
+    63800
+   ],
+   "r": 1600,
+   "names": [
+    "giant spider",
+    "forest lion",
+    "undead druid",
+    "filidh",
+    "devout filidh",
+    "filidh sacrificer"
+   ]
   }
  ]
 }

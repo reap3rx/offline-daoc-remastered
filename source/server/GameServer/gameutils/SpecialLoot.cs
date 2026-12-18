@@ -382,6 +382,11 @@ namespace DOL.GS
                 looks = looks.FindAll(l => (u.Type_Damage == 0 || l.T.Type_Damage == u.Type_Damage) &&
                     (!renamed || GeneratedUniqueItem.WeaponNoun(l.T.Model) != null) &&
                     (family == null || WeaponFamily(l.T) == family));
+            else
+                // armour takes only a look its own type wears in its own slot: the database's templates include pieces
+                // whose model is another slot's or another type's, and the client places and draws a piece by its model
+                // ("sleeves with the icon of pants" that would not go on) (claude 2026-12-11, bug doc: loot looks)
+                looks = looks.FindAll(l => LootLookCheck.ArmorLookProblem(u.Object_Type, u.Item_Type, l.T.Model) == null);
             if (looks.Count == 0)
                 return;
             int lo = Math.Max(1, level + from), hi = Math.Min(47, level + to);

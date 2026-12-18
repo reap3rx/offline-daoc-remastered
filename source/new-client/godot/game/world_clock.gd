@@ -353,6 +353,23 @@ static func aurora(night: int) -> float:
 	return 0.55 + 0.45 * u01(night, 904, 7) if u01(night, 903, 7) < float(AURORA_CHANCE[m]) else 0.0
 
 
+## (claude 2026-12-11, bug doc: northern lights) The northern lights further south - Albion's and Hibernia's northernmost
+## zones (SkySystem.AURORA_SOUTH_ZONES): only in the winter months (November - February), on about a third of
+## Midgard's aurora nights, and fainter (0.6 of Midgard's that night) - a rare treat low in the north.
+const AURORA_SOUTH_MONTHS := [10, 11, 0, 1]
+
+
+static func aurora_south(night: int) -> float:
+	var doy := posmod(night, 365)
+	var m := 0
+	while doy >= int(MONTH_DAYS[m]):
+		doy -= int(MONTH_DAYS[m])
+		m += 1
+	if not (m in AURORA_SOUTH_MONTHS) or u01(night, 905, 7) >= 0.35:
+		return 0.0
+	return aurora(night) * 0.6
+
+
 ## Fireflies (owner 2026-11-30: "only appear in months you'd expect them, so like the late spring to summer months"):
 ## from mid-May, most through June and July, gone by mid-September.
 static func firefly_season(doy_f: float) -> float:

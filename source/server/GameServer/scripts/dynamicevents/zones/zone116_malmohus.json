@@ -30,9 +30,9 @@
      "objective": "Clear the sacrifice stones",
      "announce": "The drakulv are preparing a great sacrifice to the dragon. Stop the rite.",
      "center": [
-      1439,
-      940,
-      75.4
+      1282,
+      1440,
+      70.6
      ],
      "radius": 60,
      "time_s": 1200,
@@ -72,9 +72,9 @@
      "objective": "Defeat High Sacrificer Draknir",
      "announce": "High Sacrificer Draknir stands at the sacrifice stones. Bring friends.",
      "center": [
-      1439,
-      940,
-      75.4
+      1282,
+      1440,
+      70.6
      ],
      "radius": 70,
      "time_s": 1200,
@@ -84,9 +84,9 @@
       "level": 54,
       "size": 110,
       "pos": [
-       1439,
-       940,
-       75.4
+       1282,
+       1440,
+       70.6
       ],
       "health_mult": 2.5
      },
@@ -177,8 +177,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hild has come out to set the road right. The drakulv sacrificers are coming back for it!",
+     "objective": "Protect Roadwarden Ragnfast, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Ragnfast has come out to set the road right. The drakulv sacrificers are coming back for it!",
      "center": [
       1269,
       1095,
@@ -187,7 +187,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Hild",
+      "name": "Roadwarden Ragnfast",
       "level": 52,
       "pos": [
        1269,
@@ -195,7 +195,7 @@
        73.6
       ],
       "health_mult": 10,
-      "model": 163,
+      "model": 160,
       "equipment": "MidTownGuard"
      },
      "waves": {
@@ -239,7 +239,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The drakulv sacrificers break and scatter. The road is open again.",
-     "fail": "Roadwarden Hild falls, and the drakulv sacrificers take the road back.",
+     "fail": "Roadwarden Ragnfast falls, and the drakulv sacrificers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -272,9 +272,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Torvald the Cartographer",
-     "objective": "Protect Torvald the Cartographer, who is packing up his maps",
-     "announce": "Torvald has mapped the drakulv strongholds, and their patrols have found him. Keep him alive while he packs up the maps.",
+     "name": "Protect Vermund the Cartographer",
+     "objective": "Protect Vermund the Cartographer, who is packing up his maps",
+     "announce": "Vermund has mapped the drakulv strongholds, and their patrols have found him. Keep him alive while he packs up the maps.",
      "center": [
       150,
       330,
@@ -283,7 +283,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Torvald the Cartographer",
+      "name": "Vermund the Cartographer",
       "template": 60167667,
       "level": 46,
       "model": 158,
@@ -346,8 +346,8 @@
        "say": "Drakulv acolytes come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Torvald the Cartographer. \"They came from over there - let's finish this.\"",
-     "fail": "Torvald the Cartographer falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Vermund the Cartographer. \"They came from over there - let's finish this.\"",
+     "fail": "Vermund the Cartographer falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -388,7 +388,7 @@
        ]
       }
      ],
-     "success": "You have cleared the cartographer's camp. Warlord Skuld comes out to fight.",
+     "success": "You have cleared the cartographer's camp. Warlord Krassk comes out to fight.",
      "fail": "They hold the cartographer's camp. They will be bolder next time.",
      "on_success": "d3",
      "on_fail": "end",
@@ -400,9 +400,9 @@
     {
      "id": "d3",
      "type": "boss",
-     "name": "Warlord Skuld",
-     "objective": "Defeat Warlord Skuld",
-     "announce": "Warlord Skuld stands at the cartographer's camp. Bring friends.",
+     "name": "Warlord Krassk",
+     "objective": "Defeat Warlord Krassk",
+     "announce": "Warlord Krassk stands at the cartographer's camp. Bring friends.",
      "center": [
       265,
       337,
@@ -412,7 +412,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60160110,
-      "name": "Warlord Skuld",
+      "name": "Warlord Krassk",
       "level": 48,
       "size": 110,
       "pos": [
@@ -436,8 +436,8 @@
        }
       ]
      },
-     "success": "Warlord Skuld falls. The way is safe again.",
-     "fail": "Warlord Skuld slips away - for now.",
+     "success": "Warlord Krassk falls. The way is safe again.",
+     "fail": "Warlord Krassk slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -459,9 +459,9 @@
      "objective": "Drive the patrolling drakulvs off the road",
      "announce": "With The Drakulv Patrols lost, the patrolling drakulvs have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      504,
-      236,
-      69.9
+      413,
+      228,
+      70.7
      ],
      "radius": 70,
      "count": 10,
@@ -489,9 +489,9 @@
       "name": "Patrolling drakulv warleader",
       "level": 47,
       "pos": [
-       504,
-       236,
-       69.9
+       413,
+       228,
+       70.7
       ],
       "health_mult": 2
      },
@@ -509,26 +509,26 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hild has come out to set the road right. The patrolling drakulvs are coming back for it!",
+     "objective": "Protect Roadwarden Ragnfast, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Ragnfast has come out to set the road right. The patrolling drakulvs are coming back for it!",
      "center": [
-      504,
-      236,
-      69.9
+      413,
+      228,
+      70.7
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Hild",
+      "name": "Roadwarden Ragnfast",
       "level": 46,
       "pos": [
-       504,
-       236,
-       69.9
+       413,
+       228,
+       70.7
       ],
       "health_mult": 10,
       "template": 60167667,
-      "model": 163,
+      "model": 160,
       "equipment": "MidTownGuard"
      },
      "waves": {
@@ -536,19 +536,19 @@
       "count": 2,
       "from": [
        [
-        473,
-        267,
-        69.6
+        382,
+        259,
+        70.7
        ],
        [
-        426,
-        269,
-        67.3
+        335,
+        261,
+        75.8
        ],
        [
-        426,
-        203,
-        70.6
+        338.0,
+        200.2,
+        79.1
        ]
       ],
       "mobs": [
@@ -572,7 +572,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The patrolling drakulvs break and scatter. The road is open again.",
-     "fail": "Roadwarden Hild falls, and the patrolling drakulvs take the road back.",
+     "fail": "Roadwarden Ragnfast falls, and the patrolling drakulvs take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -706,9 +706,9 @@
      "objective": "Drive the svartalf infiltrators off the old road",
      "announce": "With The Svartalf Foisters lost, the svartalf infiltrators have spread down onto the old road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1401,
-      541,
-      106.5
+      1190,
+      830,
+      70.6
      ],
      "radius": 70,
      "count": 10,
@@ -736,9 +736,9 @@
       "name": "Svartalf infiltrator warleader",
       "level": 53,
       "pos": [
-       1401,
-       541,
-       106.5
+       1190,
+       830,
+       70.6
       ],
       "health_mult": 2
      },
@@ -756,25 +756,25 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hild has come out to set the old road right. The svartalf infiltrators are coming back for it!",
+     "objective": "Protect Roadwarden Ragnfast, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Ragnfast has come out to set the old road right. The svartalf infiltrators are coming back for it!",
      "center": [
-      1401,
-      541,
-      106.5
+      1190,
+      830,
+      70.6
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Hild",
+      "name": "Roadwarden Ragnfast",
       "level": 52,
       "pos": [
-       1401,
-       541,
-       106.5
+       1190,
+       830,
+       70.6
       ],
       "health_mult": 10,
-      "model": 163,
+      "model": 160,
       "equipment": "MidTownGuard"
      },
      "waves": {
@@ -782,19 +782,19 @@
       "count": 2,
       "from": [
        [
-        1322,
-        508,
-        103.1
+        1111,
+        797,
+        70.6
        ],
        [
-        1370,
-        462,
-        102.7
+        1165.0,
+        761.4,
+        75.8
        ],
        [
-        1436,
-        464,
-        103.7
+        1219.0,
+        763.4,
+        75.7
        ]
       ],
       "mobs": [
@@ -818,7 +818,7 @@
      },
      "thanks": "\"That's done - the old road is safe again. Thank you.\"",
      "success": "The svartalf infiltrators break and scatter. The old road is open again.",
-     "fail": "Roadwarden Hild falls, and the svartalf infiltrators take the road back.",
+     "fail": "Roadwarden Ragnfast falls, and the svartalf infiltrators take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -848,7 +848,7 @@
     "model": 162,
     "equipment": "SvasudGuard",
     "guild": "the Oath of the Volur",
-    "name": "Oath-Captain Halla",
+    "name": "Oath-Captain Vebjorg",
     "level": 55,
     "pos": [
      860,
@@ -933,9 +933,9 @@
     {
      "id": "s2",
      "type": "boss",
-     "name": "Arch-Missionary Thrand",
-     "objective": "Defeat Arch-Missionary Thrand",
-     "announce": "Arch-Missionary Thrand, who sent the first preachers north: 'I converted half of Svealand. I'll pray for you too.'",
+     "name": "Arch-Missionary Hessvir",
+     "objective": "Defeat Arch-Missionary Hessvir",
+     "announce": "Arch-Missionary Hessvir, who sent the first preachers north: 'I converted half of Svealand. I'll pray for you too.'",
      "center": [
       584,
       276,
@@ -945,7 +945,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60160115,
-      "name": "Arch-Missionary Thrand",
+      "name": "Arch-Missionary Hessvir",
       "level": 55,
       "size": 62,
       "health_mult": 4,
@@ -975,7 +975,7 @@
        }
       ]
      },
-     "success": "Thrand falls in his own road. The north road is the Oath's.",
+     "success": "Hessvir falls in his own road. The north road is the Oath's.",
      "fail": "The host is driven back.",
      "on_success": "end",
      "on_fail": "end",
@@ -998,7 +998,7 @@
    "bots": 12,
    "bot_min_level": 48,
    "min_people": 6,
-   "hint": "Huscarl Svein is forming the Dragon-Oath up for the Svartalf Foist.",
+   "hint": "Huscarl Ormstein is forming the Dragon-Oath up for the Svartalf Foist.",
    "rest_s": 15,
    "start": "s1",
    "giver": {
@@ -1006,7 +1006,7 @@
     "model": 160,
     "equipment": "SvasudGuard",
     "guild": "the Oath of the Volur",
-    "name": "Huscarl Svein",
+    "name": "Huscarl Ormstein",
     "level": 55,
     "pos": [
      1180,
@@ -1227,7 +1227,7 @@
    "bots": 12,
    "bot_min_level": 48,
    "min_people": 6,
-   "hint": "Shield-Maiden Hild is forming the Dragon-Oath up for the Armguard Lines.",
+   "hint": "Shield-Maiden Gisla is forming the Dragon-Oath up for the Armguard Lines.",
    "rest_s": 15,
    "start": "s1",
    "giver": {
@@ -1235,7 +1235,7 @@
     "model": 163,
     "equipment": "SvasudGuard",
     "guild": "the Oath of the Volur",
-    "name": "Shield-Maiden Hild",
+    "name": "Shield-Maiden Gisla",
     "level": 56,
     "pos": [
      900,
@@ -1321,12 +1321,12 @@
      "id": "s2",
      "type": "defend",
      "name": "The Volur's Banner",
-     "objective": "Keep Volva Asa alive while the banner goes up",
-     "announce": "Volva Asa is raising the volur's banner on the lines - and the drakulv are coming for it!",
+     "objective": "Keep Volva Hallfrid alive while the banner goes up",
+     "announce": "Volva Hallfrid is raising the volur's banner on the lines - and the drakulv are coming for it!",
      "center": [
       794,
       846,
-      69.4
+      69.5
      ],
      "radius": 80,
      "duration_s": 240,
@@ -1334,13 +1334,13 @@
       "template": 60157473,
       "model": 164,
       "guild": "the Oath of the Volur",
-      "name": "Volva Asa",
+      "name": "Volva Hallfrid",
       "level": 54,
       "health_mult": 8,
       "pos": [
        794,
        846,
-       69.4
+       69.5
       ],
       "equipment": "ShamanTrainer"
      },
@@ -1349,14 +1349,14 @@
       "count": 4,
       "from": [
        [
-        801,
-        916,
-        80.9
+        806.0,
+        907.3,
+        73.3
        ],
        [
-        794,
-        911,
-        82.3
+        796.1,
+        899.2,
+        74.3
        ],
        [
         801,
@@ -1485,14 +1485,14 @@
    "bots": 12,
    "bot_min_level": 48,
    "min_people": 8,
-   "hint": "Volva Groa's own apprentice is forming the Dragon-Oath up for the Temple Steps.",
+   "hint": "Volva Aud is forming the Dragon-Oath up for the Temple Steps.",
    "rest_s": 15,
    "start": "s1",
    "giver": {
     "template": 60157473,
     "model": 168,
     "guild": "the Oath of the Volur",
-    "name": "Hallveig the Apprentice",
+    "name": "Volva Aud",
     "level": 54,
     "pos": [
      780,
@@ -1957,7 +1957,7 @@
      "center": [
       794,
       846,
-      69.4
+      69.5
      ],
      "radius": 80,
      "duration_s": 600,
@@ -1971,7 +1971,7 @@
       "pos": [
        794,
        846,
-       69.4
+       69.5
       ],
       "health_mult": 14
      },
@@ -1980,14 +1980,14 @@
       "count": 4,
       "from": [
        [
-        801,
-        916,
-        80.9
+        806.0,
+        907.3,
+        73.3
        ],
        [
-        794,
-        911,
-        82.3
+        796.1,
+        899.2,
+        74.3
        ],
        [
         801,
@@ -2106,9 +2106,9 @@
         70.0
        ],
        [
-        700,
-        1140,
-        80.5
+        698.6,
+        1147.9,
+        75.3
        ]
       ],
       "mobs": [
@@ -2177,14 +2177,14 @@
    "bots": 16,
    "bot_min_level": 50,
    "min_people": 10,
-   "hint": "Volva Groa herself is gathering the Dragon-Oath before the Wyrm-Temple.",
+   "hint": "Volva Sigrlinn is gathering the Dragon-Oath before the Wyrm-Temple.",
    "rest_s": 15,
    "start": "t1",
    "giver": {
     "template": 60157473,
-    "model": 959,
+    "model": 166,
     "guild": "the Oath of the Volur",
-    "name": "Volva Groa",
+    "name": "Volva Sigrlinn",
     "level": 60,
     "pos": [
      820,
@@ -2226,7 +2226,7 @@
      "type": "boss",
      "name": "the Drakulv Hierophant",
      "objective": "Defeat the Drakulv Hierophant",
-     "announce": "The Hierophant rises from the altar, in robes of red scale, the dragon's eye burning on his brow: 'Groa. You brought me the rest of her name. How kind.'",
+     "announce": "The Hierophant - there is always a Hierophant - rises from the altar in robes of red scale, the dragon's eye burning on his brow: 'The Oath again. She has waited longer than you've lived. So can I.'",
      "center": [
       880,
       1316,
@@ -2275,7 +2275,7 @@
        }
       ]
      },
-     "success": "The Hierophant falls across his altar, and the half-name dies on his lips. The rite-smoke thins over Malmohus - and in her lair to the south-west, Gjalpinulva stirs.",
+     "success": "The Hierophant falls across his altar, and his half-name dies on his lips - until the next. The rite-smoke thins over Malmohus.",
      "fail": "The Hierophant drives the Dragon-Oath from his temple.",
      "on_success": "end",
      "on_fail": "end",

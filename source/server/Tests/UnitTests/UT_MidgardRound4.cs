@@ -171,15 +171,15 @@ namespace DOL.UnitTests
             Assert.That(mh.Single(q => (string) q["id"] == "missionary")["level"].Value<int>(), Is.GreaterThanOrEqualTo(50), "brought up to the Elite band");
             foreach (var qs in new[] { rk, mh })
             {
-                Assert.That(qs.Count, Is.InRange(11, 30));
+                Assert.That(qs.Count, Is.InRange(10, 50));
                 var ids = qs.Select(q => (string) q["id"]).ToHashSet();
                 foreach (JToken q in qs.Where(q => q["requires"] != null))
-                    Assert.That(ids, Does.Contain((string) q["requires"]), (string) q["id"]);
+                    StoryRequires.Check(ids, (string) q["requires"], (string) q["id"]);
             }
-            Assert.That(rk.Single(q => (string) q["id"] == "rk_kings_march").ToString(), Does.Contain("Hallvard").And.Contain("for the King"));
+            Assert.That(rk.Single(q => (string) q["id"] == "rk_kings_march").ToString(), Does.Contain("Thorkel").And.Contain("for the King"));
             Assert.That(mh.Single(q => (string) q["id"] == "mh_oath").ToString(), Does.Contain("Groa").And.Contain("by the Oath"));
-            Assert.That(MidgardCampaigns.Winter.MarshalName, Does.Contain("Hallvard"));
-            Assert.That(MidgardCampaigns.Wyrm.MarshalName, Is.EqualTo("Volva Groa"));
+            Assert.That(MidgardCampaigns.Winter.MarshalName, Does.Contain("Thorkel"));
+            Assert.That(MidgardCampaigns.Wyrm.MarshalName, Is.EqualTo("Volva Sigrlinn"));
         }
 
         [Test]

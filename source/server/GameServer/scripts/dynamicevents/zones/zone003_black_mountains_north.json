@@ -135,9 +135,9 @@
      "objective": "Drive the hill warriors off the road to Swanton Keep",
      "announce": "With The Hill Folk Rising lost, the hill warriors have spread down onto the road to Swanton Keep and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      539,
-      773,
-      97.9
+      490,
+      820,
+      104.0
      ],
      "radius": 70,
      "count": 10,
@@ -173,9 +173,9 @@
       "name": "Hill warrior warleader",
       "level": 13,
       "pos": [
-       539,
-       773,
-       97.9
+       490,
+       820,
+       104.0
       ],
       "health_mult": 2
      },
@@ -193,22 +193,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Edith, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Edith has come out to set the road to Swanton Keep right. The hill warriors are coming back for it!",
+     "objective": "Protect Roadwarden Tegau, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Tegau has come out to set the road to Swanton Keep right. The hill warriors are coming back for it!",
      "center": [
-      539,
-      773,
-      97.9
+      490,
+      820,
+      104.0
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Edith",
+      "name": "Roadwarden Tegau",
       "level": 12,
       "pos": [
-       539,
-       773,
-       97.9
+       490,
+       820,
+       104.0
       ],
       "health_mult": 10
      },
@@ -217,19 +217,19 @@
       "count": 2,
       "from": [
        [
-        510,
-        853,
-        107.0
-       ],
-       [
         461,
-        808,
-        100.6
+        900,
+        108.7
        ],
        [
-        460,
-        734,
-        141.1
+        412,
+        855,
+        107.1
+       ],
+       [
+        411,
+        781,
+        107.7
        ]
       ],
       "mobs": [
@@ -261,7 +261,7 @@
      },
      "thanks": "\"That's done - the road to Swanton Keep is safe again. Thank you.\"",
      "success": "The hill warriors break and scatter. The road to Swanton Keep is open again.",
-     "fail": "Roadwarden Edith falls, and the hill warriors take the road back.",
+     "fail": "Roadwarden Tegau falls, and the hill warriors take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -298,9 +298,9 @@
      "objective": "Protect Prospector Gilbey, who is shoring up the mine entrance",
      "announce": "Prospector Gilbey means to reopen the old mine. The miners who died in it do not want him there.",
      "center": [
-      657,
-      910,
-      91.8
+      738,
+      660,
+      166.5
      ],
      "radius": 70,
      "duration_s": 180,
@@ -312,9 +312,9 @@
       "equipment": "3663a9bf-6ed9-4dff-96c3-f1915ba77331",
       "health_mult": 10,
       "pos": [
-       657,
-       910,
-       91.8
+       738,
+       660,
+       166.5
       ]
      },
      "waves": {
@@ -322,19 +322,19 @@
       "count": 2,
       "from": [
        [
-        626,
-        837,
-        93.1
+        707,
+        587,
+        181.8
        ],
        [
-        679,
-        828,
-        95.0
+        760,
+        578,
+        169.6
        ],
        [
-        746,
-        865,
-        128.1
+        827,
+        615,
+        154.1
        ]
       ],
       "mobs": [
@@ -393,9 +393,9 @@
      "objective": "Clear the old mine",
      "announce": "They came from the old mine. Follow them back and clear it out.",
      "center": [
-      726,
-      655,
-      165.3
+      738,
+      660,
+      166.5
      ],
      "radius": 60,
      "time_s": 1200,
@@ -428,7 +428,7 @@
        ]
       }
      ],
-     "success": "You have cleared the old mine. The Foreman's Shade comes out to fight.",
+     "success": "You have cleared the old mine. The Deep-Seam Shade comes out to fight.",
      "fail": "They hold the old mine. They will be bolder next time.",
      "on_success": "d3",
      "on_fail": "end",
@@ -440,25 +440,25 @@
     {
      "id": "d3",
      "type": "boss",
-     "name": "The Foreman's Shade",
-     "objective": "Defeat the Foreman's Shade",
-     "announce": "The Foreman's Shade stands at the old mine. Bring friends.",
+     "name": "The Deep-Seam Shade",
+     "objective": "Defeat the Deep-Seam Shade",
+     "announce": "Not every miner heard the shift bell. The Deep-Seam Shade stands at the old mine. Bring friends.",
      "center": [
-      726,
-      655,
-      165.3
+      738,
+      660,
+      166.5
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 12095,
-      "name": "The Foreman's Shade",
+      "name": "The Deep-Seam Shade",
       "level": 14,
       "size": 62,
       "pos": [
-       726,
-       655,
-       165.3
+       738,
+       660,
+       166.5
       ],
       "health_mult": 2.5,
       "model": 902
@@ -478,8 +478,8 @@
        }
       ]
      },
-     "success": "The Foreman's Shade falls. The way is safe again.",
-     "fail": "The Foreman's Shade slips away - for now.",
+     "success": "The Deep-Seam Shade falls. The way is safe again.",
+     "fail": "The Deep-Seam Shade slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -501,9 +501,9 @@
      "objective": "Drive the ghost miners off the road to Swanton Keep",
      "announce": "With Ghosts of the Old Mine lost, the ghost miners have spread down onto the road to Swanton Keep and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      570,
-      440,
-      245.1
+      657,
+      910,
+      91.8
      ],
      "radius": 70,
      "count": 10,
@@ -540,9 +540,9 @@
       "name": "Ghost miner warleader",
       "level": 13,
       "pos": [
-       678,
-       388,
-       189.8
+       765,
+       858,
+       130.5
       ],
       "health_mult": 2,
       "model": 902
@@ -561,22 +561,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Edith, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Edith has come out to set the road to Swanton Keep right. The ghost miners are coming back for it!",
+     "objective": "Protect Roadwarden Tegau, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Tegau has come out to set the road to Swanton Keep right. The ghost miners are coming back for it!",
      "center": [
-      570,
-      440,
-      245.1
+      657,
+      910,
+      91.8
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Edith",
+      "name": "Roadwarden Tegau",
       "level": 12,
       "pos": [
-       678,
-       388,
-       189.8
+       765,
+       858,
+       130.5
       ],
       "health_mult": 10,
       "template": 60167624,
@@ -588,19 +588,19 @@
       "count": 2,
       "from": [
        [
-        592,
-        479,
-        233.0
+        679,
+        949,
+        101.4
        ],
        [
-        525,
-        440,
-        239.7
+        612,
+        910,
+        92.5
        ],
        [
-        570,
-        395,
-        230.9
+        657,
+        865,
+        93.4
        ]
       ],
       "mobs": [
@@ -633,7 +633,7 @@
      },
      "thanks": "\"That's done - the road to Swanton Keep is safe again. Thank you.\"",
      "success": "The ghost miners break and scatter. The road to Swanton Keep is open again.",
-     "fail": "Roadwarden Edith falls, and the ghost miners take the road back.",
+     "fail": "Roadwarden Tegau falls, and the ghost miners take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -886,9 +886,9 @@
      "objective": "Drive the forest smugglers off the road to Swanton Keep",
      "announce": "With The Smugglers' Road lost, the forest smugglers have spread down onto the road to Swanton Keep and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1171,
-      998,
-      137.6
+      945,
+      755,
+      148.1
      ],
      "radius": 70,
      "count": 10,
@@ -917,9 +917,9 @@
       "name": "Forest smuggler warleader",
       "level": 18,
       "pos": [
-       1171,
-       998,
-       137.6
+       945,
+       755,
+       148.1
       ],
       "health_mult": 2,
       "model": 471
@@ -938,22 +938,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Cuthbert, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Cuthbert has come out to set the road to Swanton Keep right. The forest smugglers are coming back for it!",
+     "objective": "Protect Roadwarden Cynddylig, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Cynddylig has come out to set the road to Swanton Keep right. The forest smugglers are coming back for it!",
      "center": [
-      1171,
-      998,
-      137.6
+      945,
+      755,
+      148.1
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Cuthbert",
+      "name": "Roadwarden Cynddylig",
       "level": 17,
       "pos": [
-       1171,
-       998,
-       137.6
+       945,
+       755,
+       148.1
       ],
       "health_mult": 10,
       "template": 60167624,
@@ -965,19 +965,19 @@
       "count": 2,
       "from": [
        [
-        1210,
-        990,
-        138.5
+        968.0,
+        747.0,
+        155.1
        ],
        [
-        1114,
-        1020,
-        129.2
+        888,
+        777,
+        154.7
        ],
        [
-        1197,
-        1046,
-        134.8
+        971,
+        803,
+        122.1
        ]
       ],
       "mobs": [
@@ -1002,7 +1002,7 @@
      },
      "thanks": "\"That's done - the road to Swanton Keep is safe again. Thank you.\"",
      "success": "The forest smugglers break and scatter. The road to Swanton Keep is open again.",
-     "fail": "Roadwarden Cuthbert falls, and the forest smugglers take the road back.",
+     "fail": "Roadwarden Cynddylig falls, and the forest smugglers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1035,27 +1035,27 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Shepherd Hywel",
-     "objective": "Protect Shepherd Hywel, who is gathering his scattered flock",
-     "announce": "Greyfang's wargs have scattered Hywel's flock across the hills. He's going after his sheep - keep the pack off him.",
+     "name": "Protect Shepherd Cynfael",
+     "objective": "Protect Shepherd Cynfael, who is gathering his scattered flock",
+     "announce": "Greyfang's wargs have scattered Cynfael's flock across the hills. He's going after his sheep - keep the pack off him.",
      "center": [
-      468,
-      667,
-      156.8
+      500,
+      550,
+      304.8
      ],
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Shepherd Hywel",
+      "name": "Shepherd Cynfael",
       "template": 60167624,
       "level": 11,
       "model": 28,
       "equipment": "3663a9bf-6ed9-4dff-96c3-f1915ba77331",
       "health_mult": 10,
       "pos": [
-       464,
-       660,
-       160.7
+       496,
+       543,
+       304.3
       ]
      },
      "waves": {
@@ -1063,19 +1063,19 @@
       "count": 2,
       "from": [
        [
-        369,
-        644,
-        131.9
+        402.0,
+        521.1,
+        286.9
        ],
        [
-        449,
-        653,
-        158.1
+        481,
+        536,
+        305.1
        ],
        [
-        487,
-        662,
-        157.2
+        519,
+        545,
+        298.9
        ]
       ],
       "mobs": [
@@ -1109,8 +1109,8 @@
        "say": "Lion cubs come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Shepherd Hywel. \"They came from over there - let's finish this.\"",
-     "fail": "Shepherd Hywel falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Shepherd Cynfael. \"They came from over there - let's finish this.\"",
+     "fail": "Shepherd Cynfael falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -1125,8 +1125,8 @@
      "objective": "Clear the wargs' lair",
      "announce": "They came from the wargs' lair. Follow them back and clear it out.",
      "center": [
-      283,
-      247,
+      290,
+      228,
       244.8
      ],
      "radius": 60,
@@ -1167,11 +1167,11 @@
      "objective": "Defeat Greyfang",
      "announce": "Greyfang stands at the wargs' lair. Bring friends.",
      "center": [
-      283,
-      247,
+      290,
+      228,
       244.8
      ],
-     "radius": 70,
+     "radius": 60,
      "time_s": 1200,
      "boss": {
       "template": 12102,
@@ -1179,8 +1179,8 @@
       "level": 13,
       "size": 61,
       "pos": [
-       283,
-       247,
+       290,
+       228,
        244.8
       ],
       "health_mult": 2.5
@@ -1240,12 +1240,12 @@
      "id": "p1",
      "type": "defend",
      "name": "The Fire-Hill",
-     "objective": "Keep Bard Cadoc alive while he sings the fires out",
-     "announce": "The Crimson have lit the pit-fires on the hills round Dinas Emrys - every fire opens the pit a little more! Bard Cadoc of the Emrys Circle has gone to sing them out.",
+     "objective": "Keep Bard Elidir alive while he sings the fires out",
+     "announce": "The Crimson have lit the pit-fires on the hills round Dinas Emrys - every fire is a verse sung at the pit! Bard Elidir of the Emrys Circle has gone to sing them out.",
      "center": [
-      330,
-      481,
-      247.0
+      290,
+      441,
+      245.7
      ],
      "radius": 70,
      "duration_s": 180,
@@ -1254,12 +1254,12 @@
       "model": 9,
       "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
       "guild": "the Emrys Circle",
-      "name": "Bard Cadoc",
+      "name": "Bard Elidir",
       "level": 26,
       "pos": [
-       330,
-       481,
-       247.0
+       290,
+       441,
+       245.7
       ],
       "health_mult": 8
      },
@@ -1268,19 +1268,19 @@
       "count": 3,
       "from": [
        [
-        285,
-        481,
-        230.8
+        251.0,
+        441.0,
+        240.2
        ],
        [
-        300,
-        429,
-        244.5
+        260,
+        389,
+        230.2
        ],
        [
-        352,
-        442,
-        264.0
+        312,
+        402,
+        241.0
        ]
       ],
       "mobs": [
@@ -1328,7 +1328,7 @@
      },
      "thanks": "\"Out. Every one of them. Let the pit stay cold tonight.\"",
      "success": "The fires gutter out - and the priest who lit them comes down the hill, furious.",
-     "fail": "Cadoc falls, and the fires burn all night.",
+     "fail": "Elidir falls, and the fires burn all night.",
      "on_success": "p2",
      "on_fail": "end",
      "reward": {
@@ -1340,25 +1340,25 @@
     {
      "id": "p2",
      "type": "boss",
-     "name": "Fire-Priest Ithel",
-     "objective": "Defeat Fire-Priest Ithel",
-     "announce": "Fire-Priest Ithel, a red cord round his wrist for every fire: 'The red dragon was Albion's? The red dragon was ours first.' Bring friends.",
+     "name": "Fire-Priest Garwy",
+     "objective": "Defeat Fire-Priest Garwy",
+     "announce": "Fire-Priest Garwy, a red cord round his wrist for every fire: 'The red dragon was Albion's? The red dragon was ours first.' Bring friends.",
      "center": [
-      330,
-      481,
-      247.0
+      290,
+      441,
+      245.7
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 12075,
-      "name": "Fire-Priest Ithel",
+      "name": "Fire-Priest Garwy",
       "level": 29,
       "size": 60,
       "pos": [
-       330,
-       481,
-       247.0
+       290,
+       441,
+       245.7
       ],
       "health_mult": 2.6,
       "guild": "of the Crimson",
@@ -1380,8 +1380,8 @@
        }
       ]
      },
-     "success": "Ithel falls, and the hills go dark.",
-     "fail": "Ithel relights the fires.",
+     "success": "Garwy falls, and the hills go dark.",
+     "fail": "Garwy relights the fires.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -1411,7 +1411,7 @@
    "bots": 10,
    "min_people": 6,
    "bot_min_level": 22,
-   "hint": "Castellan Rhydderch is gathering the Snowdonia Garrison east of Dinas Emrys.",
+   "hint": "Sergeant Einion is gathering the Snowdonia Garrison on the ridge east of Dinas Emrys.",
    "rest_s": 15,
    "start": "s1",
    "giver": {
@@ -1419,7 +1419,7 @@
     "model": 28,
     "equipment": "38762ab0-5f99-47cd-85b0-0bfaa37d71f9",
     "guild": "the Snowdonia Garrison",
-    "name": "Castellan Rhydderch",
+    "name": "Sergeant Einion",
     "level": 30,
     "pos": [
      380,
@@ -1516,7 +1516,7 @@
      "type": "wards",
      "name": "The Pit-Stones",
      "objective": "Hold the three pit-stones at once",
-     "announce": "Three standing stones ring the pit - the Crimson sing through them. Stand on all three at once and the bards will sing them dumb!",
+     "announce": "Three standing stones on the huts' crown - the Crimson sing through them toward the pit. Stand on all three at once and the bards will sing them dumb!",
      "center": [
       170,
       370,
@@ -1573,7 +1573,7 @@
      "reinforce_s": 35,
      "flag": 466,
      "flag_name": "banner of the Garrison",
-     "success": "The stones fall silent - and the Dragon-Priestess rises out of the pit.",
+     "success": "The stones fall silent - and the Dragon-Priestess comes up from the hollow's foot.",
      "fail": "The Crimson drive the garrison off the stones.",
      "on_success": "s3",
      "on_fail": "end",
@@ -1588,7 +1588,7 @@
      "type": "boss",
      "name": "the Dragon-Priestess",
      "objective": "Defeat the Dragon-Priestess",
-     "announce": "The Dragon-Priestess climbs out of the pit, red-scaled to the elbows: 'My Lady opens doors. You close them. One of us is on the wrong side.'",
+     "announce": "The Dragon-Priestess comes up from the hollow's foot, red-scaled to the elbows: 'My Lady opens doors. You close them. One of us is on the wrong side.'",
      "center": [
       170,
       370,
@@ -1629,7 +1629,7 @@
        }
       ]
      },
-     "success": "The Dragon-Priestess falls into her own pit. The Garrison's banner goes up over Dinas Emrys, and the bards sing the pit cold.",
+     "success": "The Dragon-Priestess falls among the huts. The Garrison's banner goes up over Dinas Emrys, and the bards sing the pit cold.",
      "fail": "The Dragon-Priestess drives the garrison out of the fort.",
      "on_success": "end",
      "on_fail": "end",
@@ -1667,7 +1667,7 @@
      "id": "x1",
      "type": "defend",
      "name": "The Gate",
-     "objective": "Keep Sergeant Owain alive at the gate",
+     "objective": "Keep Sergeant Einion alive at the gate",
      "announce": "The red-corded tribes are at the gate! Hold it!",
      "center": [
       170,
@@ -1681,7 +1681,7 @@
       "model": 28,
       "equipment": "38762ab0-5f99-47cd-85b0-0bfaa37d71f9",
       "guild": "the Snowdonia Garrison",
-      "name": "Sergeant Owain",
+      "name": "Sergeant Einion",
       "level": 28,
       "pos": [
        240,
@@ -1753,7 +1753,7 @@
       }
      },
      "success": "The tribes break and run back into the hills.",
-     "fail": "Owain falls at the gate.",
+     "fail": "Einion falls at the gate.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -1781,7 +1781,7 @@
    "manual": true,
    "bots": 10,
    "bot_min_level": 22,
-   "hint": "The pit is glowing again: the Crimson are coming for Dinas Emrys with everything they have.",
+   "hint": "Fires in every gully round Dinas Emrys: the Crimson are coming for it with everything they have.",
    "wake_m": 200,
    "auto_fail_s": 900,
    "start": "x1",
@@ -1790,8 +1790,8 @@
      "id": "x1",
      "type": "defend",
      "name": "The Pit's Edge",
-     "objective": "Keep Bard Cadoc alive at the pit's edge",
-     "announce": "Crimson in every gully, and the pit glowing! Keep the bard singing!",
+     "objective": "Keep Bard Elidir alive while he sings",
+     "announce": "Crimson in every gully, singing toward the pit! Keep the bard singing!",
      "center": [
       170,
       370,
@@ -1804,7 +1804,7 @@
       "model": 9,
       "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
       "guild": "the Emrys Circle",
-      "name": "Bard Cadoc",
+      "name": "Bard Elidir",
       "level": 28,
       "pos": [
        170,
@@ -1823,9 +1823,9 @@
         156.7
        ],
        [
-        236,
-        300,
-        226.9
+        248,
+        295,
+        234.1
        ],
        [
         300,
@@ -1876,8 +1876,8 @@
        "say": "Crimson novices come swarming in - a whole rabble of them!"
       }
      },
-     "success": "The first rush breaks - and the Crimson's Red Hierarch comes up out of the pit.",
-     "fail": "Cadoc falls, and the pit opens.",
+     "success": "The first rush breaks - and a Red Hierarch of the Crimson comes up from the hollow's foot.",
+     "fail": "Elidir falls, and the Crimson sing at the pit all night.",
      "on_success": "x2",
      "on_fail": "end",
      "reward": {
@@ -1891,7 +1891,7 @@
      "type": "boss",
      "name": "the Red Hierarch",
      "objective": "Defeat the Red Hierarch",
-     "announce": "The Red Hierarch, Morgana's own right hand: 'She sends her regards, and her patience is ended.'",
+     "announce": "A Red Hierarch of the Crimson, corded in red to the throat: 'She sends her regards, and her patience is ended.'",
      "center": [
       170,
       370,
@@ -2000,19 +2000,18 @@
    "captain_mardoc"
   ],
   "bots_go_after_m": 30,
-  "open_text": "Hear me! The Snowdonia Garrison marches on Dinas Emrys to take the fort back from the Crimson! Castellan Rhydderch waits east of the fort. If no one leads within the half-hour, the Garrison goes without you.",
+  "open_text": "Hear me! The Snowdonia Garrison marches on Dinas Emrys to take the fort back from the Crimson! Sergeant Einion waits on the ridge east of the fort. If no one leads within the half-hour, the Garrison goes without you.",
   "taken_text": "Dinas Emrys is Albion's again! The Garrison's banner flies over the fort, and the bards are singing the pit cold - go and see.",
   "repelled_text": "The Garrison has been thrown back from Dinas Emrys. The Crimson grow bolder.",
   "raid_text": "War-horns in the hills: they are coming back for Dinas Emrys!",
   "held_text": "The attack on Dinas Emrys is thrown back. The fort holds.",
-  "fall_text": "Dinas Emrys has fallen to the Crimson. The pit glows again, and the Garrison must rebuild its resolve.",
-  "carry_text": "Castellan Rhydderch leads you up the hill at a run.",
+  "fall_text": "Dinas Emrys has fallen to the Crimson. They sing at the pit again, and the Garrison must rebuild its resolve.",
+  "carry_text": "Sergeant Einion leads you up the hill at a run.",
   "carried_cry": "The Garrison wouldn't wait any longer - they have stormed {0}!",
   "hostile_tier": "orange",
   "sites": [
    "dinas_emrys",
-   "dinas_gate",
-   "dragons_pit"
+   "dinas_gate"
   ],
   "staging": [
    380,
@@ -2036,7 +2035,7 @@
     "equipment": "38762ab0-5f99-47cd-85b0-0bfaa37d71f9",
     "guild": "the Snowdonia Garrison",
     "kind": "marks",
-    "name": "Garrison-Quartermaster Ffion",
+    "name": "Garrison-Quartermaster Tecwyn",
     "level": 28,
     "pos": [
      200,
@@ -2111,7 +2110,7 @@
      166.7
     ],
     "count": 3,
-    "idle": "Don't look down the pit. The bards say it's cold now. It doesn't feel cold."
+    "idle": "Don't go near the tower-stones. The bards say the pit under them is cold now. It doesn't feel cold."
    },
    {
     "template": 60167630,
@@ -2119,7 +2118,7 @@
     "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
     "guild": "the Emrys Circle",
     "kind": "idle",
-    "name": "Bard Cadoc",
+    "name": "Bard Elidir",
     "level": 26,
     "pos": [
      160,

@@ -108,6 +108,7 @@ namespace DOL.GS.Spells
                 effectiveness = Caster.Effectiveness + Caster.GetModified(eProperty.HealingEffectiveness) * 0.01;
             else
                 effectiveness = 1.0;
+            effectiveness *= WeatherEffects.HealMult(Caster);   // (fine weather, a gentle rain: WeatherEffects)
 
             if (Caster is GamePlayer spellCaster && spellCaster.UseDetailedCombatLog && effectiveness != 1)
                 spellCaster.Out.SendMessage($"heal effectiveness: {effectiveness:0.##}", eChatType.CT_DamageAdd, eChatLoc.CL_SystemWindow);

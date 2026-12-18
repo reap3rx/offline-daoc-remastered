@@ -2,7 +2,7 @@
  "zone": 107,
  "region": 100,
  "name": "Vanern Swamp",
- "lore": "Vanern Swamp: a deadly marsh with the Wardens' camp in the south-east. As the long winter comes, the hagbui - the barrow-dead of Vanern's old thanes - have risen and taken Hrafnsholm, the Wardens' watch-hold on the north-west ridge, and chained a jotun in its yard to work their cold forge. The jotun outcasts of the north haul Raumarik's ice south, waiting for Hati and the winter.",
+ "lore": "Vanern Swamp: a deadly marsh with the Wardens' camp in the south-east. As the long winter comes, the hagbui - the barrow-dead of Vanern's old thanes - have risen with the cold and taken Hrafnsholm, the Wardens' watch-hold beside the Barrow-Jarl's howe on the north-west ridge, and chain jotun to their work. The jotun outcasts haul Raumarik's ice south and pack it where it wakes the dead; the dead mean to go north at the longest night and open Hati's door.",
  "chains": [
   {
    "id": "vanern_swamp_hagbui_barrow",
@@ -30,9 +30,9 @@
      "objective": "Clear the hagbui barrow",
      "announce": "Thane Ormr has woken in his barrow and called his housecarls to him. Put them back in the earth.",
      "center": [
-      153,
-      272,
-      80.8
+      160,
+      420,
+      74.7
      ],
      "radius": 60,
      "time_s": 1200,
@@ -88,9 +88,9 @@
      "objective": "Defeat Hagbui Thane Ormr",
      "announce": "Hagbui Thane Ormr stands at the hagbui barrow. Bring friends.",
      "center": [
-      153,
-      272,
-      80.8
+      160,
+      420,
+      74.7
      ],
      "radius": 70,
      "time_s": 1200,
@@ -100,9 +100,9 @@
       "level": 45,
       "size": 66,
       "pos": [
-       153,
-       272,
-       80.8
+       160,
+       420,
+       74.7
       ],
       "health_mult": 2.5
      },
@@ -143,9 +143,9 @@
      "objective": "Drive the hagbui guards off the road",
      "announce": "With The Hagbui Barrow lost, the hagbui guards have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      585,
-      353,
-      42.6
+      746,
+      400,
+      44.2
      ],
      "radius": 70,
      "count": 10,
@@ -189,9 +189,9 @@
       "name": "Hagbui guard warleader",
       "level": 44,
       "pos": [
-       585,
-       353,
-       42.6
+       746,
+       400,
+       44.2
       ],
       "health_mult": 2
      },
@@ -209,22 +209,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Sten, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Sten has come out to set the road right. The hagbui guards are coming back for it!",
+     "objective": "Protect Roadwarden Kari, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Kari has come out to set the road right. The hagbui guards are coming back for it!",
      "center": [
-      585,
-      353,
-      42.6
+      746,
+      400,
+      44.2
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Sten",
+      "name": "Roadwarden Kari",
       "level": 43,
       "pos": [
-       585,
-       353,
-       42.6
+       746,
+       400,
+       44.2
       ],
       "health_mult": 10
      },
@@ -233,19 +233,19 @@
       "count": 2,
       "from": [
        [
-        516,
-        402,
-        38.7
+        677,
+        449,
+        44.5
        ],
        [
-        502,
-        338,
-        40.0
+        663,
+        385,
+        43.5
        ],
        [
-        538,
-        283,
-        42.4
+        699,
+        330,
+        41.3
        ]
       ],
       "mobs": [
@@ -285,7 +285,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The hagbui guards break and scatter. The road is open again.",
-     "fail": "Roadwarden Sten falls, and the hagbui guards take the road back.",
+     "fail": "Roadwarden Kari falls, and the hagbui guards take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -322,9 +322,9 @@
      "objective": "Protect Kjell the Bog-Warden, who is raising the warning flag",
      "announce": "The clay jotun are walking out of the swamp. Kjell the bog-warden must raise the warning flag - hold them off.",
      "center": [
-      758,
-      1018,
-      50.5
+      820,
+      940,
+      59.4
      ],
      "radius": 70,
      "duration_s": 180,
@@ -336,9 +336,9 @@
       "equipment": "625ff360-c1cf-4560-854a-c3679ec98d55",
       "health_mult": 10,
       "pos": [
-       758,
-       1018,
-       50.5
+       820,
+       940,
+       59.4
       ]
      },
      "waves": {
@@ -346,19 +346,19 @@
       "count": 2,
       "from": [
        [
-        674,
-        1009,
-        48.2
+        736,
+        931,
+        51.0
        ],
        [
-        682,
-        951,
-        50.0
+        744,
+        873,
+        51.4
        ],
        [
-        770,
-        933,
-        52.9
+        832,
+        855,
+        58.3
        ]
       ],
       "mobs": [
@@ -404,13 +404,13 @@
     {
      "id": "d2",
      "type": "cull",
-     "name": "Clear Bog-warden's Hut",
-     "objective": "Clear the bog-warden's hut",
-     "announce": "They came from the bog-warden's hut. Follow them back and clear it out.",
+     "name": "Clear Clay Hall",
+     "objective": "Clear the clay hall",
+     "announce": "They came from the clay hall. Follow them back and clear it out.",
      "center": [
-      587,
-      800,
-      47.6
+      672,
+      1037,
+      47.0
      ],
      "radius": 60,
      "time_s": 1200,
@@ -448,11 +448,11 @@
      "type": "boss",
      "name": "Leirjotun",
      "objective": "Defeat Leirjotun",
-     "announce": "Leirjotun stands at the bog-warden's hut. Bring friends.",
+     "announce": "Leirjotun stands at the clay hall. Bring friends.",
      "center": [
-      587,
-      800,
-      47.6
+      672,
+      1037,
+      47.0
      ],
      "radius": 70,
      "time_s": 1200,
@@ -462,9 +462,9 @@
       "level": 44,
       "size": 70,
       "pos": [
-       587,
-       800,
-       47.6
+       672,
+       1037,
+       47.0
       ],
       "health_mult": 2.5
      },
@@ -555,8 +555,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Ylva, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Ylva has come out to set the road right. The clay jotuns are coming back for it!",
+     "objective": "Protect Roadwarden Sigvat, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Sigvat has come out to set the road right. The clay jotuns are coming back for it!",
      "center": [
       847,
       802,
@@ -565,7 +565,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Ylva",
+      "name": "Roadwarden Sigvat",
       "level": 42,
       "pos": [
        847,
@@ -618,7 +618,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The clay jotuns break and scatter. The road is open again.",
-     "fail": "Roadwarden Ylva falls, and the clay jotuns take the road back.",
+     "fail": "Roadwarden Sigvat falls, and the clay jotuns take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -815,8 +815,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hild has come out to set the old road right. The small black orms are coming back for it!",
+     "objective": "Protect Roadwarden Torvi, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Torvi has come out to set the old road right. The small black orms are coming back for it!",
      "center": [
       1127,
       237,
@@ -825,7 +825,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Hild",
+      "name": "Roadwarden Torvi",
       "level": 38,
       "pos": [
        1127,
@@ -875,7 +875,7 @@
      },
      "thanks": "\"That's done - the old road is safe again. Thank you.\"",
      "success": "The small black orms break and scatter. The old road is open again.",
-     "fail": "Roadwarden Hild falls, and the small black orms take the road back.",
+     "fail": "Roadwarden Torvi falls, and the small black orms take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -962,9 +962,9 @@
     {
      "id": "i2",
      "type": "boss",
-     "name": "Frost-Herald Hrimgrim",
-     "objective": "Defeat Frost-Herald Hrimgrim",
-     "announce": "Frost-Herald Hrimgrim, a jotun with icicles for a beard and a horn of ice: 'When Hati catches the moon, we walk south on this road. Stand in it, little men.'",
+     "name": "Frost-Herald Kaldbak",
+     "objective": "Defeat Frost-Herald Kaldbak",
+     "announce": "Frost-Herald Kaldbak, a jotun with icicles for a beard and a whip of black ice: 'When Hati catches the moon, we walk south on this road. Stand in it, little men.'",
      "center": [
       673,
       232,
@@ -1001,7 +1001,7 @@
      ],
      "boss": {
       "template": 60162687,
-      "name": "Frost-Herald Hrimgrim",
+      "name": "Frost-Herald Kaldbak",
       "level": 46,
       "size": 70,
       "pos": [
@@ -1027,8 +1027,8 @@
        }
       ]
      },
-     "success": "Hrimgrim falls, and his horn shatters. The ice on the road begins, at last, to melt.",
-     "fail": "Hrimgrim blows his horn, and the ice road runs on toward Hrafnsholm.",
+     "success": "Kaldbak falls, and his whip shatters. The ice on the road begins, at last, to melt.",
+     "fail": "Kaldbak cracks his whip, and the ice road runs on toward Hrafnsholm.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -1238,9 +1238,9 @@
     {
      "id": "h3",
      "type": "boss",
-     "name": "Barrow-Jarl Hrafnkel",
-     "objective": "Defeat Barrow-Jarl Hrafnkel",
-     "announce": "Barrow-Jarl Hrafnkel, dead three hundred years, frost in his beard and his barrow-gold on his arms: 'I held this hold before your grandfathers' grandfathers. I hold it for the winter now.'",
+     "name": "Hold-Thane Thorljot",
+     "objective": "Defeat Hold-Thane Thorljot",
+     "announce": "Hold-Thane Thorljot, dead three hundred years, frost in his beard and the Jarl's gold on his arms: 'My jarl held this ridge before your grandfathers built their hold on it. I hold it for the winter now.'",
      "center": [
       240,
       250,
@@ -1250,11 +1250,11 @@
      "time_s": 1200,
      "boss": {
       "template": 60161921,
-      "name": "Barrow-Jarl Hrafnkel",
+      "name": "Hold-Thane Thorljot",
       "level": 47,
       "size": 65,
       "health_mult": 2.5,
-      "guild": "Jarl of the Hagbui"
+      "guild": "Thane of the Barrow-Jarl"
      },
      "adds": {
       "every_s": 35,
@@ -1280,8 +1280,8 @@
        }
       ]
      },
-     "success": "Hrafnkel falls on his own hearth and is dust. The Wardens' raven goes up over Hrafnsholm, the right way up.",
-     "fail": "Hrafnkel drives the Wardens out of the yard.",
+     "success": "Thorljot goes down through his own hearth-stone, back into the ground - until the cold calls him again. The Wardens' raven goes up over Hrafnsholm again.",
+     "fail": "Thorljot drives the Wardens out of the yard.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -1319,7 +1319,7 @@
      "type": "defend",
      "name": "The Hall Door",
      "objective": "Keep Rune-Woman Asdis alive at the hall door",
-     "announce": "Every barrow in Vanern has opened, and the dead are coming for Hrafnsholm! Hold the door!",
+     "announce": "The ridge's split barrows have emptied, and their dead are coming for Hrafnsholm! Hold the door!",
      "center": [
       240,
       250,
@@ -1501,13 +1501,13 @@
   },
   "feed_default": 5,
   "quests": {
+   "vn_rowan": 10,
    "vn_berserkers": 10,
-   "vn_spiritmasters": 15,
-   "vn_runemasters": 15,
-   "vn_hrafnsholm": 25,
    "vn_crippled": 10,
-   "vn_outcasts": 10,
-   "barrow_brother": 10
+   "vn_spiritmasters": 15,
+   "vn_hrafnsholm": 25,
+   "barrow_brother": 10,
+   "vn_dark_moon": 20
   },
   "enemy_feeds": {
    "vn_ice_road": 15
@@ -1524,8 +1524,8 @@
    1.5
   ],
   "criers": [
-   "vn_steinunn",
-   "vn_gisli"
+   "vn_gisli",
+   "gunnvor"
   ],
   "bots_go_after_m": 30,
   "open_text": "Hear me! The Wardens of Vanern mean to take back Hrafnsholm from the hagbui! Warden-Marshal Thorstein waits on the ridge east of the hold. If no one leads within the half-hour, the Wardens go without you.",
@@ -1602,7 +1602,7 @@
     "model": 157,
     "guild": "the Wardens of Vanern",
     "kind": "coin",
-    "name": "Bog-Brewer Hallveig",
+    "name": "Bog-Brewer Bothvar",
     "level": 42,
     "pos": [
      230,
@@ -1636,7 +1636,7 @@
      81.4
     ],
     "count": 3,
-    "idle": "We turned the banner the right way up. Three hundred years. It still fits the pole."
+    "idle": "The raven's back over the hold. Three hundred years. It still fits the pole."
    }
   ],
   "holdouts": [

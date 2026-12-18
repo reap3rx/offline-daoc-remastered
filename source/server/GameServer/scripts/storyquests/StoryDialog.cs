@@ -212,7 +212,8 @@ namespace DOL.GS.StoryQuests
             RewardsDef first = endings.Select(x => x.r).FirstOrDefault(r => r != null);
             long levelXp = StoryQuestManager.XpAtLevel(lvl);    // (paid at your level, whatever the quest's)
             // what the quest pays you now (ContentXp: a share of a level, or more than the time spent grinding would)
-            long payXp = lvl < 50 && first != null ? (long) (ContentXp.Quest(lvl, first.XpPct) * ContentXp.Rate) : 0;
+            // (claude 2026-12-11, bug doc: breadcrumb XP) a walk-and-talk quest shows what it pays (ContentXp.StoryQuest)
+            long payXp = lvl < 50 && first != null ? (long) (ContentXp.StoryQuest(lvl, first.XpPct, q.Steps?.Select(st => st.Type)) * ContentXp.Rate) : 0;
             return new
             {
                 xp_pct = levelXp > 0 && payXp > 0 ? Math.Round(payXp * 100.0 / levelXp) : first?.XpPct ?? 0,

@@ -18,13 +18,13 @@
  "notes": "Zone brief 2026-11-24 (Zone Reviews, Cursed Forest tab), owner's answers: the Unseelie Court's seat; Elite; nothing below orange while the court holds it; six named purples; King Lug's campaign. Coordinates are zone-local units (metres x 40).",
  "keep": [],
  "tiers": {
-  "Lady Aoibhinn of the Thorns": "purple",
   "The Grey Suitor": "purple",
   "Mother Carrion": "purple",
   "Dorchu the Siabra-Lord": "purple",
   "The Keener of Cnoc Aine": "purple",
   "Fear Dubh": "purple",
-  "Queen's Maid": "red"
+  "Queen's Maid": "red",
+  "The Eldest Maid": "purple"
  },
  "factions": {
   "court": {
@@ -304,21 +304,6 @@
    ],
    "roam": 60
   },
-  "Lady Aoibhinn of the Thorns": {
-   "from": "Queen's Maid",
-   "name": "Lady Aoibhinn of the Thorns",
-   "tier": "purple",
-   "faction": "court",
-   "size": 1.3,
-   "aggro": [
-    100,
-    650
-   ],
-   "roam": 40,
-   "guards": {
-    "Queen's Maid": 2
-   }
-  },
   "The Grey Suitor": {
    "from": "suitor spirit",
    "name": "The Grey Suitor",
@@ -331,7 +316,7 @@
    ],
    "roam": 80,
    "guards": {
-    "suitor spirit": 3
+    "suitor spirit": 2
    }
   },
   "Mother Carrion": {
@@ -395,6 +380,21 @@
    "guards": {
     "dorocha rider": 2
    }
+  },
+  "The Eldest Maid": {
+   "from": "Queen's Maid",
+   "name": "The Eldest Maid",
+   "tier": "purple",
+   "faction": "court",
+   "size": 1.3,
+   "aggro": [
+    100,
+    650
+   ],
+   "roam": 40,
+   "guards": {
+    "Queen's Maid": 2
+   }
   }
  },
  "sites": [
@@ -413,32 +413,6 @@
     "cursed leprechaun": 8
    },
    "spacing": 300
-  },
-  {
-   "id": "west_riders",
-   "kind": "patrol",
-   "route": [
-    [
-     6800,
-     44000
-    ],
-    [
-     6800,
-     32000
-    ],
-    [
-     7200,
-     20000
-    ],
-    [
-     6800,
-     32000
-    ]
-   ],
-   "spawn": {
-    "dorocha rider": 1,
-    "far dorocha": 2
-   }
   },
   {
    "id": "cp1_garrison",
@@ -559,9 +533,9 @@
    "r": 560,
    "respawn": 420,
    "spawn": {
-    "The Grey Suitor": 1,
-    "suitor spirit": 2
-   }
+    "The Grey Suitor": 1
+   },
+   "noclear": true
   },
   {
    "id": "glade_wood",
@@ -653,10 +627,10 @@
    "r": 560,
    "respawn": 420,
    "spawn": {
-    "Dorchu the Siabra-Lord": 1,
-    "corrupted siabra": 3
+    "Dorchu the Siabra-Lord": 1
    },
-   "dress": "sheevra_camp"
+   "dress": "sheevra_camp",
+   "noclear": true
   },
   {
    "id": "hollow_wood",
@@ -678,8 +652,8 @@
    "id": "pocket_goborchend",
    "kind": "camp",
    "at": [
-    36200,
-    56600
+    39600,
+    59200
    ],
    "r": 480,
    "respawn": 360,
@@ -756,14 +730,13 @@
    "id": "queens_seat",
    "kind": "camp",
    "at": [
-    52800,
-    25800
+    56600,
+    23800
    ],
    "r": 560,
    "respawn": 420,
    "spawn": {
-    "Lady Aoibhinn of the Thorns": 1,
-    "Queen's Maid": 3
+    "The Eldest Maid": 1
    }
   },
   {
@@ -831,8 +804,16 @@
      28200
     ],
     [
+     42400,
+     29400
+    ],
+    [
      46800,
      25600
+    ],
+    [
+     42400,
+     29400
     ],
     [
      38600,
@@ -873,7 +854,9 @@
    "r": 2800,
    "names": [
     "Faerie Queen",
-    "Queen's Maid"
+    "Queen's Maid",
+    "bainshee",
+    "unseelie viewer"
    ]
   },
   {
@@ -897,6 +880,687 @@
    ],
    "r": 300,
    "dress": "thorn_court"
+  },
+  {
+   "id": "west_riders",
+   "kind": "patrol",
+   "route": [
+    [
+     6800,
+     44000
+    ],
+    [
+     8600,
+     36000
+    ],
+    [
+     9000,
+     30400
+    ],
+    [
+     9200,
+     25600
+    ],
+    [
+     8000,
+     20800
+    ],
+    [
+     7200,
+     20000
+    ],
+    [
+     8000,
+     20800
+    ],
+    [
+     9200,
+     25600
+    ],
+    [
+     9000,
+     30400
+    ],
+    [
+     8600,
+     36000
+    ]
+   ],
+   "spawn": {
+    "dorocha rider": 1,
+    "far dorocha": 2
+   }
+  },
+  {
+   "id": "cf_a_hide",
+   "kind": "scene",
+   "note": "The Rangers' Hide: two tents, the fire, the rangers' banner, a hide rack, barrels, a torch",
+   "at": [
+    6600,
+    26720
+   ],
+   "r": 800,
+   "props": [
+    [
+     1600,
+     -200,
+     -360
+    ],
+    [
+     1600,
+     520,
+     -240
+    ],
+    [
+     32011,
+     0,
+     80
+    ],
+    [
+     4276,
+     -360,
+     320
+    ],
+    [
+     479,
+     320,
+     320
+    ],
+    [
+     1542,
+     640,
+     80
+    ],
+    [
+     1542,
+     720,
+     120
+    ],
+    [
+     1561,
+     -600,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cf_a_crates",
+   "kind": "scene",
+   "note": "The Leprechauns' Cages: six iron-banded crates in a row by the trappers' camp",
+   "at": [
+    12160,
+    34480
+   ],
+   "r": 200,
+   "props": [
+    [
+     3473,
+     -100,
+     0
+    ],
+    [
+     3473,
+     -60,
+     0
+    ],
+    [
+     3473,
+     -20,
+     0
+    ],
+    [
+     3473,
+     20,
+     0
+    ],
+    [
+     3473,
+     60,
+     0
+    ],
+    [
+     3473,
+     100,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cf_a_crocks",
+   "kind": "scene",
+   "note": "The Leprechauns' Cages: five crocks of leprechaun gold in the hollow under the rocks",
+   "at": [
+    11360,
+    28400
+   ],
+   "r": 120,
+   "props": [
+    [
+     32021,
+     -60,
+     0
+    ],
+    [
+     32021,
+     -30,
+     20
+    ],
+    [
+     32021,
+     0,
+     0
+    ],
+    [
+     32021,
+     30,
+     20
+    ],
+    [
+     32021,
+     60,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cf_a_work_site",
+   "kind": "scene",
+   "note": "The Hollow Road work-site: a cart, sacks, crates of dressed stone, a fire",
+   "at": [
+    14800,
+    38600
+   ],
+   "r": 400,
+   "props": [
+    [
+     3406,
+     -160,
+     -200
+    ],
+    [
+     3470,
+     -320,
+     -160
+    ],
+    [
+     3470,
+     -280,
+     -300
+    ],
+    [
+     3470,
+     -40,
+     -320
+    ],
+    [
+     3470,
+     0,
+     -160
+    ],
+    [
+     3473,
+     200,
+     -280
+    ],
+    [
+     3473,
+     280,
+     -200
+    ],
+    [
+     32011,
+     160,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "cf_a_forward_post",
+   "kind": "scene",
+   "note": "The forward post: tents, a fire, the Host's banner, torches, a thorn-break fence facing north to the Seat",
+   "at": [
+    52800,
+    31280
+   ],
+   "r": 600,
+   "props": [
+    [
+     1600,
+     -240,
+     320
+    ],
+    [
+     1600,
+     320,
+     400
+    ],
+    [
+     32011,
+     0,
+     80
+    ],
+    [
+     4276,
+     -320,
+     -240
+    ],
+    [
+     1561,
+     -560,
+     -80
+    ],
+    [
+     1561,
+     560,
+     -80
+    ],
+    [
+     4222,
+     0,
+     -400
+    ]
+   ]
+  },
+  {
+   "id": "cf_fog_shelf",
+   "kind": "clear",
+   "at": [
+    5600,
+    39200
+   ],
+   "r": 1200,
+   "names": [
+    "far dorocha",
+    "finliath",
+    "cursed leprechaun",
+    "dorocha rider"
+   ]
+  },
+  {
+   "id": "cf_fog_riders",
+   "kind": "clear",
+   "at": [
+    7000,
+    33400
+   ],
+   "r": 1200,
+   "names": [
+    "far dorocha",
+    "finliath",
+    "cursed leprechaun",
+    "dorocha rider"
+   ]
+  },
+  {
+   "id": "cf_trap_hollow",
+   "kind": "clear",
+   "at": [
+    11280,
+    28320
+   ],
+   "r": 1280,
+   "names": [
+    "far dorocha",
+    "finliath",
+    "cursed leprechaun"
+   ]
+  },
+  {
+   "id": "cf_work_road",
+   "kind": "clear",
+   "at": [
+    15200,
+    39000
+   ],
+   "r": 2000,
+   "names": [
+    "geas-bound hewer",
+    "court thrall",
+    "gan ceanach",
+    "enthralled silvier",
+    "thrall-singer"
+   ]
+  },
+  {
+   "id": "cf_forward_post",
+   "kind": "clear",
+   "at": [
+    52800,
+    31280
+   ],
+   "r": 1600,
+   "names": [
+    "banshee",
+    "bainshee",
+    "ghostly siabra",
+    "corrupted siabra",
+    "far dorocha",
+    "Queen's Maid",
+    "unseelie viewer"
+   ]
+  },
+  {
+   "id": "cf_ford_wood",
+   "kind": "clear",
+   "at": [
+    31200,
+    41600
+   ],
+   "r": 1400,
+   "names": [
+    "far dorocha",
+    "black wraith",
+    "ghostly siabra",
+    "corrupted siabra"
+   ]
+  },
+  {
+   "id": "cf_glade_edge",
+   "kind": "clear",
+   "at": [
+    18480,
+    19000
+   ],
+   "r": 1800,
+   "names": [
+    "suitor spirit",
+    "spectral manslayer",
+    "gan ceanach"
+   ]
+  },
+  {
+   "id": "cf_b_grey_ring",
+   "kind": "clear",
+   "at": [
+    20800,
+    16800
+   ],
+   "r": 1400,
+   "names": [
+    "suitor spirit",
+    "spectral manslayer",
+    "gan ceanach"
+   ]
+  },
+  {
+   "id": "cf_b_barrow_door",
+   "kind": "scene",
+   "note": "Mother Carrion (#9): the western barrow's two door-stones",
+   "at": [
+    18220,
+    53520
+   ],
+   "r": 80,
+   "props": [
+    [
+     1469,
+     -140,
+     0
+    ],
+    [
+     1470,
+     140,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cf_west_barrow",
+   "kind": "clear",
+   "at": [
+    18200,
+    53400
+   ],
+   "r": 1400,
+   "names": [
+    "mummy hag",
+    "mummy hag wizard",
+    "mummy hag witch",
+    "suitor spirit"
+   ]
+  },
+  {
+   "id": "cf_b_wraith_ring",
+   "kind": "scene",
+   "note": "Letters North (#10): the Black Wraiths' ring of four stones; Labraid's is the south one",
+   "at": [
+    37800,
+    19400
+   ],
+   "r": 300,
+   "props": [
+    [
+     1468,
+     240,
+     0
+    ],
+    [
+     1469,
+     0,
+     240
+    ],
+    [
+     1470,
+     -240,
+     0
+    ],
+    [
+     1471,
+     0,
+     -240
+    ]
+   ]
+  },
+  {
+   "id": "cf_wraith_stones",
+   "kind": "clear",
+   "at": [
+    37800,
+    19400
+   ],
+   "r": 1400,
+   "names": [
+    "black wraith",
+    "spectral manslayer",
+    "unseelie viewer"
+   ]
+  },
+  {
+   "id": "cf_b_fairy_torches",
+   "kind": "scene",
+   "note": "Keep Them Dancing (#12): two torches at the court's fairy ring",
+   "at": [
+    42020,
+    26860
+   ],
+   "r": 400,
+   "props": [
+    [
+     1561,
+     -260,
+     -220
+    ],
+    [
+     1561,
+     260,
+     220
+    ]
+   ]
+  },
+  {
+   "id": "cf_fairy_ring",
+   "kind": "clear",
+   "at": [
+    42000,
+    26880
+   ],
+   "r": 1400,
+   "names": [
+    "mummy hag",
+    "enthralled silvier",
+    "thrall-singer",
+    "unseelie viewer"
+   ]
+  },
+  {
+   "id": "cf_b_hollow",
+   "kind": "clear",
+   "at": [
+    46200,
+    45880
+   ],
+   "r": 1800,
+   "names": [
+    "corrupted siabra",
+    "siabra reaver",
+    "cursed leprechaun"
+   ]
+  },
+  {
+   "id": "cf_c_chair",
+   "kind": "scene",
+   "note": "The Queen's Seat (#16): the chair of thorn - a white stone with thorns grown round it",
+   "at": [
+    53000,
+    25720
+   ],
+   "r": 120,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ],
+    [
+     4210,
+     -60,
+     -40
+    ],
+    [
+     4210,
+     60,
+     -40
+    ],
+    [
+     4210,
+     0,
+     -70
+    ]
+   ]
+  },
+  {
+   "id": "cf_c_thorn_ring",
+   "kind": "scene",
+   "note": "The Queen's Seat (#16): the ring of thorns round the chair (opens only to the court's own)",
+   "at": [
+    53000,
+    25800
+   ],
+   "r": 560,
+   "props": [
+    [
+     4210,
+     480,
+     0
+    ],
+    [
+     4210,
+     416,
+     240
+    ],
+    [
+     4210,
+     240,
+     416
+    ],
+    [
+     4210,
+     0,
+     480
+    ],
+    [
+     4210,
+     -240,
+     416
+    ],
+    [
+     4210,
+     -416,
+     240
+    ],
+    [
+     4210,
+     -480,
+     0
+    ],
+    [
+     4210,
+     -416,
+     -240
+    ],
+    [
+     4210,
+     -240,
+     -416
+    ],
+    [
+     4210,
+     0,
+     -480
+    ],
+    [
+     4210,
+     240,
+     -416
+    ],
+    [
+     4210,
+     416,
+     -240
+    ]
+   ]
+  },
+  {
+   "id": "cf_c_altar",
+   "kind": "scene",
+   "note": "The Eye (#17): Bloodhorn's altar-stone, laid flat in the fallen ring, and two torches",
+   "at": [
+    37000,
+    57000
+   ],
+   "r": 520,
+   "props": [
+    [
+     1471,
+     80,
+     40
+    ],
+    [
+     1561,
+     -280,
+     -200
+    ],
+    [
+     1561,
+     360,
+     280
+    ]
+   ]
+  },
+  {
+   "id": "cf_cnoc_slope",
+   "kind": "clear",
+   "at": [
+    44400,
+    18800
+   ],
+   "r": 1400,
+   "names": [
+    "banshee",
+    "bainshee",
+    "bainshee keener",
+    "black wraith"
+   ]
   }
  ]
 }

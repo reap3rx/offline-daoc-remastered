@@ -16,7 +16,7 @@
    "bots": 12,
    "bot_min_level": 45,
    "min_people": 6,
-   "hint": "Captain Brogan of Ceannai is forming the Muster up for the Glimmering Upland.",
+   "hint": "Captain Conaing of Ceannai is forming the Muster up for the Glimmering Upland.",
    "rest_s": 15,
    "start": "s1",
    "giver": {
@@ -24,7 +24,7 @@
     "model": 321,
     "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
     "guild": "the Southern Muster",
-    "name": "Captain Brogan of Ceannai",
+    "name": "Captain Conaing of Ceannai",
     "level": 50,
     "pos": [
      170,
@@ -194,7 +194,7 @@
    "bots": 12,
    "bot_min_level": 45,
    "min_people": 6,
-   "hint": "Captain Ronan of the Clann is forming the Muster up for the Azure March.",
+   "hint": "Captain Fiannamail of the Clann is forming the Muster up for the Azure March.",
    "rest_s": 15,
    "start": "s1",
    "giver": {
@@ -202,7 +202,7 @@
     "model": 537,
     "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
     "guild": "the Southern Muster",
-    "name": "Captain Ronan of the Clann",
+    "name": "Captain Fiannamail of the Clann",
     "level": 50,
     "pos": [
      330,
@@ -409,7 +409,7 @@
        }
       ]
      },
-     "success": "The Grand Inquisitor falls among his pyres. A young Azure captain - Ailill - throws down his torch: 'He'd have burned the hills with the people in them. The Order is wrong. But the Glimmer King is still the enemy. When you go for the dragon, my host goes with you.'",
+     "success": "The Grand Inquisitor falls among his pyres. Ailill of the Azure, a young captain who has had enough of pyres, calls the brothers who are left: 'He'd have burned the hills with the people in them. When you go for the King, my host goes with you.'",
      "fail": "The Muster is driven back.",
      "on_success": "end",
      "on_fail": "end",
@@ -439,7 +439,7 @@
    "bots": 12,
    "bot_min_level": 45,
    "min_people": 6,
-   "hint": "Captain Ruairc is forming the Muster up for the Middle Valleys.",
+   "hint": "Captain Flaithri is forming the Muster up for the Middle Valleys.",
    "rest_s": 15,
    "start": "s1",
    "giver": {
@@ -447,7 +447,7 @@
     "model": 537,
     "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
     "guild": "the Southern Muster",
-    "name": "Captain Ruairc",
+    "name": "Captain Flaithri",
     "level": 50,
     "pos": [
      880,
@@ -455,9 +455,9 @@
      119.6
     ],
     "health_mult": 5,
-    "greet": "The Middle Valleys - the Glimmer's main host. Keener Brid comes with us to keen them dark. Six at least, and say [forward].",
+    "greet": "The Middle Valleys - the Glimmer's main host. Keener Faithleann comes with us to keen them dark. Six at least, and say [forward].",
     "accept": "forward",
-    "reply": "Into the valleys! Keep Brid alive - her keen is the only dark we've got!",
+    "reply": "Into the valleys! Keep Faithleann alive - her keen is the only dark we've got!",
     "busy": "Not yet. The Muster is still forming up - rest, and gather.",
     "cooldown_s": 120,
     "thanks": "Hold here! The Muster holds the Middle Valleys - and the next thirty minutes are ours to use.",
@@ -542,20 +542,20 @@
      "id": "s2",
      "type": "defend",
      "name": "The Dark Lantern",
-     "objective": "Keep Keener Brid alive while she keens the valleys dark",
-     "announce": "Keener Brid has come up from Cullen to keen the valleys dark, the way she did the Gemstone Tower. The Glimmer is coming for her!",
+     "objective": "Keep Keener Faithleann alive while she keens the valleys dark",
+     "announce": "Keener Faithleann has come up from Cullen to keen the valleys dark, the way the Keeners read the Gemstone Tower. The Glimmer is coming for her!",
      "duration_s": 210,
      "protect": {
       "template": 60165769,
       "model": 314,
       "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
       "guild": "the Southern Muster",
-      "name": "Keener Brid",
+      "name": "Keener Faithleann",
       "level": 50,
       "pos": [
-       1000,
-       780,
-       117.7
+       1016.9,
+       786.2,
+       99.9
       ],
       "health_mult": 6
      },
@@ -574,9 +574,9 @@
         170.1
        ],
        [
-        1055,
-        681,
-        168.6
+        1053.5,
+        679.7,
+        169.4
        ]
       ],
       "mobs": [
@@ -624,7 +624,7 @@
      "center": [
       1039,
       788,
-      92.9
+      93.0
      ],
      "radius": 75,
      "success": "Done - on to whoever holds the place!",
@@ -820,9 +820,9 @@
      "announce": "The way south to the hollow is shut with light - hold all four wards at once and it opens!",
      "wards": [
       [
-       1400,
-       960,
-       122.6
+       1418.0,
+       960.0,
+       94.2
       ],
       [
        1440,
@@ -830,9 +830,9 @@
        91.4
       ],
       [
-       1400,
-       1040,
-       120.3
+       1420.0,
+       1040.0,
+       92.6
       ],
       [
        1440,
@@ -1212,7 +1212,7 @@
      "center": [
       1039,
       788,
-      92.9
+      93.0
      ],
      "radius": 80,
      "duration_s": 600,
@@ -1224,9 +1224,9 @@
       "name": "Banner-Captain of the Muster",
       "level": 50,
       "pos": [
-       1000,
-       780,
-       117.7
+       1016.9,
+       786.2,
+       99.9
       ],
       "health_mult": 14
      },
@@ -1245,9 +1245,9 @@
         170.1
        ],
        [
-        1055,
-        681,
-        168.6
+        1053.5,
+        679.7,
+        169.4
        ]
       ],
       "mobs": [
@@ -1433,7 +1433,7 @@
    "bots": 16,
    "bot_min_level": 47,
    "min_people": 10,
-   "hint": "Muster-Captain Niamh is gathering the Muster for the Prince's Hollow.",
+   "hint": "Muster-Captain Cairenn is gathering the Muster for the Prince's Hollow.",
    "rest_s": 15,
    "start": "q1",
    "giver": {
@@ -1441,7 +1441,7 @@
     "model": 540,
     "equipment": "ab492f98-cfbf-455d-beda-c1461200e021",
     "guild": "the Southern Muster",
-    "name": "Muster-Captain Niamh",
+    "name": "Muster-Captain Cairenn",
     "level": 55,
     "pos": [
      1376,
@@ -1475,7 +1475,7 @@
      "type": "boss",
      "name": "Maldahar the Glimmer Prince",
      "objective": "Defeat Maldahar the Glimmer Prince",
-     "announce": "Maldahar the Glimmer Prince rises in his hollow, too bright to look at: 'My father sends his regards. He's been waiting for you since the lake.'",
+     "announce": "The light in the hollow stands up in the Prince's shape, too bright to look at: 'My father relights what you put out.'",
      "center": [
       896,
       1247,
@@ -1524,7 +1524,7 @@
        }
       ]
      },
-     "success": "Maldahar comes apart into a storm of light that pours away south-east, into the King's ring. Across the hills the glow goes out, valley by valley.",
+     "success": "The Prince's light comes apart and pours away south-east into the King's ring. Across the hills the glow goes out, valley by valley.",
      "fail": "The Prince drives the Muster from his hollow.",
      "on_success": "end",
      "on_fail": "end",
@@ -1574,9 +1574,9 @@
      "objective": "Clear the glimmer gate",
      "announce": "The glimmer wardens are holding a gate open for the rest of the host. Close it.",
      "center": [
-      336,
-      331,
-      92.5
+      160,
+      470,
+      93.0
      ],
      "radius": 60,
      "time_s": 1200,
@@ -1601,7 +1601,7 @@
        "model": 2389
       }
      ],
-     "success": "You have cleared the glimmer gate. Glimmer Warden Faelan comes out to fight.",
+     "success": "You have cleared the glimmer gate. Glimmer Warden Cuileann comes out to fight.",
      "fail": "They hold the glimmer gate. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -1613,25 +1613,25 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Glimmer Warden Faelan",
-     "objective": "Defeat Glimmer Warden Faelan",
-     "announce": "Glimmer Warden Faelan stands at the glimmer gate. Bring friends.",
+     "name": "Glimmer Warden Cuileann",
+     "objective": "Defeat Glimmer Warden Cuileann",
+     "announce": "Glimmer Warden Cuileann stands at the glimmer gate. Bring friends.",
      "center": [
-      336,
-      331,
-      92.5
+      160,
+      470,
+      93.0
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 44038,
-      "name": "Glimmer Warden Faelan",
+      "name": "Glimmer Warden Cuileann",
       "level": 48,
       "size": 65,
       "pos": [
-       336,
-       331,
-       92.5
+       160,
+       470,
+       93.0
       ],
       "health_mult": 2.5
      },
@@ -1649,8 +1649,8 @@
        }
       ]
      },
-     "success": "Glimmer Warden Faelan falls. The way is safe again.",
-     "fail": "Glimmer Warden Faelan slips away - for now.",
+     "success": "Glimmer Warden Cuileann falls. The way is safe again.",
+     "fail": "Glimmer Warden Cuileann slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1723,8 +1723,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Cormac, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Cormac has come out to set the road right. The glimmer wards are coming back for it!",
+     "objective": "Protect Roadwarden Tnuthach, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Tnuthach has come out to set the road right. The glimmer wards are coming back for it!",
      "center": [
       496,
       496,
@@ -1733,7 +1733,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Cormac",
+      "name": "Roadwarden Tnuthach",
       "level": 46,
       "pos": [
        496,
@@ -1786,7 +1786,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The glimmer wards break and scatter. The road is open again.",
-     "fail": "Roadwarden Cormac falls, and the glimmer wards take the road back.",
+     "fail": "Roadwarden Tnuthach falls, and the glimmer wards take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1819,9 +1819,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Druid Saoirse",
-     "objective": "Protect Druid Saoirse, who is relighting the hill beacon",
-     "announce": "Druid Saoirse is relighting the beacon the glimmer put out, and they are coming back for it. Keep them off her.",
+     "name": "Protect Druid Echtgi",
+     "objective": "Protect Druid Echtgi, who is relighting the hill beacon",
+     "announce": "Druid Echtgi is relighting the beacon the glimmer put out, and they are coming back for it. Keep them off her.",
      "center": [
       1407,
       835,
@@ -1830,7 +1830,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Druid Saoirse",
+      "name": "Druid Echtgi",
       "template": 60161797,
       "level": 55,
       "model": 343,
@@ -1893,8 +1893,8 @@
        "say": "Glimmer motes come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Druid Saoirse. \"They came from over there - let's finish this.\"",
-     "fail": "Druid Saoirse falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Druid Echtgi. \"They came from over there - let's finish this.\"",
+     "fail": "Druid Echtgi falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -2056,8 +2056,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Ruadh, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Ruadh has come out to set the old road right. The glimmer strikers are coming back for it!",
+     "objective": "Protect Roadwarden Lughna, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Lughna has come out to set the old road right. The glimmer strikers are coming back for it!",
      "center": [
       1440,
       310,
@@ -2066,7 +2066,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Ruadh",
+      "name": "Roadwarden Lughna",
       "level": 55,
       "pos": [
        1440,
@@ -2119,7 +2119,7 @@
      },
      "thanks": "\"That's done - the old road is safe again. Thank you.\"",
      "success": "The glimmer strikers break and scatter. The old road is open again.",
-     "fail": "Roadwarden Ruadh falls, and the glimmer strikers take the road back.",
+     "fail": "Roadwarden Lughna falls, and the glimmer strikers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {

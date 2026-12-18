@@ -30,9 +30,9 @@
      "objective": "Clear the gurite camp",
      "announce": "The gurites are massing at their camp in the hills for a raid on the south road. Break them before they ride - the Sentinels will thank you.",
      "center": [
-      165,
-      1190,
-      154.5
+      175,
+      1320,
+      154.4
      ],
      "radius": 60,
      "time_s": 1200,
@@ -56,7 +56,7 @@
        ]
       }
      ],
-     "success": "You have cleared the gurite camp. Gurite Warchief Donnan comes out to fight.",
+     "success": "You have cleared the gurite camp. Gurite Warchief Nechtan, Donnan's war-chief, comes out to fight.",
      "fail": "They hold the gurite camp. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -68,25 +68,25 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Gurite Warchief Donnan",
-     "objective": "Defeat Gurite Warchief Donnan",
-     "announce": "Gurite Warchief Donnan stands at the gurite camp. Bring friends.",
+     "name": "Gurite Warchief Nechtan",
+     "objective": "Defeat Gurite Warchief Nechtan",
+     "announce": "Gurite Warchief Nechtan, Donnan's war-chief, stands at the gurite camp. Bring friends.",
      "center": [
-      165,
-      1190,
-      154.5
+      175,
+      1320,
+      154.4
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 60161871,
-      "name": "Gurite Warchief Donnan",
+      "name": "Gurite Warchief Nechtan",
       "level": 34,
       "size": 70,
       "pos": [
-       165,
-       1190,
-       154.5
+       175,
+       1320,
+       154.4
       ],
       "health_mult": 2.5
      },
@@ -104,8 +104,8 @@
        }
       ]
      },
-     "success": "Gurite Warchief Donnan falls. The way is safe again.",
-     "fail": "Gurite Warchief Donnan slips away - for now.",
+     "success": "Gurite Warchief Nechtan falls. The way is safe again.",
+     "fail": "Gurite Warchief Nechtan slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -177,8 +177,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Keep Sentinel Brogan alive while he raises the road post again",
-     "announce": "Sentinel Brogan of Ceannai has come out to raise the road post again. The gurites are coming back for it!",
+     "objective": "Keep Sentinel Erc alive while he raises the road post again",
+     "announce": "Sentinel Erc of Ceannai has come out to raise the road post again. The gurites are coming back for it!",
      "center": [
       456,
       940,
@@ -187,7 +187,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Sentinel Brogan",
+      "name": "Sentinel Erc",
       "level": 32,
       "pos": [
        440,
@@ -241,7 +241,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The gurite raiders break and scatter. The road is open again.",
-     "fail": "Roadwarden Aine falls, and the gurite raiders take the road back.",
+     "fail": "Sentinel Erc falls, and the gurite raiders take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -259,7 +259,7 @@
     28,
     33
    ],
-   "hint": "The North Fields are alive with luch - Eithne's mill is under siege...",
+   "hint": "The north fields are alive with luch - Gelges's grain store is under siege...",
    "rest_s": 45,
    "first_delay_s": [
     120,
@@ -274,9 +274,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Eithne the Miller",
-     "objective": "Protect Eithne the Miller, who is sealing the grain store",
-     "announce": "The luch are swarming the mill. Eithne the miller must seal the grain store - hold them off her.",
+     "name": "Protect Ercnat the Grain-Wife",
+     "objective": "Protect Ercnat the Grain-Wife, who is sealing the grain store",
+     "announce": "The luch are swarming Gelges's grain store at the old mill-race. Ercnat, who keeps it for Gelges, must seal it - hold them off her.",
      "center": [
       700,
       380,
@@ -285,7 +285,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Eithne the Miller",
+      "name": "Ercnat the Grain-Wife",
       "template": 60161797,
       "level": 32,
       "model": 365,
@@ -348,8 +348,8 @@
        "say": "Luch kits come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Eithne the Miller. \"They came from over there - let's finish this.\"",
-     "fail": "Eithne the Miller falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Ercnat the Grain-Wife. \"They came from over there - let's finish this.\"",
+     "fail": "Ercnat the Grain-Wife falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -360,9 +360,9 @@
     {
      "id": "d2",
      "type": "cull",
-     "name": "Clear Mill",
-     "objective": "Clear the mill",
-     "announce": "They came from the mill. Follow them back and clear it out.",
+     "name": "Clear the Burrow",
+     "objective": "Clear the burrow",
+     "announce": "They came from a burrow along the old mill-race. Follow them back and clear it out.",
      "center": [
       760,
       430,
@@ -390,8 +390,8 @@
        ]
       }
      ],
-     "success": "You have cleared the mill. The Great Luch comes out to fight.",
-     "fail": "They hold the mill. They will be bolder next time.",
+     "success": "You have cleared the burrow. Something bigger comes up out of it to fight.",
+     "fail": "They hold the burrow. They will be bolder next time.",
      "on_success": "d3",
      "on_fail": "end",
      "reward": {
@@ -451,8 +451,8 @@
        "say": "The ground heaves - Luchtigern's Get calls up the rats!"
       }
      },
-     "success": "Luchtigern's Get falls. Somewhere in the fields, something squeals with rage.",
-     "fail": "The Great Luch slips away - for now.",
+     "success": "Luchtigern's Get falls. Somewhere in the fields, the rest of his get squeal.",
+     "fail": "Luchtigern's Get slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -474,9 +474,9 @@
      "objective": "Drive the greater luches off the road",
      "announce": "With The Luch Swarm lost, the greater luches have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      620,
-      250,
-      128.1
+      600,
+      190,
+      127.8
      ],
      "radius": 70,
      "count": 10,
@@ -504,9 +504,9 @@
       "name": "Greater luch warleader",
       "level": 33,
       "pos": [
-       620,
-       250,
-       128.1
+       600,
+       190,
+       127.8
       ],
       "health_mult": 2
      },
@@ -524,22 +524,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Keep Eithne the Miller alive while she seals the grain store",
-     "announce": "Eithne the Miller has come back to seal her grain store. The luch are coming back for it!",
+     "objective": "Keep Ercnat the Grain-Wife alive while she seals the grain store",
+     "announce": "Ercnat the Grain-Wife has come back to seal her grain store. The luch are coming back for it!",
      "center": [
-      620,
-      250,
-      128.1
+      600,
+      190,
+      127.8
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Eithne the Miller",
+      "name": "Ercnat the Grain-Wife",
       "level": 32,
       "pos": [
-       620,
-       250,
-       128.1
+       600,
+       190,
+       127.8
       ],
       "health_mult": 10,
       "template": 60161797,
@@ -551,19 +551,19 @@
       "count": 2,
       "from": [
        [
-        680,
-        280,
-        119.1
+        660,
+        220,
+        127.5
        ],
        [
-        570,
-        290,
-        121.9
+        550,
+        230,
+        128.6
        ],
        [
-        630,
-        190,
-        128.4
+        610,
+        130,
+        130.6
        ]
       ],
       "mobs": [
@@ -587,7 +587,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The greater luches break and scatter. The road is open again.",
-     "fail": "Roadwarden Ruadh falls, and the greater luches take the road back.",
+     "fail": "Ercnat the Grain-Wife falls, and the greater luches take the grain store back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -650,7 +650,7 @@
        ]
       }
      ],
-     "success": "You have cleared the revel. Old Cluricaun Ruadh comes out to fight.",
+     "success": "You have cleared the revel. Old Cluricaun Lobais comes out to fight.",
      "fail": "They hold the revel. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -662,9 +662,9 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Old Cluricaun Ruadh",
-     "objective": "Defeat Old Cluricaun Ruadh",
-     "announce": "Old Cluricaun Ruadh stands at the revel. Bring friends.",
+     "name": "Old Cluricaun Lobais",
+     "objective": "Defeat Old Cluricaun Lobais",
+     "announce": "Old Cluricaun Lobais stands at the revel. Bring friends.",
      "center": [
       1236,
       646,
@@ -674,7 +674,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60159264,
-      "name": "Old Cluricaun Ruadh",
+      "name": "Old Cluricaun Lobais",
       "level": 37,
       "size": 70,
       "pos": [
@@ -698,8 +698,8 @@
        }
       ]
      },
-     "success": "Old Cluricaun Ruadh falls. The way is safe again.",
-     "fail": "Old Cluricaun Ruadh slips away - for now.",
+     "success": "Old Cluricaun Lobais falls. The way is safe again.",
+     "fail": "Old Cluricaun Lobais slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -771,8 +771,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Cormac, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Cormac has come out to set the road right. The cluricauns are coming back for it!",
+     "objective": "Protect Roadwarden Echu, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Echu has come out to set the road right. The cluricauns are coming back for it!",
      "center": [
       1120,
       540,
@@ -781,7 +781,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Cormac",
+      "name": "Roadwarden Echu",
       "level": 35,
       "pos": [
        1120,
@@ -833,7 +833,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The cluricauns break and scatter. The road is open again.",
-     "fail": "Roadwarden Cormac falls, and the cluricauns take the road back.",
+     "fail": "Roadwarden Echu falls, and the cluricauns take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -867,27 +867,27 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Ferryman Colm",
-     "objective": "Protect Ferryman Colm, who is caulking his ferry",
-     "announce": "Gurites are coming down on the ferry below Innis Carthaig. Ferryman Colm has to get his boat off the shore - keep them off him.",
+     "name": "Protect Ferry-Hand Daig",
+     "objective": "Protect Ferry-Hand Daig, who is caulking his ferry",
+     "announce": "Gurites are coming down on the ferry below Innis Carthaig. Ferry-Hand Daig has to get his boat off the shore - keep them off him.",
      "center": [
-      1140,
-      1080,
-      106.7
+      1085,
+      1115,
+      106.2
      ],
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Ferryman Colm",
+      "name": "Ferry-Hand Daig",
       "template": 60161797,
       "level": 34,
       "model": 962,
       "equipment": "84941041-9e5a-4e72-aeaa-0581aeaf757b",
       "health_mult": 10,
       "pos": [
-       1140,
-       1080,
-       106.7
+       1085,
+       1115,
+       106.2
       ]
      },
      "waves": {
@@ -895,19 +895,19 @@
       "count": 2,
       "from": [
        [
-        1200,
-        1110,
-        116.5
+        1145,
+        1145,
+        111.9
        ],
        [
-        1090,
-        1120,
-        106.4
+        1035,
+        1155,
+        112.0
        ],
        [
-        1150,
-        1020,
-        105.4
+        1110.3,
+        1067.9,
+        102.2
        ]
       ],
       "mobs": [
@@ -941,8 +941,8 @@
        "say": "Gurite recruits come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Ferryman Colm. \"They came from over there - let's finish this.\"",
-     "fail": "Ferryman Colm falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Ferry-Hand Daig. \"They came from over there - let's finish this.\"",
+     "fail": "Ferry-Hand Daig falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -983,7 +983,7 @@
        ]
       }
      ],
-     "success": "You have cleared the gurite camp. Gurite Captain Orlagh comes out to fight.",
+     "success": "You have cleared the gurite camp. Gurite Captain Cumascach comes out to fight.",
      "fail": "They hold the gurite camp. They will be bolder next time.",
      "on_success": "d3",
      "on_fail": "end",
@@ -995,9 +995,9 @@
     {
      "id": "d3",
      "type": "boss",
-     "name": "Gurite Captain Orlagh",
-     "objective": "Defeat Gurite Captain Orlagh",
-     "announce": "Gurite Captain Orlagh stands at the gurite camp. Bring friends.",
+     "name": "Gurite Captain Cumascach",
+     "objective": "Defeat Gurite Captain Cumascach",
+     "announce": "Gurite Captain Cumascach stands at the gurite camp. Bring friends.",
      "center": [
       1466,
       1315,
@@ -1007,7 +1007,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60161872,
-      "name": "Gurite Captain Orlagh",
+      "name": "Gurite Captain Cumascach",
       "level": 36,
       "size": 68,
       "pos": [
@@ -1031,8 +1031,8 @@
        }
       ]
      },
-     "success": "Gurite Captain Orlagh falls. The way is safe again.",
-     "fail": "Gurite Captain Orlagh slips away - for now.",
+     "success": "Gurite Captain Cumascach falls. The way is safe again.",
+     "fail": "Gurite Captain Cumascach slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1054,9 +1054,9 @@
      "objective": "Drive the gurite assailers off the old road",
      "announce": "With The Ferryman's Crossing lost, the gurite assailers have spread down onto the old road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1180,
-      1120,
-      114.4
+      1030,
+      1195,
+      115.7
      ],
      "radius": 70,
      "count": 10,
@@ -1084,9 +1084,9 @@
       "name": "Gurite assailer warleader",
       "level": 35,
       "pos": [
-       1180,
-       1120,
-       114.4
+       1030,
+       1195,
+       115.7
       ],
       "health_mult": 2
      },
@@ -1104,22 +1104,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Aine, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Aine has come out to set the old road right. The gurite assailers are coming back for it!",
+     "objective": "Protect Roadwarden Uasal, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Uasal has come out to set the old road right. The gurite assailers are coming back for it!",
      "center": [
-      1180,
-      1120,
-      114.4
+      1030,
+      1195,
+      115.7
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Aine",
+      "name": "Roadwarden Uasal",
       "level": 34,
       "pos": [
-       1180,
-       1120,
-       114.4
+       1030,
+       1195,
+       115.7
       ],
       "health_mult": 10,
       "template": 60161797,
@@ -1131,19 +1131,19 @@
       "count": 2,
       "from": [
        [
-        1240,
-        1150,
-        118.6
+        1090,
+        1225,
+        105.7
        ],
        [
-        1130,
-        1160,
-        112.3
+        980,
+        1235,
+        114.8
        ],
        [
-        1190,
-        1060,
-        108.2
+        1040,
+        1135,
+        107.3
        ]
       ],
       "mobs": [
@@ -1167,7 +1167,7 @@
      },
      "thanks": "\"That's done - the old road is safe again. Thank you.\"",
      "success": "The gurite assailers break and scatter. The old road is open again.",
-     "fail": "Roadwarden Aine falls, and the gurite assailers take the road back.",
+     "fail": "Roadwarden Uasal falls, and the gurite assailers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1230,9 +1230,9 @@
        110.3
       ],
       [
-       700,
-       960,
-       106.5
+       750,
+       1080,
+       106.2
       ]
      ],
      "boss": {
@@ -1279,9 +1279,9 @@
      "objective": "Defeat the Lantern on the Water",
      "announce": "Out on the water, a bigger light turns toward you: the one the lures come from. It comes ashore. Bring friends.",
      "center": [
-      700,
-      960,
-      106.5
+      750,
+      1080,
+      106.2
      ],
      "radius": 70,
      "time_s": 900,
@@ -1332,9 +1332,9 @@
      "objective": "Lay the drowned touched to rest",
      "announce": "The touched who walked into the lake have walked out again - drowned, and lit from inside. They are on the west shore. Lay them to rest.",
      "center": [
-      680,
-      1000,
-      107.0
+      750,
+      1080,
+      106.2
      ],
      "radius": 70,
      "count": 8,
@@ -1364,9 +1364,9 @@
       "name": "the first of the drowned",
       "level": 35,
       "pos": [
-       680,
-       1000,
-       107.0
+       750,
+       1080,
+       106.2
       ],
       "health_mult": 2
      },
@@ -1630,7 +1630,7 @@
      "type": "intercept",
      "name": "The Taking",
      "objective": "Stop the fairies carrying the traveller into the Sorrowing Wood",
-     "announce": "The melancholic fairies have taken a traveller off the moor road and are carrying her into the Sorrowing Wood - to sit in their queen's empty chair. Stop the bearer before she's gone!",
+     "announce": "The melancholic fairies have taken a traveller off the moor road and are carrying her into the Sorrowing Wood - to sit with them in their mourning. Stop the bearer before she's gone!",
      "radius": 60,
      "time_s": 900,
      "alive": 4,
@@ -1688,7 +1688,7 @@
        ]
       }
      ],
-     "success": "The bearer falls, and the traveller - a girl from Innis Carthaig - sits up in the bracken and asks what happened.",
+     "success": "The bearer falls, and the traveller - a pedlar from Innis Carthaig - sits up in the bracken and asks what happened.",
      "fail": "The fairies carry her into the wood. Nobody sees her again.",
      "on_success": "t2",
      "on_fail": "end",
@@ -1704,9 +1704,9 @@
      "objective": "Defeat the Grieving Knight",
      "announce": "The queen's knight comes out of the wood, weeping, for the one who stopped them. Bring friends.",
      "center": [
-      640,
-      1300,
-      128.8
+      575,
+      1440,
+      155.8
      ],
      "radius": 70,
      "time_s": 900,
@@ -1775,12 +1775,12 @@
      "id": "n1",
      "type": "defend",
      "name": "The Road Post",
-     "objective": "Keep Sentinel Orla alive at the road post until dawn's first watch",
-     "announce": "The deamhan are up on the moor, and they are coming for the Sentinels' road post. Sentinel Orla has lit the signal fire - hold the post with her!",
+     "objective": "Keep Sentinel Moninne alive at the road post until dawn's first watch",
+     "announce": "The deamhan are up on the moor, and they are coming for the Sentinels' road post. Sentinel Moninne has lit the signal fire - hold the post with her!",
      "center": [
-      1000,
-      1250,
-      114.8
+      880,
+      1205,
+      109.5
      ],
      "radius": 60,
      "duration_s": 180,
@@ -1789,12 +1789,12 @@
       "model": 328,
       "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
       "guild": "the Sentinels of Ceannai",
-      "name": "Sentinel Orla",
+      "name": "Sentinel Moninne",
       "level": 36,
       "pos": [
-       1000,
-       1250,
-       114.8
+       880,
+       1205,
+       109.5
       ],
       "health_mult": 8
      },
@@ -1803,19 +1803,19 @@
       "count": 3,
       "from": [
        [
-        1060,
-        1330,
-        129.0
+        940,
+        1285,
+        112.5
        ],
        [
-        920,
-        1320,
-        114.8
+        800,
+        1275,
+        122.5
        ],
        [
-        1080,
-        1200,
-        108.7
+        960,
+        1155,
+        109.3
        ]
       ],
       "mobs": [
@@ -1866,9 +1866,9 @@
      "objective": "Defeat the Moor-Tormentor",
      "announce": "The Moor-Tormentor comes up the road for the fire. Bring friends.",
      "center": [
-      1000,
-      1250,
-      114.8
+      880,
+      1205,
+      109.5
      ],
      "radius": 70,
      "time_s": 900,
@@ -1936,8 +1936,8 @@
      "id": "b1",
      "type": "defend",
      "name": "The Touched Folk's Camp",
-     "objective": "Keep Druid Siofra alive while she leads the touched folk away",
-     "announce": "The Order of the Azure has come to burn the touched folk's camp, with the touched folk in it - 'already lost', they say. Druid Siofra of Aine's Circle is leading them out. Keep the crusaders off her!",
+     "objective": "Keep Druid Fiadnat alive while she leads the touched folk away",
+     "announce": "The Order of the Azure has come to burn the touched folk's camp, with the touched folk in it - 'already lost', they say. Druid Fiadnat of Aine's Circle is leading them out. Keep the crusaders off her!",
      "center": [
       420,
       1118,
@@ -1949,7 +1949,7 @@
       "template": 60163820,
       "model": 343,
       "guild": "Aine's Circle",
-      "name": "Druid Siofra",
+      "name": "Druid Fiadnat",
       "level": 36,
       "pos": [
        420,
@@ -2025,9 +2025,9 @@
     {
      "id": "b2",
      "type": "boss",
-     "name": "Brother-Captain Ultan",
-     "objective": "Defeat Brother-Captain Ultan",
-     "announce": "Brother-Captain Ultan of the Azure: 'The Glimmer touched them. What the Glimmer touches, we burn. Stand aside or burn with them.' Bring friends.",
+     "name": "Brother-Captain Muiredach",
+     "objective": "Defeat Brother-Captain Muiredach",
+     "announce": "Brother-Captain Muiredach of the Azure: 'The Glimmer touched them. What the Glimmer touches, we burn. Stand aside or burn with them.' Bring friends.",
      "center": [
       420,
       1118,
@@ -2037,7 +2037,7 @@
      "time_s": 900,
      "boss": {
       "template": 60158172,
-      "name": "Brother-Captain Ultan",
+      "name": "Brother-Captain Muiredach",
       "level": 38,
       "size": 60,
       "health_mult": 2.0,
@@ -2068,8 +2068,8 @@
        }
       ]
      },
-     "success": "Brother-Captain Ultan falls. His torch goes out in the wet grass.",
-     "fail": "Ultan's crusaders put the camp to the torch.",
+     "success": "Brother-Captain Muiredach falls. His torch goes out in the wet grass.",
+     "fail": "Muiredach's crusaders put the camp to the torch.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {

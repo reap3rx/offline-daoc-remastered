@@ -14,15 +14,8 @@
  "keep": [],
  "tiers": {
   "Aonghas Prirerd": "orange",
-  "Elithralia Nodith": "red",
-  "Oaken Knight": "orange",
-  "Elder Fellwood": "yellow",
   "Grizzletooth": "orange",
-  "Heretical Hermit": "yellow",
   "Thornpaw": "orange",
-  "Pixie Queen": "red",
-  "Green Witch": "yellow",
-  "Ciraron Webweaver": "yellow",
   "Granddaddy Longlegs": "orange",
   "Ormgarth": "yellow",
   "Sirelian": "orange",
@@ -682,7 +675,7 @@
    "r": 400,
    "respawn": 300,
    "spawn": {
-    "will o' wisp": 8
+    "will o' wisp": 2
    }
   },
   {
@@ -876,10 +869,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "undead druid": 5,
-    "undead filidh": 2
-   }
+   "spawn": {}
   },
   {
    "id": "old_graves",
@@ -903,9 +893,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "bandit": 6
-   },
+   "spawn": {},
    "dress": "bandits"
   },
   {
@@ -972,8 +960,8 @@
    "r": 400,
    "respawn": 360,
    "spawn": {
-    "wood ogre seer": 5,
-    "wood ogre mystic": 2
+    "wood ogre seer": 3,
+    "wood ogre mystic": 1
    }
   },
   {
@@ -986,7 +974,7 @@
    "r": 360,
    "respawn": 360,
    "spawn": {
-    "wood ogre berserker": 4
+    "wood ogre berserker": 2
    }
   },
   {
@@ -1065,8 +1053,8 @@
    "r": 480,
    "respawn": 360,
    "spawn": {
-    "druid": 6,
-    "druid seer": 2
+    "druid": 2,
+    "druid seer": 1
    }
   },
   {
@@ -1156,6 +1144,1878 @@
    ],
    "r": 200,
    "dress": "hermit"
+  },
+  {
+   "id": "cf_caer_ring",
+   "kind": "clear",
+   "at": [
+    38200,
+    35080
+   ],
+   "r": 3600,
+   "names": [
+    "sylvan goblin warrior",
+    "bloated spider",
+    "wandering spirit",
+    "sylvan goblin",
+    "brownie nomad",
+    "fading spirit"
+   ]
+  },
+  {
+   "id": "cf_walelden_hearth",
+   "kind": "scene",
+   "note": "Bread and Cream: the Waleldens' hearth in the open behind their stall, with the cream crock on the stone",
+   "at": [
+    37940,
+    36520
+   ],
+   "r": 30,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1560,
+     -40,
+     -60
+    ],
+    [
+     32021,
+     50,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "cf_tumble_clear",
+   "kind": "clear",
+   "at": [
+    36000,
+    34000
+   ],
+   "r": 640,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_cadi_clear",
+   "kind": "clear",
+   "at": [
+    36200,
+    33200
+   ],
+   "r": 640,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_poachers_cache",
+   "kind": "scene",
+   "note": "Poachers in the King's Wood: a cache of pegged hides and a crate of snare-wire behind a bush in the glades",
+   "at": [
+    13360,
+    14560
+   ],
+   "r": 20,
+   "props": [
+    [
+     1565,
+     0,
+     0
+    ],
+    [
+     3473,
+     50,
+     30
+    ],
+    [
+     479,
+     -60,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "cf_snare_clear",
+   "kind": "clear",
+   "at": [
+    13280,
+    14480
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_whelps_heap",
+   "kind": "scene",
+   "note": "Sylvan Goblins: the whelps' heap of stolen sacks and a crate between the goblin huts",
+   "at": [
+    15460,
+    20640
+   ],
+   "r": 20,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     40,
+     25
+    ],
+    [
+     3473,
+     -40,
+     30
+    ],
+    [
+     3480,
+     30,
+     -50
+    ]
+   ]
+  },
+  {
+   "id": "cf_whelps_clear",
+   "kind": "clear",
+   "at": [
+    15360,
+    20520
+   ],
+   "r": 640,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_shaman_wall",
+   "kind": "scene",
+   "note": "The Missing Page: the goblin paper-shaman's torches and sacks at the old ruined wall",
+   "at": [
+    34640,
+    14000
+   ],
+   "r": 30,
+   "props": [
+    [
+     1561,
+     60,
+     40
+    ],
+    [
+     1561,
+     -50,
+     60
+    ],
+    [
+     3470,
+     30,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "cf_shaman_clear",
+   "kind": "clear",
+   "at": [
+    34400,
+    14240
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_wisps_clear",
+   "kind": "clear",
+   "at": [
+    19200,
+    40000
+   ],
+   "r": 640,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_toll_bar",
+   "kind": "scene",
+   "note": "The Toll on the Greenway: the robbers' toll-bar - posts and a broken hurdle across the road, the strongbox, a pedlar's handcart in the ditch",
+   "at": [
+    43800,
+    30800
+   ],
+   "r": 60,
+   "props": [
+    [
+     4222,
+     -60,
+     0
+    ],
+    [
+     4222,
+     60,
+     0
+    ],
+    [
+     3474,
+     140,
+     -140
+    ],
+    [
+     3405,
+     -180,
+     160
+    ],
+    [
+     1561,
+     100,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "cf_toll_clear",
+   "kind": "clear",
+   "at": [
+    43800,
+    30800
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_barrow_stones",
+   "kind": "scene",
+   "note": "The Druids Who Don't Rest: the first keepers' barrow, a ring of old stones round the carved stone",
+   "at": [
+    42080,
+    32640
+   ],
+   "r": 420,
+   "props": [
+    [
+     1468,
+     360,
+     0
+    ],
+    [
+     1469,
+     224,
+     281
+    ],
+    [
+     1470,
+     -80,
+     351
+    ],
+    [
+     1471,
+     -324,
+     156
+    ],
+    [
+     1468,
+     -324,
+     -156
+    ],
+    [
+     1469,
+     -80,
+     -351
+    ],
+    [
+     1470,
+     224,
+     -281
+    ],
+    [
+     1471,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cf_barrow_clear",
+   "kind": "clear",
+   "at": [
+    41600,
+    32760
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_ogre_cart",
+   "kind": "scene",
+   "note": "Ogres on the Westwood Road: the rangers' overturned supply cart and split sacks of oats",
+   "at": [
+    25720,
+    38280
+   ],
+   "r": 40,
+   "props": [
+    [
+     3405,
+     0,
+     0
+    ],
+    [
+     3470,
+     70,
+     40
+    ],
+    [
+     3470,
+     -60,
+     60
+    ],
+    [
+     3470,
+     30,
+     90
+    ]
+   ]
+  },
+  {
+   "id": "cf_ogre_road_clear",
+   "kind": "clear",
+   "at": [
+    25600,
+    38400
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_menhir_clear",
+   "kind": "clear",
+   "at": [
+    25080,
+    48120
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_esras_fire",
+   "kind": "scene",
+   "note": "The Heretic of the Wood: Esras's fire by the ruined hut",
+   "at": [
+    14440,
+    47800
+   ],
+   "r": 80,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     32021,
+     50,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "cf_b_hut_clear",
+   "kind": "clear",
+   "at": [
+    14440,
+    47520
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_hut_grizzletooth",
+   "kind": "clear",
+   "at": [
+    14440,
+    47520
+   ],
+   "r": 1400,
+   "names": [
+    "Grizzletooth",
+    "Thornpaw"
+   ]
+  },
+  {
+   "id": "cf_b_ciraron_clear",
+   "kind": "clear",
+   "at": [
+    51200,
+    28200
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_strap_clear",
+   "kind": "clear",
+   "at": [
+    49280,
+    29120
+   ],
+   "r": 480,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_gorrak_clear",
+   "kind": "clear",
+   "at": [
+    24800,
+    43200
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_cerys_bells",
+   "kind": "scene",
+   "note": "Sleep-Bells: Cerys's sack of bells and her crate of cord",
+   "at": [
+    36840,
+    36240
+   ],
+   "r": 80,
+   "props": [
+    [
+     3470,
+     60,
+     40
+    ],
+    [
+     3473,
+     -60,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "cf_b_wethers_clear",
+   "kind": "clear",
+   "at": [
+    42000,
+    57600
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_oakmen_clear",
+   "kind": "clear",
+   "at": [
+    53200,
+    13200
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_trodden_camp",
+   "kind": "scene",
+   "note": "The Waking Wood: a Crimson camp trodden flat by the walking wood",
+   "at": [
+    49000,
+    21600
+   ],
+   "r": 160,
+   "props": [
+    [
+     1565,
+     0,
+     0
+    ],
+    [
+     3473,
+     80,
+     -40
+    ],
+    [
+     1561,
+     -70,
+     50
+    ],
+    [
+     1565,
+     40,
+     90
+    ]
+   ]
+  },
+  {
+   "id": "cf_b_trodden_clear",
+   "kind": "clear",
+   "at": [
+    49000,
+    21600
+   ],
+   "r": 640,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_elder_clear",
+   "kind": "clear",
+   "at": [
+    48000,
+    23000
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_witch_bower",
+   "kind": "scene",
+   "note": "The Green Witch: her bower under the standing stone",
+   "at": [
+    55800,
+    39680
+   ],
+   "r": 160,
+   "props": [
+    [
+     479,
+     -80,
+     -40
+    ],
+    [
+     32021,
+     40,
+     80
+    ],
+    [
+     32011,
+     80,
+     120
+    ],
+    [
+     3473,
+     80,
+     -80
+    ],
+    [
+     1565,
+     -40,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "cf_b_witch_clear",
+   "kind": "clear",
+   "at": [
+    55760,
+    39720
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_witch_presence",
+   "kind": "clear",
+   "at": [
+    55760,
+    39720
+   ],
+   "r": 2400,
+   "names": [
+    "disturbed presence"
+   ]
+  },
+  {
+   "id": "cf_b_scouts_clear",
+   "kind": "clear",
+   "at": [
+    35200,
+    56800
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_queen_clear",
+   "kind": "clear",
+   "at": [
+    33360,
+    58640
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_ne_roots_clear",
+   "kind": "clear",
+   "at": [
+    54200,
+    44400
+   ],
+   "r": 1400,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_ne_roots_presence",
+   "kind": "clear",
+   "at": [
+    54200,
+    44400
+   ],
+   "r": 2400,
+   "names": [
+    "disturbed presence"
+   ]
+  },
+  {
+   "id": "cf_b_sw_roots_clear",
+   "kind": "clear",
+   "at": [
+    49200,
+    49200
+   ],
+   "r": 1400,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_sw_roots_presence",
+   "kind": "clear",
+   "at": [
+    49200,
+    49200
+   ],
+   "r": 2400,
+   "names": [
+    "disturbed presence"
+   ]
+  },
+  {
+   "id": "cf_b_bleeding_stone",
+   "kind": "scene",
+   "note": "Blood on the Roots: the bleeding-stone over the south-west root, torches either side",
+   "at": [
+    49280,
+    49320
+   ],
+   "r": 120,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ],
+    [
+     1561,
+     -60,
+     20
+    ],
+    [
+     1561,
+     60,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "cf_b_the_thorn",
+   "kind": "scene",
+   "note": "Merlin's thorn: the great old thorn the Old Man sleeps in, round the Thornwood Ancient",
+   "at": [
+    52000,
+    47200
+   ],
+   "r": 320,
+   "props": [
+    [
+     4210,
+     0,
+     0
+    ],
+    [
+     4210,
+     90,
+     40
+    ],
+    [
+     4210,
+     -80,
+     60
+    ],
+    [
+     4210,
+     40,
+     -90
+    ],
+    [
+     4210,
+     -60,
+     -70
+    ],
+    [
+     4210,
+     150,
+     -30
+    ],
+    [
+     4210,
+     -140,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "cf_b_fogou_clear",
+   "kind": "clear",
+   "at": [
+    60000,
+    54400
+   ],
+   "r": 1400,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_b_fogou_presence",
+   "kind": "clear",
+   "at": [
+    60000,
+    54400
+   ],
+   "r": 2400,
+   "names": [
+    "disturbed presence"
+   ]
+  },
+  {
+   "id": "cf_c_hut_clear",
+   "kind": "clear",
+   "at": [
+    14440,
+    47520
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_c_seat_clear",
+   "kind": "clear",
+   "at": [
+    51880,
+    45440
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_c_seat_fight_clear",
+   "kind": "clear",
+   "at": [
+    52000,
+    44600
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_c_seat_presence",
+   "kind": "clear",
+   "at": [
+    51880,
+    45200
+   ],
+   "r": 2400,
+   "names": [
+    "disturbed presence"
+   ]
+  },
+  {
+   "id": "cf_c_listening_place",
+   "kind": "scene",
+   "note": "What the Old Man Dreams: someone's listening-place beside the carved stone - a bedroll, a crate for a table, a torch burnt to the iron",
+   "at": [
+    42200,
+    32800
+   ],
+   "r": 60,
+   "props": [
+    [
+     1563,
+     0,
+     0
+    ],
+    [
+     3473,
+     70,
+     -40
+    ],
+    [
+     1561,
+     -30,
+     70
+    ]
+   ]
+  },
+  {
+   "id": "cf_c_listening_clear",
+   "kind": "clear",
+   "at": [
+    42200,
+    32800
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_c_tewdwr_desk",
+   "kind": "scene",
+   "note": "The Archive's Hand: Tewdwr's desk, a book-chest he writes on",
+   "at": [
+    14040,
+    6800
+   ],
+   "r": 30,
+   "props": [
+    [
+     3474,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cf_c_tewdwr_crate",
+   "kind": "scene",
+   "note": "The Root-Bleeder: the crate the Archivist sits on to write, by the bleeding-stone",
+   "at": [
+    49440,
+    48960
+   ],
+   "r": 20,
+   "props": [
+    [
+     3473,
+     0,
+     -30
+    ]
+   ]
+  },
+  {
+   "id": "cf_c_sw_roots_clear",
+   "kind": "clear",
+   "at": [
+    49200,
+    49200
+   ],
+   "r": 1400,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_c_sw_roots_presence",
+   "kind": "clear",
+   "at": [
+    49200,
+    49200
+   ],
+   "r": 2400,
+   "names": [
+    "disturbed presence"
+   ]
+  },
+  {
+   "id": "cf_c_dock_clear",
+   "kind": "clear",
+   "at": [
+    14000,
+    50480
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_c_green_chapel",
+   "kind": "scene",
+   "note": "A Year and a Day: the green chapel on the high knoll south of the Caer - two old stones, a green banner between them",
+   "at": [
+    40160,
+    43760
+   ],
+   "r": 240,
+   "props": [
+    [
+     1469,
+     -200,
+     40
+    ],
+    [
+     1470,
+     200,
+     -40
+    ],
+    [
+     4276,
+     0,
+     -90
+    ]
+   ]
+  },
+  {
+   "id": "cf_c_chapel_clear",
+   "kind": "clear",
+   "at": [
+    40160,
+    43760
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_c_tolvan_camp",
+   "kind": "scene",
+   "note": "Kin: Tolvan's feed sacks, and crates of Cornish spades, at the ogre wood's south edge",
+   "at": [
+    24480,
+    47240
+   ],
+   "r": 160,
+   "props": [
+    [
+     3470,
+     -120,
+     -60
+    ],
+    [
+     3470,
+     -90,
+     -110
+    ],
+    [
+     3470,
+     -150,
+     -20
+    ],
+    [
+     3473,
+     140,
+     -90
+    ],
+    [
+     3473,
+     170,
+     -40
+    ],
+    [
+     32011,
+     60,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "cf_c_tolvan_clear",
+   "kind": "clear",
+   "at": [
+    24560,
+    47280
+   ],
+   "r": 1120,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_c_shoring",
+   "kind": "scene",
+   "note": "The Wood's Law: sacks and crates of shoring beside the sawn oak limbs (additions_b), at the oakwood's south edge",
+   "at": [
+    56400,
+    12560
+   ],
+   "r": 100,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     40,
+     -30
+    ],
+    [
+     3473,
+     60,
+     40
+    ],
+    [
+     3473,
+     100,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "cf_c_oak_edge_clear",
+   "kind": "clear",
+   "at": [
+    56600,
+    12320
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_c_west_pit",
+   "kind": "scene",
+   "note": "Giants Don't Dig Graves: the diggers' cut under the west roots, crates of spades and shoring",
+   "at": [
+    47200,
+    44400
+   ],
+   "r": 120,
+   "props": [
+    [
+     3473,
+     -120,
+     60
+    ],
+    [
+     3473,
+     -150,
+     20
+    ],
+    [
+     3470,
+     100,
+     -80
+    ],
+    [
+     1561,
+     -60,
+     -120
+    ],
+    [
+     1561,
+     90,
+     110
+    ]
+   ]
+  },
+  {
+   "id": "cf_c_west_roots_clear",
+   "kind": "clear",
+   "at": [
+    47200,
+    44400
+   ],
+   "r": 1400,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "cf_c_west_roots_presence",
+   "kind": "clear",
+   "at": [
+    47200,
+    44400
+   ],
+   "r": 2400,
+   "names": [
+    "disturbed presence"
+   ]
+  },
+  {
+   "id": "audit_8_1a",
+   "kind": "clear",
+   "at": [
+    46480,
+    28240
+   ],
+   "r": 2600,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_1a_blue",
+   "kind": "clear",
+   "at": [
+    46480,
+    28240
+   ],
+   "r": 1240,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_1b",
+   "kind": "clear",
+   "at": [
+    43920,
+    30720
+   ],
+   "r": 2760,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_1b_blue",
+   "kind": "clear",
+   "at": [
+    43920,
+    30720
+   ],
+   "r": 1400,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_1c",
+   "kind": "clear",
+   "at": [
+    47200,
+    29280
+   ],
+   "r": 2600,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_1c_blue",
+   "kind": "clear",
+   "at": [
+    47200,
+    29280
+   ],
+   "r": 1240,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_1d",
+   "kind": "clear",
+   "at": [
+    48160,
+    28000
+   ],
+   "r": 2600,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_1d_blue",
+   "kind": "clear",
+   "at": [
+    48160,
+    28000
+   ],
+   "r": 1240,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_1e",
+   "kind": "clear",
+   "at": [
+    49280,
+    29120
+   ],
+   "r": 2600,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_1e_blue",
+   "kind": "clear",
+   "at": [
+    49280,
+    29120
+   ],
+   "r": 1240,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_2a",
+   "kind": "clear",
+   "at": [
+    25240,
+    47920
+   ],
+   "r": 3400,
+   "names": [
+    "wood ogre mystic",
+    "wood ogre scourge"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_2b",
+   "kind": "clear",
+   "at": [
+    24480,
+    47240
+   ],
+   "r": 3120,
+   "names": [
+    "wood ogre mystic",
+    "wood ogre scourge"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_3",
+   "kind": "clear",
+   "at": [
+    51360,
+    28040
+   ],
+   "r": 2840,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_3_blue",
+   "kind": "clear",
+   "at": [
+    51360,
+    28040
+   ],
+   "r": 1480,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_4a",
+   "kind": "clear",
+   "at": [
+    36000,
+    34000
+   ],
+   "r": 2760,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_4a_blue",
+   "kind": "clear",
+   "at": [
+    36000,
+    34000
+   ],
+   "r": 1400,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_4b",
+   "kind": "clear",
+   "at": [
+    36200,
+    33200
+   ],
+   "r": 2600,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_4b_blue",
+   "kind": "clear",
+   "at": [
+    36200,
+    33200
+   ],
+   "r": 1240,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_4c",
+   "kind": "clear",
+   "at": [
+    37840,
+    36400
+   ],
+   "r": 2720,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_4c_blue",
+   "kind": "clear",
+   "at": [
+    37840,
+    36400
+   ],
+   "r": 1360,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_4d",
+   "kind": "clear",
+   "at": [
+    36840,
+    36240
+   ],
+   "r": 2600,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_4d_blue",
+   "kind": "clear",
+   "at": [
+    36840,
+    36240
+   ],
+   "r": 1240,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_4e",
+   "kind": "clear",
+   "at": [
+    39520,
+    34240
+   ],
+   "r": 2600,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_5a",
+   "kind": "clear",
+   "at": [
+    41600,
+    32760
+   ],
+   "r": 3280,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_5a_blue",
+   "kind": "clear",
+   "at": [
+    41600,
+    32760
+   ],
+   "r": 1920,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_5b",
+   "kind": "clear",
+   "at": [
+    39920,
+    35360
+   ],
+   "r": 2600,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_5b_blue",
+   "kind": "clear",
+   "at": [
+    39920,
+    35360
+   ],
+   "r": 1240,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_6",
+   "kind": "clear",
+   "at": [
+    55680,
+    39840
+   ],
+   "r": 2920,
+   "names": [
+    "bloated spider",
+    "disturbed presence",
+    "druid seer",
+    "mindless minion",
+    "Green Witch"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_7a",
+   "kind": "clear",
+   "at": [
+    51880,
+    45400
+   ],
+   "r": 3200,
+   "names": [
+    "bloated spider",
+    "disturbed presence",
+    "druid seer",
+    "mindless minion",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_7b",
+   "kind": "clear",
+   "at": [
+    49600,
+    48800
+   ],
+   "r": 2800,
+   "names": [
+    "bloated spider",
+    "disturbed presence",
+    "druid seer",
+    "mindless minion"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_7d",
+   "kind": "clear",
+   "at": [
+    54200,
+    44400
+   ],
+   "r": 2640,
+   "names": [
+    "bloated spider",
+    "disturbed presence",
+    "druid seer",
+    "mindless minion"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_7_camp",
+   "kind": "clear",
+   "at": [
+    52000,
+    47200
+   ],
+   "r": 800,
+   "names": [
+    "disturbed presence"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_8a",
+   "kind": "clear",
+   "at": [
+    49000,
+    21600
+   ],
+   "r": 2600,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_8a_blue",
+   "kind": "clear",
+   "at": [
+    49000,
+    21600
+   ],
+   "r": 1240,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_8b",
+   "kind": "clear",
+   "at": [
+    48000,
+    23000
+   ],
+   "r": 2600,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_8b_blue",
+   "kind": "clear",
+   "at": [
+    48000,
+    23000
+   ],
+   "r": 1240,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_9",
+   "kind": "clear",
+   "at": [
+    46880,
+    44200
+   ],
+   "r": 3200,
+   "names": [
+    "bloated spider",
+    "disturbed presence",
+    "druid seer",
+    "mindless minion",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_10",
+   "kind": "clear",
+   "at": [
+    25600,
+    38400
+   ],
+   "r": 2600,
+   "names": [
+    "bloated spider",
+    "wandering spirit",
+    "wood ogre mystic"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_10_blue",
+   "kind": "clear",
+   "at": [
+    25600,
+    38400
+   ],
+   "r": 1240,
+   "names": [
+    "fading spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_11",
+   "kind": "clear",
+   "at": [
+    42000,
+    57600
+   ],
+   "r": 2600,
+   "names": [
+    "forest cat"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_11_blue",
+   "kind": "clear",
+   "at": [
+    42000,
+    57600
+   ],
+   "r": 1240,
+   "names": [
+    "forest lion"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_12",
+   "kind": "clear",
+   "at": [
+    49280,
+    49200
+   ],
+   "r": 3000,
+   "names": [
+    "bloated spider",
+    "disturbed presence",
+    "druid seer",
+    "mindless minion"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_13",
+   "kind": "clear",
+   "at": [
+    19200,
+    40000
+   ],
+   "r": 2600,
+   "names": [
+    "wood ogre mystic",
+    "wood ogre scourge"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_14",
+   "kind": "clear",
+   "at": [
+    14320,
+    47680
+   ],
+   "r": 3120,
+   "names": [
+    "Heretical Hermit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_15a",
+   "kind": "clear",
+   "at": [
+    33400,
+    58680
+   ],
+   "r": 2720,
+   "names": [
+    "forest cat"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_15b",
+   "kind": "clear",
+   "at": [
+    35200,
+    56800
+   ],
+   "r": 2600,
+   "names": [
+    "forest cat"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_8_16",
+   "kind": "clear",
+   "at": [
+    40120,
+    43800
+   ],
+   "r": 2960,
+   "names": [
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "cf_y_oak_clear",
+   "kind": "clear",
+   "at": [
+    50600,
+    16000
+   ],
+   "r": 2640,
+   "names": [
+    "oak man",
+    "sylvan goblin warrior",
+    "bloated spider",
+    "wandering spirit"
+   ],
+   "note": "classic pass 2026-12-10"
+  },
+  {
+   "id": "cf_y_druid_clear",
+   "kind": "clear",
+   "at": [
+    61400,
+    50200
+   ],
+   "r": 2640,
+   "names": [
+    "faerie wolf-crier",
+    "mindless minion",
+    "druid seer",
+    "disturbed presence",
+    "bloated spider"
+   ],
+   "note": "classic pass 2026-12-10"
+  },
+  {
+   "id": "cf_y_ormgarth_goes",
+   "kind": "clear",
+   "at": [
+    22520,
+    3240
+   ],
+   "r": 480,
+   "names": [
+    "Ormgarth"
+   ],
+   "note": "classic pass 2026-12-10"
+  },
+  {
+   "id": "cf_y_ormgarth_fire",
+   "kind": "scene",
+   "note": "classic pass 2026-12-10",
+   "at": [
+    22640,
+    3360
+   ],
+   "r": 120,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1565,
+     80,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "cf_y_granddaddy_goes",
+   "kind": "clear",
+   "at": [
+    49000,
+    47000
+   ],
+   "r": 400,
+   "names": [
+    "Granddaddy Longlegs"
+   ],
+   "note": "classic pass 2026-12-10"
+  },
+  {
+   "id": "cf_y_gll_clear",
+   "kind": "clear",
+   "at": [
+    59120,
+    46400
+   ],
+   "r": 2640,
+   "names": [
+    "faerie wolf-crier",
+    "mindless minion",
+    "druid seer",
+    "disturbed presence",
+    "bloated spider"
+   ],
+   "note": "classic pass 2026-12-10"
+  },
+  {
+   "id": "cf_y_ebony_clear",
+   "kind": "clear",
+   "at": [
+    60200,
+    23800
+   ],
+   "r": 2640,
+   "names": [
+    "oak man"
+   ],
+   "note": "classic pass 2026-12-10"
   }
  ]
 }

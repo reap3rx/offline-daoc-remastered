@@ -21,6 +21,9 @@ namespace DOL.GS.ServerRules
     {
         /// <summary>The share of a monster's damage that earns a player the whole kill's experience (open tapping).</summary>
         public const double OPEN_TAP_SHARE = 0.05;
+        /// <summary>(owner 2026-12-11: "option 1 plus smaller camp bonus ... Exempt bots") A player's camp bonus is this share
+        /// of the max_camp_bonus property (0.55 -> +25%, a dungeon's 0.66 -> +30%); bots get the whole property.</summary>
+        public const double PLAYER_CAMP_SHARE = 0.25 / 0.55;
 
         /// <summary>
         /// Defines a logger for this class.
@@ -1595,6 +1598,7 @@ namespace DOL.GS.ServerRules
                 // "Camp bonuses have been substantially upped in dungeons. Now camp bonuses in dungeons are, on average, 20% higher than outside camp bonuses."
                 // Average outside max camp bonus is somewhere between 50 and 60%.
                 double fullCampBonus = killedNpc.CurrentZone.IsDungeon ? Properties.MAX_DUNGEON_CAMP_BONUS : Properties.MAX_CAMP_BONUS;
+                fullCampBonus *= PLAYER_CAMP_SHARE;   // (owner 2026-12-11) players' camp bonus +25% (bots keep the full property)
                 double campBonusPerc;
 
                 if (GameLoop.GameLoopTime - killedNpc.SpawnTick > 1800000) // Spawn of this NPC was more than 30 minutes ago -> full camp bonus.

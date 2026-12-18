@@ -53,6 +53,7 @@ namespace DOL.GS
             public long SeenHitAt;                    // the last blow already answered (GameLiving.LastInterruptedAt)
             public long BeganAt;                      // (Start moves on with a knockback; this doesn't)
             public int LastHealth;
+            public bool Quick;                        // gathered under quickcast (claude 2026-12-11, bug doc: quickcast toggle)
         }
 
         static readonly ConditionalWeakTable<GamePlayer, State> _states = new();
@@ -111,6 +112,11 @@ namespace DOL.GS
         static int CastTimeOf(Spell s) => Math.Max(s.CastTime, Carried(s)?.CastTime ?? 0);
 
         static readonly ConditionalWeakTable<Spell, object> _channelled = new();
+        static readonly ConditionalWeakTable<Spell, object> _quickChannelled = new();
+
+        /// <summary>SpellHandler.PowerCost: this spell went off from a channel gathered under quickcast - it costs double
+        /// (claude 2026-12-11, bug doc: quickcast toggle; it has no cast time of its own to tell by).</summary>
+        public static bool QuickChannelled(Spell s) => s != null && _quickChannelled.TryGetValue(s, out _);
 
         /// <summary>PetSpellHandler: this PetSpell was channelled by the shade - its servant casts it at once.</summary>
         public static bool ChannelledByShade(Spell s) => s != null && _channelled.TryGetValue(s, out _);
@@ -118,7 +124,8 @@ namespace DOL.GS
         /// <summary>A spell set down at your ground target (an Animist's turrets): channelled too, the client showing where it
         /// will go - wherever the reticle points, within range - and setting the ground target there as the key comes up
         /// (owner 2026-11-21: "as soon as you release it, it will release where the action combat reticle is pointed").</summary>
-        public static bool IsPlaced(Spell s) => s != null && s.SpellType is eSpellType.SummonAnimistFnF or eSpellType.SummonAnimistPet or eSpellType.SummonTheurgistPet;   // (a Theurgist's pets too - AlbionKits)
+        public static bool IsPlaced(Spell s) => s != null && s.SpellType is eSpellType.SummonAnimistFnF or eSpellType.SummonAnimistFnFCustom or eSpellType.SummonAnimistPet
+            or eSpellType.SummonAnimistAmbusher or eSpellType.SummonTheurgistPet;   // (a Theurgist's pets too - AlbionKits; every turret kind: claude 2026-12-11, bug doc: turret ground target)
 
         /// <summary>UseSpellHandler: a held key's spell. True when it is channelled (the cast is the channel's).</summary>
         public static bool TryBegin(GamePlayer p, Spell spell, SpellLine line)
@@ -151,6 +158,11 @@ namespace DOL.GS
             {
                 normal = CastTimeOf(spell);
             }
+            // (claude 2026-12-11, bug doc: quickcast toggle) quickcast on: the channel gathers 1.5x faster (all three marks),
+            // and the rank it lets go costs double power (QuickChannelled - SpellHandler.PowerCost)
+            bool quick = QuickCastECSGameEffect.IsOn(p);
+            if (quick)
+                normal = QuickCastECSGameEffect.Faster(normal);
             normal = Math.Max(500, normal);
             int dex = p.GetModified(eProperty.Dexterity);
             st.Active = true;
@@ -163,6 +175,7 @@ namespace DOL.GS
             st.Cur = spell;
             st.Next = next;
             st.Line = line;
+            st.Quick = quick;
             st.X = p.X;
             st.Y = p.Y;
             st.SeenHitAt = p.LastInterruptedAt;
@@ -276,6 +289,8 @@ namespace DOL.GS
             instant.CastTime = 0;                       // (the channel was its cast)
             if (IsServantSpell(instant))
                 _channelled.AddOrUpdate(instant, true);  // (and its servant's: PetSpellHandler)
+            if (st.Quick)
+                _quickChannelled.AddOrUpdate(instant, true);   // (claude 2026-12-11, bug doc: quickcast toggle - double power)
             if (IsPlaced(rank))
                 p.GroundTargetInView = true;            // (the client placed it on what the reticle sees)
             NewClient.Send(p, $"#CH|end|{Clean(rank.Name)}|{how}");

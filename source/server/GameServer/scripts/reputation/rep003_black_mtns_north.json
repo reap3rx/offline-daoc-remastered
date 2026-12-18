@@ -44,7 +44,7 @@
     "smugluk"
    ],
    "quartermaster": {
-    "name": "Garrison-Quartermaster Iolo",
+    "name": "Garrison-Quartermaster Dyfrig",
     "guild": "the Snowdonia Garrison",
     "model": 9,
     "anchor": "bn_rhydderch",
@@ -165,7 +165,6 @@
   "crimson_bargain": "emrys_circle",
   "bn_wargs": "snowdonia_garrison",
   "bn_beaked_brood": "snowdonia_garrison",
-  "bn_three_beaks": "snowdonia_garrison",
   "bn_red_road": "snowdonia_garrison",
   "bn_trackers": "snowdonia_garrison",
   "bn_forest_chief": "snowdonia_garrison",
@@ -173,11 +172,19 @@
   "bn_red_cords_south": "emrys_circle",
   "bn_cauld_lad": "emrys_circle",
   "bn_necromancers": "emrys_circle",
-  "bn_howling_maidens": "snowdonia_garrison",
   "bn_red_tribes": "snowdonia_garrison",
   "bn_hill_chief": "snowdonia_garrison",
   "bn_dinas_emrys": "snowdonia_garrison",
-  "bn_dragons_pit": "emrys_circle"
+  "bn_dragons_pit": "emrys_circle",
+  "bn_enid_at_snowdonia": "snowdonia_garrison",
+  "bn_thinking_cap": "emrys_circle",
+  "bn_ant_charm": "emrys_circle",
+  "bn_afanc_tongue": "emrys_circle",
+  "bn_stone_powder": "snowdonia_garrison",
+  "bn_red_filidh": "emrys_circle",
+  "bn_without_leave": "snowdonia_garrison",
+  "bn_near_door": "emrys_circle",
+  "bn_west_downs": "snowdonia_garrison"
  },
  "events": {
   "bn_pit_fires": "emrys_circle",

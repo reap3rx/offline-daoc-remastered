@@ -2,7 +2,7 @@
  "zone": 203,
  "region": 200,
  "name": "Cliffs of Moher",
- "lore": "The Cliffs of Moher: Tir Urphost on the plateau, the sea at the foot of the cliffs, and the fog. The Grey Man - the Fear Liath, the fog that wrecks ships - has made a bargain: he hides Norse longships in his fog and brings them in under the cliffs, and every death they cause is his. And the fog isn't his alone. It rolls in from the east.",
+ "lore": "The Cliffs of Moher: Tir Urphost on the plateau, the sea at the foot of the cliffs, and the fog. Since Lughnasa a fog has sat on the sea with no wind to move it. The Grey Man - the Fear Liath, the old fog of this coast that wrecks ships - hides Norse longships in it and brings them in under the cliffs. And the fog isn't his alone: it comes down off the land, out of the east.",
  "chains": [
   {
    "id": "cliffs_of_moher_cliff_dwellers",
@@ -28,7 +28,7 @@
      "type": "cull",
      "name": "Clear Cliff Dwellers' Hold",
      "objective": "Clear the cliff dwellers' hold",
-     "announce": "The cliff dwellers are massing at their hold above the ravine - paid in Norse silver to keep the coves clear. Break them before they come up onto the plateau.",
+     "announce": "The cliff dwellers are massing at their hold above the ravine - paid in the jarl's silver to keep the coves clear. Break them before they come up onto the plateau.",
      "center": [
       400,
       780,
@@ -64,7 +64,7 @@
        ]
       }
      ],
-     "success": "You have cleared the cliff dwellers' hold. Fomhor the Cliff Chief comes out to fight.",
+     "success": "You have cleared the cliff dwellers' hold. Fomhor of the Hold comes out to fight.",
      "fail": "They hold the cliff dwellers' hold. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -76,9 +76,9 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Fomhor the Cliff Chief",
-     "objective": "Defeat Fomhor the Cliff Chief",
-     "announce": "Fomhor the Cliff Chief stands at the cliff dwellers' hold. Bring friends.",
+     "name": "Fomhor of the Hold",
+     "objective": "Defeat Fomhor of the Hold",
+     "announce": "Fomhor of the Hold stands at the cliff dwellers' hold. Bring friends.",
      "center": [
       400,
       780,
@@ -88,7 +88,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60159247,
-      "name": "Fomhor the Cliff Chief",
+      "name": "Fomhor of the Hold",
       "level": 36,
       "size": 67,
       "pos": [
@@ -112,8 +112,8 @@
        }
       ]
      },
-     "success": "Fomhor the Cliff Chief falls. The way is safe again.",
-     "fail": "Fomhor the Cliff Chief slips away - for now.",
+     "success": "Fomhor of the Hold falls. The way is safe again.",
+     "fail": "Fomhor of the Hold slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -135,9 +135,9 @@
      "objective": "Drive the cliff dwellers off the road to Tir Urphost",
      "announce": "With The Cliff Dwellers' Hold lost, the cliff dwellers have spread down onto the road to Tir Urphost and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      472,
-      508,
-      132.0
+      770,
+      640,
+      130.2
      ],
      "radius": 70,
      "count": 10,
@@ -173,9 +173,9 @@
       "name": "Cliff dweller warleader",
       "level": 35,
       "pos": [
-       472,
-       508,
-       132.0
+       770,
+       640,
+       130.2
       ],
       "health_mult": 2
      },
@@ -193,22 +193,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Aine, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Aine has come out to set the road to Tir Urphost right. The cliff dwellers are coming back for it!",
+     "objective": "Protect Roadwarden Cuach, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Cuach has come out to set the road to Tir Urphost right. The cliff dwellers are coming back for it!",
      "center": [
-      472,
-      508,
-      132.0
+      770,
+      640,
+      130.2
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Aine",
+      "name": "Roadwarden Cuach",
       "level": 34,
       "pos": [
-       472,
-       508,
-       132.0
+       770,
+       640,
+       130.2
       ],
       "health_mult": 10
      },
@@ -217,19 +217,19 @@
       "count": 2,
       "from": [
        [
-        481,
-        593,
-        128.2
+        779,
+        725,
+        130.0
        ],
        [
-        417,
-        574,
-        100.1
+        715,
+        706,
+        125.4
        ],
        [
-        387,
-        515,
-        120.1
+        685,
+        647,
+        135.8
        ]
       ],
       "mobs": [
@@ -261,7 +261,7 @@
      },
      "thanks": "\"That's done - the road to Tir Urphost is safe again. Thank you.\"",
      "success": "The cliff dwellers break and scatter. The road to Tir Urphost is open again.",
-     "fail": "Roadwarden Aine falls, and the cliff dwellers take the road back.",
+     "fail": "Roadwarden Cuach falls, and the cliff dwellers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -294,27 +294,27 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Sorcha the Beacon-Keeper",
-     "objective": "Protect Sorcha the Beacon-Keeper, who is keeping the beacon alight",
-     "announce": "The Grey Man's fog is rolling over the moor, and the wraiths are in it, coming to put out the beacon. Sorcha won't let it go out - help her.",
+     "name": "Protect Beacon-Keeper Ornait",
+     "objective": "Protect Beacon-Keeper Ornait, who is keeping the beacon alight",
+     "announce": "The sea-fog is rolling over the moor, and the wraiths are in it, coming to put out the beacon. Ornait won't let it go out - help her.",
      "center": [
-      744,
-      1277,
-      135.6
+      710,
+      1200,
+      136.6
      ],
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Sorcha the Beacon-Keeper",
+      "name": "Beacon-Keeper Ornait",
       "template": 60165764,
       "level": 30,
       "model": 328,
       "equipment": "ca535672-1cb0-4c0f-8c39-cfa0eb1ae470",
       "health_mult": 10,
       "pos": [
-       744,
-       1277,
-       135.6
+       710,
+       1200,
+       136.6
       ]
      },
      "waves": {
@@ -322,19 +322,19 @@
       "count": 2,
       "from": [
        [
-        660,
-        1293,
-        137.5
+        626,
+        1216,
+        134.2
        ],
        [
-        675,
-        1228,
-        137.1
+        641,
+        1151,
+        134.0
        ],
        [
-        731,
-        1193,
-        134.8
+        697,
+        1116,
+        135.1
        ]
       ],
       "mobs": [
@@ -371,8 +371,8 @@
        "say": "Mist wisps come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Sorcha the Beacon-Keeper. \"They came from over there - let's finish this.\"",
-     "fail": "Sorcha the Beacon-Keeper falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Beacon-Keeper Ornait. \"They came from over there - let's finish this.\"",
+     "fail": "Beacon-Keeper Ornait falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -387,9 +387,9 @@
      "objective": "Clear the beacon",
      "announce": "They came from the beacon. Follow them back and clear it out.",
      "center": [
-      524,
-      1122,
-      130.5
+      605,
+      1170,
+      136.0
      ],
      "radius": 60,
      "time_s": 1200,
@@ -431,9 +431,9 @@
      "objective": "Defeat the Fog Banshee",
      "announce": "The Fog Banshee stands at the beacon. Bring friends.",
      "center": [
-      524,
-      1122,
-      130.5
+      605,
+      1170,
+      136.0
      ],
      "radius": 70,
      "time_s": 1200,
@@ -443,9 +443,9 @@
       "level": 32,
       "size": 70,
       "pos": [
-       524,
-       1122,
-       130.5
+       605,
+       1170,
+       136.0
       ],
       "health_mult": 2.5,
       "model": 655
@@ -488,9 +488,9 @@
      "objective": "Drive the fog wraiths off the road to Tir Urphost",
      "announce": "With Fog on the Cliffs lost, the fog wraiths have spread down onto the road to Tir Urphost and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      733,
-      1026,
-      128.9
+      1020,
+      1160,
+      130.0
      ],
      "radius": 70,
      "count": 10,
@@ -520,9 +520,9 @@
       "name": "Fog wraith warleader",
       "level": 31,
       "pos": [
-       733,
-       1026,
-       128.9
+       1020,
+       1160,
+       130.0
       ],
       "health_mult": 2,
       "model": 655
@@ -541,22 +541,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Ruadh, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Ruadh has come out to set the road to Tir Urphost right. The fog wraiths are coming back for it!",
+     "objective": "Protect Roadwarden Fidach, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Fidach has come out to set the road to Tir Urphost right. The fog wraiths are coming back for it!",
      "center": [
-      733,
-      1026,
-      128.9
+      1020,
+      1160,
+      130.0
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Ruadh",
+      "name": "Roadwarden Fidach",
       "level": 30,
       "pos": [
-       733,
-       1026,
-       128.9
+       1020,
+       1160,
+       130.0
       ],
       "health_mult": 10,
       "template": 60165764,
@@ -568,19 +568,19 @@
       "count": 2,
       "from": [
        [
-        705,
-        1106,
-        133.1
+        992,
+        1240,
+        121.2
        ],
        [
-        656,
-        1062,
-        129.2
+        943,
+        1196,
+        125.2
        ],
        [
-        654,
-        996,
-        127.7
+        941,
+        1130,
+        129.5
        ]
       ],
       "mobs": [
@@ -606,7 +606,7 @@
      },
      "thanks": "\"That's done - the road to Tir Urphost is safe again. Thank you.\"",
      "success": "The fog wraiths break and scatter. The road to Tir Urphost is open again.",
-     "fail": "Roadwarden Ruadh falls, and the fog wraiths take the road back.",
+     "fail": "Roadwarden Fidach falls, and the fog wraiths take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -624,13 +624,13 @@
     24,
     30
    ],
-   "hint": "Sentinel Cathal is gathering the watch to go to the distorters' rift.",
+   "hint": "Sentinel Tigernach is gathering the watch to go to the distorters' rift.",
    "rest_s": 45,
    "giver": {
-    "name": "Sentinel Cathal",
+    "name": "Sentinel Tigernach",
     "template": 60165764,
     "level": 31,
-    "model": 387,
+    "model": 336,
     "equipment": "8ff82eba-56ee-4e7b-b447-0fb4d488fe42",
     "guild": "Sentinels of Tir Urphost",
     "health_mult": 4,
@@ -663,8 +663,8 @@
      "id": "g1",
      "type": "escort",
      "name": "The Road to Distorters' Rift",
-     "objective": "Go with Sentinel Cathal to the distorters' rift",
-     "announce": "Sentinel Cathal leads the sentinels of Tir Urphost to the distorters' rift.",
+     "objective": "Go with Sentinel Tigernach to the distorters' rift",
+     "announce": "Sentinel Tigernach leads the sentinels of Tir Urphost to the distorters' rift.",
      "radius": 60,
      "time_s": 1500,
      "path": [
@@ -735,8 +735,8 @@
        ]
       }
      ],
-     "success": "Sentinel Cathal reaches the distorters' rift. \"There they are. Clear them out!\"",
-     "fail": "Sentinel Cathal falls on the road. The others carry the body home.",
+     "success": "Sentinel Tigernach reaches the distorters' rift. \"There they are. Clear them out!\"",
+     "fail": "Sentinel Tigernach falls on the road. The others carry the body home.",
      "on_success": "g2",
      "on_fail": "o1",
      "reward": {
@@ -751,9 +751,9 @@
      "objective": "Clear the distorters' rift",
      "announce": "Clear the distorters' rift!",
      "center": [
-      1213,
-      681,
-      130.0
+      1264,
+      512,
+      143.6
      ],
      "radius": 60,
      "time_s": 1200,
@@ -794,9 +794,9 @@
      "objective": "Defeat the Great Distorter",
      "announce": "The Great Distorter stands at the distorters' rift. Bring friends.",
      "center": [
-      1213,
-      681,
-      130.0
+      1264,
+      512,
+      143.6
      ],
      "radius": 70,
      "time_s": 1200,
@@ -806,9 +806,9 @@
       "level": 32,
       "size": 70,
       "pos": [
-       1213,
-       681,
-       130.0
+       1264,
+       512,
+       143.6
       ],
       "health_mult": 2.5
      },
@@ -900,8 +900,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Cormac, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Cormac has come out to set the road to Tir Urphost right. The moheran distorters are coming back for it!",
+     "objective": "Protect Roadwarden Murchad, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Murchad has come out to set the road to Tir Urphost right. The moheran distorters are coming back for it!",
      "center": [
       1090,
       487,
@@ -910,7 +910,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Cormac",
+      "name": "Roadwarden Murchad",
       "level": 30,
       "pos": [
        1090,
@@ -964,7 +964,7 @@
      },
      "thanks": "\"That's done - the road to Tir Urphost is safe again. Thank you.\"",
      "success": "The moheran distorters break and scatter. The road to Tir Urphost is open again.",
-     "fail": "Roadwarden Cormac falls, and the moheran distorters take the road back.",
+     "fail": "Roadwarden Murchad falls, and the moheran distorters take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1016,8 +1016,8 @@
      "id": "t1",
      "type": "defend",
      "name": "Hold Moher Watchtower",
-     "objective": "Keep Sentinel Cinead alive while the storm-spirits attack the tower",
-     "announce": "A Norse raiding party has come up the watchtower road and is battering at the gate! Sentinel Cinead calls for every sword nearby.",
+     "objective": "Keep Sentinel Finan alive while the Norse raiders attack the tower",
+     "announce": "A Norse raiding party has come up the watchtower road and is battering at the gate! Sentinel Finan calls for every sword nearby.",
      "center": [
       802,
       376,
@@ -1029,7 +1029,7 @@
       "model": 321,
       "equipment": "ca535672-1cb0-4c0f-8c39-cfa0eb1ae470",
       "template": 60165764,
-      "name": "Sentinel Cinead",
+      "name": "Sentinel Finan",
       "level": 35,
       "pos": [
        807,
@@ -1101,8 +1101,8 @@
       }
      },
      "thanks": "\"The tower holds! Drinks are on me when the quartermaster isn't looking.\"",
-     "success": "The storm-spirits break off the attack. Moher Watchtower holds.",
-     "fail": "Moher Watchtower has fallen to the storm-spirits.",
+     "success": "The Norse raiders break off the attack. Moher Watchtower holds.",
+     "fail": "Moher Watchtower has fallen to the Norse raiders.",
      "on_success": "end",
      "on_fail": "c1",
      "reward": {
@@ -1168,7 +1168,7 @@
       "health_mult": 6,
       "guild": "the Saltwolves"
      },
-     "success": "The Storm-Rider is dead and the tower is ours - for now. They will be back.",
+     "success": "Hersir Gunnvor is dead and the tower is ours - for now. They will be back.",
      "fail": "",
      "on_success": "c2",
      "on_fail": "c1",
@@ -1182,8 +1182,8 @@
      "id": "c2",
      "type": "defend",
      "name": "Hold the Gate",
-     "objective": "Keep Sentinel Cinead alive until the garrison is back",
-     "announce": "Sentinel Cinead is raising the realm's colours again - and the storm-spirits are coming back for the tower!",
+     "objective": "Keep Sentinel Finan alive until the garrison is back",
+     "announce": "Sentinel Finan is raising the realm's colours again - and the Norse raiders are coming back for the tower!",
      "center": [
       802,
       376,
@@ -1195,7 +1195,7 @@
       "model": 321,
       "equipment": "ca535672-1cb0-4c0f-8c39-cfa0eb1ae470",
       "template": 60165764,
-      "name": "Sentinel Cinead",
+      "name": "Sentinel Finan",
       "level": 35,
       "pos": [
        807,
@@ -1268,7 +1268,7 @@
      },
      "thanks": "\"Moher Watchtower is ours again. The quartermaster will be glad to see you.\"",
      "success": "Moher Watchtower is held by the realm again. Its garrison and quartermaster are back.",
-     "fail": "Sentinel Cinead falls, and the storm-spirits take the tower back.",
+     "fail": "Sentinel Finan falls, and the Norse raiders take the tower back.",
      "on_success": "end",
      "on_fail": "c1",
      "reward": {
@@ -1402,9 +1402,9 @@
      "objective": "Drive the koalinth slinkers off the road to Tir Urphost",
      "announce": "With The Koalinth Landing lost, the koalinth slinkers have spread down onto the road to Tir Urphost and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      538,
-      818,
-      90.4
+      800,
+      800,
+      130.0
      ],
      "radius": 70,
      "count": 10,
@@ -1432,9 +1432,9 @@
       "name": "Koalinth slinker warleader",
       "level": 34,
       "pos": [
-       538,
-       818,
-       90.4
+       800,
+       800,
+       130.0
       ],
       "health_mult": 2
      },
@@ -1452,22 +1452,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Fiona, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Fiona has come out to set the road to Tir Urphost right. The koalinth slinkers are coming back for it!",
+     "objective": "Protect Roadwarden Liban, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Liban has come out to set the road to Tir Urphost right. The koalinth slinkers are coming back for it!",
      "center": [
-      538,
-      818,
-      90.4
+      800,
+      800,
+      130.0
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Fiona",
+      "name": "Roadwarden Liban",
       "level": 33,
       "pos": [
-       538,
-       818,
-       90.4
+       800,
+       800,
+       130.0
       ],
       "health_mult": 10
      },
@@ -1476,19 +1476,19 @@
       "count": 2,
       "from": [
        [
-        500,
-        894,
-        126.8
+        762,
+        876,
+        126.7
        ],
        [
-        457,
-        843,
-        89.4
+        719,
+        825,
+        115.9
        ],
        [
-        464,
-        777,
-        80.8
+        726,
+        759,
+        115.0
        ]
       ],
       "mobs": [
@@ -1512,7 +1512,7 @@
      },
      "thanks": "\"That's done - the road to Tir Urphost is safe again. Thank you.\"",
      "success": "The koalinth slinkers break and scatter. The road to Tir Urphost is open again.",
-     "fail": "Roadwarden Fiona falls, and the koalinth slinkers take the road back.",
+     "fail": "Roadwarden Liban falls, and the koalinth slinkers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1553,9 +1553,9 @@
      "objective": "Throw the Norse landing party back into the sea",
      "announce": "Longships have come out of the fog into the middle cove under the cliffs, and the Saltwolves are coming ashore! Throw them back before they get up the ravine!",
      "center": [
-      170,
-      630,
-      37.5
+      120,
+      520,
+      30.8
      ],
      "radius": 60,
      "time_s": 900,
@@ -1616,9 +1616,9 @@
      "objective": "Defeat Hersir Ketil Saltwolf",
      "announce": "Hersir Ketil Saltwolf wades ashore with an axe in each hand. 'The fog-man promised us an empty coast. Liar.' Bring friends.",
      "center": [
-      170,
-      630,
-      37.5
+      120,
+      520,
+      30.8
      ],
      "radius": 70,
      "time_s": 900,
@@ -1678,9 +1678,9 @@
      "objective": "Burn the Norse camp on the shingle",
      "announce": "The Norse have a camp on the shingle of the middle cove, and their raiding parties are loose on the cliff paths, the fields and the watchtower road. Burn them out!",
      "center": [
-      220,
-      650,
-      42.9
+      130,
+      540,
+      32.8
      ],
      "radius": 60,
      "count": 12,
@@ -1729,9 +1729,9 @@
       "name": "Hersir Ketil Saltwolf",
       "level": 34,
       "pos": [
-       220,
-       650,
-       42.9
+       130,
+       540,
+       32.8
       ],
       "health_mult": 2.2,
       "guild": "the Saltwolves"
@@ -1772,23 +1772,23 @@
      "id": "n1",
      "type": "defend",
      "name": "The Doubles",
-     "objective": "Keep Druid Tobryn alive while he sings the fetches away",
-     "announce": "Fetches are walking into Tir Urphost out of the fog - doubles of the townsfolk, every one smiling. Druid Tobryn is singing them back to the dark. Keep them off him!",
+     "objective": "Keep Seer Damnat alive while she sings the fetches away",
+     "announce": "Fetches are walking into Tir Urphost out of the fog - doubles of the townsfolk, every one smiling. Seer Damnat is singing them back to the dark. Keep them off him!",
      "center": [
-      670,
-      510,
-      142.8
+      610,
+      645,
+      130.3
      ],
      "radius": 60,
      "duration_s": 150,
      "protect": {
       "template": 60163820,
-      "name": "Druid Tobryn's singer",
+      "name": "Seer Damnat",
       "level": 30,
       "pos": [
-       670,
-       510,
-       142.8
+       610,
+       645,
+       130.3
       ],
       "health_mult": 8,
       "guild": "the Seers of Moher",
@@ -1800,19 +1800,19 @@
       "count": 3,
       "from": [
        [
-        600,
-        560,
-        134.8
+        540,
+        695,
+        110.4
        ],
        [
-        740,
-        560,
-        133.1
+        680,
+        695,
+        126.3
        ],
        [
-        670,
-        440,
-        142.0
+        610,
+        575,
+        134.5
        ]
       ],
       "mobs": [
@@ -1870,11 +1870,11 @@
      "type": "boss",
      "name": "the Grey Man's Fetch",
      "objective": "Destroy the Grey Man's Fetch",
-     "announce": "The last fetch is the Grey Man's own double, come to see who's stopping him. Bring friends.",
+     "announce": "The last fetch is the Grey Man's own double - a death he still owes this coast. Bring friends.",
      "center": [
-      670,
-      510,
-      142.8
+      610,
+      645,
+      130.3
      ],
      "radius": 70,
      "time_s": 900,
@@ -1920,13 +1920,13 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Fetches Walk Tir Urphost",
-     "objective": "Drive the fetches out of Tir Urphost",
+     "name": "The Fetches Walk the Burnt Farm",
+     "objective": "Drive the fetches off the burnt farm",
      "announce": "The fetches walk Tir Urphost's lanes, and the townsfolk have shut themselves in. Drive them out!",
      "center": [
-      670,
-      510,
-      142.8
+      565,
+      695,
+      111.3
      ],
      "radius": 60,
      "count": 8,
@@ -1956,9 +1956,9 @@
       "name": "fetch-warden",
       "level": 31,
       "pos": [
-       670,
-       510,
-       142.8
+       565,
+       695,
+       111.3
       ],
       "health_mult": 2
      },
@@ -2076,11 +2076,11 @@
      "type": "boss",
      "name": "the Wrecker-Chief",
      "objective": "Defeat the Wrecker-Chief",
-     "announce": "The wreckers' chief, a cliff dweller with a sack of Norse silver on his belt, comes up the cliff path for whoever spoiled his night. Bring friends.",
+     "announce": "The wreckers' chief, a cliff dweller with a sack of pale silver bars, each punched with a raven, on his belt, comes up the cliff path for whoever spoiled his night. Bring friends.",
      "center": [
-      340,
-      700,
-      53.9
+      350,
+      570,
+      69.2
      ],
      "radius": 70,
      "time_s": 900,
@@ -2106,7 +2106,7 @@
        }
       ]
      },
-     "success": "The Wrecker-Chief falls. His sack spills Norse silver over the rocks.",
+     "success": "The Wrecker-Chief falls. His sack spills pale silver over the rocks.",
      "fail": "The Wrecker-Chief gets away along the cliffs.",
      "on_success": "end",
      "on_fail": "end",
@@ -2262,7 +2262,7 @@
    "rest_s": 15,
    "start": "p1",
    "giver": {
-    "name": "Watch-Sergeant Aedan",
+    "name": "Watch-Sergeant Baetan",
     "level": 33,
     "pos": [
      450,
@@ -2271,7 +2271,7 @@
     ],
     "health_mult": 3,
     "template": 60165769,
-    "model": 328,
+    "model": 322,
     "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
     "guild": "the Watch of Moher",
     "greet": "Jarl Hrafn's longphort sits in the north-west cove like a tick on a dog. Four at least - bots and all - and when you're ready, say [burn the longphort].",
@@ -2440,7 +2440,7 @@
      "id": "x1",
      "type": "defend",
      "name": "The Beacon",
-     "objective": "Keep Beacon-Keeper Niamh alive at the Cliff Beacon",
+     "objective": "Keep Beacon-Keeper Midnat alive at the Cliff Beacon",
      "announce": "Longships in the cove! Every Norseman Ulf could find. Hold the beacon!",
      "center": [
       190,
@@ -2454,7 +2454,7 @@
       "model": 328,
       "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
       "guild": "the Watch of Moher",
-      "name": "Beacon-Keeper Niamh",
+      "name": "Beacon-Keeper Midnat",
       "level": 32,
       "pos": [
        190,
@@ -2637,7 +2637,7 @@
   ],
   "criers": [],
   "bots_go_after_m": 30,
-  "open_text": "Hear me! The Watch of Moher means to burn Jarl Hrafn's longphort out of the north-west cove! Watch-Sergeant Aedan waits on the cliff top above it. If no one leads within the half-hour, the Watch goes without you.",
+  "open_text": "Hear me! The Watch of Moher means to burn Jarl Hrafn's longphort out of the north-west cove! Watch-Sergeant Baetan waits on the cliff top above it. If no one leads within the half-hour, the Watch goes without you.",
   "taken_text": "The longphort is burning! The Watch holds the north-west cove and the Cliff Beacon is lit - go and see.",
   "repelled_text": "The attack on the longphort has been thrown back. The Saltwolves grow bolder.",
   "raid_text": "A red sail in the fog: the Norse are coming back for the cove!",
@@ -2670,7 +2670,7 @@
   "camp_npcs": [
    {
     "kind": "marks",
-    "name": "Watch-Quartermaster Fiachna",
+    "name": "Cove-Quartermaster Rigan",
     "level": 32,
     "pos": [
      215,
@@ -2678,7 +2678,7 @@
      38.4
     ],
     "template": 60165769,
-    "model": 328,
+    "model": 320,
     "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
     "guild": "the Watch of Moher",
     "greet": "Cove-only stock, for those who burned the longphort and those who hold the beacon.",
@@ -2711,7 +2711,7 @@
    },
    {
     "kind": "coin",
-    "name": "Healer Brigid",
+    "name": "Healer Craebnat",
     "model": 365,
     "level": 28,
     "pos": [
@@ -2755,7 +2755,7 @@
    },
    {
     "kind": "idle",
-    "name": "Beacon-Keeper Niamh",
+    "name": "Beacon-Keeper Midnat",
     "level": 32,
     "pos": [
      190,

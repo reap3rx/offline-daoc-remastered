@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace DOL.GS
 {
@@ -43,6 +45,23 @@ namespace DOL.GS
 
         /// <summary>An event stage's experience at your level (before the server's xp rate and the contribution medal).</summary>
         public static long EventStage(int level, double pct) => Pay(level, pct, StageMinutesPerPct, EventBonus);
+
+        /// <summary>(claude 2026-12-11, bug doc: breadcrumb XP) "Breadcrumb or crier quests give way too much experience.
+        /// Should be none or very minimal." A quest that is only walking and talking - every step a talk or a reach (no
+        /// kill, search, encounter, choice, scene or companion), which takes in a town crier's "Word for ..." - pays one
+        /// even-con monster's worth at your level, whatever its file says.</summary>
+        public static bool IsBreadcrumb(IEnumerable<string> stepTypes)
+        {
+            var types = stepTypes?.Select(t => (t ?? "").ToLowerInvariant()).ToList();
+            return types != null && types.Count > 0 && types.All(t => t is "talk" or "reach");
+        }
+
+        /// <summary>A breadcrumb's experience at your level (before the server's xp rate): one even-con monster.</summary>
+        public static long Breadcrumb(int level, double pct) => level < 1 || level >= 50 || pct <= 0 ? 0 : MonsterXp(level);
+
+        /// <summary>A story quest's experience at your level (before the server's xp rate): a breadcrumb's, or a quest's.</summary>
+        public static long StoryQuest(int level, double pct, IEnumerable<string> stepTypes) =>
+            IsBreadcrumb(stepTypes) ? Math.Min(Breadcrumb(level, pct), Quest(level, pct)) : Quest(level, pct);
 
         static long Pay(int level, double pct, double minutesPerPct, double bonus)
         {

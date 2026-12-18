@@ -2,7 +2,7 @@
  "zone": 103,
  "region": 100,
  "name": "Gotar",
- "lore": "Gotar: Fort Atla on the north lakes and Nalliten on the east, wild country between. Gjalpinulva's drakulv buy the svartalf outcasts with scale and gold, and their scale-traders camp on the trade road by the old svartalf post with a dragon-preacher. A wreck off the east shore was carrying scale north; envy drakelings creep up from the south, and half the seithkona at the circle sing for the dragon now.",
+ "lore": "Gotar: Fort Atla on the north lakes and Nalliten on the east, wild country between. Gjalpinulva's drakulv buy the svartalf outcasts with scale and gold, paid through Kethrek of the Scale-Purse, and their scale-traders camp on the trade road by the old svartalf post with a dragon-preacher. A wreck off the east shore was carrying scale north; envy drakelings creep up from the south, and half the seithkona at the circle sing for the dragon now.",
  "chains": [
   {
    "id": "gotar_drowned_ship",
@@ -28,11 +28,11 @@
      "type": "cull",
      "name": "Clear Wreck",
      "objective": "Clear the wreck",
-     "announce": "Captain Hrafn's crew have climbed out of the wreck to find a new ship. Send them back to the sea.",
+     "announce": "Starkad's drowned shipmates have climbed out of the wreck to find a new ship. Send them back to the sea.",
      "center": [
-      1057,
-      584,
-      118.9
+      1224,
+      693,
+      111.6
      ],
      "radius": 60,
      "time_s": 1200,
@@ -65,7 +65,7 @@
        "model": 902
       }
      ],
-     "success": "You have cleared the wreck. Captain Hrafn of the Drowned comes out to fight.",
+     "success": "You have cleared the wreck. Starkad the Mate, of the Drowned comes out to fight.",
      "fail": "They hold the wreck. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -77,25 +77,25 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Captain Hrafn of the Drowned",
-     "objective": "Defeat Captain Hrafn of the Drowned",
-     "announce": "Captain Hrafn of the Drowned stands at the wreck. Bring friends.",
+     "name": "Starkad the Mate, of the Drowned",
+     "objective": "Defeat Starkad the Mate, of the Drowned",
+     "announce": "Starkad the Mate, of the Drowned stands at the wreck. Bring friends.",
      "center": [
-      1057,
-      584,
-      118.9
+      1224,
+      693,
+      111.6
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 60166181,
-      "name": "Captain Hrafn of the Drowned",
+      "name": "Starkad the Mate, of the Drowned",
       "level": 6,
       "size": 67,
       "pos": [
-       1057,
-       584,
-       118.9
+       1224,
+       693,
+       111.6
       ],
       "health_mult": 2.2
      },
@@ -113,8 +113,8 @@
        }
       ]
      },
-     "success": "Captain Hrafn of the Drowned falls. The way is safe again.",
-     "fail": "Captain Hrafn of the Drowned slips away - for now.",
+     "success": "Starkad the Mate, of the Drowned falls. The way is safe again.",
+     "fail": "Starkad the Mate, of the Drowned slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -136,9 +136,9 @@
      "objective": "Drive the skeletal seafarers off the road to Fort Atla",
      "announce": "With The Drowned Ship lost, the skeletal seafarers have spread down onto the road to Fort Atla and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      813,
-      674,
-      112.6
+      710,
+      460,
+      115.7
      ],
      "radius": 70,
      "count": 10,
@@ -175,9 +175,9 @@
       "name": "Skeletal seafarer warleader",
       "level": 6,
       "pos": [
-       813,
-       674,
-       112.6
+       710,
+       460,
+       115.7
       ],
       "health_mult": 2
      },
@@ -198,9 +198,9 @@
      "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Hild has come out to set the road to Fort Atla right. The skeletal seafarers are coming back for it!",
      "center": [
-      813,
-      674,
-      112.6
+      710,
+      460,
+      115.7
      ],
      "radius": 70,
      "duration_s": 120,
@@ -208,9 +208,9 @@
       "name": "Roadwarden Hild",
       "level": 5,
       "pos": [
-       813,
-       674,
-       112.6
+       710,
+       460,
+       115.7
       ],
       "health_mult": 10
      },
@@ -219,19 +219,19 @@
       "count": 2,
       "from": [
        [
-        848,
-        597,
-        111.2
+        741.2,
+        381.6,
+        125.4
        ],
        [
-        893,
-        645,
-        98.7
+        790,
+        431,
+        112.3
        ],
        [
-        890,
-        711,
-        109.6
+        787,
+        497,
+        113.4
        ]
       ],
       "mobs": [
@@ -297,9 +297,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Asa the Net-Mender",
-     "objective": "Protect Asa the Net-Mender, who is saving the village nets",
-     "announce": "The hobgoblins are coming to cut the village nets again. Asa won't leave them - keep the hobgoblins off her.",
+     "name": "Protect Yrsa the Net-Mender",
+     "objective": "Protect Yrsa the Net-Mender, who is saving the village nets",
+     "announce": "The hobgoblins are coming to cut the village nets again. Yrsa won't leave them - keep the hobgoblins off her.",
      "center": [
       617,
       1245,
@@ -308,7 +308,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Asa the Net-Mender",
+      "name": "Yrsa the Net-Mender",
       "level": 8,
       "model": 138,
       "equipment": "c91fade1-6775-4be8-8493-4dc9fb882b2b",
@@ -378,8 +378,8 @@
        "say": "Hobgoblin brats come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Asa the Net-Mender. \"They came from over there - let's finish this.\"",
-     "fail": "Asa the Net-Mender falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Yrsa the Net-Mender. \"They came from over there - let's finish this.\"",
+     "fail": "Yrsa the Net-Mender falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -428,7 +428,7 @@
        ]
       }
      ],
-     "success": "You have cleared the net-drying racks. Snaggletooth comes out to fight.",
+     "success": "You have cleared the net-drying racks. Gapetooth comes out to fight.",
      "fail": "They hold the net-drying racks. They will be bolder next time.",
      "on_success": "d3",
      "on_fail": "end",
@@ -440,9 +440,9 @@
     {
      "id": "d3",
      "type": "boss",
-     "name": "Snaggletooth",
-     "objective": "Defeat Snaggletooth",
-     "announce": "Snaggletooth stands at the net-drying racks. Bring friends.",
+     "name": "Gapetooth",
+     "objective": "Defeat Gapetooth",
+     "announce": "Gapetooth stands at the net-drying racks. Bring friends.",
      "center": [
       1000,
       1180,
@@ -452,7 +452,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60162172,
-      "name": "Snaggletooth",
+      "name": "Gapetooth",
       "level": 9,
       "size": 70,
       "pos": [
@@ -476,8 +476,8 @@
        }
       ]
      },
-     "success": "Snaggletooth falls. The way is safe again.",
-     "fail": "Snaggletooth slips away - for now.",
+     "success": "Gapetooth falls. The way is safe again.",
+     "fail": "Gapetooth slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -499,9 +499,9 @@
      "objective": "Drive the hobgoblin prowlers off the road to Nalliten",
      "announce": "With The Hobgoblin Raid lost, the hobgoblin prowlers have spread down onto the road to Nalliten and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1351,
-      1013,
-      115.4
+      1240,
+      1250,
+      116.5
      ],
      "radius": 70,
      "count": 10,
@@ -537,9 +537,9 @@
       "name": "Hobgoblin prowler warleader",
       "level": 9,
       "pos": [
-       1351,
-       1013,
-       115.4
+       1240,
+       1250,
+       116.5
       ],
       "health_mult": 2
      },
@@ -560,9 +560,9 @@
      "objective": "Protect Roadwarden Sten, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Sten has come out to set the road to Nalliten right. The hobgoblin prowlers are coming back for it!",
      "center": [
-      1351,
-      1013,
-      115.4
+      1240,
+      1250,
+      116.5
      ],
      "radius": 70,
      "duration_s": 120,
@@ -570,9 +570,9 @@
       "name": "Roadwarden Sten",
       "level": 8,
       "pos": [
-       1351,
-       1013,
-       115.4
+       1240,
+       1250,
+       116.5
       ],
       "health_mult": 10,
       "model": 138,
@@ -583,19 +583,19 @@
       "count": 2,
       "from": [
        [
-        1311,
-        1088,
-        109.0
+        1200,
+        1325,
+        117.8
        ],
        [
-        1270,
-        1036,
-        112.0
+        1165.0,
+        1273.0,
+        111.8
        ],
        [
-        1278,
-        970,
-        117.3
+        1167,
+        1207,
+        110.1
        ]
       ],
       "mobs": [
@@ -659,7 +659,7 @@
      405,
      110.7
     ],
-    "greet": "The wildlings have been setting their wolves on our hunters. I'm going to have a word with their chieftain - with my axe. Coming? Tell me when you're [ready].",
+    "greet": "The wildlings have been setting their wolves on our hunters. I'm going to drive them off their second fire, out west of the road, and have a word with their chieftain - not a slaughter, mind; there are little ones. Coming? Tell me when you're [ready].",
     "accept": "ready",
     "reply": "Good. Stay close - they will have watchers out. With me!",
     "busy": "We've only just come back. Give my people a while to rest, then find me again.",
@@ -682,8 +682,8 @@
      "id": "g1",
      "type": "escort",
      "name": "The Road to Wildling Camp",
-     "objective": "Go with Flayer Kegnar to the wildling camp",
-     "announce": "Flayer Kegnar marches out of Fort Atla to the wildling camp.",
+     "objective": "Go with Flayer Kegnar to the wildlings' second fire",
+     "announce": "Flayer Kegnar marches out of Fort Atla to the wildlings' second fire.",
      "radius": 60,
      "time_s": 1500,
      "path": [
@@ -743,7 +743,7 @@
        ]
       }
      ],
-     "success": "Flayer Kegnar reaches the wildling camp. \"There they are. Clear them out!\"",
+     "success": "Flayer Kegnar reaches the wildling camp. \"There they are. Drive them back from it - and mind the little ones!\"",
      "fail": "Flayer Kegnar falls on the road. The others carry the body home.",
      "on_success": "g2",
      "on_fail": "o1",
@@ -756,8 +756,8 @@
      "id": "g2",
      "type": "cull",
      "name": "Clear Wildling Camp",
-     "objective": "Clear the wildling camp",
-     "announce": "Clear the wildling camp!",
+     "objective": "Drive the wildlings off their second fire",
+     "announce": "Drive the wildlings off their second fire!",
      "center": [
       360,
       581,
@@ -793,7 +793,7 @@
        ]
       }
      ],
-     "success": "You have cleared the wildling camp. Wildling Chieftain Skarn comes out to fight.",
+     "success": "You have driven them off the second fire. Wildling Chieftain Alrek comes out with his spear and stands between you and the fire. It's the last warm place they have.",
      "fail": "They hold the wildling camp. They will be bolder next time.",
      "on_success": "g3",
      "on_fail": "end",
@@ -805,9 +805,9 @@
     {
      "id": "g3",
      "type": "boss",
-     "name": "Wildling Chieftain Skarn",
-     "objective": "Defeat Wildling Chieftain Skarn",
-     "announce": "Wildling Chieftain Skarn stands at the wildling camp. Bring friends.",
+     "name": "Wildling Chieftain Alrek",
+     "objective": "Defeat Wildling Chieftain Alrek",
+     "announce": "Wildling Chieftain Alrek stands at the wildlings' second fire. Bring friends.",
      "center": [
       360,
       581,
@@ -817,7 +817,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60167946,
-      "name": "Wildling Chieftain Skarn",
+      "name": "Wildling Chieftain Alrek",
       "level": 16,
       "size": 83,
       "pos": [
@@ -841,8 +841,8 @@
        }
       ]
      },
-     "success": "Wildling Chieftain Skarn falls. Fort Atla will hear of this in the taverns tonight.",
-     "fail": "Wildling Chieftain Skarn slips away - for now.",
+     "success": "Wildling Chieftain Alrek falls. Fort Atla will hear of this in the taverns tonight.",
+     "fail": "Wildling Chieftain Alrek slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1139,9 +1139,9 @@
      "objective": "Drive the wood imps off the road to Nalliten",
      "announce": "With The Imp Revel lost, the wood imps have spread down onto the road to Nalliten and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      974,
-      987,
-      115.5
+      965,
+      1020,
+      116.1
      ],
      "radius": 70,
      "count": 10,
@@ -1169,9 +1169,9 @@
       "name": "Wood imp warleader",
       "level": 7,
       "pos": [
-       974,
-       987,
-       115.5
+       965,
+       1020,
+       116.1
       ],
       "health_mult": 2
      },
@@ -1192,9 +1192,9 @@
      "objective": "Protect Roadwarden Sten, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Sten has come out to set the road to Nalliten right. The wood imps are coming back for it!",
      "center": [
-      974,
-      987,
-      115.5
+      965,
+      1020,
+      116.1
      ],
      "radius": 70,
      "duration_s": 120,
@@ -1202,9 +1202,9 @@
       "name": "Roadwarden Sten",
       "level": 6,
       "pos": [
-       974,
-       987,
-       115.5
+       965,
+       1020,
+       116.1
       ],
       "health_mult": 10
      },
@@ -1213,19 +1213,19 @@
       "count": 2,
       "from": [
        [
-        907,
-        1039,
-        112.6
+        898,
+        1072,
+        116.5
        ],
        [
-        889,
-        975,
-        116.7
+        880,
+        1008,
+        118.7
        ],
        [
-        923,
-        918,
-        92.7
+        914,
+        951,
+        111.7
        ]
       ],
       "mobs": [
@@ -1286,9 +1286,9 @@
      "objective": "Break the caravan's svartalf outriders on the trade road",
      "announce": "A drakulv scale-caravan is coming up Gotar's trade road from the south! Huscarl Hallbjorn wants it stopped - break its outriders!",
      "center": [
-      820,
-      1180,
-      113.3
+      700,
+      1170,
+      116.1
      ],
      "radius": 90,
      "time_s": 900,
@@ -1340,62 +1340,60 @@
      "objective": "Hunt down Scale-Master Naudr on the trade road",
      "announce": "Scale-Master Naudr, a svartalf in mail of red dragon-scale, walking beside his wagons up the road: 'The Mother pays in gold. What do you pay in?' He walks the road between his wagons and the svartalf post - hunt him down. Bring friends.",
      "center": [
-      820,
-      1180,
-      113.3
+      700,
+      1170,
+      116.1
      ],
      "radius": 110,
      "time_s": 1500,
      "path": [
       [
-       735,
-       1080,
-       116.9
+       720,
+       1100
+      ],
+      [
+       752,
+       1022
       ],
       [
        650,
-       980,
-       118.3
+       1015
       ],
       [
-       600,
-       893,
-       121.3
+       560,
+       960
       ],
       [
-       550,
-       807,
-       112.6
+       540,
+       850
       ],
       [
-       500,
+       530,
+       760
+      ],
+      [
+       540,
+       850
+      ],
+      [
+       560,
+       960
+      ],
+      [
+       650,
+       1015
+      ],
+      [
+       752,
+       1022
+      ],
+      [
        720,
-       119.7
+       1100
       ],
       [
-       564,
-       812,
-       116.3
-      ],
-      [
-       628,
-       904,
-       121.2
-      ],
-      [
-       692,
-       996,
-       115.8
-      ],
-      [
-       756,
-       1088,
-       116.0
-      ],
-      [
-       820,
-       1180,
-       113.3
+       700,
+       1170
       ]
      ],
      "boss": {
@@ -1404,9 +1402,9 @@
       "level": 22,
       "size": 70,
       "pos": [
-       820,
-       1180,
-       113.3
+       700,
+       1170,
+       116.1
       ],
       "health_mult": 2.2,
       "guild": "of the Scale-Traders"
@@ -1435,7 +1433,7 @@
        }
       ]
      },
-     "success": "Naudr falls in the road, and his wagons stop. They're full of dragon-scale - warm, every one - and a letter bound for Malmohus.",
+     "success": "Naudr leaves his wagons in the road and runs for the post, shouting about the hand. They're full of dragon-scale - warm, every one - and a letter bound for Malmohus.",
      "fail": "Naudr gets his wagons to the svartalf post, and the scale goes north.",
      "on_success": "end",
      "on_fail": "end",
@@ -1455,7 +1453,9 @@
         "silver_chance": 20
        }
       ]
-     }
+     },
+     "yield_at": 25,
+     "yield_says": "Naudr throws his hands up. 'Not in the road! I'm under the hand -' and he runs for the post."
     }
    ]
   },
@@ -1482,12 +1482,12 @@
      "id": "b1",
      "type": "defend",
      "name": "The Skald's Verse",
-     "objective": "Keep Skald Ingvild alive while she sings the drowned to rest",
-     "announce": "The wreck's bell is ringing and the drowned are coming ashore! Skald Ingvild of Fort Atla is on the beach singing them to rest - keep her alive!",
+     "objective": "Keep Skald Bergljot alive while she sings the drowned to rest",
+     "announce": "The wreck's bell is ringing and the drowned are coming ashore! Skald Bergljot of Fort Atla, old Hrafn's pupil, is on the beach singing them to rest - keep her alive!",
      "center": [
-      990,
-      400,
-      115.0
+      1010,
+      520,
+      116.0
      ],
      "radius": 70,
      "duration_s": 180,
@@ -1495,12 +1495,12 @@
       "template": 60157473,
       "model": 168,
       "guild": "King Eirik's Huscarls",
-      "name": "Skald Ingvild",
+      "name": "Skald Bergljot",
       "level": 17,
       "pos": [
-       990,
-       400,
-       115.0
+       1010,
+       520,
+       116.0
       ],
       "health_mult": 8
      },
@@ -1509,19 +1509,19 @@
       "count": 3,
       "from": [
        [
+        1050,
+        520,
+        114.2
+       ],
+       [
+        1045,
+        540,
+        118.3
+       ],
+       [
         1030,
-        400,
-        112.0
-       ],
-       [
-        1025,
-        420,
-        112.3
-       ],
-       [
-        1010,
-        435,
-        111.7
+        555,
+        119.5
        ]
       ],
       "mobs": [
@@ -1560,7 +1560,7 @@
      },
      "thanks": "\"Every drowned man deserves a verse. Even the ones who row for dragons.\"",
      "success": "The drowned lie down in the surf one by one - all but the last, who walks up out of the sea with the ship's wheel still in his hands.",
-     "fail": "Ingvild falls, and the drowned walk inland.",
+     "fail": "Bergljot falls, and the drowned walk inland.",
      "on_success": "b2",
      "on_fail": "end",
      "reward": {
@@ -1574,11 +1574,11 @@
      "type": "boss",
      "name": "the Drowned Steersman",
      "objective": "Defeat the Drowned Steersman",
-     "announce": "The Drowned Steersman, weed in his ribs, a red scale nailed to his wheel: 'We carried her scale. We were promised the shore.'",
+     "announce": "The Drowned Steersman, weed in his ribs, a red scale nailed to his wheel: 'We carried her scale. We were promised a place by the fire.'",
      "center": [
-      990,
-      400,
-      115.0
+      1010,
+      520,
+      116.0
      ],
      "radius": 80,
      "time_s": 1200,
@@ -1588,9 +1588,9 @@
       "level": 19,
       "size": 65,
       "pos": [
-       990,
-       400,
-       115.0
+       1010,
+       520,
+       116.0
       ],
       "health_mult": 2.2,
       "guild": "of the wreck"
@@ -1611,7 +1611,7 @@
        }
       ]
      },
-     "success": "The Steersman falls, and the bell out at sea stops ringing.",
+     "success": "The Steersman sinks back into the surf with his wheel, and the bell stops - for now. He'll walk while the bell rings.",
      "fail": "The Steersman walks back into the sea, and the bell rings on.",
      "on_success": "end",
      "on_fail": "end",

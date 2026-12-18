@@ -39,14 +39,14 @@ namespace DOL.GS
 			if (!base.Interact(player))
 				return false;
 
-			SayTo(player, "Greetings, " + player.Name +
+			SayTo(player, ClosedLands.StripMenu("Greetings, " + player.Name +
 			              " I am able to channel energy to transport you to distant lands. I can send you to the following locations:\n\n" +
 			              "[Druim Ligen] in Connacht or \n[Druim Cain] in Bri Leith\n" +
 			              "[Shannon Estuary] watchtower\n" +
 			              "[Domnann] Grove in the [Shrouded Isles]\n" +
 			              "[Tir na Nog] our glorious capital\n" +
 			              "[Entrance] to the areas of [housing]\n\n" +
-			              "Or one of the many [towns] throughout Hibernia");
+			              "Or one of the many [towns] throughout Hibernia"));
 			return true;
 		}
 
@@ -57,6 +57,12 @@ namespace DOL.GS
 		/// <param name="subSelection"></param>
 		protected override void OnSubSelectionPicked(GamePlayer player, DbTeleport subSelection)
 		{
+			if (ClosedLands.IsClosedChoice(subSelection.TeleportID))      // (owner 2026-12-13)
+			{
+				SayTo(player, ClosedLands.Line);
+				return;
+			}
+
 			switch (subSelection.TeleportID.ToLower())
 			{
 				case "shrouded isles":

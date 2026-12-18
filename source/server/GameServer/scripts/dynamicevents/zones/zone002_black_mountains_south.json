@@ -2,7 +2,7 @@
  "zone": 2,
  "region": 1,
  "name": "Black Mtns. South",
- "lore": "The southern Black Mountains: Humberton keep and Ludlow town, the river and its goblin fishers, and Vetusta Abbey in the south - where Bishop Burhoff has filled the cloister with red-corded brothers and driven the true monks out. The goblins of Tepok's Mine have dug into a cairn of Arthur's dead from Mount Badon, and somebody is buying the bones.",
+ "lore": "The southern Black Mountains: Humberton keep and Ludlow town, the river and its goblin fishers, and Vetusta Abbey in the south - where Bishop Burhoff has filled the cloister with red-corded brothers and driven the true monks out.",
  "chains": [
   {
    "id": "black_mountains_south_goblin_fishers",
@@ -11,7 +11,7 @@
     4,
     6
    ],
-   "hint": "Nets across the river at the drowned reach - and the fishermen in them aren't breathing...",
+   "hint": "Nets across the river at the goblin weir - and the fishermen in them aren't breathing...",
    "rest_s": 45,
    "first_delay_s": [
     120,
@@ -30,9 +30,9 @@
      "objective": "Clear the goblin weir",
      "announce": "The goblin fishers have dammed the river with nets and stakes, and the mill below has run dry. Clear the weir.",
      "center": [
-      436,
-      708,
-      42.1
+      482,
+      742,
+      57.3
      ],
      "radius": 60,
      "time_s": 1200,
@@ -80,9 +80,9 @@
      "objective": "Defeat Gruk the Net-Master",
      "announce": "Gruk the Net-Master stands at the goblin weir. Bring friends.",
      "center": [
-      436,
-      708,
-      42.1
+      482,
+      742,
+      57.3
      ],
      "radius": 70,
      "time_s": 1200,
@@ -92,9 +92,9 @@
       "level": 7,
       "size": 57,
       "pos": [
-       436,
-       708,
-       42.1
+       482,
+       742,
+       57.3
       ],
       "health_mult": 1.8
      },
@@ -131,13 +131,13 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Goblin Fishermans Hold the Road to Humberton Village",
-     "objective": "Drive the goblin fishermans off the road to Humberton Village",
-     "announce": "With The Goblin Fishers lost, the goblin fishermans have spread down onto the road to Humberton Village and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "The Goblin Fishermen Hold the Road to Humberton Village",
+     "objective": "Drive the goblin fishermen off the road to Humberton Village",
+     "announce": "With The Goblin Fishers lost, the goblin fishermen have spread down onto the road to Humberton Village and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      446,
-      779,
-      58.1
+      800,
+      1000,
+      72.4
      ],
      "radius": 70,
      "count": 10,
@@ -173,13 +173,13 @@
       "name": "Goblin fisherman warleader",
       "level": 7,
       "pos": [
-       446,
-       779,
-       58.1
+       800,
+       1000,
+       72.4
       ],
       "health_mult": 2
      },
-     "success": "The goblin fishermans are gone from the road to Humberton Village. It will need setting right.",
+     "success": "The goblin fishermen are gone from the road to Humberton Village. It will need setting right.",
      "fail": "",
      "on_success": "o2",
      "on_fail": "o1",
@@ -193,22 +193,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Hal, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hal has come out to set the road to Humberton Village right. The goblin fishermans are coming back for it!",
+     "objective": "Protect Roadwarden Wulfric, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Wulfric has come out to set the road to Humberton Village right. The goblin fishermen are coming back for it!",
      "center": [
-      446,
-      779,
-      58.1
+      800,
+      1000,
+      72.4
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Hal",
+      "name": "Roadwarden Wulfric",
       "level": 6,
       "pos": [
-       446,
-       779,
-       58.1
+       800,
+       1000,
+       72.4
       ],
       "health_mult": 10
      },
@@ -217,19 +217,19 @@
       "count": 2,
       "from": [
        [
-        416,
-        749,
-        54.3
+        751.2,
+        963.2,
+        127.6
        ],
        [
-        476,
-        809,
-        60.4
+        835.6,
+        1032.1,
+        81.7
        ],
        [
-        416,
-        814,
-        58.1
+        770,
+        1035,
+        60.8
        ]
       ],
       "mobs": [
@@ -260,8 +260,8 @@
       ]
      },
      "thanks": "\"That's done - the road to Humberton Village is safe again. Thank you.\"",
-     "success": "The goblin fishermans break and scatter. The road to Humberton Village is open again.",
-     "fail": "Roadwarden Hal falls, and the goblin fishermans take the road back.",
+     "success": "The goblin fishermen break and scatter. The road to Humberton Village is open again.",
+     "fail": "Roadwarden Wulfric falls, and the goblin fishermen take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -412,7 +412,7 @@
        "model": 189
       }
      ],
-     "success": "You have cleared the carter's road. Brannoc Redbeard comes out to fight.",
+     "success": "You have cleared the carter's road. Bratt Redbeard comes out to fight.",
      "fail": "They hold the carter's road. They will be bolder next time.",
      "on_success": "d3",
      "on_fail": "end",
@@ -424,9 +424,9 @@
     {
      "id": "d3",
      "type": "boss",
-     "name": "Brannoc Redbeard",
-     "objective": "Defeat Brannoc Redbeard",
-     "announce": "Brannoc Redbeard stands at the carter's road. Bring friends.",
+     "name": "Bratt Redbeard",
+     "objective": "Defeat Bratt Redbeard",
+     "announce": "Bratt Redbeard stands at the carter's road. Bring friends.",
      "center": [
       1463,
       397,
@@ -436,7 +436,7 @@
      "time_s": 1200,
      "boss": {
       "template": 12199,
-      "name": "Brannoc Redbeard",
+      "name": "Bratt Redbeard",
       "level": 9,
       "size": 58,
       "pos": [
@@ -461,8 +461,8 @@
        }
       ]
      },
-     "success": "Brannoc Redbeard falls. The way is safe again.",
-     "fail": "Brannoc Redbeard slips away - for now.",
+     "success": "Bratt Redbeard falls. The way is safe again.",
+     "fail": "Bratt Redbeard slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -480,13 +480,13 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Red Dwarf Thiefs Hold the Road to Humberton Village",
-     "objective": "Drive the red dwarf thiefs off the road to Humberton Village",
-     "announce": "With The Red Dwarf Raid lost, the red dwarf thiefs have spread down onto the road to Humberton Village and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "The Red Dwarf Thieves Hold the Road to Humberton Village",
+     "objective": "Drive the red dwarf thieves off the road to Humberton Village",
+     "announce": "With The Red Dwarf Raid lost, the red dwarf thieves have spread down onto the road to Humberton Village and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1265,
-      540,
-      49.8
+      1345,
+      165,
+      78.7
      ],
      "radius": 70,
      "count": 10,
@@ -515,14 +515,14 @@
       "name": "Red dwarf thief warleader",
       "level": 9,
       "pos": [
-       1216,
-       779,
-       158.5
+       1345,
+       165,
+       78.7
       ],
       "health_mult": 2,
       "model": 188
      },
-     "success": "The red dwarf thiefs are gone from the road to Humberton Village. It will need setting right.",
+     "success": "The red dwarf thieves are gone from the road to Humberton Village. It will need setting right.",
      "fail": "",
      "on_success": "o2",
      "on_fail": "o1",
@@ -536,22 +536,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Edith, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Edith has come out to set the road to Humberton Village right. The red dwarf thiefs are coming back for it!",
+     "objective": "Protect Roadwarden Elswyth, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Elswyth has come out to set the road to Humberton Village right. The red dwarf thieves are coming back for it!",
      "center": [
-      1265,
-      540,
-      49.8
+      1345,
+      165,
+      78.7
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Edith",
+      "name": "Roadwarden Elswyth",
       "level": 8,
       "pos": [
-       1216,
-       779,
-       158.5
+       1345,
+       165,
+       78.7
       ],
       "health_mult": 10,
       "template": 60167629,
@@ -563,19 +563,19 @@
       "count": 2,
       "from": [
        [
-        1310,
-        540,
-        47.7
+        1366.0,
+        165.0,
+        84.5
        ],
        [
-        1265,
-        495,
-        55.0
+        1345,
+        120,
+        78.6
        ],
        [
-        1220,
-        540,
-        48.9
+        1300,
+        165,
+        80.4
        ]
       ],
       "mobs": [
@@ -599,8 +599,8 @@
       ]
      },
      "thanks": "\"That's done - the road to Humberton Village is safe again. Thank you.\"",
-     "success": "The red dwarf thiefs break and scatter. The road to Humberton Village is open again.",
-     "fail": "Roadwarden Edith falls, and the red dwarf thiefs take the road back.",
+     "success": "The red dwarf thieves break and scatter. The road to Humberton Village is open again.",
+     "fail": "Roadwarden Elswyth falls, and the red dwarf thieves take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -618,10 +618,10 @@
     4,
     8
    ],
-   "hint": "Veteran Guard Osric is looking for help in Humberton.",
+   "hint": "Veteran Guard Oswy is looking for help in Humberton.",
    "rest_s": 45,
    "giver": {
-    "name": "Veteran Guard Osric",
+    "name": "Veteran Guard Oswy",
     "template": 60167625,
     "level": 9,
     "model": 27,
@@ -633,7 +633,7 @@
      1040,
      57.1
     ],
-    "greet": "Black Tom and his highwaymen robbed the Ludlow coach again - and they let a cart of red-corded monks go by untouched. I know where they camp. Ride with me and we'll end it. Tell me when you're [ready].",
+    "greet": "Black Tom robbed the Ludlow coach again. I know where his lot camp. Ride with me and we'll end it. Tell me when you're [ready].",
     "accept": "ready",
     "reply": "Good. Stay close - they will have watchers out. With me!",
     "busy": "We've only just come back. Give my people a while to rest, then find me again.",
@@ -657,40 +657,45 @@
      "id": "g1",
      "type": "escort",
      "name": "The Road to Highwaymen's Camp",
-     "objective": "Go with Veteran Guard Osric to the highwaymen's camp",
-     "announce": "Osric of the Humberton guard rides out after Black Tom's highwaymen.",
+     "objective": "Go with Veteran Guard Oswy to the highwaymen's camp",
+     "announce": "Oswy of the Humberton guard rides out after Black Tom's highwaymen.",
      "radius": 60,
      "time_s": 1500,
      "path": [
       [
-       695,
-       993,
-       90.2
+       676,
+       1099,
+       57.1
       ],
       [
-       798,
-       947,
-       82.6
+       779,
+       1100,
+       57.7
       ],
       [
-       900,
-       900,
-       56.9
-      ],
-      [
+       796,
        1002,
-       860,
-       51.2
+       71.9
       ],
       [
-       1103,
-       820,
-       79.7
+       819,
+       926,
+       68.6
       ],
       [
-       1205,
-       780,
-       158.9
+       862,
+       849,
+       60.8
+      ],
+      [
+       934,
+       760,
+       59.0
+      ],
+      [
+       1000,
+       800,
+       50.1
       ]
      ],
      "ambushes": [
@@ -718,8 +723,8 @@
        ]
       }
      ],
-     "success": "Veteran Guard Osric reaches the highwaymen's camp. \"There they are. Clear them out!\"",
-     "fail": "Veteran Guard Osric falls on the road. The others carry the body home.",
+     "success": "Veteran Guard Oswy reaches the highwaymen's camp. \"There they are. Clear them out!\"",
+     "fail": "Veteran Guard Oswy falls on the road. The others carry the body home.",
      "on_success": "g2",
      "on_fail": "o1",
      "reward": {
@@ -728,8 +733,8 @@
      },
      "center": [
       1000,
-      850,
-      50.5
+      800,
+      50.1
      ]
     },
     {
@@ -739,9 +744,9 @@
      "objective": "Clear the highwaymen's camp",
      "announce": "Clear the highwaymen's camp!",
      "center": [
-      1205,
-      780,
-      158.9
+      1000,
+      800,
+      50.1
      ],
      "radius": 60,
      "time_s": 1200,
@@ -773,7 +778,7 @@
        ]
       }
      ],
-     "success": "You have cleared the highwaymen's camp. Black Tom the Highwayman comes out to fight.",
+     "success": "You have cleared the highwaymen's camp. Black Tom of the Blades comes out to fight.",
      "fail": "They hold the highwaymen's camp. They will be bolder next time.",
      "on_success": "g3",
      "on_fail": "end",
@@ -785,25 +790,25 @@
     {
      "id": "g3",
      "type": "boss",
-     "name": "Black Tom the Highwayman",
-     "objective": "Defeat Black Tom the Highwayman",
-     "announce": "Black Tom the Highwayman stands at the highwaymen's camp. Bring friends.",
+     "name": "Black Tom of the Blades",
+     "objective": "Defeat Black Tom of the Blades",
+     "announce": "Black Tom of the Blades stands at the highwaymen's camp. Bring friends.",
      "center": [
-      1205,
-      780,
-      158.9
+      1000,
+      800,
+      50.1
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 12361,
-      "name": "Black Tom the Highwayman",
+      "name": "Black Tom of the Blades",
       "level": 9,
       "size": 65,
       "pos": [
-       1205,
-       780,
-       158.9
+       1000,
+       800,
+       50.1
       ],
       "health_mult": 1.8
      },
@@ -821,8 +826,8 @@
        }
       ]
      },
-     "success": "Black Tom the Highwayman falls. Humberton will hear of this in the taverns tonight.",
-     "fail": "Black Tom the Highwayman slips away - for now.",
+     "success": "Black Tom of the Blades falls. Humberton will hear of this in the taverns tonight.",
+     "fail": "Black Tom of the Blades slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -840,13 +845,13 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Highwaymans Hold the Road to Humberton Village",
-     "objective": "Drive the highwaymans off the road to Humberton Village",
-     "announce": "With Highway Robbery lost, the highwaymans have spread down onto the road to Humberton Village and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "The Highwaymen Hold the Road to Humberton Village",
+     "objective": "Drive the highwaymen off the road to Humberton Village",
+     "announce": "With Highway Robbery lost, the highwaymen have spread down onto the road to Humberton Village and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1000,
-      850,
-      50.5
+      840,
+      890,
+      60.6
      ],
      "radius": 70,
      "count": 10,
@@ -882,13 +887,13 @@
       "name": "Highwayman warleader",
       "level": 9,
       "pos": [
-       1000,
-       850,
-       50.5
+       840,
+       890,
+       60.6
       ],
       "health_mult": 2
      },
-     "success": "The highwaymans are gone from the road to Humberton Village. It will need setting right.",
+     "success": "The highwaymen are gone from the road to Humberton Village. It will need setting right.",
      "fail": "",
      "on_success": "o2",
      "on_fail": "o1",
@@ -902,22 +907,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Cuthbert, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Cuthbert has come out to set the road to Humberton Village right. The highwaymans are coming back for it!",
+     "objective": "Protect Roadwarden Aldred, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Aldred has come out to set the road to Humberton Village right. The highwaymen are coming back for it!",
      "center": [
-      1000,
-      850,
-      50.5
+      840,
+      890,
+      60.6
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Cuthbert",
+      "name": "Roadwarden Aldred",
       "level": 8,
       "pos": [
-       1000,
-       850,
-       50.5
+       840,
+       890,
+       60.6
       ],
       "health_mult": 10,
       "template": 60167625,
@@ -929,19 +934,19 @@
       "count": 2,
       "from": [
        [
-        970,
-        820,
-        53.4
+        810,
+        860,
+        57.6
        ],
        [
-        1030,
-        880,
-        52.8
+        870,
+        920,
+        58.0
        ],
        [
-        970,
-        885,
-        54.7
+        817.5,
+        927.7,
+        69.9
        ]
       ],
       "mobs": [
@@ -972,8 +977,8 @@
       ]
      },
      "thanks": "\"That's done - the road to Humberton Village is safe again. Thank you.\"",
-     "success": "The highwaymans break and scatter. The road to Humberton Village is open again.",
-     "fail": "Roadwarden Cuthbert falls, and the highwaymans take the road back.",
+     "success": "The highwaymen break and scatter. The road to Humberton Village is open again.",
+     "fail": "Roadwarden Aldred falls, and the highwaymen take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1010,9 +1015,9 @@
      "objective": "Clear the spider hollow",
      "announce": "Giant spiders have strung the woods so thick a cart can't pass, and two woodcutters never came home. Burn out their hollow.",
      "center": [
-      760,
-      280,
-      66.8
+      1050,
+      345,
+      75.8
      ],
      "radius": 60,
      "time_s": 1200,
@@ -1044,9 +1049,9 @@
      "objective": "Defeat the Brood-Mother",
      "announce": "The Brood-Mother stands at the spider hollow. Bring friends.",
      "center": [
-      760,
-      280,
-      66.8
+      1050,
+      345,
+      75.8
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1056,9 +1061,9 @@
       "level": 9,
       "size": 70,
       "pos": [
-       760,
-       280,
-       66.8
+       1050,
+       345,
+       75.8
       ],
       "health_mult": 1.8
      },
@@ -1112,9 +1117,9 @@
      "objective": "Drive the giant spiders off the road to Humberton Village",
      "announce": "With The Spider Hollow lost, the giant spiders have spread down onto the road to Humberton Village and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      754,
-      394,
-      58.6
+      894,
+      405,
+      60.0
      ],
      "radius": 70,
      "count": 10,
@@ -1134,9 +1139,9 @@
       "name": "Giant spider warleader",
       "level": 9,
       "pos": [
-       754,
-       394,
-       58.6
+       894,
+       405,
+       60.0
       ],
       "health_mult": 2
      },
@@ -1154,22 +1159,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Cuthbert, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Cuthbert has come out to set the road to Humberton Village right. The giant spiders are coming back for it!",
+     "objective": "Protect Roadwarden Leofric, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Leofric has come out to set the road to Humberton Village right. The giant spiders are coming back for it!",
      "center": [
-      754,
-      394,
-      58.6
+      894,
+      405,
+      60.0
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Cuthbert",
+      "name": "Roadwarden Leofric",
       "level": 8,
       "pos": [
-       754,
-       394,
-       58.6
+       894,
+       405,
+       60.0
       ],
       "health_mult": 10
      },
@@ -1178,19 +1183,19 @@
       "count": 2,
       "from": [
        [
-        724,
-        364,
-        58.3
+        864,
+        375,
+        60.0
        ],
        [
-        784,
-        424,
-        59.5
+        924,
+        435,
+        60.0
        ],
        [
-        724,
-        429,
-        60.1
+        864,
+        440,
+        58.4
        ]
       ],
       "mobs": [
@@ -1206,7 +1211,7 @@
      },
      "thanks": "\"That's done - the road to Humberton Village is safe again. Thank you.\"",
      "success": "The giant spiders break and scatter. The road to Humberton Village is open again.",
-     "fail": "Roadwarden Cuthbert falls, and the giant spiders take the road back.",
+     "fail": "Roadwarden Leofric falls, and the giant spiders take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1219,12 +1224,12 @@
   },
   {
    "id": "bs_badon_dead",
-   "title": "The Badon Dead",
+   "title": "The River's Dead",
    "levels": [
     10,
     13
    ],
-   "hint": "Mist on the river at Huw's ferry, and the sound of marching under the water...",
+   "hint": "Mist on the river at Huw's ferry, and oars knocking where no boat is...",
    "rest_s": 45,
    "first_delay_s": [
     300,
@@ -1241,11 +1246,11 @@
      "type": "defend",
      "name": "Huw's Ferry",
      "objective": "Keep Nest, Huw's wife, alive at the ferry",
-     "announce": "Arthur's dead from Mount Badon are walking up out of the river at Huw's ferry - raised in rotted mail, with their spears still in their hands!",
+     "announce": "The river's drowned are walking up out of the water at Huw's ferry - boatmen and fishers and every fool who ever swam it drunk, with weed in their hair!",
      "center": [
-      720,
-      790,
-      58.0
+      820,
+      735,
+      57.6
      ],
      "radius": 70,
      "duration_s": 180,
@@ -1253,9 +1258,9 @@
       "name": "Nest the Ferry-Wife",
       "level": 11,
       "pos": [
-       720,
-       790,
-       58.0
+       820,
+       735,
+       57.6
       ],
       "health_mult": 8
      },
@@ -1264,25 +1269,25 @@
       "count": 3,
       "from": [
        [
-        700,
-        740,
-        59.6
+        815,
+        723,
+        57.7
        ],
        [
-        760,
-        760,
-        59.2
+        825,
+        724,
+        57.7
        ],
        [
-        680,
-        770,
-        58.0
+        832,
+        729,
+        57.0
        ]
       ],
       "mobs": [
        {
         "template": 12728,
-        "name": "drowned spearman of Badon",
+        "name": "drowned boatman",
         "level": [
          10,
          12
@@ -1291,7 +1296,7 @@
        },
        {
         "template": 12728,
-        "name": "drowned spearman of Badon",
+        "name": "drowned boatman",
         "level": [
          10,
          12
@@ -1315,13 +1320,13 @@
          10,
          12
         ],
-        "name": "drowned levy of Badon"
+        "name": "drowned fisher"
        },
-       "say": "Drowned levies of Badon come swarming in - a whole rabble of them!"
+       "say": "Drowned fishers come swarming up the bank - a whole net's worth of them!"
       }
      },
      "thanks": "\"Thirty years married to a ferryman and I never once had to fight the river.\"",
-     "success": "The drowned fall back into the river - all but one, who wades out with a captain's plume rotting on his helm.",
+     "success": "The drowned fall back into the river - all but one, who wades out with a ferryman's pole in his hands.",
      "fail": "Nest falls, and the drowned march up the bank.",
      "on_success": "b2",
      "on_fail": "o1",
@@ -1334,25 +1339,25 @@
     {
      "id": "b2",
      "type": "boss",
-     "name": "the Drowned Captain of Badon",
-     "objective": "Lay the Drowned Captain of Badon to rest",
-     "announce": "The Drowned Captain of Badon raises a red-dragon shield: 'Form on me! The Saxon is at the river!' He doesn't know you. Bring friends.",
+     "name": "the Drowned Ferryman",
+     "objective": "Lay the Drowned Ferryman to rest",
+     "announce": "The Drowned Ferryman wades out of the mist with a pole green to the elbow: 'Fare! Fare for the crossing!' He ran this ferry before Huw. He doesn't know you. Bring friends.",
      "center": [
-      720,
-      790,
-      58.0
+      820,
+      735,
+      57.6
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 12884,
-      "name": "the Drowned Captain of Badon",
+      "name": "the Drowned Ferryman",
       "level": 14,
       "size": 60,
       "pos": [
-       720,
-       790,
-       58.0
+       820,
+       725,
+       57.7
       ],
       "health_mult": 1.8
      },
@@ -1362,7 +1367,7 @@
       "mobs": [
        {
         "template": 12728,
-        "name": "drowned spearman of Badon",
+        "name": "drowned boatman",
         "level": [
          10,
          12
@@ -1371,8 +1376,8 @@
        }
       ]
      },
-     "success": "The captain sinks to his knees in the shallows. 'Badon,' he says. 'Did we hold?' And then he is only bones.",
-     "fail": "The drowned captain leads his men up onto the road.",
+     "success": "The Drowned Ferryman sinks into the shallows with his pole, and is only bones again, with the river going over him.",
+     "fail": "The Drowned Ferryman leads the drowned up onto the road.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1392,12 +1397,12 @@
      "id": "o1",
      "type": "occupy",
      "name": "The Drowned Hold the River Road",
-     "objective": "Drive the drowned spearmen off the river road",
-     "announce": "The drowned of Badon have formed a shield-wall on the river road, and turn back anyone who passes.",
+     "objective": "Drive the drowned off the river road",
+     "announce": "The river's drowned stand across the river road, asking every passer for the fare.",
      "center": [
-      705,
-      837,
-      65.5
+      934,
+      620,
+      56.8
      ],
      "radius": 70,
      "count": 10,
@@ -1405,7 +1410,7 @@
      "mobs": [
       {
        "template": 12728,
-       "name": "drowned spearman of Badon",
+       "name": "drowned boatman",
        "level": [
         10,
         12
@@ -1423,13 +1428,13 @@
      ],
      "boss": {
       "template": 12728,
-      "name": "drowned shield-wall leader",
+      "name": "the drowned fare-taker",
       "level": 13,
       "health_mult": 2,
       "pos": [
-       700,
-       860,
-       85.2
+       931.4,
+       629.2,
+       55.1
       ]
      },
      "success": "The road is clear again.",
@@ -1723,7 +1728,7 @@
      "id": "x1",
      "type": "defend",
      "name": "The Chapel Steps",
-     "objective": "Keep Sacristan Hywel alive on the chapel steps",
+     "objective": "Keep Sacristan Iorwerth alive on the chapel steps",
      "announce": "The Red Abbot's brothers are at the gate! Every red cord in the mountains. Hold the chapel steps!",
      "center": [
       549,
@@ -1737,7 +1742,7 @@
       "model": 32,
       "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
       "guild": "the Abbey Faithful",
-      "name": "Sacristan Hywel",
+      "name": "Sacristan Iorwerth",
       "level": 16,
       "pos": [
        549,
@@ -1795,15 +1800,6 @@
          16
         ],
         "guild": "the Crimson"
-       },
-       {
-        "template": 12161,
-        "name": "filidh sacrificer",
-        "level": [
-         14,
-         15
-        ],
-        "guild": "the Crimson"
        }
       ],
       "swarm": {
@@ -1820,7 +1816,7 @@
       }
      },
      "success": "The first rush breaks - and the Red Abbot walks through the gate.",
-     "fail": "Sacristan Hywel falls on the steps.",
+     "fail": "Sacristan Iorwerth falls on the steps.",
      "on_success": "x2",
      "on_fail": "end",
      "reward": {
@@ -1834,7 +1830,7 @@
      "type": "boss",
      "name": "the Red Abbot",
      "objective": "Defeat the Red Abbot",
-     "announce": "The Red Abbot, in Burhoff's own cope: 'The Bishop sends his blessing. All of it.'",
+     "announce": "The Red Abbot, in Burhoff's own cope: 'The Lady sends her blessing. All of it.'",
      "center": [
       549,
       1500,
@@ -1849,7 +1845,8 @@
       "size": 62,
       "health_mult": 2.5,
       "guild": "of the Crimson",
-      "model": 48
+      "model": 33,
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9"
      },
      "adds": {
       "every_s": 35,
@@ -1865,11 +1862,11 @@
         "guild": "the Brethren of Vetusta"
        },
        {
-        "template": 12161,
-        "name": "filidh sacrificer",
+        "template": 12075,
+        "name": "crimson initiate",
         "level": [
          14,
-         15
+         16
         ],
         "guild": "the Crimson"
        }
@@ -2098,9 +2095,9 @@
     "template": 12328,
     "level": 16,
     "pos": [
-     538,
-     1578,
-     60.8
+     604,
+     1556,
+     67.0
     ],
     "count": 2,
     "tier": "orange",

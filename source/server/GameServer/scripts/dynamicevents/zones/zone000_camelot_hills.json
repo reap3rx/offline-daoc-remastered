@@ -11,7 +11,7 @@
     6,
     9
    ],
-   "hint": "Smoke from the Road Gang's camp in the hills east of the crossroads...",
+   "hint": "Smoke over the Road Gang's hollow, south of the crossroads...",
    "rest_s": 45,
    "first_delay_s": [
     120,
@@ -30,9 +30,9 @@
      "objective": "Clear the Road Gang's camp in the hills",
      "announce": "Ranulf Blackhand's band has made camp in the hollow and robs every cart bound for Prydwen. Break the camp.",
      "center": [
-      850,
-      1010,
-      62.0
+      840,
+      990,
+      61.4
      ],
      "radius": 60,
      "time_s": 1200,
@@ -71,7 +71,12 @@
      "reward": {
       "xp_pct": 12,
       "copper_per_level": 80
-     }
+     },
+     "next_any": [
+      "a2",
+      "a2",
+      "a3"
+     ]
     },
     {
      "id": "a2",
@@ -80,9 +85,9 @@
      "objective": "Defeat Ranulf Blackhand",
      "announce": "Ranulf Blackhand, the Road Gang's paymaster, comes out with a purse of red-sealed silver on his belt. 'Paid to keep the Watch busy, friend. Nothing personal.'",
      "center": [
-      850,
-      1010,
-      62.0
+      840,
+      990,
+      61.4
      ],
      "radius": 70,
      "time_s": 1200,
@@ -92,9 +97,9 @@
       "level": 10,
       "size": 70,
       "pos": [
-       850,
-       1010,
-       62.0
+       840,
+       990,
+       61.4
       ],
       "health_mult": 1.8,
       "model": 78
@@ -127,20 +132,131 @@
         "silver_chance": 20
        }
       ]
+     },
+     "flee_at": 30,
+     "flee_to": [
+      905,
+      1050,
+      57.6
+     ],
+     "flee_says": "Ranulf Blackhand cuts his purse-string, flings silver behind him and runs for the bridge road!"
+    },
+    {
+     "id": "a3",
+     "type": "carry",
+     "name": "The Toll-Chests",
+     "objective": "Carry the Road Gang's toll-chests to the guard tower on the east road",
+     "announce": "The gang's strongboxes are still in the hollow - a season's tolls. Get them to the watch at the guard tower before Ranulf's men take them back!",
+     "center": [
+      840,
+      990,
+      61.4
+     ],
+     "radius": 60,
+     "time_s": 900,
+     "marks": [
+      {
+       "at": [
+        832,
+        978,
+        60.6
+       ],
+       "name": "toll-chest"
+      },
+      {
+       "at": [
+        850,
+        1002,
+        61.7
+       ],
+       "name": "toll-chest"
+      },
+      {
+       "at": [
+        826,
+        1004,
+        61.8
+       ],
+       "name": "strongbox of red-sealed silver"
+      }
+     ],
+     "safe": [
+      992,
+      810,
+      72.2
+     ],
+     "need": 3,
+     "channel_s": 3,
+     "alive": 2,
+     "mobs": [
+      {
+       "template": 12567,
+       "name": "young cutpurse",
+       "level": [
+        3,
+        4
+       ]
+      },
+      {
+       "template": 12076,
+       "name": "cutpurse",
+       "level": [
+        4,
+        5
+       ]
+      }
+     ],
+     "waves": {
+      "every_s": 35,
+      "count": 2,
+      "mobs": [
+       {
+        "template": 12567,
+        "name": "young cutpurse",
+        "level": [
+         3,
+         4
+        ]
+       },
+       {
+        "template": 12076,
+        "name": "cutpurse",
+        "level": [
+         4,
+         5
+        ]
+       },
+       {
+        "template": 12447,
+        "name": "bandit",
+        "level": [
+         5,
+         8
+        ]
+       }
+      ]
+     },
+     "success": "The last chest is in at the tower. The watch will be paying the farmers back for weeks.",
+     "fail": "The gang has its silver back.",
+     "on_success": "a2",
+     "on_fail": "end",
+     "reward": {
+      "xp_pct": 14,
+      "copper_per_level": 100
      }
     },
     {
      "id": "o1",
      "type": "occupy",
-     "name": "Ranulf's Men Hold the Camelot Road",
-     "objective": "Drive the bandits off the Camelot road",
-     "announce": "Ranulf Blackhand's bandits have come down to the Camelot road and set a toll. Nobody passes without paying - in coin or in blood.",
+     "name": "The Gang's Toll at the Crossroads",
+     "objective": "Drive the bandits off the crossroads east of Cotswold",
+     "announce": "Ranulf Blackhand's bandits have put a toll gate across the crossroads east of Cotswold. Nobody passes without paying - in coin or in blood.",
      "center": [
-      560,
-      830,
-      53.1
+      548,
+      702,
+      52.1
      ],
-     "radius": 70,
+     "radius": 40,
      "count": 10,
      "reinforce_s": 90,
      "mobs": [
@@ -174,9 +290,9 @@
       "name": "Toll-Keeper Wat",
       "level": 10,
       "pos": [
-       560,
-       830,
-       53.1
+       548,
+       702,
+       52.1
       ],
       "health_mult": 2,
       "model": 61
@@ -189,7 +305,8 @@
       "xp_pct": 15,
       "copper_per_level": 100,
       "tokens": 6
-     }
+     },
+     "displace_m": 0
     },
     {
      "id": "o2",
@@ -198,19 +315,19 @@
      "objective": "Protect Wainwright Godric, who is pulling down the bandits' toll gate",
      "announce": "Wainwright Godric is pulling down the toll gate. The bandits are coming back for it!",
      "center": [
-      560,
-      830,
-      53.1
+      548,
+      702,
+      52.1
      ],
-     "radius": 70,
+     "radius": 45,
      "duration_s": 120,
      "protect": {
       "name": "Wainwright Godric",
       "level": 9,
       "pos": [
-       560,
-       830,
-       53.1
+       552,
+       706,
+       51.8
       ],
       "health_mult": 10,
       "model": 33,
@@ -221,19 +338,19 @@
       "count": 2,
       "from": [
        [
-        530,
-        800,
-        58.5
+        600,
+        740,
+        60.1
        ],
        [
         590,
-        860,
-        54.6
+        660,
+        55.5
        ],
        [
-        530,
-        865,
-        55.6
+        520,
+        650,
+        68.2
        ]
       ],
       "mobs": [
@@ -264,7 +381,7 @@
       ]
      },
      "thanks": "\"Down it comes! Cotswold's road is free again.\"",
-     "success": "The bandits break and scatter. The road to Prydwen Keep is open again.",
+     "success": "The bandits break and scatter. The crossroads are open again.",
      "fail": "Wainwright Godric falls, and the bandits take the road back.",
      "on_success": "end",
      "on_fail": "o1",
@@ -302,9 +419,9 @@
      "objective": "Protect Brother Aelred, who is unsaying the Crimson's call over the barrow",
      "announce": "Brother Aelred, Brother Idris's curate, has come to unsay the red-robes' call over the barrow. The dead have heard him.",
      "center": [
-      1060,
-      1120,
-      51.2
+      1100,
+      1150,
+      57.8
      ],
      "radius": 70,
      "duration_s": 180,
@@ -316,9 +433,9 @@
       "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
       "health_mult": 10,
       "pos": [
-       1060,
-       1120,
-       51.2
+       1094,
+       1146,
+       56.2
       ]
      },
      "waves": {
@@ -326,19 +443,19 @@
       "count": 2,
       "from": [
        [
-        1030,
-        1090,
-        52.5
+        1060,
+        1110,
+        52.4
        ],
        [
-        1090,
-        1150,
-        56.1
+        1140,
+        1190,
+        70.1
        ],
        [
-        1030,
-        1155,
-        53.9
+        1145,
+        1115,
+        57.6
        ]
       ],
       "mobs": [
@@ -387,6 +504,74 @@
      "reward": {
       "xp_pct": 8,
       "copper_per_level": 60
+     }
+    },
+    {
+     "id": "d4",
+     "type": "disrupt",
+     "name": "The Callers in the Barrows",
+     "objective": "Stop the three Crimson callers before they raise the barrow-dead",
+     "announce": "Three of the Crimson kneel at the old barrows, calling the dead up out of the ground. Stop every one before the rite is done!",
+     "center": [
+      1100,
+      1150,
+      57.8
+     ],
+     "radius": 80,
+     "time_s": 600,
+     "cast_s": 150,
+     "alive": 2,
+     "mobs": [
+      {
+       "template": 12368,
+       "name": "large skeleton",
+       "level": [
+        9,
+        9
+       ]
+      }
+     ],
+     "marks": [
+      {
+       "at": [
+        1062,
+        1128,
+        50.4
+       ],
+       "name": "Caller Maddoc"
+      },
+      {
+       "at": [
+        1128,
+        1182,
+        70.2
+       ],
+       "name": "Caller Ysolde"
+      },
+      {
+       "at": [
+        1138,
+        1122,
+        56.1
+       ],
+       "name": "Caller Brannoc"
+      }
+     ],
+     "boss": {
+      "template": 12284,
+      "name": "crimson caller",
+      "level": 11,
+      "model": 479,
+      "equipment": "3ed267af-683c-497a-bfeb-92ffd582a4d9",
+      "health_mult": 1.2
+     },
+     "success": "The callers are down. What they had raised already is still walking.",
+     "fail": "The rite is finished - the barrows open.",
+     "on_success": "d2",
+     "on_fail": "o1",
+     "reward": {
+      "xp_pct": 12,
+      "copper_per_level": 90
      }
     },
     {
@@ -497,15 +682,15 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Dead Hold the Road to Prydwen Keep",
-     "objective": "Drive the dead off the road to Prydwen Keep",
-     "announce": "With The Barrow Wakes lost, the large skeletons have spread down onto the road to Prydwen Keep and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "The Dead Hold Ludlow's Graveyard",
+     "objective": "Drive the dead out of Ludlow's graveyard",
+     "announce": "The barrow-dead have walked into Ludlow's graveyard and stand among the graves as if they owned them.",
      "center": [
-      850,
-      1150,
-      57.2
+      1066,
+      944,
+      51.8
      ],
-     "radius": 70,
+     "radius": 55,
      "count": 10,
      "reinforce_s": 90,
      "mobs": [
@@ -539,9 +724,9 @@
       "name": "Large skeleton warleader",
       "level": 12,
       "pos": [
-       850,
-       1150,
-       57.2
+       1066,
+       944,
+       51.8
       ],
       "health_mult": 2
      },
@@ -559,46 +744,46 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Mabyn, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Mabyn has come out to set the road to Prydwen Keep right. The large skeletons are coming back for it!",
+     "objective": "Protect Brother Aelred while he blesses the graveyard again",
+     "announce": "Brother Aelred walks the graves with salt and water. The dead are coming back for him!",
      "center": [
-      850,
-      1150,
-      57.2
+      1066,
+      944,
+      51.8
      ],
-     "radius": 70,
+     "radius": 55,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Mabyn",
+      "name": "Brother Aelred",
       "level": 11,
       "pos": [
-       850,
-       1150,
-       57.2
+       1066,
+       950,
+       51.8
       ],
       "health_mult": 10,
       "template": 60167630,
-      "model": 36,
-      "equipment": "GuardsmanExeter"
+      "model": 28,
+      "equipment": "eab1762c-33e7-4620-9e02-985d820d0369"
      },
      "waves": {
       "every_s": 30,
       "count": 2,
       "from": [
        [
-        820,
-        1120,
-        59.0
+        1030,
+        910,
+        50.8
        ],
        [
-        880,
-        1180,
-        55.2
+        1105,
+        975,
+        51.8
        ],
        [
-        820,
-        1185,
-        60.3
+        1100,
+        905,
+        52.2
        ]
       ],
       "mobs": [
@@ -628,8 +813,8 @@
        }
       ]
      },
-     "thanks": "\"That's done - the road to Prydwen Keep is safe again. Thank you.\"",
-     "success": "The large skeletons break and scatter. The road to Prydwen Keep is open again.",
+     "thanks": "\"Rest now, all of you. Rest.\"",
+     "success": "The graveyard is quiet again.",
      "fail": "Roadwarden Mabyn falls, and the large skeletons take the road back.",
      "on_success": "end",
      "on_fail": "o1",
@@ -639,6 +824,10 @@
       "tokens": 4
      }
     }
+   ],
+   "start_any": [
+    "d1",
+    "d4"
    ]
   },
   {
@@ -648,10 +837,10 @@
     5,
     8
    ],
-   "hint": "Sergeant Wystan is gathering the Wardens in Cotswold to burn the ant queen's mound.",
+   "hint": "Sergeant Cuthred is gathering the Wardens in Cotswold to burn the ant queen's mound.",
    "rest_s": 45,
    "giver": {
-    "name": "Sergeant Wystan",
+    "name": "Sergeant Cuthred",
     "template": 60167630,
     "level": 9,
     "model": 28,
@@ -687,8 +876,8 @@
      "id": "g1",
      "type": "escort",
      "name": "The Road to Dragon Ant Nest",
-     "objective": "Go with Sergeant Wystan to the dragon ant nest",
-     "announce": "Sergeant Wystan leads the Cotswold watch out towards the dragon ant nest.",
+     "objective": "Go with Sergeant Cuthred to the dragon ant nest",
+     "announce": "Sergeant Cuthred leads the Cotswold watch out towards the dragon ant nest.",
      "radius": 60,
      "time_s": 1500,
      "path": [
@@ -738,9 +927,9 @@
        61.3
       ],
       [
-       1110,
-       560,
-       60.9
+       1150,
+       540,
+       63.2
       ]
      ],
      "ambushes": [
@@ -768,8 +957,8 @@
        ]
       }
      ],
-     "success": "Sergeant Wystan reaches the dragon ant nest. \"There they are. Clear them out!\"",
-     "fail": "Sergeant Wystan falls on the road. The others carry the body home.",
+     "success": "Sergeant Cuthred reaches the dragon ant nest. \"There they are. Clear them out!\"",
+     "fail": "Sergeant Cuthred falls on the road. The others carry the body home.",
      "on_success": "g2",
      "on_fail": "o1",
      "reward": {
@@ -780,17 +969,17 @@
     {
      "id": "g2",
      "type": "cull",
-     "name": "Clear Dragon Ant Nest",
-     "objective": "Clear the dragon ant nest",
-     "announce": "Clear the dragon ant nest!",
+     "name": "Smash the Brood",
+     "objective": "Clear the dragon ant mound and smash the larvae the workers carry out",
+     "announce": "The mound is boiling with ants carrying out larvae. Kill them - and crush every larva they drop!",
      "center": [
-      1110,
-      560,
-      60.9
+      1169,
+      527,
+      62.1
      ],
      "radius": 60,
      "time_s": 1200,
-     "kill": 12,
+     "kill": 10,
      "alive": 7,
      "mobs": [
       {
@@ -825,7 +1014,25 @@
      "reward": {
       "xp_pct": 12,
       "copper_per_level": 80
-     }
+     },
+     "drops": {
+      "node": {
+       "template": 12082,
+       "name": "dragon ant larva",
+       "level": [
+        1,
+        1
+       ],
+       "size": 16
+      },
+      "chance": 45,
+      "picked": "You smash {name}. ({n}/{need})"
+     },
+     "need": 5,
+     "next_any": [
+      "g3",
+      "g4"
+     ]
     },
     {
      "id": "g3",
@@ -834,9 +1041,9 @@
      "objective": "Defeat the Hive Champion",
      "announce": "The Hive Champion stands at the dragon ant nest. Bring friends.",
      "center": [
-      1110,
-      560,
-      60.9
+      1169,
+      527,
+      62.1
      ],
      "radius": 70,
      "time_s": 1200,
@@ -846,9 +1053,9 @@
       "level": 9,
       "size": 45,
       "pos": [
-       1110,
-       560,
-       60.9
+       1169,
+       527,
+       62.1
       ],
       "health_mult": 1.8
      },
@@ -896,17 +1103,100 @@
      }
     },
     {
+     "id": "g4",
+     "type": "defend",
+     "name": "Fire the Mound",
+     "protect_leader": true,
+     "objective": "Hold the mound while Sergeant Cuthred fires it",
+     "announce": "Sergeant Cuthred pours lamp-oil down the queen's shaft. \"Keep them off me till it takes!\"",
+     "center": [
+      1169,
+      527,
+      62.1
+     ],
+     "radius": 60,
+     "duration_s": 100,
+     "waves": {
+      "every_s": 25,
+      "count": 2,
+      "from": [
+       [
+        1200,
+        500,
+        62.1
+       ],
+       [
+        1140,
+        495,
+        54.9
+       ],
+       [
+        1205,
+        560,
+        71.4
+       ]
+      ],
+      "mobs": [
+       {
+        "template": 12082,
+        "name": "dragon ant worker",
+        "level": [
+         5,
+         5
+        ]
+       },
+       {
+        "template": 12081,
+        "name": "dragon ant soldier",
+        "level": [
+         7,
+         7
+        ]
+       },
+       {
+        "template": 12337,
+        "name": "dragon ant drone",
+        "level": [
+         8,
+         8
+        ]
+       }
+      ],
+      "swarm": {
+       "every_n": 2,
+       "min": 4,
+       "mob": {
+        "template": 12082,
+        "name": "dragon ant hatchling",
+        "level": [
+         4,
+         4
+        ]
+       },
+       "say": "The mound spits out a swarm of hatchlings!"
+      }
+     },
+     "success": "The mound is burning from the inside. Nothing comes out of it again.",
+     "fail": "Sergeant Cuthred is down and the oil spilled for nothing.",
+     "on_success": "end",
+     "on_fail": "o1",
+     "reward": {
+      "xp_pct": 18,
+      "copper_per_level": 120
+     }
+    },
+    {
      "id": "o1",
      "type": "occupy",
-     "name": "The Dragon Ant Workers Hold the Road to Cotswold Village",
-     "objective": "Drive the dragon ant workers off the road to Cotswold Village",
-     "announce": "With The Dragon Ant Nest lost, the dragon ant workers have spread down onto the road to Cotswold Village and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "Ants in Gronyr's Barley",
+     "objective": "Drive the dragon ants out of Gronyr's barley field",
+     "announce": "The dragon ants have swarmed Gronyr's barley field south of his farm and are stripping it to the stubble.",
      "center": [
-      766,
-      496,
-      57.6
+      612,
+      640,
+      54.9
      ],
-     "radius": 70,
+     "radius": 45,
      "count": 10,
      "reinforce_s": 90,
      "mobs": [
@@ -960,22 +1250,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Edith, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Edith has come out to set the road to Cotswold Village right. The dragon ant workers are coming back for it!",
+     "objective": "Protect the farmhand while he stops up the ants' holes in the field",
+     "announce": "A farmhand is shovelling earth into the ants' holes. More are digging up under him!",
      "center": [
-      766,
-      496,
-      57.6
+      612,
+      640,
+      54.9
      ],
-     "radius": 70,
+     "radius": 45,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Edith",
+      "name": "a Cotswold farmhand",
       "level": 8,
       "pos": [
-       766,
-       496,
-       57.6
+       608,
+       636,
+       55.0
       ],
       "health_mult": 10,
       "template": 60167630,
@@ -987,19 +1277,19 @@
       "count": 2,
       "from": [
        [
-        848,
-        477,
-        58.0
+        650,
+        600,
+        57.2
        ],
        [
-        837,
-        543,
-        70.9
+        660,
+        680,
+        55.7
        ],
        [
-        782,
-        579,
-        64.5
+        570,
+        670,
+        54.9
        ]
       ],
       "mobs": [
@@ -1088,25 +1378,45 @@
      "id": "g1",
      "type": "escort",
      "name": "The Road to Spriggarn Thicket",
-     "objective": "Go with Guardsman Pell to the spriggarn thicket",
+     "objective": "Go with Guardsman Pell to the spriggarns' ring east of Fluvon's farm",
      "announce": "Guardsman Pell leads a few of Cotswold's newest adventurers out against the spriggarn.",
      "radius": 60,
      "time_s": 1500,
      "path": [
       [
-       504,
-       705,
+       420,
+       704,
+       60.4
+      ],
+      [
+       500,
+       712,
        51.8
       ],
       [
-       608,
-       705,
-       55.7
+       560,
+       706,
+       51.8
       ],
       [
-       648,
-       705,
-       54.9
+       640,
+       720,
+       54.7
+      ],
+      [
+       720,
+       735,
+       54.4
+      ],
+      [
+       800,
+       752,
+       54.3
+      ],
+      [
+       850,
+       762,
+       53.9
       ]
      ],
      "ambushes": [
@@ -1145,19 +1455,20 @@
     },
     {
      "id": "g2",
-     "type": "cull",
-     "name": "Clear Spriggarn Thicket",
-     "objective": "Clear the spriggarn thicket",
-     "announce": "Clear the spriggarn thicket!",
+     "type": "carry",
+     "name": "The Stolen Sheaves",
+     "objective": "Carry Fluvon's stolen sheaves back to his farm",
+     "announce": "Half Fluvon's harvest is heaped in the spriggarns' ring. Take the sheaves back to his yard - the little thieves will come after you!",
      "center": [
-      648,
-      701,
-      55.0
+      866,
+      770,
+      54.2
      ],
-     "radius": 60,
-     "time_s": 1200,
-     "kill": 12,
-     "alive": 7,
+     "radius": 45,
+     "time_s": 900,
+     "channel_s": 2,
+     "need": 3,
+     "alive": 2,
      "mobs": [
       {
        "template": 12401,
@@ -1176,8 +1487,64 @@
        ]
       }
      ],
-     "success": "You have cleared the spriggarn thicket. Old Knotbark comes out to fight.",
-     "fail": "They hold the spriggarn thicket. They will be bolder next time.",
+     "marks": [
+      {
+       "at": [
+        860,
+        764,
+        54.2
+       ],
+       "name": "stolen sheaf",
+       "model": 32099
+      },
+      {
+       "at": [
+        872,
+        778,
+        54.6
+       ],
+       "name": "stolen sheaf",
+       "model": 32099
+      },
+      {
+       "at": [
+        856,
+        780,
+        53.8
+       ],
+       "name": "stolen sheaf",
+       "model": 32099
+      }
+     ],
+     "safe": [
+      775,
+      798,
+      53.8
+     ],
+     "waves": {
+      "every_s": 30,
+      "count": 2,
+      "mobs": [
+       {
+        "template": 12401,
+        "name": "spriggarn",
+        "level": [
+         2,
+         2
+        ]
+       },
+       {
+        "template": 12226,
+        "name": "spriggarn elder",
+        "level": [
+         3,
+         3
+        ]
+       }
+      ]
+     },
+     "success": "Fluvon has his sheaves back. Out of the ring, an old spriggarn howls with rage.",
+     "fail": "The spriggarns drag the sheaves back into the ring.",
      "on_success": "g3",
      "on_fail": "end",
      "reward": {
@@ -1192,9 +1559,9 @@
      "objective": "Defeat Old Knotbark",
      "announce": "Old Knotbark stands at the spriggarn thicket. Bring friends.",
      "center": [
-      648,
-      701,
-      55.0
+      866,
+      770,
+      54.2
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1204,9 +1571,9 @@
       "level": 4,
       "size": 67,
       "pos": [
-       648,
-       701,
-       55.0
+       866,
+       770,
+       54.2
       ],
       "health_mult": 1.8
      },
@@ -1238,20 +1605,27 @@
         "silver_chance": 20
        }
       ]
-     }
+     },
+     "flee_at": 40,
+     "flee_to": [
+      800,
+      940,
+      56.7
+     ],
+     "flee_says": "Old Knotbark shrieks and scuttles off south to the next ring!"
     },
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Spriggarns Hold the Road to Cotswold Village",
-     "objective": "Drive the spriggarns off the road to Cotswold Village",
-     "announce": "With The Orchard Raiders lost, the spriggarns have spread down onto the road to Cotswold Village and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "Spriggarns in Fluvon's Farm",
+     "objective": "Drive the spriggarns out of Fluvon's farm",
+     "announce": "The spriggarns have overrun Fluvon's farm - they are in the barn, in the fields, on the roof.",
      "center": [
-      480,
-      919,
-      61.6
+      775,
+      798,
+      53.8
      ],
-     "radius": 70,
+     "radius": 40,
      "count": 10,
      "reinforce_s": 90,
      "mobs": [
@@ -1297,22 +1671,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Edith, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Edith has come out to set the road to Cotswold Village right. The spriggarns are coming back for it!",
+     "objective": "Protect Fluvon while he mends the barn door they broke",
+     "announce": "Fluvon is nailing his barn door back on. The spriggarns want it off again!",
      "center": [
-      480,
-      919,
-      61.6
+      775,
+      798,
+      53.8
      ],
-     "radius": 70,
+     "radius": 40,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Edith",
+      "name": "Fluvon",
       "level": 3,
       "pos": [
-       480,
-       919,
-       61.6
+       770,
+       792,
+       54.0
       ],
       "health_mult": 10,
       "template": 60167630,
@@ -1324,19 +1698,19 @@
       "count": 2,
       "from": [
        [
-        468,
+        740,
+        770,
+        54.2
+       ],
+       [
+        810,
+        780,
+        53.8
+       ],
+       [
+        790,
         835,
-        59.5
-       ],
-       [
-        532,
-        852,
-        55.9
-       ],
-       [
-        565,
-        909,
-        54.7
+        51.8
        ]
       ],
       "mobs": [
@@ -1491,15 +1865,81 @@
      }
     },
     {
+     "id": "r4",
+     "type": "disrupt",
+     "name": "The Three at the Stones",
+     "objective": "Stop the Crimson's three rite-keepers at the tomb's standing stones",
+     "announce": "At the standing stones round Mithra's Tomb three rite-keepers chant, and the stones are beginning to glow. Break their rite before it's done!",
+     "center": [
+      1352,
+      1000,
+      78.0
+     ],
+     "radius": 70,
+     "time_s": 600,
+     "cast_s": 160,
+     "alive": 2,
+     "mobs": [
+      {
+       "template": 12284,
+       "name": "crimson acolyte",
+       "level": [
+        11,
+        13
+       ]
+      }
+     ],
+     "marks": [
+      {
+       "at": [
+        1336,
+        978,
+        72.8
+       ],
+       "name": "Rite-Keeper Odran"
+      },
+      {
+       "at": [
+        1374,
+        1020,
+        77.8
+       ],
+       "name": "Rite-Keeper Celyn"
+      },
+      {
+       "at": [
+        1330,
+        1022,
+        78.0
+       ],
+       "name": "Rite-Keeper Mabh"
+      }
+     ],
+     "boss": {
+      "template": 12075,
+      "name": "crimson rite-keeper",
+      "level": 13,
+      "health_mult": 1.2
+     },
+     "success": "The stones go dark. The Hierophant comes out of the tomb himself.",
+     "fail": "The stones blaze red - the rite is done.",
+     "on_success": "r3",
+     "on_fail": "o1",
+     "reward": {
+      "xp_pct": 14,
+      "copper_per_level": 100
+     }
+    },
+    {
      "id": "r2",
      "type": "cull",
      "name": "The Tomb Mouth",
      "objective": "Break the Crimson at the mouth of Mithra's Tomb",
      "announce": "To the tomb! Cut down the red-robes before they finish the rite!",
      "center": [
-      1330,
-      995,
-      76.1
+      1352,
+      1000,
+      78.0
      ],
      "radius": 60,
      "time_s": 1200,
@@ -1555,9 +1995,9 @@
      "objective": "Defeat Hierophant Cadan of the Crimson",
      "announce": "Hierophant Cadan, in red over a Roman breastplate: 'The Lady sleeps in no one's shadow. Not even her brother's.' This is a fight for a group.",
      "center": [
-      1330,
-      995,
-      76.1
+      1352,
+      1000,
+      78.0
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1567,9 +2007,9 @@
       "level": 15,
       "size": 60,
       "pos": [
-       1330,
-       995,
-       76.1
+       1352,
+       1000,
+       78.0
       ],
       "health_mult": 1.8,
       "guild": "Hierophant of the Crimson",
@@ -1620,15 +2060,15 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Crimson Hold the Barrow Road",
-     "objective": "Drive the Crimson and their dead off the barrow road",
-     "announce": "The rite went on. The Crimson and their risen dead have come out onto the barrow road and turn back anyone who passes.",
+     "name": "The Crimson Hold the Stone Circle",
+     "objective": "Drive the Crimson out of the stone circle",
+     "announce": "The Crimson have taken the old stone circle above the barrows and keep a red fire burning in it.",
      "center": [
-      1180,
-      900,
-      64.6
+      1285,
+      1173,
+      80.4
      ],
-     "radius": 70,
+     "radius": 40,
      "count": 10,
      "reinforce_s": 90,
      "mobs": [
@@ -1666,9 +2106,9 @@
       "level": 14,
       "health_mult": 2,
       "pos": [
-       1180,
-       900,
-       64.6
+       1285,
+       1173,
+       80.4
       ]
      },
      "success": "The road is clear again.",
@@ -1682,7 +2122,11 @@
      }
     }
    ],
-   "time": "night"
+   "time": "night",
+   "start_any": [
+    "r1",
+    "r4"
+   ]
   },
   {
    "id": "ch_hunt_rides",
@@ -1710,9 +2154,9 @@
      "objective": "Turn the Difwych hunt in the eastern hills",
      "announce": "The Difwych hunt is out in full cry across the eastern hills, chasing a boar twenty years gone - and running down anyone in the way.",
      "center": [
-      1360,
-      520,
-      53.8
+      1345,
+      565,
+      55.4
      ],
      "radius": 80,
      "time_s": 1200,
@@ -1758,15 +2202,97 @@
      }
     },
     {
+     "id": "h0",
+     "type": "track",
+     "name": "The Hunt's Trail",
+     "objective": "Follow the Difwych hunt's trail into the eastern hills",
+     "announce": "Hoofprints, torn heather, blood: the Difwych hunt went through here after something. Follow the trail.",
+     "center": [
+      1345,
+      565,
+      55.4
+     ],
+     "radius": 140,
+     "time_s": 900,
+     "channel_s": 3,
+     "ambush_chance": 45,
+     "mobs": [
+      {
+       "template": 12137,
+       "name": "hound of the Difwych",
+       "level": [
+        9,
+        11
+       ]
+      },
+      {
+       "template": 12308,
+       "name": "Difwych huntsman",
+       "level": [
+        10,
+        11
+       ]
+      }
+     ],
+     "marks": [
+      {
+       "at": [
+        1352,
+        548,
+        54.9
+       ],
+       "name": "hoofprints"
+      },
+      {
+       "at": [
+        1330,
+        500,
+        55.9
+       ],
+       "name": "torn heather"
+      },
+      {
+       "at": [
+        1310,
+        455,
+        63.5
+       ],
+       "name": "a broken boar-spear"
+      },
+      {
+       "at": [
+        1345,
+        400,
+        55.8
+       ],
+       "name": "a trail of blood"
+      }
+     ],
+     "boss": {
+      "template": 12746,
+      "name": "Grugyn Silver-Bristle",
+      "level": 13,
+      "health_mult": 1.6
+     },
+     "success": "Grugyn Silver-Bristle is down - the boar the Hunt was riding after. The horns go quiet.",
+     "fail": "The trail goes cold in the heather.",
+     "on_success": "end",
+     "on_fail": "o1",
+     "reward": {
+      "xp_pct": 20,
+      "copper_per_level": 140
+     }
+    },
+    {
      "id": "h2",
      "type": "boss",
      "name": "Grugyn Silver-Bristle",
      "objective": "Bring down Grugyn Silver-Bristle",
      "announce": "Grugyn Silver-Bristle, son of the Twrch Trwyth, out of the old tales and into the hills: the brothers' horns have called up the boar they never caught. Bring friends.",
      "center": [
-      1360,
-      520,
-      53.8
+      1345,
+      565,
+      55.4
      ],
      "radius": 80,
      "time_s": 1200,
@@ -1776,9 +2302,9 @@
       "level": 13,
       "size": 75,
       "pos": [
-       1360,
-       520,
-       53.8
+       1345,
+       565,
+       55.4
       ],
       "health_mult": 1.8
      },
@@ -1820,20 +2346,27 @@
         "silver_chance": 20
        }
       ]
-     }
+     },
+     "flee_at": 35,
+     "flee_to": [
+      1345,
+      400,
+      55.8
+     ],
+     "flee_says": "Grugyn Silver-Bristle bursts through the hounds and crashes away north!"
     },
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Hunt Holds the Ridge Road",
-     "objective": "Drive the Difwych hounds off the ridge road",
-     "announce": "The Difwych hounds have spread down onto the ridge road and run down anyone they find.",
+     "name": "The Hounds on the North Road",
+     "objective": "Drive the Difwych hounds off the north road",
+     "announce": "The Difwych hounds hold the north road where the lane meets it, and the huntsmen stop everyone who passes.",
      "center": [
-      1150,
-      720,
-      63.5
+      905,
+      630,
+      56.1
      ],
-     "radius": 70,
+     "radius": 40,
      "count": 10,
      "reinforce_s": 90,
      "mobs": [
@@ -1862,9 +2395,9 @@
       "level": 12,
       "health_mult": 2,
       "pos": [
-       1150,
-       720,
-       63.5
+       905,
+       630,
+       56.1
       ]
      },
      "success": "The road is clear again.",
@@ -1877,6 +2410,10 @@
       "tokens": 6
      }
     }
+   ],
+   "start_any": [
+    "h1",
+    "h0"
    ]
   },
   {
@@ -1905,9 +2442,9 @@
      "objective": "Keep Sergeant Ffion alive while the Watch shores up the door",
      "announce": "The door to Darkness Falls is cracking! Sir Barwick's sergeant, Ffion, is holding it with the Watch while the masons work - and the demons are coming through.",
      "center": [
-      1240,
-      1300,
-      70.0
+      1266,
+      1318,
+      74.0
      ],
      "radius": 70,
      "duration_s": 180,
@@ -1919,9 +2456,9 @@
       "name": "Sergeant Ffion",
       "level": 14,
       "pos": [
-       1240,
-       1300,
-       70.0
+       1262,
+       1312,
+       74.0
       ],
       "health_mult": 8
      },
@@ -1930,19 +2467,19 @@
       "count": 3,
       "from": [
        [
-        1270,
-        1340,
-        71.7
+        1272,
+        1330,
+        73.8
        ],
        [
-        1290,
-        1310,
+        1295,
+        1318,
         70.4
        ],
        [
         1250,
-        1350,
-        66.9
+        1345,
+        68.6
        ]
       ],
       "mobs": [
@@ -1996,15 +2533,97 @@
      }
     },
     {
+     "id": "f3",
+     "type": "beacons",
+     "name": "Warn Prydwen",
+     "objective": "Light the three warning beacons on the road to Prydwen before the demons are through",
+     "announce": "The door is cracking. Sergeant Ffion's runner is dead - light the warning beacons on the road west and Prydwen will send the Watch!",
+     "center": [
+      1120,
+      1280,
+      60.0
+     ],
+     "radius": 170,
+     "time_s": 480,
+     "channel_s": 4,
+     "order": true,
+     "alive": 1,
+     "mobs": [
+      {
+       "template": 12370,
+       "name": "manes demon",
+       "level": [
+        11,
+        13
+       ]
+      }
+     ],
+     "marks": [
+      {
+       "at": [
+        1205,
+        1300,
+        57.5
+       ],
+       "name": "first beacon"
+      },
+      {
+       "at": [
+        1110,
+        1262,
+        61.6
+       ],
+       "name": "second beacon"
+      },
+      {
+       "at": [
+        1010,
+        1250,
+        53.1
+       ],
+       "name": "third beacon"
+      }
+     ],
+     "waves": {
+      "every_s": 35,
+      "count": 2,
+      "from": [
+       [
+        1266,
+        1318,
+        74.0
+       ]
+      ],
+      "mobs": [
+       {
+        "template": 12370,
+        "name": "manes demon",
+        "level": [
+         11,
+         13
+        ]
+       }
+      ]
+     },
+     "success": "The third beacon roars up. Horns answer from Prydwen - and the thing at the door comes out to meet you.",
+     "fail": "The beacons are dark, and the door gives way.",
+     "on_success": "f2",
+     "on_fail": "o1",
+     "reward": {
+      "xp_pct": 14,
+      "copper_per_level": 100
+     }
+    },
+    {
      "id": "f2",
      "type": "boss",
      "name": "Gorgoth the Door-Breaker",
      "objective": "Defeat Gorgoth the Door-Breaker",
      "announce": "Gorgoth the Door-Breaker, a grumoz the size of a haywain: 'BERWICK.' Bring friends.",
      "center": [
-      1240,
-      1300,
-      70.0
+      1266,
+      1318,
+      74.0
      ],
      "radius": 70,
      "time_s": 1200,
@@ -2014,9 +2633,9 @@
       "level": 15,
       "size": 65,
       "pos": [
-       1240,
-       1300,
-       70.0
+       1266,
+       1318,
+       74.0
       ],
       "health_mult": 1.8
      },
@@ -2054,15 +2673,15 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "Demons Hold the Barrow Road",
-     "objective": "Drive the demons off the road below Darkness Falls",
-     "announce": "Demons are loose below Darkness Falls and have taken the road.",
+     "name": "Demons on the Prydwen Road",
+     "objective": "Drive the demons off the road south of Prydwen bridge",
+     "announce": "Things from Darkness Falls stand on the road south of Prydwen bridge, and nothing gets past them.",
      "center": [
-      1120,
-      1250,
-      67.0
+      912,
+      1368,
+      53.8
      ],
-     "radius": 70,
+     "radius": 40,
      "count": 10,
      "reinforce_s": 90,
      "mobs": [
@@ -2089,9 +2708,9 @@
       "level": 14,
       "health_mult": 2,
       "pos": [
-       1120,
-       1250,
-       67.0
+       912,
+       1368,
+       53.8
       ]
      },
      "success": "The road is clear again.",
@@ -2102,6 +2721,906 @@
       "xp_pct": 15,
       "copper_per_level": 100,
       "tokens": 6
+     }
+    }
+   ],
+   "start_any": [
+    "f1",
+    "f3"
+   ]
+  },
+  {
+   "id": "ch_taken_travellers",
+   "title": "The Taken Travellers",
+   "levels": [
+    5,
+    9
+   ],
+   "hint": "Shouting from the ridge bandits' camp above the ant hills...",
+   "rest_s": 30,
+   "first_delay_s": [
+    300,
+    1200
+   ],
+   "interval_s": [
+    2100,
+    3300
+   ],
+   "start": "t1",
+   "stages": [
+    {
+     "id": "t1",
+     "type": "rescue",
+     "name": "Out of the Cages",
+     "objective": "Open the bandits' cages and get the travellers down to the guard tower",
+     "announce": "The ridge bandits have caged three travellers they took on the north road - they mean to ransom them. Break the cages and get them down to the guard tower!",
+     "center": [
+      985,
+      535,
+      58.1
+     ],
+     "radius": 55,
+     "time_s": 900,
+     "channel_s": 4,
+     "need": 2,
+     "alive": 2,
+     "mobs": [
+      {
+       "template": 12447,
+       "name": "bandit",
+       "level": [
+        5,
+        8
+       ]
+      },
+      {
+       "template": 12308,
+       "name": "bandit henchman",
+       "level": [
+        9,
+        9
+       ]
+      }
+     ],
+     "marks": [
+      {
+       "at": [
+        972,
+        522,
+        55.5
+       ],
+       "name": "bandits' cage"
+      },
+      {
+       "at": [
+        986,
+        552,
+        57.8
+       ],
+       "name": "bandits' cage"
+      },
+      {
+       "at": [
+        998,
+        532,
+        61.8
+       ],
+       "name": "bandits' cage"
+      }
+     ],
+     "captive": {
+      "template": 60167630,
+      "name": "frightened traveller",
+      "level": 4,
+      "model": 33,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca",
+      "health_mult": 3
+     },
+     "safe": [
+      992,
+      810,
+      72.2
+     ],
+     "waves": {
+      "every_s": 30,
+      "count": 2,
+      "mobs": [
+       {
+        "template": 12447,
+        "name": "bandit",
+        "level": [
+         5,
+         8
+        ]
+       },
+       {
+        "template": 12308,
+        "name": "bandit henchman",
+        "level": [
+         9,
+         9
+        ]
+       }
+      ]
+     },
+     "thanks": "\"The tower! Bless you - I thought they'd sell me back to my own family.\"",
+     "success": "The travellers are safe at the guard tower. Up on the ridge, the bandits' captain is roaring for his ransom.",
+     "fail": "The bandits have their prisoners back.",
+     "next_any": [
+      "t2",
+      "end"
+     ],
+     "on_fail": "end",
+     "reward": {
+      "xp_pct": 14,
+      "copper_per_level": 90
+     }
+    },
+    {
+     "id": "t2",
+     "type": "boss",
+     "name": "Black Edric",
+     "objective": "Defeat Black Edric, the ridge bandits' captain",
+     "announce": "Black Edric comes out of his tent with a sword in each hand. \"That was a month's ransom you just let walk.\"",
+     "center": [
+      985,
+      535,
+      58.1
+     ],
+     "radius": 60,
+     "time_s": 900,
+     "boss": {
+      "template": 12311,
+      "name": "Black Edric",
+      "level": 9,
+      "pos": [
+       985,
+       535,
+       58.1
+      ],
+      "health_mult": 1.6
+     },
+     "adds": {
+      "every_s": 60,
+      "count": 2,
+      "mobs": [
+       {
+        "template": 12447,
+        "name": "bandit",
+        "level": [
+         5,
+         8
+        ]
+       },
+       {
+        "template": 12308,
+        "name": "bandit henchman",
+        "level": [
+         9,
+         9
+        ]
+       }
+      ]
+     },
+     "success": "Black Edric is down. Nobody will be ransomed off this ridge again.",
+     "fail": "Black Edric slips away over the ridge.",
+     "on_success": "end",
+     "on_fail": "end",
+     "reward": {
+      "xp_pct": 16,
+      "copper_per_level": 110
+     }
+    }
+   ]
+  },
+  {
+   "id": "ch_yule_fires",
+   "title": "The Yule Fires",
+   "levels": [
+    3,
+    7
+   ],
+   "hint": "Cotswold's folk are carrying wood up to the standing stones for the Yule fires...",
+   "rest_s": 25,
+   "first_delay_s": [
+    300,
+    900
+   ],
+   "interval_s": [
+    1800,
+    2700
+   ],
+   "start": "y1",
+   "time": "night",
+   "when": {
+    "seasons": [
+     "winter"
+    ],
+    "hint": "Cotswold's folk are carrying wood up to the standing stones for the Yule fires..."
+   },
+   "stages": [
+    {
+     "id": "y1",
+     "type": "beacons",
+     "name": "Light the Yule Fires",
+     "objective": "Light the three Yule fires on the hills before midnight - the spriggarns will try to put them out",
+     "announce": "On the longest nights Cotswold lights fires at the old stones to bring the sun back - and the spriggarns hate a fire. Light all three, and keep them lit!",
+     "center": [
+      765,
+      965,
+      59.5
+     ],
+     "radius": 210,
+     "time_s": 600,
+     "channel_s": 4,
+     "alive": 2,
+     "mobs": [
+      {
+       "template": 12401,
+       "name": "spriggarn",
+       "level": [
+        2,
+        2
+       ]
+      },
+      {
+       "template": 12226,
+       "name": "spriggarn elder",
+       "level": [
+        3,
+        3
+       ]
+      }
+     ],
+     "marks": [
+      {
+       "at": [
+        644,
+        916,
+        61.9
+       ],
+       "name": "Yule fire by the west stone"
+      },
+      {
+       "at": [
+        970,
+        992,
+        64.5
+       ],
+       "name": "Yule fire by the east stone"
+      },
+      {
+       "at": [
+        700,
+        1000,
+        51.8
+       ],
+       "name": "Yule fire on the hill"
+      }
+     ],
+     "waves": {
+      "every_s": 30,
+      "count": 2,
+      "mobs": [
+       {
+        "template": 12401,
+        "name": "spriggarn",
+        "level": [
+         2,
+         2
+        ]
+       },
+       {
+        "template": 12226,
+        "name": "spriggarn elder",
+        "level": [
+         3,
+         3
+        ]
+       }
+      ]
+     },
+     "success": "All three Yule fires are burning. Out in the dark something old and prickly screams with rage.",
+     "fail": "The fires are out before midnight. A cold, bad winter, the old folk say.",
+     "next_any": [
+      "y2",
+      "end"
+     ],
+     "on_fail": "end",
+     "reward": {
+      "xp_pct": 14,
+      "copper_per_level": 90
+     }
+    },
+    {
+     "id": "y2",
+     "type": "boss",
+     "name": "Hollin Holly-Back",
+     "objective": "Defeat Hollin Holly-Back",
+     "announce": "Hollin Holly-Back, the spriggarns' winter king, comes crashing out of the thicket at the hill fire, crowned with frozen holly.",
+     "center": [
+      700,
+      1000,
+      51.8
+     ],
+     "radius": 60,
+     "time_s": 900,
+     "boss": {
+      "template": 12226,
+      "name": "Hollin Holly-Back",
+      "level": 7,
+      "size": 65,
+      "pos": [
+       700,
+       1000,
+       51.8
+      ],
+      "health_mult": 1.8
+     },
+     "adds": {
+      "every_s": 60,
+      "count": 2,
+      "mobs": [
+       {
+        "template": 12401,
+        "name": "spriggarn",
+        "level": [
+         2,
+         2
+        ]
+       },
+       {
+        "template": 12226,
+        "name": "spriggarn elder",
+        "level": [
+         3,
+         3
+        ]
+       }
+      ]
+     },
+     "success": "Hollin Holly-Back is beaten. The Yule fires burn till dawn.",
+     "fail": "Hollin Holly-Back stamps the hill fire out and is gone.",
+     "on_success": "end",
+     "on_fail": "end",
+     "reward": {
+      "xp_pct": 16,
+      "copper_per_level": 110
+     }
+    }
+   ]
+  },
+  {
+   "id": "ch_river_rises",
+   "title": "The River Rises",
+   "levels": [
+    5,
+    9
+   ],
+   "hint": "The river is up over its banks below the keep...",
+   "rest_s": 25,
+   "first_delay_s": [
+    300,
+    900
+   ],
+   "interval_s": [
+    1500,
+    2400
+   ],
+   "start": "v1",
+   "when": {
+    "weather": [
+     "wet",
+     "thunder",
+     "severe"
+    ],
+    "hint": "A barge has broken loose in the storm - cargo all along the river below the keep..."
+   },
+   "stages": [
+    {
+     "id": "v1",
+     "type": "carry",
+     "name": "Save the Cargo",
+     "objective": "Carry the barge's cargo up from the riverbank into the keep",
+     "announce": "A Prydwen barge has broken up in the storm, and its cargo is strewn along the bank below the keep. Get it inside before the river - or the things in it - take it!",
+     "center": [
+      665,
+      1256,
+      53.8
+     ],
+     "radius": 70,
+     "time_s": 900,
+     "channel_s": 3,
+     "need": 3,
+     "alive": 1,
+     "mobs": [
+      {
+       "template": 12387,
+       "name": "river spriteling",
+       "level": [
+        5,
+        6
+       ]
+      }
+     ],
+     "marks": [
+      {
+       "at": [
+        600,
+        1250,
+        58.1
+       ],
+       "name": "cask of Prydwen ale"
+      },
+      {
+       "at": [
+        660,
+        1252,
+        55.0
+       ],
+       "name": "bale of wool"
+      },
+      {
+       "at": [
+        705,
+        1262,
+        54.6
+       ],
+       "name": "crate of iron nails"
+      },
+      {
+       "at": [
+        735,
+        1284,
+        54.6
+       ],
+       "name": "chest of letters"
+      }
+     ],
+     "safe": [
+      634,
+      1186,
+      72.5
+     ],
+     "waves": {
+      "every_s": 30,
+      "count": 2,
+      "mobs": [
+       {
+        "template": 12387,
+        "name": "river spriteling",
+        "level": [
+         5,
+         6
+        ]
+       },
+       {
+        "template": 12386,
+        "name": "river sprite",
+        "level": [
+         7,
+         8
+        ]
+       },
+       {
+        "template": 12383,
+        "name": "river drakeling",
+        "level": [
+         7,
+         8
+        ]
+       }
+      ]
+     },
+     "success": "The cargo is in. The bargemaster will owe you a drink for life.",
+     "fail": "The river takes the last of it.",
+     "next_any": [
+      "v2",
+      "end",
+      "end"
+     ],
+     "on_fail": "end",
+     "reward": {
+      "xp_pct": 14,
+      "copper_per_level": 90
+     }
+    },
+    {
+     "id": "v2",
+     "type": "boss",
+     "name": "The Swollen River",
+     "objective": "Defeat the great river sprite the storm woke",
+     "announce": "Something huge rises out of the brown water - a river sprite as tall as a man, angry at the rain.",
+     "center": [
+      700,
+      1252,
+      54.7
+     ],
+     "radius": 60,
+     "time_s": 900,
+     "boss": {
+      "template": 12386,
+      "name": "Swell-Mother",
+      "level": 10,
+      "size": 80,
+      "pos": [
+       700,
+       1252,
+       54.7
+      ],
+      "health_mult": 1.8
+     },
+     "adds": {
+      "every_s": 50,
+      "count": 2,
+      "mobs": [
+       {
+        "template": 12387,
+        "name": "river spriteling",
+        "level": [
+         5,
+         6
+        ]
+       },
+       {
+        "template": 12386,
+        "name": "river sprite",
+        "level": [
+         7,
+         8
+        ]
+       }
+      ]
+     },
+     "success": "The Swell-Mother sinks back into the river. The water is already going down.",
+     "fail": "The Swell-Mother takes back the river bank.",
+     "on_success": "end",
+     "on_fail": "end",
+     "reward": {
+      "xp_pct": 16,
+      "copper_per_level": 110
+     }
+    }
+   ]
+  },
+  {
+   "id": "ch_faerie_revel",
+   "title": "The Faerie Revel",
+   "levels": [
+    5,
+    9
+   ],
+   "time": "night",
+   "hint": "Music in the faerie meadow under the full moon...",
+   "rest_s": 25,
+   "first_delay_s": [
+    300,
+    900
+   ],
+   "interval_s": [
+    1500,
+    2400
+   ],
+   "start": "q1",
+   "when": {
+    "moon": "full",
+    "hint": "Music in the faerie meadow under the full moon..."
+   },
+   "stages": [
+    {
+     "id": "q1",
+     "type": "wards",
+     "name": "Break the Dance",
+     "objective": "Hold two of the three mushroom rings to break the faerie dance",
+     "announce": "The faeries are dancing in their rings under the full moon, and anyone who wanders into the meadow is pulled into the dance until they drop. Stand in their rings and break it - two of the three will do!",
+     "center": [
+      815,
+      455,
+      58.0
+     ],
+     "radius": 75,
+     "time_s": 900,
+     "hold_s": 40,
+     "hold_need": 2,
+     "ward_radius": 14,
+     "flag": -1,
+     "wards": [
+      [
+       795,
+       440,
+       58.8
+      ],
+      [
+       840,
+       452,
+       58.3
+      ],
+      [
+       812,
+       480,
+       58.4
+      ]
+     ],
+     "ward_model": 32098,
+     "ward_names": [
+      "moonlit ring",
+      "toadstool ring",
+      "ring by the pool"
+     ],
+     "ward_says": [
+      "The {name} falls silent! ({n} of {count})",
+      "The dancers take back the {name}!",
+      "Two rings silent - hold them for {hold} seconds!"
+     ],
+     "alive": 2,
+     "mobs": [
+      {
+       "template": 12346,
+       "name": "faerie mischief-maker",
+       "level": [
+        6,
+        7
+       ]
+      },
+      {
+       "template": 12347,
+       "name": "faerie wolf-crier",
+       "level": [
+        7,
+        8
+       ]
+      }
+     ],
+     "reinforce_s": 30,
+     "success": "The music stumbles and stops. Out of the dark under the trees comes the one who was leading it.",
+     "fail": "The dance goes on till dawn.",
+     "on_success": "q2",
+     "on_fail": "end",
+     "reward": {
+      "xp_pct": 14,
+      "copper_per_level": 90
+     }
+    },
+    {
+     "id": "q2",
+     "type": "boss",
+     "name": "The Revel-Queen",
+     "objective": "Defeat the Revel-Queen",
+     "announce": "The Revel-Queen steps out of the moonlight, laughing. \"You've spoiled my dance. Dance with ME, then.\"",
+     "center": [
+      815,
+      455,
+      58.0
+     ],
+     "radius": 60,
+     "time_s": 900,
+     "boss": {
+      "template": 12345,
+      "name": "the Revel-Queen",
+      "level": 10,
+      "size": 60,
+      "pos": [
+       815,
+       455,
+       58.0
+      ],
+      "health_mult": 1.8
+     },
+     "adds": {
+      "every_s": 55,
+      "count": 2,
+      "mobs": [
+       {
+        "template": 12346,
+        "name": "faerie mischief-maker",
+        "level": [
+         6,
+         7
+        ]
+       },
+       {
+        "template": 12347,
+        "name": "faerie wolf-crier",
+        "level": [
+         7,
+         8
+        ]
+       }
+      ]
+     },
+     "success": "The Revel-Queen vanishes in a shower of pollen. The meadow is just a meadow again.",
+     "fail": "The Revel-Queen dances off into the woods.",
+     "on_success": "end",
+     "on_fail": "end",
+     "reward": {
+      "xp_pct": 16,
+      "copper_per_level": 110
+     }
+    }
+   ]
+  },
+  {
+   "id": "ch_old_fort_fire",
+   "title": "Smoke over the Old Fort",
+   "levels": [
+    10,
+    14
+   ],
+   "hint": "The bandits at the old fort south of the river are loading wagons for a raid...",
+   "rest_s": 30,
+   "first_delay_s": [
+    600,
+    1500
+   ],
+   "interval_s": [
+    2400,
+    3600
+   ],
+   "start": "b1",
+   "stages": [
+    {
+     "id": "b1",
+     "type": "burn",
+     "name": "Fire Their Stores",
+     "objective": "Fire the bandits' tents and stores in the old fort",
+     "announce": "The bandits at the old fort are getting ready to raid Prydwen. Burn their tents and stores before they ride - every fire will bring them running!",
+     "center": [
+      948,
+      1424,
+      55.4
+     ],
+     "radius": 60,
+     "time_s": 900,
+     "channel_s": 4,
+     "need": 3,
+     "alive": 1,
+     "mobs": [
+      {
+       "template": 12447,
+       "name": "bandit",
+       "level": [
+        5,
+        8
+       ]
+      },
+      {
+       "template": 12308,
+       "name": "bandit henchman",
+       "level": [
+        9,
+        9
+       ]
+      }
+     ],
+     "marks": [
+      {
+       "at": [
+        928,
+        1408,
+        52.2
+       ],
+       "name": "stores tent"
+      },
+      {
+       "at": [
+        966,
+        1404,
+        55.6
+       ],
+       "name": "bandits' tent"
+      },
+      {
+       "at": [
+        944,
+        1446,
+        57.6
+       ],
+       "name": "fodder tent"
+      },
+      {
+       "at": [
+        976,
+        1440,
+        58.6
+       ],
+       "name": "bandits' tent"
+      }
+     ],
+     "waves": {
+      "count": 2,
+      "mobs": [
+       {
+        "template": 12447,
+        "name": "bandit",
+        "level": [
+         5,
+         8
+        ]
+       },
+       {
+        "template": 12308,
+        "name": "bandit henchman",
+        "level": [
+         9,
+         9
+        ]
+       },
+       {
+        "template": 12311,
+        "name": "bandit lieutenant",
+        "level": [
+         9,
+         9
+        ]
+       }
+      ]
+     },
+     "success": "The old fort is burning. Their leader comes out of the smoke, sword drawn.",
+     "fail": "The bandits put the fires out.",
+     "next_any": [
+      "b2",
+      "b2",
+      "end"
+     ],
+     "on_fail": "end",
+     "reward": {
+      "xp_pct": 16,
+      "copper_per_level": 110
+     }
+    },
+    {
+     "id": "b2",
+     "type": "boss",
+     "name": "Gerwin the Red",
+     "objective": "Defeat Gerwin the Red, the old fort's leader",
+     "announce": "Gerwin the Red comes out of the smoke. \"You've cost me a summer's work.\"",
+     "center": [
+      948,
+      1424,
+      55.4
+     ],
+     "radius": 60,
+     "time_s": 900,
+     "boss": {
+      "template": 12311,
+      "name": "Gerwin the Red",
+      "level": 14,
+      "pos": [
+       948,
+       1424,
+       55.4
+      ],
+      "health_mult": 1.8
+     },
+     "adds": {
+      "every_s": 60,
+      "count": 2,
+      "mobs": [
+       {
+        "template": 12447,
+        "name": "bandit",
+        "level": [
+         5,
+         8
+        ]
+       },
+       {
+        "template": 12308,
+        "name": "bandit henchman",
+        "level": [
+         9,
+         9
+        ]
+       }
+      ]
+     },
+     "success": "Gerwin the Red is down. The old fort won't trouble Prydwen this year.",
+     "fail": "Gerwin the Red rides off with what he could save.",
+     "on_success": "end",
+     "on_fail": "end",
+     "reward": {
+      "xp_pct": 18,
+      "copper_per_level": 130
      }
     }
    ]

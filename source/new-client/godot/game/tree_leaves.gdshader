@@ -20,6 +20,11 @@ global uniform vec4 season_leaf;
 global uniform float season_bare;
 global uniform float snow_cover;
 uniform float deciduous = 0.0;
+// (owner 2026-12-18) a pine with a frosted twin (TreeSwap.SNOW_TWIN) wears the twin's leaf picture as snow lies on it:
+// each tree by itself (its own threshold), the same as its far card
+uniform sampler2D snow_leaf_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform bool has_snow_leaf = false;
+varying float snow_k;
 varying float fade_t;
 varying vec3 leaf_w;
 void vertex() {
@@ -27,6 +32,11 @@ void vertex() {
 	// trees: their hand-over (TreeSwap.Driver, per instance); bushes (Foliage): by distance, dissolving out at its reach
 	fade_t = fade_end > 0.0 ? smoothstep(fade_start, fade_end, distance(at, tree_eye)) : INSTANCE_CUSTOM.y;
 	leaf_w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	snow_k = 0.0;
+	if (has_snow_leaf && snow_cover > 0.0) {
+		float th = 0.18 + 0.34 * fract(sin(dot(floor(at.xz * 0.5), vec2(12.9898, 78.233))) * 43758.5453);
+		snow_k = smoothstep(th - 0.06, th + 0.06, snow_at(at, snow_cover));
+	}
 	VERTEX += tree_sway(VERTEX, at, height, TIME);
 	if (fade_t > 0.999) {
 		VERTEX = vec3(0.0);       // (wholly the far card: nothing to draw)
@@ -47,6 +57,9 @@ void fragment() {
 		discard;
 	}
 	vec4 c = texture(albedo_tex, UV);
+	if (snow_k > 0.001) {
+		c = mix(c, texture(snow_leaf_tex, UV), snow_k);
+	}
 	ALBEDO = c.rgb * tint * brightness * COLOR.rgb;    // (COLOR: the crown's own shade, deep leaves darker)
 	ALBEDO = mix(vec3(dot(ALBEDO, vec3(0.299, 0.587, 0.114))), ALBEDO, sat);
 	if (deciduous > 0.5 && season_leaf.a > 0.0) {
@@ -57,7 +70,7 @@ void fragment() {
 	}
 	if (snow_cover > 0.0) {
 		float up = dot(FRONT_FACING ? NORMAL : -NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
-		ALBEDO = mix(ALBEDO, vec3(0.88, 0.9, 0.95), snow_at(leaf_w, snow_cover) * 0.75 * smoothstep(0.25, 0.75, up));
+		ALBEDO = mix(ALBEDO, vec3(0.88, 0.9, 0.95), snow_at(leaf_w, snow_cover) * (has_snow_leaf ? 0.3 : 0.75) * smoothstep(0.25, 0.75, up));
 	}
 	ALPHA = cutout(c.a, textureQueryLod(albedo_tex, UV).x, alpha_cut);
 	ALPHA_SCISSOR_THRESHOLD = 0.5;

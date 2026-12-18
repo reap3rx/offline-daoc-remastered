@@ -120,6 +120,8 @@ namespace DOL.GS
 
             //name item
             this.GenerateItemNameModel();
+            // armour: slot, name, type and model one choice, the model its type's for that slot (claude 2026-12-11, bug doc: loot looks)
+            this.EnsureArmorLook();
 
             //set item quality (this can be called again by any script with real mob values)
             this.GenerateItemQuality(Util.Random(0, 6) - 3);
@@ -7714,6 +7716,251 @@ namespace DOL.GS
 
         }
 
+        #region Look check (claude 2026-12-11, bug doc: loot looks)
+        // Owner, bug doc: "drops that can't be equipped ... calls itself sleeves, has the icon of pants" and "leather
+        // leggings with a reinforced legging icon and model". The new client takes a piece's slot AND its icon from its
+        // model (server.gd item_slot / item_icon, content/items/model_slots.json), so the name's noun, Item_Type,
+        // Object_Type and model must be one choice: a model from this generator's own table for that armour type and
+        // slot, which no other type's or slot's table uses. EnsureArmorLook checks every generated armour piece;
+        // LootLookCheck.ArmorLookProblem checks any armour piece (a better look from the database, a look unlock).
+
+        [ThreadStatic] private static HashSet<int> _modelCollector;
+
+        /// <summary>A model from an armour table - and, while a table is being listed (ArmorModelChoices), all of them.</summary>
+        private static int PickModel(List<int> validModels)
+        {
+            _modelCollector?.UnionWith(validModels);
+            return validModels[Util.Random(validModels.Count - 1)];
+        }
+
+        /// <summary>The realms whose tables an armour type has (GenerateItemNameModel: plate is drawn from Albion's,
+        /// reinforced and scale from Hibernia's whatever the realm; studded and chain have no Hibernian table).</summary>
+        private static readonly Dictionary<eObjectType, eRealm[]> ArmorTableRealms = new()
+        {
+            [eObjectType.Cloth] = [eRealm.Albion, eRealm.Midgard, eRealm.Hibernia],
+            [eObjectType.Leather] = [eRealm.Albion, eRealm.Midgard, eRealm.Hibernia],
+            [eObjectType.Studded] = [eRealm.Albion, eRealm.Midgard],
+            [eObjectType.Chain] = [eRealm.Albion, eRealm.Midgard],
+            [eObjectType.Plate] = [eRealm.Albion],
+            [eObjectType.Reinforced] = [eRealm.Hibernia],
+            [eObjectType.Scale] = [eRealm.Hibernia],
+        };
+
+        /// <summary>The 1% novelty hats any realm's helm can come as (GenerateItemNameModel, after the type's model).</summary>
+        private static int[] SpecialHats(eRealm realm) => realm switch
+        {
+            eRealm.Albion => [1284, 1281, 1287],
+            eRealm.Hibernia => [1282, 1285, 1288],
+            eRealm.Midgard => [1289, 1283, 1286],
+            _ => [],
+        };
+
+        /// <summary>The cloth models GenerateItemNameModel writes inline (cloth has no table of its own).</summary>
+        private static int[] ClothModels(eRealm realm, eInventorySlot slot) => (realm, slot) switch
+        {
+            (eRealm.Albion, eInventorySlot.ArmsArmor) => [141],
+            (eRealm.Albion, eInventorySlot.LegsArmor) => [140],
+            (eRealm.Albion, eInventorySlot.FeetArmor) => [143],
+            (eRealm.Albion, eInventorySlot.HeadArmor) => [822, 1278],
+            (eRealm.Albion, eInventorySlot.HandsArmor) => [142],
+            (eRealm.Albion, eInventorySlot.TorsoArmor) => [139, 58, 65, 66],
+            (eRealm.Midgard, eInventorySlot.ArmsArmor) => [247],
+            (eRealm.Midgard, eInventorySlot.LegsArmor) => [246],
+            (eRealm.Midgard, eInventorySlot.FeetArmor) => [249],
+            (eRealm.Midgard, eInventorySlot.HeadArmor) => [825, 1280],
+            (eRealm.Midgard, eInventorySlot.HandsArmor) => [248],
+            (eRealm.Midgard, eInventorySlot.TorsoArmor) => [245, 58, 65, 66],
+            (eRealm.Hibernia, eInventorySlot.ArmsArmor) => [380],
+            (eRealm.Hibernia, eInventorySlot.LegsArmor) => [379],
+            (eRealm.Hibernia, eInventorySlot.FeetArmor) => [382],
+            (eRealm.Hibernia, eInventorySlot.HeadArmor) => [826, 1279],
+            (eRealm.Hibernia, eInventorySlot.HandsArmor) => [381],
+            (eRealm.Hibernia, eInventorySlot.TorsoArmor) => [378, 58, 65, 66],
+            _ => [],
+        };
+
+        /// <summary>One roll of an armour type's table for a slot (the same tables GenerateItemNameModel reads).</summary>
+        private static int ArmorTableModel(eObjectType type, eInventorySlot slot, eRealm realm, int level)
+        {
+            switch (type)
+            {
+                case eObjectType.Cloth:
+                    int[] cloth = ClothModels(realm, slot);
+                    return cloth.Length == 0 ? 0 : cloth[0];
+                case eObjectType.Leather:
+                    return slot switch
+                    {
+                        eInventorySlot.ArmsArmor => GetLeatherSleevesForLevel(level, realm), eInventorySlot.LegsArmor => GetLeatherPantsForLevel(level, realm),
+                        eInventorySlot.FeetArmor => GetLeatherBootsForLevel(level, realm), eInventorySlot.HeadArmor => GetLeatherHelmForLevel(level, realm),
+                        eInventorySlot.TorsoArmor => GetLeatherTorsoForLevel(level, realm), eInventorySlot.HandsArmor => GetLeatherHandsForLevel(level, realm), _ => 0
+                    };
+                case eObjectType.Studded:
+                    return slot switch
+                    {
+                        eInventorySlot.ArmsArmor => GetStuddedSleevesForLevel(level, realm), eInventorySlot.LegsArmor => GetStuddedPantsForLevel(level, realm),
+                        eInventorySlot.FeetArmor => GetStuddedBootsForLevel(level, realm), eInventorySlot.HeadArmor => GetStuddedHelmForLevel(level, realm),
+                        eInventorySlot.TorsoArmor => GetStuddedTorsoForLevel(level, realm), eInventorySlot.HandsArmor => GetStuddedHandsForLevel(level, realm), _ => 0
+                    };
+                case eObjectType.Chain:
+                    return slot switch
+                    {
+                        eInventorySlot.ArmsArmor => GetChainSleevesForLevel(level, realm), eInventorySlot.LegsArmor => GetChainPantsForLevel(level, realm),
+                        eInventorySlot.FeetArmor => GetChainBootsForLevel(level, realm), eInventorySlot.HeadArmor => GetChainHelmForLevel(level, realm),
+                        eInventorySlot.TorsoArmor => GetChainTorsoForLevel(level, realm), eInventorySlot.HandsArmor => GetChainHandsForLevel(level, realm), _ => 0
+                    };
+                case eObjectType.Plate:
+                    return slot switch
+                    {
+                        eInventorySlot.ArmsArmor => GetPlateSleevesForLevel(level, realm), eInventorySlot.LegsArmor => GetPlatePantsForLevel(level, realm),
+                        eInventorySlot.FeetArmor => GetPlateBootsForLevel(level, realm), eInventorySlot.HeadArmor => GetPlateHelmForLevel(level, realm),
+                        eInventorySlot.TorsoArmor => GetPlateTorsoForLevel(level, realm), eInventorySlot.HandsArmor => GetPlateHandsForLevel(level, realm), _ => 0
+                    };
+                case eObjectType.Reinforced:
+                    return slot switch
+                    {
+                        eInventorySlot.ArmsArmor => GetReinforcedSleevesForLevel(level, realm), eInventorySlot.LegsArmor => GetReinforcedPantsForLevel(level, realm),
+                        eInventorySlot.FeetArmor => GetReinforcedBootsForLevel(level, realm), eInventorySlot.HeadArmor => GetReinforcedHelmForLevel(level, realm),
+                        eInventorySlot.TorsoArmor => GetReinforcedTorsoForLevel(level, realm), eInventorySlot.HandsArmor => GetReinforcedHandsForLevel(level, realm), _ => 0
+                    };
+                case eObjectType.Scale:
+                    return slot switch
+                    {
+                        eInventorySlot.ArmsArmor => GetScaleSleevesForLevel(level, realm), eInventorySlot.LegsArmor => GetScalePantsForLevel(level, realm),
+                        eInventorySlot.FeetArmor => GetScaleBootsForLevel(level, realm), eInventorySlot.HeadArmor => GetScaleHelmForLevel(level, realm),
+                        eInventorySlot.TorsoArmor => GetScaleTorsoForLevel(level, realm), eInventorySlot.HandsArmor => GetScaleHandsForLevel(level, realm), _ => 0
+                    };
+            }
+            return 0;
+        }
+
+        private static readonly object _armorLooksLock = new();
+        private static readonly Dictionary<(eObjectType, eInventorySlot, eRealm), HashSet<int>> _armorChoices = new();
+        private static Dictionary<int, HashSet<(int Type, int Slot)>> _armorOwners;
+
+        /// <summary>Every model the generator can give an armour type in a slot for a realm, at any level (empty when that
+        /// type has no table for the realm, or the slot is not an armour slot).</summary>
+        public static HashSet<int> ArmorModelChoices(eObjectType type, eInventorySlot slot, eRealm realm)
+        {
+            lock (_armorLooksLock)
+            {
+                if (_armorChoices.TryGetValue((type, slot, realm), out HashSet<int> have))
+                    return have;
+                var set = new HashSet<int>();
+                if (ArmorTableRealms.TryGetValue(type, out eRealm[] realms) && Array.IndexOf(realms, realm) >= 0
+                    && Array.IndexOf(ArmorSlots, (int) slot) >= 0)
+                {
+                    if (type == eObjectType.Cloth)
+                        set.UnionWith(ClothModels(realm, slot));
+                    else
+                    {
+                        _modelCollector = set;
+                        try { ArmorTableModel(type, slot, realm, 99); }      // (every table only adds models as the level rises)
+                        finally { _modelCollector = null; }
+                    }
+                    if (slot == eInventorySlot.HeadArmor)
+                        set.UnionWith(SpecialHats(realm));
+                }
+                _armorChoices[(type, slot, realm)] = set;
+                return set;
+            }
+        }
+
+        /// <summary>The armour type(s) and slot(s) whose tables use a model (the novelty hats, which any helm can be, left out).</summary>
+        private static Dictionary<int, HashSet<(int Type, int Slot)>> ArmorModelOwners()
+        {
+            if (_armorOwners != null)
+                return _armorOwners;
+            var owners = new Dictionary<int, HashSet<(int, int)>>();
+            var hats = new HashSet<int>();
+            foreach (eRealm r in new[] { eRealm.Albion, eRealm.Midgard, eRealm.Hibernia })
+                hats.UnionWith(SpecialHats(r));
+            foreach (var (type, realms) in ArmorTableRealms)
+                foreach (eRealm realm in realms)
+                    foreach (int slot in ArmorSlots)
+                        foreach (int m in ArmorModelChoices(type, (eInventorySlot) slot, realm))
+                        {
+                            if (hats.Contains(m))
+                                continue;
+                            if (!owners.TryGetValue(m, out var who))
+                                owners[m] = who = new HashSet<(int, int)>();
+                            who.Add(((int) type, slot));
+                        }
+            lock (_armorLooksLock)
+                _armorOwners ??= owners;
+            return _armorOwners;
+        }
+
+        /// <summary>False when the model is one the generator's tables give another armour type or another slot (the
+        /// reinforced leggings on a leather piece); true for a model no table uses (a database look) and for its own.</summary>
+        public static bool ArmorModelFitsKind(int objectType, int slot, int model) =>
+            !ArmorModelOwners().TryGetValue(model, out var who) || who.Contains((objectType, slot));
+
+        /// <summary>Two different armour types or slots sharing a table model (the unit test's check of the tables).</summary>
+        public static List<string> ArmorTableConflicts()
+        {
+            var list = new List<string>();
+            foreach (var (m, who) in ArmorModelOwners())
+                if (who.Count > 1)
+                {
+                    var parts = new List<string>();
+                    foreach (var (t, s) in who)
+                        parts.Add($"{(eObjectType) t}/{(eInventorySlot) s}");
+                    list.Add($"model {m}: {string.Join(", ", parts)}");
+                }
+            return list;
+        }
+
+        /// <summary>The generation's last word on an armour piece: a slot that is an armour slot, a model from its type's
+        /// table for that slot that the item database also wears there (LootLookCheck.Agrees), and a name that says
+        /// the same type and piece.</summary>
+        private void EnsureArmorLook()
+        {
+            if (Object_Type < (int) eObjectType._FirstArmor || Object_Type > (int) eObjectType._LastArmor)
+                return;
+            eObjectType type = (eObjectType) Object_Type;
+            if (!ArmorTableRealms.TryGetValue(type, out eRealm[] realms))
+                return;
+            if (Array.IndexOf(ArmorSlots, Item_Type) < 0)
+            {
+                // (a caller asked for a slot armour isn't worn in - the piece would never go on)
+                Item_Type = (int) GenerateItemType(type);
+                GenerateItemNameModel();
+            }
+            eInventorySlot slot = (eInventorySlot) Item_Type;
+            eRealm tableRealm = Array.IndexOf(realms, (eRealm) Realm) >= 0 ? (eRealm) Realm : realms[0];
+            HashSet<int> choices = ArmorModelChoices(type, slot, tableRealm);
+            bool Good(int m) => m > 0 && choices.Contains(m) && ArmorModelFitsKind(Object_Type, Item_Type, m)
+                                && LootLookCheck.Agrees(m, Item_Type, Object_Type);
+            if (!Good(Model))
+            {
+                int was = Model, pick = 0;
+                for (int i = 0; i < 16 && pick == 0; i++)
+                {
+                    int m = ArmorTableModel(type, slot, tableRealm, Level);
+                    if (Good(m))
+                        pick = m;
+                }
+                if (pick == 0)
+                    foreach (int m in choices)
+                        if (Good(m) && (pick == 0 || m < pick))
+                            pick = m;
+                if (pick == 0)                     // the item database disagrees with every one: the table's own, unshared
+                    foreach (int m in choices)
+                        if (ArmorModelFitsKind(Object_Type, Item_Type, m) && (pick == 0 || m < pick))
+                            pick = m;
+                if (pick > 0 && pick != was)
+                {
+                    Model = pick;
+                    DOL.Logging.LoggerManager.Create(typeof(GeneratedUniqueItem))
+                        .Warn($"ROG look check: {Name} ({type} {slot} {(eRealm) Realm} L{Level}) model {was} -> {pick}");
+                }
+            }
+            if (!LootLookCheck.NameFits(Name, Object_Type, Item_Type))
+                Name = $"{type} {ArmorSlotToName(slot, type)}";
+        }
+
+        #endregion
+
         #region Leather Model Generation
         private static int GetLeatherTorsoForLevel(int Level, eRealm realm)
         {
@@ -7757,7 +8004,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetLeatherPantsForLevel(int Level, eRealm realm)
@@ -7795,14 +8042,13 @@ namespace DOL.GS
                         validModels.Add(414);
                     if (Level >= 30)
                         validModels.Add(434);
-                    if (Level >= 40)
-                        validModels.Add(1257);
+                    // 1257 dropped: it is the reinforced leggings model (GetReinforced*ForLevel) - leather pieces looked reinforced (claude 2026-12-11, bug doc: loot looks)
                     if (Level > 50)
                         validModels.Add(2829);
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetLeatherSleevesForLevel(int Level, eRealm realm)
@@ -7847,7 +8093,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetLeatherHandsForLevel(int Level, eRealm realm)
@@ -7885,14 +8131,13 @@ namespace DOL.GS
                         validModels.Add(416);
                     if (Level >= 30)
                         validModels.Add(436);
-                    if (Level >= 40)
-                        validModels.Add(1259);
+                    // 1259 dropped: it is the reinforced gloves model (GetReinforced*ForLevel) - leather pieces looked reinforced (claude 2026-12-11, bug doc: loot looks)
                     if (Level > 50)
                         validModels.Add(2833);
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetLeatherBootsForLevel(int Level, eRealm realm)
@@ -7930,14 +8175,13 @@ namespace DOL.GS
                         validModels.Add(417);
                     if (Level >= 30)
                         validModels.Add(437);
-                    if (Level >= 40)
-                        validModels.Add(1260);
+                    // 1260 dropped: it is the reinforced boots model (GetReinforced*ForLevel) - leather pieces looked reinforced (claude 2026-12-11, bug doc: loot looks)
                     if (Level > 50)
                         validModels.Add(2832);
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetLeatherHelmForLevel(int Level, eRealm realm)
@@ -7974,7 +8218,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
         #endregion
 
@@ -8002,7 +8246,7 @@ namespace DOL.GS
                     if (Level > 30)
                         validModels.Add(270);
                     if (Level > 40)
-                        validModels.Add(3012);
+                        validModels.Add(290);       // was 3012, a Hibernian reinforced vest (look_keys: 3012 = 423); 290 as the 291-294 set (claude 2026-12-11, bug doc: loot looks)
                     if (Level > 50)
                         validModels.Add(2865);
                     break;
@@ -8011,7 +8255,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetStuddedPantsForLevel(int Level, eRealm realm)
@@ -8046,7 +8290,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetStuddedSleevesForLevel(int Level, eRealm realm)
@@ -8081,7 +8325,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetStuddedHandsForLevel(int Level, eRealm realm)
@@ -8116,7 +8360,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetStuddedBootsForLevel(int Level, eRealm realm)
@@ -8151,7 +8395,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetStuddedHelmForLevel(int Level, eRealm realm)
@@ -8182,7 +8426,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
         #endregion
 
@@ -8223,7 +8467,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetChainPantsForLevel(int Level, eRealm realm)
@@ -8260,7 +8504,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetChainSleevesForLevel(int Level, eRealm realm)
@@ -8295,7 +8539,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetChainHandsForLevel(int Level, eRealm realm)
@@ -8330,7 +8574,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetChainBootsForLevel(int Level, eRealm realm)
@@ -8365,7 +8609,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetChainHelmForLevel(int Level, eRealm realm)
@@ -8394,7 +8638,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
         #endregion
 
@@ -8423,7 +8667,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetPlatePantsForLevel(int Level, eRealm realm)
@@ -8450,7 +8694,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetPlateSleevesForLevel(int Level, eRealm realm)
@@ -8477,7 +8721,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetPlateHandsForLevel(int Level, eRealm realm)
@@ -8501,7 +8745,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetPlateBootsForLevel(int Level, eRealm realm)
@@ -8525,7 +8769,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetPlateHelmForLevel(int Level, eRealm realm)
@@ -8549,7 +8793,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
         #endregion
 
@@ -8577,7 +8821,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetReinforcedPantsForLevel(int Level, eRealm realm)
@@ -8603,7 +8847,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetReinforcedSleevesForLevel(int Level, eRealm realm)
@@ -8629,7 +8873,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetReinforcedHandsForLevel(int Level, eRealm realm)
@@ -8655,7 +8899,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetReinforcedBootsForLevel(int Level, eRealm realm)
@@ -8681,7 +8925,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetReinforcedHelmForLevel(int Level, eRealm realm)
@@ -8705,7 +8949,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
         #endregion
 
@@ -8733,7 +8977,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetScalePantsForLevel(int Level, eRealm realm)
@@ -8759,7 +9003,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetScaleSleevesForLevel(int Level, eRealm realm)
@@ -8785,7 +9029,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetScaleHandsForLevel(int Level, eRealm realm)
@@ -8811,7 +9055,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetScaleBootsForLevel(int Level, eRealm realm)
@@ -8837,7 +9081,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
 
         private static int GetScaleHelmForLevel(int Level, eRealm realm)
@@ -8861,7 +9105,7 @@ namespace DOL.GS
                     break;
             }
 
-            return validModels[Util.Random(validModels.Count - 1)];
+            return PickModel(validModels);
         }
         #endregion
 

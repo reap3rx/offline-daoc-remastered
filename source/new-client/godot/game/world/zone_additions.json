@@ -11,6 +11,78 @@
    "yaw": 95,
    "sink": 0.56,
    "note": "Ulfhamr: the werewolves' long hall on the ravine floor, east of the hold's camp"
+  },
+  {
+   "file": "models/hol-stmp.gltf",
+   "name": "the burnt trunk where the drake slept",
+   "pos": [
+    1445.0,
+    1144.0
+   ],
+   "yaw": 180,
+   "note": "Burnt from Inside: a burnt-hollow trunk, the search's glint (sk_dryads/s2)",
+   "zone": 9,
+   "sink": 0.2
+  },
+  {
+   "file": "models/hol-stmp.gltf",
+   "name": "a second burnt trunk in the dryad wood",
+   "pos": [
+    1434.0,
+    1156.0
+   ],
+   "yaw": 170,
+   "note": "Burnt from Inside: a burnt-hollow trunk, opening south",
+   "zone": 9,
+   "sink": 0.2
+  },
+  {
+   "file": "models/n_stump.gltf",
+   "name": "a third burnt trunk in the dryad wood",
+   "pos": [
+    1448.0,
+    1157.0
+   ],
+   "yaw": 190,
+   "note": "Burnt from Inside: a burnt trunk, opening south",
+   "zone": 102,
+   "sink": 0.1
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Cargila's den, the big boulder",
+   "pos": [
+    453.5,
+    594.0
+   ],
+   "yaw": 40,
+   "note": "Nine Lives: the boulder the den runs under (sk_cargila/s2)",
+   "zone": 200,
+   "sink": 0.6
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Cargila's den, a second boulder",
+   "pos": [
+    449.0,
+    593.0
+   ],
+   "yaw": 200,
+   "note": "Nine Lives: the den's tumble of rocks",
+   "zone": 200,
+   "sink": 0.7
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Cargila's den, a third boulder",
+   "pos": [
+    455.5,
+    598.5
+   ],
+   "yaw": 300,
+   "note": "Nine Lives: the den's tumble of rocks",
+   "zone": 200,
+   "sink": 0.7
   }
  ],
  "107": [
@@ -49,6 +121,42 @@
      838
     ]
    ]
+  },
+  {
+   "file": "models/nrs-hut1.gltf",
+   "name": "Ragnfrid's house",
+   "pos": [
+    142.0,
+    724.0
+   ],
+   "yaw": 0,
+   "note": "The Fence / The Frozen Gully: Ragnfrid's house at the last farm, behind her yard",
+   "zone": 100,
+   "sink": 0.3
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Old Smoke's den",
+   "pos": [
+    619.0,
+    641.0
+   ],
+   "yaw": 0,
+   "note": "Old Smoke: the rocks over the old wolf's den",
+   "zone": 0,
+   "sink": 0.4
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Old Smoke's den",
+   "pos": [
+    629.0,
+    638.5
+   ],
+   "yaw": 90,
+   "note": "Old Smoke: the rocks over the old wolf's den",
+   "zone": 0,
+   "sink": 0.4
   }
  ],
  "101": [
@@ -75,6 +183,330 @@
    "yaw": 30,
    "sink": 0.0,
    "note": "Ulfrstead: what's left of the steading"
+  },
+  {
+   "zone": 100,
+   "file": "models/lnghse2.gltf",
+   "name": "Ulfrstead's long hall",
+   "pos": [
+    798.0,
+    606.0
+   ],
+   "yaw": 45,
+   "sink": 0.1,
+   "note": "Ulfrstead: the hall - its door on the yard by the event's hall-door ward (810,620)"
+  },
+  {
+   "zone": 100,
+   "file": "models/nrs-hut1.gltf",
+   "name": "Ulfrstead's byre",
+   "pos": [
+    872.0,
+    652.0
+   ],
+   "yaw": 270,
+   "sink": 0.1,
+   "note": "Ulfrstead: the byre - door by the ward (860,650)"
+  },
+  {
+   "zone": 100,
+   "file": "models/nblacksmith.gltf",
+   "name": "Ulfrstead's smithy",
+   "pos": [
+    832.0,
+    704.0
+   ],
+   "yaw": 0,
+   "sink": 0.1,
+   "note": "Ulfrstead: the smithy - door by the ward (830,690)"
+  },
+  {
+   "zone": 100,
+   "file": "models/nrs-hut1.gltf",
+   "name": "the Averrsons' farmhouse",
+   "pos": [
+    298.0,
+    1206.0
+   ],
+   "yaw": 135,
+   "sink": 0.1,
+   "note": "The Army Ants: the Averrson farm"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "the barrow's door-slab",
+   "pos": [
+    712.0,
+    211.0
+   ],
+   "yaw": 20,
+   "sink": 0.7,
+   "note": "Wayward: the flat stone levered off the barrow-hole"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "a flat stone",
+   "pos": [
+    1030.0,
+    1152.0
+   ],
+   "yaw": 60,
+   "sink": 0.6,
+   "note": "Something Whistles: Ottar's flat stone on the ridge east of the nest"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Granny Tomte's stone",
+   "pos": [
+    870.6,
+    1328.6
+   ],
+   "yaw": 20,
+   "sink": 0.7,
+   "note": "The Deep Door: the stone Granny Tomte sits on at the Lair's mouth"
+  },
+  {
+   "zone": 100,
+   "file": "models/rnstn1.gltf",
+   "name": "the League's waymark stone",
+   "pos": [
+    620.0,
+    620.0
+   ],
+   "yaw": 30,
+   "sink": 0.0,
+   "note": "The Grey Hames: the waymark by the moor road, its face hacked"
+  },
+  {
+   "zone": 2,
+   "file": "models/log1.gltf",
+   "name": "Thorgil's woodpile",
+   "pos": [
+    899.0,
+    828.6
+   ],
+   "yaw": 30,
+   "sink": 0.2,
+   "note": "The Tomte Plot ('farm'): the woodpile his tomte sit on"
+  },
+  {
+   "zone": 2,
+   "file": "models/log1.gltf",
+   "name": "Thorgil's woodpile",
+   "pos": [
+    899.5,
+    829.9
+   ],
+   "yaw": 36,
+   "sink": 0.1,
+   "note": "The Tomte Plot"
+  },
+  {
+   "zone": 2,
+   "file": "models/log1.gltf",
+   "name": "the tunnel's frame",
+   "pos": [
+    1043.5,
+    1006.0
+   ],
+   "yaw": 80,
+   "sink": 0.1,
+   "note": "The Young Ones: the logs framing the tunnel mouth"
+  },
+  {
+   "zone": 2,
+   "file": "models/log1.gltf",
+   "name": "the tunnel's frame",
+   "pos": [
+    1048.5,
+    1001.5
+   ],
+   "yaw": 95,
+   "sink": 0.1,
+   "note": "The Young Ones"
+  },
+  {
+   "zone": 201,
+   "file": "models/hminerock.gltf",
+   "name": "the tunnel's spoil",
+   "pos": [
+    1051.0,
+    1009.0
+   ],
+   "yaw": 0,
+   "sink": 0.3,
+   "note": "The Young Ones: the dug earth and stone"
+  },
+  {
+   "zone": 200,
+   "file": "models/hpileorox.gltf",
+   "name": "the ant mound",
+   "pos": [
+    480.0,
+    1290.0
+   ],
+   "yaw": 0,
+   "sink": 0.2,
+   "note": "The Army Ants / The Mound"
+  },
+  {
+   "zone": 200,
+   "file": "models/hpileorox.gltf",
+   "name": "the ant mound",
+   "pos": [
+    489.0,
+    1296.0
+   ],
+   "yaw": 70,
+   "sink": 0.2,
+   "note": "The Mound"
+  },
+  {
+   "zone": 200,
+   "file": "models/hpileorox.gltf",
+   "name": "the ant mound's warm back",
+   "pos": [
+    496.0,
+    1304.0
+   ],
+   "yaw": 140,
+   "sink": 0.2,
+   "note": "The Mound: where the queen lies"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "the ant mound",
+   "pos": [
+    488.28954894602595,
+    1293.5047650807778
+   ],
+   "yaw": 22,
+   "sink": 0.5,
+   "note": "The Mound: boulders heaped on the mound"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "the ant mound",
+   "pos": [
+    477.09039389822846,
+    1298.5167007891866
+   ],
+   "yaw": 108,
+   "sink": 0.5,
+   "note": "The Mound: boulders heaped on the mound"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "the ant mound",
+   "pos": [
+    471.1126820708202,
+    1288.5802887527107
+   ],
+   "yaw": 188,
+   "sink": 0.5,
+   "note": "The Mound: boulders heaped on the mound"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "the ant mound",
+   "pos": [
+    478.9906272575845,
+    1281.056780967299
+   ],
+   "yaw": 262,
+   "sink": 0.5,
+   "note": "The Mound: boulders heaped on the mound"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "a drake egg",
+   "pos": [
+    983.2,
+    1152.0
+   ],
+   "yaw": 0,
+   "sink": 0.75,
+   "note": "The Silverscales: the ring of big pale eggs, half sunk in the ash round the old fire"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "a drake egg",
+   "pos": [
+    982.0,
+    1154.5
+   ],
+   "yaw": 51,
+   "sink": 0.75,
+   "note": "The Silverscales: the ring of big pale eggs, half sunk in the ash round the old fire"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "a drake egg",
+   "pos": [
+    979.3,
+    1155.1
+   ],
+   "yaw": 102,
+   "sink": 0.75,
+   "note": "The Silverscales: the ring of big pale eggs, half sunk in the ash round the old fire"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "a drake egg",
+   "pos": [
+    977.1,
+    1153.4
+   ],
+   "yaw": 153,
+   "sink": 0.75,
+   "note": "The Silverscales: the ring of big pale eggs, half sunk in the ash round the old fire"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "a drake egg",
+   "pos": [
+    977.1,
+    1150.6
+   ],
+   "yaw": 204,
+   "sink": 0.75,
+   "note": "The Silverscales: the ring of big pale eggs, half sunk in the ash round the old fire"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "a drake egg",
+   "pos": [
+    979.3,
+    1148.9
+   ],
+   "yaw": 255,
+   "sink": 0.75,
+   "note": "The Silverscales: the ring of big pale eggs, half sunk in the ash round the old fire"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "a drake egg",
+   "pos": [
+    982.0,
+    1149.5
+   ],
+   "yaw": 306,
+   "sink": 0.75,
+   "note": "The Silverscales: the ring of big pale eggs, half sunk in the ash round the old fire"
   }
  ],
  "105": [
@@ -88,6 +520,66 @@
    "yaw": 90,
    "sink": 0.0,
    "note": "Volva Groa's hut, by her hearth"
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "the Long Fire's deadwood stack",
+   "pos": [
+    1070.5,
+    675.0
+   ],
+   "yaw": 20,
+   "note": "Deadwood / Galplen Sleeps: Grotta's stack of deadwood beside the Long Fire",
+   "zone": 2,
+   "sink": 0.15
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "the Long Fire's deadwood stack",
+   "pos": [
+    1071.2,
+    677.2
+   ],
+   "yaw": 28,
+   "note": "Deadwood / Galplen Sleeps: Grotta's stack of deadwood beside the Long Fire",
+   "zone": 2,
+   "sink": 0.05
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "Vandil's woodpile",
+   "pos": [
+    1158.5,
+    489.0
+   ],
+   "yaw": 80,
+   "note": "The Dead Carvers: Vandil the Woodcutter's woodpile north of the NE arch",
+   "zone": 2,
+   "sink": 0.15
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "Vandil's woodpile",
+   "pos": [
+    1160.5,
+    490.2
+   ],
+   "yaw": 86,
+   "note": "The Dead Carvers: Vandil the Woodcutter's woodpile north of the NE arch",
+   "zone": 2,
+   "sink": 0.05
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "Grimkel's bench",
+   "pos": [
+    1068.0,
+    567.0
+   ],
+   "yaw": 0,
+   "note": "Hoofbeats in the Night: the split log by Galplen's west wall that Grimkel sits on and won't lie down",
+   "zone": 2,
+   "sink": 0.25
   }
  ],
  "108": [
@@ -142,6 +634,54 @@
    "yaw": 30,
    "sink": 0.06,
    "note": "the longphort: the raiders' longhouse"
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Dubhdara's rocks 1",
+   "pos": [
+    235.0,
+    555.0
+   ],
+   "yaw": 30,
+   "note": "The Empty Camp: the biggest of the boulders Dubhdara hides among, above the middle cove",
+   "zone": 200,
+   "sink": 0.8
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Dubhdara's rocks 2",
+   "pos": [
+    234.0,
+    561.5
+   ],
+   "yaw": 150,
+   "note": "The Empty Camp: Dubhdara's rocks above the middle cove",
+   "zone": 200,
+   "sink": 0.7
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Dubhdara's rocks 3",
+   "pos": [
+    240.5,
+    553.5
+   ],
+   "yaw": 260,
+   "note": "The Empty Camp: Dubhdara's rocks above the middle cove",
+   "zone": 200,
+   "sink": 0.7
+  },
+  {
+   "file": "models/b-boatovr.gltf",
+   "name": "Dubhdara's boat",
+   "pos": [
+    128.0,
+    605.0
+   ],
+   "yaw": 0,
+   "note": "Thirty Miles of Sea: Fisher Dubhdara's boat, keel-up on the middle cove's shingle all month",
+   "zone": 200,
+   "sink": 0.3
   }
  ],
  "9": [
@@ -155,6 +695,54 @@
    "yaw": 210,
    "sink": -0.17,
    "note": "Vigil Keep: the ghoul-held round tower"
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "the bogmen's driftwood throne (seat)",
+   "pos": [
+    800.0,
+    1113.0
+   ],
+   "yaw": 95,
+   "note": "The Bog King: the reed throne between the bog towers - the seat (Dai sits here; #28's Crowned Man too)",
+   "zone": 2,
+   "sink": 0.3
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "the bogmen's driftwood throne (back)",
+   "pos": [
+    800.5,
+    1115.0
+   ],
+   "yaw": 85,
+   "note": "The Bog King: the reed throne's back, a driftwood log sunk upright-ish behind the seat",
+   "zone": 2,
+   "sink": 0.9
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "the carved king on the reed throne",
+   "pos": [
+    800.6,
+    1111.4
+   ],
+   "yaw": 80,
+   "note": "The Crowned Man: Dugan's carved king, laid across the driftwood throne",
+   "zone": 2,
+   "sink": -0.4
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "the singers' log bench",
+   "pos": [
+    931.5,
+    905.0
+   ],
+   "yaw": 20,
+   "note": "Twelve Verses: the log the Crimson singers sit on round the singing-stone",
+   "zone": 2,
+   "sink": 0.2
   }
  ],
  "200": [
@@ -853,9 +1441,71 @@
    "yaw": 20,
    "sink": 0.2,
    "note": "The wood-eater hive's heart: gnawed logs"
+  },
+  {
+   "file": "models/nrs-hut1.gltf",
+   "name": "Ase's house",
+   "pos": [
+    1128.0,
+    193.0
+   ],
+   "yaw": 270,
+   "sink": 0.1,
+   "note": "Frost Under the Mountain: Ase's house at Fort Veldon's west edge - its door (local -z, the end with the step) faces east at yaw 270, step at x 1138-1139, y 193; Ase, Thora and Gormr at the step. CHECK IN THE CLIENT: the door side is read off the model's step and the town's three Norse Hut 1s, which all face Mularn's centre that way"
+  },
+  {
+   "zone": 200,
+   "file": "models/hpileorox.gltf",
+   "name": "the first cairn",
+   "pos": [
+    160.6,
+    630.6
+   ],
+   "yaw": 20,
+   "scale": 0.6,
+   "sink": 0.3,
+   "note": "What the Well Shows: a cairn round the waymark stone (CHECK the scale in the client)"
+  },
+  {
+   "zone": 200,
+   "file": "models/hpileorox.gltf",
+   "name": "the second cairn",
+   "pos": [
+    132.6,
+    641.4
+   ],
+   "yaw": 150,
+   "scale": 0.5,
+   "sink": 0.3,
+   "note": "What the Well Shows: a cairn round the waymark stone"
+  },
+  {
+   "zone": 200,
+   "file": "models/hpileorox.gltf",
+   "name": "the third cairn",
+   "pos": [
+    100.6,
+    640.4
+   ],
+   "yaw": 260,
+   "scale": 0.7,
+   "sink": 0.3,
+   "note": "What the Well Shows: the cairn-wright's own, the biggest"
   }
  ],
  "0": [
+  {
+   "zone": 0,
+   "file": "models/b-fence1.gltf",
+   "name": "Gwulin's fence",
+   "pos": [
+    986.5,
+    1528.0
+   ],
+   "yaw": 60,
+   "note": "Niea's Missing Brother: the fence-post Gwulin leans on by the bridge road",
+   "sink": 0.05
+  },
   {
    "file": "models/boulder.gltf",
    "name": "Greymuzzle's boulder",
@@ -890,5 +1540,1110 @@
    "sink": 1.2,
    "note": "Sunken Cargo: Cullen Smyth's river-boat on her side in the river south of Cotswold"
   }
- ]
+ ],
+ "1": [
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "the filidh's grinding stone",
+   "pos": [
+    701.2,
+    48.6
+   ],
+   "yaw": 10,
+   "note": "Siom's Staff / Sir Gleran's Necklace: the flat stone the filidh grind red dust on",
+   "sink": 0.85
+  },
+  {
+   "zone": 55,
+   "file": "models/hstone2.gltf",
+   "name": "the filidh's stones",
+   "pos": [
+    713.0,
+    47.0
+   ],
+   "yaw": 0,
+   "note": "Sir Gleran's Necklace: the filidh's ring of stones at the head of the valley behind West Downs",
+   "sink": 0.2
+  },
+  {
+   "zone": 55,
+   "file": "models/hstone2.gltf",
+   "name": "the filidh's stones",
+   "pos": [
+    709.5,
+    53.06217782649107
+   ],
+   "yaw": 30,
+   "note": "Sir Gleran's Necklace: the filidh's ring of stones at the head of the valley behind West Downs",
+   "sink": 0.2
+  },
+  {
+   "zone": 55,
+   "file": "models/hstone2.gltf",
+   "name": "the filidh's stones",
+   "pos": [
+    702.5,
+    53.06217782649107
+   ],
+   "yaw": 60,
+   "note": "Sir Gleran's Necklace: the filidh's ring of stones at the head of the valley behind West Downs",
+   "sink": 0.2
+  },
+  {
+   "zone": 55,
+   "file": "models/hstone2.gltf",
+   "name": "the filidh's stones",
+   "pos": [
+    699.0,
+    47.0
+   ],
+   "yaw": 90,
+   "note": "Sir Gleran's Necklace: the filidh's ring of stones at the head of the valley behind West Downs",
+   "sink": 0.2
+  },
+  {
+   "zone": 55,
+   "file": "models/hstone2.gltf",
+   "name": "the filidh's stones",
+   "pos": [
+    702.5,
+    40.937822173508934
+   ],
+   "yaw": 120,
+   "note": "Sir Gleran's Necklace: the filidh's ring of stones at the head of the valley behind West Downs",
+   "sink": 0.2
+  },
+  {
+   "zone": 55,
+   "file": "models/hstone2.gltf",
+   "name": "the filidh's stones",
+   "pos": [
+    709.5,
+    40.93782217350893
+   ],
+   "yaw": 150,
+   "note": "Sir Gleran's Necklace: the filidh's ring of stones at the head of the valley behind West Downs",
+   "sink": 0.2
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Roan's cairn",
+   "pos": [
+    711.0,
+    40.0
+   ],
+   "yaw": 0,
+   "note": "Sir Gleran's Necklace: the low cairn of fresh stones beside the ring, the length of a boy",
+   "sink": 0.75
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Roan's cairn",
+   "pos": [
+    711.9,
+    40.5
+   ],
+   "yaw": 40,
+   "note": "Sir Gleran's Necklace: the low cairn of fresh stones beside the ring, the length of a boy",
+   "sink": 0.75
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Roan's cairn",
+   "pos": [
+    712.8,
+    40.2
+   ],
+   "yaw": 80,
+   "note": "Sir Gleran's Necklace: the low cairn of fresh stones beside the ring, the length of a boy",
+   "sink": 0.75
+  }
+ ],
+ "2": [
+  {
+   "zone": 0,
+   "file": "models/dock.gltf",
+   "name": "Huw's dock",
+   "pos": [
+    760.0,
+    38.2,
+    657.0
+   ],
+   "yaw": 0,
+   "note": "The river (Huw the Ferryman): his ferry dock on the south bank below his landing"
+  },
+  {
+   "zone": 0,
+   "file": "models/dock.gltf",
+   "name": "the robbers' landing stage",
+   "pos": [
+    560.0,
+    38.2,
+    676.0
+   ],
+   "yaw": 0,
+   "note": "Robbers' Landing: the landing stage the robbers stop boats at, west along the south bank"
+  },
+  {
+   "zone": 0,
+   "file": "models/a_phousegatein.gltf",
+   "name": "Ludlow's graveyard gate",
+   "pos": [
+    1066.0,
+    944.0
+   ],
+   "yaw": 0,
+   "note": "The Men Who Came Home: the gate Ithel the Sexton sits outside",
+   "sink": 0.05
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "the black stone",
+   "pos": [
+    703.0,
+    659.0
+   ],
+   "yaw": 30,
+   "note": "The Drowned Reach: the black stone at the water's edge where the drowned bones lie",
+   "sink": 0.4
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "the imps' heap",
+   "pos": [
+    993.0,
+    1043.0
+   ],
+   "yaw": 10,
+   "note": "Rock Imps: the boulders the imps roll down at Crep's window",
+   "sink": 0.5
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "the imps' heap",
+   "pos": [
+    996.5,
+    1040.5
+   ],
+   "yaw": 130,
+   "note": "Rock Imps: the boulders the imps roll down at Crep's window",
+   "sink": 0.6
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "the imps' heap",
+   "pos": [
+    990.0,
+    1046.0
+   ],
+   "yaw": 250,
+   "note": "Rock Imps: the boulders the imps roll down at Crep's window",
+   "sink": 0.65
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "a flat rock",
+   "pos": [
+    1064.0,
+    44.0
+   ],
+   "yaw": 40,
+   "note": "One Willing Heart: the flat rock below the menhir where Osric's habit lies folded",
+   "sink": 0.8
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Brisa's chief-stone",
+   "pos": [
+    1322.0,
+    462.0
+   ],
+   "yaw": 20,
+   "note": "The Red Chief: the stone Brisa sits on as chief, below the red dwarf camp",
+   "sink": 0.7
+  },
+  {
+   "zone": 2,
+   "file": "models/brtstmp2.gltf",
+   "name": "the Blades' stump",
+   "pos": [
+    1187.0,
+    792.0
+   ],
+   "yaw": 0,
+   "note": "The Ludlow Highway / Sals' Jar: the stump in the cut the Blades watch the road from",
+   "sink": 0.1
+  },
+  {
+   "zone": 2,
+   "file": "models/log1.gltf",
+   "name": "Annest's woodpile",
+   "pos": [
+    988.0,
+    459.5
+   ],
+   "yaw": 30,
+   "note": "The Lurking Stranger: Annest's woodpile by her tower, half the size it was",
+   "sink": 0.2
+  },
+  {
+   "zone": 2,
+   "file": "models/log1.gltf",
+   "name": "Annest's woodpile",
+   "pos": [
+    988.6,
+    457.8
+   ],
+   "yaw": 36,
+   "note": "The Lurking Stranger: Annest's woodpile by her tower",
+   "sink": 0.1
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a headstone",
+   "pos": [
+    1047.0,
+    926.0
+   ],
+   "yaw": 172,
+   "note": "The Men Who Came Home: Ludlow's Camlann graves",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a headstone",
+   "pos": [
+    1052.0,
+    926.0
+   ],
+   "yaw": 176,
+   "note": "The Men Who Came Home: Ludlow's Camlann graves",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a headstone",
+   "pos": [
+    1057.0,
+    926.0
+   ],
+   "yaw": 180,
+   "note": "The Men Who Came Home: Ludlow's Camlann graves",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a headstone",
+   "pos": [
+    1062.0,
+    926.0
+   ],
+   "yaw": 184,
+   "note": "The Men Who Came Home: Ludlow's Camlann graves",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a headstone",
+   "pos": [
+    1067.0,
+    926.0
+   ],
+   "yaw": 188,
+   "note": "The Men Who Came Home: Ludlow's Camlann graves",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a headstone",
+   "pos": [
+    1048.0,
+    935.0
+   ],
+   "yaw": 172,
+   "note": "The Men Who Came Home: Ludlow's Camlann graves",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a headstone",
+   "pos": [
+    1053.0,
+    935.0
+   ],
+   "yaw": 176,
+   "note": "The Men Who Came Home: Ludlow's Camlann graves",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a headstone",
+   "pos": [
+    1058.0,
+    935.0
+   ],
+   "yaw": 180,
+   "note": "The Men Who Came Home: Ludlow's Camlann graves",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a headstone",
+   "pos": [
+    1063.0,
+    935.0
+   ],
+   "yaw": 184,
+   "note": "The Men Who Came Home: Ludlow's Camlann graves",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a headstone",
+   "pos": [
+    1068.0,
+    935.0
+   ],
+   "yaw": 188,
+   "note": "The Men Who Came Home: Ludlow's Camlann graves",
+   "sink": 0.05
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Burhoff's stone",
+   "pos": [
+    785.5,
+    409.0
+   ],
+   "yaw": 15,
+   "note": "The Lurking Stranger: the stone Burhoff sits on behind the tall man (bs_dark_bishop:trial)",
+   "sink": 0.7
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    528.0,
+    1606.0
+   ],
+   "yaw": 170,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    534.0,
+    1606.0
+   ],
+   "yaw": 175,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    540.0,
+    1606.0
+   ],
+   "yaw": 180,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    546.0,
+    1606.0
+   ],
+   "yaw": 185,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    552.0,
+    1606.0
+   ],
+   "yaw": 190,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    530.0,
+    1612.0
+   ],
+   "yaw": 170,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    536.0,
+    1612.0
+   ],
+   "yaw": 175,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    542.0,
+    1612.0
+   ],
+   "yaw": 180,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    548.0,
+    1612.0
+   ],
+   "yaw": 185,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    526.0,
+    1587.0
+   ],
+   "yaw": 190,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    526.0,
+    1594.0
+   ],
+   "yaw": 170,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    556.0,
+    1588.0
+   ],
+   "yaw": 175,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    556.0,
+    1595.0
+   ],
+   "yaw": 180,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    506.5,
+    1567.0
+   ],
+   "yaw": 185,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    506.5,
+    1577.0
+   ],
+   "yaw": 190,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    517.5,
+    1567.0
+   ],
+   "yaw": 170,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  },
+  {
+   "zone": 2,
+   "file": "models/item_b_gravestone.gltf",
+   "name": "a Vetusta headstone",
+   "pos": [
+    517.5,
+    1577.0
+   ],
+   "yaw": 175,
+   "note": "The Bells of Vetusta / The Dark Bishop: the abbey's old graves in the south graveyard",
+   "sink": 0.05
+  }
+ ],
+ "201": [
+  {
+   "zone": 10,
+   "file": "models/hdeadtree.gltf",
+   "name": "Straw's dead oak",
+   "pos": [
+    702.0,
+    32.5
+   ],
+   "yaw": 30,
+   "sink": 0.2,
+   "note": "Straw's In Town: the dead oak out past the last of the guardians north-west of Ardagh where Straw counts his takings"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Straw's boulder",
+   "pos": [
+    699.5,
+    30.5
+   ],
+   "yaw": 70,
+   "sink": 0.6,
+   "note": "Straw's In Town: the boulder under the dead oak Straw sits on to count"
+  },
+  {
+   "zone": 0,
+   "file": "models/item_grain_sack.gltf",
+   "name": "Straw's stash-sack",
+   "pos": [
+    698.5,
+    29.0
+   ],
+   "yaw": 20,
+   "note": "Straw's In Town: Straw's stash, stuffed under the boulder"
+  },
+  {
+   "file": "models/hcelthut.gltf",
+   "name": "Lassar's hut",
+   "pos": [
+    493.0,
+    1441.0
+   ],
+   "yaw": 40,
+   "note": "The Druid Stones / Nictol / The Broker: Lassar of the Rowan's hut in the Hollow - she sits by its door, and Nictol on the ground beside her (the zone had no hut at her spot)",
+   "zone": 200,
+   "sink": 0.1
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "the boulder field's stones 1",
+   "pos": [
+    1209.5,
+    449.0
+   ],
+   "yaw": 20,
+   "note": "The Collared Boar: big stones at the boulder field's south-west edge, where the runaway lies",
+   "zone": 200,
+   "sink": 0.5
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "the boulder field's stones 2",
+   "pos": [
+    1215.0,
+    455.5
+   ],
+   "yaw": 140,
+   "note": "The Collared Boar: big stones at the boulder field's south-west edge, where the runaway lies",
+   "zone": 200,
+   "sink": 0.6
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "the boulder field's stones 3",
+   "pos": [
+    1222.0,
+    445.0
+   ],
+   "yaw": 260,
+   "note": "The Collared Boar: big stones at the boulder field's south-west edge, where the runaway lies",
+   "zone": 200,
+   "sink": 0.5
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "the boulder field's stones 4",
+   "pos": [
+    1205.0,
+    461.0
+   ],
+   "yaw": 80,
+   "note": "The Collared Boar: big stones at the boulder field's south-west edge, where the runaway lies",
+   "zone": 200,
+   "sink": 0.7
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "the boulder field's stones 5",
+   "pos": [
+    1228.0,
+    458.0
+   ],
+   "yaw": 200,
+   "note": "The Collared Boar: big stones at the boulder field's south-west edge, where the runaway lies",
+   "zone": 200,
+   "sink": 0.6
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "the boulder field's stones 6",
+   "pos": [
+    1240.0,
+    466.0
+   ],
+   "yaw": 310,
+   "note": "The Collared Boar: big stones at the boulder field's south-west edge, where the runaway lies",
+   "zone": 200,
+   "sink": 0.5
+  }
+ ],
+ "207": [
+  {
+   "zone": 200,
+   "file": "models/dock.gltf",
+   "name": "Cuan's dock",
+   "pos": [
+    642.0,
+    117.4,
+    279.0
+   ],
+   "yaw": 24,
+   "note": "Blue Robes: Cuan's ferry dock on the south bank, opposite the Wicker Fields' stone circle"
+  },
+  {
+   "zone": 2,
+   "file": "models/log1.gltf",
+   "name": "felled oak",
+   "pos": [
+    476.0,
+    514.0
+   ],
+   "yaw": 30,
+   "sink": 0.1,
+   "note": "Forty Cartloads: an oak Broc felled at his camp by the old oaks"
+  },
+  {
+   "zone": 2,
+   "file": "models/log1.gltf",
+   "name": "felled oak",
+   "pos": [
+    472.0,
+    523.0
+   ],
+   "yaw": 110,
+   "sink": 0.1,
+   "note": "Forty Cartloads: the log Broc sits on, at his camp"
+  },
+  {
+   "zone": 200,
+   "file": "models/hceltcottage.gltf",
+   "name": "Muadhan's cottage",
+   "pos": [
+    1396.0,
+    624.0
+   ],
+   "yaw": 200,
+   "sink": 0.1,
+   "note": "The Touched: Farmer Muadhan's cottage, south of the thorn woods"
+  },
+  {
+   "zone": 0,
+   "file": "models/boulder.gltf",
+   "name": "Seanan's stone",
+   "pos": [
+    594.3,
+    852.3
+   ],
+   "yaw": 40,
+   "sink": 0.7,
+   "note": "The Fallen Rings / The Rider at the Ring: the stone Old Seanan sits on by the fallen ring"
+  },
+  {
+   "zone": 103,
+   "file": "models/n-leanto1.gltf",
+   "name": "Mac an Ol's lean-to",
+   "pos": [
+    225.5,
+    898.5
+   ],
+   "yaw": 150,
+   "sink": 0.1,
+   "note": "The Cluricaun Lodge: the lean-to below the lodge where the thrown-out cluricaun sits"
+  }
+ ],
+ "8": [
+  {
+   "file": "models/log1.gltf",
+   "name": "the thorn's great root (north-east)",
+   "pos": [
+    1354.0,
+    1109.5
+   ],
+   "yaw": 135,
+   "note": "Blood on the Roots / Merlin's Thorn: the great root at the north-east roots - Elaine kneels at it",
+   "zone": 2,
+   "sink": 0.4
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "the thorn's great root (north-east, far end)",
+   "pos": [
+    1350.5,
+    1113.0
+   ],
+   "yaw": 128,
+   "note": "Blood on the Roots / Merlin's Thorn: where the great root goes back under the moss, toward the thorn",
+   "zone": 2,
+   "sink": 0.7
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "the thorn's root under the bleeding-stone",
+   "pos": [
+    1229.0,
+    1231.5
+   ],
+   "yaw": 45,
+   "note": "Blood on the Roots: the south-west root the Crimson set their stone over",
+   "zone": 2,
+   "sink": 0.5
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "the diggers' sawn oak limb 1",
+   "pos": [
+    1406.5,
+    311.0
+   ],
+   "yaw": 20,
+   "note": "The Wood's Law: sawn oak limbs for props at the ogre diggers' shoring, the oakwood's south edge",
+   "zone": 2,
+   "sink": 0.3
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "the diggers' sawn oak limb 2",
+   "pos": [
+    1407.5,
+    317.5
+   ],
+   "yaw": 75,
+   "note": "The Wood's Law: sawn oak limbs for props",
+   "zone": 2,
+   "sink": 0.3
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "the diggers' sawn oak limb 3",
+   "pos": [
+    1414.0,
+    318.0
+   ],
+   "yaw": 160,
+   "note": "The Wood's Law: sawn oak limbs for props",
+   "zone": 2,
+   "sink": 0.3
+  },
+  {
+   "file": "models/hcelthut.gltf",
+   "name": "Forester Alun's lodge",
+   "pos": [
+    1534.0,
+    416.0
+   ],
+   "yaw": 270,
+   "note": "The Waking Wood / The Wood's Law / Giants Don't Dig Graves: Forester Alun's lodge, door toward Alun",
+   "zone": 200,
+   "sink": 0.2
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "Forester Alun's woodpile",
+   "pos": [
+    1529.5,
+    420.0
+   ],
+   "yaw": 10,
+   "note": "Forester Alun's woodpile beside his lodge",
+   "zone": 2,
+   "sink": 0.2
+  }
+ ],
+ "103": [
+  {
+   "file": "models/dock.gltf",
+   "name": "Herdis's jetty",
+   "pos": [
+    866.0,
+    109.9,
+    320.0
+   ],
+   "yaw": 90,
+   "note": "Boiled Fish / The Fish-Catchers: Herdis the Fisher's jetty, east of Fort Atla",
+   "zone": 0
+  },
+  {
+   "file": "models/n-beachedship1.gltf",
+   "name": "the wreck on the east flats",
+   "pos": [
+    1050.0,
+    472.0
+   ],
+   "yaw": 200,
+   "note": "The Drowned / What the Ship Carried: the Nalliten-crewed scale ship, thrown up on the flats by the spring ice",
+   "sink": 0.4
+  }
+ ],
+ "202": [
+  {
+   "file": "models/hcelthut.gltf",
+   "name": "the filid's guest hut",
+   "pos": [
+    1530.0,
+    669.0
+   ],
+   "yaw": 60,
+   "note": "The Words Went Out: the guest hut Lucht an Tobair keep for visiting filid - Ceallach sits outside it",
+   "zone": 200,
+   "sink": 1.2
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Kirwyn's rocks 1",
+   "pos": [
+    204.0,
+    977.5
+   ],
+   "yaw": 30,
+   "note": "Kirwyn of the Merrow: the rocks at the waterline where the merrow chief sits with Murchadh's ale",
+   "zone": 200,
+   "sink": 0.6
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "Kirwyn's rocks 2",
+   "pos": [
+    210.5,
+    978.0
+   ],
+   "yaw": 200,
+   "note": "Kirwyn of the Merrow: the rocks at the waterline where the merrow chief sits with Murchadh's ale",
+   "zone": 200,
+   "sink": 0.7
+  }
+ ],
+ "206": [
+  {
+   "file": "models/hcelthut.gltf",
+   "name": "Dunlaith's hut",
+   "pos": [
+    595.0,
+    1133.5
+   ],
+   "yaw": -107.4,
+   "note": "The Harvest Play / Etain's Lines (and part b's Aideen's Dreams, Fair Swap): Dunlaith the Weaver's hut in Brynach, its door onto her dye-pot and drying rack",
+   "zone": 200,
+   "sink": 0.1
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "the waylayers' rocks 1",
+   "pos": [
+    759.0,
+    262.0
+   ],
+   "yaw": 20,
+   "note": "Waylayers on the Road: the biggest of the rocks west of the Collory road",
+   "zone": 200,
+   "sink": 0.8
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "the waylayers' rocks 2",
+   "pos": [
+    766.0,
+    265.0
+   ],
+   "yaw": 140,
+   "note": "Waylayers on the Road: the rocks west of the Collory road",
+   "zone": 200,
+   "sink": 0.7
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "the waylayers' rocks 3",
+   "pos": [
+    754.0,
+    255.0
+   ],
+   "yaw": 260,
+   "note": "Waylayers on the Road: the rocks west of the Collory road",
+   "zone": 200,
+   "sink": 0.6
+  },
+  {
+   "file": "models/boulder.gltf",
+   "name": "the waylayers' rocks 4",
+   "pos": [
+    768.0,
+    256.0
+   ],
+   "yaw": 80,
+   "note": "Waylayers on the Road: the rocks west of the Collory road",
+   "zone": 200,
+   "sink": 0.7
+  }
+ ],
+ "6": [],
+ "104": [],
+ "204": [
+  {
+   "file": "models/hcelthut.gltf",
+   "name": "Culraid's west house",
+   "pos": [
+    272.0,
+    168.0
+   ],
+   "yaw": 100,
+   "note": "Luch in the Thatch: the west house, where the luch nest in the thatch (the nest falls under its eaves)",
+   "zone": 200,
+   "sink": 0.1
+  },
+  {
+   "file": "models/hcelthut.gltf",
+   "name": "Culraid's north-east house",
+   "pos": [
+    322.0,
+    170.0
+   ],
+   "yaw": 250,
+   "note": "Culraid: a house by the lane (the village had none)",
+   "zone": 200,
+   "sink": 0.1
+  },
+  {
+   "file": "models/hcelthut.gltf",
+   "name": "Culraid's south house",
+   "pos": [
+    281.0,
+    223.0
+   ],
+   "yaw": 20,
+   "note": "Culraid: a house by the lane (the village had none)",
+   "zone": 200,
+   "sink": 0.1
+  },
+  {
+   "file": "models/log1.gltf",
+   "name": "the felled greenbark at the wood's edge",
+   "pos": [
+    404.0,
+    376.0
+   ],
+   "yaw": 70,
+   "note": "The Walking Greenbark: the young greenbark that walked out of the wood last week, felled by Comgall's lads at the Greenbark Wood's east edge",
+   "zone": 2,
+   "sink": 0.3
+  },
+  {
+   "file": "models/dock.gltf",
+   "name": "the jetty below the inn",
+   "pos": [
+    1153.0,
+    100.7,
+    958.0
+   ],
+   "yaw": -90,
+   "note": "Grandfather's Tune / The Piper's Price / The Crannog: the jetty below Cainnech's inn, where the old man played the lulling every night for sixty years",
+   "zone": 0
+  },
+  {
+   "file": "models/b-boatovr.gltf",
+   "name": "the gurites' beached boat",
+   "pos": [
+    1135.0,
+    1095.0
+   ],
+   "yaw": 60,
+   "note": "Carried South: a gurite night-boat dragged up and turned over on the bank above Rumann's ferry",
+   "zone": 200,
+   "sink": 0.3
+  }
+ ],
+ "3": [],
+ "10": [],
+ "205": [],
+ "4": [],
+ "7": [],
+ "208": [],
+ "216": []
 }

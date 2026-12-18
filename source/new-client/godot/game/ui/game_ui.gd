@@ -896,12 +896,17 @@ func siege_window_open(d: Dictionary) -> void:
 		siege.setup("siege", "interact", Rect2(), at)
 		_add(siege, at, false)
 		siege.build()
-	siege.show_siege(d)
+	# (claude 2026-12-13, siege controls) in action combat the siege HUD (SiegeControl) stands in for the window
+	var ac = Pad.ac                                      # (ActionCombatMode, as the modern HUD finds it)
+	var in_action: bool = ac != null and is_instance_valid(ac) and bool(ac.get("on"))
+	siege.show_siege(d, not in_action)
+	if in_action and siege.visible:
+		siege.server_hide()
 
 
 func siege_window_close() -> void:
 	if siege and siege.visible:
-		siege.hide_window()
+		siege.server_hide()                              # (claude 2026-12-13, siege controls: the server's close, no release)
 
 
 ## The guild window (Shift+G): the server's guild roster (GuildWindow).

@@ -3,7 +3,7 @@
  "region": 200,
  "name": "Cursed Forest",
  "realm": 3,
- "lore": "The Cursed Forest is the seat of the Unseelie Court. Queen Cliodna holds it in a fog that never lifts, and from here the court's whispers go north into every trouble of the realm - Silvermine, Connacht, Lough Derg, Bri Leith, the Cliffs - against King Lug Lamfhota. Only the King's Host can break it, checkpoint by checkpoint, to her seat.",
+ "lore": "The Cursed Forest is the seat of the Unseelie Court. Queen Cliodna holds it in a fog that never lifts, and from here the court's whispers go north into every trouble of the realm - Silvermine, Connacht, Lough Derg, Bri Leith, the Cliffs - against King Lug Lamfhota. Only the King's Host can break it, checkpoint by checkpoint, to her seat. What sits in her chair for the Host is her seeming; she comes in the flesh only once.",
  "chains": [
   {
    "id": "cf_cp1_assault",
@@ -117,9 +117,9 @@
     {
      "id": "s3",
      "type": "boss",
-     "name": "Breasal of the Thorns",
-     "objective": "Defeat Breasal of the Thorns",
-     "announce": "Breasal of the Thorns, smiling: 'The Queen said you'd come. She's looking forward to it.'",
+     "name": "Coirpre of the Thorns",
+     "objective": "Defeat Coirpre of the Thorns",
+     "announce": "Coirpre of the Thorns, smiling: 'The Queen said you'd come. She's looking forward to it.'",
      "center": [
       430,
       1080,
@@ -130,7 +130,7 @@
      "boss": {
       "template": 60167452,
       "model": 334,
-      "name": "Breasal of the Thorns",
+      "name": "Coirpre of the Thorns",
       "level": 51,
       "size": 62,
       "health_mult": 4,
@@ -160,7 +160,7 @@
        }
       ]
      },
-     "success": "Breasal of the Thorns falls. The Host plants the green banner at the Hollow Road.",
+     "success": "Coirpre of the Thorns falls. The Host plants the green banner at the Hollow Road.",
      "fail": "The Host is driven back.",
      "on_success": "end",
      "on_fail": "end",
@@ -190,14 +190,14 @@
    "bots": 12,
    "bot_min_level": 45,
    "min_people": 6,
-   "hint": "Captain Fedelm of the Host is forming up for the Ford of Sorrows.",
+   "hint": "Captain Scothine of the Host is forming up for the Ford of Sorrows.",
    "rest_s": 15,
    "start": "s1",
    "giver": {
     "template": 60157478,
     "model": 540,
     "guild": "the Host of Lug",
-    "name": "Captain Fedelm",
+    "name": "Captain Scothine",
     "level": 50,
     "pos": [
      470,
@@ -362,9 +362,9 @@
     {
      "id": "s3",
      "type": "boss",
-     "name": "Rider-Captain Dubhan",
-     "objective": "Defeat Rider-Captain Dubhan",
-     "announce": "Rider-Captain Dubhan rides out of the water: 'Lug's dogs. The Host of the Air will run you down.'",
+     "name": "Rider-Captain Etarscel",
+     "objective": "Defeat Rider-Captain Etarscel",
+     "announce": "Rider-Captain Etarscel rides out of the water: 'Lug's dogs. The Host of the Air will run you down.'",
      "center": [
       682,
       867,
@@ -374,7 +374,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60160718,
-      "name": "Rider-Captain Dubhan",
+      "name": "Rider-Captain Etarscel",
       "level": 51,
       "size": 70,
       "health_mult": 4.5,
@@ -404,7 +404,7 @@
        }
       ]
      },
-     "success": "Rider-Captain Dubhan falls. The Host plants the green banner at the Ford of Sorrows.",
+     "success": "Rider-Captain Etarscel falls. The Host plants the green banner at the Ford of Sorrows.",
      "fail": "The Host is driven back.",
      "on_success": "end",
      "on_fail": "end",
@@ -713,14 +713,14 @@
    "bots": 12,
    "bot_min_level": 45,
    "min_people": 8,
-   "hint": "Captain Scathach Og of the Host is forming up for the Thorn Gate.",
+   "hint": "Captain Cobthach of the Host is forming up for the Thorn Gate.",
    "rest_s": 15,
    "start": "s1",
    "giver": {
     "template": 60157478,
     "model": 541,
     "guild": "the Host of Lug",
-    "name": "Captain Scathach Og",
+    "name": "Captain Cobthach",
     "level": 50,
     "pos": [
      1000,
@@ -1491,7 +1491,7 @@
      "type": "boss",
      "name": "Queen Cliodna",
      "objective": "Defeat Queen Cliodna",
-     "announce": "Queen Cliodna rises from her seat: 'Lug's little soldiers, in my house. Come, then. Let me show you what I am.'",
+     "announce": "Something in the Queen's shape rises from her chair: 'Lug's little soldiers, in my house. Come, then. Let me show you what I am.'",
      "center": [
       1320,
       645,
@@ -1545,7 +1545,7 @@
        }
       ]
      },
-     "success": "Cliodna's last wail breaks against the trees and she comes apart into mist. The fog over the forest begins to lift.",
+     "success": "The seeming on the chair comes apart into mist, as it always does. The fog thins.",
      "fail": "The Queen drives the Host from her seat.",
      "on_success": "end",
      "on_fail": "end",

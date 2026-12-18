@@ -21,13 +21,11 @@
   "scanradh"
  ],
  "tiers": {
-  "Melancholic Fairy Queen": "purple",
   "Luchtigern": "orange",
   "Banghaisgidheach": "red",
   "Tiomoid": "orange",
   "Trefor": "orange",
   "Sarsoureh": "orange",
-  "Lhia": "orange",
   "Ailbe": "orange",
   "Smirky": "yellow",
   "Smidget": "yellow",
@@ -742,22 +740,6 @@
    "spacing": 240
   },
   {
-   "id": "irewood",
-   "kind": "wildlife",
-   "area": [
-    800,
-    10000,
-    17200,
-    20800
-   ],
-   "spawn": {
-    "irewood sapling": 16,
-    "irewood greenbark": 8,
-    "black badger": 6
-   },
-   "spacing": 240
-  },
-  {
    "id": "irewood_heart",
    "kind": "camp",
    "at": [
@@ -860,10 +842,7 @@
    ],
    "r": 480,
    "respawn": 360,
-   "spawn": {
-    "cluricaun brawler": 1,
-    "cluricaun": 4
-   },
+   "spawn": {},
    "dress": "thorn_court"
   },
   {
@@ -920,9 +899,7 @@
    ],
    "r": 400,
    "respawn": 600,
-   "spawn": {
-    "lhiannan-sidhe": 2
-   }
+   "spawn": {}
   },
   {
    "id": "west_shore",
@@ -980,9 +957,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "alp luachra": 4
-   }
+   "spawn": {}
   },
   {
    "id": "touched_camp",
@@ -993,9 +968,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "amadan touched": 3
-   },
+   "spawn": {},
    "dress": "hermit"
   },
   {
@@ -1023,9 +996,7 @@
    ],
    "r": 480,
    "respawn": 420,
-   "spawn": {
-    "dullahan": 4
-   },
+   "spawn": {},
    "dress": "cairn"
   },
   {
@@ -1060,21 +1031,6 @@
    "time": "night"
   },
   {
-   "id": "lake_lights_e",
-   "kind": "wildlife",
-   "area": [
-    36000,
-    22400,
-    50000,
-    44000
-   ],
-   "spawn": {
-    "glimmer light": 8
-   },
-   "spacing": 240,
-   "time": "night"
-  },
-  {
    "id": "crannog_lights",
    "kind": "camp",
    "at": [
@@ -1083,10 +1039,7 @@
    ],
    "r": 320,
    "respawn": 600,
-   "spawn": {
-    "glimmer wisp": 1,
-    "glimmer light": 2
-   },
+   "spawn": {},
    "time": "night"
   },
   {
@@ -1115,11 +1068,7 @@
    ],
    "r": 640,
    "respawn": 300,
-   "spawn": {
-    "gurite seeker": 1,
-    "gurite raider": 3,
-    "gurite lookout": 2
-   },
+   "spawn": {},
    "dress": "bandits"
   },
   {
@@ -1145,10 +1094,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "gurite waylayer": 3,
-    "gurite lookout": 1
-   },
+   "spawn": {},
    "dress": "wreckage"
   },
   {
@@ -1172,10 +1118,7 @@
      42000
     ]
    ],
-   "spawn": {
-    "gurite raider": 1,
-    "gurite waylayer": 2
-   }
+   "spawn": {}
   },
   {
    "id": "sorrowing_wood",
@@ -1202,10 +1145,7 @@
    ],
    "r": 640,
    "respawn": 360,
-   "spawn": {
-    "militant melancholic fairy": 2,
-    "melancholic fairy": 4
-   }
+   "spawn": {}
   },
   {
    "id": "weeping_ring",
@@ -1216,9 +1156,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "melancholic fairy": 4
-   }
+   "spawn": {}
   },
   {
    "id": "wood_edge",
@@ -1229,10 +1167,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "militant melancholic fairy": 1,
-    "melancholic fairy": 3
-   }
+   "spawn": {}
   },
   {
    "id": "deamhan_moor",
@@ -1318,11 +1253,7 @@
    ],
    "r": 560,
    "respawn": 360,
-   "spawn": {
-    "gurite templar": 1,
-    "gurite assailer": 3,
-    "gurite ambusher": 1
-   },
+   "spawn": {},
    "dress": "bandits"
   },
   {
@@ -1359,20 +1290,20 @@
    "kind": "patrol",
    "route": [
     [
-     59200,
+     60000,
      47200
     ],
     [
-     54400,
-     43200
+     56000,
+     47200
     ],
     [
-     49600,
-     41600
+     52800,
+     44800
     ],
     [
-     54400,
-     43200
+     56000,
+     47200
     ]
    ],
    "spawn": {
@@ -1572,19 +1503,6 @@
    ]
   },
   {
-   "id": "touched_folk",
-   "kind": "clear",
-   "at": [
-    17040,
-    44480
-   ],
-   "r": 1000,
-   "names": [
-    "amadan touched",
-    "alp luachra"
-   ]
-  },
-  {
    "id": "culraid",
    "kind": "clear",
    "at": [
@@ -1627,6 +1545,1108 @@
    ],
    "r": 300,
    "dress": "thorn_court"
+  },
+  {
+   "id": "irewood",
+   "kind": "wildlife",
+   "area": [
+    800,
+    12000,
+    17200,
+    20800
+   ],
+   "spawn": {
+    "irewood sapling": 16,
+    "irewood greenbark": 8,
+    "black badger": 6
+   },
+   "spacing": 240
+  },
+  {
+   "id": "lake_lights_e",
+   "kind": "wildlife",
+   "area": [
+    36000,
+    22400,
+    46000,
+    44000
+   ],
+   "spawn": {
+    "glimmer light": 8
+   },
+   "spacing": 240,
+   "time": "night"
+  },
+  {
+   "id": "lg_a_gardens",
+   "kind": "scene",
+   "note": "The Walking Wood: Culraid's garden plots by the old fence, where the saplings walked in",
+   "at": [
+    13520,
+    9200
+   ],
+   "r": 160,
+   "props": [
+    [
+     4222,
+     -160,
+     -60
+    ],
+    [
+     4222,
+     -40,
+     -140
+    ],
+    [
+     3480,
+     160,
+     80
+    ],
+    [
+     3470,
+     100,
+     -120
+    ]
+   ]
+  },
+  {
+   "id": "lg_a_cairn",
+   "kind": "scene",
+   "note": "Eoin's Pages: the field cairn, three old stones leaning together; Eoin's hiding place under the middle one",
+   "at": [
+    7600,
+    6000
+   ],
+   "r": 80,
+   "props": [
+    [
+     1471,
+     0,
+     0
+    ],
+    [
+     1469,
+     -50,
+     20
+    ],
+    [
+     1470,
+     45,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "lg_a_clur_fire",
+   "kind": "scene",
+   "note": "Eoin's Pages: the field cluricauns' fire on the rise north-east of Culraid",
+   "at": [
+    18000,
+    3520
+   ],
+   "r": 120,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1560,
+     100,
+     -40
+    ],
+    [
+     1563,
+     -100,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "lg_a_cart",
+   "kind": "scene",
+   "note": "The Ceannai Cart: Culraid's monthly cart, home from Ceannai with its salt",
+   "at": [
+    11680,
+    6960
+   ],
+   "r": 80,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3470,
+     70,
+     40
+    ],
+    [
+     3470,
+     90,
+     -10
+    ]
+   ]
+  },
+  {
+   "id": "lg_a_grain_store",
+   "kind": "scene",
+   "note": "The Road to the Lake / The Collared Herders: Gelges's grain store at the old mill-race - sacks, crates, a cart",
+   "at": [
+    28160,
+    15440
+   ],
+   "r": 200,
+   "props": [
+    [
+     3470,
+     40,
+     160
+    ],
+    [
+     3470,
+     100,
+     130
+    ],
+    [
+     3470,
+     -40,
+     180
+    ],
+    [
+     3470,
+     160,
+     60
+    ],
+    [
+     3473,
+     -140,
+     40
+    ],
+    [
+     3473,
+     -120,
+     -60
+    ],
+    [
+     3405,
+     200,
+     -60
+    ],
+    [
+     3480,
+     -40,
+     -160
+    ]
+   ]
+  },
+  {
+   "id": "lg_a_maeve_pole",
+   "kind": "scene",
+   "note": "Luchtigern: the Sentinels' banner-pole by Maeve's post, where the collar hangs after",
+   "at": [
+    46800,
+    39480
+   ],
+   "r": 40,
+   "props": [
+    [
+     4276,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "lg_a_sentinel_tent",
+   "kind": "scene",
+   "note": "The Sentinels' tent below Maeve's post (Feargal's company from Ceannai camps by it)",
+   "at": [
+    47460,
+    38820
+   ],
+   "r": 60,
+   "props": [
+    [
+     1600,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "lg_a_senchan_keg",
+   "kind": "scene",
+   "note": "The Piper's Price: the keg Senchan the Piper sits against at the north end",
+   "at": [
+    47848,
+    37412
+   ],
+   "r": 30,
+   "props": [
+    [
+     1560,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "lg_a_inn_yard",
+   "kind": "scene",
+   "note": "The Cluricaun's Harp: Cainnech's inn yard, kegs and a barrel",
+   "at": [
+    47740,
+    40380
+   ],
+   "r": 80,
+   "props": [
+    [
+     1559,
+     0,
+     0
+    ],
+    [
+     1542,
+     70,
+     -30
+    ],
+    [
+     1560,
+     -60,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "lg_irewood_edge",
+   "kind": "clear",
+   "at": [
+    16000,
+    15200
+   ],
+   "r": 2400,
+   "names": [
+    "black badger"
+   ]
+  },
+  {
+   "id": "lg_mill",
+   "kind": "clear",
+   "at": [
+    28200,
+    15400
+   ],
+   "r": 2800,
+   "names": [
+    "dampwood mite"
+   ]
+  },
+  {
+   "id": "lg_barley_west",
+   "kind": "clear",
+   "at": [
+    24400,
+    17600
+   ],
+   "r": 2400,
+   "names": [
+    "dampwood mite"
+   ]
+  },
+  {
+   "id": "lg_luchtigern",
+   "kind": "clear",
+   "at": [
+    20240,
+    27240
+   ],
+   "r": 480,
+   "names": [
+    "Luchtigern"
+   ]
+  },
+  {
+   "id": "lg_b_trade_stone",
+   "kind": "scene",
+   "note": "The Bear-Folk: the trade-stone, the gurites' lamp-pole, the captives' hides",
+   "at": [
+    56400,
+    44000
+   ],
+   "r": 160,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ],
+    [
+     1561,
+     50,
+     -30
+    ],
+    [
+     1565,
+     -70,
+     70
+    ],
+    [
+     1565,
+     -10,
+     110
+    ],
+    [
+     3470,
+     90,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "lg_b_hollow_beds",
+   "kind": "scene",
+   "note": "The Walkers / The Amadan's Touch: the touched folk's bedding in the sleeping hollow",
+   "at": [
+    11600,
+    43160
+   ],
+   "r": 160,
+   "props": [
+    [
+     1565,
+     -60,
+     40
+    ],
+    [
+     1565,
+     40,
+     80
+    ],
+    [
+     1563,
+     90,
+     -40
+    ],
+    [
+     1565,
+     -20,
+     -90
+    ]
+   ]
+  },
+  {
+   "id": "lg_b_post_rope",
+   "kind": "scene",
+   "note": "Carried South: the gurites' sacks and the tether-post by their tent on the south-east road",
+   "at": [
+    58880,
+    52880
+   ],
+   "r": 80,
+   "props": [
+    [
+     4222,
+     0,
+     0
+    ],
+    [
+     3470,
+     40,
+     30
+    ],
+    [
+     3470,
+     60,
+     -10
+    ]
+   ]
+  },
+  {
+   "id": "lg_road_post",
+   "kind": "clear",
+   "at": [
+    17920,
+    37600
+   ],
+   "r": 2400,
+   "names": [
+    "alp luachra",
+    "amadan touched",
+    "arachnite",
+    "black badger",
+    "gurite raider",
+    "gurite waylayer",
+    "gurite lookout"
+   ]
+  },
+  {
+   "id": "lg_assailer_post",
+   "kind": "clear",
+   "at": [
+    58640,
+    52600
+   ],
+   "r": 2400,
+   "names": [
+    "chipstone sheerie",
+    "gurite ambusher",
+    "gurite assailer"
+   ]
+  },
+  {
+   "id": "touched_folk",
+   "kind": "clear",
+   "at": [
+    16800,
+    45000
+   ],
+   "r": 3000,
+   "names": [
+    "amadan touched",
+    "alp luachra",
+    "black badger",
+    "gurite lookout",
+    "gurite raider",
+    "gurite waylayer",
+    "far liath",
+    "melancholic fairy"
+   ]
+  },
+  {
+   "id": "lg_hollow",
+   "kind": "clear",
+   "at": [
+    11600,
+    43160
+   ],
+   "r": 2400,
+   "names": [
+    "alp luachra",
+    "black badger",
+    "gurite lookout",
+    "gurite raider",
+    "gurite waylayer",
+    "amadan touched",
+    "arachnite"
+   ]
+  },
+  {
+   "id": "lg_lure_shore",
+   "kind": "clear",
+   "at": [
+    24600,
+    41200
+   ],
+   "r": 2400,
+   "names": [
+    "black wraith",
+    "dullahan",
+    "pooka",
+    "glimmer light",
+    "far liath",
+    "melancholic fairy"
+   ]
+  },
+  {
+   "id": "lg_weeping",
+   "kind": "clear",
+   "at": [
+    24000,
+    46000
+   ],
+   "r": 2400,
+   "names": [
+    "black wraith",
+    "dullahan",
+    "pooka",
+    "glimmer light",
+    "far liath",
+    "melancholic fairy"
+   ]
+  },
+  {
+   "id": "lg_azure_camp",
+   "kind": "clear",
+   "at": [
+    58600,
+    46000
+   ],
+   "r": 2400,
+   "names": [
+    "chipstone sheerie",
+    "gurite ambusher",
+    "gurite assailer",
+    "Sarsoureh"
+   ]
+  },
+  {
+   "id": "lg_trade_stone",
+   "kind": "clear",
+   "at": [
+    56400,
+    44000
+   ],
+   "r": 2400,
+   "names": [
+    "chipstone sheerie",
+    "gurite ambusher",
+    "gurite assailer",
+    "ursine dweller",
+    "ursine shaman",
+    "ursine warrior",
+    "ursine thrall",
+    "ursine patrol"
+   ]
+  },
+  {
+   "id": "lg_circle_shore",
+   "kind": "clear",
+   "at": [
+    46600,
+    34400
+   ],
+   "r": 2000,
+   "names": [
+    "glimmer light"
+   ]
+  },
+  {
+   "id": "lg_south_shore",
+   "kind": "clear",
+   "at": [
+    44400,
+    44200
+   ],
+   "r": 2400,
+   "names": [
+    "pooka",
+    "dampwood mite",
+    "savage fishing bear",
+    "glimmer light"
+   ]
+  },
+  {
+   "id": "lg_ferry",
+   "kind": "clear",
+   "at": [
+    46200,
+    42720
+   ],
+   "r": 2200,
+   "names": [
+    "glimmer light",
+    "dampwood mite",
+    "pooka",
+    "savage fishing bear"
+   ]
+  },
+  {
+   "id": "lg_stone_ring",
+   "kind": "scene",
+   "note": "Aine's Circle: the ring of standing stones above Innis Carthaig, Ceallach's slate on the tallest",
+   "at": [
+    49200,
+    34400
+   ],
+   "r": 600,
+   "props": [
+    [
+     1468,
+     470,
+     95
+    ],
+    [
+     1469,
+     299,
+     375
+    ],
+    [
+     1470,
+     -12,
+     480
+    ],
+    [
+     1471,
+     -318,
+     360
+    ],
+    [
+     1468,
+     -475,
+     71
+    ],
+    [
+     1469,
+     -409,
+     -251
+    ],
+    [
+     1470,
+     -153,
+     -455
+    ],
+    [
+     1471,
+     176,
+     -447
+    ],
+    [
+     1468,
+     422,
+     -229
+    ],
+    [
+     1469,
+     -520,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "lg_c_lhia_bower",
+   "kind": "scene",
+   "note": "Lhia: the lhiannan-sidhe's thorn bower by the water on the north shore",
+   "at": [
+    34320,
+    23800
+   ],
+   "r": 200,
+   "props": [
+    [
+     4210,
+     60,
+     120
+    ],
+    [
+     4210,
+     -80,
+     100
+    ],
+    [
+     4210,
+     140,
+     20
+    ],
+    [
+     1563,
+     110,
+     150
+    ],
+    [
+     1565,
+     40,
+     170
+    ]
+   ]
+  },
+  {
+   "id": "lg_c_queens_chair",
+   "kind": "scene",
+   "note": "The Girl in the Chair / The Melancholic Queen: the queen's chair - a grey stone, thorn grown over its back like a crown - in its ring of stones",
+   "at": [
+    22240,
+    52920
+   ],
+   "r": 420,
+   "props": [
+    [
+     1470,
+     0,
+     0
+    ],
+    [
+     4210,
+     -45,
+     -50
+    ],
+    [
+     4210,
+     45,
+     -50
+    ],
+    [
+     1468,
+     380,
+     0
+    ],
+    [
+     1469,
+     237,
+     297
+    ],
+    [
+     1470,
+     -85,
+     370
+    ],
+    [
+     1471,
+     -342,
+     165
+    ],
+    [
+     1468,
+     -342,
+     -165
+    ],
+    [
+     1469,
+     -85,
+     -370
+    ],
+    [
+     1470,
+     237,
+     -297
+    ]
+   ]
+  },
+  {
+   "id": "lg_c_donnan_seat",
+   "kind": "scene",
+   "note": "The Gurite-King: Donnan's seat of piled hides by his fire",
+   "at": [
+    6440,
+    47680
+   ],
+   "r": 60,
+   "props": [
+    [
+     1565,
+     0,
+     0
+    ],
+    [
+     1565,
+     20,
+     30
+    ],
+    [
+     3470,
+     -40,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "lg_c_brushwood",
+   "kind": "scene",
+   "note": "The Burning: the oiled brushwood and hurdles along the trees at the touched folk's camp's east edge",
+   "at": [
+    17840,
+    44240
+   ],
+   "r": 520,
+   "props": [
+    [
+     3480,
+     0,
+     0
+    ],
+    [
+     4222,
+     40,
+     60
+    ],
+    [
+     3480,
+     -60,
+     -400
+    ],
+    [
+     4222,
+     -20,
+     -300
+    ],
+    [
+     3480,
+     80,
+     400
+    ],
+    [
+     4222,
+     60,
+     320
+    ],
+    [
+     3480,
+     -200,
+     -700
+    ],
+    [
+     3480,
+     160,
+     760
+    ]
+   ]
+  },
+  {
+   "id": "lg_c_brushwood_ring",
+   "kind": "scene",
+   "note": "The Burning: the oiled brushwood heaped round the touched folk's camp's north and south sides",
+   "at": [
+    17040,
+    44480
+   ],
+   "r": 960,
+   "props": [
+    [
+     3480,
+     0,
+     -880
+    ],
+    [
+     4222,
+     420,
+     -760
+    ],
+    [
+     3480,
+     -620,
+     -640
+    ],
+    [
+     4222,
+     -860,
+     -120
+    ],
+    [
+     3480,
+     -620,
+     640
+    ],
+    [
+     4222,
+     0,
+     880
+    ],
+    [
+     3480,
+     420,
+     760
+    ]
+   ]
+  },
+  {
+   "id": "lg_c_envoy_stone",
+   "kind": "scene",
+   "note": "The Envoy: the stone on the deamhan moor where the pale man leaves his gem",
+   "at": [
+    47280,
+    60320
+   ],
+   "r": 40,
+   "props": [
+    [
+     1470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "lg_c_crannog_ruin",
+   "kind": "scene",
+   "note": "The Crannog: the old ring of palings and hurdles on the island, the herald's ground",
+   "at": [
+    37520,
+    35120
+   ],
+   "r": 260,
+   "props": [
+    [
+     4222,
+     191,
+     59
+    ],
+    [
+     4222,
+     72,
+     186
+    ],
+    [
+     4222,
+     -101,
+     173
+    ],
+    [
+     4222,
+     -197,
+     -32
+    ],
+    [
+     4222,
+     -98,
+     -174
+    ],
+    [
+     4222,
+     127,
+     -155
+    ],
+    [
+     1565,
+     30,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "lg_north_shore",
+   "kind": "clear",
+   "at": [
+    37600,
+    22600
+   ],
+   "r": 2400,
+   "names": [
+    "dampwood mite",
+    "savage fishing bear",
+    "glimmer light"
+   ]
+  },
+  {
+   "id": "lg_barrow",
+   "kind": "clear",
+   "at": [
+    28000,
+    37200
+   ],
+   "r": 2400,
+   "names": [
+    "black wraith",
+    "dullahan",
+    "pooka",
+    "glimmer light"
+   ]
+  },
+  {
+   "id": "lg_gurite_camp",
+   "kind": "clear",
+   "at": [
+    7200,
+    47400
+   ],
+   "r": 2600,
+   "names": [
+    "black badger",
+    "gurite lookout",
+    "gurite raider",
+    "gurite waylayer",
+    "gurite seeker"
+   ]
+  },
+  {
+   "id": "lg_bower",
+   "kind": "clear",
+   "at": [
+    34320,
+    23800
+   ],
+   "r": 2400,
+   "names": [
+    "dampwood mite",
+    "savage fishing bear",
+    "glimmer light",
+    "lhiannan-sidhe"
+   ]
+  },
+  {
+   "id": "lg_court",
+   "kind": "clear",
+   "at": [
+    22400,
+    52400
+   ],
+   "r": 3000,
+   "names": [
+    "far liath",
+    "melancholic fairy",
+    "militant melancholic fairy",
+    "Melancholic Fairy Queen"
+   ]
+  },
+  {
+   "id": "lg_grey_men",
+   "kind": "clear",
+   "at": [
+    25600,
+    50400
+   ],
+   "r": 2400,
+   "names": [
+    "far liath",
+    "melancholic fairy"
+   ]
+  },
+  {
+   "id": "lg_moor",
+   "kind": "clear",
+   "at": [
+    46800,
+    59800
+   ],
+   "r": 2600,
+   "names": [
+    "deamhan aeir",
+    "deamhan hound",
+    "far darrig",
+    "supernatural stallion",
+    "unseelie envoy"
+   ]
+  },
+  {
+   "id": "lg_crannog",
+   "kind": "clear",
+   "at": [
+    37400,
+    35400
+   ],
+   "r": 2400,
+   "names": [
+    "glimmer light",
+    "Smidget",
+    "little unicorn"
+   ]
+  },
+  {
+   "id": "lg_crannog_landing",
+   "kind": "clear",
+   "at": [
+    37100,
+    35700
+   ],
+   "r": 2760,
+   "names": [
+    "glimmer light"
+   ]
+  },
+  {
+   "id": "lg_lhia_gone",
+   "kind": "clear",
+   "at": [
+    30000,
+    30000
+   ],
+   "r": 480,
+   "names": [
+    "Lhia"
+   ]
+  },
+  {
+   "id": "lg_envoy_gone",
+   "kind": "clear",
+   "at": [
+    48080,
+    62240
+   ],
+   "r": 480,
+   "names": [
+    "unseelie envoy"
+   ]
   }
  ]
 }

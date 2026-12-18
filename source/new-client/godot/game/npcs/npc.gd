@@ -141,6 +141,7 @@ func _build_model() -> void:
 			var comp := String(PlayerData.get_meta("companion", "")) if PlayerData.has_meta("companion") else ""
 			if comp != "" and String(spawn.get("name", "")) == comp:
 				f.set_hd(true)
+				f.cloth_sim = true                              # (claude 2026-12-14, cloak cloth) its cloak a real cloth
 				# the look you gave your companion (EDIT COMPANION on the customize screen: user://companion_looks.json,
 				# kept per character; it opens there once your companion has been seen here) - else the face you gave
 				# companions of its race (USE FACE FOR MY COMPANION: user://looks/companion_<race>.json)
@@ -922,7 +923,8 @@ func _process_view(delta: float, cam: Camera3D) -> void:
 		_lod.hidden = manager != null and (manager as NpcManager).hidden(state)
 	if model is Fig3Figure:
 		var f := model as Fig3Figure
-		f.fx_on = rank < Perf.sway_n and not (_lod and AnimLod.is_far(_lod.last_dist, rank))   # (under load, or past
+		# (claude 2026-12-14, cloak cloth: your companion always full detail - its cloth too - whatever the load)
+		f.fx_on = f.cloth_sim or (rank < Perf.sway_n and not (_lod and AnimLod.is_far(_lod.last_dist, rank)))   # (under load, or past
 		# the character detail distance, the farther figures lose the polish)
 		if Fig3Figure.sway_on and f.fx_on:
 			f.look_point = _look_point()
@@ -959,19 +961,19 @@ func _process_view(delta: float, cam: Camera3D) -> void:
 		return
 	if casting_spell:                                 # the cast's loop, held until the spell lands (cast_end)
 		if anim.current_animation != _cast_clips[1] and anim.has_animation(_cast_clips[1]):
-			anim.play(_cast_clips[1], 0.1)
+			anim.play(_cast_clips[1], Fig3Figure.xfade(model, 0.1))
 			_shown_mode = -1
 		return
 	if _bow_hold and state.fighting and state.alive:   # the bow drawn: the aim held until it looses (bow_release)
 		var aim := _ranged() + "_aim"
 		if anim.current_animation != aim and anim.has_animation(aim):
-			anim.play(aim, 0.1)
+			anim.play(aim, Fig3Figure.xfade(model, 0.1))
 			_shown_mode = -1
 		return
 	_bow_hold = false
 	if state.ride_clip != "":                        # riding (the server's Riding packet): the rider's pose
 		if anim.current_animation != state.ride_clip and anim.has_animation(state.ride_clip):
-			anim.play(state.ride_clip, 0.2)
+			anim.play(state.ride_clip, Fig3Figure.xfade(model, 0.2))
 			_shown_mode = -1
 		return
 	var run_now: bool = state.fighting or state.running
@@ -1003,10 +1005,10 @@ func _process_view(delta: float, cam: Camera3D) -> void:
 		var stop := fig.stop_clip_for(was, anim.current_animation_position, clip) if fig and Fig3Figure.idle_like(clip) \
 				and (was == "run" or was == "walk") else ""
 		if stop != "":
-			anim.play(stop, 0.1)
+			anim.play(stop, Fig3Figure.xfade(model, 0.1))
 			anim.queue(clip)
 		elif anim.has_animation(clip):
-			anim.play(clip, 0.3 if Fig3Figure.idle_like(clip) and Fig3Figure.idle_like(was) else 0.2)
+			anim.play(clip, Fig3Figure.xfade(model, 0.3 if Fig3Figure.idle_like(clip) and Fig3Figure.idle_like(was) else 0.2))
 			var at := fig.lower_phase(clip) if fig else -1.0           # (its legs ran on under a swing: on in step)
 			if at < 0.0 and fig and (clip == "run" or clip == "walk") and (Fig3Figure.idle_like(was) or Fig3Figure.is_stop_clip(was)):
 				at = fig.start_phase(clip)
@@ -1084,7 +1086,7 @@ func set_sitting(on: bool) -> void:
 		return
 	var turn := "sit_down" if on else "stand_up"
 	if anim.has_animation(turn):
-		anim.play(turn, 0.15)
+		anim.play(turn, Fig3Figure.xfade(model, 0.15))
 		anim.queue("sit_idle" if on and anim.has_animation("sit_idle") else "idle")
 		_shown_mode = int(NpcState.Mode.IDLE)
 
@@ -1344,7 +1346,7 @@ func play_death(vocal := false) -> void:
 	casting_spell = false
 	_bow_hold = false
 	if anim and anim.has_animation("death"):
-		anim.play("death", 0.1)
+		anim.play("death", Fig3Figure.xfade(model, 0.1))
 	# a hovering monster's body drops to the ground as it dies - bodies lie on the ground to be looted (owner
 	# 2026-10-16: a dead forest skrat hung in the air, then floated down and was gone)
 	if _hover > 0.0 and not _fell and is_instance_valid(_hover_node):
@@ -1397,7 +1399,7 @@ func _one_shot(clip: String) -> float:
 	clip = clip_for(clip)                                  # (a casting style: this model's own clip for it)
 	if anim == null or not anim.has_animation(clip):
 		return 0.6
-	anim.play(clip, 0.1)
+	anim.play(clip, Fig3Figure.xfade(model, 0.1))
 	anim.seek(0.0, true)
 	_action_left = anim.get_animation(clip).length
 	_shown_mode = -1

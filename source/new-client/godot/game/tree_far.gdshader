@@ -18,6 +18,11 @@ global uniform vec4 season_leaf;       // the seasons (SkySystem, owner 2026-11-
 global uniform float season_bare;
 global uniform float snow_cover;
 uniform float deciduous = 0.0;
+// (owner 2026-12-18) the frosted twin's picture (same layout) once snow lies past the tree's own threshold - as its near
+// tree (tree_leaves.gdshader: the same threshold)
+uniform sampler2D snow_atlas : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform bool has_snow_atlas = false;
+varying flat float snowy;
 varying vec2 uv0;
 varying vec2 uv1;
 varying float blend;
@@ -26,6 +31,12 @@ varying vec3 toward_w;
 varying float fade_t;
 void vertex() {
 	fade_t = INSTANCE_CUSTOM.y;
+	snowy = 0.0;
+	if (has_snow_atlas && snow_cover > 0.0) {
+		vec3 at = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+		float th = 0.18 + 0.34 * fract(sin(dot(floor(at.xz * 0.5), vec2(12.9898, 78.233))) * 43758.5453);
+		snowy = step(th, snow_at(at, snow_cover));
+	}
 	vec3 cam = (inverse(MODEL_MATRIX) * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz;
 	vec2 d = cam.xz;
 	d = length(d) > 0.0001 ? normalize(d) : vec2(0.0, 1.0);
@@ -54,7 +65,7 @@ void fragment() {
 	// between two views the pixels go to the nearer view in proportion, by a dither that doesn't move
 	float pick = fract(tree_dither(FRAGCOORD.xy) + 0.37);
 	vec2 uv = pick < blend ? uv1 : uv0;
-	vec4 c = textureGrad(atlas, uv, dFdx(uv0), dFdy(uv0));     // (the two views' places differ by a constant: one mip)
+	vec4 c = snowy > 0.5 ? textureGrad(snow_atlas, uv, dFdx(uv0), dFdy(uv0)) : textureGrad(atlas, uv, dFdx(uv0), dFdy(uv0));     // (the two views' places differ by a constant: one mip)
 	ALBEDO = c.rgb * brightness * tone;
 	ALBEDO = mix(vec3(dot(ALBEDO, vec3(0.299, 0.587, 0.114))), ALBEDO, sat);
 	float a_cut = cutout(c.a, textureQueryLod(atlas, uv0).x, alpha_cut);
@@ -78,7 +89,7 @@ void fragment() {
 	}
 	if (snow_cover > 0.0) {
 		float sc = snow_at((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, snow_cover);
-		ALBEDO = mix(ALBEDO, vec3(0.88, 0.9, 0.95), sc * 0.55 * smoothstep(0.55, 0.15, UV.y) * c.a);
+		ALBEDO = mix(ALBEDO, vec3(0.88, 0.9, 0.95), sc * (snowy > 0.5 ? 0.2 : 0.55) * smoothstep(0.55, 0.15, UV.y) * c.a);
 	}
 	ALPHA = a_cut;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;

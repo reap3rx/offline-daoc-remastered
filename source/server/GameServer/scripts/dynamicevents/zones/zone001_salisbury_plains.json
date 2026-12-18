@@ -28,7 +28,7 @@
      "type": "cull",
      "name": "Clear Robbers' Diggings",
      "objective": "Clear the robbers' diggings",
-     "announce": "Corwin's tomb raiders have broken into a king's mound and are hauling the grave goods away. Stop them.",
+     "announce": "Iddig's tomb raiders have broken into a king's mound and are digging for the bones and leaving the gold where it lies. Stop them.",
      "center": [
       380,
       1080,
@@ -64,7 +64,7 @@
        ]
       }
      ],
-     "success": "You have cleared the robbers' diggings. Corwin the Graverobber comes out to fight.",
+     "success": "You have cleared the robbers' diggings. Iddig the Graverobber comes out to fight.",
      "fail": "They hold the robbers' diggings. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -76,9 +76,9 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Corwin the Graverobber",
-     "objective": "Defeat Corwin the Graverobber",
-     "announce": "Corwin the Graverobber stands at the robbers' diggings. Bring friends.",
+     "name": "Iddig the Graverobber",
+     "objective": "Defeat Iddig the Graverobber",
+     "announce": "Iddig the Graverobber stands at the robbers' diggings. Bring friends.",
      "center": [
       380,
       1080,
@@ -88,7 +88,7 @@
      "time_s": 1200,
      "boss": {
       "template": 12734,
-      "name": "Corwin the Graverobber",
+      "name": "Iddig the Graverobber",
       "level": 18,
       "size": 67,
       "pos": [
@@ -113,8 +113,8 @@
        }
       ]
      },
-     "success": "Corwin the Graverobber falls. The way is safe again.",
-     "fail": "Corwin the Graverobber slips away - for now.",
+     "success": "Iddig the Graverobber falls. The way is safe again.",
+     "fail": "Iddig the Graverobber slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -136,9 +136,9 @@
      "objective": "Drive the tomb raider diggers off the road",
      "announce": "With The Tomb Robbers lost, the tomb raider diggers have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      200,
-      1160,
-      57.3
+      512,
+      1014,
+      53.1
      ],
      "radius": 70,
      "count": 10,
@@ -174,9 +174,9 @@
       "name": "Tomb raider digger warleader",
       "level": 18,
       "pos": [
-       200,
-       1160,
-       57.3
+       512,
+       1014,
+       53.1
       ],
       "health_mult": 2
      },
@@ -197,9 +197,9 @@
      "objective": "Protect Roadwarden Mabyn, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Mabyn has come out to set the road right. The tomb raider diggers are coming back for it!",
      "center": [
-      200,
-      1160,
-      57.3
+      512,
+      1014,
+      53.1
      ],
      "radius": 70,
      "duration_s": 120,
@@ -207,9 +207,9 @@
       "name": "Roadwarden Mabyn",
       "level": 17,
       "pos": [
-       200,
-       1160,
-       57.3
+       512,
+       1014,
+       53.1
       ],
       "health_mult": 10,
       "model": 36,
@@ -220,19 +220,19 @@
       "count": 2,
       "from": [
        [
-        170,
-        1130,
-        60.4
+        482,
+        984,
+        54.9
        ],
        [
-        230,
-        1190,
-        51.7
+        542,
+        1044,
+        54.1
        ],
        [
-        170,
-        1195,
-        60.2
+        482,
+        1049,
+        54.8
        ]
       ],
       "mobs": [
@@ -301,9 +301,9 @@
      "objective": "Protect Druid Morwen, who is singing the dead back to sleep",
      "announce": "The robbed mound has woken its dead. Druid Morwen is singing them back to sleep - keep them off her until she is done.",
      "center": [
-      518,
-      610,
-      58.6
+      1345,
+      713,
+      63.2
      ],
      "radius": 70,
      "duration_s": 180,
@@ -315,9 +315,9 @@
       "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
       "health_mult": 10,
       "pos": [
-       518,
-       610,
-       58.6
+       1345,
+       713,
+       63.2
       ]
      },
      "waves": {
@@ -325,19 +325,19 @@
       "count": 2,
       "from": [
        [
-        572,
-        676,
-        57.6
+        1399,
+        779,
+        48.6
        ],
        [
-        509,
-        695,
-        52.5
+        1336,
+        798,
+        51.5
        ],
        [
-        451,
-        663,
-        55.9
+        1278,
+        766,
+        54.1
        ]
       ],
       "mobs": [
@@ -397,9 +397,9 @@
      "objective": "Clear the robbed mound",
      "announce": "They came from the robbed mound. Follow them back and clear it out.",
      "center": [
-      492,
-      865,
-      55.2
+      1365,
+      1088,
+      63.6
      ],
      "radius": 60,
      "time_s": 1200,
@@ -449,9 +449,9 @@
      "objective": "Defeat the Hollow King",
      "announce": "The Hollow King stands at the robbed mound. Bring friends.",
      "center": [
-      492,
-      865,
-      55.2
+      1365,
+      1088,
+      63.6
      ],
      "radius": 70,
      "time_s": 1200,
@@ -461,9 +461,9 @@
       "level": 15,
       "size": 65,
       "pos": [
-       492,
-       865,
-       55.2
+       1365,
+       1088,
+       63.6
       ],
       "health_mult": 2.2
      },
@@ -505,9 +505,9 @@
      "objective": "Drive the disturbed presences off the road",
      "announce": "With The Restless Plain lost, the disturbed presences have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      673,
-      1007,
-      54.0
+      1150,
+      1275,
+      51.9
      ],
      "radius": 70,
      "count": 10,
@@ -545,9 +545,9 @@
       "name": "Disturbed presence warleader",
       "level": 15,
       "pos": [
-       673,
-       1007,
-       54.0
+       1150,
+       1275,
+       51.9
       ],
       "health_mult": 2,
       "model": 467
@@ -569,9 +569,9 @@
      "objective": "Protect Roadwarden Cuthbert, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Cuthbert has come out to set the road right. The disturbed presences are coming back for it!",
      "center": [
-      673,
-      1007,
-      54.0
+      1150,
+      1275,
+      51.9
      ],
      "radius": 70,
      "duration_s": 120,
@@ -579,9 +579,9 @@
       "name": "Roadwarden Cuthbert",
       "level": 14,
       "pos": [
-       673,
-       1007,
-       54.0
+       1150,
+       1275,
+       51.9
       ],
       "health_mult": 10,
       "template": 60161738,
@@ -593,19 +593,19 @@
       "count": 2,
       "from": [
        [
-        588,
-        1019,
-        53.5
+        1065,
+        1287,
+        58.6
        ],
        [
-        606,
-        955,
-        56.9
+        1083,
+        1223,
+        56.6
        ],
        [
-        664,
-        923,
-        59.0
+        1141,
+        1191,
+        61.7
        ]
       ],
       "mobs": [
@@ -702,14 +702,19 @@
      "time_s": 1500,
      "path": [
       [
-       324,
-       1404,
-       50.2
+       245,
+       1328,
+       53.2
       ],
       [
-       348,
-       1428,
-       55.7
+       160,
+       1410,
+       61.2
+      ],
+      [
+       83,
+       1490,
+       73.4
       ]
      ],
      "ambushes": [
@@ -753,9 +758,9 @@
      "objective": "Clear the spriggarn thicket",
      "announce": "Clear the spriggarn thicket!",
      "center": [
-      349,
-      1425,
-      54.5
+      83,
+      1490,
+      73.4
      ],
      "radius": 60,
      "time_s": 1200,
@@ -803,9 +808,9 @@
      "objective": "Defeat Gnarlroot the Howler",
      "announce": "Gnarlroot the Howler stands at the spriggarn thicket. Bring friends.",
      "center": [
-      349,
-      1425,
-      54.5
+      83,
+      1490,
+      73.4
      ],
      "radius": 70,
      "time_s": 1200,
@@ -815,9 +820,9 @@
       "level": 17,
       "size": 65,
       "pos": [
-       349,
-       1425,
-       54.5
+       83,
+       1490,
+       73.4
       ],
       "health_mult": 2.2
      },
@@ -858,9 +863,9 @@
      "objective": "Drive the spriggarn waylayers off the road",
      "announce": "With The Spriggarn Ambush lost, the spriggarn waylayers have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      122,
-      1459,
-      72.4
+      100,
+      1248,
+      45.3
      ],
      "radius": 70,
      "count": 10,
@@ -896,9 +901,9 @@
       "name": "Spriggarn waylayer warleader",
       "level": 17,
       "pos": [
-       122,
-       1459,
-       72.4
+       100,
+       1248,
+       45.3
       ],
       "health_mult": 2
      },
@@ -919,9 +924,9 @@
      "objective": "Protect Roadwarden Cuthbert, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Cuthbert has come out to set the road right. The spriggarn waylayers are coming back for it!",
      "center": [
-      122,
-      1459,
-      72.4
+      100,
+      1248,
+      45.3
      ],
      "radius": 70,
      "duration_s": 120,
@@ -929,9 +934,9 @@
       "name": "Roadwarden Cuthbert",
       "level": 16,
       "pos": [
-       122,
-       1459,
-       72.4
+       100,
+       1248,
+       45.3
       ],
       "health_mult": 10,
       "template": 60161738,
@@ -943,19 +948,19 @@
       "count": 2,
       "from": [
        [
-        171,
-        1390,
-        60.2
+        149,
+        1179,
+        58.7
        ],
        [
-        206,
-        1446,
-        52.5
+        184.7,
+        1238.9,
+        48.2
        ],
        [
-        189,
-        1511,
-        82.3
+        167,
+        1300,
+        58.2
        ]
       ],
       "mobs": [
@@ -1283,9 +1288,9 @@
      "objective": "Break the line of giants walking north with their stones",
      "announce": "A line of giants is walking north across the plain toward the Dance, each with a block of Dartmoor granite on its back. Break the line!",
      "center": [
-      760,
-      1150,
-      54.4
+      740,
+      1300,
+      55.5
      ],
      "radius": 90,
      "time_s": 1200,
@@ -1332,25 +1337,25 @@
     {
      "id": "m2",
      "type": "boss",
-     "name": "Foreman Trebiggan",
-     "objective": "Defeat Foreman Trebiggan",
-     "announce": "Foreman Trebiggan, a granite giant with a mason's maul: 'Little bones. Out of the road.' Bring friends.",
+     "name": "Foreman Pengelly",
+     "objective": "Defeat Foreman Pengelly",
+     "announce": "Foreman Pengelly, Trethowan's foreman, a granite giant with a mason's maul: 'Little bones. Out of the road.' Bring friends.",
      "center": [
-      760,
-      1150,
-      54.4
+      740,
+      1300,
+      55.5
      ],
      "radius": 90,
      "time_s": 1200,
      "boss": {
       "template": 770007,
-      "name": "Foreman Trebiggan",
+      "name": "Foreman Pengelly",
       "level": 23,
       "size": 68,
       "pos": [
-       760,
-       1150,
-       54.4
+       740,
+       1300,
+       55.5
       ],
       "health_mult": 2.2,
       "guild": "the March of Golestandt"
@@ -1370,8 +1375,8 @@
        }
       ]
      },
-     "success": "Trebiggan falls, and his stones stay where they dropped. The Dance will have to wait for them.",
-     "fail": "Trebiggan drives the line on.",
+     "success": "Pengelly falls, and his stones stay where they dropped. The Dance will have to wait for them.",
+     "fail": "Pengelly drives the line on.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1466,12 +1471,12 @@
      "id": "f1",
      "type": "defend",
      "name": "The Feasting-Ground",
-     "objective": "Keep Sister Gwenllian alive while she sings the dead to rest",
-     "announce": "On the old feasting-ground the murdered lords are rising, and the Saxon dead with them, to fight the feast again. Sister Gwenllian of Amesbury has gone to sing them down!",
+     "objective": "Keep Sister Catrin alive while she sings the dead to rest",
+     "announce": "On the old feasting-ground the murdered lords are rising, and the Saxon dead with them, to fight the feast again. Sister Catrin of Amesbury has gone to sing them down!",
      "center": [
-      570,
-      860,
-      57.1
+      505,
+      848,
+      55.6
      ],
      "radius": 70,
      "duration_s": 180,
@@ -1480,12 +1485,12 @@
       "model": 38,
       "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
       "guild": "the Sisters of Amesbury",
-      "name": "Sister Gwenllian",
+      "name": "Sister Catrin",
       "level": 18,
       "pos": [
-       570,
-       860,
-       57.1
+       505,
+       848,
+       55.6
       ],
       "health_mult": 8
      },
@@ -1494,19 +1499,19 @@
       "count": 3,
       "from": [
        [
-        540,
-        830,
-        54.2
+        475,
+        818,
+        55.2
        ],
        [
-        600,
-        900,
-        52.2
+        535,
+        888,
+        57.5
        ],
        [
-        600,
-        830,
-        52.2
+        535,
+        818,
+        54.7
        ]
       ],
       "mobs": [
@@ -1553,8 +1558,8 @@
       }
      },
      "thanks": "\"Rest now. The feast is over. It has been over for a long time.\"",
-     "success": "The lords lie down - and at the head of the old table, a Saxon shade stands up with a knife in its hand.",
-     "fail": "Sister Gwenllian falls, and the feast goes on all night.",
+     "success": "The lords lie down - all but Lord Morien at the head of the old table, who never gets the chance: a Saxon shade stands up behind him with a knife in its hand, the same as every time.",
+     "fail": "Sister Catrin falls, and the feast goes on all night.",
      "on_success": "f2",
      "on_fail": "end",
      "reward": {
@@ -1570,9 +1575,9 @@
      "objective": "Defeat the Feast-Master",
      "announce": "The Feast-Master, Hengist's steward, raises his cup and his knife: 'Nimed eure saxes!' Bring friends.",
      "center": [
-      570,
-      860,
-      57.1
+      505,
+      848,
+      55.6
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1582,9 +1587,9 @@
       "level": 21,
       "size": 60,
       "pos": [
-       570,
-       860,
-       57.1
+       505,
+       848,
+       55.6
       ],
       "health_mult": 2.2
      },
@@ -1655,7 +1660,7 @@
     "reply": "Down to the ring! Clear the outer stones, hold the three great arches, and bring down their herald!",
     "busy": "Not yet. Rest, and gather.",
     "cooldown_s": 120,
-    "thanks": "The Dance is ours again!",
+    "thanks": "The Watch holds the Dance tonight. The giants are only on the downs, waiting for midsummer.",
     "regret": "Back to the downs! We'll come again."
    },
    "guards": [
@@ -1849,7 +1854,7 @@
        }
       ]
      },
-     "success": "Bolster falls across the altar stone. The Watch raises its banner in the Giants' Dance, and the Sisters begin to sing.",
+     "success": "Bolster is gone south across the downs. The Watch raises its banner in the Giants' Dance, and the Sisters begin to sing.",
      "fail": "Bolster drives the war band out of the ring.",
      "on_success": "end",
      "on_fail": "end",
@@ -1864,7 +1869,13 @@
         "silver_chance": 20
        }
       ]
-     }
+     },
+     "yield_at": 20,
+     "yield_says": "Bolster lays his stone down. 'Enough. The stones will wait for midsummer.' He walks out of the ring, south, and nobody stops him.",
+     "yield_to": [
+      930,
+      1080
+     ]
     }
    ]
   },
@@ -1887,7 +1898,7 @@
      "id": "x1",
      "type": "defend",
      "name": "The Altar Stone",
-     "objective": "Keep Sister Hild alive at the altar stone",
+     "objective": "Keep Sister Non alive at the altar stone",
      "announce": "Giants on every side of the Dance! Every giant Golestandt could send. Hold the altar stone!",
      "center": [
       921,
@@ -1901,7 +1912,7 @@
       "model": 38,
       "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
       "guild": "the Sisters of Amesbury",
-      "name": "Sister Hild",
+      "name": "Sister Non",
       "level": 24,
       "pos": [
        921,
@@ -1961,18 +1972,18 @@
       "swarm": {
        "every_n": 3,
        "mob": {
-        "template": 12699,
+        "template": 770005,
         "level": [
          18,
          20
         ],
-        "name": "wild piglet"
+        "name": "giant's whelp"
        },
-       "say": "Wild piglets come swarming in - a whole rabble of them!"
+       "say": "The giants' whelps come running in under the arches - a whole tumbling litter of them, half the size of a man and all of it stone!"
       }
      },
      "success": "The first rush breaks - and Cormoran walks into the ring.",
-     "fail": "Sister Hild falls at the altar stone.",
+     "fail": "Sister Non falls at the altar stone.",
      "on_success": "x2",
      "on_fail": "end",
      "reward": {
@@ -2017,7 +2028,7 @@
        }
       ]
      },
-     "success": "Cormoran falls. The Dance holds - for now.",
+     "success": "Cormoran has limped off south. The Dance holds - for now.",
      "fail": "Cormoran takes the Dance back.",
      "on_success": "end",
      "on_fail": "end",
@@ -2032,7 +2043,13 @@
         "silver_chance": 20
        }
       ]
-     }
+     },
+     "yield_at": 20,
+     "yield_says": "Cormoran straightens under an arch, bleeding. 'Jack had a pit. You have nothing I fear.' He limps south, back toward the Mount.",
+     "yield_to": [
+      900,
+      1100
+     ]
     }
    ]
   }
@@ -2061,7 +2078,9 @@
    "sp_footprints": 10,
    "sp_cottrel": 15,
    "sp_the_dance": 20,
-   "sp_giants_dead": 20
+   "sp_giants_dead": 20,
+   "sp_bolster": 15,
+   "sp_stonecaller": 15
   },
   "enemy_feeds": {
    "sp_giants_muster": 20
@@ -2083,7 +2102,7 @@
   ],
   "bots_go_after_m": 30,
   "open_text": "Hear me! The Watch and the Sisters of Amesbury mean to take back the Giants' Dance! Dame Lynet waits on the downs north of the ring. If no one leads within the half-hour, the Watch goes without you.",
-  "taken_text": "The Giants' Dance is ours! The Watch's banner flies over the stones and the Sisters sing for the dead - go and see.",
+  "taken_text": "The Watch holds the Giants' Dance! Its banner flies over the stones and the Sisters sing for the dead - for as long as the giants let it stand. Go and see.",
   "repelled_text": "The attack on the Dance has been thrown back. The giants grow bolder.",
   "raid_text": "The ground shakes in the south: the giants are coming back for the Dance!",
   "held_text": "The giants are thrown back from the stones. The Dance holds.",
@@ -2202,7 +2221,7 @@
     "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
     "guild": "the Sisters of Amesbury",
     "kind": "idle",
-    "name": "Sister Gwenllian",
+    "name": "Sister Catrin",
     "level": 20,
     "pos": [
      930,

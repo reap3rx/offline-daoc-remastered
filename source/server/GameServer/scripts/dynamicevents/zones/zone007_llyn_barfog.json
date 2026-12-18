@@ -2,7 +2,7 @@
  "zone": 7,
  "region": 1,
  "name": "Llyn Barfog",
- "lore": "Llyn Barfog, the bearded lake, where the Lady's white cattle came up out of the water, Arthur's horse left its hoof-print in the stone, and Arthur dragged the Afanc out of the lake. Morgana le Fay sits at the Gate of Annwn on the south shore now, and her hounds, her cythraul and her Crimson hold the shores. Sir Percival's Lake Host means to take them back.",
+ "lore": "Llyn Barfog, the bearded lake, where the Lady's white cattle came up out of the water, Arthur's horse left its hoof-print in the stone, and Arthur dragged the Afanc out of the lake. Morgana le Fay holds the Gate of Annwn on the south shore now, and the Lady's Maidens keep the water moving at night. Her hounds, her cythraul and her Crimson hold the shores. Sir Percival's Lake Host means to take them back.",
  "chains": [
   {
    "id": "llyn_barfog_renegades",
@@ -28,7 +28,7 @@
      "type": "cull",
      "name": "Clear Renegades' Camp",
      "objective": "Clear the renegades' camp",
-     "announce": "Captain Madog has turned his company renegade and sold them to the gwr-drwgiaid. Bring him to justice.",
+     "announce": "Captain Gwrgant has turned his company renegade and sold them to the gwr-drwgiaid. Bring him to justice.",
      "center": [
       1365,
       457,
@@ -56,7 +56,7 @@
        ]
       }
      ],
-     "success": "You have cleared the renegades' camp. Captain Madog the Turncoat comes out to fight.",
+     "success": "You have cleared the renegades' camp. Captain Gwrgant the Turncoat comes out to fight.",
      "fail": "They hold the renegades' camp. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -68,9 +68,9 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Captain Madog the Turncoat",
-     "objective": "Defeat Captain Madog the Turncoat",
-     "announce": "Captain Madog the Turncoat stands at the renegades' camp. Bring friends.",
+     "name": "Captain Gwrgant the Turncoat",
+     "objective": "Defeat Captain Gwrgant the Turncoat",
+     "announce": "Captain Gwrgant the Turncoat stands at the renegades' camp. Bring friends.",
      "center": [
       1365,
       457,
@@ -80,7 +80,7 @@
      "time_s": 1200,
      "boss": {
       "template": 13028,
-      "name": "Captain Madog the Turncoat",
+      "name": "Captain Gwrgant the Turncoat",
       "level": 52,
       "size": 71,
       "pos": [
@@ -104,8 +104,8 @@
        }
       ]
      },
-     "success": "Captain Madog the Turncoat falls. The way is safe again.",
-     "fail": "Captain Madog the Turncoat slips away - for now.",
+     "success": "Captain Gwrgant the Turncoat falls. The way is safe again.",
+     "fail": "Captain Gwrgant the Turncoat slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -127,9 +127,9 @@
      "objective": "Drive the renegade guards off the road",
      "announce": "With The Renegade Guards lost, the renegade guards have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1186,
-      411,
-      141.4
+      1382,
+      520,
+      149.9
      ],
      "radius": 70,
      "count": 10,
@@ -157,9 +157,9 @@
       "name": "Renegade guard warleader",
       "level": 51,
       "pos": [
-       1186,
-       411,
-       141.4
+       1382,
+       520,
+       149.9
       ],
       "health_mult": 2
      },
@@ -180,9 +180,9 @@
      "objective": "Protect Roadwarden Cuthbert, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Cuthbert has come out to set the road right. The renegade guards are coming back for it!",
      "center": [
-      1186,
-      411,
-      141.4
+      1382,
+      520,
+      149.9
      ],
      "radius": 70,
      "duration_s": 120,
@@ -190,9 +190,9 @@
       "name": "Roadwarden Cuthbert",
       "level": 50,
       "pos": [
-       1186,
-       411,
-       141.4
+       1382,
+       520,
+       149.9
       ],
       "health_mult": 10
      },
@@ -201,19 +201,19 @@
       "count": 2,
       "from": [
        [
-        1258,
-        367,
-        154.6
+        1454,
+        476,
+        148.2
        ],
        [
-        1268,
-        432,
-        147.6
+        1464,
+        541,
+        151.7
        ],
        [
-        1228,
-        485,
-        128.2
+        1424,
+        594,
+        134.8
        ]
       ],
       "mobs": [
@@ -271,12 +271,12 @@
      "id": "d1",
      "type": "defend",
      "name": "Protect Elen of the Lake",
-     "objective": "Protect Elen of the Lake, who is calling the fairy cattle home",
-     "announce": "Elen of the Lake is calling the fairy cattle home, and the Hunt of Annwn has smelled them.",
+     "objective": "Protect Elen of the Lake, who is singing on the shore at dusk",
+     "announce": "Elen of the Lake is singing on the shore at dusk, and the Hunt of Annwn has heard her.",
      "center": [
-      732,
-      1384,
-      164.3
+      440,
+      640,
+      53.7
      ],
      "radius": 70,
      "duration_s": 180,
@@ -288,9 +288,9 @@
       "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
       "health_mult": 10,
       "pos": [
-       732,
-       1384,
-       164.3
+       440,
+       640,
+       53.7
       ]
      },
      "waves": {
@@ -298,19 +298,19 @@
       "count": 2,
       "from": [
        [
-        663,
-        1435,
-        170.3
+        395,
+        670,
+        62.6
        ],
        [
-        648,
-        1370,
-        150.7
+        344.0,
+        626.0,
+        114.2
        ],
        [
-        683,
-        1314,
-        143.8
+        391,
+        570,
+        83.9
        ]
       ],
       "mobs": [
@@ -360,9 +360,9 @@
      "objective": "Clear the lakeshore",
      "announce": "They came from the lakeshore. Follow them back and clear it out.",
      "center": [
-      385,
-      1327,
-      158.7
+      260,
+      935,
+      132.0
      ],
      "radius": 60,
      "time_s": 1200,
@@ -402,9 +402,9 @@
      "objective": "Defeat the Huntsman of Annwn",
      "announce": "The Huntsman of Annwn stands at the lakeshore. Bring friends.",
      "center": [
-      385,
-      1327,
-      158.7
+      260,
+      935,
+      132.0
      ],
      "radius": 70,
      "time_s": 1200,
@@ -414,9 +414,9 @@
       "level": 49,
       "size": 71,
       "pos": [
-       385,
-       1327,
-       158.7
+       260,
+       935,
+       132.0
       ],
       "health_mult": 2.5
      },
@@ -457,9 +457,9 @@
      "objective": "Drive the cwn annwns off the road",
      "announce": "With The Hounds of Annwn lost, the cwn annwns have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      577,
-      1271,
-      107.3
+      300,
+      1100,
+      132.6
      ],
      "radius": 70,
      "count": 10,
@@ -487,9 +487,9 @@
       "name": "Cwn annwn warleader",
       "level": 48,
       "pos": [
-       577,
-       1271,
-       107.3
+       300,
+       1100,
+       132.6
       ],
       "health_mult": 2
      },
@@ -510,9 +510,9 @@
      "objective": "Protect Roadwarden Cuthbert, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Cuthbert has come out to set the road right. The cwn annwns are coming back for it!",
      "center": [
-      577,
-      1271,
-      107.3
+      300,
+      1100,
+      132.6
      ],
      "radius": 70,
      "duration_s": 120,
@@ -520,9 +520,9 @@
       "name": "Roadwarden Cuthbert",
       "level": 47,
       "pos": [
-       577,
-       1271,
-       107.3
+       300,
+       1100,
+       132.6
       ],
       "health_mult": 10,
       "template": 60167630,
@@ -534,19 +534,19 @@
       "count": 2,
       "from": [
        [
-        537,
-        1346,
-        119.8
+        260,
+        1175,
+        144.6
        ],
        [
-        495,
-        1295,
-        129.9
+        218,
+        1124,
+        154.7
        ],
        [
-        503,
-        1229,
-        134.1
+        226,
+        1058,
+        144.5
        ]
       ],
       "mobs": [
@@ -605,7 +605,7 @@
      "type": "cull",
      "name": "Clear Ruined Chapel",
      "objective": "Clear the ruined chapel",
-     "announce": "The monks of the ruined chapel died unshriven, and their abbot has called them to vespers again.",
+     "announce": "The monks of the old chapel died unshriven long before the abbey was built, and their prior has called them to vespers again.",
      "center": [
       1146,
       225,
@@ -633,7 +633,7 @@
        ]
       }
      ],
-     "success": "You have cleared the ruined chapel. Abbot Idwal the Unshriven comes out to fight.",
+     "success": "You have cleared the ruined chapel. Prior Idwal the Unshriven comes out to fight.",
      "fail": "They hold the ruined chapel. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -645,9 +645,9 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Abbot Idwal the Unshriven",
-     "objective": "Defeat Abbot Idwal the Unshriven",
-     "announce": "Abbot Idwal the Unshriven stands at the ruined chapel. Bring friends.",
+     "name": "Prior Idwal the Unshriven",
+     "objective": "Defeat Prior Idwal the Unshriven",
+     "announce": "Prior Idwal the Unshriven stands at the ruined chapel. Bring friends.",
      "center": [
       1146,
       225,
@@ -657,7 +657,7 @@
      "time_s": 1200,
      "boss": {
       "template": 13034,
-      "name": "Abbot Idwal the Unshriven",
+      "name": "Prior Idwal the Unshriven",
       "level": 50,
       "size": 97,
       "pos": [
@@ -681,8 +681,8 @@
        }
       ]
      },
-     "success": "Abbot Idwal the Unshriven falls. The way is safe again.",
-     "fail": "Abbot Idwal the Unshriven slips away - for now.",
+     "success": "Prior Idwal the Unshriven falls. The way is safe again.",
+     "fail": "Prior Idwal the Unshriven slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -704,9 +704,9 @@
      "objective": "Drive the undead monks off the road",
      "announce": "With The Unshriven lost, the undead monks have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1328,
-      707,
-      168.3
+      1280,
+      322,
+      160.2
      ],
      "radius": 70,
      "count": 10,
@@ -734,9 +734,9 @@
       "name": "Undead monk warleader",
       "level": 49,
       "pos": [
-       1328,
-       707,
-       168.3
+       1280,
+       322,
+       160.2
       ],
       "health_mult": 2
      },
@@ -757,9 +757,9 @@
      "objective": "Protect Roadwarden Cuthbert, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Cuthbert has come out to set the road right. The undead monks are coming back for it!",
      "center": [
-      1328,
-      707,
-      168.3
+      1280,
+      322,
+      160.2
      ],
      "radius": 70,
      "duration_s": 120,
@@ -767,9 +767,9 @@
       "name": "Roadwarden Cuthbert",
       "level": 48,
       "pos": [
-       1328,
-       707,
-       168.3
+       1280,
+       322,
+       160.2
       ],
       "health_mult": 10
      },
@@ -778,19 +778,19 @@
       "count": 2,
       "from": [
        [
+        1202,
+        288,
+        149.2
+       ],
+       [
         1250,
-        673,
-        149.5
+        242,
+        145.4
        ],
        [
-        1298,
-        627,
-        160.2
-       ],
-       [
-        1364,
-        630,
-        142.3
+        1316,
+        245,
+        147.7
        ]
       ],
       "mobs": [
@@ -851,9 +851,9 @@
      "objective": "Clear the adder shallows",
      "announce": "The lake adders have swarmed in the shallows, and no one can draw water or cross the ford. Clear them out.",
      "center": [
-      956,
-      1271,
-      107.2
+      780,
+      585,
+      49.3
      ],
      "radius": 60,
      "time_s": 1200,
@@ -885,9 +885,9 @@
      "objective": "Defeat the Lake Wyrm",
      "announce": "The Lake Wyrm stands at the adder shallows. Bring friends.",
      "center": [
-      956,
-      1271,
-      107.2
+      780,
+      585,
+      49.3
      ],
      "radius": 70,
      "time_s": 1200,
@@ -897,9 +897,9 @@
       "level": 48,
       "size": 78,
       "pos": [
-       956,
-       1271,
-       107.2
+       780,
+       585,
+       49.3
       ],
       "health_mult": 2.5
      },
@@ -953,9 +953,9 @@
      "objective": "Drive the lake adders off the old road",
      "announce": "With The Adder Shallows lost, the lake adders have spread down onto the old road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1228,
-      1133,
-      131.2
+      760,
+      236,
+      173.5
      ],
      "radius": 70,
      "count": 10,
@@ -975,9 +975,9 @@
       "name": "Lake adder warleader",
       "level": 47,
       "pos": [
-       1228,
-       1133,
-       131.2
+       760,
+       236,
+       173.5
       ],
       "health_mult": 2
      },
@@ -998,9 +998,9 @@
      "objective": "Protect Roadwarden Cuthbert, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Cuthbert has come out to set the old road right. The lake adders are coming back for it!",
      "center": [
-      1228,
-      1133,
-      131.2
+      760,
+      236,
+      173.5
      ],
      "radius": 70,
      "duration_s": 120,
@@ -1008,9 +1008,9 @@
       "name": "Roadwarden Cuthbert",
       "level": 46,
       "pos": [
-       1228,
-       1133,
-       131.2
+       760,
+       236,
+       173.5
       ],
       "health_mult": 10
      },
@@ -1019,19 +1019,19 @@
       "count": 2,
       "from": [
        [
-        1203,
-        1214,
-        116.6
+        733.1,
+        317.7,
+        156.0
        ],
        [
-        1152,
-        1172,
-        100.3
+        684,
+        275,
+        174.6
        ],
        [
-        1148,
-        1106,
-        97.3
+        680,
+        209,
+        166.5
        ]
       ],
       "mobs": [
@@ -1082,11 +1082,11 @@
      "type": "defend",
      "name": "The Moving Water",
      "objective": "Keep Maiden Celemon alive while she sings the lake moving",
-     "announce": "Llyn Barfog has gone still - and while the lake is still, Morgana's Gate can open! Maiden Celemon of the Lake is singing the water awake. Keep her alive!",
+     "announce": "Llyn Barfog has gone still, and on still water something comes up through whatever is left of the old door! Maiden Celemon is singing the water awake. Keep her alive!",
      "center": [
-      700,
-      1150,
-      51.4
+      650,
+      1290,
+      135.1
      ],
      "radius": 70,
      "duration_s": 200,
@@ -1098,9 +1098,9 @@
       "name": "Maiden Celemon",
       "level": 48,
       "pos": [
-       700,
-       1150,
-       51.4
+       650,
+       1290,
+       135.1
       ],
       "health_mult": 8
      },
@@ -1109,19 +1109,19 @@
       "count": 3,
       "from": [
        [
-        658,
-        1162,
-        52.2
+        608,
+        1302,
+        121.1
        ],
        [
-        760,
-        1180,
-        77.5
+        710,
+        1320,
+        146.3
        ],
        [
-        700,
-        1150,
-        51.4
+        650,
+        1290,
+        135.1
        ]
       ],
       "mobs": [
@@ -1185,9 +1185,9 @@
      "objective": "Defeat the Shade of Camlann",
      "announce": "A knight in black mail, half-there, still bleeding from the last battle: 'I fell at Camlann. I don't stay fallen.' Bring friends.",
      "center": [
-      700,
-      1150,
-      51.4
+      650,
+      1290,
+      135.1
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1198,9 +1198,9 @@
       "model": 902,
       "size": 70,
       "pos": [
-       700,
-       1150,
-       51.4
+       650,
+       1290,
+       135.1
       ],
       "health_mult": 4,
       "guild": "Mordred's host"
@@ -2089,9 +2089,9 @@
     {
      "id": "s3",
      "type": "boss",
-     "name": "Guiomar the Fay Lord",
-     "objective": "Defeat Guiomar the Fay Lord",
-     "announce": "Guiomar, Morgana's first love and still her knight, in green steel: 'She was a girl in Camelot once. Arthur's court made her this. Remember that, when you reach her.'",
+     "name": "the Fay-Captain",
+     "objective": "Defeat the Fay-Captain",
+     "announce": "The Fay-Captain, in green steel: 'The wood was the Queen's before your King was born.'",
      "center": [
       500,
       1300,
@@ -2101,12 +2101,12 @@
      "time_s": 1200,
      "boss": {
       "template": 12075,
-      "name": "Guiomar the Fay Lord",
+      "name": "the Fay-Captain",
       "level": 53,
       "model": 1900,
       "size": 66,
       "health_mult": 5,
-      "guild": "Lord of the Fay Wood"
+      "guild": "of the Fay Wood"
      },
      "adds": {
       "every_s": 40,
@@ -2134,7 +2134,7 @@
        }
       ]
      },
-     "success": "Guiomar falls, and the glamour goes out of the wood like a held breath. Through the trees: the Gate of Annwn.",
+     "success": "The Fay-Captain falls, and the glamour goes out of the wood like a held breath. Through the trees: the Gate of Annwn.",
      "fail": "The host is driven back.",
      "on_success": "end",
      "on_fail": "end",
@@ -2677,7 +2677,7 @@
      "type": "boss",
      "name": "Morgana le Fay",
      "objective": "Defeat Morgana le Fay",
-     "announce": "Morgana le Fay steps out of the Gate of Annwn, in a black crown, smiling: 'My brother's knights. How sweet. Do you know what's behind me? You will.'",
+     "announce": "Morgana le Fay comes down from her Gate on the crest, in a black crown, smiling: 'My brother's knights. How sweet. Do you know what's behind me? You will.'",
      "center": [
       760,
       1230,
@@ -2728,7 +2728,7 @@
        }
       ]
      },
-     "success": "Morgana screams - not in pain; in rage - and is gone, into the Gate, and the Gate closes behind her like a door in a wind. Across the lake the mist begins to lift.",
+     "success": "Morgana screams - not in pain; in rage - and is gone like mist off the water, and her two stones stand empty on the crest. Across the lake the mist begins to lift.",
      "fail": "Morgana drives the Lake Host from the Gate.",
      "on_success": "end",
      "on_fail": "end",

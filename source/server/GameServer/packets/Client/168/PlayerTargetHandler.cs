@@ -28,6 +28,8 @@ namespace DOL.GS.PacketHandler.Client.v168
                 target = null;
             }
 
+            if (target != actionSource.TargetObject)
+                PlayerSiegeControls.NoteTargetChange(actionSource); // (claude 2026-12-13, siege controls) newest aim wins
             actionSource.TargetObject = target;
             actionSource.TargetInView = targetInView;
 

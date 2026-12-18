@@ -14,7 +14,7 @@ public sealed class UT_QuestCleanup
     [TestCase(20238, true)]      // Ilisa's Trade
     [TestCase(20067, true)]      // Youth Gone Wrong: folded into Mandra's Boy
     [TestCase(20812, true)]      // Balm Hunt: folded into The Hill War
-    [TestCase(21399, false)]     // Little Wind: left as it is
+    [TestCase(21399, true)]      // Little Wind: retold as ld_cq_wind (round 2, 2026-12-08)
     [TestCase(20300, false)]     // Way of Magic: a class path quest
     [TestCase(400, false)]       // Scrap of Cloth XP Item: the zone's own level
     public void LoughDergsOldQuests(int id, bool off) =>

@@ -7,13 +7,24 @@ using DOL.GS;
 
 namespace OfflineDaoc.Launcher;
 
+/// <summary>
+/// Dark Age of Camelot Offline - Remastered: the launcher (redesign 2026-12-14, owner: "as few buttons as possible").
+///   Header art and title; under it the Standard / Hardcore world strip (MainForm.Worlds.cs); then the tabs:
+///   Home (start / stop the server, Enter Realm, the server's state, version and update, cloud save, who is online per
+///   realm), Population (one read-only list of who is in the world), Deaths (the Hardcore world's fallen:
+///   MainForm.Deaths.cs) and Options (the active world's settings, cloud save and the world reset).
+/// Layout is built from table and flow panels in 96-DPI pixels and scaled once by UiScale; pages scroll when the
+/// window is smaller than their content.
+/// </summary>
 internal sealed partial class MainForm : Form
 {
     internal const string DisplayVersion = "0.37";
     // Offline DAoC Remastered (owner 2026-11-03: "Let's call it Offline DAoC Remastered Beta v 0.1") - the new client's name
     internal const string BetaVersion = "Beta v0.1";
+    // (owner 2026-12-14: the window and header say "Dark Age of Camelot Offline", subtitle "Remastered")
+    internal const string GameTitle = "Dark Age of Camelot Offline";
+    internal const string GameSubtitle = "Remastered";
     internal const int AutoRefreshMilliseconds = 5 * 60 * 1000;
-    internal const int RvrSnapshotRefreshMilliseconds = 30 * 1000;
     internal const int LiveBotSnapshotMaxAgeMilliseconds = 20_000;
     internal const int LiveBotSnapshotWaitMilliseconds = 3_000;
     internal const int ServerReadinessPollMilliseconds = 500;
@@ -29,32 +40,44 @@ internal sealed partial class MainForm : Form
     private readonly string _clientDirectory;
     private readonly string _clientConnector;
     private readonly string _logsDirectory;
+    private readonly LauncherPrefs _prefs;
     private readonly BindingSource _botSource = new();
     private readonly List<BotRow> _bots = [];
-    private readonly BindingSource _auctionSource = new();
-    private readonly List<AuctionRow> _auctions = [];
-    private readonly List<GroupRow> _groups = [];
+
+    // Home: the server's state, who is online per realm
     private readonly Label _serverState = CardValue();
     private readonly Label _onlineValue = CardValue();
     private readonly Label _albionValue = CardValue();
     private readonly Label _midgardValue = CardValue();
     private readonly Label _hiberniaValue = CardValue();
-    private readonly Label _performanceValue = CardValue();
+    private readonly Label _performanceValue = CardDetail();
+    private readonly Label _homeCloudValue = CardValue();
+    private readonly Label _homeCloudDetail = CardDetail();
+    private readonly Label _homeHint = new()
+    {
+        AutoSize = true,
+        Dock = DockStyle.Fill,
+        ForeColor = DaocTheme.Muted,
+        Font = new Font(DaocTheme.Serif, 9f, FontStyle.Italic),
+        Margin = new Padding(2, 10, 2, 0),
+        Text = "Start the server, wait for Enter Realm to light, then step in. The world strip above picks Standard or Hardcore while the server is stopped.",
+    };
     private readonly Label _footer = new()
     {
         Dock = DockStyle.Fill,
         ForeColor = DaocTheme.Muted,
         BackColor = DaocTheme.StoneDark,
-        Font = new Font("Georgia", 8f),
+        Font = new Font(DaocTheme.Serif, 8.25f),
         Padding = new Padding(8, 0, 0, 0),
         TextAlign = ContentAlignment.MiddleLeft,
+        AutoEllipsis = true,
     };
     private readonly Label _autoRefreshCountdownCaption = new()
     {
         Dock = DockStyle.Fill,
         ForeColor = DaocTheme.Muted,
         BackColor = DaocTheme.StoneDark,
-        Font = new Font("Georgia", 8f),
+        Font = new Font(DaocTheme.Serif, 8f),
         Text = "Auto-refresh in",
         TextAlign = ContentAlignment.MiddleRight,
     };
@@ -63,46 +86,68 @@ internal sealed partial class MainForm : Form
         Dock = DockStyle.Fill,
         ForeColor = DaocTheme.GoldLight,
         BackColor = DaocTheme.StoneDark,
-        Font = new Font("Georgia", 8f, FontStyle.Bold),
+        Font = new Font(DaocTheme.Serif, 8f, FontStyle.Bold),
         Text = "5:00",
         TextAlign = ContentAlignment.MiddleCenter,
     };
-    private readonly ComboBox _realmFilter = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 130 };
-    private readonly TextBox _search = new() { PlaceholderText = "Search name, class, zone or activity", Width = 280 };
-    private readonly CheckBox _onlineOnly = new()
+
+    // Population: one read-only list
+    private readonly ComboBox _realmFilter = new DarkComboBox { Width = 130 };
+    private readonly TextBox _search = new() { PlaceholderText = "Search name, class, zone or activity", Width = 290 };
+    private readonly CheckBox _onlineOnly = new ThemeCheckBox
     {
-        Text = "ONLINE ONLY",
-        AutoSize = false,
-        Size = new Size(132, 31),
-        Margin = new Padding(8, 0, 0, 0),
-        Padding = new Padding(4, 0, 0, 0),
-        FlatStyle = FlatStyle.Flat,
+        Text = "Online only",
+        AutoSize = true,
+        Checked = true,
+        Margin = new Padding(6, 4, 6, 0),
         ForeColor = DaocTheme.GoldLight,
-        BackColor = DaocTheme.Panel,
-        Font = new Font("Georgia", 8.25f, FontStyle.Bold),
-        TextAlign = ContentAlignment.MiddleLeft,
+        Font = new Font(DaocTheme.Serif, 9f, FontStyle.Bold),
         Cursor = Cursors.Hand,
-        AccessibleName = "Show online bots only",
+        AccessibleName = "Show online characters only",
     };
-    private readonly TextBox _auctionSearch = new() { PlaceholderText = "Search item, seller or state", Width = 300 };
-    private readonly TabControl _auctionRealmTabs = new() { Width = 280, Height = 29, SizeMode = TabSizeMode.Fixed, ItemSize = new Size(87, 22) };
-    private readonly TextBox _groupSearch = new() { PlaceholderText = "Search bot, zone or faction", Width = 340 };
-    private readonly ComboBox _playerXpRate = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 108 };
-    private readonly ComboBox _botXpRate = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 108 };
-    private readonly CheckBox _makeMeGm = new() { Text = "Make Me a GM", AutoSize = true, ForeColor = DaocTheme.Parchment, Font = new Font("Georgia", 9f, FontStyle.Bold) };
-    private readonly CheckBox _rvrAnnouncements = new() { Text = "RvR and battleground announcements", AutoSize = true, Checked = true, ForeColor = DaocTheme.Parchment, Font = new Font("Georgia", 9f, FontStyle.Bold) };
-    private readonly CheckBox _pveAnnouncements = new() { Text = "PvE realm event announcements", AutoSize = true, Checked = true, ForeColor = DaocTheme.Parchment, Font = new Font("Georgia", 9f, FontStyle.Bold) };
-    private readonly Label _xpSettingsStatus = new()
+    private readonly Label _populationSummary = new()
     {
         AutoSize = true,
         ForeColor = DaocTheme.Muted,
-        Font = new Font("Georgia", 8.5f, FontStyle.Italic),
-        Text = "Rates are loaded from the saved server settings.",
+        Font = new Font(DaocTheme.Serif, 8.75f, FontStyle.Italic),
+        Margin = new Padding(10, 6, 0, 0),
     };
-    private readonly Label _groupSearchStatus = new() { AutoSize = true, ForeColor = DaocTheme.Muted, Margin = new Padding(10, 7, 0, 0) };
-    private readonly List<Label> _groupMemberLabels = [];
-    private readonly List<(Label Label, BotRow Bot)> _memberCountdowns = [];
-    private readonly List<(Label Label, BotRow Bot)> _taskCountdowns = [];
+    private readonly DataGridView _grid = new();
+
+    // Options: the active world's settings
+    private readonly ComboBox _playerXpRate = new DarkComboBox { Width = 130 };
+    private readonly ComboBox _botXpRate = new DarkComboBox { Width = 130 };
+    private readonly CheckBox _makeMeGm = OptionCheck("Make Me a GM");
+    private readonly CheckBox _rvrAnnouncements = OptionCheck("RvR and battleground announcements", true);
+    private readonly CheckBox _pveAnnouncements = OptionCheck("PvE realm event announcements", true);
+    private readonly CheckBox _explainWorlds = OptionCheck("Explain the worlds before switching", true);
+    private readonly Label _optionsHeading = new()
+    {
+        AutoSize = true,
+        Text = "STANDARD WORLD SETTINGS",
+        Font = new Font(DaocTheme.Serif, 15f, FontStyle.Bold),
+        ForeColor = DaocTheme.GoldLight,
+        Margin = new Padding(0, 0, 0, 2),
+    };
+    private readonly Label _optionsWorldNote = new()
+    {
+        AutoSize = true,
+        Dock = DockStyle.Fill,
+        ForeColor = DaocTheme.Parchment,
+        Font = new Font(DaocTheme.Serif, 9f, FontStyle.Italic),
+        Margin = new Padding(0, 0, 0, 6),
+    };
+    private readonly Label _xpSettingsStatus = new()
+    {
+        AutoSize = true,
+        Dock = DockStyle.Fill,
+        ForeColor = DaocTheme.Muted,
+        Font = new Font(DaocTheme.Serif, 9f, FontStyle.Bold | FontStyle.Italic),
+        Margin = new Padding(0, 8, 0, 4),
+        Text = "Settings are loaded from the saved server settings.",
+    };
+    private readonly RuneButton _resetServerButton = ActionButton("RESET STANDARD WORLD…", Color.FromArgb(170, 52, 44), "button-reset.png");
+
     private readonly System.Windows.Forms.Timer _displayClock = new() { Interval = 1000 };
     private readonly System.Windows.Forms.Timer _autoRefresh = new() { Interval = AutoRefreshMilliseconds };
     private readonly System.Windows.Forms.Timer _serverReadinessPoll = new() { Interval = ServerReadinessPollMilliseconds };
@@ -113,44 +158,27 @@ internal sealed partial class MainForm : Form
         ReshowDelay = 100,
         ShowAlways = true,
     };
-    private readonly DataGridView _grid = new();
-    private readonly DataGridView _auctionGrid = new();
-    private readonly BindingSource _rvrSource = new();
-    private readonly DataGridView _rvrGrid = new();
-    private readonly DataGridView _rvrObjectivesGrid = new();
-    private readonly Label _rvrUpdated = new();
-    private readonly ComboBox _rvrRealm = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 120 };
-    private readonly TextBox _rvrSearch = new() { Width = 240, PlaceholderText = "Search RvR name, zone or task" };
-    private RvrWorldSnapshot? _rvrWorld;
-    private readonly BattlegroundsPanel _battlegroundsPanel = new();
-    private bool _rvrServerRunning;
-    private string _rvrSortProperty = "Name";
-    private bool _rvrSortAscending = true;
-    private readonly FlowLayoutPanel _groupsPanel = new();
-    private Button? _refreshButton;
-    private Button? _refreshExchangeButton;
-    private Button? _deleteBotButton;
-    private Button? _deleteAllBotsButton;
-    private readonly List<Button> _realmGenerateButtons = [];
-    private readonly Button _startButton;
-    private readonly Button _stopButton;
-    private readonly Button _playButton;
+
+    private readonly FantasyBanner _banner = new() { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 4), Title = GameTitle, Subtitle = GameSubtitle };
+    private readonly DaocTabControl _tabs = new() { Dock = DockStyle.Fill, Margin = new Padding(0, 4, 0, 2) };
+    private readonly TabPage _homePage = NewPage("Home");
+    private readonly TabPage _populationPage = NewPage("Population");
+    private readonly TabPage _deathsPage = NewPage("Deaths");
+    private readonly TabPage _optionsPage = NewPage("Options");
+
+    private readonly RuneButton _startButton;
+    private readonly RuneButton _stopButton;
+    private readonly RuneButton _playButton;
     private Process? _serverProcess;
     private RollingServerLog? _serverLog;
     private bool _stoppingServer;
     private bool _refreshing;
-    private bool _refreshingExchange;
     private bool _loadingXpRates;
     private bool _savingXpRates;
-    private bool _generatingBot;
     private DateTime _nextAutoRefreshUtc;
-    private DateTime _nextRvrSnapshotRefreshUtc;
     private string _dashboardFooterSummary = string.Empty;
     private string _botSortProperty = "Name";
     private bool _botSortAscending = true;
-    private string _auctionSortProperty = "ItemName";
-    private bool _auctionSortAscending = true;
-    private ExchangeSalesForm? _salesLedger;
 
     public MainForm()
     {
@@ -172,18 +200,20 @@ internal sealed partial class MainForm : Form
             _clientConnector = Path.Combine(_clientDirectory, "connect.exe");
         }
         _logsDirectory = Path.Combine(_root, "logs");
+        _prefs = new LauncherPrefs(Path.Combine(_root, "data", "launcher-options.json"));
 
-        Text = _newClient ? $"Offline DAoC Remastered — {BetaVersion}" : "Offline DAoC — Classic + Shrouded Isles";
-        MinimumSize = new Size(960, 620);
-        Size = new Size(1100, 700);
+        Text = $"{GameTitle} — {GameSubtitle}";
+        MinimumSize = new Size(900, 640);
+        Size = new Size(1100, 760);
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = DaocTheme.Void;
         ForeColor = DaocTheme.Text;
-        Font = new Font("Georgia", 8.5f);
+        Font = new Font(DaocTheme.Serif, 9f);
+        KeyPreview = true;
         // Built in 96-DPI pixels and scaled once by UiScale (display scaling and text size).
         AutoScaleMode = AutoScaleMode.None;
 
-        var stoneFrame = new StoneSurface { Dock = DockStyle.Fill };
+        var stoneFrame = new StoneSurface { Dock = DockStyle.Fill, Padding = new Padding(9) };
         Controls.Add(stoneFrame);
 
         var rootLayout = new TableLayoutPanel
@@ -191,26 +221,35 @@ internal sealed partial class MainForm : Form
             Dock = DockStyle.Fill,
             RowCount = 4,
             ColumnCount = 1,
-            Padding = new Padding(5),
+            Padding = new Padding(1),
+            Margin = new Padding(0),
             BackColor = Color.Transparent,
         };
-        rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 132));
-        rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 116));
-        rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 31));
+        rootLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 120));    // the header art and title
+        rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 50));     // the world strip
+        rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));     // the tabs
+        rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 28));     // the footer
         stoneFrame.Controls.Add(rootLayout);
 
-        _startButton = ActionButton("START SERVER", Color.FromArgb(110, 128, 70));
-        _stopButton = ActionButton("STOP SERVER", Color.FromArgb(151, 67, 57));
-        _playButton = ActionButton("ENTER REALM", Color.FromArgb(65, 94, 145));
+        _startButton = ActionButton("START SERVER", Color.FromArgb(150, 172, 92), "button-start.png");
+        _stopButton = ActionButton("STOP SERVER", Color.FromArgb(190, 84, 70), "button-stop.png");
+        _playButton = ActionButton("ENTER REALM", DaocTheme.GoldLight, "button-enter.png");
+        foreach (RuneButton hero in new[] { _startButton, _stopButton, _playButton })
+            hero.Font = new Font(DaocTheme.Serif, 12.5f, FontStyle.Bold);
+        _stopButton.Visible = false;                     // (one of START / STOP shows, as the server's state says)
         _startButton.Click += (_, _) => StartServer();
         _stopButton.Click += async (_, _) => await StopServerAsync();
         _playButton.Click += (_, _) => LaunchClient();
-        SetUpWorldButton();                              // (the Standard / Hardcore world - MainForm.Worlds.cs)
+        _resetServerButton.Click += async (_, _) => await ResetServerAsync();
+        _resetServerButton.Enabled = false;
+        SetUpWorldStrip();                               // (the Standard / Hardcore world - MainForm.Worlds.cs)
         InitRemastered();
+        RetireBotGoalsFile();
 
-        rootLayout.Controls.Add(BuildHeader(), 0, 0);
-        rootLayout.Controls.Add(BuildCards(), 0, 1);
+        rootLayout.Controls.Add(_banner, 0, 0);
+        _worldStrip.Margin = new Padding(0, 0, 0, 2);
+        rootLayout.Controls.Add(_worldStrip, 0, 1);
         rootLayout.Controls.Add(BuildTabs(), 0, 2);
         rootLayout.Controls.Add(BuildFooter(), 0, 3);
 
@@ -218,32 +257,39 @@ internal sealed partial class MainForm : Form
         _realmFilter.SelectedIndex = 0;
         _realmFilter.SelectedIndexChanged += (_, _) => ApplyFilter();
         _search.TextChanged += (_, _) => ApplyFilter();
+        _search.KeyDown += (_, e) =>
+        {
+            if (e.KeyCode == Keys.Escape) { _search.Clear(); e.SuppressKeyPress = true; }
+        };
         _onlineOnly.CheckedChanged += (_, _) => ApplyFilter();
-        _auctionSearch.TextChanged += (_, _) => ApplyAuctionFilter();
-        _auctionRealmTabs.SelectedIndexChanged += (_, _) => ApplyAuctionFilter();
         ConfigureXpRateSelector(_playerXpRate);
         ConfigureXpRateSelector(_botXpRate);
         _playerXpRate.SelectedIndexChanged += async (_, _) => await SaveXpRateAsync("xp_rate", _playerXpRate);
         _botXpRate.SelectedIndexChanged += async (_, _) => await SaveXpRateAsync("bot_xp_rate", _botXpRate);
-        _groupSearch.TextChanged += (_, _) => ApplyGroupSearch();
-        _groupSearch.KeyDown += (_, e) =>
-        {
-            if (e.KeyCode == Keys.Escape) { _groupSearch.Clear(); e.SuppressKeyPress = true; }
-            if (e.KeyCode == Keys.Enter) { ApplyGroupSearch(); e.SuppressKeyPress = true; }
-        };
+        _makeMeGm.CheckedChanged += async (_, _) => await SaveGmSettingAsync();
+        _rvrAnnouncements.CheckedChanged += async (_, _) => await SaveAnnouncementSettingAsync();
+        _pveAnnouncements.CheckedChanged += async (_, _) => await SaveAnnouncementSettingAsync();
+        _explainWorlds.Checked = !_prefs.SkipWorldExplain;
+        _explainWorlds.CheckedChanged += (_, _) => _prefs.SkipWorldExplain = !_explainWorlds.Checked;
 
-        _displayClock.Tick += (_, _) => RefreshVisibleCountdowns();
+        _displayClock.Tick += (_, _) => UpdateAutoRefreshCountdown();
         _autoRefresh.Tick += async (_, _) =>
         {
             ScheduleNextAutoRefresh();
             await RefreshDashboardAsync();
         };
         _serverReadinessPoll.Tick += async (_, _) => await RefreshWhenServerReadyAsync();
+        KeyDown += async (_, e) =>
+        {
+            if (e.KeyCode != Keys.F5)
+                return;
+            e.Handled = true;
+            await RefreshDashboardAsync();               // (F5: read the world now, as the old REFRESH button did)
+        };
         Shown += async (_, _) =>
         {
             await RemasteredShownAsync();
             await RefreshDashboardAsync();
-            await RefreshRealmExchangeAsync();
             _displayClock.Start();
             ScheduleNextAutoRefresh();
             UpdateAutoRefreshCountdown();
@@ -251,6 +297,15 @@ internal sealed partial class MainForm : Form
         };
         FormClosing += async (_, e) =>
         {
+            // A world being switched or reset is half moved: closing now could leave it so (and must never let the
+            // cloud save send up whatever database happens to sit in the Standard world's place).
+            if (_switchingWorld && e.CloseReason == CloseReason.UserClosing)
+            {
+                e.Cancel = true;
+                MessageBox.Show(this, "The world is being changed. Wait until it has finished, then close the launcher.",
+                    GameTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
             // Closing while this launcher's server runs (owner 2026-10-28: a launcher closed in a hurry left
             // CoreServer running with no window, and the next PLAY said the game was already running): offer to stop
             // it properly first - only the launcher can, it holds the server's console.
@@ -258,7 +313,7 @@ internal sealed partial class MainForm : Form
             {
                 DialogResult answer = MessageBox.Show(this,
                     "The server is still running.\n\nStop it properly before closing? Everyone is saved and the next PLAY starts clean.\n\nYes: stop the server, then close.\nNo: close and leave the server running in the background.\nCancel: keep the launcher open.",
-                    "Close Offline DAoC", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
+                    "Close " + GameTitle, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
                 if (answer == DialogResult.Cancel)
                 {
                     e.Cancel = true;
@@ -280,6 +335,8 @@ internal sealed partial class MainForm : Form
             CloudOnClose();
         };
         UiScale.Apply(this);
+        // After scaling: every page was in the tree when UiScale ran; ShowWorld then takes Deaths away in the Standard world.
+        ShowWorld();
     }
 
     protected override void Dispose(bool disposing)
@@ -294,44 +351,403 @@ internal sealed partial class MainForm : Form
         base.Dispose(disposing);
     }
 
-    private void RefreshVisibleCountdowns()
+    /// <summary>The Bot Playstyle settings are retired (owner 2026-12-14: bots use the server's built-in planner): a
+    /// bot-goals.json left in the server folder is renamed bot-goals.json.retired, so the server never reads it again.</summary>
+    private void RetireBotGoalsFile()
     {
-        // Repaint only visible clock cells/labels from the last manual snapshot.
-        // No ResetBindings, resort, card reconstruction, DB reads or server writes.
-        UpdateAutoRefreshCountdown();
-        RefreshRvrSnapshotIfDue();
-        if (_rvrObjectivesGrid.Visible)
-            foreach (DataGridViewColumn column in _rvrObjectivesGrid.Columns)
-                if (column.DataPropertyName == "PhaseRemainingMilliseconds")
-                    _rvrObjectivesGrid.InvalidateColumn(column.Index);
-        foreach (DataGridView grid in new[] { _grid, _rvrGrid })
+        string path = Path.Combine(_serverDirectory, "bot-goals.json");
+        try
         {
-            if (!grid.Visible) continue;
-            foreach (DataGridViewColumn column in grid.Columns)
-                if (column.DataPropertyName is "TaskRemaining" or "NameWithMeetUpTimer")
-                    grid.InvalidateColumn(column.Index);
+            if (File.Exists(path))
+                File.Move(path, path + ".retired", true);
         }
-        if (!_groupsPanel.Visible) return;
-        Rectangle viewport = _groupsPanel.RectangleToScreen(_groupsPanel.ClientRectangle);
-        foreach (var (label, bot) in _memberCountdowns)
-            if (label.Visible && viewport.IntersectsWith(label.RectangleToScreen(label.ClientRectangle)))
-                label.Text = GroupMemberText(bot);
-        foreach (var (label, bot) in _taskCountdowns)
-            if (label.Visible && viewport.IntersectsWith(label.RectangleToScreen(label.ClientRectangle)))
-                label.Text = bot.GroupTimerText;
+        catch (Exception exception)
+        {
+            _footer.Text = "bot-goals.json could not be retired (" + exception.Message + ").";
+        }
     }
 
-    private void RefreshRvrSnapshotIfDue()
+    // ---------------------------------------------------------------- layout
+
+    private Control BuildTabs()
     {
-        DateTime nowUtc = DateTime.UtcNow;
-        if (_refreshing || nowUtc < _nextRvrSnapshotRefreshUtc)
-            return;
-        _nextRvrSnapshotRefreshUtc = nowUtc.AddMilliseconds(RvrSnapshotRefreshMilliseconds);
-        RvrWorldSnapshot? latest = ReadRvrWorld();
-        if (latest == null || _rvrWorld != null && latest.UpdatedUtc <= _rvrWorld.UpdatedUtc)
-            return;
-        _rvrWorld = latest;
-        RenderActiveRvr();
+        _homePage.Controls.Add(BuildHomePanel());
+        _populationPage.Controls.Add(BuildPopulationPanel());
+        _deathsPage.Controls.Add(BuildDeathsPanel());          // (MainForm.Deaths.cs; shown in the Hardcore world only)
+        _optionsPage.Controls.Add(BuildOptionsPanel());
+        _tabs.TabPages.Add(_homePage);
+        _tabs.TabPages.Add(_populationPage);
+        _tabs.TabPages.Add(_deathsPage);
+        _tabs.TabPages.Add(_optionsPage);
+        _tabs.SelectedIndexChanged += async (_, _) =>
+        {
+            if (_tabs.SelectedTab == _populationPage)
+                await RefreshDashboardAsync();
+            else if (_tabs.SelectedTab == _deathsPage)
+                await RefreshDeathsAsync();
+        };
+        return _tabs;
+    }
+
+    private static TabPage NewPage(string text) => new(text)
+    {
+        BackColor = DaocTheme.Panel,
+        ForeColor = DaocTheme.Text,
+        Padding = new Padding(0),
+        UseVisualStyleBackColor = false,
+    };
+
+    /// <summary>A page's scrolling surface: scroll bars appear when the window is smaller than what it holds.</summary>
+    private static Panel NewScroller() => new()
+    {
+        Dock = DockStyle.Fill,
+        AutoScroll = true,
+        BackColor = DaocTheme.Panel,
+        Padding = new Padding(16, 14, 16, 14),
+    };
+
+    /// <summary>A one-column stack that grows with what it holds (inside a scroller).</summary>
+    private static TableLayoutPanel NewStack(int columns = 1) => new()
+    {
+        Dock = DockStyle.Top,
+        AutoSize = true,
+        AutoSizeMode = AutoSizeMode.GrowAndShrink,
+        ColumnCount = columns,
+        RowCount = 0,
+        BackColor = Color.Transparent,
+        Margin = new Padding(0),
+        Padding = new Padding(0),
+    };
+
+    /// <summary>Adds a row to a stack: a fixed height (96-DPI pixels, scaled with the rest) or, with -1, its own height.</summary>
+    private static void AddRow(TableLayoutPanel stack, Control control, int height = -1, int column = 0, int span = 1)
+    {
+        int row = stack.RowCount;
+        stack.RowCount = row + 1;
+        stack.RowStyles.Add(height < 0 ? new RowStyle(SizeType.AutoSize) : new RowStyle(SizeType.Absolute, height));
+        if (height >= 0)
+            control.Dock = DockStyle.Fill;
+        stack.Controls.Add(control, column, row);
+        if (span > 1)
+            stack.SetColumnSpan(control, span);
+    }
+
+    private Control BuildHomePanel()
+    {
+        Panel scroller = NewScroller();
+        TableLayoutPanel stack = NewStack();
+        stack.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+
+        // the two big actions: START / STOP SERVER (one at a time) and ENTER REALM
+        var actions = new TableLayoutPanel { ColumnCount = 2, RowCount = 1, BackColor = Color.Transparent, Margin = new Padding(0, 0, 0, 10) };
+        actions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        actions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        actions.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        var serverSlot = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent, Margin = new Padding(0, 0, 6, 0) };
+        _startButton.Dock = _stopButton.Dock = DockStyle.Fill;
+        _startButton.Margin = _stopButton.Margin = new Padding(0);
+        serverSlot.Controls.Add(_stopButton);
+        serverSlot.Controls.Add(_startButton);
+        actions.Controls.Add(serverSlot, 0, 0);
+        _playButton.Dock = DockStyle.Fill;
+        _playButton.Margin = new Padding(6, 0, 0, 0);
+        actions.Controls.Add(_playButton, 1, 0);
+        AddRow(stack, actions, 72);
+
+        // status: the server, the game's version, the cloud save
+        var cards = new TableLayoutPanel { ColumnCount = 3, RowCount = 1, BackColor = Color.Transparent, Margin = new Padding(0, 0, 0, 10) };
+        cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34));
+        cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33));
+        cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33));
+        cards.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        _serverState.Text = "—";
+        _versionLabel = CardValue();
+        _versionLabel.Text = GameVersionText.ToUpperInvariant();     // (InitRemastered has read it; ShowVersion keeps it current)
+        _updateButton.AutoSize = true;
+        _updateButton.MinimumSize = new Size(150, 30);
+        _updateButton.Font = new Font(DaocTheme.Serif, 8.75f, FontStyle.Bold);
+        _updateButton.Anchor = AnchorStyles.Left | AnchorStyles.Top;
+        _updateButton.Margin = new Padding(0, 2, 0, 0);
+        cards.Controls.Add(StatusCard("SERVER", DaocTheme.Iron, _serverState, _performanceValue, new Padding(0, 0, 5, 0)), 0, 0);
+        cards.Controls.Add(StatusCard("GAME VERSION", DaocTheme.Gold, _versionLabel, _updateButton, new Padding(5, 0, 5, 0)), 1, 0);
+        cards.Controls.Add(StatusCard("CLOUD SAVE", DaocTheme.Gold, _homeCloudValue, _homeCloudDetail, new Padding(5, 0, 0, 0)), 2, 0);
+        AddRow(stack, cards, 124);
+
+        // who is online, per realm: the count, the roster, and a bar of each realm's share of everyone online
+        AddRow(stack, SectionCaption("THE REALMS"));
+        var tiles = new TableLayoutPanel { ColumnCount = 4, RowCount = 1, BackColor = Color.Transparent, Margin = new Padding(0) };
+        for (int i = 0; i < 4; i++)
+            tiles.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
+        tiles.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        tiles.Controls.Add(RealmTile("Albion", _albionValue, DaocTheme.Albion, new Padding(0, 0, 5, 0)), 0, 0);
+        tiles.Controls.Add(RealmTile("Midgard", _midgardValue, DaocTheme.Midgard, new Padding(5, 0, 5, 0)), 1, 0);
+        tiles.Controls.Add(RealmTile("Hibernia", _hiberniaValue, DaocTheme.Hibernia, new Padding(5, 0, 5, 0)), 2, 0);
+        tiles.Controls.Add(RealmTile(AllRealms, _onlineValue, DaocTheme.Gold, new Padding(5, 0, 0, 0)), 3, 0);
+        foreach (Label count in new[] { _albionValue, _midgardValue, _hiberniaValue, _onlineValue })
+            count.Text = "—";
+        AddRow(stack, tiles, 118);
+        AddRow(stack, _homeHint);
+
+        scroller.Controls.Add(stack);
+        return scroller;
+    }
+
+    private static Label SectionCaption(string text) => new()
+    {
+        AutoSize = true,
+        Text = text,
+        ForeColor = DaocTheme.Gold,
+        Font = new Font(DaocTheme.Serif, 9.5f, FontStyle.Bold),
+        Margin = new Padding(0, 4, 0, 6),
+    };
+
+    private static Panel StatusCard(string caption, Color accent, Control value, Control detail, Padding margin)
+    {
+        var panel = new InsetPanel { Dock = DockStyle.Fill, Margin = margin, Padding = new Padding(14, 8, 10, 8), Accent = accent };
+        var content = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, BackColor = Color.Transparent, Margin = new Padding(0) };
+        content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        content.RowStyles.Add(new RowStyle(SizeType.Absolute, 20));
+        content.RowStyles.Add(new RowStyle(SizeType.Absolute, 36));
+        content.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        content.Controls.Add(new Label
+        {
+            Dock = DockStyle.Fill,
+            Text = caption,
+            ForeColor = DaocTheme.Muted,
+            Font = new Font(DaocTheme.Serif, 8.25f, FontStyle.Bold),
+            TextAlign = ContentAlignment.MiddleLeft,
+            Margin = new Padding(0),
+        }, 0, 0);
+        value.Dock = DockStyle.Fill;
+        value.Margin = new Padding(0);
+        content.Controls.Add(value, 0, 1);
+        content.Controls.Add(detail, 0, 2);
+        panel.Controls.Add(content);
+        var accentBar = new Panel { Dock = DockStyle.Left, Width = 3, BackColor = accent };
+        panel.Controls.Add(accentBar);
+        accentBar.BringToFront();
+        return panel;
+    }
+
+    private const string AllRealms = "All realms";
+    // each realm tile's roster line and share bar (ShowRealmCounts)
+    private readonly Dictionary<string, (Label Detail, ShareBar Bar)> _realmTiles = new(StringComparer.Ordinal);
+
+    private Panel RealmTile(string realm, Label value, Color accent, Padding margin)
+    {
+        var panel = new InsetPanel { Dock = DockStyle.Fill, Margin = margin, Padding = new Padding(14, 8, 10, 8), Accent = accent };
+        var content = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, BackColor = Color.Transparent, Margin = new Padding(0) };
+        content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        content.RowStyles.Add(new RowStyle(SizeType.Absolute, 20));
+        content.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        content.RowStyles.Add(new RowStyle(SizeType.Absolute, 20));
+        content.RowStyles.Add(new RowStyle(SizeType.Absolute, 10));
+        content.Controls.Add(new Label
+        {
+            Dock = DockStyle.Fill,
+            Text = realm.ToUpperInvariant(),
+            ForeColor = realm == AllRealms ? DaocTheme.Muted : DaocTheme.RealmText(realm),
+            Font = new Font(DaocTheme.Serif, 8.25f, FontStyle.Bold),
+            TextAlign = ContentAlignment.MiddleLeft,
+            Margin = new Padding(0),
+        }, 0, 0);
+        value.Dock = DockStyle.Fill;
+        value.Margin = new Padding(0);
+        value.Font = new Font(DaocTheme.Serif, 16f, FontStyle.Bold);
+        content.Controls.Add(value, 0, 1);
+        Label detail = CardDetail();
+        detail.TextAlign = ContentAlignment.MiddleLeft;
+        detail.Margin = new Padding(0);
+        content.Controls.Add(detail, 0, 2);
+        var bar = new ShareBar { Dock = DockStyle.Fill, Accent = realm == AllRealms ? DaocTheme.Gold : accent, Margin = new Padding(0, 3, 0, 1) };
+        content.Controls.Add(bar, 0, 3);
+        _realmTiles[realm] = (detail, bar);
+        panel.Controls.Add(content);
+        var accentBar = new Panel { Dock = DockStyle.Left, Width = 4, BackColor = accent };
+        panel.Controls.Add(accentBar);
+        accentBar.BringToFront();
+        return panel;
+    }
+
+    private Control BuildPopulationPanel()
+    {
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(10, 8, 10, 10), BackColor = DaocTheme.Panel };
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        var toolbar = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = true,
+            BackColor = Color.Transparent,
+            Margin = new Padding(0, 0, 0, 8),
+        };
+        StyleInput(_realmFilter);
+        StyleInput(_search);
+        toolbar.Controls.Add(_realmFilter);
+        toolbar.Controls.Add(_search);
+        toolbar.Controls.Add(_onlineOnly);
+        toolbar.Controls.Add(_populationSummary);
+        _helpTip.SetToolTip(_onlineOnly, "Show only who is in the world now. Untick to see everyone, including bots who are away.");
+        layout.Controls.Add(toolbar, 0, 0);
+
+        ThemeGrid.Apply(_grid);
+        _grid.DataSource = _botSource;
+        _grid.Columns.Add(ThemeGrid.Column("Name", "Name", 140));
+        _grid.Columns.Add(ThemeGrid.Column("Realm", "Realm", 80));
+        _grid.Columns.Add(ThemeGrid.Column("Race", "RaceName", 95));
+        _grid.Columns.Add(ThemeGrid.Column("Class", "ClassName", 115));
+        _grid.Columns.Add(ThemeGrid.Column("Lvl", "Level", 48));
+        _grid.Columns.Add(ThemeGrid.Column("Zone", "ZoneName", 150));
+        _grid.Columns.Add(ThemeGrid.Column("Doing", "Activity", 220, DataGridViewAutoSizeColumnMode.Fill));
+        _grid.Columns.Add(ThemeGrid.Column("Who", "Kind", 95));
+        _grid.Columns.Add(ThemeGrid.Column("State", "State", 70));
+        _grid.ColumnHeaderMouseClick += (_, eventArgs) => SortBotsByColumn(eventArgs.ColumnIndex);
+        _grid.CellFormatting += (_, eventArgs) =>
+        {
+            if (eventArgs.RowIndex < 0 || eventArgs.ColumnIndex < 0 || eventArgs.CellStyle == null ||
+                _grid.Rows[eventArgs.RowIndex].DataBoundItem is not BotRow bot)
+                return;
+            if (_grid.Columns[eventArgs.ColumnIndex].DataPropertyName == "Realm")
+                eventArgs.CellStyle.ForeColor = DaocTheme.RealmText(bot.Realm);
+            if (!bot.IsOnline)
+            {
+                eventArgs.CellStyle.ForeColor = Color.FromArgb(126, 120, 107);
+                eventArgs.CellStyle.SelectionForeColor = Color.FromArgb(188, 178, 153);
+            }
+        };
+        layout.Controls.Add(_grid, 0, 1);
+        return layout;
+    }
+
+    private Control BuildOptionsPanel()
+    {
+        Panel scroller = NewScroller();
+        TableLayoutPanel stack = NewStack(3);
+        stack.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 240));
+        stack.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 160));
+        stack.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+
+        AddRow(stack, _optionsHeading, span: 3);
+        AddRow(stack, _optionsWorldNote, span: 3);
+
+        AddRow(stack, SectionCaption("EXPERIENCE"), span: 3);
+        AddSetting(stack, OptionLabel("Your player XP"), _playerXpRate, "Real player characters only.");
+        AddSetting(stack, OptionLabel("Bot XP"), _botXpRate, "Persistent player bots only; companion helpers stay XP-neutral.");
+
+        AddRow(stack, SectionCaption("GAME MASTER"), span: 3);
+        AddSetting(stack, _makeMeGm, null, "GM commands and the developer tools (/spawn, /tele, /look, hair fit tuning) from the next server start and Enter Realm.");
+
+        AddRow(stack, SectionCaption("ANNOUNCEMENTS"), span: 3);
+        AddSetting(stack, _rvrAnnouncements, null, "Screen and chat announcements to every realm when frontier or battleground keeps and relics fall, or sieges start.");
+        AddSetting(stack, _pveAnnouncements, null, "Screen announcements when realm raids form, and to every realm when a final boss (epic dungeons, Summoner's Hall, Darkness Falls) is defeated.");
+        AddRow(stack, _xpSettingsStatus, span: 3);
+
+        AddRow(stack, SectionCaption("CLOUD SAVE  ·  GOOGLE DRIVE"), span: 3);
+        AddRow(stack, BuildCloudSaveSection(), span: 3);   // (MainForm.Remastered.cs)
+
+        AddRow(stack, SectionCaption("LAUNCHER"), span: 3);
+        AddSetting(stack, _explainWorlds, null, "Show what changes before switching between the Standard and Hardcore worlds. A new Hardcore world is always explained first.");
+
+        AddRow(stack, SectionCaption("START THIS WORLD OVER"), span: 3);
+        _resetServerButton.AutoSize = true;
+        _resetServerButton.MinimumSize = new Size(240, 36);
+        _resetServerButton.Anchor = AnchorStyles.Left | AnchorStyles.Top;
+        _resetServerButton.Margin = new Padding(0, 2, 12, 4);
+        _helpTip.SetToolTip(_resetServerButton, "Asks twice. A copy of the current save is kept in data\\backups.");
+        AddRow(stack, _resetServerButton, span: 2);
+        stack.Controls.Add(OptionDescription("Every character deleted, every bot back to level 1, the calendar to Year 1. Only the world in play; asks twice first and keeps a backup."),
+            2, stack.RowCount - 1);
+
+        scroller.Controls.Add(stack);
+        return scroller;
+    }
+
+    /// <summary>One setting: a label or check box, its control (or nothing), and a wrapping description.</summary>
+    private static void AddSetting(TableLayoutPanel stack, Control first, Control? second, string description)
+    {
+        int row = stack.RowCount;
+        stack.RowCount = row + 1;
+        stack.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        first.Anchor = AnchorStyles.Left;
+        stack.Controls.Add(first, 0, row);
+        if (second == null)
+            stack.SetColumnSpan(first, 2);
+        else
+        {
+            second.Anchor = AnchorStyles.Left;
+            stack.Controls.Add(second, 1, row);
+        }
+        stack.Controls.Add(OptionDescription(description), 2, row);
+    }
+
+    private static Label OptionLabel(string text) => new()
+    {
+        AutoSize = true,
+        Text = text,
+        ForeColor = DaocTheme.Parchment,
+        Font = new Font(DaocTheme.Serif, 9.5f, FontStyle.Bold),
+        Margin = new Padding(0, 6, 8, 6),
+    };
+
+    private static Label OptionDescription(string text) => new()
+    {
+        AutoSize = true,
+        Dock = DockStyle.Fill,                           // (in a table cell: wraps to the column's width)
+        Text = text,
+        ForeColor = DaocTheme.Muted,
+        Font = new Font(DaocTheme.Serif, 9f),
+        Margin = new Padding(0, 6, 0, 6),
+        TextAlign = ContentAlignment.MiddleLeft,
+    };
+
+    private static CheckBox OptionCheck(string text, bool isChecked = false) => new ThemeCheckBox
+    {
+        Text = text,
+        AutoSize = true,
+        Checked = isChecked,
+        ForeColor = DaocTheme.Parchment,
+        Font = new Font(DaocTheme.Serif, 9.5f, FontStyle.Bold),
+        Margin = new Padding(0, 6, 8, 6),
+        Cursor = Cursors.Hand,
+    };
+
+    private static void ConfigureXpRateSelector(ComboBox selector)
+    {
+        StyleInput(selector);
+        selector.Margin = new Padding(0, 4, 8, 4);
+        selector.Items.AddRange(new object[]
+        {
+            new XpRateOption(1, "1×  Original"),
+            new XpRateOption(2, "2×"),
+            new XpRateOption(3, "3×"),
+            new XpRateOption(5, "5×"),
+            new XpRateOption(10, "10×"),
+        });
+    }
+
+    private Control BuildFooter()
+    {
+        var panel = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            BackColor = DaocTheme.StoneDark,
+            ColumnCount = 3,
+            RowCount = 1,
+            Margin = new Padding(0),
+            Padding = new Padding(0),
+        };
+        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 112));
+        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 52));
+        panel.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        panel.Controls.Add(_footer, 0, 0);
+        panel.Controls.Add(_autoRefreshCountdownCaption, 1, 0);
+        panel.Controls.Add(_autoRefreshCountdownValue, 2, 0);
+        _helpTip.SetToolTip(_autoRefreshCountdownValue, "The launcher reads the world every five minutes. F5 reads it now.");
+        return panel;
     }
 
     private void ScheduleNextAutoRefresh() =>
@@ -353,944 +769,14 @@ internal sealed partial class MainForm : Form
         return $"{seconds / 60}:{seconds % 60:00}";
     }
 
-    private static string GroupMemberText(BotRow member)
+    /// <summary>START SERVER while the server is stopped, STOP SERVER while it runs, starts or stops.</summary>
+    private void ShowServerButtons(bool serverUp)
     {
-        var badges = new List<string>();
-        if (!string.IsNullOrWhiteSpace(member.GroupRole))
-            badges.Add(member.GroupRole.ToUpperInvariant());
-        if (member.Name.Equals(member.GroupLeaderName, StringComparison.OrdinalIgnoreCase))
-            badges.Add("LEADER");
-        if (member.Name.Equals(member.GroupPullerName, StringComparison.OrdinalIgnoreCase))
-            badges.Add("PULLER");
-        string role = badges.Count == 0 ? string.Empty : "  " + string.Join(" ", badges.Select(badge => $"[{badge}]"));
-        return $"{member.NameWithMeetUpTimer}{role}   •   Level {member.Level} {member.ClassName}   •   {member.ZoneName}";
+        _startButton.Visible = !serverUp;
+        _stopButton.Visible = serverUp;
     }
 
-    private Control BuildHeader()
-    {
-        var banner = new FantasyBanner { Dock = DockStyle.Fill, Margin = new Padding(2, 2, 2, 3) };
-        var header = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, BackColor = Color.Transparent, Padding = new Padding(12, 7, 10, 6) };
-        header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        header.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 145));
-
-        var titlePanel = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
-        titlePanel.Controls.Add(new RealmShieldPicture
-        {
-            Size = new Size(88, 88),
-            Location = new Point(0, 6),
-        });
-        titlePanel.Controls.Add(new Label
-        {
-            AutoSize = true,
-            Text = "OFFLINE DAoC REMASTERED",
-            Font = new Font("Georgia", 24f, FontStyle.Bold),
-            ForeColor = DaocTheme.GoldLight,
-            Location = new Point(94, 5),
-        });
-        titlePanel.Controls.Add(_subtitleLabel = new Label
-        {
-            AutoSize = true,
-            Text = StandardSubtitle,
-            Font = new Font("Georgia", 9f),
-            ForeColor = Color.FromArgb(196, 145, 70),
-            Location = new Point(97, 57),
-        });
-        titlePanel.Controls.Add(_versionLabel = new Label
-        {
-            AutoSize = true,
-            Text = _newClient ? BetaVersion.ToUpperInvariant() : VersionLabel(InstalledEditionHasCustomClass(_database)),
-            Font = new Font("Georgia", 12f, FontStyle.Bold),
-            ForeColor = DaocTheme.GoldLight,
-            Location = new Point(97, 79),
-        });
-        header.Controls.Add(titlePanel, 0, 0);
-
-        var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, Padding = new Padding(3, 5, 0, 0), BackColor = Color.Transparent };
-        foreach (var button in new[] { _startButton, _stopButton, _playButton, _updateButton })
-        {
-            button.Width = 132;
-            button.Height = 24;
-            button.Margin = new Padding(2, 1, 2, 1);
-        }
-        actions.Controls.Add(_startButton);
-        actions.Controls.Add(_stopButton);
-        actions.Controls.Add(_playButton);
-        actions.Controls.Add(_updateButton);                 // install / update (MainForm.Remastered.cs)
-        header.Controls.Add(actions, 1, 0);
-        banner.Controls.Add(header);
-        return banner;
-    }
-
-    private Control BuildCards()
-    {
-        var cards = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 6, RowCount = 1, Padding = new Padding(0, 4, 0, 5), BackColor = Color.Transparent };
-        // Realm cards need room for two generation actions; status cards do not.
-        foreach (float width in new[] { 16f, 13f, 19f, 19f, 19f, 14f })
-            cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, width));
-        cards.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        cards.Controls.Add(Card("SERVER", _serverState, DaocTheme.Iron, _worldButton), 0, 0);
-        _serverState.Font = new Font("Georgia", 12f, FontStyle.Bold);
-        cards.Controls.Add(Card("ONLINE BOTS", _onlineValue, DaocTheme.Gold), 1, 0);
-        cards.Controls.Add(Card("ALBION", _albionValue, DaocTheme.Albion, RealmGenerateButton(1, "ALBION", DaocTheme.Albion)), 2, 0);
-        cards.Controls.Add(Card("MIDGARD", _midgardValue, DaocTheme.Midgard, RealmGenerateButton(2, "MIDGARD", DaocTheme.Midgard)), 3, 0);
-        cards.Controls.Add(Card("HIBERNIA", _hiberniaValue, DaocTheme.Hibernia, RealmGenerateButton(3, "HIBERNIA", DaocTheme.Hibernia)), 4, 0);
-        Panel performanceCard = Card("BOT AI DELAY", _performanceValue, DaocTheme.Gold);
-        const string performanceHelp = PerformanceHelp;
-        SetToolTip(performanceCard, performanceHelp);
-        cards.Controls.Add(performanceCard, 5, 0);
-        return cards;
-    }
-
-    private const string PerformanceHelp = "Average time the server spends on bot and monster AI each game tick, over the last minute. Lower is better. ms means milliseconds; 1,000 ms equals one second.";
-
-    private void SetToolTip(Control root, string text)
-    {
-        _helpTip.SetToolTip(root, text);
-        foreach (Control child in root.Controls)
-            SetToolTip(child, text);
-    }
-
-    private Control RealmGenerateButton(int realm, string realmName, Color accent)
-    {
-        var split = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Margin = Padding.Empty, Padding = Padding.Empty };
-        split.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-        split.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-        split.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        split.Controls.Add(RealmGenerateLevelButton(realm, realmName, accent, 1), 0, 0);
-        split.Controls.Add(RealmGenerateLevelButton(realm, realmName, accent, 50), 1, 0);
-        return split;
-    }
-
-    private Button RealmGenerateLevelButton(int realm, string realmName, Color accent, int level)
-    {
-        Button button = ActionButton($"+ Lv.{level}", accent);
-        if (button is RuneButton rune) rune.ShowOrnaments = false;
-        button.Margin = new Padding(1, 0, 1, 0);
-        button.Font = new Font("Georgia", 8f, FontStyle.Bold);
-        button.Height = 22;
-        button.Dock = DockStyle.Fill;
-        _realmGenerateButtons.Add(button);
-        button.Click += async (_, _) =>
-        {
-            if (_generatingBot)
-                return;
-
-            int batchSize = GetGenerationBatchSize();
-            _generatingBot = true;
-            SetRealmGenerationEnabled(false);
-            _footer.Text = batchSize == 1
-                ? $"Rolling a new level {level} {realmName[0] + realmName[1..].ToLowerInvariant()} character…"
-                : $"Creating {batchSize} level {level} {realmName[0] + realmName[1..].ToLowerInvariant()} characters as one protected batch…";
-            try
-            {
-                IReadOnlyList<BotCharacterGenerator.Identity> identities =
-                    await Task.Run(() => GenerateBotCharacters(realm, batchSize, level));
-                _realmFilter.SelectedItem = realmName[0] + realmName[1..].ToLowerInvariant();
-                await RefreshDashboardAsync();
-                BotCharacterGenerator.Identity last = identities[^1];
-                SelectBot(last.Name);
-                _footer.Text = batchSize == 1
-                    ? $"Created {last.Name}, a level {level} {last.RaceName} {last.ClassName}. Queued for staggered login."
-                    : $"Created all {batchSize} level {level} {realmName[0] + realmName[1..].ToLowerInvariant()} characters. All are queued for staggered login.";
-            }
-            catch (Exception exception)
-            {
-                MessageBox.Show(this, exception.Message, "Unable to generate bot", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                _generatingBot = false;
-                SetRealmGenerationEnabled(true);
-            }
-        };
-        return button;
-    }
-
-    private static int GetGenerationBatchSize()
-    {
-        if ((GetAsyncKeyState(VkLeftControl) & 0x8000) != 0)
-            return 100;
-        if ((GetAsyncKeyState(VkLeftShift) & 0x8000) != 0)
-            return 10;
-        return 1;
-    }
-
-    private void SetRealmGenerationEnabled(bool enabled)
-    {
-        foreach (Button button in _realmGenerateButtons)
-            button.Enabled = enabled;
-    }
-
-    private Control BuildTabs()
-    {
-        var tabs = new DaocTabControl { Dock = DockStyle.Fill };
-        var population = new TabPage("Active Population") { BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
-        var populationLayout = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 1 };
-        populationLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 43));
-        populationLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        populationLayout.Controls.Add(BuildFilters(), 0, 0);
-        populationLayout.Controls.Add(BuildGrid(), 0, 1);
-        population.Controls.Add(populationLayout);
-
-        var auction = new TabPage("Realm Exchange") { BackColor = Color.FromArgb(48, 38, 26), ForeColor = DaocTheme.Parchment };
-        auction.Controls.Add(BuildAuctionPanel());
-        var groups = new TabPage("Active Groups") { BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
-        groups.Controls.Add(BuildActiveGroupsPanel());
-        var rvr = new TabPage("Active RvR") { BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
-        rvr.Controls.Add(BuildActiveRvrPanel());
-        var xpSettings = new TabPage("Options") { BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
-        xpSettings.Controls.Add(BuildXpSettingsPanel());
-        xpSettings.Controls.Add(BuildCloudSavePanel());     // (Dock Top: below the options)
-        tabs.TabPages.Add(population);
-        var living = new TabPage("Population") { BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
-        living.Controls.Add(new PopulationPanel(() => _database, () => _root));
-        tabs.TabPages.Add(living);
-        tabs.TabPages.Add(groups);
-        tabs.TabPages.Add(rvr);
-        var battlegrounds = new TabPage("Battlegrounds") { BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
-        battlegrounds.Controls.Add(_battlegroundsPanel);
-        tabs.TabPages.Add(battlegrounds);
-        var events = new TabPage("Realm Events") { BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
-        events.Controls.Add(BuildRealmEventsPanel());
-        tabs.TabPages.Add(events);
-        var records = new TabPage("Realm Records") { BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
-        var eventRecords = new RealmEventRecordsControl(Path.Combine(_serverDirectory, "realm-event-records.sqlite3"));
-        records.Controls.Add(eventRecords);
-        records.Enter += async (_, _) => await eventRecords.RefreshAsync();
-        tabs.TabPages.Add(records);
-        tabs.TabPages.Add(xpSettings);
-        var botGoals = new TabPage("Bot Playstyle") { BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
-        _botGoalsSettings = new BotGoalsSettingsControl(
-            Path.Combine(_serverDirectory, OfflineDaoc.Configuration.BotGoalSettings.FileName), BotGoalsServerStopped);
-        botGoals.Controls.Add(_botGoalsSettings);
-        tabs.TabPages.Add(botGoals);
-        tabs.TabPages.Add(auction);
-        return tabs;
-    }
-
-    private Control BuildXpSettingsPanel()
-    {
-        var surface = new InsetPanel
-        {
-            Dock = DockStyle.Top,
-            Height = 354,
-            Margin = new Padding(18),
-            Padding = new Padding(20),
-            Accent = DaocTheme.Gold,
-        };
-        var layout = new TableLayoutPanel
-        {
-            Dock = DockStyle.Fill,
-            ColumnCount = 3,
-            RowCount = 7,
-            BackColor = Color.Transparent,
-        };
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 210));
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 135));
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
-        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-
-        var titlePanel = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
-        titlePanel.Controls.Add(new Label
-        {
-            AutoSize = true,
-            Text = "OPTIONS",
-            Font = new Font("Georgia", 13f, FontStyle.Bold),
-            ForeColor = DaocTheme.GoldLight,
-            Location = new Point(0, 12),
-        });
-        layout.Controls.Add(titlePanel, 0, 0);
-        layout.SetColumnSpan(titlePanel, 3);
-        layout.Controls.Add(XpRateLabel("YOUR PLAYER XP"), 0, 1);
-        layout.Controls.Add(_playerXpRate, 1, 1);
-        layout.Controls.Add(XpRateDescription("Applies to real player characters only."), 2, 1);
-        layout.Controls.Add(XpRateLabel("AUTONOMOUS BOT XP"), 0, 2);
-        layout.Controls.Add(_botXpRate, 1, 2);
-        layout.Controls.Add(XpRateDescription("Applies to persistent player bots only; companion helpers remain XP-neutral."), 2, 2);
-        _xpSettingsStatus.Dock = DockStyle.Fill;
-        _xpSettingsStatus.TextAlign = ContentAlignment.MiddleLeft;
-        _xpSettingsStatus.Font = new Font("Georgia", 9f, FontStyle.Bold | FontStyle.Italic);
-        layout.Controls.Add(_makeMeGm, 0, 3);
-        layout.SetColumnSpan(_makeMeGm, 2);
-        layout.Controls.Add(XpRateDescription("GM commands and the developer tools (/spawn, /tele, /look, hair fit tuning) from the next server start and Enter Realm."), 2, 3);
-        _makeMeGm.CheckedChanged += async (_, _) => await SaveGmSettingAsync();
-        layout.Controls.Add(_rvrAnnouncements, 0, 4);
-        layout.SetColumnSpan(_rvrAnnouncements, 2);
-        layout.Controls.Add(XpRateDescription("Screen and chat announcements to every realm when frontier or battleground keeps and relics fall, or sieges start."), 2, 4);
-        _rvrAnnouncements.CheckedChanged += async (_, _) => await SaveAnnouncementSettingAsync();
-        layout.Controls.Add(_pveAnnouncements, 0, 5);
-        layout.SetColumnSpan(_pveAnnouncements, 2);
-        layout.Controls.Add(XpRateDescription("Screen announcements when realm raids form, and to every realm when a final boss (epic dungeons, Summoner's Hall, Darkness Falls) is defeated."), 2, 5);
-        _pveAnnouncements.CheckedChanged += async (_, _) => await SaveAnnouncementSettingAsync();
-        layout.Controls.Add(_xpSettingsStatus, 0, 6);
-        layout.SetColumnSpan(_xpSettingsStatus, 3);
-        surface.Controls.Add(layout);
-        return surface;
-    }
-
-    private static Label XpRateLabel(string text) => new()
-    {
-        Dock = DockStyle.Fill,
-        Text = text,
-        ForeColor = DaocTheme.Parchment,
-        Font = new Font("Georgia", 9f, FontStyle.Bold),
-        TextAlign = ContentAlignment.MiddleLeft,
-    };
-
-    private static Label XpRateDescription(string text) => new()
-    {
-        Dock = DockStyle.Fill,
-        Text = text,
-        ForeColor = DaocTheme.Parchment,
-        Font = new Font("Georgia", 9.25f, FontStyle.Bold),
-        TextAlign = ContentAlignment.MiddleLeft,
-    };
-
-    private static void ConfigureXpRateSelector(ComboBox selector)
-    {
-        StyleInput(selector);
-        selector.Anchor = AnchorStyles.Left;
-        selector.Margin = new Padding(0, 10, 0, 9);
-        selector.Items.AddRange(new object[]
-        {
-            new XpRateOption(1, "1×  Original"),
-            new XpRateOption(2, "2×"),
-            new XpRateOption(3, "3×"),
-            new XpRateOption(5, "5×"),
-            new XpRateOption(10, "10×"),
-        });
-    }
-
-    private Control BuildActiveGroupsPanel()
-    {
-        var layout = new TableLayoutPanel
-        {
-            Dock = DockStyle.Fill,
-            RowCount = 3,
-            ColumnCount = 1,
-            Padding = new Padding(7),
-            BackColor = DaocTheme.Panel,
-        };
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38));
-        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        layout.Controls.Add(new Label
-        {
-            Dock = DockStyle.Fill,
-            Text = "⚔  ACTIVE GROUPS  •  Name (MM:SS) shows the meet-up deadline",
-            TextAlign = ContentAlignment.MiddleLeft,
-            Font = new Font("Georgia", 9.5f, FontStyle.Bold),
-            ForeColor = DaocTheme.GoldLight,
-            BackColor = DaocTheme.StoneDark,
-            Padding = new Padding(11, 0, 0, 0),
-            BorderStyle = BorderStyle.Fixed3D,
-        }, 0, 0);
-
-        var filters = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, Padding = new Padding(3) };
-        StyleInput(_groupSearch);
-        filters.Controls.Add(_groupSearch);
-        var clearSearch = ActionButton("CLEAR", DaocTheme.Panel);
-        clearSearch.Width = 80;
-        clearSearch.Click += (_, _) => _groupSearch.Clear();
-        filters.Controls.Add(clearSearch);
-        filters.Controls.Add(_groupSearchStatus);
-        layout.Controls.Add(filters, 0, 1);
-
-        _groupsPanel.Dock = DockStyle.Fill;
-        _groupsPanel.AutoScroll = true;
-        _groupsPanel.FlowDirection = FlowDirection.TopDown;
-        _groupsPanel.WrapContents = false;
-        _groupsPanel.Padding = new Padding(3, 6, 3, 6);
-        _groupsPanel.BackColor = DaocTheme.Panel;
-        _groupsPanel.SizeChanged += (_, _) => ResizeGroupCards();
-        layout.Controls.Add(_groupsPanel, 0, 2);
-        return layout;
-    }
-
-    private Control BuildActiveRvrPanel()
-    {
-        var layout = new TableLayoutPanel
-        {
-            Dock = DockStyle.Fill,
-            RowCount = 4,
-            ColumnCount = 1,
-            Padding = new Padding(7),
-            BackColor = DaocTheme.Panel,
-        };
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 0));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
-        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        _rvrUpdated.Dock = DockStyle.Fill;
-        _rvrUpdated.TextAlign = ContentAlignment.MiddleLeft;
-        _rvrUpdated.Font = new Font("Georgia", 9f, FontStyle.Bold);
-        _rvrUpdated.ForeColor = DaocTheme.GoldLight;
-        _rvrUpdated.Padding = new Padding(8, 0, 0, 0);
-        layout.Controls.Add(BuildActiveRvrHeader(), 0, 0);
-
-        _rvrGrid.Dock = DockStyle.Fill;
-        _rvrGrid.ReadOnly = true;
-        _rvrGrid.AllowUserToAddRows = false;
-        _rvrGrid.AllowUserToDeleteRows = false;
-        _rvrGrid.AllowUserToResizeRows = false;
-        _rvrGrid.AutoGenerateColumns = false;
-        _rvrGrid.RowHeadersVisible = false;
-        _rvrGrid.MultiSelect = false;
-        _rvrGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        _rvrGrid.BackgroundColor = DaocTheme.StoneDark;
-        _rvrGrid.BorderStyle = BorderStyle.Fixed3D;
-        _rvrGrid.GridColor = Color.FromArgb(78, 70, 56);
-        _rvrGrid.EnableHeadersVisualStyles = false;
-        _rvrGrid.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
-        {
-            BackColor = Color.FromArgb(61, 54, 43),
-            ForeColor = DaocTheme.GoldLight,
-            SelectionBackColor = Color.FromArgb(61, 54, 43),
-            Font = new Font("Georgia", 8.25f, FontStyle.Bold),
-            Padding = new Padding(2),
-        };
-        _rvrGrid.DefaultCellStyle = new DataGridViewCellStyle
-        {
-            BackColor = Color.FromArgb(35, 31, 26),
-            ForeColor = DaocTheme.Text,
-            SelectionBackColor = Color.FromArgb(90, 72, 43),
-            SelectionForeColor = DaocTheme.GoldLight,
-            Padding = new Padding(2),
-            Font = new Font("Georgia", 8.25f),
-        };
-        _rvrGrid.AlternatingRowsDefaultCellStyle = new DataGridViewCellStyle { BackColor = Color.FromArgb(42, 37, 30) };
-        _rvrGrid.ColumnHeadersHeight = 28;
-        _rvrGrid.RowTemplate.Height = 25;
-        _rvrGrid.DataSource = _rvrSource;
-        _rvrGrid.Columns.Add(TextColumn("Name / meet-up", "NameWithMeetUpTimer", 135));
-        _rvrGrid.Columns.Add(TextColumn("Realm", "Realm", 70));
-        _rvrGrid.Columns.Add(TextColumn("Class", "ClassName", 95));
-        _rvrGrid.Columns.Add(TextColumn("Lvl", "Level", 45));
-        _rvrGrid.Columns.Add(TextColumn("Zone", "ZoneName", 100));
-        _rvrGrid.Columns.Add(TextColumn("Formation", "RvrFormation", 100));
-        _rvrGrid.Columns.Add(TextColumn("Phase", "ObjectivePhase", 85));
-        _rvrGrid.Columns.Add(TextColumn("Task left", "TaskRemaining", 90));
-        _rvrGrid.Columns.Add(TextColumn("Current objective", "Activity", 260, DataGridViewAutoSizeColumnMode.Fill));
-        _rvrGrid.CellFormatting += (_, eventArgs) =>
-        {
-            if (eventArgs.RowIndex < 0 || eventArgs.ColumnIndex < 0 || _rvrGrid.Rows[eventArgs.RowIndex].DataBoundItem is not BotRow bot)
-                return;
-            if (_rvrGrid.Columns[eventArgs.ColumnIndex].DataPropertyName == "Realm")
-            {
-                eventArgs.CellStyle.ForeColor = bot.Realm switch
-                {
-                    "Albion" => Color.FromArgb(225, 116, 105),
-                    "Midgard" => Color.FromArgb(124, 161, 215),
-                    "Hibernia" => Color.FromArgb(112, 178, 112),
-                    _ => Color.White,
-                };
-            }
-        };
-        foreach (DataGridViewColumn column in _rvrGrid.Columns)
-            column.SortMode = DataGridViewColumnSortMode.Programmatic;
-        _rvrGrid.ColumnHeaderMouseClick += (_, e) =>
-        {
-            string property = _rvrGrid.Columns[e.ColumnIndex].DataPropertyName;
-            _rvrSortAscending = property == _rvrSortProperty ? !_rvrSortAscending : true;
-            _rvrSortProperty = property;
-            RenderActiveRvr();
-        };
-
-        _rvrObjectivesGrid.Dock = DockStyle.Fill;
-        _rvrObjectivesGrid.ReadOnly = true;
-        _rvrObjectivesGrid.AllowUserToAddRows = false;
-        _rvrObjectivesGrid.AllowUserToDeleteRows = false;
-        _rvrObjectivesGrid.RowHeadersVisible = false;
-        _rvrObjectivesGrid.AutoGenerateColumns = false;
-        _rvrObjectivesGrid.BackgroundColor = DaocTheme.StoneDark;
-        _rvrObjectivesGrid.EnableHeadersVisualStyles = false;
-        _rvrObjectivesGrid.ColumnHeadersDefaultCellStyle = _rvrGrid.ColumnHeadersDefaultCellStyle.Clone();
-        _rvrObjectivesGrid.DefaultCellStyle = _rvrGrid.DefaultCellStyle.Clone();
-        _rvrObjectivesGrid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
-        _rvrObjectivesGrid.Columns.Add(TextColumn("Type", "Marker", 110));
-        _rvrObjectivesGrid.Columns.Add(TextColumn("Keep / relic", "Name", 165));
-        _rvrObjectivesGrid.Columns.Add(TextColumn("Held by", "Owner", 85));
-        _rvrObjectivesGrid.Columns.Add(TextColumn("Battle status", "State", 180));
-        _rvrObjectivesGrid.Columns[^1].DefaultCellStyle.WrapMode = DataGridViewTriState.True;
-        _rvrObjectivesGrid.Columns.Add(TextColumn("Carrier", "Carrier", 110));
-        _rvrObjectivesGrid.Columns.Add(TextColumn("Location", "Location", 110));
-        _rvrObjectivesGrid.Columns.Add(TextColumn("Rally attendance / battle", "Forces", 260, DataGridViewAutoSizeColumnMode.Fill));
-        _rvrObjectivesGrid.Columns[^1].MinimumWidth = 260;
-        _rvrObjectivesGrid.Columns[^1].DefaultCellStyle.WrapMode = DataGridViewTriState.True;
-        _rvrObjectivesGrid.CellFormatting += (_, e) =>
-        {
-            if (e.RowIndex < 0 || _rvrObjectivesGrid.Rows[e.RowIndex].DataBoundItem is not RvrObjective row) return;
-            ApplyRvrStatusStyle(e.CellStyle, row.State);
-        };
-        var filters = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
-        _rvrRealm.Items.AddRange(["All realms", "Albion", "Midgard", "Hibernia"]);
-        _rvrRealm.SelectedIndex = 0;
-        _rvrRealm.SelectedIndexChanged += (_, _) => RenderActiveRvr();
-        _rvrSearch.TextChanged += (_, _) => RenderActiveRvr();
-        filters.Controls.Add(new Label { AutoSize = true, Text = "Filter:", ForeColor = DaocTheme.GoldLight, Padding = new Padding(0, 5, 0, 0) });
-        filters.Controls.Add(_rvrRealm);
-        filters.Controls.Add(_rvrSearch);
-        filters.Controls.Add(new Label { AutoSize = true, Text = "Click column headings to sort · uses the main Refresh", ForeColor = DaocTheme.GoldLight, Padding = new Padding(5, 5, 0, 0) });
-        layout.Controls.Add(filters, 0, 2);
-        layout.Controls.Add(_rvrGrid, 0, 3);
-        return layout;
-    }
-
-    private void RenderActiveGroups()
-    {
-        _groupsPanel.SuspendLayout();
-        _groupMemberLabels.Clear();
-        _memberCountdowns.Clear();
-        _taskCountdowns.Clear();
-        // Refresh replaces cards; dispose them rather than leaking controls and fonts.
-        foreach (Control oldCard in _groupsPanel.Controls.Cast<Control>().ToArray()) oldCard.Dispose();
-        _groupsPanel.Controls.Clear();
-        if (_groups.Count == 0)
-        {
-            var empty = new Label
-            {
-                AutoSize = false,
-                Width = Math.Max(400, _groupsPanel.ClientSize.Width - 28),
-                Height = 72,
-                Text = "No active playerbot groups in the current snapshot.\nGroups appear here after matchmaking and disappear after disbanding.",
-                TextAlign = ContentAlignment.MiddleCenter,
-                ForeColor = DaocTheme.Muted,
-                BackColor = DaocTheme.StoneDark,
-                Font = new Font("Georgia", 9f, FontStyle.Italic),
-                BorderStyle = BorderStyle.Fixed3D,
-            };
-            _groupsPanel.Controls.Add(empty);
-            UiScale.ApplyToNewControl(empty);
-        }
-        else
-        {
-            int number = 1;
-            foreach (GroupRow group in _groups.OrderBy(row => row.Realm).ThenBy(row => row.GroupId, StringComparer.OrdinalIgnoreCase))
-            {
-                Control card = BuildGroupCard(group, number++);
-                _groupsPanel.Controls.Add(card);
-                UiScale.ApplyToNewControl(card);
-            }
-        }
-        ResizeGroupCards();
-        _groupsPanel.ResumeLayout();
-        ApplyGroupSearch();
-    }
-
-    private void ApplyGroupSearch()
-    {
-        // Work entirely on the last dashboard snapshot. No DB query, HTTP call,
-        // refresh, or new card construction is performed while typing.
-        string query = _groupSearch.Text.Trim();
-        Control? first = null;
-        Control? exact = null;
-        int matches = 0;
-        _groupsPanel.SuspendLayout();
-        foreach (Control card in _groupsPanel.Controls)
-        {
-            if (card.Tag is not GroupRow group) continue;
-            bool visible = query.Length == 0 ||
-                group.Realm.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                group.Members.Any(member => member.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                    member.ZoneName.Contains(query, StringComparison.OrdinalIgnoreCase));
-            card.Visible = visible;
-            if (!visible) continue;
-            matches++;
-            first ??= card;
-            if (query.Length > 0 && group.Members.Any(member => member.Name.Equals(query, StringComparison.OrdinalIgnoreCase)))
-                exact ??= card;
-        }
-        foreach (Label label in _groupMemberLabels)
-        {
-            bool hit = query.Length > 0 && label.Tag is string name && name.Contains(query, StringComparison.OrdinalIgnoreCase);
-            label.BackColor = hit ? Color.FromArgb(105, 79, 30) : Color.Transparent;
-            label.ForeColor = hit ? DaocTheme.GoldLight : DaocTheme.Text;
-        }
-        _groupSearchStatus.Text = query.Length == 0 ? $"{matches} groups" : matches == 0
-            ? "No group matches that bot, zone or faction in the snapshot."
-            : $"{matches} matching group{(matches == 1 ? string.Empty : "s")}";
-        _groupsPanel.ResumeLayout(true);
-        if (query.Length > 0 && (exact ?? first) is Control target)
-            _groupsPanel.ScrollControlIntoView(target);
-    }
-
-    private Control BuildGroupCard(GroupRow group, int number)
-    {
-        // Small parties still need room for phase, shared goal and route status.
-        int memberRowsHeight = Math.Max(205, group.Members.Count * 27 + 9);
-        var card = new TableLayoutPanel
-        {
-            Tag = group,
-            Width = Math.Max(560, _groupsPanel.ClientSize.Width - 28),
-            Height = 43 + memberRowsHeight,
-            RowCount = 2,
-            ColumnCount = 2,
-            Margin = new Padding(0, 0, 0, 9),
-            BackColor = Color.FromArgb(35, 31, 26),
-            CellBorderStyle = TableLayoutPanelCellBorderStyle.Single,
-        };
-        card.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62));
-        card.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38));
-        card.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
-        card.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-
-        string levels = group.Members.Count == 0 ? "—" : group.Members.Min(member => member.Level) == group.Members.Max(member => member.Level)
-            ? group.Members[0].Level.ToString()
-            : $"{group.Members.Min(member => member.Level)}–{group.Members.Max(member => member.Level)}";
-        var heading = new Label
-        {
-            Dock = DockStyle.Fill,
-            Text = $"GROUP {number}  •  {group.Realm.ToUpperInvariant()}  •  {group.Members.Count} PLAYERBOT{(group.Members.Count == 1 ? string.Empty : "S")}  •  LEVELS {levels}",
-            TextAlign = ContentAlignment.MiddleLeft,
-            Padding = new Padding(10, 0, 0, 0),
-            BackColor = RealmGroupColor(group.Realm),
-            ForeColor = DaocTheme.GoldLight,
-            Font = new Font("Georgia", 9f, FontStyle.Bold),
-        };
-        card.Controls.Add(heading, 0, 0);
-        card.SetColumnSpan(heading, 2);
-
-        var roster = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = group.Members.Count + 1, Padding = new Padding(5, 4, 5, 4), BackColor = Color.FromArgb(31, 29, 25) };
-        foreach (BotRow member in group.Members.OrderBy(member => member.Level).ThenBy(member => member.Name, StringComparer.OrdinalIgnoreCase))
-        {
-            roster.RowStyles.Add(new RowStyle(SizeType.Absolute, 26));
-            var memberLabel = new Label
-            {
-                Tag = member.Name,
-                Dock = DockStyle.Fill,
-                Text = GroupMemberText(member),
-                TextAlign = ContentAlignment.MiddleLeft,
-                Padding = new Padding(6, 0, 0, 0),
-                ForeColor = DaocTheme.Text,
-                BackColor = Color.Transparent,
-                Font = new Font("Georgia", 8.25f),
-            };
-            roster.Controls.Add(memberLabel);
-            _groupMemberLabels.Add(memberLabel);
-            _memberCountdowns.Add((memberLabel, member));
-        }
-        roster.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        card.Controls.Add(roster, 0, 1);
-        var details = new Panel { Dock = DockStyle.Fill, BackColor = Color.FromArgb(44, 38, 29) };
-        details.Controls.Add(new Label
-        {
-            Dock = DockStyle.Fill,
-            Text = $"LEADER: {group.LeaderName}\nTOWN: {group.RendezvousName}\nPULLER: {group.PullerName}\n\n" +
-                   $"{group.Phase.ToUpperInvariant()}\n\n{group.SharedGoal}\n\n{group.Status}",
-            TextAlign = ContentAlignment.TopLeft,
-            Padding = new Padding(13, 10, 10, 8),
-            ForeColor = Color.FromArgb(214, 196, 151),
-            BackColor = Color.FromArgb(44, 38, 29),
-            Font = new Font("Georgia", 8.5f),
-        });
-        // Arrived meetup members intentionally have no personal deadline. Do
-        // not choose one of those rows as the card's clock owner or the group
-        // falsely displays 0:00 while other members still have time remaining.
-        BotRow? timerOwner = group.Phase == "Meeting up"
-            ? group.Members.Where(member => member.AssemblyRemainingMilliseconds.HasValue)
-                .OrderByDescending(member => member.AssemblyRemainingMilliseconds)
-                .FirstOrDefault()
-            : group.Members.FirstOrDefault();
-        if (timerOwner != null)
-        {
-            var timerLabel = new Label
-            {
-                Dock = DockStyle.Top, Height = 28, Padding = new Padding(13, 4, 0, 0),
-                Text = timerOwner.GroupTimerText, ForeColor = DaocTheme.GoldLight,
-                Font = new Font("Georgia", 8.5f, FontStyle.Bold)
-            };
-            details.Controls.Add(timerLabel);
-            _taskCountdowns.Add((timerLabel, timerOwner));
-        }
-        card.Controls.Add(details, 1, 1);
-        return card;
-    }
-
-    private void ResizeGroupCards()
-    {
-        int width = Math.Max(UiScale.Px(_groupsPanel, 560), _groupsPanel.ClientSize.Width - UiScale.Px(_groupsPanel, 28));
-        foreach (Control control in _groupsPanel.Controls)
-            control.Width = width;
-    }
-
-    private static Color RealmGroupColor(string realm) => realm switch
-    {
-        "Albion" => Color.FromArgb(76, 42, 35),
-        "Midgard" => Color.FromArgb(37, 54, 75),
-        "Hibernia" => Color.FromArgb(43, 66, 38),
-        _ => Color.FromArgb(61, 54, 43),
-    };
-
-    private Control BuildFilters()
-    {
-        var panel = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.LeftToRight, WrapContents = false, Padding = new Padding(5, 7, 0, 4), BackColor = DaocTheme.Panel };
-        StyleInput(_realmFilter);
-        StyleInput(_search);
-        panel.Controls.Add(_realmFilter);
-        panel.Controls.Add(_search);
-        _refreshButton = ActionButton("REFRESH", Color.FromArgb(126, 104, 67));
-        _refreshButton.Width = 100;
-        _refreshButton.Click += async (_, _) => await RefreshDashboardAsync();
-        panel.Controls.Add(_refreshButton);
-        _deleteBotButton = ActionButton("DELETE CHARACTER…", Color.FromArgb(151, 67, 57));
-        _deleteBotButton.Width = 174;
-        _deleteBotButton.Enabled = false;
-        _deleteBotButton.Click += async (_, _) => await DeleteSelectedBotAsync();
-        panel.Controls.Add(_deleteBotButton);
-        panel.Controls.Add(_onlineOnly);
-        _helpTip.SetToolTip(_onlineOnly, "Show only online bots in the current realm and search results. Uncheck to show all bots.");
-        return panel;
-    }
-
-    private Control BuildFooter()
-    {
-        var panel = new TableLayoutPanel
-        {
-            Dock = DockStyle.Fill,
-            BackColor = DaocTheme.StoneDark,
-            ColumnCount = 4,
-            RowCount = 1,
-            Margin = new Padding(0),
-            Padding = new Padding(0),
-        };
-        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 112));
-        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 48));
-        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 168));
-        panel.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        panel.Controls.Add(_footer, 0, 0);
-        panel.Controls.Add(_autoRefreshCountdownCaption, 1, 0);
-        panel.Controls.Add(_autoRefreshCountdownValue, 2, 0);
-        // (owner 2026-11-30: DELETE ALL BOTS became RESET SERVER - a completely fresh copy of the world: MainForm.Worlds.cs)
-        _deleteAllBotsButton = ActionButton("RESET SERVER…", Color.FromArgb(151, 45, 40));
-        _deleteAllBotsButton.Dock = DockStyle.Fill;
-        _deleteAllBotsButton.Margin = new Padding(0);
-        _deleteAllBotsButton.Enabled = false;
-        _deleteAllBotsButton.Click += async (_, _) => await ResetServerAsync();
-        panel.Controls.Add(_deleteAllBotsButton, 3, 0);
-        return panel;
-    }
-
-    private Control BuildAuctionPanel()
-    {
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 3, ColumnCount = 1, Padding = new Padding(7), BackColor = Color.FromArgb(48, 38, 26) };
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 39));
-        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        var exchangeHeader = new Panel { Dock = DockStyle.Fill, BackColor = Color.FromArgb(69, 51, 31) };
-        exchangeHeader.Controls.Add(new Label
-        {
-            Dock = DockStyle.Fill,
-            Text = "✦  THE REALM EXCHANGE  ✦    Camelot • Jordheim • Tir na Nog",
-            TextAlign = ContentAlignment.MiddleLeft,
-            Font = new Font("Georgia", 10f, FontStyle.Bold),
-            ForeColor = DaocTheme.GoldLight,
-            BackColor = Color.FromArgb(69, 51, 31),
-            Padding = new Padding(11, 0, 0, 0),
-            BorderStyle = BorderStyle.Fixed3D,
-        });
-        var salesButton = ActionButton("50 MOST RECENTLY SOLD", DaocTheme.Gold);
-        salesButton.Dock = DockStyle.Right;
-        salesButton.Width = 215;
-        salesButton.Click += (_, _) =>
-        {
-            if (_salesLedger == null || _salesLedger.IsDisposed)
-            {
-                _salesLedger = new ExchangeSalesForm(_database);
-                _salesLedger.Show(this);
-            }
-            else { _salesLedger.WindowState = FormWindowState.Normal; _salesLedger.Activate(); }
-        };
-        exchangeHeader.Controls.Add(salesButton);
-        _refreshExchangeButton = ActionButton("REFRESH REALM EXCHANGE", Color.FromArgb(126, 104, 67));
-        _refreshExchangeButton.Dock = DockStyle.Right;
-        _refreshExchangeButton.Width = 215;
-        _refreshExchangeButton.Click += async (_, _) => await RefreshRealmExchangeAsync();
-        exchangeHeader.Controls.Add(_refreshExchangeButton);
-        layout.Controls.Add(exchangeHeader, 0, 0);
-
-        var filters = new FlowLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(0, 6, 0, 3), BackColor = Color.FromArgb(48, 38, 26) };
-        _auctionSearch.BackColor = Color.FromArgb(220, 204, 163);
-        _auctionSearch.ForeColor = DaocTheme.Ink;
-        _auctionSearch.BorderStyle = BorderStyle.FixedSingle;
-        filters.Controls.Add(_auctionSearch);
-        foreach (string realm in new[] { "Albion", "Midgard", "Hibernia" })
-            _auctionRealmTabs.TabPages.Add(realm);
-        _auctionRealmTabs.SelectedIndex = 0;
-        filters.Controls.Add(_auctionRealmTabs);
-        filters.Controls.Add(new Label
-        {
-            AutoSize = true,
-            Margin = new Padding(12, 6, 0, 0),
-            Text = "Listings expire after 24h • startup/manual refresh only",
-            ForeColor = Color.FromArgb(196, 174, 126),
-            Font = new Font("Georgia", 8f, FontStyle.Italic),
-        });
-        layout.Controls.Add(filters, 0, 1);
-
-        ConfigureAuctionGrid();
-        layout.Controls.Add(_auctionGrid, 0, 2);
-        return layout;
-    }
-
-    private void ConfigureAuctionGrid()
-    {
-        _auctionGrid.Dock = DockStyle.Fill;
-        _auctionGrid.ReadOnly = true;
-        _auctionGrid.AllowUserToAddRows = false;
-        _auctionGrid.AllowUserToDeleteRows = false;
-        _auctionGrid.AllowUserToResizeRows = false;
-        _auctionGrid.AutoGenerateColumns = false;
-        _auctionGrid.RowHeadersVisible = false;
-        _auctionGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        _auctionGrid.BackgroundColor = Color.FromArgb(205, 187, 144);
-        _auctionGrid.BorderStyle = BorderStyle.Fixed3D;
-        _auctionGrid.GridColor = Color.FromArgb(127, 103, 64);
-        _auctionGrid.EnableHeadersVisualStyles = false;
-        _auctionGrid.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
-        {
-            BackColor = Color.FromArgb(80, 59, 35), ForeColor = DaocTheme.GoldLight,
-            SelectionBackColor = Color.FromArgb(80, 59, 35), Font = new Font("Georgia", 8.25f, FontStyle.Bold), Padding = new Padding(2),
-        };
-        _auctionGrid.DefaultCellStyle = new DataGridViewCellStyle
-        {
-            BackColor = Color.FromArgb(215, 199, 157), ForeColor = DaocTheme.Ink,
-            SelectionBackColor = Color.FromArgb(117, 85, 45), SelectionForeColor = Color.White, Padding = new Padding(2),
-            Font = new Font("Georgia", 8.25f),
-        };
-        _auctionGrid.AlternatingRowsDefaultCellStyle = new DataGridViewCellStyle { BackColor = Color.FromArgb(201, 182, 138) };
-        _auctionGrid.ColumnHeadersHeight = 28;
-        _auctionGrid.RowTemplate.Height = 25;
-        _auctionGrid.DataSource = _auctionSource;
-        _auctionGrid.Columns.Add(TextColumn("Item", "ItemName", 230, DataGridViewAutoSizeColumnMode.Fill));
-        _auctionGrid.Columns.Add(TextColumn("Seller", "Seller", 130));
-        _auctionGrid.Columns.Add(TextColumn("Level", "ItemLevel", 60));
-        _auctionGrid.Columns.Add(TextColumn("Qty", "Quantity", 55));
-        _auctionGrid.Columns.Add(TextColumn("Sale type", "CurrentBid", 105));
-        _auctionGrid.Columns.Add(TextColumn("Price", "Buyout", 120));
-        _auctionGrid.Columns.Add(TextColumn("Expires / remaining", "Expires", 210));
-        _auctionGrid.Columns.Add(TextColumn("Realm", "State", 85));
-        foreach (DataGridViewColumn column in _auctionGrid.Columns)
-            column.SortMode = DataGridViewColumnSortMode.Programmatic;
-        _auctionGrid.ColumnHeaderMouseClick += (_, eventArgs) => SortAuctionsByColumn(eventArgs.ColumnIndex);
-    }
-
-    private Control BuildGrid()
-    {
-        _grid.Dock = DockStyle.Fill;
-        _grid.ReadOnly = true;
-        _grid.AllowUserToAddRows = false;
-        _grid.AllowUserToDeleteRows = false;
-        _grid.AllowUserToResizeRows = false;
-        _grid.AutoGenerateColumns = false;
-        _grid.RowHeadersVisible = false;
-        _grid.MultiSelect = false;
-        _grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        _grid.BackgroundColor = DaocTheme.StoneDark;
-        _grid.BorderStyle = BorderStyle.Fixed3D;
-        _grid.GridColor = Color.FromArgb(78, 70, 56);
-        _grid.EnableHeadersVisualStyles = false;
-        _grid.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
-        {
-            BackColor = Color.FromArgb(61, 54, 43),
-            ForeColor = DaocTheme.GoldLight,
-            SelectionBackColor = Color.FromArgb(61, 54, 43),
-            Font = new Font("Georgia", 8.25f, FontStyle.Bold),
-            Padding = new Padding(2),
-        };
-        _grid.DefaultCellStyle = new DataGridViewCellStyle
-        {
-            BackColor = Color.FromArgb(35, 31, 26),
-            ForeColor = DaocTheme.Text,
-            SelectionBackColor = Color.FromArgb(90, 72, 43),
-            SelectionForeColor = DaocTheme.GoldLight,
-            Padding = new Padding(2),
-            Font = new Font("Georgia", 8.25f),
-        };
-        _grid.AlternatingRowsDefaultCellStyle = new DataGridViewCellStyle { BackColor = Color.FromArgb(42, 37, 30) };
-        _grid.ColumnHeadersHeight = 28;
-        _grid.RowTemplate.Height = 25;
-        _grid.DataSource = _botSource;
-        _grid.Columns.Add(TextColumn("Name", "Name", 120));
-        _grid.Columns.Add(TextColumn("Realm", "Realm", 70));
-        _grid.Columns.Add(TextColumn("Race", "RaceName", 85));
-        _grid.Columns.Add(TextColumn("Gender", "Gender", 60));
-        _grid.Columns.Add(TextColumn("Class", "ClassName", 105));
-        _grid.Columns.Add(TextColumn("Lvl", "Level", 45));
-        _grid.Columns.Add(TextColumn("Zone", "ZoneName", 110));
-        _grid.Columns.Add(TextColumn("Task left", "TaskRemaining", 95));
-        _grid.Columns.Add(TextColumn("Activity", "Activity", 210, DataGridViewAutoSizeColumnMode.Fill));
-        _grid.Columns.Add(TextColumn("State", "State", 65));
-        foreach (DataGridViewColumn column in _grid.Columns)
-            column.SortMode = DataGridViewColumnSortMode.Programmatic;
-        _grid.ColumnHeaderMouseClick += (_, eventArgs) => SortBotsByColumn(eventArgs.ColumnIndex);
-        _grid.CellFormatting += (_, eventArgs) =>
-        {
-            if (eventArgs.RowIndex < 0 || eventArgs.ColumnIndex < 0 || _grid.Rows[eventArgs.RowIndex].DataBoundItem is not BotRow bot) return;
-            if (_grid.Columns[eventArgs.ColumnIndex].DataPropertyName == "Realm")
-            {
-                eventArgs.CellStyle.ForeColor = bot.Realm switch
-                {
-                    "Albion" => Color.FromArgb(225, 116, 105),
-                    "Midgard" => Color.FromArgb(124, 161, 215),
-                    "Hibernia" => Color.FromArgb(112, 178, 112),
-                    _ => Color.White,
-                };
-            }
-
-            if (!bot.IsOnline)
-            {
-                eventArgs.CellStyle.BackColor = eventArgs.RowIndex % 2 == 0
-                    ? Color.FromArgb(29, 28, 25)
-                    : Color.FromArgb(33, 31, 27);
-                eventArgs.CellStyle.ForeColor = _grid.Columns[eventArgs.ColumnIndex].DataPropertyName == "Realm"
-                    ? Color.FromArgb(eventArgs.CellStyle.ForeColor.R / 2 + 45, eventArgs.CellStyle.ForeColor.G / 2 + 42, eventArgs.CellStyle.ForeColor.B / 2 + 36)
-                    : Color.FromArgb(126, 120, 107);
-                eventArgs.CellStyle.SelectionBackColor = Color.FromArgb(68, 61, 50);
-                eventArgs.CellStyle.SelectionForeColor = Color.FromArgb(188, 178, 153);
-            }
-        };
-        _grid.SelectionChanged += (_, _) => UpdateDeleteButton();
-        _grid.CellMouseDown += (_, eventArgs) =>
-        {
-            if (eventArgs.Button != MouseButtons.Right || eventArgs.RowIndex < 0)
-                return;
-
-            _grid.ClearSelection();
-            DataGridViewRow row = _grid.Rows[eventArgs.RowIndex];
-            row.Selected = true;
-            _grid.CurrentCell = row.Cells[eventArgs.ColumnIndex >= 0 ? eventArgs.ColumnIndex : 0];
-        };
-        var menu = new ContextMenuStrip();
-        var teleportItem = new ToolStripMenuItem("Teleport to");
-        teleportItem.Click += async (_, _) => await TeleportToSelectedBotAsync();
-        menu.Items.Add(teleportItem);
-        var teleportGap = new ToolStripSeparator();
-        menu.Items.Add(teleportGap);
-        // /tele is a GM command (owner 2026-11-11: a developer tool - Make Me a GM)
-        menu.Opening += (_, _) => teleportItem.Visible = teleportGap.Visible = _makeMeGm.Checked;
-        var deleteItem = new ToolStripMenuItem("Delete character forever…");
-        deleteItem.Click += async (_, _) => await DeleteSelectedBotAsync();
-        menu.Items.Add(deleteItem);
-        menu.Opening += (_, args) =>
-        {
-            BotRow? bot = SelectedBot();
-            bool canTeleport = bot is { BotId: not null, IsOnline: true, DeletionQueued: false } && IsServerRunning();
-            bool canDelete = bot?.CanDelete == true;
-            teleportItem.Enabled = canTeleport;
-            teleportItem.ToolTipText = canTeleport ? $"Teleport your logged-in character to {bot!.Name}." : "The server and selected playerbot must both be online.";
-            deleteItem.Enabled = canDelete;
-            args.Cancel = bot == null || !canTeleport && !canDelete;
-        };
-        _grid.ContextMenuStrip = menu;
-        return _grid;
-    }
+    // ---------------------------------------------------------------- the world read
 
     private async Task RefreshDashboardAsync()
     {
@@ -1298,11 +784,7 @@ internal sealed partial class MainForm : Form
         _refreshing = true;
         Dictionary<Button, bool> buttonStates = CaptureAndDisableButtonsForSnapshot();
         bool buttonsRestored = false;
-        if (_refreshButton != null)
-        {
-            _refreshButton.Text = "READING…";
-        }
-        _footer.Text = "Reading current playerbot status…";
+        _footer.Text = "Reading the world…";
         try
         {
             var snapshot = await Task.Run(ReadSnapshot);
@@ -1313,11 +795,7 @@ internal sealed partial class MainForm : Form
             buttonsRestored = true;
             _bots.Clear();
             _bots.AddRange(snapshot.Bots);
-            _groups.Clear();
-            _groups.AddRange(snapshot.Groups);
-            _rvrWorld = snapshot.RvrWorld;
-            _rvrServerRunning = snapshot.ServerState.Equals("Running", StringComparison.OrdinalIgnoreCase);
-            _battlegroundsPanel.Show(_rvrWorld?.Battlegrounds, _rvrServerRunning);
+            bool running = snapshot.ServerState.Equals("Running", StringComparison.OrdinalIgnoreCase);
             bool snapshotStarting = snapshot.ServerState.Equals("Starting", StringComparison.OrdinalIgnoreCase);
             string displayedServerState = _stoppingServer
                 ? "Stopping…"
@@ -1329,134 +807,135 @@ internal sealed partial class MainForm : Form
                 ? DaocTheme.Danger
                 : snapshotStarting
                     ? DaocTheme.Gold
-                : snapshot.ServerState.Equals("Running", StringComparison.OrdinalIgnoreCase)
+                : running
                     ? DaocTheme.Success
                     : DaocTheme.Muted;
-            _onlineValue.Text = snapshot.Bots.Count(bot => bot.IsOnline).ToString("N0");
-            _albionValue.Text = RealmRosterValue(snapshot.Bots, "Albion");
-            _midgardValue.Text = RealmRosterValue(snapshot.Bots, "Midgard");
-            _hiberniaValue.Text = RealmRosterValue(snapshot.Bots, "Hibernia");
-            _performanceValue.Text = snapshot.BotAiDelay is { } aiDelay ? $"{aiDelay.AverageMs:0.0} ms" : "—";
+            ShowRealmCounts(snapshot.Bots);
+            _performanceValue.Text = running || snapshotStarting
+                ? $"Bot AI delay {(snapshot.BotAiDelay is { } delay ? $"{delay.AverageMs:0.0} ms" : "—")}  ·  Memory {snapshot.ServerMemoryMb:0} MB"
+                : "The world is resting.";
             _helpTip.SetToolTip(_performanceValue, snapshot.BotAiDelay is { } aiPeak
                 ? $"{PerformanceHelp}{Environment.NewLine}Last minute: average {aiPeak.AverageMs:0.0} ms, slowest {aiPeak.PeakMs:N0} ms over {aiPeak.Samples:N0} ticks."
                 : $"{PerformanceHelp}{Environment.NewLine}Shown about a minute after the server starts.");
-            _startButton.Enabled = !_switchingWorld && !_resettingKeepsRelics && !_savingXpRates && !_stoppingServer && !_cloudBusy && !_cloudBlocked && snapshot.ServerState == "Stopped" && File.Exists(_serverExecutable);
-            _resetKeepsRelics.Enabled = !_resettingKeepsRelics && !_savingXpRates && snapshot.ServerState == "Stopped" && BotGoalsServerStopped();
+            bool serverUp = _stoppingServer || snapshotStarting || running || _serverProcess is { HasExited: false };
+            ShowServerButtons(serverUp);
+            _startButton.Enabled = !_switchingWorld && !_savingXpRates && !_stoppingServer && !_cloudBusy && !_cloudBlocked && snapshot.ServerState == "Stopped" && File.Exists(_serverExecutable);
             _stopButton.Enabled = !_stoppingServer && snapshot.ServerState is "Running" or "Starting";
-            _playButton.Enabled = !_stoppingServer && !_cloudBusy && snapshot.ServerState == "Running" && File.Exists(_clientConnector);
+            _playButton.Enabled = !_stoppingServer && !_cloudBusy && running && File.Exists(_clientConnector);
+            _resetServerButton.Enabled = snapshot.ServerState == "Stopped" && !_switchingWorld && !_cloudBusy && File.Exists(_database);
             UpdateXpRateControls(snapshot);
             ApplyFilter();
-            UpdateDeleteButton();
-            RenderActiveGroups();
-            RenderActiveRvr();
-            _dashboardFooterSummary = $"Realm Exchange {_auctions.Count:N0} listings • Memory {snapshot.ServerMemoryMb:0} MB • Bot status updated {DateTime.Now:T}";
+            _dashboardFooterSummary = running
+                ? $"{snapshot.Bots.Count(bot => bot.IsOnline):N0} in the world  •  Memory {snapshot.ServerMemoryMb:0} MB  •  Updated {DateTime.Now:T}"
+                : $"Server {displayedServerState.ToLowerInvariant()}  •  Updated {DateTime.Now:T}";
             _footer.Text = _dashboardFooterSummary;
             UpdateAutoRefreshCountdown();
         }
         catch (Exception exception)
         {
-            _footer.Text = $"Dashboard refresh failed: {exception.Message}";
+            _footer.Text = $"Reading the world failed: {exception.Message}";
         }
         finally
         {
             if (!buttonsRestored)
                 RestoreButtonsAfterSnapshot(buttonStates);
             _refreshing = false;
-            if (_refreshButton != null)
-                _refreshButton.Text = "REFRESH";
+        }
+        if (HardcoreActive && _tabs.TabPages.Contains(_deathsPage))
+            await RefreshDeathsAsync();
+    }
+
+    private const string PerformanceHelp = "Average time the server spends on bot and monster AI each game tick, over the last minute. Lower is better. ms means milliseconds; 1,000 ms equals one second.";
+
+    /// <summary>Home's realm tiles: online now, the roster, and the bar - a realm's share of everyone online (the
+    /// All realms tile: how much of the whole roster is in the world).</summary>
+    private void ShowRealmCounts(IReadOnlyCollection<BotRow> bots)
+    {
+        int allOnline = bots.Count(bot => bot.IsOnline);
+        foreach ((string realm, Label label) in new[] { ("Albion", _albionValue), ("Midgard", _midgardValue), ("Hibernia", _hiberniaValue), (AllRealms, _onlineValue) })
+        {
+            bool all = realm == AllRealms;
+            int online = all ? allOnline : bots.Count(bot => bot.Realm == realm && bot.IsOnline);
+            int roster = all ? bots.Count : bots.Count(bot => bot.Realm == realm);
+            label.Text = all ? $"{online:N0}" : $"{online:N0} online";
+            _helpTip.SetToolTip(label, $"{realm}: {online:N0} in the world now, {roster:N0} in the roster.");
+            if (_realmTiles.TryGetValue(realm, out var tile))
+            {
+                tile.Detail.Text = all ? $"in the world, of {roster:N0}" : $"of {roster:N0} in the roster";
+                tile.Bar.Share = all ? (roster == 0 ? 0f : online / (float)roster) : (allOnline == 0 ? 0f : online / (float)allOnline);
+            }
         }
     }
 
-    private async Task RefreshRealmExchangeAsync()
+    private void ApplyFilter()
     {
-        if (_refreshingExchange)
+        var realm = _realmFilter.SelectedItem?.ToString() ?? "All realms";
+        var search = _search.Text.Trim();
+        List<BotRow> filtered = _bots.Where(bot =>
+            (!_onlineOnly.Checked || bot.IsOnline) &&
+            (realm == "All realms" || bot.Realm == realm) &&
+            (search.Length == 0 || $"{bot.Name} {bot.Realm} {bot.RaceName} {bot.ClassName} {bot.ZoneName} {bot.Activity} {bot.Kind}".Contains(search, StringComparison.OrdinalIgnoreCase)))
+            .ToList();
+        _botSource.DataSource = SortBots(filtered).ToList();
+        _botSource.ResetBindings(false);
+        UpdateBotSortGlyph();
+        int online = _bots.Count(bot => bot.IsOnline);
+        _populationSummary.Text = $"{filtered.Count:N0} shown  ·  {online:N0} online of {_bots.Count:N0}";
+    }
+
+    private void SortBotsByColumn(int columnIndex)
+    {
+        if (columnIndex < 0 || columnIndex >= _grid.Columns.Count)
             return;
 
-        _refreshingExchange = true;
-        if (_refreshExchangeButton != null)
+        string property = _grid.Columns[columnIndex].DataPropertyName;
+        if (string.IsNullOrWhiteSpace(property))
+            return;
+
+        if (_botSortProperty.Equals(property, StringComparison.Ordinal))
+            _botSortAscending = !_botSortAscending;
+        else
         {
-            _refreshExchangeButton.Enabled = false;
-            _refreshExchangeButton.Text = "READING EXCHANGE…";
+            _botSortProperty = property;
+            _botSortAscending = true;
         }
-        _footer.Text = "Reading the Realm Exchange inventory…";
-        try
-        {
-            List<AuctionRow> auctions = await Task.Run(ReadRealmExchangeSnapshot);
-            _auctions.Clear();
-            _auctions.AddRange(auctions);
-            ApplyAuctionFilter();
-            _dashboardFooterSummary = $"Realm Exchange {_auctions.Count:N0} listings • Exchange updated {DateTime.Now:T}";
-            _footer.Text = _dashboardFooterSummary;
-        }
-        catch (Exception exception)
-        {
-            _footer.Text = $"Realm Exchange refresh failed: {exception.Message}";
-        }
-        finally
-        {
-            _refreshingExchange = false;
-            if (_refreshExchangeButton != null)
-            {
-                _refreshExchangeButton.Text = "REFRESH REALM EXCHANGE";
-                _refreshExchangeButton.Enabled = true;
-            }
-        }
+
+        ApplyFilter();
     }
 
-    private List<AuctionRow> ReadRealmExchangeSnapshot()
+    private IEnumerable<BotRow> SortBots(IEnumerable<BotRow> bots)
     {
-        var auctions = new List<AuctionRow>();
-        if (!File.Exists(_database))
-            return auctions;
-
-        using var connection = new SQLiteConnection($"Data Source={_database};Version=3;Read Only=True;Pooling=False;Default Timeout=5");
-        connection.Open();
-        if (!TableExists(connection, "Inventory") || !TableExists(connection, "ItemTemplate") ||
-            !TableExists(connection, "ItemUnique"))
-            return auctions;
-
-        using var command = connection.CreateCommand();
-        string listedUtcColumn = ColumnExists(connection, "Inventory", "RealmExchangeListedUtc")
-            ? "COALESCE(i.RealmExchangeListedUtc, '')" : "''";
-        command.CommandText = $"""
-            SELECT COALESCE(NULLIF(u.Name, ''), NULLIF(t.Name, ''), 'Unknown item') AS ItemName,
-                   COALESCE(c.Name, b.Name, 'Unknown seller') AS Seller,
-                   COALESCE(u.Level, t.Level, 0) AS ItemLevel,
-                   i.Count,
-                   i.SellPrice,
-                   CASE i.OwnerLot WHEN 65001 THEN 'Albion' WHEN 65002 THEN 'Midgard' WHEN 65003 THEN 'Hibernia' ELSE 'Unknown' END AS RealmName,
-                   i.OwnerID, {listedUtcColumn} AS ListedUtc
-            FROM Inventory i
-            LEFT JOIN ItemTemplate t ON t.Id_nb = i.ITemplate_Id
-            LEFT JOIN ItemUnique u ON u.Id_nb = i.UTemplate_Id
-            LEFT JOIN DOLCharacters c ON c.DOLCharacters_ID = i.OwnerID
-            LEFT JOIN offline_world_bots b ON i.OwnerID = ('offlinebot:' || b.BotId)
-            WHERE i.OwnerLot IN (65001, 65002, 65003)
-              AND i.SellPrice > 0
-            ORDER BY RealmName, ItemLevel DESC, ItemName
-            """;
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
+        if (_botSortProperty == "Level")
+            return _botSortAscending
+                ? bots.OrderBy(bot => bot.Level).ThenBy(bot => bot.Name, StringComparer.OrdinalIgnoreCase)
+                : bots.OrderByDescending(bot => bot.Level).ThenBy(bot => bot.Name, StringComparer.OrdinalIgnoreCase);
+        Func<BotRow, string> key = _botSortProperty switch
         {
-            long buyoutCopper = reader.GetInt64(4);
-            string expiry = "Never (player listing)";
-            if (reader.GetString(6).StartsWith("offlinebot:", StringComparison.OrdinalIgnoreCase))
-            {
-                expiry = "24h from first load";
-                if (DateTime.TryParse(reader.GetString(7), System.Globalization.CultureInfo.InvariantCulture,
-                    System.Globalization.DateTimeStyles.RoundtripKind, out DateTime listedUtc))
-                {
-                    DateTime expiresUtc = listedUtc.ToUniversalTime().AddHours(24);
-                    TimeSpan remaining = expiresUtc - DateTime.UtcNow;
-                    expiry = remaining <= TimeSpan.Zero ? "Expired - removing" :
-                        $"{(int)remaining.TotalHours}h {remaining.Minutes:00}m • {expiresUtc.ToLocalTime():MMM d HH:mm}";
-                }
-            }
-            auctions.Add(new AuctionRow(reader.GetString(0), reader.GetString(1), reader.GetInt32(2), reader.GetInt32(3),
-                "Fixed price", FormatCopper(buyoutCopper), buyoutCopper, expiry, reader.GetString(5)));
-        }
-        return auctions;
+            "Realm" => (BotRow bot) => bot.Realm,
+            "RaceName" => (BotRow bot) => bot.RaceName,
+            "ClassName" => (BotRow bot) => bot.ClassName,
+            "ZoneName" => (BotRow bot) => bot.ZoneName,
+            "Activity" => (BotRow bot) => bot.Activity,
+            "Kind" => (BotRow bot) => bot.Kind,
+            "State" => (BotRow bot) => bot.State,
+            _ => (BotRow bot) => bot.Name,
+        };
+        return _botSortAscending
+            ? bots.OrderBy(key, StringComparer.OrdinalIgnoreCase).ThenBy(bot => bot.Name, StringComparer.OrdinalIgnoreCase)
+            : bots.OrderByDescending(key, StringComparer.OrdinalIgnoreCase).ThenBy(bot => bot.Name, StringComparer.OrdinalIgnoreCase);
     }
+
+    private void UpdateBotSortGlyph()
+    {
+        foreach (DataGridViewColumn column in _grid.Columns)
+        {
+            column.HeaderCell.SortGlyphDirection = column.DataPropertyName.Equals(_botSortProperty, StringComparison.Ordinal)
+                ? _botSortAscending ? SortOrder.Ascending : SortOrder.Descending
+                : SortOrder.None;
+        }
+    }
+
+    // ---------------------------------------------------------------- settings (each world's own save)
 
     private Dictionary<Button, bool> CaptureAndDisableButtonsForSnapshot()
     {
@@ -1793,7 +1272,7 @@ internal sealed partial class MainForm : Form
 
     private DashboardSnapshot ReadSnapshot()
     {
-        if (!File.Exists(_database)) return new DashboardSnapshot("Not configured", [], [], 0, 0, null, 1, 1);
+        if (!File.Exists(_database)) return new DashboardSnapshot("Not configured", [], 0, null, 1, 1);
         var bots = new List<BotRow>();
         var running = IsServerRunning();
         using var serverProcess = FindExactServerProcess();
@@ -1803,7 +1282,6 @@ internal sealed partial class MainForm : Form
         Dictionary<long, LiveBotStatus> liveBots = liveSnapshotIsAuthoritative
             ? liveSnapshot!.Bots.ToDictionary(bot => bot.BotId)
             : [];
-        var active = 0;
         var memoryMb = serverProcessPresent ? serverProcess!.WorkingSet64 / 1024d / 1024d : 0d;
         BotAiDelayReport? botAiDelay = running
             ? BotAiDelayReport.Read(Path.Combine(_serverDirectory, BotAiDelayReport.FileName), DateTime.UtcNow)
@@ -1813,59 +1291,28 @@ internal sealed partial class MainForm : Form
         connection.Open();
         double playerXpRate = ReadServerRate(connection, "xp_rate", 1);
         double botXpRate = ReadServerRate(connection, "bot_xp_rate", 1);
-        using (var command = connection.CreateCommand())
+        static string Str(SQLiteDataReader reader, int index) => reader.IsDBNull(index) ? string.Empty : Convert.ToString(reader.GetValue(index)) ?? string.Empty;
+        if (TableExists(connection, "offline_world_bots"))
         {
-            bool hasObjectiveColumns = ColumnExists(connection, "offline_world_bots", "ObjectiveKind") &&
-                                       ColumnExists(connection, "offline_world_bots", "ObjectiveAssignmentId") &&
-                                       ColumnExists(connection, "offline_world_bots", "ObjectiveAssignedUtc") &&
-                                       ColumnExists(connection, "offline_world_bots", "ObjectivePhase");
-            string objectiveColumns = hasObjectiveColumns
-                ? "ObjectiveKind, ObjectiveAssignmentId, ObjectiveAssignedUtc, ObjectivePhase"
-                : "'' AS ObjectiveKind, '' AS ObjectiveAssignmentId, '' AS ObjectiveAssignedUtc, '' AS ObjectivePhase";
-            objectiveColumns += ColumnExists(connection, "offline_world_bots", "ObjectiveExpiresUtc")
-                ? ", COALESCE(ObjectiveExpiresUtc, '')" : ", '' AS ObjectiveExpiresUtc";
-            command.CommandText = $"SELECT BotId, Name, Realm, RaceName, Gender, ClassName, Level, COALESCE(ZoneName, '—'), Activity, CurrentGoal, TargetName, TravelDestination, ObjectiveProgress, IsOnline, IsRetired, COALESCE(ItineraryJson, ''), {objectiveColumns} FROM offline_world_bots ORDER BY Realm, Level DESC, Name";
+            using var command = connection.CreateCommand();
+            command.CommandText = "SELECT BotId, Name, Realm, RaceName, ClassName, Level, COALESCE(ZoneName, '—'), Activity, CurrentGoal, TargetName, TravelDestination, ObjectiveProgress, IsOnline, IsRetired FROM offline_world_bots ORDER BY Realm, Level DESC, Name";
             using var reader = command.ExecuteReader();
             while (reader.Read())
             {
+                if (!reader.IsDBNull(13) && reader.GetBoolean(13))
+                    continue;                            // (retired: on its way out of the world)
                 long botId = reader.GetInt64(0);
                 bool hasLiveStatus = liveBots.TryGetValue(botId, out LiveBotStatus? live);
-                bool isOnline = running && (liveSnapshotIsAuthoritative ? hasLiveStatus : reader.GetBoolean(13));
-                bool deletionQueued = reader.GetBoolean(14);
-                int level = hasLiveStatus ? live!.Level : reader.GetInt32(6);
-                string zoneName = hasLiveStatus ? live!.ZoneName : reader.GetString(7);
-                string rawActivity = hasLiveStatus ? live!.Activity : reader.GetString(8);
-                string currentGoal = hasLiveStatus ? live!.CurrentGoal : reader.GetString(9);
-                string targetName = hasLiveStatus ? live!.TargetName : reader.GetString(10);
-                string destination = hasLiveStatus ? live!.TravelDestination : reader.GetString(11);
-                string progress = hasLiveStatus ? live!.ObjectiveProgress : reader.GetString(12);
-                string itinerary = hasLiveStatus ? live!.ItineraryJson : reader.GetString(15);
-                string objectiveKind = hasLiveStatus ? live!.ObjectiveKind : reader.GetString(16);
-                string assignmentId = hasLiveStatus ? live!.ObjectiveAssignmentId : reader.GetString(17);
-                string assignedUtc = hasLiveStatus ? live!.ObjectiveAssignedUtc : reader.GetString(18);
-                string objectivePhase = hasLiveStatus ? live!.ObjectivePhase : reader.GetString(19);
-                string objectiveExpiresUtc = hasLiveStatus ? live!.ObjectiveExpiresUtc : reader.GetString(20);
-                string activity = deletionQueued
-                    ? running || serverProcessPresent
-                        ? "Deletion requested — waiting for safe server removal"
-                        : "Deletion pending — Delete is available while the server is stopped"
-                    : FormatBotActivity(rawActivity, currentGoal, targetName, destination, progress, isOnline);
-                GroupMetadata? group = isOnline ? ParseGroupMetadata(itinerary) : null;
-                bots.Add(new BotRow(botId, reader.GetString(1), RealmName(reader.GetInt32(2)), reader.GetString(3), GenderName(reader.GetInt32(4)), reader.GetString(5), level, zoneName, activity, isOnline, true, deletionQueued,
-                    group?.GroupId ?? string.Empty, group?.Phase ?? string.Empty, group?.SharedGoal ?? string.Empty, group?.Status ?? string.Empty,
-                    objectiveKind, assignmentId, assignedUtc, objectivePhase)
-                {
-                    ObjectiveExpiresUtc = objectiveExpiresUtc,
-                    HasGroupTaskClock = group?.HasTaskClock == true,
-                    TaskTimerPaused = group?.TaskTimerPaused == true,
-                    TaskRemainingMilliseconds = group?.TaskRemainingMilliseconds ?? 0,
-                    GroupTaskExpiresUtc = group?.TaskExpiresUtc ?? string.Empty,
-                    MeetUpDeadlineUtc = group?.MeetUpDeadlineUtc ?? string.Empty,
-                    GroupLeaderName = group?.LeaderName ?? string.Empty,
-                    GroupRendezvousName = group?.RendezvousName ?? string.Empty,
-                    GroupPullerName = group?.PullerName ?? string.Empty
-                    ,GroupRole = group?.MemberRole ?? string.Empty
-                });
+                bool isOnline = running && (liveSnapshotIsAuthoritative ? hasLiveStatus : !reader.IsDBNull(12) && reader.GetBoolean(12));
+                int level = hasLiveStatus ? live!.Level : reader.GetInt32(5);
+                string zoneName = hasLiveStatus ? live!.ZoneName ?? string.Empty : Str(reader, 6);
+                string rawActivity = hasLiveStatus ? live!.Activity ?? string.Empty : Str(reader, 7);
+                string currentGoal = hasLiveStatus ? live!.CurrentGoal ?? string.Empty : Str(reader, 8);
+                string targetName = hasLiveStatus ? live!.TargetName ?? string.Empty : Str(reader, 9);
+                string destination = hasLiveStatus ? live!.TravelDestination ?? string.Empty : Str(reader, 10);
+                string progress = hasLiveStatus ? live!.ObjectiveProgress ?? string.Empty : Str(reader, 11);
+                bots.Add(new BotRow(Str(reader, 1), RealmName(reader.GetInt32(2)), Str(reader, 3), Str(reader, 4), level, zoneName,
+                    FormatBotActivity(rawActivity, currentGoal, targetName, destination, progress, isOnline), isOnline, false));
             }
         }
         if (TableExists(connection, "bot_profiles"))
@@ -1875,36 +1322,12 @@ internal sealed partial class MainForm : Form
             using var reader = command.ExecuteReader();
             while (reader.Read())
             {
-                var classId = reader.GetInt32(1);
-                var classInfo = ClassInfo(classId);
-                bots.Add(new BotRow(null, reader.GetString(0), classInfo.Realm, "—", "—", classInfo.Name, reader.GetInt32(2), "With owner", "Companion", running && reader.GetBoolean(3), false, false, string.Empty, string.Empty, string.Empty, string.Empty,
-                    string.Empty, string.Empty, string.Empty, string.Empty));
+                var classInfo = ClassInfo(reader.GetInt32(1));
+                bots.Add(new BotRow(reader.GetString(0), classInfo.Realm, "—", classInfo.Name, reader.GetInt32(2), "With owner", "Companion",
+                    running && reader.GetBoolean(3), true));
             }
         }
 
-        active = bots.Count(bot => bot.IsOnline);
-        List<GroupRow> groups = bots
-            .Where(bot => bot.IsOnline && !bot.DeletionQueued && bot.GroupId.Length > 0)
-            .GroupBy(bot => bot.GroupId, StringComparer.Ordinal)
-            .Select(group =>
-            {
-                List<BotRow> members = group.ToList();
-                // Status writes are deliberately asynchronous. During the tiny
-                // boundary after a leader leaves, prefer a row whose published
-                // leader is actually present. Never advertise an absent bot as
-                // the active leader while the server elects and republishes.
-                BotRow first = members.First();
-                BotRow? coherent = members.FirstOrDefault(member => members.Any(candidate =>
-                    candidate.Name.Equals(member.GroupLeaderName, StringComparison.OrdinalIgnoreCase)));
-                BotRow source = coherent ?? first;
-                string leader = coherent != null ? source.GroupLeaderName : "Re-electing…";
-                return new GroupRow(group.Key, source.Realm, source.GroupPhase, source.GroupGoal, source.GroupStatus,
-                    leader, source.GroupRendezvousName, source.GroupPullerName, members);
-            })
-            // The server dissolves these immediately; avoid flashing stale
-            // one-member metadata during the asynchronous snapshot boundary.
-            .Where(group => group.Members.Count >= 2)
-            .ToList();
         var serverState = running ? "Running" : serverProcessPresent ? "Starting" : "Stopped";
         bool makeMeGm = false;
         if (TableExists(connection, "offline_local_options"))
@@ -1915,7 +1338,7 @@ internal sealed partial class MainForm : Form
         }
         bool rvrAnnouncements = ReadSwitch(connection, "rvr_battleground_announcements");
         bool pveAnnouncements = ReadSwitch(connection, "pve_realm_event_announcements");
-        return new DashboardSnapshot(serverState, bots, groups, active, memoryMb, botAiDelay, playerXpRate, botXpRate, makeMeGm, ReadRvrWorld(),
+        return new DashboardSnapshot(serverState, bots, memoryMb, botAiDelay, playerXpRate, botXpRate, makeMeGm,
             rvrAnnouncements, pveAnnouncements);
     }
 
@@ -1942,230 +1365,6 @@ internal sealed partial class MainForm : Form
             System.Globalization.CultureInfo.InvariantCulture, out double parsed) && parsed > 0
             ? parsed
             : fallback;
-    }
-
-    private static GroupMetadata? ParseGroupMetadata(string raw)
-    {
-        const string prefix = "offline-group-v1:";
-        if (string.IsNullOrWhiteSpace(raw) || !raw.StartsWith(prefix, StringComparison.Ordinal))
-            return null;
-        try
-        {
-            GroupMetadata? metadata = JsonSerializer.Deserialize<GroupMetadata>(raw[prefix.Length..]);
-            return string.IsNullOrWhiteSpace(metadata?.GroupId) ? null : metadata;
-        }
-        catch (JsonException)
-        {
-            return null;
-        }
-    }
-
-    private static void ApplyRvrStatusStyle(DataGridViewCellStyle style, string? status)
-    {
-        string state = status?.Trim() ?? string.Empty;
-        Color color = state.Contains("rally", StringComparison.OrdinalIgnoreCase) ? DaocTheme.GoldLight
-            : state.StartsWith("SIEGE", StringComparison.OrdinalIgnoreCase) || state.StartsWith("DROPPED", StringComparison.OrdinalIgnoreCase) || state.StartsWith("RAID", StringComparison.OrdinalIgnoreCase)
-                ? DaocTheme.Danger
-            : state.StartsWith("ESCORT", StringComparison.OrdinalIgnoreCase) || state.StartsWith("INTERCEPT", StringComparison.OrdinalIgnoreCase)
-                ? Color.FromArgb(196, 160, 240)
-            : DaocTheme.Text;
-        style.ForeColor = color;
-        // Selection must not replace the status color with the generic gold.
-        style.SelectionForeColor = color;
-        style.SelectionBackColor = Color.FromArgb(55, 49, 42);
-    }
-
-    private void RenderActiveRvr()
-    {
-        string realm = _rvrRealm.SelectedItem?.ToString() ?? "All realms";
-        string search = _rvrSearch.Text.Trim();
-        List<BotRow> activeRvr = _bots
-            .Where(bot => bot.IsOnline && !bot.DeletionQueued && bot.ObjectiveKind.Equals("RvR", StringComparison.OrdinalIgnoreCase))
-            .Where(bot => (realm == "All realms" || bot.Realm == realm) &&
-                (search.Length == 0 || $"{bot.Name} {bot.ClassName} {bot.ZoneName} {bot.Activity}".Contains(search, StringComparison.OrdinalIgnoreCase)))
-            .OrderBy(bot => bot.Realm, StringComparer.OrdinalIgnoreCase)
-            .ThenBy(bot => bot.GroupId.Length == 0 ? "~" : bot.GroupId, StringComparer.OrdinalIgnoreCase)
-            .ThenByDescending(bot => bot.Level)
-            .ThenBy(bot => bot.Name, StringComparer.OrdinalIgnoreCase)
-            .ToList();
-        object Key(BotRow bot) => _rvrSortProperty switch
-        {
-            "Level" => bot.Level,
-            "TaskRemaining" => bot.RemainingMilliseconds ?? long.MaxValue,
-            _ => typeof(BotRow).GetProperty(_rvrSortProperty)?.GetValue(bot)?.ToString() ?? bot.Name
-        };
-        activeRvr = (_rvrSortAscending ? activeRvr.OrderBy(Key) : activeRvr.OrderByDescending(Key)).ThenBy(bot => bot.Name).ToList();
-        _rvrSource.DataSource = activeRvr;
-        _rvrSource.ResetBindings(false);
-        foreach (DataGridViewColumn column in _rvrGrid.Columns)
-            column.HeaderCell.SortGlyphDirection = column.DataPropertyName == _rvrSortProperty
-                ? _rvrSortAscending ? SortOrder.Ascending : SortOrder.Descending : SortOrder.None;
-        RenderRealmEvents();
-        _rvrUpdated.Text = _rvrWorld == null ? "REALM EVENTS — awaiting the server's first snapshot"
-            : $"REALM EVENTS  ·  {(_rvrServerRunning ? DateTime.UtcNow - _rvrWorld.UpdatedUtc > TimeSpan.FromMinutes(6) ? "Old snapshot" : "Snapshot" : "Server stopped — last known state")} {_rvrWorld.UpdatedUtc.ToLocalTime():g}  ·  Red: battle/drop  ·  Purple: relic carrier  ·  Gold: rally";
-    }
-
-    private RvrWorldSnapshot? ReadRvrWorld()
-    {
-        try
-        {
-            string path = Path.Combine(_serverDirectory, "rvr-world.json");
-            if (!File.Exists(path) || new FileInfo(path).Length > 4_000_000) return null;
-            var snapshot = System.Text.Json.JsonSerializer.Deserialize<RvrWorldSnapshot>(File.ReadAllText(path));
-            _keepRelicResetUtc ??= KeepRelicReset.ReadResetUtc(_database);
-            return snapshot?.UpdatedUtc.ToUniversalTime() < _keepRelicResetUtc.Value ? null : snapshot;
-        }
-        catch (SQLiteException) { return null; }
-        catch (IOException) { return null; }
-        catch (System.Text.Json.JsonException) { return null; }
-    }
-
-    private void ApplyFilter()
-    {
-        var realm = _realmFilter.SelectedItem?.ToString() ?? "All realms";
-        var search = _search.Text.Trim();
-        IEnumerable<BotRow> filtered = _bots.Where(bot =>
-            (!_onlineOnly.Checked || bot.IsOnline) &&
-            (realm == "All realms" || bot.Realm == realm) &&
-            (search.Length == 0 || $"{bot.Name} {bot.Realm} {bot.RaceName} {bot.Gender} {bot.ClassName} {bot.ZoneName} {bot.Activity}".Contains(search, StringComparison.OrdinalIgnoreCase)));
-        _botSource.DataSource = SortBots(filtered).ToList();
-        _botSource.ResetBindings(false);
-        UpdateBotSortGlyph();
-    }
-
-    private void SortBotsByColumn(int columnIndex)
-    {
-        if (columnIndex < 0 || columnIndex >= _grid.Columns.Count)
-            return;
-
-        string property = _grid.Columns[columnIndex].DataPropertyName;
-        if (string.IsNullOrWhiteSpace(property))
-            return;
-
-        if (_botSortProperty.Equals(property, StringComparison.Ordinal))
-            _botSortAscending = !_botSortAscending;
-        else
-        {
-            _botSortProperty = property;
-            _botSortAscending = true;
-        }
-
-        ApplyFilter();
-    }
-
-    private IEnumerable<BotRow> SortBots(IEnumerable<BotRow> bots)
-    {
-        static IOrderedEnumerable<BotRow> TextAscending(IEnumerable<BotRow> rows, Func<BotRow, string> selector) =>
-            rows.OrderBy(selector, StringComparer.OrdinalIgnoreCase).ThenBy(bot => bot.Name, StringComparer.OrdinalIgnoreCase);
-        static IOrderedEnumerable<BotRow> TextDescending(IEnumerable<BotRow> rows, Func<BotRow, string> selector) =>
-            rows.OrderByDescending(selector, StringComparer.OrdinalIgnoreCase).ThenBy(bot => bot.Name, StringComparer.OrdinalIgnoreCase);
-
-        return (_botSortProperty, _botSortAscending) switch
-        {
-            ("TaskRemaining", true) => bots.OrderBy(bot => bot.RemainingMilliseconds ?? long.MaxValue).ThenBy(bot => bot.Name, StringComparer.OrdinalIgnoreCase),
-            ("TaskRemaining", false) => bots.OrderByDescending(bot => bot.RemainingMilliseconds ?? -1).ThenBy(bot => bot.Name, StringComparer.OrdinalIgnoreCase),
-            ("Level", true) => bots.OrderBy(bot => bot.Level).ThenBy(bot => bot.Name, StringComparer.OrdinalIgnoreCase),
-            ("Level", false) => bots.OrderByDescending(bot => bot.Level).ThenBy(bot => bot.Name, StringComparer.OrdinalIgnoreCase),
-            ("BotId", true) => bots.OrderBy(bot => bot.BotId).ThenBy(bot => bot.Name, StringComparer.OrdinalIgnoreCase),
-            ("BotId", false) => bots.OrderByDescending(bot => bot.BotId).ThenBy(bot => bot.Name, StringComparer.OrdinalIgnoreCase),
-            ("State", true) => TextAscending(bots, bot => bot.State),
-            ("State", false) => TextDescending(bots, bot => bot.State),
-            ("Realm", true) => TextAscending(bots, bot => bot.Realm),
-            ("Realm", false) => TextDescending(bots, bot => bot.Realm),
-            ("RaceName", true) => TextAscending(bots, bot => bot.RaceName),
-            ("RaceName", false) => TextDescending(bots, bot => bot.RaceName),
-            ("Gender", true) => TextAscending(bots, bot => bot.Gender),
-            ("Gender", false) => TextDescending(bots, bot => bot.Gender),
-            ("ClassName", true) => TextAscending(bots, bot => bot.ClassName),
-            ("ClassName", false) => TextDescending(bots, bot => bot.ClassName),
-            ("ZoneName", true) => TextAscending(bots, bot => bot.ZoneName),
-            ("ZoneName", false) => TextDescending(bots, bot => bot.ZoneName),
-            ("Activity", true) => TextAscending(bots, bot => bot.Activity),
-            ("Activity", false) => TextDescending(bots, bot => bot.Activity),
-            (_, true) => TextAscending(bots, bot => bot.Name),
-            _ => TextDescending(bots, bot => bot.Name),
-        };
-    }
-
-    private void UpdateBotSortGlyph()
-    {
-        foreach (DataGridViewColumn column in _grid.Columns)
-        {
-            column.HeaderCell.SortGlyphDirection = column.DataPropertyName.Equals(_botSortProperty, StringComparison.Ordinal)
-                ? _botSortAscending ? SortOrder.Ascending : SortOrder.Descending
-                : SortOrder.None;
-        }
-    }
-
-    private void ApplyAuctionFilter()
-    {
-        var search = _auctionSearch.Text.Trim();
-        string realm = _auctionRealmTabs.SelectedTab?.Text ?? "Albion";
-        IEnumerable<AuctionRow> filtered = _auctions.Where(row => row.State.Equals(realm, StringComparison.OrdinalIgnoreCase) &&
-            (search.Length == 0 || $"{row.ItemName} {row.Seller} {row.State}".Contains(search, StringComparison.OrdinalIgnoreCase)));
-        _auctionSource.DataSource = SortAuctions(filtered).ToList();
-        _auctionSource.ResetBindings(false);
-        UpdateAuctionSortGlyph();
-    }
-
-    private void SortAuctionsByColumn(int columnIndex)
-    {
-        if (columnIndex < 0 || columnIndex >= _auctionGrid.Columns.Count)
-            return;
-
-        string property = _auctionGrid.Columns[columnIndex].DataPropertyName;
-        if (string.IsNullOrWhiteSpace(property))
-            return;
-
-        if (_auctionSortProperty.Equals(property, StringComparison.Ordinal))
-            _auctionSortAscending = !_auctionSortAscending;
-        else
-        {
-            _auctionSortProperty = property;
-            _auctionSortAscending = true;
-        }
-
-        ApplyAuctionFilter();
-    }
-
-    private IEnumerable<AuctionRow> SortAuctions(IEnumerable<AuctionRow> rows)
-    {
-        static IOrderedEnumerable<AuctionRow> TextAscending(IEnumerable<AuctionRow> source, Func<AuctionRow, string> selector) =>
-            source.OrderBy(selector, StringComparer.OrdinalIgnoreCase)
-                .ThenBy(row => row.ItemName, StringComparer.OrdinalIgnoreCase);
-        static IOrderedEnumerable<AuctionRow> TextDescending(IEnumerable<AuctionRow> source, Func<AuctionRow, string> selector) =>
-            source.OrderByDescending(selector, StringComparer.OrdinalIgnoreCase)
-                .ThenBy(row => row.ItemName, StringComparer.OrdinalIgnoreCase);
-
-        return (_auctionSortProperty, _auctionSortAscending) switch
-        {
-            ("ItemLevel", true) => rows.OrderBy(row => row.ItemLevel).ThenBy(row => row.ItemName, StringComparer.OrdinalIgnoreCase),
-            ("ItemLevel", false) => rows.OrderByDescending(row => row.ItemLevel).ThenBy(row => row.ItemName, StringComparer.OrdinalIgnoreCase),
-            ("Quantity", true) => rows.OrderBy(row => row.Quantity).ThenBy(row => row.ItemName, StringComparer.OrdinalIgnoreCase),
-            ("Quantity", false) => rows.OrderByDescending(row => row.Quantity).ThenBy(row => row.ItemName, StringComparer.OrdinalIgnoreCase),
-            ("Buyout", true) => rows.OrderBy(row => row.BuyoutCopper).ThenBy(row => row.ItemName, StringComparer.OrdinalIgnoreCase),
-            ("Buyout", false) => rows.OrderByDescending(row => row.BuyoutCopper).ThenBy(row => row.ItemName, StringComparer.OrdinalIgnoreCase),
-            ("Seller", true) => TextAscending(rows, row => row.Seller),
-            ("Seller", false) => TextDescending(rows, row => row.Seller),
-            ("CurrentBid", true) => TextAscending(rows, row => row.CurrentBid),
-            ("CurrentBid", false) => TextDescending(rows, row => row.CurrentBid),
-            ("Expires", true) => TextAscending(rows, row => row.Expires),
-            ("Expires", false) => TextDescending(rows, row => row.Expires),
-            ("State", true) => TextAscending(rows, row => row.State),
-            ("State", false) => TextDescending(rows, row => row.State),
-            (_, true) => TextAscending(rows, row => row.ItemName),
-            _ => TextDescending(rows, row => row.ItemName),
-        };
-    }
-
-    private void UpdateAuctionSortGlyph()
-    {
-        foreach (DataGridViewColumn column in _auctionGrid.Columns)
-        {
-            column.HeaderCell.SortGlyphDirection = column.DataPropertyName.Equals(_auctionSortProperty, StringComparison.Ordinal)
-                ? _auctionSortAscending ? SortOrder.Ascending : SortOrder.Descending
-                : SortOrder.None;
-        }
     }
 
     // "VERSION 0.35b" with the custom Sluaghbinder class (the default), "VERSION 0.35" in the
@@ -2200,490 +1399,7 @@ internal sealed partial class MainForm : Form
         return value is not string text || !text.Trim().Equals("false", StringComparison.OrdinalIgnoreCase);
     }
 
-    private IReadOnlyList<BotCharacterGenerator.Identity> GenerateBotCharacters(int realm, int count, int level = 1)
-    {
-        if (!File.Exists(_database))
-            throw new InvalidOperationException("The prepared world database is missing.");
-        if (count is not (1 or 10 or 100))
-            throw new ArgumentOutOfRangeException(nameof(count));
-        if (level is not (1 or 50)) throw new ArgumentOutOfRangeException(nameof(level));
-
-        using var connection = new SQLiteConnection($"Data Source={_database};Version=3;Pooling=False;Default Timeout=10");
-        connection.Open();
-        using (var busy = connection.CreateCommand())
-        {
-            busy.CommandText = "PRAGMA busy_timeout=10000; PRAGMA foreign_keys=OFF;";
-            busy.ExecuteNonQuery();
-        }
-
-        using var transaction = connection.BeginTransaction();
-        var reserved = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        using (var names = connection.CreateCommand())
-        {
-            names.Transaction = transaction;
-            names.CommandText = "SELECT Name FROM offline_world_bots UNION SELECT Name FROM DOLCharacters";
-            using var reader = names.ExecuteReader();
-            while (reader.Read()) reserved.Add(reader.GetString(0));
-        }
-
-        bool allowSluaghbinder = SluaghbinderEnabled(connection, transaction);
-        PopulationRoster.EnsureColumns(connection);
-        // lore names (bot_names.json) when the name parts are installed; the old generator otherwise
-        OfflineDaoc.Population.BotLoreNames? lore = null;
-        if (File.Exists(PopulationRoster.NamesFile(_root)))
-        {
-            lore = OfflineDaoc.Population.BotLoreNames.Load(PopulationRoster.NamesFile(_root));
-            using var mobs = connection.CreateCommand();
-            mobs.Transaction = transaction;
-            mobs.CommandText = "SELECT DISTINCT Name FROM Mob";
-            var npcNames = new List<string>();
-            using (var reader = mobs.ExecuteReader())
-                while (reader.Read()) if (!reader.IsDBNull(0)) npcNames.Add(reader.GetString(0));
-            lore.Reserve(reserved.Concat(npcNames));
-        }
-        OfflineDaoc.Population.PopulationKnobs knobs = PopulationRoster.ReadKnobs(connection, transaction);
-        var identities = new List<BotCharacterGenerator.Identity>(count);
-        for (int index = 0; index < count; index++)
-        {
-            BotCharacterGenerator.Identity identity = BotCharacterGenerator.Generate(realm, reserved, allowSluaghbinder);
-            if (lore?.Generate(identity.RaceId, identity.Gender, Random.Shared) is { } loreName)
-                identity = identity with { Name = loreName };
-            var persona = OfflineDaoc.Population.BotPersona.Roll(Random.Shared, identity.ClassId, knobs.CasualPct, knobs.TryhardPct);
-            BotStartingLocation start = level == 50
-                ? CapitalBotStartingLocation(identity.Realm)
-                : ChooseBotStartingLocation(connection, transaction, identity.Realm, identity.RaceId, identity.ClassId);
-            identities.Add(identity);
-            string now = DateTime.UtcNow.ToString("O");
-            using var insert = connection.CreateCommand();
-            insert.Transaction = transaction;
-            insert.CommandText = """
-                INSERT INTO offline_world_bots
-                    (Name, Realm, ClassId, ClassName, RaceId, RaceName, Gender, Level, Experience, RealmPoints,
-                     ZoneName, Activity, IsOnline, IsAlive, LastUpdateUtc, MoneyCopper, InventoryRevision,
-                     ZoneId, X, Y, Z, RegionId, Health, Mana, Endurance, BindRegionId, BindX, BindY, BindZ,
-                     CurrentGoal, ObjectiveProgress, LastMeaningfulProgressUtc, IsRetired, PersonaJson, HasArrived)
-                VALUES
-                    (@name, @realm, @classId, @className, @raceId, @raceName, @gender, @level, @xp, 0,
-                     @zoneName, 'Queued at randomized starting location', 0, 1, @now, @money, 0,
-                     @zoneId, @x, @y, @z, @region, 1, 0, 0, @region, @x, @y, @z,
-                     'Awaiting staggered login queue', @placement, @now, 0, @persona, 1)
-                """;
-            insert.Parameters.AddWithValue("@persona", persona.ToJson());
-            insert.Parameters.AddWithValue("@name", identity.Name);
-            insert.Parameters.AddWithValue("@level", level);
-            insert.Parameters.AddWithValue("@xp", level == 50 ? 169999999950L : 0L);
-            insert.Parameters.AddWithValue("@money", level == 50 ? 100000000L : 0L);
-            insert.Parameters.AddWithValue("@realm", identity.Realm);
-            insert.Parameters.AddWithValue("@classId", identity.ClassId);
-            insert.Parameters.AddWithValue("@className", identity.ClassName);
-            insert.Parameters.AddWithValue("@raceId", identity.RaceId);
-            insert.Parameters.AddWithValue("@raceName", identity.RaceName);
-            insert.Parameters.AddWithValue("@gender", identity.Gender);
-            insert.Parameters.AddWithValue("@now", now);
-            insert.Parameters.AddWithValue("@region", start.RegionId);
-            insert.Parameters.AddWithValue("@x", start.X);
-            insert.Parameters.AddWithValue("@y", start.Y);
-            insert.Parameters.AddWithValue("@z", start.Z);
-            insert.Parameters.AddWithValue("@zoneId", start.ZoneId);
-            insert.Parameters.AddWithValue("@zoneName", level == 50 ? start.ZoneName : start.RegionId is 51 or 151 or 181
-                ? "Shrouded Isles starting area"
-                : "Classic starting area");
-            insert.Parameters.AddWithValue("@placement",
-                $"Launcher assigned a realm/race/class-valid random start in region {start.RegionId} before server startup");
-            insert.ExecuteNonQuery();
-            if (level == 50)
-            {
-                long botId = connection.LastInsertRowId;
-                using var gear = connection.CreateCommand();
-                gear.Transaction = transaction;
-                gear.CommandText = """
-                    INSERT INTO Inventory (Inventory_ID,OwnerID,ITemplate_Id,SlotPosition,Count,Condition,Durability,LastTimeRowUpdated)
-                    SELECT lower(hex(randomblob(16))),@owner,l.TemplateId,l.SlotPosition,1,t.MaxCondition,t.MaxDurability,@now
-                    FROM offline_level50_loadouts l JOIN ItemTemplate t ON t.Id_nb=l.TemplateId WHERE l.ClassId=@class
-                    """;
-                gear.Parameters.AddWithValue("@owner", $"offlinebot:{botId}");
-                gear.Parameters.AddWithValue("@now", now);
-                gear.Parameters.AddWithValue("@class", identity.ClassId);
-                if (gear.ExecuteNonQuery() < 15) throw new InvalidOperationException("The level-50 class template is missing or incomplete. No bots were added.");
-            }
-        }
-
-        UpdatePopulationTarget(connection, transaction);
-        transaction.Commit();
-        return identities;
-    }
-
-    private sealed record BotStartingLocation(int RegionId, int X, int Y, int Z, int ZoneId = 0, string ZoneName = "");
-
-    // Match the server's established capital recovery anchors. Its normal
-    // login validation grounds these positions on the current navmesh.
-    private static BotStartingLocation CapitalBotStartingLocation(int realm) => realm switch
-    {
-        1 => new(10, 35990, 30298, 8000, 26, "City of Camelot"),
-        2 => new(101, 32020, 28294, 8819, 120, "Jordheim"),
-        3 => new(201, 33197, 31200, 8000, 209, "Tir na Nog"),
-        _ => throw new ArgumentOutOfRangeException(nameof(realm)),
-    };
-
-    private static BotStartingLocation ChooseBotStartingLocation(
-        SQLiteConnection connection,
-        SQLiteTransaction transaction,
-        int realm,
-        int raceId,
-        int classId)
-    {
-        using var command = connection.CreateCommand();
-        command.Transaction = transaction;
-        command.CommandText = """
-            SELECT Region, XPos, YPos, ZPos
-            FROM StartupLocation
-            WHERE MinVersion <= 168
-              AND (RealmID=0 OR RealmID=@realm)
-              AND (RaceID=0 OR RaceID=@race)
-              AND (ClassID=0 OR ClassID=@class)
-              AND (XPos<>0 OR YPos<>0 OR ZPos<>0)
-              AND ((@realm=1 AND Region IN (1,51))
-                OR (@realm=2 AND Region IN (100,151))
-                OR (@realm=3 AND Region IN (200,181)))
-            GROUP BY Region, XPos, YPos, ZPos
-            """;
-        command.Parameters.AddWithValue("@realm", realm);
-        command.Parameters.AddWithValue("@race", raceId);
-        command.Parameters.AddWithValue("@class", classId);
-
-        var starts = new List<BotStartingLocation>();
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-        {
-            starts.Add(new BotStartingLocation(
-                reader.GetInt32(0), reader.GetInt32(1), reader.GetInt32(2), reader.GetInt32(3)));
-        }
-
-        if (starts.Count == 0)
-        {
-            throw new InvalidOperationException(
-                $"No authoritative Classic/Shrouded Isles starting location exists for realm {realm}, race {raceId}, class {classId}. No capital fallback was used.");
-        }
-
-        return starts[Random.Shared.Next(starts.Count)];
-    }
-
-    private async Task DeleteSelectedBotAsync()
-    {
-        BotRow? bot = SelectedBot();
-        bool serverRunning = IsServerRunning() || FindExactServerProcess() is not null;
-        if (bot?.CanDelete != true || bot.BotId is null || bot.DeletionQueued && serverRunning)
-            return;
-
-        string warning = $"Permanently delete {bot.Name}, the level {bot.Level} {bot.RaceName} {bot.ClassName}?\n\n" +
-                         "This removes the character, equipment, backpack, bank contents, coins, and Realm Exchange listings. This cannot be undone.";
-        if (MessageBox.Show(this, warning, "Delete bot character forever", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
-            return;
-
-        try
-        {
-            bool queued = QueueOrDeleteBot(bot.BotId.Value);
-            await RefreshDashboardAsync();
-            MessageBox.Show(this,
-                queued ? $"{bot.Name} was marked for deletion. The server will boot the live bot first, then permanently remove its character data." : $"{bot.Name} and all owned character data were permanently deleted.",
-                queued ? "Deletion queued" : "Character deleted", MessageBoxButtons.OK,
-                queued ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
-        }
-        catch (Exception exception)
-        {
-            MessageBox.Show(this, exception.Message, "Unable to delete character", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
-
-    private async Task TeleportToSelectedBotAsync()
-    {
-        BotRow? bot = SelectedBot();
-        if (bot is not { BotId: not null, IsOnline: true, DeletionQueued: false } || !IsServerRunning())
-        {
-            MessageBox.Show(this, "The server and selected playerbot must both be online.", "Teleport unavailable",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-            return;
-        }
-
-        try
-        {
-            string account = ReadCredentials().Account;
-            await Task.Run(() => QueueTeleportCommand(bot.BotId.Value, account));
-            _footer.Text = $"Teleport requested — your logged-in character will move to {bot.Name}.";
-        }
-        catch (Exception exception)
-        {
-            MessageBox.Show(this, exception.Message, "Unable to teleport", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
-
-    private void QueueTeleportCommand(long botId, string account)
-    {
-        using var connection = new SQLiteConnection($"Data Source={_database};Version=3;Pooling=False;Default Timeout=5");
-        connection.Open();
-        InsertOrReplaceTeleportCommand(connection, botId, account, DateTime.UtcNow);
-    }
-
-    internal static void InsertOrReplaceTeleportCommand(SQLiteConnection connection, long botId, string account, DateTime requestedUtc)
-    {
-        if (connection == null || connection.State != System.Data.ConnectionState.Open)
-            throw new InvalidOperationException("The local game database is not open.");
-        if (string.IsNullOrWhiteSpace(account))
-            throw new InvalidOperationException("The launcher account is not configured.");
-        if (!TableExists(connection, "offline_world_bots") || !TableExists(connection, "offline_bot_commands") ||
-            !ColumnExists(connection, "offline_bot_commands", "RequestedByAccount"))
-            throw new InvalidOperationException("The updated server is still starting. Wait until Enter Realm is available, then try again.");
-
-        using var transaction = connection.BeginTransaction();
-        using (var target = connection.CreateCommand())
-        {
-            target.Transaction = transaction;
-            target.CommandText = "SELECT COUNT(*) FROM offline_world_bots WHERE BotId=@id AND IsOnline=1 AND IsRetired=0";
-            target.Parameters.AddWithValue("@id", botId);
-            if (Convert.ToInt32(target.ExecuteScalar()) != 1)
-                throw new InvalidOperationException("The selected playerbot is no longer online.");
-        }
-
-        string now = requestedUtc.ToString("O");
-        int replaced;
-        using (var replace = connection.CreateCommand())
-        {
-            replace.Transaction = transaction;
-            replace.CommandText = """
-                UPDATE offline_bot_commands
-                SET BotId=@id, RequestedUtc=@now, State='Pending', CompletedUtc=NULL, Error=NULL
-                WHERE CommandId = (
-                    SELECT CommandId FROM offline_bot_commands
-                    WHERE CommandType='TeleportToBot' AND RequestedByAccount=@account AND State<>'Processing'
-                    ORDER BY CASE WHEN State='Pending' THEN 0 ELSE 1 END, CommandId DESC
-                    LIMIT 1)
-                """;
-            replace.Parameters.AddWithValue("@id", botId);
-            replace.Parameters.AddWithValue("@now", now);
-            replace.Parameters.AddWithValue("@account", account.Trim());
-            replaced = replace.ExecuteNonQuery();
-        }
-
-        if (replaced == 0)
-        {
-            using var insert = connection.CreateCommand();
-            insert.Transaction = transaction;
-            insert.CommandText = """
-                INSERT INTO offline_bot_commands
-                    (BotId, CommandType, RequestedUtc, State, RequestedByAccount)
-                VALUES (@id, 'TeleportToBot', @now, 'Pending', @account)
-                """;
-            insert.Parameters.AddWithValue("@id", botId);
-            insert.Parameters.AddWithValue("@now", now);
-            insert.Parameters.AddWithValue("@account", account.Trim());
-            insert.ExecuteNonQuery();
-        }
-
-        transaction.Commit();
-    }
-
-    private async Task DeleteAllBotsAsync()
-    {
-        bool serverRunning = IsServerRunning() || FindExactServerProcess() is not null;
-        int count = _bots.Count(bot => bot.BotId.HasValue && (!bot.DeletionQueued || !serverRunning));
-        if (count <= 0)
-            return;
-
-        string warning = $"Are you sure you want to permanently delete all {count:N0} bot characters?\n\n" +
-                         "This removes every bot's character progress, equipment, backpack, bank contents, coins, and associated Realm Exchange records. " +
-                         "Your player account and player characters are not affected. This cannot be undone.";
-        if (MessageBox.Show(this, warning, "Delete every bot forever?", MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
-            return;
-
-        try
-        {
-            bool queued = QueueOrDeleteAllBots();
-            await RefreshDashboardAsync();
-            MessageBox.Show(this,
-                queued
-                    ? "All bot characters were marked for permanent deletion. The running server will remove each live world actor before deleting its saved data."
-                    : "All bot characters and all of their owned data were permanently deleted.",
-                queued ? "Delete-all queued" : "All bots deleted", MessageBoxButtons.OK,
-                queued ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
-        }
-        catch (Exception exception)
-        {
-            MessageBox.Show(this, exception.Message, "Unable to delete all bots", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
-
-    private bool QueueOrDeleteBot(long botId)
-    {
-        using var connection = new SQLiteConnection($"Data Source={_database};Version=3;Pooling=False;Default Timeout=10");
-        connection.Open();
-        using var transaction = connection.BeginTransaction();
-        bool serverRunning = IsServerRunning() || FindExactServerProcess() is not null;
-        if (serverRunning)
-        {
-            using var retire = connection.CreateCommand();
-            retire.Transaction = transaction;
-            retire.CommandText = "UPDATE offline_world_bots SET IsRetired=1, Activity='Deletion requested', CurrentGoal='', LastUpdateUtc=@now WHERE BotId=@id";
-            retire.Parameters.AddWithValue("@id", botId);
-            retire.Parameters.AddWithValue("@now", DateTime.UtcNow.ToString("O"));
-            if (retire.ExecuteNonQuery() != 1)
-                throw new InvalidOperationException("The selected character no longer exists.");
-
-            using var queue = connection.CreateCommand();
-            queue.Transaction = transaction;
-            queue.CommandText = "INSERT INTO offline_bot_commands (BotId, CommandType, RequestedUtc, State) VALUES (@id, 'Delete', @now, 'Pending')";
-            queue.Parameters.AddWithValue("@id", botId);
-            queue.Parameters.AddWithValue("@now", DateTime.UtcNow.ToString("O"));
-            queue.ExecuteNonQuery();
-        }
-        else
-        {
-            PurgeBotData(connection, transaction, botId);
-        }
-
-        UpdatePopulationTarget(connection, transaction);
-        transaction.Commit();
-        return serverRunning;
-    }
-
-    private bool QueueOrDeleteAllBots()
-    {
-        using var connection = new SQLiteConnection($"Data Source={_database};Version=3;Pooling=False;Default Timeout=10");
-        connection.Open();
-        using var transaction = connection.BeginTransaction();
-        bool serverRunning = IsServerRunning() || FindExactServerProcess() is not null;
-        string now = DateTime.UtcNow.ToString("O");
-        if (serverRunning)
-        {
-            using (var queue = connection.CreateCommand())
-            {
-                queue.Transaction = transaction;
-                queue.CommandText = """
-                    INSERT INTO offline_bot_commands (BotId, CommandType, RequestedUtc, State)
-                    SELECT b.BotId, 'Delete', @now, 'Pending'
-                    FROM offline_world_bots b
-                    WHERE b.IsRetired=0
-                      AND NOT EXISTS (
-                          SELECT 1 FROM offline_bot_commands c
-                          WHERE c.BotId=b.BotId AND c.CommandType='Delete' AND c.State IN ('Pending','Processing'))
-                    """;
-                queue.Parameters.AddWithValue("@now", now);
-                queue.ExecuteNonQuery();
-            }
-
-            using var retire = connection.CreateCommand();
-            retire.Transaction = transaction;
-            retire.CommandText = "UPDATE offline_world_bots SET IsRetired=1, Activity='Deletion requested', CurrentGoal='', LastUpdateUtc=@now WHERE IsRetired=0";
-            retire.Parameters.AddWithValue("@now", now);
-            retire.ExecuteNonQuery();
-        }
-        else
-        {
-            foreach (string sql in new[]
-            {
-                "DELETE FROM Inventory WHERE OwnerID LIKE 'offlinebot:%'",
-                "DELETE FROM offline_auction_escrow WHERE BidderBotId IN (SELECT BotId FROM offline_world_bots)",
-                "DELETE FROM offline_auction_ledger WHERE SellerBotId IN (SELECT BotId FROM offline_world_bots) OR BuyerBotId IN (SELECT BotId FROM offline_world_bots)",
-                "DELETE FROM offline_auction_listings WHERE SellerBotId IN (SELECT BotId FROM offline_world_bots) OR HighBidderBotId IN (SELECT BotId FROM offline_world_bots)",
-                "DELETE FROM offline_bot_commands WHERE BotId IN (SELECT BotId FROM offline_world_bots)",
-                "DELETE FROM offline_world_bots",
-            })
-            {
-                using var command = connection.CreateCommand();
-                command.Transaction = transaction;
-                command.CommandText = sql;
-                command.ExecuteNonQuery();
-            }
-        }
-
-        UpdatePopulationTarget(connection, transaction);
-        transaction.Commit();
-        return serverRunning;
-    }
-
-    private static void PurgeBotData(SQLiteConnection connection, SQLiteTransaction transaction, long botId)
-    {
-        string owner = $"offlinebot:{botId}";
-        foreach (string sql in new[]
-        {
-            "DELETE FROM Inventory WHERE OwnerID=@owner",
-            "DELETE FROM offline_auction_escrow WHERE BidderBotId=@id",
-            "DELETE FROM offline_auction_ledger WHERE SellerBotId=@id OR BuyerBotId=@id",
-            "DELETE FROM offline_auction_listings WHERE SellerBotId=@id OR HighBidderBotId=@id",
-            "DELETE FROM offline_bot_commands WHERE BotId=@id",
-            "DELETE FROM offline_world_bots WHERE BotId=@id",
-        })
-        {
-            using var command = connection.CreateCommand();
-            command.Transaction = transaction;
-            command.CommandText = sql;
-            command.Parameters.AddWithValue("@id", botId);
-            command.Parameters.AddWithValue("@owner", owner);
-            command.ExecuteNonQuery();
-        }
-    }
-
-    private static void UpdatePopulationTarget(SQLiteConnection connection, SQLiteTransaction transaction)
-    {
-        int count;
-        using (var countCommand = connection.CreateCommand())
-        {
-            countCommand.Transaction = transaction;
-            countCommand.CommandText = "SELECT COUNT(*) FROM offline_world_bots WHERE IsRetired=0";
-            count = Convert.ToInt32(countCommand.ExecuteScalar());
-        }
-        int target = count;
-        using (var settings = connection.CreateCommand())
-        {
-            settings.Transaction = transaction;
-            settings.CommandText = "UPDATE offline_population_settings SET Value=CASE Key WHEN 'PopulationEnabled' THEN @enabled WHEN 'ActiveTarget' THEN @target WHEN 'HardActiveCap' THEN '0' ELSE Value END WHERE Key IN ('PopulationEnabled','ActiveTarget','HardActiveCap')";
-            settings.Parameters.AddWithValue("@enabled", count > 0 ? "true" : "false");
-            settings.Parameters.AddWithValue("@target", target.ToString());
-            settings.ExecuteNonQuery();
-        }
-        using (var serverProperties = connection.CreateCommand())
-        {
-            serverProperties.Transaction = transaction;
-            serverProperties.CommandText = "UPDATE ServerProperty SET Value=CASE Key WHEN 'population_enabled' THEN @enabled WHEN 'active_target' THEN @target WHEN 'hard_active_cap' THEN '0' ELSE Value END WHERE Key IN ('population_enabled','active_target','hard_active_cap')";
-            serverProperties.Parameters.AddWithValue("@enabled", count > 0 ? "true" : "false");
-            serverProperties.Parameters.AddWithValue("@target", target.ToString());
-            serverProperties.ExecuteNonQuery();
-        }
-    }
-
-    private BotRow? SelectedBot() => _grid.CurrentRow?.DataBoundItem as BotRow;
-
-    private void UpdateDeleteButton()
-    {
-        bool serverRunning = IsServerRunning() || FindExactServerProcess() is not null;
-        if (_deleteBotButton != null)
-            _deleteBotButton.Enabled = SelectedBot() is { CanDelete: true } selected &&
-                                       (!selected.DeletionQueued || !serverRunning);
-        if (_deleteAllBotsButton != null)
-            _deleteAllBotsButton.Enabled = !serverRunning && !_switchingWorld && File.Exists(_database);
-    }
-
-    private void SelectBot(string name)
-    {
-        foreach (DataGridViewRow row in _grid.Rows)
-        {
-            if (row.DataBoundItem is BotRow bot && bot.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
-            {
-                row.Selected = true;
-                _grid.CurrentCell = row.Cells[0];
-                break;
-            }
-        }
-    }
-
-    private BotGoalsSettingsControl? _botGoalsSettings;
-
-    private bool BotGoalsServerStopped()
-    {
-        if (_stoppingServer || _serverProcess is { HasExited: false } || IsServerRunning()) return false;
-        using var process = FindExactServerProcess();
-        return process is null;
-    }
+    // ---------------------------------------------------------------- the server
 
     private void StartServer()
     {
@@ -2691,18 +1407,8 @@ internal sealed partial class MainForm : Form
         // and the TCP listener coming online.  Without it, a second click can
         // start another CoreServer while the first one is still loading the
         // world, and both processes then contend for the same SQLite database.
-        if (_switchingWorld || _resettingKeepsRelics || _savingXpRates || _cloudBusy || _cloudBlocked || _serverProcess is { HasExited: false } || IsServerRunning() || FindExactServerProcess() is not null) return;
-        if (_botGoalsSettings?.HasUnsavedChanges == true)
-        {
-            MessageBox.Show(this, "Save or undo your edits in Bot Goals Setting before starting the server.", "Unsaved bot goals");
-            return;
-        }
-        try { OfflineDaoc.Configuration.BotGoalSettings.Load(Path.Combine(_serverDirectory, OfflineDaoc.Configuration.BotGoalSettings.FileName)); }
-        catch (Exception ex)
-        {
-            MessageBox.Show(this, "Correct Bot Goals Setting before starting:\n" + ex.Message, "Invalid bot goals");
-            return;
-        }
+        if (_switchingWorld || _savingXpRates || _cloudBusy || _cloudBlocked || _serverProcess is { HasExited: false } || IsServerRunning() || FindExactServerProcess() is not null) return;
+        RetireBotGoalsFile();                            // (bots use the built-in planner: never a stale bot-goals.json)
         if (!File.Exists(_serverExecutable))
         {
             MessageBox.Show(this, "The compiled server package is missing.", "Cannot start", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -2776,6 +1482,7 @@ internal sealed partial class MainForm : Form
         _startButton.Enabled = false;
         _stopButton.Enabled = false;
         _playButton.Enabled = false;
+        ShowServerButtons(serverUp: true);
         _footer.Text = "Server is starting — Enter Realm will unlock automatically when it is ready…";
     }
 
@@ -2847,6 +1554,7 @@ internal sealed partial class MainForm : Form
         _startButton.Enabled = false;
         _stopButton.Enabled = false;
         _playButton.Enabled = false;
+        ShowServerButtons(serverUp: true);
         _footer.Text = "Server is shutting down safely…";
     }
 
@@ -3213,124 +1921,45 @@ internal sealed partial class MainForm : Form
         return isOnline ? live : $"Parked — resumes {live}";
     }
 
-    internal static string FormatCopper(long copper)
-    {
-        long platinum = copper / 1_000_000;
-        long gold = copper % 1_000_000 / 10_000;
-        long silver = copper % 10_000 / 100;
-        long remainder = copper % 100;
-        var parts = new List<string>(4);
-        if (platinum > 0) parts.Add($"{platinum}p");
-        if (gold > 0) parts.Add($"{gold}g");
-        if (silver > 0) parts.Add($"{silver}s");
-        if (remainder > 0 || parts.Count == 0) parts.Add($"{remainder}c");
-        return string.Join(" ", parts);
-    }
-
-    private static string RealmRosterValue(IReadOnlyCollection<BotRow> bots, string realm)
-    {
-        int total = bots.Count(bot => bot.Realm == realm && !bot.DeletionQueued);
-        int online = bots.Count(bot => bot.Realm == realm && bot.IsOnline && !bot.DeletionQueued);
-        return $"{total:N0} ROSTER\n{online:N0} ONLINE";
-    }
-
-    private static string FormatExpiry(string value)
-    {
-        if (!DateTime.TryParse(value, null, System.Globalization.DateTimeStyles.RoundtripKind, out var expires)) return value;
-        var remaining = expires.ToUniversalTime() - DateTime.UtcNow;
-        if (remaining <= TimeSpan.Zero) return "Expired";
-        if (remaining.TotalDays >= 1) return $"{(int)remaining.TotalDays}d {remaining.Hours}h";
-        if (remaining.TotalHours >= 1) return $"{(int)remaining.TotalHours}h {remaining.Minutes}m";
-        return $"{Math.Max(0, remaining.Minutes)}m";
-    }
-
-    private static Button ActionButton(string text, Color color) => new RuneButton
+    private static RuneButton ActionButton(string text, Color color, string? art = null) => new()
     {
         Text = text,
         Accent = color,
+        ArtName = art,
     };
-
-    private static Panel Card(string caption, Label value, Color accent, Control? action = null)
-    {
-        var panel = new InsetPanel { Dock = DockStyle.Fill, BackColor = DaocTheme.Panel, Margin = new Padding(3), Accent = accent };
-        var content = new TableLayoutPanel
-        {
-            Dock = DockStyle.Fill,
-            RowCount = action == null ? 2 : 3,
-            ColumnCount = 1,
-            Padding = new Padding(9, 3, 6, 4),
-            BackColor = Color.Transparent,
-        };
-        // Constrain nested layouts to the card instead of their preferred width.
-        content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        content.RowStyles.Add(new RowStyle(SizeType.Absolute, 18));
-        content.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        if (action != null)
-            content.RowStyles.Add(new RowStyle(SizeType.Absolute, 26));
-
-        var captionLabel = new Label
-        {
-            Text = caption,
-            Dock = DockStyle.Fill,
-            TextAlign = ContentAlignment.MiddleLeft,
-            ForeColor = DaocTheme.Muted,
-            Font = new Font("Georgia", 8f, FontStyle.Bold),
-        };
-        value.Dock = DockStyle.Fill;
-        value.Padding = new Padding(0);
-        value.Margin = new Padding(3, 0, 0, 0);
-        value.TextAlign = ContentAlignment.MiddleLeft;
-        value.Font = action == null
-            ? new Font("Georgia", 15f, FontStyle.Bold)
-            : new Font("Georgia", 10f, FontStyle.Bold);
-        content.Controls.Add(captionLabel, 0, 0);
-        content.Controls.Add(value, 0, 1);
-        if (action != null)
-        {
-            action.Margin = new Padding(0, 1, 0, 0);
-            content.Controls.Add(action, 0, 2);
-        }
-
-        panel.Controls.Add(content);
-        var accentBar = new Panel { Dock = DockStyle.Left, Width = 3, BackColor = accent };
-        panel.Controls.Add(accentBar);
-        accentBar.BringToFront();
-        return panel;
-    }
 
     private static Label CardValue() => new()
     {
         Text = "0",
         Dock = DockStyle.Fill,
-        Padding = new Padding(11, 4, 0, 0),
-        TextAlign = ContentAlignment.TopLeft,
-        Font = new Font("Georgia", 14f, FontStyle.Bold),
+        TextAlign = ContentAlignment.MiddleLeft,
+        Font = new Font(DaocTheme.Serif, 15f, FontStyle.Bold),
         ForeColor = DaocTheme.GoldLight,
+        AutoEllipsis = true,
+        UseMnemonic = false,
     };
 
-    private static DataGridViewTextBoxColumn TextColumn(string header, string property, int width, DataGridViewAutoSizeColumnMode mode = DataGridViewAutoSizeColumnMode.None) => new()
+    private static Label CardDetail() => new()
     {
-        HeaderText = header,
-        DataPropertyName = property,
-        Width = width,
-        AutoSizeMode = mode,
-        SortMode = DataGridViewColumnSortMode.Automatic,
+        Text = string.Empty,
+        Dock = DockStyle.Fill,
+        TextAlign = ContentAlignment.TopLeft,
+        Font = new Font(DaocTheme.Serif, 8.5f),
+        ForeColor = DaocTheme.Muted,
+        AutoEllipsis = true,
+        UseMnemonic = false,
+        Margin = new Padding(0, 2, 0, 0),
     };
 
     private static void StyleInput(Control input)
     {
-        input.BackColor = Color.FromArgb(59, 53, 43);
-        input.ForeColor = DaocTheme.Text;
-        input.Font = new Font("Georgia", 8.25f);
-        input.Margin = new Padding(0, 0, 8, 0);
-        input.Height = 27;
+        // dark boxes, parchment text (combo boxes are DarkComboBox: owner-drawn, the closed box and arrow too)
+        input.BackColor = DaocTheme.StoneDark;
+        input.ForeColor = DaocTheme.Parchment;
+        input.Font = new Font(DaocTheme.Serif, 9f);
+        input.Margin = new Padding(0, 0, 8, 4);
         if (input is TextBox textBox) textBox.BorderStyle = BorderStyle.FixedSingle;
-    }
-
-    private void OpenFolder(string path)
-    {
-        Directory.CreateDirectory(path);
-        Process.Start(new ProcessStartInfo("explorer.exe", $"\"{path}\"") { UseShellExecute = true });
+        if (input is ComboBox combo) combo.FlatStyle = FlatStyle.Flat;
     }
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
@@ -3351,113 +1980,28 @@ internal sealed partial class MainForm : Form
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool GlobalMemoryStatusEx(ref MemoryStatus status);
 
-    private const int VkLeftShift = 0xA0;
-    private const int VkLeftControl = 0xA2;
-
-    [DllImport("user32.dll")]
-    private static extern short GetAsyncKeyState(int virtualKey);
-
     private static ulong AvailableMemoryBytes()
     {
         var status = new MemoryStatus { Length = (uint)Marshal.SizeOf<MemoryStatus>() };
         return GlobalMemoryStatusEx(ref status) ? status.AvailablePhysical : 0;
     }
 
-    private sealed record BotRow(long? BotId, string Name, string Realm, string RaceName, string Gender, string ClassName, int Level, string ZoneName, string Activity, bool IsOnline, bool CanDelete, bool DeletionQueued,
-        string GroupId, string GroupPhase, string GroupGoal, string GroupStatus, string ObjectiveKind, string ObjectiveAssignmentId, string ObjectiveAssignedUtc, string ObjectivePhase)
+
+    /// <summary>One line of the Population list: a player bot or a companion.</summary>
+    private sealed record BotRow(string Name, string Realm, string RaceName, string ClassName, int Level, string ZoneName, string Activity,
+        bool IsOnline, bool IsCompanion)
     {
-        public string ObjectiveExpiresUtc { get; init; } = string.Empty;
-        public bool HasGroupTaskClock { get; init; }
-        public bool TaskTimerPaused { get; init; }
-        public long TaskRemainingMilliseconds { get; init; }
-        public string GroupTaskExpiresUtc { get; init; } = string.Empty;
-        public string MeetUpDeadlineUtc { get; init; } = string.Empty;
-        public string GroupLeaderName { get; init; } = string.Empty;
-        public string GroupRendezvousName { get; init; } = string.Empty;
-        public string GroupPullerName { get; init; } = string.Empty;
-        public string GroupRole { get; init; } = string.Empty;
-        public long? AssemblyRemainingMilliseconds => IsOnline &&
-            GroupPhase is "Leader staging" or "Meeting up"
-                ? TaskTimerDisplay.Remaining(MeetUpDeadlineUtc, DateTime.UtcNow) : null;
-        public long? RemainingMilliseconds => !IsOnline || DeletionQueued || GroupPhase == "Player-led" ? null :
-            AssemblyRemainingMilliseconds ?? (HasGroupTaskClock && TaskTimerPaused
-                ? TaskRemainingMilliseconds
-                : TaskTimerDisplay.Remaining(HasGroupTaskClock ? GroupTaskExpiresUtc : ObjectiveExpiresUtc, DateTime.UtcNow));
-        public string TaskRemaining => !IsOnline ? "Offline" : GroupPhase == "Player-led" ? "Player-led" :
-            GroupPhase == "Leader staging" && AssemblyRemainingMilliseconds is long staging
-                ? TaskTimerDisplay.Format(staging) + " (staging)" :
-            GroupPhase == "Meeting up" && AssemblyRemainingMilliseconds is long meetup
-                ? TaskTimerDisplay.Format(meetup) + " (meetup)" :
-            ObjectiveAssignmentId.StartsWith("between-pve-services-", StringComparison.Ordinal)
-                ? "Town " + TaskTimerDisplay.Format(RemainingMilliseconds ?? 0) :
-            RemainingMilliseconds is long remaining
-                ? TaskTimerDisplay.Format(remaining) + (HasGroupTaskClock && TaskTimerPaused ? " (paused)" : string.Empty) : "—";
-        public string GroupTimerText => GroupPhase switch
-        {
-            "Leader staging" => "LEADER STAGING: " + TaskTimerDisplay.Format(AssemblyRemainingMilliseconds ?? 0),
-            "Meeting up" => "MEETUP LEFT: " + TaskTimerDisplay.Format(AssemblyRemainingMilliseconds ?? 0),
-            _ => "TASK LEFT: " + TaskRemaining,
-        };
-        public string NameWithMeetUpTimer => IsOnline && GroupPhase == "Meeting up" &&
-            TaskTimerDisplay.Remaining(MeetUpDeadlineUtc, DateTime.UtcNow) is long remaining
-                ? $"{Name} ({TaskTimerDisplay.Format(remaining)})" : Name;
-        public string State => DeletionQueued ? "Deleting…" : IsOnline ? "Online" : "Offline";
-        public string RvrFormation => GroupId.Length > 0 ? $"Warband {GroupId}" : "Solo roamer";
+        public string Kind => IsCompanion ? "Companion" : "Player bot";
+        public string State => IsOnline ? "Online" : "Away";
     }
 
-    private sealed record AuctionRow(string ItemName, string Seller, int ItemLevel, int Quantity, string CurrentBid, string Buyout, long BuyoutCopper, string Expires, string State);
-    private sealed record GroupRow(string GroupId, string Realm, string Phase, string SharedGoal, string Status,
-        string LeaderName, string RendezvousName, string PullerName, List<BotRow> Members);
-    private sealed class GroupMetadata
-    {
-        public string GroupId { get; set; } = string.Empty;
-        public string Phase { get; set; } = string.Empty;
-        public string SharedGoal { get; set; } = string.Empty;
-        public string Status { get; set; } = string.Empty;
-        public bool HasTaskClock { get; set; }
-        public bool TaskTimerPaused { get; set; }
-        public long TaskRemainingMilliseconds { get; set; }
-        public string TaskExpiresUtc { get; set; } = string.Empty;
-        public string MeetUpDeadlineUtc { get; set; } = string.Empty;
-        public string LeaderName { get; set; } = string.Empty;
-        public string RendezvousName { get; set; } = string.Empty;
-        public string PullerName { get; set; } = string.Empty;
-        public string MemberRole { get; set; } = string.Empty;
-    }
-    private sealed record DashboardSnapshot(string ServerState, List<BotRow> Bots, List<GroupRow> Groups,
-        int Active, double ServerMemoryMb, BotAiDelayReport? BotAiDelay, double PlayerXpRate, double BotXpRate, bool MakeMeGm = false, RvrWorldSnapshot? RvrWorld = null,
-        bool RvrAnnouncements = true, bool PveAnnouncements = true);
+    private sealed record DashboardSnapshot(string ServerState, List<BotRow> Bots, double ServerMemoryMb, BotAiDelayReport? BotAiDelay,
+        double PlayerXpRate, double BotXpRate, bool MakeMeGm = false, bool RvrAnnouncements = true, bool PveAnnouncements = true);
 
+    // The server's bot-world.json (only the fields the Population list shows; the rest of each entry is ignored).
     private sealed record LiveBotStatus(long BotId, int Level, string ZoneName, string Activity,
-        string CurrentGoal, string TargetName, string TravelDestination, string ObjectiveProgress,
-        bool IsAlive, string ItineraryJson, string ObjectiveKind, string ObjectiveAssignmentId,
-        string ObjectiveAssignedUtc, string ObjectivePhase, string ObjectiveExpiresUtc);
+        string CurrentGoal, string TargetName, string TravelDestination, string ObjectiveProgress);
     private sealed record LiveBotSnapshot(DateTime UpdatedUtc, bool Running, string RequestId, List<LiveBotStatus> Bots);
-
-    private sealed record RvrObjective(string Kind, string Name, string Owner, string State, string Location, string Carrier, string Forces, string Id = "", long CooldownMilliseconds = 0, bool IsCatalogOnly = false, long PhaseRemainingMilliseconds = 0, string Phase = "")
-    {
-        // Countdown reaching zero does not end an event: arrivals, landing and
-        // interior staging can still be in progress. Older keep/relic snapshots
-        // provide State rather than Phase, so recognize their published states too.
-        public bool IsActiveEvent => !IsCatalogOnly && !IsProtectedPortal &&
-            (Phase is "Muster" or "Staging" or "Waiting" or "Battle" ||
-             State.StartsWith("Raid rally", StringComparison.OrdinalIgnoreCase) ||
-             State.StartsWith("Keep siege rally", StringComparison.OrdinalIgnoreCase) ||
-             State.StartsWith("Relic siege rally", StringComparison.OrdinalIgnoreCase) ||
-             State.StartsWith("SIEGE", StringComparison.OrdinalIgnoreCase) ||
-             State.StartsWith("RAID —", StringComparison.OrdinalIgnoreCase) ||
-             State.StartsWith("ESCORT", StringComparison.OrdinalIgnoreCase) ||
-             State.StartsWith("DROPPED", StringComparison.OrdinalIgnoreCase) ||
-             State.StartsWith("Under attack", StringComparison.OrdinalIgnoreCase));
-        public string Marker => Kind == "Dragon" ? "◆ DRAGON" : Kind == "Epic dungeon" ? "◆ DUNGEON" : Kind == "Neutral raid" ? "◆ NEUTRAL RAID" : Kind == "Relic" ? "◆ RELIC" : Kind == "Relic keep" ? "▣ RELIC KEEP" : "▣ KEEP";
-        // Compatibility with the last-known JSON generated by older servers.
-        // Current publishers filter by the authoritative server keep flag.
-        public bool IsProtectedPortal => Kind.Equals("Portal keep", StringComparison.OrdinalIgnoreCase) ||
-            Name.EndsWith("Portal Keep", StringComparison.OrdinalIgnoreCase);
-    }
-    private sealed record EventParticipant(string EventId, string GroupId, string Name, string Realm, string Location, string Activity, int X, int Y, int Z);
-    private sealed record RvrWorldSnapshot(DateTime UpdatedUtc, bool Running, List<RvrObjective> Objectives, List<EventParticipant>? Participants = null,
-        List<BattlegroundsPanel.Status>? Battlegrounds = null);
 
     private sealed record XpRateOption(double Multiplier, string Label)
     {

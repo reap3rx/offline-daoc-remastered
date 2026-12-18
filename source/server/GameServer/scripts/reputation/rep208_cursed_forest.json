@@ -42,19 +42,20 @@
     "finliath",
     "goborchend",
     "maid",
-    "aoibhinn",
+    "eldest maid",
     "carrion",
     "dorchu",
     "keener",
     "fear dubh",
-    "breasal",
-    "dubhan",
+    "coirpre",
+    "etarscel",
     "bronach",
     "thorn knight",
     "cliodna",
     "trapper",
     "brannagh",
-    "bloodhorn"
+    "bloodhorn",
+    "uaine"
    ],
    "quartermaster": {
     "name": "Host-Quartermaster Fiacc",
@@ -112,8 +113,13 @@
   "cf_keener": "host_of_lug",
   "cf_lady_aoibhinn": "host_of_lug",
   "cf_old_runes": "host_of_lug",
-  "goborchend": "host_of_lug",
-  "cf_fear_dubh": "host_of_lug"
+  "cf_fear_dubh": "host_of_lug",
+  "cf_rt_tiernan": "host_of_lug",
+  "cf_rt_fiachra": "host_of_lug",
+  "cf_rt_clodagh": "host_of_lug",
+  "cf_rt_the_eye": "host_of_lug",
+  "cf_rt_two_letters": "host_of_lug",
+  "cf_rt_nets": "host_of_lug"
  },
  "events": {
   "cf_cp1_assault": "host_of_lug",

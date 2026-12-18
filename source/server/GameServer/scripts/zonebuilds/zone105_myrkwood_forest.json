@@ -439,7 +439,7 @@
     43640,
     25080
    ],
-   "r": 4800,
+   "r": 2200,
    "names": [
     "myrkcat",
     "giant bull frog",
@@ -790,6 +790,893 @@
    ],
    "r": 200,
    "dress": "lookouts"
+  },
+  {
+   "id": "md_thaxtix_clear",
+   "kind": "clear",
+   "at": [
+    9760,
+    30280
+   ],
+   "r": 880,
+   "names": [
+    "tingler",
+    "great tingler"
+   ],
+   "note": "Family Business (Mularn): Priest Thaxtix in the tingler hollows - a solo L27's last fight"
+  },
+  {
+   "id": "mw_galplen_east",
+   "kind": "clear",
+   "at": [
+    48600,
+    23600
+   ],
+   "r": 4000,
+   "names": [
+    "myrkcat",
+    "carrion eater",
+    "hog-nose slither",
+    "venomspitter"
+   ]
+  },
+  {
+   "id": "mw_galplen_north",
+   "kind": "clear",
+   "at": [
+    43800,
+    20000
+   ],
+   "r": 4000,
+   "names": [
+    "myrkcat",
+    "carrion eater",
+    "undead woodcarver",
+    "brittle skeleton",
+    "undead explorer",
+    "corpse eater"
+   ]
+  },
+  {
+   "id": "mw_ring_clear",
+   "kind": "clear",
+   "at": [
+    53200,
+    24400
+   ],
+   "r": 2400,
+   "names": [
+    "myrkcat",
+    "carrion eater",
+    "hog-nose slither",
+    "venomspitter"
+   ]
+  },
+  {
+   "id": "mw_marsh_ring",
+   "kind": "scene",
+   "note": "Hoofbeats in the Night: the mora's ring of stones at the marsh's edge, east of Galplen",
+   "at": [
+    53200,
+    24400
+   ],
+   "r": 640,
+   "props": [
+    [
+     1468,
+     600,
+     0
+    ],
+    [
+     1469,
+     374,
+     469
+    ],
+    [
+     1470,
+     -134,
+     585
+    ],
+    [
+     1471,
+     -541,
+     260
+    ],
+    [
+     1468,
+     -541,
+     -260
+    ],
+    [
+     1469,
+     -134,
+     -585
+    ],
+    [
+     1470,
+     374,
+     -469
+    ]
+   ]
+  },
+  {
+   "id": "mw_long_fire",
+   "kind": "scene",
+   "note": "The Long Fire on Galplen's south side, never out since the fort was raised (Grotta)",
+   "at": [
+    43080,
+    26880
+   ],
+   "r": 200,
+   "props": [
+    [
+     32011,
+     -160,
+     0
+    ],
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     32011,
+     160,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mw_water_barrels",
+   "kind": "scene",
+   "note": "Frogs at the Water: Galplen's water-barrels on the shore",
+   "at": [
+    42720,
+    27520
+   ],
+   "r": 80,
+   "props": [
+    [
+     1542,
+     0,
+     0
+    ],
+    [
+     1542,
+     50,
+     30
+    ],
+    [
+     1542,
+     -40,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "mw_wariel_rack",
+   "kind": "scene",
+   "note": "Trapper's Pride: Wariel's pelt rack",
+   "at": [
+    46020,
+    22760
+   ],
+   "r": 40,
+   "props": [
+    [
+     479,
+     0,
+     0
+    ],
+    [
+     1565,
+     60,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "mw_goat_pen",
+   "kind": "scene",
+   "note": "Eyes in the Dark: Galplen's goat pen north of the NE arch",
+   "at": [
+    46600,
+    20880
+   ],
+   "r": 200,
+   "props": [
+    [
+     4222,
+     -160,
+     -80
+    ],
+    [
+     4222,
+     0,
+     -160
+    ],
+    [
+     4222,
+     160,
+     -80
+    ],
+    [
+     4222,
+     160,
+     120
+    ],
+    [
+     3480,
+     -40,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "mw_shore_lantern",
+   "kind": "scene",
+   "note": "A Lantern on the Shore: the counters' dropped pack in the grass (the lantern itself went out)",
+   "at": [
+    38460,
+    24120
+   ],
+   "r": 20,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mw_shore_clear",
+   "kind": "clear",
+   "at": [
+    38480,
+    24240
+   ],
+   "r": 1600,
+   "names": [
+    "myrkcat",
+    "carrion eater"
+   ]
+  },
+  {
+   "id": "mw_road_clear",
+   "kind": "clear",
+   "at": [
+    49880,
+    27080
+   ],
+   "r": 1600,
+   "names": [
+    "myrkcat",
+    "carrion eater"
+   ]
+  },
+  {
+   "id": "mw_road_cairns",
+   "kind": "scene",
+   "note": "Carrion on the Road: the Woodwards' cairns beside the east road",
+   "at": [
+    50080,
+    27440
+   ],
+   "r": 200,
+   "props": [
+    [
+     1471,
+     -120,
+     0
+    ],
+    [
+     1469,
+     -90,
+     30
+    ],
+    [
+     1471,
+     40,
+     20
+    ],
+    [
+     1470,
+     70,
+     40
+    ],
+    [
+     1469,
+     180,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "mw_gnupa_bed",
+   "kind": "scene",
+   "note": "Cut Hair: Gnupa's bedroll by Fridgerd's door",
+   "at": [
+    46160,
+    25760
+   ],
+   "r": 20,
+   "props": [
+    [
+     1563,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mw_sentry_tower",
+   "kind": "clear",
+   "at": [
+    34600,
+    40000
+   ],
+   "r": 2800,
+   "names": [
+    "gray worg",
+    "ridgeback worg",
+    "decaying troll",
+    "decaying norseman",
+    "myrk shadow",
+    "venomspitter"
+   ]
+  },
+  {
+   "id": "mw_goat_hurdle",
+   "kind": "scene",
+   "note": "The Creatures of Myrkwood: Atzar's goat-hurdle at the middle wood's edge",
+   "at": [
+    33040,
+    41120
+   ],
+   "r": 60,
+   "props": [
+    [
+     4222,
+     0,
+     -40
+    ],
+    [
+     4222,
+     60,
+     -10
+    ]
+   ]
+  },
+  {
+   "id": "mw_b_midden",
+   "kind": "clear",
+   "at": [
+    33600,
+    40400
+   ],
+   "r": 1600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "mw_b_felling",
+   "kind": "clear",
+   "at": [
+    28200,
+    26080
+   ],
+   "r": 1000,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "mw_b_shore",
+   "kind": "clear",
+   "at": [
+    28000,
+    11680
+   ],
+   "r": 1600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "mw_b_hut_willows",
+   "kind": "clear",
+   "at": [
+    26400,
+    23600
+   ],
+   "r": 1600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "mw_barrow_row",
+   "kind": "scene",
+   "note": "The Barrow-Dead: Gna Faste's old barrow row south of the Sentry Tower",
+   "at": [
+    38400,
+    42400
+   ],
+   "r": 200,
+   "props": [
+    [
+     1469,
+     220,
+     140
+    ],
+    [
+     1470,
+     -240,
+     120
+    ],
+    [
+     1471,
+     120,
+     -220
+    ]
+   ],
+   "dress": "cairn"
+  },
+  {
+   "id": "mw_b_barrows",
+   "kind": "clear",
+   "at": [
+    38400,
+    42400
+   ],
+   "r": 1600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "mw_b_hollows",
+   "kind": "clear",
+   "at": [
+    21600,
+    26400
+   ],
+   "r": 1600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "mw_b_warm_barrow",
+   "kind": "clear",
+   "at": [
+    47600,
+    42720
+   ],
+   "r": 1600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "mw_b_worg_run",
+   "kind": "clear",
+   "at": [
+    32000,
+    41600
+   ],
+   "r": 1600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "mw_watchers_perch",
+   "kind": "scene",
+   "note": "The Watchers: the svartalf watchers' hides by the barrow road's bend",
+   "at": [
+    40120,
+    48960
+   ],
+   "r": 80,
+   "props": [
+    [
+     1565,
+     0,
+     0
+    ],
+    [
+     3470,
+     50,
+     30
+    ],
+    [
+     1561,
+     -40,
+     -50
+    ]
+   ]
+  },
+  {
+   "id": "mw_b_road_bend",
+   "kind": "clear",
+   "at": [
+    40000,
+    48800
+   ],
+   "r": 1600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "mw_cage_cart",
+   "kind": "scene",
+   "note": "The Missionaries' Orders: a handcart with hurdles lashed over it for a cage, fleece-lined",
+   "at": [
+    42240,
+    51520
+   ],
+   "r": 80,
+   "props": [
+    [
+     3405,
+     0,
+     0
+    ],
+    [
+     4222,
+     0,
+     50
+    ],
+    [
+     4222,
+     0,
+     -50
+    ],
+    [
+     1565,
+     60,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "mw_b_camp_west",
+   "kind": "clear",
+   "at": [
+    42000,
+    51280
+   ],
+   "r": 2000,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "mw_b_den",
+   "kind": "clear",
+   "at": [
+    19520,
+    42320
+   ],
+   "r": 1600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "mw_b_mora_field",
+   "kind": "clear",
+   "at": [
+    38000,
+    56000
+   ],
+   "r": 1600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "mw_c_hut_south",
+   "kind": "clear",
+   "at": [
+    26200,
+    22600
+   ],
+   "r": 2400,
+   "names": [
+    "weeping willow",
+    "haunt",
+    "tingler",
+    "great tingler"
+   ]
+  },
+  {
+   "id": "mw_c_willow_road",
+   "kind": "clear",
+   "at": [
+    28240,
+    26480
+   ],
+   "r": 2600,
+   "names": [
+    "weeping willow",
+    "haunt",
+    "tingler",
+    "great tingler"
+   ]
+  },
+  {
+   "id": "mw_c_doorstep",
+   "kind": "clear",
+   "at": [
+    24480,
+    20000
+   ],
+   "r": 1600,
+   "names": [
+    "weeping willow",
+    "haunt",
+    "tingler",
+    "great tingler"
+   ]
+  },
+  {
+   "id": "mw_c_hearth",
+   "kind": "clear",
+   "at": [
+    25600,
+    21200
+   ],
+   "r": 1600,
+   "names": [
+    "weeping willow",
+    "haunt",
+    "tingler",
+    "great tingler"
+   ]
+  },
+  {
+   "id": "mw_c_truce_road",
+   "kind": "clear",
+   "at": [
+    28480,
+    28480
+   ],
+   "r": 1600,
+   "names": [
+    "weeping willow",
+    "haunt",
+    "tingler",
+    "great tingler"
+   ]
+  },
+  {
+   "id": "mw_c_road_fight",
+   "kind": "clear",
+   "at": [
+    30720,
+    32320
+   ],
+   "r": 1800,
+   "names": [
+    "weeping willow",
+    "haunt",
+    "gray worg",
+    "ridgeback worg"
+   ]
+  },
+  {
+   "id": "mw_c_oath_edge",
+   "kind": "clear",
+   "at": [
+    32320,
+    35000
+   ],
+   "r": 2000,
+   "names": [
+    "weeping willow",
+    "haunt",
+    "gray worg",
+    "ridgeback worg",
+    "decaying troll",
+    "decaying norseman",
+    "myrk shadow",
+    "venomspitter"
+   ]
+  },
+  {
+   "id": "mw_c_oath_cart",
+   "kind": "scene",
+   "note": "Two Answers: the Dragon-Oath's cart at Gna Faste's north-west edge (mw_two_answers)",
+   "at": [
+    32640,
+    35200
+   ],
+   "r": 80,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3470,
+     -60,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "mw_c_melt_forge_clear",
+   "kind": "clear",
+   "at": [
+    42400,
+    59920
+   ],
+   "r": 2400,
+   "names": [
+    "mora dancer",
+    "mora rider",
+    "dark hound",
+    "soul sinker"
+   ]
+  },
+  {
+   "id": "mw_c_melt_forge",
+   "kind": "scene",
+   "note": "Grave-Gold: the svartalf melt-forge at the lean-tos (mw_grave_gold)",
+   "at": [
+    42720,
+    60240
+   ],
+   "r": 260,
+   "props": [
+    [
+     32011,
+     -80,
+     -40
+    ],
+    [
+     32021,
+     -80,
+     -40
+    ],
+    [
+     3474,
+     -200,
+     -200
+    ],
+    [
+     3473,
+     120,
+     -160
+    ],
+    [
+     3473,
+     160,
+     -110
+    ],
+    [
+     3470,
+     200,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "mw_c_north_shore",
+   "kind": "clear",
+   "at": [
+    23680,
+    12080
+   ],
+   "r": 1600,
+   "names": [
+    "haunt",
+    "arachite greensilk",
+    "undead woodcarver",
+    "weeping willow",
+    "haunt"
+   ]
+  },
+  {
+   "id": "mw_c_lake_shore",
+   "kind": "clear",
+   "at": [
+    28240,
+    30480
+   ],
+   "r": 1600,
+   "names": [
+    "weeping willow",
+    "haunt"
+   ]
+  },
+  {
+   "id": "mw_c_hollow",
+   "kind": "clear",
+   "at": [
+    22400,
+    27200
+   ],
+   "r": 1600,
+   "names": [
+    "weeping willow",
+    "haunt",
+    "tingler",
+    "great tingler"
+   ]
+  },
+  {
+   "id": "mw_c_muster",
+   "kind": "clear",
+   "at": [
+    24800,
+    42000
+   ],
+   "r": 2400,
+   "names": [
+    "gray worg",
+    "ridgeback worg",
+    "werewolf",
+    "minor werewolf noble"
+   ]
+  },
+  {
+   "id": "mw_c_pickets",
+   "kind": "clear",
+   "at": [
+    26560,
+    41440
+   ],
+   "r": 1600,
+   "names": [
+    "gray worg",
+    "ridgeback worg"
+   ]
+  },
+  {
+   "id": "mw_c_muster_fire",
+   "kind": "scene",
+   "note": "Every Wolf North: the muster's fire on Askheim's old muster ground (mw_west_wood)",
+   "at": [
+    24160,
+    42560
+   ],
+   "r": 60,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mw_c_hearth_pot",
+   "kind": "scene",
+   "note": "Sunniva Hears / Hooks: the pot on Groa's hearth (mw_sunniva, mw_bones)",
+   "at": [
+    25660,
+    21260
+   ],
+   "r": 20,
+   "props": [
+    [
+     32021,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "galplen_ring",
+   "kind": "clear",
+   "at": [
+    43640,
+    25080
+   ],
+   "r": 4800,
+   "names": [
+    "myrkcat",
+    "hog-nose slither",
+    "weeping willow",
+    "tingler",
+    "haunt",
+    "carrion eater"
+   ]
   }
  ]
 }

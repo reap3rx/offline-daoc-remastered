@@ -67,6 +67,10 @@ namespace DOL.GS
 
 		public override void Fire()
 		{
+			// (claude 2026-12-13, siege controls) fire pressed before the ballista is armed and aimed: queued (base.Fire
+			// queues too, after the LoS check, when a target is already aimed at)
+			if (Owner != null && CurrentState != eState.Ready && TryQueueFire())
+				return;
 			if (TargetObject == null)
 				return;
 

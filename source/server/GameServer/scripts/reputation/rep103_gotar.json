@@ -37,7 +37,7 @@
     "carrion"
    ],
    "quartermaster": {
-    "name": "Stave-Keeper Asta",
+    "name": "Stave-Keeper Ketla",
     "guild": "the Nalliten Runecasters",
     "model": 157,
     "anchor": "gt_runa",
@@ -82,7 +82,7 @@
  "quartermasters": [
   {
    "faction": "eiriks_huscarls",
-   "name": "Huscarl-Quartermaster Hrapp",
+   "name": "Huscarl-Quartermaster Ingimund",
    "guild": "King Eirik's Huscarls",
    "model": 213,
    "anchor": "gt_hallbjorn",
@@ -138,7 +138,24 @@
   "gt_pooks": "nalliten_runecasters",
   "gt_carrion": "nalliten_runecasters",
   "gt_drakelings": "nalliten_runecasters",
-  "gt_gotawitches": "nalliten_runecasters"
+  "gt_gotawitches": "nalliten_runecasters",
+  "gt_boiled_fish": "eiriks_huscarls",
+  "gt_red_coin": "eiriks_huscarls",
+  "gt_iron_cart": "eiriks_huscarls",
+  "gt_lake_fiddle": "eiriks_huscarls",
+  "gt_fire_salt": "nalliten_runecasters",
+  "gt_half_name": "nalliten_runecasters",
+  "gt_steersman": "eiriks_huscarls",
+  "gt_net_debt": "eiriks_huscarls",
+  "gt_stave_returns": "nalliten_runecasters",
+  "gt_black_hand": "eiriks_huscarls",
+  "gt_rt_old_wall": "eiriks_huscarls",
+  "gt_rt_scale_purse": "eiriks_huscarls",
+  "gt_rt_egg_wagon": "eiriks_huscarls",
+  "gt_rt_warm_hands": "eiriks_huscarls",
+  "gt_next_preacher": "nalliten_runecasters",
+  "gt_first_snow": "eiriks_huscarls",
+  "gt_looking_ahead": "eiriks_huscarls"
  },
  "events": {
   "gt_scale_caravan": "eiriks_huscarls",

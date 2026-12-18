@@ -922,6 +922,14 @@ func _c_key(p: Control, label: String, key: String, values: Array, y: float, def
 
 ## The hair style row: the race's styles less the headwear that came through as styles (Fig3Figure.creator_styles).
 func _c_hair_style(p: Control, y: float) -> float:
+	if _figure.hd_hair_on():                      # (the HD head: its own styles, grown on it - and none)
+		var hs: Array = _figure.hd_styles()
+		var hi := _figure.hd_hair_index()
+		var hl := "None" if hi < 0 else String(hs[hi].label)
+		return _c_cycle(p, "Hair Style", hl, func(d: int):
+			var n := ((hi + 1 + d) % (hs.size() + 1) + hs.size() + 1) % (hs.size() + 1) - 1
+			_figure.apply({"hd_hair": n, "hair_color": int(draft.look.get("hair_color", 0))})
+			_redraw(), y, "hd_hair")
 	var styles: Array = _figure.meta.get("hair_styles", [])
 	var offer: Array = _figure.creator_styles()
 	if offer.is_empty():
@@ -1322,14 +1330,21 @@ func _c_face(p: Control, y: float) -> float:
 			_figure.set_expression(_expr)
 			_redraw(), y)
 	y = _c_hair_style(p, y)
-	# the hair sliders (owner 2026-11-26: "a toggle to enable hair sliders ... and then a save position button ... taken
-	# off of being hidden behind gm mode"): every fit slider for the hair and face hair, and Save Position
-	y = _c_cycle(p, "Hair Sliders", "On" if Fig3Figure.fit_tools else "Off", func(_d: int):
-		Fig3Figure.set_fit_tools(not Fig3Figure.fit_tools)
-		_redraw(), y)
-	y = _c_part_fit(p, "hair", y)
-	if not (f.meta.get("hair_under", {}) as Dictionary).is_empty():      # (the scalp cap: on or off under any style)
-		y = _c_key(p, String(f.meta.hair_under.get("label", "Scalp Cap")), "scalp_cap", ["Off", "On"], y)
+	if f.hd_hair_on():                              # (the HD styles fit the head as grown: Length and Volume only)
+		var hi := f.hd_hair_index()
+		if hi >= 0:
+			var hn := String(f.hd_styles()[hi].node)
+			y = _c_fit_slider(p, hn, "len", "Hair Length", y)
+			y = _c_fit_slider(p, hn, "volume", "Hair Volume", y)
+	else:
+		# the hair sliders (owner 2026-11-26: "a toggle to enable hair sliders ... and then a save position button ...
+		# taken off of being hidden behind gm mode"): every fit slider for the hair and face hair, and Save Position
+		y = _c_cycle(p, "Hair Sliders", "On" if Fig3Figure.fit_tools else "Off", func(_d: int):
+			Fig3Figure.set_fit_tools(not Fig3Figure.fit_tools)
+			_redraw(), y)
+		y = _c_part_fit(p, "hair", y)
+		if not (f.meta.get("hair_under", {}) as Dictionary).is_empty():      # (the scalp cap: on or off under any style)
+			y = _c_key(p, String(f.meta.hair_under.get("label", "Scalp Cap")), "scalp_cap", ["Off", "On"], y)
 	if f.option_count("turban") > 0:              # (Saracens: a turban worn over any hair style)
 		var tl: Array = ["None"] + f.meta.turbans.map(func(x): return String(x.label))
 		var tcur := f.turban_index()
@@ -2320,6 +2335,8 @@ func _unhandled_input(event: InputEvent) -> void:
 # ---------------------------------------------------------------- customize rows
 
 func _hair_has_mesh() -> bool:
+	if _figure.hd_hair_on():
+		return _figure.hd_hair_index() >= 0
 	var styles: Array = _figure.meta.get("hair_styles", [])
 	var i := int(draft.look.get("hair", 0))
 	return i < styles.size() and styles[i].node != null
@@ -2338,6 +2355,11 @@ func _hair_colours() -> Array:
 	var styles: Array = _figure.meta.get("hair_styles", [])
 	var i := clampi(int(draft.look.get("hair", 0)), 0, styles.size() - 1)
 	var cols: Array = styles[i].colours
+	if cols.is_empty() and _figure.hd_hair_on():            # (the HD styles take the race's colours)
+		for st in styles:
+			if not (st.colours as Array).is_empty():
+				cols = st.colours
+				break
 	if cols.is_empty() and _figure.scalp_cap_on():          # (bald with the scalp cap: its colours)
 		cols = _figure.meta.hair_under.get("colours", [])
 	return cols.map(func(c): return _swatch(String(c.tex), Color(c.tint[0], c.tint[1], c.tint[2]), "hair"))

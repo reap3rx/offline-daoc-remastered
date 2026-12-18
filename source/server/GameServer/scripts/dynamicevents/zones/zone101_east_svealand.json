@@ -2,7 +2,7 @@
  "zone": 101,
  "region": 100,
  "name": "East Svealand",
- "lore": "East Svealand: Audliten, Dvalin and Vasudheim, wolf country of lakes and rivers. The wolves have grown bold: the sveawolves and lupines run with the Grey Hames, wild men in wolf-hames sworn to the Fenris-wolf's children, and together they have taken Ulfrstead. In the south, drakelings nest at Nisse's Lair, and a missionary feeds them.",
+ "lore": "East Svealand: Audliten, Dvalin and Vasudheim, wolf country of lakes and rivers. The wolves have grown bold: the sveawolves and lupines run with the Grey Hames, wildlings in wolf-hames sworn to the Fenris-wolf's children, and together they have taken Ulfrstead. In the south, drakelings nest by Nisse's Lair, and a drakulv missionary waits at its mouth.",
  "chains": [
   {
    "id": "east_svealand_sveawolves",
@@ -26,26 +26,26 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Hrolf the Trapper",
-     "objective": "Protect Hrolf the Trapper, who is skinning the winter catch",
-     "announce": "The sveawolves have smelled Hrolf the trapper's winter catch. Keep them off him while he bundles it.",
+     "name": "Protect Starri the Trapper",
+     "objective": "Protect Starri the Trapper, who is skinning the winter catch",
+     "announce": "The sveawolves have smelled Starri the trapper's winter catch. Keep them off him while he bundles it.",
      "center": [
-      249,
-      131,
-      184.4
+      890,
+      280,
+      113.2
      ],
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Hrolf the Trapper",
+      "name": "Starri the Trapper",
       "level": 8,
       "model": 159,
       "equipment": "a0bb02af-37b1-428c-9023-fdf6afdea19f",
       "health_mult": 10,
       "pos": [
-       249,
-       131,
-       184.4
+       890,
+       280,
+       113.2
       ]
      },
      "waves": {
@@ -53,19 +53,19 @@
       "count": 2,
       "from": [
        [
-        336,
-        111,
-        166.8
+        977,
+        260,
+        112.6
        ],
        [
-        319,
-        169,
-        143.2
+        960,
+        318,
+        114.0
        ],
        [
-        265,
-        190,
-        174.2
+        906,
+        339,
+        114.0
        ]
       ],
       "mobs": [
@@ -99,8 +99,8 @@
        "say": "Sveawolf pups come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Hrolf the Trapper. \"They came from over there - let's finish this.\"",
-     "fail": "Hrolf the Trapper falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Starri the Trapper. \"They came from over there - let's finish this.\"",
+     "fail": "Starri the Trapper falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -115,9 +115,9 @@
      "objective": "Clear the trapper's camp",
      "announce": "They came from the trapper's camp. Follow them back and clear it out.",
      "center": [
-      515,
-      287,
-      119.2
+      914,
+      139,
+      110.7
      ],
      "radius": 60,
      "time_s": 1200,
@@ -157,9 +157,9 @@
      "objective": "Defeat Grimfang",
      "announce": "Grimfang stands at the trapper's camp. Bring friends.",
      "center": [
-      515,
-      287,
-      119.2
+      914,
+      139,
+      110.7
      ],
      "radius": 70,
      "time_s": 1200,
@@ -169,9 +169,9 @@
       "level": 9,
       "size": 70,
       "pos": [
-       515,
-       287,
-       119.2
+       914,
+       139,
+       110.7
       ],
       "health_mult": 1.8
      },
@@ -208,13 +208,13 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Sveawolf Mothers Hold the Road to Dvalin",
-     "objective": "Drive the sveawolf mothers off the road to Dvalin",
-     "announce": "With Wolves of Svealand lost, the sveawolf mothers have spread down onto the road to Dvalin and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "The Sveawolf Mothers Hold the North Road",
+     "objective": "Drive the sveawolf mothers off the north road",
+     "announce": "With Wolves of Svealand lost, the sveawolf mothers have spread down onto the north road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      440,
-      830,
-      114.1
+      420,
+      320,
+      110.7
      ],
      "radius": 70,
      "count": 10,
@@ -242,9 +242,9 @@
       "name": "Sveawolf mother warleader",
       "level": 9,
       "pos": [
-       440,
-       830,
-       114.1
+       420,
+       320,
+       110.7
       ],
       "health_mult": 2
      },
@@ -262,22 +262,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hild has come out to set the road to Dvalin right. The sveawolf mothers are coming back for it!",
+     "objective": "Protect Roadwarden Vigfus, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Vigfus has come out to set the north road right. The sveawolf mothers are coming back for it!",
      "center": [
-      440,
-      830,
-      114.1
+      420,
+      320,
+      110.7
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Hild",
+      "name": "Roadwarden Vigfus",
       "level": 8,
       "pos": [
-       440,
-       830,
-       114.1
+       420,
+       320,
+       110.7
       ],
       "health_mult": 10,
       "model": 159,
@@ -288,19 +288,19 @@
       "count": 2,
       "from": [
        [
-        485,
-        830,
-        113.2
+        465,
+        320,
+        112.0
        ],
        [
-        440,
-        875,
-        113.9
+        408.0,
+        344.2,
+        109.1
        ],
        [
-        395,
-        830,
-        114.7
+        375,
+        320,
+        111.4
        ]
       ],
       "mobs": [
@@ -324,7 +324,7 @@
      },
      "thanks": "\"That's done - the road to Dvalin is safe again. Thank you.\"",
      "success": "The sveawolf mothers break and scatter. The road to Dvalin is open again.",
-     "fail": "Roadwarden Hild falls, and the sveawolf mothers take the road back.",
+     "fail": "Roadwarden Vigfus falls, and the sveawolf mothers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -359,11 +359,11 @@
      "type": "cull",
      "name": "Clear Old Road",
      "objective": "Clear the old road",
-     "announce": "A draugr has risen from its barrow, and the dirges sing for it. Send it back.",
+     "announce": "One of the old lord's huscarls has walked out of the barrow mound, and the dirges sing for him. Send him back.",
      "center": [
-      690,
-      310,
-      117.4
+      710,
+      320,
+      115.2
      ],
      "radius": 60,
      "time_s": 1200,
@@ -397,7 +397,7 @@
        ]
       }
      ],
-     "success": "You have cleared the old road. The Barrow Draugr comes out to fight.",
+     "success": "You have cleared the old road. Hrolfgar's Shield-Bearer comes out to fight.",
      "fail": "They hold the old road. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -409,25 +409,25 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "The Barrow Draugr",
-     "objective": "Defeat the Barrow Draugr",
-     "announce": "The Barrow Draugr stands at the old road. Bring friends.",
+     "name": "Hrolfgar's Shield-Bearer",
+     "objective": "Defeat Hrolfgar's Shield-Bearer",
+     "announce": "Hrolfgar's Shield-Bearer stands at the old road. Bring friends.",
      "center": [
-      690,
-      310,
-      117.4
+      710,
+      320,
+      115.2
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 20001,
-      "name": "The Barrow Draugr",
+      "name": "Hrolfgar's Shield-Bearer",
       "level": 9,
       "size": 65,
       "pos": [
-       690,
-       310,
-       117.4
+       710,
+       320,
+       115.2
       ],
       "health_mult": 1.8,
       "model": 442
@@ -447,8 +447,8 @@
        }
       ]
      },
-     "success": "The Barrow Draugr falls. The way is safe again.",
-     "fail": "The Barrow Draugr slips away - for now.",
+     "success": "Hrolfgar's Shield-Bearer falls. The way is safe again.",
+     "fail": "Hrolfgar's Shield-Bearer slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -470,9 +470,9 @@
      "objective": "Drive the nordic dirges off the road to Dvalin",
      "announce": "With The Restless Dead lost, the nordic dirges have spread down onto the road to Dvalin and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      868,
-      869,
-      116.9
+      1060,
+      880,
+      118.2
      ],
      "radius": 70,
      "count": 10,
@@ -510,9 +510,9 @@
       "name": "Nordic dirge warleader",
       "level": 9,
       "pos": [
-       868,
-       869,
-       116.9
+       1060,
+       880,
+       118.2
       ],
       "health_mult": 2,
       "model": 902
@@ -531,22 +531,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Ylva, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Ylva has come out to set the road to Dvalin right. The nordic dirges are coming back for it!",
+     "objective": "Protect Roadwarden Aslaug, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Aslaug has come out to set the road to Dvalin right. The nordic dirges are coming back for it!",
      "center": [
-      868,
-      869,
-      116.9
+      1060,
+      880,
+      118.2
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Ylva",
+      "name": "Roadwarden Aslaug",
       "level": 8,
       "pos": [
-       868,
-       869,
-       116.9
+       1060,
+       880,
+       118.2
       ],
       "health_mult": 10
      },
@@ -555,19 +555,19 @@
       "count": 2,
       "from": [
        [
-        789,
-        836,
-        118.6
+        981,
+        847,
+        119.6
        ],
        [
-        837,
-        790,
-        118.6
+        1029,
+        801,
+        119.6
        ],
        [
-        903,
-        791,
-        118.4
+        1095,
+        802,
+        118.8
        ]
       ],
       "mobs": [
@@ -601,7 +601,7 @@
      },
      "thanks": "\"That's done - the road to Dvalin is safe again. Thank you.\"",
      "success": "The nordic dirges break and scatter. The road to Dvalin is open again.",
-     "fail": "Roadwarden Ylva falls, and the nordic dirges take the road back.",
+     "fail": "Roadwarden Aslaug falls, and the nordic dirges take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -752,7 +752,7 @@
        ]
       }
      ],
-     "success": "You have cleared the tomte hideout. Tomte King Nisse comes out to fight.",
+     "success": "You have cleared the tomte hideout. Gnurr Iron-Cap, captain of the aggressors, comes out to fight.",
      "fail": "They hold the tomte hideout. They will be bolder next time.",
      "on_success": "g3",
      "on_fail": "end",
@@ -764,9 +764,9 @@
     {
      "id": "g3",
      "type": "boss",
-     "name": "Tomte King Nisse",
-     "objective": "Defeat Tomte King Nisse",
-     "announce": "Tomte King Nisse stands at the tomte hideout. Bring friends.",
+     "name": "Gnurr Iron-Cap",
+     "objective": "Defeat Gnurr Iron-Cap",
+     "announce": "Gnurr Iron-Cap stands at the tomte hideout in a cap of horseshoe iron. 'The old king sleeps. WE don't.'",
      "center": [
       647,
       1319,
@@ -776,7 +776,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60167116,
-      "name": "Tomte King Nisse",
+      "name": "Gnurr Iron-Cap",
       "level": 9,
       "size": 50,
       "pos": [
@@ -800,8 +800,8 @@
        }
       ]
      },
-     "success": "Tomte King Nisse falls. Dvalin will hear of this in the taverns tonight.",
-     "fail": "Tomte King Nisse slips away - for now.",
+     "success": "Gnurr Iron-Cap falls. Dvalin will hear of this in the taverns tonight.",
+     "fail": "Gnurr Iron-Cap slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -823,9 +823,9 @@
      "objective": "Drive the tomte thugs off the road to Dvalin",
      "announce": "With The Tomte Raiders lost, the tomte thugs have spread down onto the road to Dvalin and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      464,
-      1482,
-      117.6
+      760,
+      1240,
+      116.6
      ],
      "radius": 70,
      "count": 10,
@@ -861,9 +861,9 @@
       "name": "Tomte thug warleader",
       "level": 9,
       "pos": [
-       464,
-       1482,
-       117.6
+       760,
+       1240,
+       116.6
       ],
       "health_mult": 2
      },
@@ -881,22 +881,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hild has come out to set the road to Dvalin right. The tomte thugs are coming back for it!",
+     "objective": "Protect Roadwarden Vigfus, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Vigfus has come out to set the road to Dvalin right. The tomte thugs are coming back for it!",
      "center": [
-      464,
-      1482,
-      117.6
+      760,
+      1240,
+      116.6
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Hild",
+      "name": "Roadwarden Vigfus",
       "level": 8,
       "pos": [
-       464,
-       1482,
-       117.6
+       760,
+       1240,
+       116.6
       ],
       "health_mult": 10,
       "model": 159,
@@ -907,19 +907,19 @@
       "count": 2,
       "from": [
        [
-        468,
-        1397,
-        96.9
+        764,
+        1155,
+        116.9
        ],
        [
-        527,
-        1425,
-        98.1
+        823,
+        1183,
+        119.2
        ],
        [
-        549,
-        1488,
-        116.8
+        845,
+        1246,
+        114.0
        ]
       ],
       "mobs": [
@@ -951,7 +951,7 @@
      },
      "thanks": "\"That's done - the road to Dvalin is safe again. Thank you.\"",
      "success": "The tomte thugs break and scatter. The road to Dvalin is open again.",
-     "fail": "Roadwarden Hild falls, and the tomte thugs take the road back.",
+     "fail": "Roadwarden Vigfus falls, and the tomte thugs take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -986,7 +986,7 @@
      "type": "cull",
      "name": "Clear Ant Hill",
      "objective": "Clear the ant hill",
-     "announce": "The army ants are on the march out of their hill and stripping the farms in their way. Destroy the hill.",
+     "announce": "A second ant hill, west by Dvalin, has woken, and its ants are on the march. Destroy the hill.",
      "center": [
       211,
       1499,
@@ -1014,7 +1014,7 @@
        ]
       }
      ],
-     "success": "You have cleared the ant hill. The Ant Queen comes out to fight.",
+     "success": "You have cleared the west hill. Its queen comes out to fight.",
      "fail": "They hold the ant hill. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -1026,9 +1026,9 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "The Ant Queen",
-     "objective": "Defeat the Ant Queen",
-     "announce": "The Ant Queen stands at the ant hill. Bring friends.",
+     "name": "The West Hill Queen",
+     "objective": "Defeat the West Hill Queen",
+     "announce": "The west hill's queen stands at her hill. Bring friends.",
      "center": [
       211,
       1499,
@@ -1038,7 +1038,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60158058,
-      "name": "The Ant Queen",
+      "name": "The West Hill Queen",
       "level": 9,
       "size": 53,
       "pos": [
@@ -1075,8 +1075,8 @@
        "say": "The Queen calls - the whole colony comes marching!"
       }
      },
-     "success": "The Ant Queen falls. The way is safe again.",
-     "fail": "The Ant Queen slips away - for now.",
+     "success": "The West Hill Queen falls. The way is safe again.",
+     "fail": "The West Hill Queen slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1098,11 +1098,11 @@
      "objective": "Drive the army ant workers off the road to Dvalin",
      "announce": "With The Army Ant March lost, the army ant workers have spread down onto the road to Dvalin and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      217,
-      1164,
-      114.3
+      250,
+      1290,
+      117.4
      ],
-     "radius": 70,
+     "radius": 60,
      "count": 10,
      "reinforce_s": 90,
      "mobs": [
@@ -1128,9 +1128,9 @@
       "name": "Army ant worker warleader",
       "level": 9,
       "pos": [
-       217,
-       1164,
-       114.3
+       250,
+       1290,
+       117.4
       ],
       "health_mult": 2
      },
@@ -1148,22 +1148,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Gunnar, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Gunnar has come out to set the road to Dvalin right. The army ant workers are coming back for it!",
+     "objective": "Protect Roadwarden Jorunn, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Jorunn has come out to set the road to Dvalin right. The army ant workers are coming back for it!",
      "center": [
-      217,
-      1164,
-      114.3
+      250,
+      1290,
+      117.4
      ],
-     "radius": 70,
+     "radius": 60,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Gunnar",
+      "name": "Roadwarden Jorunn",
       "level": 8,
       "pos": [
-       217,
-       1164,
-       114.3
+       250,
+       1290,
+       117.4
       ],
       "health_mult": 10
      },
@@ -1172,19 +1172,19 @@
       "count": 2,
       "from": [
        [
-        277,
-        1224,
-        115.2
+        320,
+        1250,
+        118.3
        ],
        [
-        216,
-        1249,
+        250,
+        1225,
+        114.4
+       ],
+       [
+        180,
+        1250,
         114.8
-       ],
-       [
-        155,
-        1222,
-        114.7
        ]
       ],
       "mobs": [
@@ -1208,7 +1208,7 @@
      },
      "thanks": "\"That's done - the road to Dvalin is safe again. Thank you.\"",
      "success": "The army ant workers break and scatter. The road to Dvalin is open again.",
-     "fail": "Roadwarden Gunnar falls, and the army ant workers take the road back.",
+     "fail": "Roadwarden Jorunn falls, and the army ant workers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1245,9 +1245,9 @@
      "objective": "Keep Farmer Asgaut alive at his steading",
      "announce": "The Grey Hames and their wolves are raiding the moor farms tonight! Farmer Asgaut won't leave his steading - keep him alive!",
      "center": [
-      560,
-      700,
-      113.6
+      500,
+      720,
+      115.8
      ],
      "radius": 70,
      "duration_s": 180,
@@ -1258,9 +1258,9 @@
       "name": "Farmer Asgaut",
       "level": 11,
       "pos": [
-       560,
-       700,
-       113.6
+       500,
+       720,
+       115.8
       ],
       "health_mult": 8
      },
@@ -1269,19 +1269,19 @@
       "count": 3,
       "from": [
        [
-        520,
-        660,
-        113.6
+        460,
+        680,
+        114.8
        ],
        [
-        620,
-        740,
-        116.2
+        560,
+        760,
+        114.6
        ],
        [
-        600,
-        650,
-        116.4
+        540,
+        670,
+        113.8
        ]
       ],
       "mobs": [
@@ -1344,9 +1344,9 @@
      "objective": "Defeat Hame-Brother Vargeir",
      "announce": "Hame-Brother Vargeir, his wolf-skin's jaws over his face: 'Fenrir's children walk! Kneel to the winter!'",
      "center": [
-      560,
-      700,
-      113.6
+      500,
+      720,
+      115.8
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1356,9 +1356,9 @@
       "level": 14,
       "size": 60,
       "pos": [
-       560,
-       700,
-       113.6
+       500,
+       720,
+       115.8
       ],
       "health_mult": 1.8,
       "guild": "of the Grey Hames"
@@ -1424,9 +1424,9 @@
      "objective": "Break the drakeling swarm at Nisse's Lair",
      "announce": "The drakeling brood at Nisse's Lair has broken loose and is swarming the south road! Break it!",
      "center": [
-      980,
+      860,
       1150,
-      116.3
+      118.3
      ],
      "radius": 80,
      "time_s": 900,
@@ -1478,9 +1478,9 @@
      "objective": "Defeat the Silverscale Brood-Mother",
      "announce": "The Silverscale Brood-Mother, as long as a longship's mast: she's been fed well. Bring friends.",
      "center": [
-      980,
+      860,
       1150,
-      116.3
+      118.3
      ],
      "radius": 80,
      "time_s": 1200,
@@ -1490,9 +1490,9 @@
       "level": 15,
       "size": 80,
       "pos": [
-       980,
+       860,
        1150,
-       116.3
+       118.3
       ],
       "health_mult": 1.8,
       "guild": "of Nisse's Lair"

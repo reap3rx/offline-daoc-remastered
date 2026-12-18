@@ -30,9 +30,9 @@
      "objective": "Clear the vendo barrow",
      "announce": "The vendo are digging up the barrow of Fort Veldon's dead for their bone-shrine. Stop them.",
      "center": [
-      673,
-      340,
-      119.1
+      650,
+      305,
+      120.6
      ],
      "radius": 60,
      "time_s": 1200,
@@ -80,9 +80,9 @@
      "objective": "Defeat Gnarn Bone-Crown",
      "announce": "Gnarn Bone-Crown stands at the vendo barrow. Bring friends.",
      "center": [
-      673,
-      340,
-      119.1
+      650,
+      305,
+      120.6
      ],
      "radius": 70,
      "time_s": 1200,
@@ -92,9 +92,9 @@
       "level": 14,
       "size": 76,
       "pos": [
-       673,
-       340,
-       119.1
+       650,
+       305,
+       120.6
       ],
       "health_mult": 1.8
      },
@@ -135,9 +135,9 @@
      "objective": "Drive the vendo off the road to Fort Veldon",
      "announce": "The vendo have come down from the barrow and hold the road to Fort Veldon. They are hanging bones from the trees.",
      "center": [
-      894,
-      631,
-      117.0
+      1350,
+      260,
+      129.2
      ],
      "radius": 70,
      "count": 10,
@@ -173,9 +173,9 @@
       "name": "Gnarn's Bone-Bearer",
       "level": 14,
       "pos": [
-       894,
-       631,
-       117.0
+       1350,
+       260,
+       129.2
       ],
       "health_mult": 2
      },
@@ -196,9 +196,9 @@
      "objective": "Protect Skald Orm, who is cutting down the vendo bone charms",
      "announce": "Skald Orm is cutting down the vendo bone charms. The vendo want them back!",
      "center": [
-      894,
-      631,
-      117.0
+      1350,
+      260,
+      129.2
      ],
      "radius": 70,
      "duration_s": 120,
@@ -206,9 +206,9 @@
       "name": "Skald Orm",
       "level": 13,
       "pos": [
-       894,
-       631,
-       117.0
+       1350,
+       260,
+       129.2
       ],
       "health_mult": 10
      },
@@ -217,19 +217,19 @@
       "count": 2,
       "from": [
        [
-        809,
-        620,
-        121.3
+        1265,
+        249,
+        132.6
        ],
        [
-        842,
-        563,
-        126.5
+        1298,
+        192,
+        123.9
        ],
        [
-        928,
-        660,
-        117.6
+        1384,
+        289,
+        130.1
        ]
       ],
       "mobs": [
@@ -298,9 +298,9 @@
      "objective": "Protect Ingrid the Herder, who is gathering her goats",
      "announce": "The huldu have come out of the woods for Ingrid's goats - and for Ingrid.",
      "center": [
-      787,
-      1185,
-      117.7
+      340,
+      1360,
+      116.8
      ],
      "radius": 70,
      "duration_s": 180,
@@ -312,9 +312,9 @@
       "equipment": "625ff360-c1cf-4560-854a-c3679ec98d55",
       "health_mult": 10,
       "pos": [
-       787,
-       1185,
-       117.7
+       340,
+       1360,
+       116.8
       ]
      },
      "waves": {
@@ -322,18 +322,18 @@
       "count": 2,
       "from": [
        [
-        872,
-        1187,
-        117.6
+        425,
+        1362,
+        120.3
        ],
        [
-        845,
-        1247,
-        118.0
+        398,
+        1422,
+        118.7
        ],
        [
-        783,
-        1270,
+        336,
+        1445,
         117.9
        ]
       ],
@@ -392,9 +392,9 @@
      "objective": "Clear the herder's pasture",
      "announce": "They came from the herder's pasture. Follow them back and clear it out.",
      "center": [
-      1026,
-      1441,
-      118.2
+      240,
+      1080,
+      116.8
      ],
      "radius": 60,
      "time_s": 1200,
@@ -442,9 +442,9 @@
      "objective": "Defeat the Huldu Queen",
      "announce": "The Huldu Queen stands at the herder's pasture. Bring friends.",
      "center": [
-      1026,
-      1441,
-      118.2
+      240,
+      1080,
+      116.8
      ],
      "radius": 70,
      "time_s": 1200,
@@ -454,9 +454,9 @@
       "level": 6,
       "size": 67,
       "pos": [
-       1026,
-       1441,
-       118.2
+       240,
+       1080,
+       116.8
       ],
       "health_mult": 1.8
      },
@@ -497,9 +497,9 @@
      "objective": "Drive the huldu hunters off the road",
      "announce": "With The Huldu in the Hills lost, the huldu hunters have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      466,
-      1454,
-      117.3
+      240,
+      1430,
+      121.5
      ],
      "radius": 70,
      "count": 10,
@@ -535,9 +535,9 @@
       "name": "Huldu hunter warleader",
       "level": 6,
       "pos": [
-       466,
-       1454,
-       117.3
+       240,
+       1430,
+       121.5
       ],
       "health_mult": 2
      },
@@ -558,9 +558,9 @@
      "objective": "Protect Roadwarden Sten, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Sten has come out to set the road right. The huldu hunters are coming back for it!",
      "center": [
-      466,
-      1454,
-      117.3
+      240,
+      1430,
+      121.5
      ],
      "radius": 70,
      "duration_s": 120,
@@ -568,9 +568,9 @@
       "name": "Roadwarden Sten",
       "level": 5,
       "pos": [
-       466,
-       1454,
-       117.3
+       240,
+       1430,
+       121.5
       ],
       "health_mult": 10,
       "template": 60167667,
@@ -582,19 +582,19 @@
       "count": 2,
       "from": [
        [
-        524,
-        1392,
-        117.5
+        298,
+        1368,
+        118.2
        ],
        [
-        551,
-        1452,
-        118.3
+        325,
+        1428,
+        118.8
        ],
        [
-        527,
-        1514,
-        123.3
+        301,
+        1490,
+        119.3
        ]
       ],
       "mobs": [
@@ -690,68 +690,27 @@
      "path": [
       [
        503,
-       1224,
-       120.3
+       1224
       ],
       [
        607,
-       1224,
-       120.0
+       1224
       ],
       [
        647,
-       1224,
-       118.7
+       1224
       ],
       [
        743,
-       1208,
-       117.3
+       1208
       ],
       [
-       823,
-       1208,
-       117.2
+       800,
+       1225
       ],
       [
-       855,
-       1176,
-       117.0
-      ],
-      [
-       879,
-       1160,
-       116.8
-      ],
-      [
-       911,
-       1160,
-       116.8
-      ],
-      [
-       943,
-       1144,
-       117.0
-      ],
-      [
-       983,
-       1120,
-       117.4
-      ],
-      [
-       1015,
-       1096,
-       119.0
-      ],
-      [
-       1039,
-       1080,
-       119.5
-      ],
-      [
-       1071,
-       1072,
-       117.9
+       845,
+       1255
       ]
      ],
      "ambushes": [
@@ -795,9 +754,9 @@
      "objective": "Clear the wood-eater hive",
      "announce": "Clear the wood-eater hive!",
      "center": [
-      1072,
-      1068,
-      117.9
+      845,
+      1255,
+      117.7
      ],
      "radius": 60,
      "time_s": 1200,
@@ -853,9 +812,9 @@
      "objective": "Defeat the Wood-Eater Matriarch",
      "announce": "The Wood-Eater Matriarch stands at the wood-eater hive. Bring friends.",
      "center": [
-      1072,
-      1068,
-      117.9
+      845,
+      1255,
+      117.7
      ],
      "radius": 70,
      "time_s": 1200,
@@ -865,9 +824,9 @@
       "level": 7,
       "size": 50,
       "pos": [
-       1072,
-       1068,
-       117.9
+       845,
+       1255,
+       117.7
       ],
       "health_mult": 1.8
      },
@@ -921,9 +880,9 @@
      "objective": "Drive the wood-eaters off the road",
      "announce": "With The Wood-Eater Hive lost, the wood-eaters have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      743,
-      824,
-      117.8
+      720,
+      1320,
+      117.4
      ],
      "radius": 70,
      "count": 10,
@@ -967,9 +926,9 @@
       "name": "Wood-eater warleader",
       "level": 7,
       "pos": [
-       743,
-       824,
-       117.8
+       720,
+       1320,
+       117.4
       ],
       "health_mult": 2
      },
@@ -990,9 +949,9 @@
      "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Hild has come out to set the road right. The wood-eaters are coming back for it!",
      "center": [
-      743,
-      824,
-      117.8
+      720,
+      1320,
+      117.4
      ],
      "radius": 70,
      "duration_s": 120,
@@ -1000,9 +959,9 @@
       "name": "Roadwarden Hild",
       "level": 6,
       "pos": [
-       743,
-       824,
-       117.8
+       720,
+       1320,
+       117.4
       ],
       "health_mult": 10,
       "template": 60167667,
@@ -1014,19 +973,19 @@
       "count": 2,
       "from": [
        [
-        826,
-        810,
-        118.1
+        803,
+        1306,
+        116.9
        ],
        [
-        811,
-        875,
-        133.7
+        788,
+        1371,
+        117.3
        ],
        [
-        754,
-        908,
-        123.9
+        723.5,
+        1401.3,
+        121.3
        ]
       ],
       "mobs": [
@@ -1209,11 +1168,11 @@
      "objective": "Drive the hobyahs out of Veldon Watchtower",
      "announce": "The hobyahs hold Veldon Watchtower. Its guards are gone, its quartermaster fled. It will take a war-band to win it back.",
      "center": [
-      1107,
-      122,
-      144.4
+      1154,
+      150,
+      132.6
      ],
-     "radius": 50,
+     "radius": 75,
      "count": 14,
      "reinforce_s": 45,
      "displace_m": 45,
@@ -1241,9 +1200,9 @@
       "name": "The Hobyah Nightmother",
       "level": 17,
       "pos": [
-       1107,
-       122,
-       144.4
+       1154,
+       150,
+       132.6
       ],
       "health_mult": 6
      },
@@ -1264,11 +1223,11 @@
      "objective": "Keep Dreng Oddnaug alive until the garrison is back",
      "announce": "Dreng Oddnaug is raising the realm's colours again - and the hobyahs are coming back for the tower!",
      "center": [
-      1107,
-      122,
-      144.4
+      1154,
+      150,
+      132.6
      ],
-     "radius": 60,
+     "radius": 75,
      "duration_s": 150,
      "protect": {
       "model": 217,
@@ -1277,9 +1236,9 @@
       "name": "Dreng Oddnaug",
       "level": 15,
       "pos": [
-       1112,
-       131,
-       144.4
+       1159,
+       159,
+       132.6
       ],
       "health_mult": 15
      },
@@ -1288,19 +1247,19 @@
       "count": 3,
       "from": [
        [
-        1190,
-        157,
-        131.5
+        1237,
+        185,
+        124.4
        ],
        [
-        1035,
-        176,
-        132.4
+        1082,
+        204,
+        132.1
        ],
        [
-        1099,
-        166,
-        134.3
+        1146,
+        194,
+        132.6
        ]
       ],
       "mobs": [
@@ -1632,9 +1591,9 @@
      "objective": "Drive the hobgoblin snake-finders off the old road",
      "announce": "With The Hobgoblin Pranksters lost, the hobgoblin snake-finders have spread down onto the old road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1185,
-      919,
-      120.1
+      1075,
+      900,
+      117.2
      ],
      "radius": 70,
      "count": 10,
@@ -1662,9 +1621,9 @@
       "name": "Hobgoblin snake-finder warleader",
       "level": 4,
       "pos": [
-       1185,
-       919,
-       120.1
+       1075,
+       900,
+       117.2
       ],
       "health_mult": 2
      },
@@ -1685,9 +1644,9 @@
      "objective": "Protect Roadwarden Gunnar, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Gunnar has come out to set the old road right. The hobgoblin snake-finders are coming back for it!",
      "center": [
-      1185,
-      919,
-      120.1
+      1075,
+      900,
+      117.2
      ],
      "radius": 70,
      "duration_s": 120,
@@ -1695,9 +1654,9 @@
       "name": "Roadwarden Gunnar",
       "level": 3,
       "pos": [
-       1185,
-       919,
-       120.1
+       1075,
+       900,
+       117.2
       ],
       "health_mult": 10,
       "template": 60167667,
@@ -1709,19 +1668,19 @@
       "count": 2,
       "from": [
        [
-        1150,
-        841,
-        131.5
+        1040,
+        822,
+        117.5
        ],
        [
-        1216,
-        840,
-        137.1
+        1106,
+        821,
+        117.4
        ],
        [
-        1230,
-        919,
-        125.5
+        1120,
+        900,
+        117.7
        ]
       ],
       "mobs": [
@@ -1782,9 +1741,9 @@
      "objective": "Turn the hounds running before the Moon-Howler",
      "announce": "Every hound in the vale is running from Darkness Falls tonight - and they'll tear through anyone in the way! Turn them!",
      "center": [
-      285,
-      672,
-      185.3
+      450,
+      930,
+      119.6
      ],
      "radius": 90,
      "time_s": 900,
@@ -1835,42 +1794,42 @@
      "objective": "Bring down the Moon-Howler",
      "announce": "The Moon-Howler: a grey wolf as big as a horse, frost smoking off its fur. It howls at the moon, and the moon seems to flinch. A fight for the whole vale - bring friends.",
      "center": [
-      285,
-      672,
-      185.3
+      450,
+      930,
+      119.6
      ],
      "radius": 110,
      "time_s": 1500,
      "path": [
       [
-       260,
-       660,
-       202.6
+       425,
+       918,
+       118.0
       ],
       [
-       200,
-       520,
-       118.4
+       365,
+       778,
+       116.3
       ],
       [
-       390,
-       418,
-       119.0
+       555,
+       676,
+       113.3
       ],
       [
-       420,
-       620,
-       114.3
+       585,
+       878,
+       117.6
       ],
       [
-       420,
-       760,
-       116.8
+       585,
+       1018,
+       179.6
       ],
       [
-       260,
-       660,
-       202.6
+       425,
+       918,
+       118.0
       ]
      ],
      "boss": {
@@ -1879,9 +1838,9 @@
       "level": 13,
       "size": 85,
       "pos": [
-       285,
-       672,
-       185.3
+       450,
+       930,
+       119.6
       ],
       "health_mult": 1.8,
       "guild": "out of the endless winter"
@@ -1960,9 +1919,9 @@
      "objective": "Keep Seeress Asa alive while she breaks the sermon",
      "announce": "The vendo are gathering at the Vendo Caverns to hear a dragon-preacher! Seeress Asa of Haggerfel has gone to break his sermon with the old songs - keep her alive!",
      "center": [
-      770,
-      270,
-      119.5
+      610,
+      165,
+      167.0
      ],
      "radius": 70,
      "duration_s": 180,
@@ -1973,9 +1932,9 @@
       "name": "Seeress Asa",
       "level": 10,
       "pos": [
-       770,
-       270,
-       119.5
+       610,
+       165,
+       167.0
       ],
       "health_mult": 8,
       "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
@@ -1985,19 +1944,19 @@
       "count": 3,
       "from": [
        [
-        731,
-        248,
-        117.0
+        580.2,
+        150.7,
+        179.8
        ],
        [
-        792,
-        231,
-        120.0
+        646.0,
+        126.0,
+        196.7
        ],
        [
-        815,
-        270,
-        119.9
+        655,
+        165,
+        169.0
        ]
       ],
       "mobs": [
@@ -2051,9 +2010,9 @@
      "objective": "Defeat the Red-Eye Shaman",
      "announce": "The Red-Eye Shaman, a dragon's eye painted across his whole face: 'The Mother sees you!'",
      "center": [
-      770,
-      270,
-      119.5
+      610,
+      165,
+      167.0
      ],
      "radius": 70,
      "time_s": 1200,
@@ -2063,9 +2022,9 @@
       "level": 12,
       "size": 60,
       "pos": [
-       770,
-       270,
-       119.5
+       610,
+       165,
+       167.0
       ],
       "health_mult": 1.8,
       "guild": "of the Red Eye"

@@ -2,7 +2,7 @@
  "zone": 206,
  "region": 200,
  "name": "Valley of Bri Leith",
- "lore": "Bri Leith is the sidhe mound of Midir. His first wife Fuamnach turned his second, Etain, into a scarlet fly and raised a wind to blow her across Erin - and now Etain is born again in Brynach, and Fuamnach's wind is rising off the Heights once more. The siog sell what they steal to a renegade druid, Midir's host rides out searching, and on the east edge the Cursed Forest's dark court - the Unseelie Queen's own - is watching. Only King Lug's Host, at a general's word, can open the Forest Gate.",
+ "lore": "Bri Leith is the sidhe mound of Midir. His first wife Fuamnach turned his second, Etain, into a scarlet fly and raised a wind to blow her across Erin - and the Muintir Etaine of Caille keep watch for her return. Now Fuamnach is awake on the Heights, and the Queen in the forest lends her wind. The siog sell what they steal to a renegade druid, Midir's host rides out searching, and on the east edge the Cursed Forest's dark court - the Unseelie Queen's own - is watching. Only King Lug's Host, at a general's word, can open the Forest Gate.",
  "chains": [
   {
    "id": "bri_coruscating_mine",
@@ -379,15 +379,15 @@
     {
      "id": "b1",
      "type": "cull",
-     "name": "Fuamnach's Gale",
+     "name": "The Cold Gale",
      "objective": "Break the gale wisps sweeping the lakeshore",
-     "announce": "A cold gale rises over the lake. Fuamnach's wind is hunting something along the southern shore.",
+     "announce": "A cold gale rises over the lake, out of the east. Something in it is hunting along the southern shore.",
      "center": [
-      1333,
-      1427,
-      120.8
+      1490,
+      1320,
+      153.9
      ],
-     "radius": 120,
+     "radius": 90,
      "time_s": 1200,
      "kill": 16,
      "alive": 7,
@@ -423,11 +423,11 @@
      "type": "defend",
      "name": "Shelter the Scarlet Fly",
      "objective": "Keep the scarlet fly safe on the menhir",
-     "announce": "Etain, Midir's beloved, rests on the menhir as a scarlet fly. Fuamnach's thralls are coming for her.",
+     "announce": "A scarlet fly rests on the shore menhir - the Muintir say it is a sleeping girl's dream, and the wind wants it. The gale's creatures are coming for it.",
      "center": [
-      1421,
-      1443,
-      137.6
+      1470,
+      1425,
+      158.1
      ],
      "radius": 80,
      "duration_s": 210,
@@ -437,9 +437,9 @@
       "model": 633,
       "size": 24,
       "pos": [
-       1421,
-       1443,
-       137.6
+       1470,
+       1425,
+       158.1
       ],
       "health_mult": 8
      },
@@ -448,19 +448,19 @@
       "count": 2,
       "from": [
        [
-        1304,
-        1500,
-        157.4
+        1354.4,
+        1489.9,
+        152.7
        ],
        [
-        1488,
-        1346,
-        155.3
+        1516.3,
+        1320.5,
+        161.4
        ],
        [
-        1482,
-        1488,
-        165.6
+        1527.9,
+        1472.6,
+        180.7
        ]
       ],
       "mobs": [
@@ -502,8 +502,8 @@
        "say": "Gale motes come swarming in - a whole rabble of them!"
       }
      },
-     "success": "The thralls are scattered - and the wind turns. Fuamnach herself comes to the menhir.",
-     "fail": "The wind tears the scarlet fly from the stone and carries her away across Erin.",
+     "success": "They are scattered - and the wind turns, and gathers itself at the menhir.",
+     "fail": "The wind tears the scarlet fly from the stone and carries it away across the lake.",
      "on_success": "b3",
      "on_fail": "end",
      "reward": {
@@ -516,11 +516,11 @@
      "type": "boss",
      "name": "the Eye of the Gale",
      "objective": "Break the Eye of the Gale",
-     "announce": "The wind gathers itself into a shape at the menhir - a whirling eye of cold air with Fuamnach's voice in it. 'She is MINE to blow away.' This is a fight for a group.",
+     "announce": "The wind gathers itself into a shape at the menhir - a whirling eye of cold air with a woman's voice in it. 'She is MINE to blow away.' This is a fight for a group.",
      "center": [
-      1421,
-      1443,
-      137.6
+      1470,
+      1425,
+      158.1
      ],
      "radius": 90,
      "time_s": 1800,
@@ -530,9 +530,9 @@
       "level": 31,
       "size": 58,
       "pos": [
-       1427,
-       1449,
-       144.0
+       1476,
+       1431,
+       159.5
       ],
       "health_mult": 2.2
      },
@@ -550,8 +550,8 @@
        }
       ]
      },
-     "success": "The Eye of the Gale tears apart and the lake goes still. On the menhir, a scarlet fly cleans its wings - and far off on the Heights, someone screams in fury.",
-     "fail": "Fuamnach laughs and is gone with the wind.",
+     "success": "The Eye of the Gale tears apart and the lake goes still. On the menhir, a scarlet fly cleans its wings - and the wind screams as it goes.",
+     "fail": "The wind laughs and is gone.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -628,8 +628,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Fiona, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Fiona has come out to set the road to Druim Cain right. The gale wisps are coming back for it!",
+     "objective": "Protect Roadwarden Taise, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Taise has come out to set the road to Druim Cain right. The gale wisps are coming back for it!",
      "center": [
       967,
       1379,
@@ -638,7 +638,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Fiona",
+      "name": "Roadwarden Taise",
       "level": 34,
       "pos": [
        967,
@@ -690,7 +690,7 @@
      },
      "thanks": "\"That's done - the road to Druim Cain is safe again. Thank you.\"",
      "success": "The gale wisps break and scatter. The road to Druim Cain is open again.",
-     "fail": "Roadwarden Fiona falls, and the gale wisps take the road back.",
+     "fail": "Roadwarden Taise falls, and the gale wisps take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -727,11 +727,11 @@
      "objective": "Turn back Midir's host between the fairy rings",
      "announce": "The fairy rings east of Caille are open. Midir's host rides out of Bri Leith searching for someone - turn them back before they trample the road.",
      "center": [
-      1280,
-      850,
-      152.7
+      1300,
+      855,
+      156.0
      ],
-     "radius": 130,
+     "radius": 100,
      "time_s": 1200,
      "kill": 14,
      "alive": 6,
@@ -832,9 +832,9 @@
      "objective": "Drive the outrider of Bri Leiths off the road to Druim Cain",
      "announce": "With The Fairy Rade lost, the outrider of Bri Leiths have spread down onto the road to Druim Cain and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1440,
-      581,
-      160.0
+      868,
+      530,
+      42.0
      ],
      "radius": 70,
      "count": 10,
@@ -865,9 +865,9 @@
       "name": "Outrider of bri leith warleader",
       "level": 34,
       "pos": [
-       1440,
-       581,
-       160.0
+       868,
+       530,
+       42.0
       ],
       "health_mult": 2,
       "model": 339,
@@ -887,22 +887,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Fiona, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Fiona has come out to set the road to Druim Cain right. The outrider of Bri Leiths are coming back for it!",
+     "objective": "Protect Roadwarden Taise, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Taise has come out to set the road to Druim Cain right. The outrider of Bri Leiths are coming back for it!",
      "center": [
-      1440,
-      581,
-      160.0
+      868,
+      530,
+      42.0
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Fiona",
+      "name": "Roadwarden Taise",
       "level": 33,
       "pos": [
-       1440,
-       581,
-       160.0
+       868,
+       530,
+       42.0
       ],
       "health_mult": 10,
       "model": 541,
@@ -913,19 +913,19 @@
       "count": 2,
       "from": [
        [
-        1471,
-        661,
-        157.1
+        899,
+        610,
+        44.1
        ],
        [
-        1405,
-        658,
-        158.1
+        833,
+        607,
+        47.2
        ],
        [
-        1360,
-        609,
-        146.7
+        788,
+        558,
+        72.2
        ]
       ],
       "mobs": [
@@ -952,7 +952,7 @@
      },
      "thanks": "\"That's done - the road to Druim Cain is safe again. Thank you.\"",
      "success": "The outrider of Bri Leiths break and scatter. The road to Druim Cain is open again.",
-     "fail": "Roadwarden Fiona falls, and the outrider of Bri Leiths take the road back.",
+     "fail": "Roadwarden Taise falls, and the outrider of Bri Leiths take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -974,7 +974,7 @@
    ],
    "rest_s": 45,
    "giver": {
-    "name": "Captain Ronan",
+    "name": "Captain Osgar",
     "template": 60163818,
     "level": 22,
     "guild": "Rangers of Druim Cain",
@@ -1009,8 +1009,8 @@
      "id": "d1",
      "type": "escort",
      "name": "The Road South",
-     "objective": "Go with Captain Ronan down the road to the herders' fold",
-     "announce": "Captain Ronan leads the rangers of Druim Cain out of town, bound for the siog in the herders' fold.",
+     "objective": "Go with Captain Osgar down the road to the herders' fold",
+     "announce": "Captain Osgar leads the rangers of Druim Cain out of town, bound for the siog in the herders' fold.",
      "radius": 60,
      "time_s": 1500,
      "path": [
@@ -1072,8 +1072,8 @@
        ]
       }
      ],
-     "success": "The fold is in sight. Captain Ronan draws his sword.",
-     "fail": "Captain Ronan has fallen on the road. The rangers carry him back to Druim Cain.",
+     "success": "The fold is in sight. Captain Osgar draws his sword.",
+     "fail": "Captain Osgar has fallen on the road. The rangers carry him back to Druim Cain.",
      "on_success": "d2",
      "on_fail": "o1",
      "reward": {
@@ -1086,11 +1086,11 @@
      "type": "cull",
      "name": "Storm the Fold",
      "objective": "Drive the siog out of the herders' fold",
-     "announce": "Ronan's rangers charge the fold. Clear it of siog!",
+     "announce": "Osgar's rangers charge the fold. Clear it of siog!",
      "center": [
-      1000,
-      610,
-      88.7
+      980,
+      605,
+      82.6
      ],
      "radius": 70,
      "time_s": 1500,
@@ -1115,7 +1115,7 @@
       }
      ],
      "success": "The fold is clear - but from the far wall a siog in a ranger's stolen cloak steps out.",
-     "fail": "The siog hold the fold. Ronan sounds the retreat.",
+     "fail": "The siog hold the fold. Osgar sounds the retreat.",
      "on_success": "d3",
      "on_fail": "end",
      "reward": {
@@ -1130,9 +1130,9 @@
      "objective": "Defeat Daol, the siog war-leader",
      "announce": "Daol, who has worn a dead ranger's cloak these ten years, will not give up the fold. Bring him down.",
      "center": [
-      1010,
-      620,
-      95.1
+      980,
+      605,
+      82.6
      ],
      "radius": 80,
      "time_s": 1500,
@@ -1142,9 +1142,9 @@
       "level": 24,
       "size": 64,
       "pos": [
-       1015,
-       625,
-       96.7
+       985,
+       610,
+       83.8
       ],
       "health_mult": 2.2
      },
@@ -1162,7 +1162,7 @@
        }
       ]
      },
-     "success": "Daol falls. Ronan takes back the ranger's cloak and plants the banner of Druim Cain in the fold.",
+     "success": "Daol falls. Osgar takes back the ranger's cloak and plants the banner of Druim Cain in the fold.",
      "fail": "Daol drives the rangers out of the fold.",
      "on_success": "d4",
      "on_fail": "o1",
@@ -1175,12 +1175,12 @@
      "id": "d4",
      "type": "defend",
      "name": "Hold the Fold",
-     "objective": "Keep Captain Ronan alive while the banner stands",
+     "objective": "Keep Captain Osgar alive while the banner stands",
      "announce": "The siog are coming back for the fold. Hold it until they break!",
      "center": [
-      1000,
-      610,
-      88.7
+      980,
+      605,
+      82.6
      ],
      "radius": 70,
      "duration_s": 150,
@@ -1190,19 +1190,19 @@
       "count": 2,
       "from": [
        [
-        1069,
-        596,
-        119.2
+        1049,
+        591,
+        115.2
        ],
        [
-        1000,
-        700,
-        70.8
+        980,
+        695,
+        67.5
        ],
        [
-        930,
-        650,
-        62.6
+        910,
+        645,
+        48.5
        ]
       ],
       "mobs": [
@@ -1237,7 +1237,7 @@
       }
      },
      "success": "The siog break and scatter into the hills. The fold belongs to Hibernia again.",
-     "fail": "Captain Ronan falls under the banner. The siog take back the fold.",
+     "fail": "Captain Osgar falls under the banner. The siog take back the fold.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1259,7 +1259,7 @@
      "type": "occupy",
      "name": "The Siog Hold the South Road",
      "objective": "Drive the siog off the south road",
-     "announce": "With Ronan's rangers beaten back, the siog have come down out of the fold and hold the south road. No herder can get past them. Drive them off.",
+     "announce": "With Osgar's rangers beaten back, the siog have come down out of the fold and hold the south road. No herder can get past them. Drive them off.",
      "center": [
       872,
       320,
@@ -1311,8 +1311,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Herder Dallan, who is mending the fold gate the siog broke",
-     "announce": "Herder Dallan has come out to mend the broken fold gate. The siog are coming back for it!",
+     "objective": "Protect Herder Comgan, who is mending the fold gate the siog broke",
+     "announce": "Herder Comgan has come out to mend the broken fold gate. The siog are coming back for it!",
      "center": [
       872,
       320,
@@ -1321,7 +1321,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Herder Dallan",
+      "name": "Herder Comgan",
       "level": 26,
       "pos": [
        872,
@@ -1374,7 +1374,7 @@
      },
      "thanks": "\"That will hold them. Thank you - the flocks can come home tonight.\"",
      "success": "The siog seekers break and scatter. The road to Druim Cain is open again.",
-     "fail": "Herder Dallan falls, and the siog seekers take the road back.",
+     "fail": "Herder Comgan falls, and the siog seekers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1384,7 +1384,7 @@
      }
     }
    ],
-   "hint": "Captain Ronan of the Rangers is mustering at Druim Cain."
+   "hint": "Captain Osgar of the Rangers is mustering at Druim Cain."
   },
   {
    "id": "tower_giolladhe",
@@ -1411,7 +1411,7 @@
     "model": 365,
     "equipment": "d7bc34fd-68b6-48f4-9b2d-67e30aa46453",
     "template": 60165768,
-    "name": "Quartermaster Maudalin",
+    "name": "Quartermaster Dichu",
     "level": 29,
     "pos": [
      131,
@@ -1769,7 +1769,7 @@
      "type": "boss",
      "name": "the Gale-Elder",
      "objective": "Defeat the Gale-Elder",
-     "announce": "An empyrean elder rides the gale down into Caille, Fuamnach's sign on its brow. Bring friends.",
+     "announce": "An empyrean elder rides the gale down into Caille, a frost-cut F on its brow. Bring friends.",
      "center": [
       900,
       820,
@@ -1783,7 +1783,7 @@
       "level": 28,
       "size": 60,
       "health_mult": 2.0,
-      "guild": "Fuamnach's Wind"
+      "guild": "the East Wind"
      },
      "adds": {
       "every_s": 45,
@@ -1979,8 +1979,8 @@
      "objective": "Defeat the Cradle-Mother",
      "announce": "The Cradle-Mother, oldest of the Hollow's changelings, wants her prize back. 'Fair swap! Fair swap!' Bring friends.",
      "center": [
-      1080,
-      1350,
+      1375,
+      1510,
       158.2
      ],
      "radius": 80,
@@ -2046,7 +2046,7 @@
     30
    ],
    "rest_s": 40,
-   "hint": "Chanting from the Druid Circle...",
+   "hint": "Chanting on the slope below the Druid Circle...",
    "first_delay_s": [
     300,
     1200
@@ -2062,11 +2062,11 @@
      "type": "cull",
      "name": "The Chanters",
      "objective": "Stop the renegade druids' chanting at the Circle",
-     "announce": "The renegade druids are chanting at the Druid Circle, and the stones are answering! Stop the chanters before the circle wakes.",
+     "announce": "The renegade druids are chanting on the slope below the Druid Circle, and the stones above are answering! Stop the chanters before the circle wakes.",
      "center": [
-      450,
-      420,
-      217.6
+      530,
+      520,
+      158.3
      ],
      "radius": 55,
      "time_s": 900,
@@ -2114,9 +2114,9 @@
      "objective": "Defeat the Guardian Stone",
      "announce": "The Circle's guardian stone walks, ogham blazing green down its face. Bring friends.",
      "center": [
-      450,
-      420,
-      217.6
+      530,
+      520,
+      158.3
      ],
      "radius": 70,
      "time_s": 900,
@@ -2175,7 +2175,7 @@
    "rest_s": 15,
    "start": "f1",
    "giver": {
-    "name": "Ranger-Captain Ailill",
+    "name": "Ranger-Captain Aodhagan",
     "level": 32,
     "pos": [
      1410,
@@ -2188,7 +2188,7 @@
     "guild": "Rangers of Druim Cain",
     "greet": "General Fergna has given the word: the Host goes into the Cursed Forest, and the Forest Gate is the first wall. Four at least - bots and all - and when you're ready, say [open the gate].",
     "accept": "open the gate",
-    "reply": "With me! Clear the stones first, then hold Eithne while she wakes the rowan - and whatever comes out of the trees, kill it!",
+    "reply": "With me! Clear the stones first, then hold Mella while she wakes the rowan - and whatever comes out of the trees, kill it!",
     "busy": "Not yet. Rest, and gather.",
     "cooldown_s": 120,
     "thanks": "The Forest Gate is ours! Captain Eogan has the Host forming up just inside the trees - the Hollow Road next.",
@@ -2212,9 +2212,9 @@
      "objective": "Clear the Unseelie from the gate stones",
      "announce": "Into the gate stones! The far dorocha are watching from the trees - keep together!",
      "center": [
-      1529,
-      986,
-      188.2
+      1530,
+      1055,
+      161.2
      ],
      "radius": 55,
      "time_s": 900,
@@ -2255,7 +2255,7 @@
        ]
       }
      ],
-     "success": "The stones are clear. Ranger-Druid Eithne runs forward with a rowan sapling - 'Hold them off me!'",
+     "success": "The stones are clear. Ranger-Druid Mella runs forward with a rowan sapling - 'Hold them off me!'",
      "fail": "The war band is driven back off the border.",
      "on_success": "f2",
      "on_fail": "end",
@@ -2269,25 +2269,25 @@
      "id": "f2",
      "type": "defend",
      "name": "The Rowan Ward",
-     "objective": "Keep Ranger-Druid Eithne alive while she plants the rowan ward",
-     "announce": "Eithne kneels between the stones and starts to sing the rowan awake. The forest is coming for her!",
+     "objective": "Keep Ranger-Druid Mella alive while she plants the rowan ward",
+     "announce": "Mella kneels between the stones and starts to sing the rowan awake. The forest is coming for her!",
      "center": [
-      1529,
-      986,
-      188.2
+      1530,
+      1055,
+      161.2
      ],
      "radius": 60,
      "duration_s": 150,
      "protect": {
       "template": 60163818,
       "guild": "Rangers of Druim Cain",
-      "name": "Ranger-Druid Eithne",
+      "name": "Ranger-Druid Mella",
       "level": 30,
       "model": 343,
       "pos": [
-       1540,
-       990,
-       197.5
+       1541,
+       1059,
+       161.2
       ],
       "health_mult": 6,
       "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
@@ -2297,19 +2297,19 @@
       "count": 3,
       "from": [
        [
-        1600,
-        960,
-        236.8
+        1602.4,
+        1036.9,
+        166.3
        ],
        [
-        1590,
-        1060,
-        161.2
+        1591,
+        1129,
+        165.8
        ],
        [
-        1608,
-        900,
-        241.6
+        1609,
+        969,
+        241.1
        ]
       ],
       "mobs": [
@@ -2355,7 +2355,7 @@
      },
      "thanks": "\"It's taken! Feel that? The rowan's awake.\"",
      "success": "The rowan ward blazes up - and out of the trees steps a tall man in a black cloak, smiling.",
-     "fail": "Eithne falls, and the rowan withers.",
+     "fail": "Mella falls, and the rowan withers.",
      "on_success": "f3",
      "on_fail": "end",
      "reward": {
@@ -2371,9 +2371,9 @@
      "objective": "Defeat the Dark Man of the Gate",
      "announce": "The Dark Man - the Faerie Queen's own far dorocha, who carries off mortals for her court - walks out of the Cursed Forest. 'The Queen keeps this gate. Go home.'",
      "center": [
-      1529,
-      986,
-      188.2
+      1530,
+      1055,
+      161.2
      ],
      "radius": 70,
      "time_s": 1200,
@@ -2445,25 +2445,25 @@
      "id": "x1",
      "type": "defend",
      "name": "The Rowan Ward",
-     "objective": "Keep Ranger-Druid Eithne and the rowan ward alive",
+     "objective": "Keep Ranger-Druid Mella and the rowan ward alive",
      "announce": "The Faerie Queen's hunt is coming out of the trees! Hold the ward!",
      "center": [
-      1529,
-      986,
-      188.2
+      1530,
+      1055,
+      161.2
      ],
      "radius": 70,
      "duration_s": 200,
      "protect": {
       "template": 60163818,
       "guild": "Rangers of Druim Cain",
-      "name": "Ranger-Druid Eithne",
+      "name": "Ranger-Druid Mella",
       "level": 30,
       "model": 343,
       "pos": [
-       1540,
-       990,
-       197.5
+       1541,
+       1059,
+       161.2
       ],
       "health_mult": 4,
       "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb"
@@ -2473,19 +2473,19 @@
       "count": 4,
       "from": [
        [
-        1600,
-        960,
-        236.8
+        1602.4,
+        1036.9,
+        166.3
        ],
        [
-        1590,
-        1060,
-        161.2
+        1591,
+        1129,
+        165.8
        ],
        [
-        1608,
-        900,
-        241.6
+        1609,
+        969,
+        241.1
        ]
       ],
       "mobs": [
@@ -2544,9 +2544,9 @@
      "objective": "Defeat the Queen's Huntsman",
      "announce": "The Queen's Huntsman, antlered and grinning, on a horse made of night: 'The gate is the Queen's. Every gate is the Queen's.'",
      "center": [
-      1529,
-      986,
-      188.2
+      1530,
+      1055,
+      161.2
      ],
      "radius": 70,
      "time_s": 900,
@@ -2617,9 +2617,9 @@
   ],
   "criers": [],
   "bots_go_after_m": 30,
-  "open_text": "King Lug's Host is marching! Ranger-Captain Ailill waits below the Forest Gate for a war band - the first battle of the campaign.",
+  "open_text": "King Lug's Host is marching! Ranger-Captain Aodhagan waits below the Forest Gate for a war band - the first battle of the campaign.",
   "taken_text": "The Forest Gate is open! The Host holds the border, and the road into the Cursed Forest is the King's.",
-  "repelled_text": "The attack on the Forest Gate is thrown back. Ailill will try again within the minute.",
+  "repelled_text": "The attack on the Forest Gate is thrown back. Aodhagan will try again within the minute.",
   "raid_text": "The Queen's Hunt is coming for the Forest Gate! Hold it, or the Host is pushed out of the forest!",
   "held_text": "The Queen's Hunt is beaten off. The Forest Gate holds.",
   "fall_text": "The Forest Gate has fallen to the Queen's Hunt.",
@@ -2688,7 +2688,7 @@
    },
    {
     "kind": "coin",
-    "name": "Sutler Grainne Og",
+    "name": "Sutler Moncha",
     "model": 365,
     "level": 24,
     "pos": [
@@ -2718,7 +2718,7 @@
    },
    {
     "kind": "idle",
-    "name": "Way-Finder Cuan",
+    "name": "Way-Finder Ulick",
     "model": 318,
     "level": 26,
     "pos": [
@@ -2732,7 +2732,7 @@
    },
    {
     "kind": "idle",
-    "name": "Ranger-Druid Eithne",
+    "name": "Ranger-Druid Mella",
     "model": 365,
     "level": 30,
     "pos": [

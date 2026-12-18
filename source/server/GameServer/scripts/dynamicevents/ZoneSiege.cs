@@ -45,6 +45,15 @@ namespace DOL.GS.DynamicEvents
         public List<string> Raids = new();         // the counter-attacks in order (the last one repeats, harder each time)
         [JsonProperty("last_raid")] public string LastRaid;      // their leader's return: lost, the place falls
         [JsonProperty("hold_h")] public double HoldH = 3;        // real hours before the first raid
+        // supply runs (claude 2026-12-18 - owner: "Supply runs could be something that prolongs the success stages or
+        // likelihood of not losing a place you won over like Dergan Island"): while the place is held, this chain stirs
+        // every so often (a gather-and-deliver, a carry, an escorted wagon); won, the next raid comes SupplyH later (no
+        // more than SupplyCapH banked over a hold) and finds the camp stocked - the raid a step weaker
+        public string Supply;
+        [JsonProperty("supply_h")] public double SupplyH = 0.5;
+        [JsonProperty("supply_cap_h")] public double SupplyCapH = 2;
+        [JsonProperty("supply_every_m")] public int[] SupplyEveryM = { 35, 60 };
+        [JsonProperty("supply_text")] public string SupplyText;
         [JsonProperty("bots_go_after_m")] public double BotsGoAfterM = 45;   // open this long, the bots set out without
                                                    // a player (owner 2026-11-22) - three raids' answering time, well inside the hold
         [JsonProperty("raid_gap_h")] public List<double> RaidGapH = new();   // (none given: 2, 1.5, then 1 hour)
@@ -105,6 +114,20 @@ namespace DOL.GS.DynamicEvents
         public DateTime NextRaidUtc;
         public int RaidIndex;                      // raids held off so far
         public string RaidRunning;                 // the raid chain under way (or waiting for someone to answer it)
+        public double SuppliedH;                   // hours the supply runs have bought this hold
+        public bool Stocked;                       // the last supply run came in: the next raid meets a stocked camp
+
+        /// <summary>A supply run came in: the next raid later (up to the cap over the hold), and the camp stocked.</summary>
+        public double Supplied(SiegeDef d)
+        {
+            if (Phase != SiegePhase.Held)
+                return 0;
+            double add = Math.Max(0, Math.Min(d.SupplyH, d.SupplyCapH - SuppliedH));
+            SuppliedH += add;
+            NextRaidUtc = NextRaidUtc.AddHours(add);
+            Stocked = true;
+            return add;
+        }
 
         /// <summary>The meter grows (to 100); true when that fills it and the assault opens.</summary>
         public bool AddResolve(double pts)
@@ -130,7 +153,7 @@ namespace DOL.GS.DynamicEvents
 
         /// <summary>A raid's monsters: each held-off raid makes the next one harder - up to the third (owner 2026-12-03:
         /// "challenging but fair"; it had no end, and every raid after the fifth came at twice the health).</summary>
-        public double RaidToughness => 1 + 0.2 * Math.Min(RaidIndex, 3);
+        public double RaidToughness => Math.Max(0.8, 1 + 0.2 * Math.Min(RaidIndex, 3) - (Stocked ? 0.15 : 0));
 
         /// <summary>The enemy's own chain comes oftener as they grow: down to half its quiet time at full strength.</summary>
         public double WarInterval => 1 - 0.5 * Enemy / 100.0;
@@ -144,6 +167,8 @@ namespace DOL.GS.DynamicEvents
             RaidRunning = null;
             Resolve = 100;
             Enemy = 0;
+            SuppliedH = 0;
+            Stocked = false;
         }
 
         /// <summary>The assault thrown back: the resolve sags, the enemy takes heart.</summary>
@@ -163,6 +188,7 @@ namespace DOL.GS.DynamicEvents
             List<double> gaps = d.RaidGapH.Count > 0 ? d.RaidGapH : new List<double> { 2, 1.5, 1 };
             double gap = gaps[Math.Min(RaidIndex, gaps.Count - 1)];
             RaidIndex++;
+            Stocked = false;                         // (that raid used the stores up)
             NextRaidUtc = nowUtc.AddHours(Math.Max(0.01, gap * WorldDifficulty.EventSooner));
         }
 
@@ -184,6 +210,8 @@ namespace DOL.GS.DynamicEvents
         public ChainRuntime Assault;
         public readonly Dictionary<string, ChainRuntime> RaidChains = new();
         public ChainRuntime War;
+        public ChainRuntime SupplyRun;
+        long _nextSupply;
         public Region Region;
         public Zone Zone;
         readonly HashSet<string> _lostThisRun = new();
@@ -269,6 +297,18 @@ namespace DOL.GS.DynamicEvents
                     RestoreGarrison();
                     Cry(Def.RepelledText ?? $"The assault on {Def.Name} is thrown back. {Def.Enemy} take heart.");
                     ZoneSiege.Tell(this, "repelled");
+                }
+                ZoneSiege.Save();
+                return;
+            }
+            if (c == SupplyRun)
+            {
+                _nextSupply = now + 60_000L * Util.Random(Math.Max(5, Def.SupplyEveryM[0]), Math.Max(Def.SupplyEveryM[0], Def.SupplyEveryM[^1]) + 1);
+                if (outcome == "success" && State.Phase == SiegePhase.Held)
+                {
+                    double h = State.Supplied(Def);
+                    Cry(Def.SupplyText ?? (h > 0.01 ? $"The supplies are in at {Def.Name}. The camp is stocked - let them come." :
+                        $"The supplies are in at {Def.Name}. The stores are full."));
                 }
                 ZoneSiege.Save();
                 return;
@@ -662,7 +702,10 @@ namespace DOL.GS.DynamicEvents
                     KeepCamp();
                 }
                 if (Def.Campaign == null)
+                {
                     TickRaids(now);
+                    TickSupply(now);
+                }
                 else if (State.RaidRunning != null && RaidChains.TryGetValue(State.RaidRunning, out ChainRuntime rr) && !rr.Active && !rr.Dormant)
                     State.RaidRunning = null;
                 if (now >= _nextIdle)
@@ -679,6 +722,21 @@ namespace DOL.GS.DynamicEvents
                 _nextTell = now + 5000;
                 Broadcast();
             }
+        }
+
+        /// <summary>A supply run stirs now and then while the place is held and no raid is on (Def.Supply).</summary>
+        void TickSupply(long now)
+        {
+            if (SupplyRun == null || SupplyRun.Active || SupplyRun.Dormant || State.RaidRunning != null)
+                return;
+            if (_nextSupply == 0)
+                _nextSupply = now + 60_000L * Math.Max(5, Def.SupplyEveryM[0]);
+            if (now < _nextSupply || !PlayersInZone().Any())
+                return;
+            _nextSupply = now + 60_000L * Math.Max(5, Def.SupplyEveryM[0]);   // (until it ends: then the next is set)
+            SupplyRun.Dormant = true;
+            SupplyRun.DormantSince = now;
+            Cry(SupplyRun.Def.Hint);
         }
 
         /// <summary>When a raid is due (and someone is in the zone to answer it), it's a disturbance at the camp: answered,
@@ -768,6 +826,7 @@ namespace DOL.GS.DynamicEvents
                     if (Find(id) is ChainRuntime rc)
                         s.RaidChains[id] = rc;
                 s.War = z.Siege.WarChain != null ? Find(z.Siege.WarChain) : null;
+                s.SupplyRun = z.Siege.Supply != null ? Find(z.Siege.Supply) : null;
                 int ti = Array.IndexOf(new[] { "grey", "green", "blue", "yellow", "orange", "red", "purple" }, (z.Siege.HostileTier ?? "").ToLowerInvariant());
                 foreach (ChainRuntime c in s.RaidChains.Values.Append(s.Assault).Where(c => c != null))
                     if (ti >= 0)

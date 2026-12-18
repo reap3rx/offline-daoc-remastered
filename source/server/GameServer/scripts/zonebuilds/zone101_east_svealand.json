@@ -14,8 +14,9 @@
  "keep": [],
  "tiers": {
   "Envy Drake Dorga": "yellow",
-  "Queen Major": "yellow",
-  "Flayer Fali": "yellow"
+  "Flayer Fali": "yellow",
+  "Olag": "green",
+  "Svartmoln": "green"
  },
  "factions": {
   "ants": {
@@ -328,18 +329,6 @@
     450
    ],
    "roam": 120
-  },
-  "dragon-preacher": {
-   "from": "drakulv missionary",
-   "tier": "yellow",
-   "name": "dragon-preacher",
-   "faction": "brood",
-   "guild": "Gjalpinulva's Missionaries",
-   "aggro": [
-    60,
-    450
-   ],
-   "roam": 60
   }
  },
  "sites": [
@@ -372,7 +361,7 @@
     54000,
     19080
    ],
-   "r": 5200,
+   "r": 3800,
    "names": [
     "rock crab",
     "smiera-gatto",
@@ -494,19 +483,6 @@
    "spacing": 260
   },
   {
-   "id": "dwarf_barrow",
-   "kind": "camp",
-   "at": [
-    28360,
-    8520
-   ],
-   "r": 360,
-   "respawn": 420,
-   "spawn": {
-    "dwarf bone skeleton": 4
-   }
-  },
-  {
    "id": "wolf_moor",
    "kind": "wildlife",
    "area": [
@@ -611,15 +587,13 @@
    "id": "drakeling_nest",
    "kind": "camp",
    "at": [
-    39600,
-    46400
+    38880,
+    47520
    ],
    "r": 400,
    "respawn": 600,
    "spawn": {
-    "silverscale drakeling": 3,
-    "envy drakeling": 4,
-    "dragon-preacher": 1
+    "envy drakeling": 4
    }
   },
   {
@@ -669,6 +643,930 @@
    ],
    "r": 160,
    "dress": "thorn_court"
+  },
+  {
+   "id": "es_barrow_ring",
+   "kind": "scene",
+   "note": "The Dirges / Wayward / The Drake-Slayer's Barrow: Hrolfgar Wyrmbane's barrow on the old north road - a ring of old stones on a low mound, a cairn with a torch (the door-slab is a zone addition)",
+   "at": [
+    28360,
+    8520
+   ],
+   "r": 140,
+   "props": [
+    [
+     1468,
+     300,
+     0
+    ],
+    [
+     1469,
+     187,
+     235
+    ],
+    [
+     1470,
+     -67,
+     292
+    ],
+    [
+     1471,
+     -270,
+     130
+    ],
+    [
+     1468,
+     -270,
+     -130
+    ],
+    [
+     1469,
+     -67,
+     -292
+    ],
+    [
+     1470,
+     187,
+     -235
+    ]
+   ],
+   "dress": "cairn"
+  },
+  {
+   "id": "es_hame_lookout",
+   "kind": "scene",
+   "note": "The Grey Hames: the wildling scouts' camp on the moor road to Ulfrstead",
+   "at": [
+    26800,
+    26000
+   ],
+   "r": 140,
+   "dress": "lookouts"
+  },
+  {
+   "id": "es_hame_watch",
+   "kind": "scene",
+   "note": "Ulfrstead: the Grey Hames' watch-fire on the rise south-west of the steading, well away from the tomte tower",
+   "at": [
+    26000,
+    30400
+   ],
+   "r": 120,
+   "dress": "lookouts"
+  },
+  {
+   "id": "es_ingerd_forge",
+   "kind": "scene",
+   "note": "Horseshoe Bracers: Ingerd the Smith's fire, an anvil-crate and a quench barrel",
+   "at": [
+    9160,
+    24120
+   ],
+   "r": 80,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     3473,
+     -70,
+     40
+    ],
+    [
+     1542,
+     60,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "es_eske_blanket",
+   "kind": "scene",
+   "note": "Bluebell: the old blanket folded by Guard Eske's boots",
+   "at": [
+    4400,
+    22960
+   ],
+   "r": 20,
+   "props": [
+    [
+     1563,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "es_ragna_crate",
+   "kind": "scene",
+   "note": "The Tomte Raiders: the egg-crate Ragna sits on by the market stall",
+   "at": [
+    9520,
+    23120
+   ],
+   "r": 20,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "es_thorgil_crate",
+   "kind": "scene",
+   "note": "Thorgil's Chest: the crate Thorgil sits on outside the hut, in his good coat",
+   "at": [
+    4204,
+    21406
+   ],
+   "r": 20,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "es_olag_hole",
+   "kind": "scene",
+   "note": "The Night Thief of Dvalin: Olag's hidey-hole under the old cart by the stalls - stolen sacking",
+   "at": [
+    4960,
+    53240
+   ],
+   "r": 40,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     40,
+     -30
+    ]
+   ]
+  },
+  {
+   "id": "es_averrson_farm",
+   "kind": "scene",
+   "note": "The Army Ants / Horseshoe Bracers: the Averrsons' farm - haystacks, broken fences, the plough-cart with its tyre half levered off (the farmhouse is a zone addition)",
+   "at": [
+    12400,
+    48800
+   ],
+   "r": 600,
+   "props": [
+    [
+     3480,
+     160,
+     -40
+    ],
+    [
+     3480,
+     -120,
+     160
+    ],
+    [
+     4222,
+     300,
+     160
+    ],
+    [
+     4222,
+     330,
+     260
+    ],
+    [
+     4222,
+     -220,
+     -160
+    ],
+    [
+     3406,
+     480,
+     480
+    ],
+    [
+     3470,
+     420,
+     520
+    ]
+   ],
+   "dress": "farmyard"
+  },
+  {
+   "id": "es_bersi_pens",
+   "kind": "scene",
+   "note": "A Thrall's Price: Bersi's thrall pens on the north road - hurdles and a cart",
+   "at": [
+    42640,
+    8120
+   ],
+   "r": 240,
+   "props": [
+    [
+     4222,
+     -160,
+     -60
+    ],
+    [
+     4222,
+     -160,
+     60
+    ],
+    [
+     4222,
+     -100,
+     150
+    ],
+    [
+     4222,
+     20,
+     160
+    ],
+    [
+     3405,
+     180,
+     -120
+    ]
+   ]
+  },
+  {
+   "id": "es_ketilbjorn_fold",
+   "kind": "scene",
+   "note": "Bold Wolves / The Lupines: Old Ketilbjorn's fold on the moor - hurdles, his bedroll, his fire",
+   "at": [
+    22640,
+    25840
+   ],
+   "r": 160,
+   "props": [
+    [
+     32011,
+     -150,
+     -60
+    ],
+    [
+     1563,
+     -110,
+     -150
+    ]
+   ],
+   "dress": "sheepfold"
+  },
+  {
+   "id": "es_lupine_post",
+   "kind": "scene",
+   "note": "The Lupines: the Grey Hames' feeding-frame for the lupines on the east moor - a frame of poles with a hide on it, gnawed hides heaped at its foot, a barrel of old blood",
+   "at": [
+    39440,
+    25600
+   ],
+   "r": 80,
+   "props": [
+    [
+     479,
+     0,
+     0
+    ],
+    [
+     1565,
+     50,
+     40
+    ],
+    [
+     1565,
+     -40,
+     50
+    ],
+    [
+     1542,
+     70,
+     -30
+    ]
+   ]
+  },
+  {
+   "id": "es_tove_fire",
+   "kind": "scene",
+   "note": "A Deed of Old: old Tove the beachcomber's driftwood fire up the beach from the beached ship",
+   "at": [
+    48000,
+    40080
+   ],
+   "r": 60,
+   "props": [
+    [
+     32011,
+     60,
+     40
+    ],
+    [
+     3470,
+     -30,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "es_raider_loot",
+   "kind": "scene",
+   "note": "The Tomte Raiders: the gang's take at the edge of the hills - sacks, a crate, a keg",
+   "at": [
+    32800,
+    46800
+   ],
+   "r": 80,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     60,
+     40
+    ],
+    [
+     3473,
+     -50,
+     50
+    ],
+    [
+     1560,
+     40,
+     -60
+    ]
+   ]
+  },
+  {
+   "id": "es_tomte_cradle",
+   "kind": "scene",
+   "note": "The Tomte's Due: the cradle by the tomte king's court fire - a crate lined with a blanket",
+   "at": [
+    30100,
+    54080
+   ],
+   "r": 30,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ],
+    [
+     1563,
+     40,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "es_tunnel_shoring",
+   "kind": "scene",
+   "note": "The Young Ones: the tomte aggressors' tunnel mouth - shored with a broken cart and stacked crates (the logs and rocks round it are zone additions)",
+   "at": [
+    41840,
+    40160
+   ],
+   "r": 80,
+   "props": [
+    [
+     3405,
+     0,
+     0
+    ],
+    [
+     3473,
+     60,
+     -30
+    ],
+    [
+     3473,
+     70,
+     20
+    ],
+    [
+     3470,
+     -60,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "es_iron_hoard",
+   "kind": "scene",
+   "note": "The Tomte Plot: Smack's iron hoard by the Goblin Fort - sacks and crates and a cart of farm iron, and a barrel used for a trough",
+   "at": [
+    42912,
+    45600
+   ],
+   "r": 160,
+   "props": [
+    [
+     1542,
+     0,
+     0
+    ],
+    [
+     3473,
+     -80,
+     40
+    ],
+    [
+     3473,
+     -100,
+     -40
+    ],
+    [
+     3470,
+     70,
+     60
+    ],
+    [
+     3470,
+     110,
+     10
+    ],
+    [
+     3405,
+     -60,
+     130
+    ]
+   ]
+  },
+  {
+   "id": "es_drake_eggs",
+   "kind": "scene",
+   "note": "The Silverscales / The Brood-Keeper: the middle of the drakeling nest - an old fire, the eggs round it half sunk in the ash (pale boulders, zone additions)",
+   "at": [
+    39200,
+    46080
+   ],
+   "r": 20,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "es_drake_eggs_clear",
+   "kind": "clear",
+   "at": [
+    39200,
+    46080
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "es_skull_chest",
+   "kind": "scene",
+   "note": "The Mother's Tongue: the red-wrapped chest the missionary keeps the wyrm-skull in",
+   "at": [
+    34880,
+    53360
+   ],
+   "r": 30,
+   "props": [
+    [
+     1563,
+     0,
+     0
+    ],
+    [
+     3474,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "es_clear_edigo",
+   "kind": "clear",
+   "at": [
+    30160,
+    31000
+   ],
+   "r": 1200,
+   "names": [
+    "Edigo"
+   ]
+  },
+  {
+   "id": "es_clear_smack",
+   "kind": "clear",
+   "at": [
+    42680,
+    44440
+   ],
+   "r": 1600,
+   "names": [
+    "Smack"
+   ]
+  },
+  {
+   "id": "es_clear_morra",
+   "kind": "clear",
+   "at": [
+    43440,
+    36320
+   ],
+   "r": 1600,
+   "names": [
+    "Morra"
+   ]
+  },
+  {
+   "id": "es_clear_queen",
+   "kind": "clear",
+   "at": [
+    18600,
+    50720
+   ],
+   "r": 1600,
+   "names": [
+    "Queen Major"
+   ]
+  },
+  {
+   "id": "es_clear_scrip",
+   "kind": "clear",
+   "at": [
+    36160,
+    9520
+   ],
+   "r": 800,
+   "names": [
+    "Scrip"
+   ]
+  },
+  {
+   "id": "es_clear_darksong",
+   "kind": "clear",
+   "at": [
+    11400,
+    49240
+   ],
+   "r": 600,
+   "names": [
+    "Darksong"
+   ]
+  },
+  {
+   "id": "es_lilib_bench",
+   "kind": "scene",
+   "note": "Klippa's Claw / Thorhalla: Lilib the kobold smith's bench at the foot of the Norse tower - two crates and a barrel",
+   "at": [
+    15620,
+    52600
+   ],
+   "r": 40,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ],
+    [
+     3473,
+     45,
+     15
+    ],
+    [
+     1542,
+     -40,
+     35
+    ]
+   ]
+  },
+  {
+   "id": "md_ick_stones",
+   "kind": "scene",
+   "note": "Mucking Through the Ick (Mularn's): the stones on the wolf moor where old Ick lies up with her brood (just north-west of her)",
+   "at": [
+    30280,
+    24640
+   ],
+   "r": 160,
+   "dress": "stone_group"
+  },
+  {
+   "id": "es_svartmoln_bed",
+   "kind": "scene",
+   "note": "The Smokehouse Bear: Svartmoln's bed of stolen hides under the west end of the City Bridge",
+   "at": [
+    56380,
+    17920
+   ],
+   "r": 40,
+   "props": [
+    [
+     1565,
+     0,
+     0
+    ],
+    [
+     1565,
+     -40,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "spot_101_1a",
+   "kind": "clear",
+   "at": [
+    20360,
+    39920
+   ],
+   "r": 1480,
+   "names": [
+    "black mauler juvenile",
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: thrall_price (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_1b",
+   "kind": "clear",
+   "at": [
+    21320,
+    39120
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler juvenile",
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: thrall_price (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_2",
+   "kind": "clear",
+   "at": [
+    30400,
+    53680
+   ],
+   "r": 1880,
+   "names": [
+    "envy drakeling",
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: tomte_due, es_cq_thorhalla (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_3a",
+   "kind": "clear",
+   "at": [
+    18480,
+    50880
+   ],
+   "r": 1200,
+   "names": [
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: es_ant_mound (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_3b",
+   "kind": "clear",
+   "at": [
+    15560,
+    52560
+   ],
+   "r": 1200,
+   "names": [
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: es_cq_thorhalla (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_3c",
+   "kind": "clear",
+   "at": [
+    19200,
+    51600
+   ],
+   "r": 1960,
+   "names": [
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: es_ant_mound (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_3d",
+   "kind": "clear",
+   "at": [
+    21280,
+    50160
+   ],
+   "r": 1200,
+   "names": [
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: es_cq_klippa (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_4",
+   "kind": "clear",
+   "at": [
+    22400,
+    25600
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler juvenile",
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: es_lupines, es_sveawolves (giver) (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_5a",
+   "kind": "clear",
+   "at": [
+    14400,
+    49600
+   ],
+   "r": 1200,
+   "names": [
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: es_ants (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_6a",
+   "kind": "clear",
+   "at": [
+    29400,
+    23200
+   ],
+   "r": 2600,
+   "names": [
+    "Ick"
+   ],
+   "note": "spot-safety 2026-12-10: md_cq_ick"
+  },
+  {
+   "id": "spot_101_6b",
+   "kind": "clear",
+   "at": [
+    29000,
+    24000
+   ],
+   "r": 2600,
+   "names": [
+    "Ick"
+   ],
+   "note": "spot-safety 2026-12-10: md_cq_ick"
+  },
+  {
+   "id": "spot_101_6b_blue",
+   "kind": "clear",
+   "at": [
+    29000,
+    24000
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler juvenile"
+   ],
+   "note": "spot-safety 2026-12-10: md_cq_ick (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_6c",
+   "kind": "clear",
+   "at": [
+    30400,
+    24800
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler juvenile"
+   ],
+   "note": "spot-safety 2026-12-10: md_cq_ick (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_7a",
+   "kind": "clear",
+   "at": [
+    35200,
+    47600
+   ],
+   "r": 1360,
+   "names": [
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: tomte_due (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_7b",
+   "kind": "clear",
+   "at": [
+    32800,
+    46800
+   ],
+   "r": 1240,
+   "names": [
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: es_tomte_raiders (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_7c",
+   "kind": "clear",
+   "at": [
+    32000,
+    46000
+   ],
+   "r": 2600,
+   "names": [
+    "Envy Drake Dorga"
+   ],
+   "note": "spot-safety 2026-12-10: es_drakelings"
+  },
+  {
+   "id": "spot_101_8",
+   "kind": "clear",
+   "at": [
+    42000,
+    40000
+   ],
+   "r": 1400,
+   "names": [
+    "black mauler juvenile",
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: es_tomte_aggressors (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_9a",
+   "kind": "clear",
+   "at": [
+    24000,
+    32000
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler juvenile",
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: es_sveawolves (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_9b",
+   "kind": "clear",
+   "at": [
+    24000,
+    29800
+   ],
+   "r": 1200,
+   "names": [
+    "black mauler juvenile",
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: es_sveawolves (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_10",
+   "kind": "clear",
+   "at": [
+    39160,
+    25200
+   ],
+   "r": 1680,
+   "names": [
+    "black mauler juvenile",
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: es_lupines (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_101_11",
+   "kind": "clear",
+   "at": [
+    35960,
+    32480
+   ],
+   "r": 1760,
+   "names": [
+    "black mauler juvenile",
+    "spindly rock crab"
+   ],
+   "note": "spot-safety 2026-12-10: es_cq_thorgil (blue kinds, 30 m rule)"
   }
  ]
 }

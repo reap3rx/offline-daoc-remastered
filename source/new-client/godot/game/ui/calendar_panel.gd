@@ -18,7 +18,8 @@ const BLOOD_COL := Color(0.9, 0.18, 0.12)
 const AURORA_COL := Color(0.35, 1.0, 0.6)
 const HEAD_H := 24.0
 const WEEK_H := 14.0
-const INFO_H := 50.0
+const INFO_H := 62.0
+const WeatherModel := preload("res://game/weather_model.gd")
 
 var year := -1                    # the month shown (-1: this month)
 var month := 0
@@ -27,6 +28,8 @@ var _prev: Button
 var _next: Button
 var _today: Button
 var _hover := -1                  # the day of the month under the pointer (1..31), -1 none
+var _outlook := {}                # the weather's outlook where you stand (WeatherModel.outlook), kept for a while
+var _outlook_at := -100000
 
 
 func _init() -> void:
@@ -220,9 +223,30 @@ func _draw() -> void:
 	var ph := Clock.moon_phase(Clock.unix_at(s.x * 365 + doy, 22.0))
 	_text(thin, Vector2(8, iy + 25), "Sunrise %s   Sunset %s   %s" % [Clock.time_text(float(rs[0])), Clock.time_text(float(rs[1])),
 			Clock.moon_name(ph)], 9, UiArt.CREAM)
+	# today (and tomorrow): the weather's outlook where you stand (owner 2026-12-18: "the calendar can have what you
+	# suggested")
+	var ol_y := iy + 53.0
+	var is_today := int(now_d.year) == s.x and int(now_d.doy) == doy
+	var is_tomorrow := int(now_d.year) == s.x and int(now_d.doy) + 1 == doy
+	if is_today or is_tomorrow:
+		var ol := _get_outlook()
+		if not ol.is_empty():
+			var txt := ""
+			if is_today:
+				txt = "%s, %d°.  %s" % [String(WeatherModel.KINDS[int(ol.now)]).capitalize(), int(round(float(ol.temp))),
+						" ".join(ol.lines)]
+			else:
+				var tl := []
+				for l in ol.lines:
+					if String(l).contains("tomorrow"):
+						tl.append(l)
+				txt = "Tomorrow: high %d°, low %d°.  %s" % [int(round(float(ol.high))), int(round(float(ol.low))),
+						" ".join(tl) if not tl.is_empty() else "No change expected."]
+			_text(thin, Vector2(8, ol_y), txt, 9, Color(0.75, 0.88, 1.0), size.x - 14.0)
 	var ev2: Array = evs.get(doy, [])
 	if ev2.is_empty():
-		_legend(thin, iy + 40.0)
+		if not (is_today or is_tomorrow):
+			_legend(thin, iy + 40.0)
 		return
 	var parts := []
 	for e in ev2:
@@ -237,6 +261,20 @@ func _draw() -> void:
 		if k.begins_with("shower"):
 			col = SHOWER_COL
 	_text(thin, Vector2(8, iy + 40), "; ".join(parts) if not parts.is_empty() else "", 9, col, size.x - 14.0)
+
+
+## The weather's outlook where you stand, worked out again every 20 s (WeatherModel.outlook).
+func _get_outlook() -> Dictionary:
+	if Time.get_ticks_msec() - _outlook_at < 20000:
+		return _outlook
+	_outlook_at = Time.get_ticks_msec()
+	var sky = _sky()
+	if sky == null or sky.get("zone") == null or bool(sky.get("dungeon")):
+		_outlook = {}
+		return _outlook
+	var xy: Vector2 = sky.region_xy()
+	_outlook = WeatherModel.outlook(int(sky.zone.info.get("id", -1)), xy.x, xy.y, float(sky.height_m()), _now())
+	return _outlook
 
 
 ## A wonder's mark (RealmPhenomena): an eclipse (a dark sun ringed in gold), a blood moon, the northern lights (a green

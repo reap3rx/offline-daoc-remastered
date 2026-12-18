@@ -359,9 +359,9 @@ namespace DOL.GS.Spells
 					return false;
 			}
 
+			// (claude 2026-12-11, bug doc: quickcast toggle) quickcast no longer makes a cast uninterruptible
 			if (Caster.effectListComponent.ContainsEffectForEffectType(eEffect.MasteryOfConcentration)
-				|| Caster.effectListComponent.ContainsEffectForEffectType(eEffect.FacilitatePainworking)
-				|| IsQuickCasting)
+				|| Caster.effectListComponent.ContainsEffectForEffectType(eEffect.FacilitatePainworking))
 				return false;
 
 			if (CastState is not eCastState.Focusing)
@@ -513,8 +513,7 @@ namespace DOL.GS.Spells
 			_quickcast = m_caster is GameBot ? null :
 				EffectListService.GetAbilityEffectOnTarget(m_caster, eEffect.QuickCast) as QuickCastECSGameEffect;
 
-			if (IsQuickCasting)
-				_quickcast.ExpireTick = GameLoop.GameLoopTime + _quickcast.Duration;
+			// (claude 2026-12-11, bug doc: quickcast toggle) the toggle has no expiry to push back
 
 			if (playerCaster != null)
 			{
@@ -606,8 +605,7 @@ namespace DOL.GS.Spells
 
 					if (playerCaster != null)
 					{
-						if (!IsQuickCasting &&
-							!m_caster.effectListComponent.ContainsEffectForEffectType(eEffect.MasteryOfConcentration))
+						if (!m_caster.effectListComponent.ContainsEffectForEffectType(eEffect.MasteryOfConcentration))   // (claude 2026-12-11, bug doc: quickcast toggle - no longer skips the interrupt wait)
 						{
 							if (!quiet)
 								MessageToCaster($"You must wait {interruptRemainingDuration} seconds to cast a spell!", eChatType.CT_SpellResisted);
@@ -800,8 +798,7 @@ namespace DOL.GS.Spells
 
 			if (CostType == SpellCostType.Power && Spell.Power != 0 &&
 				m_caster.Mana < PowerCost(Target) &&
-				!IsQuickCasting &&
-				Spell.SpellType is not eSpellType.Archery)
+				Spell.SpellType is not eSpellType.Archery)   // (claude 2026-12-11, bug doc: quickcast toggle - quickcast no longer skips the power check)
 			{
 				if (!quiet && Caster is not GameBot)
 					MessageToCaster("You don't have enough power to cast that!", eChatType.CT_SpellResisted);
@@ -1003,7 +1000,7 @@ namespace DOL.GS.Spells
 			}
 
 			if (CostType == SpellCostType.Power && (Spell.Power > 0 || Caster is GameBot && Spell.Power < 0) &&
-				m_caster.Mana < PowerCost(target) && !IsQuickCasting && Spell.SpellType is not eSpellType.Archery)
+				m_caster.Mana < PowerCost(target) && Spell.SpellType is not eSpellType.Archery)   // (claude 2026-12-11, bug doc: quickcast toggle)
 			{
 				if (verbose && Caster is not GameBot)
 					MessageToCaster("You don't have enough power to cast that!", eChatType.CT_SpellResisted);
@@ -1262,8 +1259,9 @@ namespace DOL.GS.Spells
 				}
 			}
 
-			// Doubled power usage if using QuickCast.
-			if (IsQuickCasting && Spell.CastTime > 0)
+			// Doubled power usage if using QuickCast (claude 2026-12-11, bug doc: quickcast toggle: a channelled spell goes off
+			// with no cast time of its own - ChannelCasting marks the ones gathered under quickcast).
+			if ((IsQuickCasting && Spell.CastTime > 0) || ChannelCasting.QuickChannelled(Spell))
 				powerCost *= 2;
 
 			return (int) powerCost;
@@ -1457,12 +1455,7 @@ namespace DOL.GS.Spells
 			//set the time when casting to can not quickcast during a minimum time
 			if (playerCaster != null)
 			{
-				if (IsQuickCasting && Spell.CastTime > 0)
-				{
-					m_caster.TempProperties.SetProperty(GamePlayer.QUICK_CAST_CHANGE_TICK, m_caster.CurrentRegion.Time);
-					playerCaster.DisableSkill(SkillBase.GetAbility(Abilities.Quickcast), QuickCastAbilityHandler.DISABLE_DURATION);
-					_quickcast.Cancel(false);
-				}
+				// (claude 2026-12-11, bug doc: quickcast toggle) quickcast stays on after a cast: no 30 s lockout, no cancel
 			}
 
 			if (m_ability != null)
@@ -3194,7 +3187,7 @@ namespace DOL.GS.Spells
 			// A nerf of about 10% to spell damage was supposedly applied around 2014. We are not applying it.
 			// This formula is also somewhat inaccurate. Even with that nerf applied, the intelligence modifier is too high when comparing damage on live at low level.
 			spellDamage *= (1 + stat * 0.005) * (1 + spec * 0.005);
-			return Math.Max(0, spellDamage);
+			return Math.Max(0, spellDamage * WeatherEffects.SpellMult(Caster, Spell.DamageType));   // (cold spells stronger in the cold ...: WeatherEffects)
 		}
 
 		/// <summary>

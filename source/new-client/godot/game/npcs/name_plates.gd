@@ -33,6 +33,8 @@ const RECHECK_MS := 120                     # a shown name's wall check is at mo
 ## "#TITLES|oid=title;..." (ReputationService.PushTitles; "oid=" takes one away, "!" clears them all on a region change),
 ## drawn under the name, over the guild.
 static var titles := {}
+## The bots about you, by object id (the server's "#BOT|oid" as each is sent: Options > NAMES > GAMEBOT NAMES).
+static var bots := {}
 const TITLE_COLOR := Color(0.96, 0.82, 0.46)
 
 
@@ -89,6 +91,10 @@ var _group_oids := {}
 func _process_inner(_delta: float) -> void:
 	_names.clear()
 	_companion_names = UiArt.bot_option("names_companions")
+	var gamebot_names := UiArt.bot_option("names_gamebots")
+	var all_names := UiArt.bot_option("names_all")
+	var cone := UiArt.bot_option("names_cone")
+	var cone_cos := cos(deg_to_rad(clampf(UiArt.names_cone_deg(), 5.0, 180.0) * 0.5))
 	_group_oids.clear()
 	if Server.active:
 		for m in Server.group_members:
@@ -115,6 +121,19 @@ func _process_inner(_delta: float) -> void:
 		# 2026-10-15 UI audit - the toggle only reached the offline bots)
 		if show and not targeted and not _companion_names and _group_oids.has(int(n.spawn.get("oid", 0))):
 			show = false
+		# Options > NAMES (owner 2026-12-18: fewer names on the screen) - none at all, or only those in a cone straight
+		# ahead of the camera, and the gamebots' on their own; your target's name always shows. (The nameplates -
+		# HealthPlates - follow their own options.)
+		if show and not targeted:
+			var oid := int(n.spawn.get("oid", 0))
+			if not all_names:
+				show = false
+			elif not gamebot_names and bots.has(oid) and not _group_oids.has(oid):
+				show = false
+			elif cone:
+				var to := n.global_position + Vector3(0, n.height, 0) - cam.global_position
+				if to.length() > 0.5 and to.normalized().dot(-cam.global_transform.basis.z) < cone_cos:
+					show = false
 		if show and bool(n.get_meta("hp_plate", false)):     # a nameplate (HealthPlates) shows the name already
 			show = false
 		if not show:

@@ -196,6 +196,8 @@ namespace DOL.GS.DynamicEvents
             }
             try { ZoneSiege.Tick(now); }
             catch (Exception ex) { log.Error("Zone sieges: tick failed", ex); }
+            try { Hostages.Refresh(now); }             // (claude 2026-12-11, bug doc: captured towns) their seat, again
+            catch (Exception ex) { LogOnce("captives' poses", ex); }
             // nothing here may throw out of the timer: an exception out of a timer's callback stops it, and every event with
             // it (2026-11-22: a path-only start's wake point threw in the broadcast; no event ran again until a restart)
             try
@@ -286,7 +288,7 @@ namespace DOL.GS.DynamicEvents
                 Vector3 w = c.WakePoint;
                 return new
                 {
-                    id = c.Def.Id, title = c.Def.Title, hint = c.Def.Hint, x = Math.Round(c.ZoneMetresX(w.X), 1),
+                    id = c.Def.Id, title = c.Def.Title, hint = c.Def.When?.Hint ?? c.Def.Hint, x = Math.Round(c.ZoneMetresX(w.X), 1),
                     y = Math.Round(c.ZoneMetresY(w.Y), 1), r = c.WakeUnits / 40, zone, levels = c.Def.Levels, state = "dormant"
                 };
             }
@@ -412,6 +414,18 @@ namespace DOL.GS.DynamicEvents
                     foe = null;   // the stage's monsters changed under this bot's thread: it looks again next think
                 }
                 doing = $"{c.Def.Title}: {c.Stage.Def.Objective}";
+                // (claude 2026-12-18, DynamicEventMarks.cs) a stage done at places: with nobody to fight near, go to the
+                // place to work (a cage, a beacon, a drop); a carrier runs for home whatever is about
+                if (c.Stage.BotGoal(bot) is Vector3 goal)
+                {
+                    bool carrying = c.Stage.IsCarrying(bot);
+                    if (carrying || foe == null || !bot.IsWithinRadius(foe, 900))
+                    {
+                        at = goal;
+                        if (carrying)
+                            foe = null;
+                    }
+                }
             }
             else if (c.PendingId != null)
             {

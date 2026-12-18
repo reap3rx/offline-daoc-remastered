@@ -21,7 +21,6 @@
   "Mokerkialfi": "purple",
   "Storslange": "purple",
   "Nagoltooth": "red",
-  "Cargila": "red",
   "Fjalar": "red",
   "Galar": "red",
   "Askafroa": "red",
@@ -31,7 +30,6 @@
   "Thasior": "orange",
   "Vindvasen": "orange",
   "Furf": "orange",
-  "Pellinistra": "orange",
   "Lasaer": "orange",
   "Krrrck": "orange",
   "wolfaur gladiator": "red"
@@ -870,6 +868,873 @@
    ],
    "r": 240,
    "dress": "outlaws"
+  },
+  {
+   "id": "sk_jodur_pole",
+   "kind": "scene",
+   "note": "Counted: the Rangers' banner-pole behind Jodur - his notches, and the hold's knotted cord after sk_skulkers",
+   "at": [
+    24880,
+    22520
+   ],
+   "r": 20,
+   "props": [
+    [
+     4276,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sk_cloak_crate",
+   "kind": "scene",
+   "note": "The Cloaks: the crate by the camp's tent where the three cloaks lie folded",
+   "at": [
+    24620,
+    23220
+   ],
+   "r": 20,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sk_eyvor_tent",
+   "kind": "scene",
+   "note": "Eyvor's tent beside her spot (facts); Kolbrand's horn hangs on its ridge-pole after The Caches",
+   "at": [
+    24000,
+    23680
+   ],
+   "r": 60,
+   "props": [
+    [
+     1600,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sk_circle_bedroll",
+   "kind": "scene",
+   "note": "Bad Dreams: a young seithkona's bedroll by a standing stone",
+   "at": [
+    53840,
+    9440
+   ],
+   "r": 20,
+   "props": [
+    [
+     1563,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sk_c_wolfsbane",
+   "kind": "clear",
+   "at": [
+    26000,
+    24600
+   ],
+   "r": 1600,
+   "names": [
+    "werewolf guard",
+    "werewolf warder",
+    "wolfaur headsman",
+    "callow wolverine",
+    "timber cat",
+    "timberland badger",
+    "battle-scarred mauler"
+   ]
+  },
+  {
+   "id": "sk_c_moonblood",
+   "kind": "clear",
+   "at": [
+    30880,
+    25440
+   ],
+   "r": 1400,
+   "names": [
+    "werewolf guard",
+    "werewolf warder",
+    "wolfaur headsman",
+    "callow wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_huts",
+   "kind": "clear",
+   "at": [
+    25360,
+    49120
+   ],
+   "r": 1600,
+   "names": [
+    "wolfaur headsman",
+    "moss maiden",
+    "wolverine",
+    "whispering willow",
+    "elder skogsfru",
+    "timber cat",
+    "timberland badger",
+    "battle-scarred mauler"
+   ]
+  },
+  {
+   "id": "sk_ulfrun_pot",
+   "kind": "scene",
+   "note": "Moonbound: Seithkona Ulfrun's brewing pot on its fire",
+   "at": [
+    47400,
+    31680
+   ],
+   "r": 40,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     32021,
+     30,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "sk_tradande_goods",
+   "kind": "scene",
+   "note": "Tradande's goods: salt sacks and a crate of rope by where he sits",
+   "at": [
+    47100,
+    32060
+   ],
+   "r": 60,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     40,
+     30
+    ],
+    [
+     3473,
+     90,
+     -10
+    ]
+   ]
+  },
+  {
+   "id": "sk_c_skulkers",
+   "kind": "clear",
+   "at": [
+    28000,
+    18800
+   ],
+   "r": 1600,
+   "names": [
+    "brush cat",
+    "werewolf skulker",
+    "tree spirit",
+    "young wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_trail",
+   "kind": "clear",
+   "at": [
+    32000,
+    16000
+   ],
+   "r": 1600,
+   "names": [
+    "brush cat",
+    "werewolf skulker",
+    "tree spirit",
+    "young wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_tinglers",
+   "kind": "clear",
+   "at": [
+    50000,
+    13200
+   ],
+   "r": 1600,
+   "names": [
+    "great tingler",
+    "brush cat",
+    "werewolf skulker",
+    "tree spirit",
+    "young wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_korban",
+   "kind": "clear",
+   "at": [
+    54560,
+    10280
+   ],
+   "r": 800,
+   "names": [
+    "Korban"
+   ]
+  },
+  {
+   "id": "sk_c_furf",
+   "kind": "clear",
+   "at": [
+    54160,
+    35440
+   ],
+   "r": 1800,
+   "names": [
+    "wind spirit",
+    "young wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_furf_db",
+   "kind": "clear",
+   "at": [
+    53200,
+    37080
+   ],
+   "r": 600,
+   "names": [
+    "Furf"
+   ]
+  },
+  {
+   "id": "sk_caches",
+   "kind": "scene",
+   "note": "The Caches: the Rangers' three timberland caches, crates dragged up and split; the third (east) opened by a knife",
+   "at": [
+    18080,
+    30000
+   ],
+   "r": 240,
+   "props": [
+    [
+     3473,
+     -160,
+     -40
+    ],
+    [
+     3470,
+     -120,
+     0
+    ],
+    [
+     3473,
+     -40,
+     160
+    ],
+    [
+     3473,
+     400,
+     160
+    ]
+   ]
+  },
+  {
+   "id": "sk_c_caches",
+   "kind": "clear",
+   "at": [
+    18240,
+    30080
+   ],
+   "r": 1800,
+   "names": [
+    "timber cat",
+    "timberland badger",
+    "battle-scarred mauler"
+   ]
+  },
+  {
+   "id": "sk_c_zritzrit",
+   "kind": "clear",
+   "at": [
+    14200,
+    44080
+   ],
+   "r": 1600,
+   "names": [
+    "timber cat",
+    "timberland badger",
+    "battle-scarred mauler"
+   ]
+  },
+  {
+   "id": "sk_c_zritzrit_db",
+   "kind": "clear",
+   "at": [
+    14200,
+    44080
+   ],
+   "r": 600,
+   "names": [
+    "Zrit-Zrit"
+   ]
+  },
+  {
+   "id": "sk_c_wind",
+   "kind": "clear",
+   "at": [
+    50080,
+    30560
+   ],
+   "r": 1600,
+   "names": [
+    "wind spirit",
+    "young wolverine"
+   ]
+  },
+  {
+   "id": "sk_fold",
+   "kind": "scene",
+   "note": "The sworn-fold: a fence ring with the gate gap east, two hide-shelters inside (parts a/b/c)",
+   "at": [
+    23000,
+    34000
+   ],
+   "r": 340,
+   "props": [
+    [
+     4222,
+     226,
+     226,
+     512
+    ],
+    [
+     4222,
+     0,
+     320,
+     0
+    ],
+    [
+     4222,
+     -226,
+     226,
+     3584
+    ],
+    [
+     4222,
+     -320,
+     0,
+     3072
+    ],
+    [
+     4222,
+     -226,
+     -226,
+     2560
+    ],
+    [
+     4222,
+     0,
+     -320,
+     2048
+    ],
+    [
+     4222,
+     226,
+     -226,
+     1536
+    ],
+    [
+     3401,
+     -140,
+     -120
+    ],
+    [
+     3401,
+     -60,
+     150
+    ]
+   ]
+  },
+  {
+   "id": "sk_c_fold",
+   "kind": "clear",
+   "at": [
+    23000,
+    34000
+   ],
+   "r": 2200,
+   "names": [
+    "werewolf guard",
+    "werewolf warder",
+    "wolfaur headsman",
+    "callow wolverine",
+    "timber cat",
+    "timberland badger",
+    "battle-scarred mauler"
+   ]
+  },
+  {
+   "id": "sk_c_patrol",
+   "kind": "clear",
+   "at": [
+    24800,
+    34400
+   ],
+   "r": 1600,
+   "names": [
+    "werewolf guard",
+    "werewolf warder",
+    "wolfaur headsman",
+    "callow wolverine",
+    "timber cat",
+    "timberland badger",
+    "battle-scarred mauler"
+   ]
+  },
+  {
+   "id": "sk_c_orms",
+   "kind": "clear",
+   "at": [
+    6400,
+    28000
+   ],
+   "r": 1600,
+   "names": [
+    "green orm"
+   ]
+  },
+  {
+   "id": "sk_orm_water",
+   "kind": "scene",
+   "note": "The Green Orms: a sack of Solvi's net-floats at the waterline (the search glints on it)",
+   "at": [
+    6080,
+    28120
+   ],
+   "r": 20,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sk_c_wardring",
+   "kind": "clear",
+   "at": [
+    41600,
+    35200
+   ],
+   "r": 1600,
+   "names": [
+    "werewolf guard",
+    "werewolf warder",
+    "wolfaur headsman",
+    "callow wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_werewatch",
+   "kind": "clear",
+   "at": [
+    22920,
+    30400
+   ],
+   "r": 2000,
+   "names": [
+    "werewolf guard",
+    "werewolf warder",
+    "wolfaur headsman",
+    "callow wolverine",
+    "timber cat",
+    "timberland badger",
+    "battle-scarred mauler"
+   ]
+  },
+  {
+   "id": "sk_b_waystone",
+   "kind": "scene",
+   "note": "The Sidhe's Maps: the way-stone by the old road west, Vebjorn's sign cut on it",
+   "at": [
+    15080,
+    38320
+   ],
+   "r": 40,
+   "props": [
+    [
+     1470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sk_c_oldroad",
+   "kind": "clear",
+   "at": [
+    15000,
+    38400
+   ],
+   "r": 1800,
+   "names": [
+    "timber cat",
+    "timberland badger",
+    "battle-scarred mauler"
+   ]
+  },
+  {
+   "id": "sk_c_maps_post",
+   "kind": "clear",
+   "at": [
+    8400,
+    42400
+   ],
+   "r": 1600,
+   "names": [
+    "green orm",
+    "sidhe gaoite"
+   ]
+  },
+  {
+   "id": "sk_c_maps_outer",
+   "kind": "clear",
+   "at": [
+    5600,
+    41080
+   ],
+   "r": 1800,
+   "names": [
+    "green orm",
+    "sidhe gaoite"
+   ]
+  },
+  {
+   "id": "sk_b_pathstone",
+   "kind": "scene",
+   "note": "The Wood-Wives: the Rangers' path-stone at the grove path's fork, the mark scratched across",
+   "at": [
+    18160,
+    55560
+   ],
+   "r": 40,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sk_c_skogsfru",
+   "kind": "clear",
+   "at": [
+    17840,
+    55840
+   ],
+   "r": 1600,
+   "names": [
+    "whispering willow",
+    "elder skogsfru"
+   ]
+  },
+  {
+   "id": "sk_c_southwatch",
+   "kind": "clear",
+   "at": [
+    34040,
+    36120
+   ],
+   "r": 1600,
+   "names": [
+    "werewolf guard",
+    "werewolf warder",
+    "wolfaur headsman",
+    "callow wolverine",
+    "moss maiden",
+    "wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_maulers",
+   "kind": "clear",
+   "at": [
+    21600,
+    40000
+   ],
+   "r": 2000,
+   "names": [
+    "timber cat",
+    "timberland badger",
+    "battle-scarred mauler",
+    "werewolf guard",
+    "werewolf warder",
+    "wolfaur headsman",
+    "callow wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_dryads",
+   "kind": "clear",
+   "at": [
+    57600,
+    46000
+   ],
+   "r": 1600,
+   "names": [
+    "dryad blossom",
+    "dryad greenthumb",
+    "young silverscale drake"
+   ]
+  },
+  {
+   "id": "sk_c_headsmen",
+   "kind": "clear",
+   "at": [
+    38280,
+    48760
+   ],
+   "r": 1600,
+   "names": [
+    "wolfaur headsman",
+    "moss maiden",
+    "wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_oldcamp",
+   "kind": "clear",
+   "at": [
+    41560,
+    6920
+   ],
+   "r": 1600,
+   "names": [
+    "brush cat",
+    "werewolf skulker",
+    "tree spirit",
+    "young wolverine",
+    "great tingler"
+   ]
+  },
+  {
+   "id": "sk_c_strand_s",
+   "kind": "clear",
+   "at": [
+    8000,
+    50000
+   ],
+   "r": 1600,
+   "names": [
+    "green orm",
+    "sidhe gaoite",
+    "whispering willow",
+    "elder skogsfru"
+   ]
+  },
+  {
+   "id": "sk_c_boundary_stone",
+   "kind": "scene",
+   "note": "The Strangers on the Strand: the boundary-stone south of Solvi's tents",
+   "at": [
+    7200,
+    45200
+   ],
+   "r": 40,
+   "props": [
+    [
+     1470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sk_c_ridge",
+   "kind": "clear",
+   "at": [
+    29480,
+    27560
+   ],
+   "r": 1800,
+   "names": [
+    "werewolf guard",
+    "werewolf warder",
+    "wolfaur headsman",
+    "callow wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_hearth_count",
+   "kind": "scene",
+   "note": "The Hearth-Count: the banner-keeper's count of Skona's fires, charcoal on a stretched hide beside the drakulv banner",
+   "at": [
+    52520,
+    52280
+   ],
+   "r": 60,
+   "props": [
+    [
+     479,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sk_c_banner",
+   "kind": "clear",
+   "at": [
+    52480,
+    52320
+   ],
+   "r": 1800,
+   "names": [
+    "young silverscale drake",
+    "dryad blossom",
+    "dryad greenthumb",
+    "wolfaur headsman",
+    "moss maiden",
+    "wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_pellinistra",
+   "kind": "clear",
+   "at": [
+    52920,
+    51360
+   ],
+   "r": 600,
+   "names": [
+    "Pellinistra"
+   ]
+  },
+  {
+   "id": "sk_c_wallow",
+   "kind": "clear",
+   "at": [
+    6600,
+    28440
+   ],
+   "r": 1400,
+   "names": [
+    "green orm"
+   ]
+  },
+  {
+   "id": "sk_c_edge",
+   "kind": "clear",
+   "at": [
+    46000,
+    29600
+   ],
+   "r": 1400,
+   "names": [
+    "werewolf guard",
+    "werewolf warder",
+    "wolfaur headsman",
+    "callow wolverine",
+    "wind spirit",
+    "young wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_gluttons",
+   "kind": "clear",
+   "at": [
+    35360,
+    53040
+   ],
+   "r": 1600,
+   "names": [
+    "wolfaur headsman",
+    "moss maiden",
+    "wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_cargila",
+   "kind": "clear",
+   "at": [
+    17920,
+    24000
+   ],
+   "r": 1600,
+   "names": [
+    "timber cat",
+    "timberland badger",
+    "battle-scarred mauler",
+    "werewolf guard",
+    "werewolf warder",
+    "wolfaur headsman",
+    "callow wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_cargila_db",
+   "kind": "clear",
+   "at": [
+    17920,
+    24000
+   ],
+   "r": 600,
+   "names": [
+    "Cargila"
+   ]
+  },
+  {
+   "id": "sk_c_ford",
+   "kind": "clear",
+   "at": [
+    18600,
+    32000
+   ],
+   "r": 2400,
+   "names": [
+    "timber cat",
+    "timberland badger",
+    "battle-scarred mauler",
+    "werewolf guard",
+    "werewolf warder",
+    "wolfaur headsman",
+    "callow wolverine"
+   ]
+  },
+  {
+   "id": "sk_c_moonbinder",
+   "kind": "clear",
+   "at": [
+    20600,
+    33120
+   ],
+   "r": 1400,
+   "names": [
+    "timber cat",
+    "timberland badger",
+    "battle-scarred mauler",
+    "werewolf guard",
+    "werewolf warder",
+    "wolfaur headsman",
+    "callow wolverine"
+   ]
   }
  ]
 }

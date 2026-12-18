@@ -672,17 +672,18 @@ func _weather_command(arg: String) -> void:
 	var zid := int(sky.zone.info.get("id", -1)) if sky.zone else -1
 	var unix: float = sky.now_unix()
 	var xy: Vector2 = sky.region_xy()
-	var w := WeatherModel.at(zid, xy.x, xy.y, unix)
+	var zm: float = sky.height_m()
+	var w := WeatherModel.at(zid, xy.x, xy.y, zm, unix)
 	var names := {0: "clear skies", 1: "fair, a few clouds", 2: "overcast", 3: "mist", 4: "drizzle", 5: "showers",
 			6: "rain", 7: "a thunderstorm", 8: "snow flurries", 9: "snow", 10: "a blizzard", 11: "a gale",
 			12: "a severe thunderstorm", 13: "a storm-force gale"}
-	var mins := int(round((1.0 - float(w.f)) * WeatherModel.step_s() / 60.0))
 	var cal: Dictionary = sky.calendar()
 	var here := String(names[int(w.kind)])
 	if float(w.cell) > 0.2:
 		here += " - a storm cell passing over"
-	PlayerData.message.emit("Weather here: %s. From the west: %s, in about %d minutes." % [here, names[int(w.next)],
-			maxi(mins, 1)], "system")
+	var ol := WeatherModel.outlook(zid, xy.x, xy.y, zm, unix)
+	PlayerData.message.emit("Weather here: %s, %d C (%s). %s" % [here, int(round(float(w.temp))),
+			String(WeatherModel.TYPES[int(w.type)]), " ".join(ol.get("lines", []))], "system")
 	var feast := String(cal.feast)
 	PlayerData.message.emit("%s, %s%s. Sunrise %s, sunset %s. Climate here: %s." % [cal.time, cal.date,
 			(" - " + feast) if feast != "" else "", Clock.time_text(float(cal.rise)), Clock.time_text(float(cal.set)),

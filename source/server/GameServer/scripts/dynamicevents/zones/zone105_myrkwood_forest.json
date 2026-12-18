@@ -2,7 +2,7 @@
  "zone": 105,
  "region": 100,
  "name": "Myrkwood Forest",
- "lore": "Myrkwood Forest: Galplen and Gna Faste in a dark, deadly wood - Midgard's hard start. Where the threads cross: the werewolves of the west wood, Fenrir's kin, answer to Hati in Raumarik; the drakulv missionaries camped with the svartalf in the south answer to the Hierophant in Malmohus; and both hunt Volva Groa, the old seer in the willow-wood, who knows how Hati ends and the other half of the dragon's true name.",
+ "lore": "Myrkwood Forest: Galplen and Gna Faste in a dark, deadly wood - Midgard's hard start. Where the threads cross: the werewolves of the west wood, who took Askheim three winters ago, are Fenrir's kin and answer to Hati in Raumarik; the drakulv missionaries camped with the svartalf in the south answer to the Hierophant in Malmohus; and both hunt the volva, the seer in the willow-wood, who knows how Hati ends and the other half of the dragon's true name.",
  "chains": [
   {
    "id": "myrkwood_forest_werewolf_den",
@@ -28,11 +28,11 @@
      "type": "cull",
      "name": "Clear Werewolf Den",
      "objective": "Clear the werewolf den",
-     "announce": "Varg-Jarl Ulfhedinn holds court in the den and his werewolves hunt the roads. Bring him down.",
+     "announce": "Varg-Jarl Hrafnulf holds court in the den and his werewolves hunt the roads. Bring him down.",
      "center": [
-      624,
-      1027,
-      125.6
+      394,
+      1085,
+      142.6
      ],
      "radius": 60,
      "time_s": 1200,
@@ -56,7 +56,7 @@
        ]
       }
      ],
-     "success": "You have cleared the werewolf den. Varg-Jarl Ulfhedinn comes out to fight.",
+     "success": "You have cleared the werewolf den. Varg-Jarl Hrafnulf comes out to fight.",
      "fail": "They hold the werewolf den. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -68,25 +68,25 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Varg-Jarl Ulfhedinn",
-     "objective": "Defeat Varg-Jarl Ulfhedinn",
-     "announce": "Varg-Jarl Ulfhedinn stands at the werewolf den. Bring friends.",
+     "name": "Varg-Jarl Hrafnulf",
+     "objective": "Defeat Varg-Jarl Hrafnulf",
+     "announce": "Varg-Jarl Hrafnulf stands at the werewolf den. Bring friends.",
      "center": [
-      624,
-      1027,
-      125.6
+      394,
+      1085,
+      142.6
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 60164060,
-      "name": "Varg-Jarl Ulfhedinn",
+      "name": "Varg-Jarl Hrafnulf",
       "level": 23,
       "size": 106,
       "pos": [
-       624,
-       1027,
-       125.6
+       394,
+       1085,
+       142.6
       ],
       "health_mult": 2.5
      },
@@ -104,8 +104,8 @@
        }
       ]
      },
-     "success": "Varg-Jarl Ulfhedinn falls. The way is safe again.",
-     "fail": "Varg-Jarl Ulfhedinn slips away - for now.",
+     "success": "Varg-Jarl Hrafnulf falls. The way is safe again.",
+     "fail": "Varg-Jarl Hrafnulf slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -123,9 +123,9 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Werewolfs Hold the Road to Galplen",
-     "objective": "Drive the werewolfs off the road to Galplen",
-     "announce": "With The Werewolf Den lost, the werewolfs have spread down onto the road to Galplen and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "The Werewolves Hold the Road to Galplen",
+     "objective": "Drive the werewolves off the road to Galplen",
+     "announce": "With The Werewolf Den lost, the werewolves have spread down onto the road to Galplen and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
       657,
       799,
@@ -163,7 +163,7 @@
       ],
       "health_mult": 2
      },
-     "success": "The werewolfs are gone from the road to Galplen. It will need setting right.",
+     "success": "The werewolves are gone from the road to Galplen. It will need setting right.",
      "fail": "",
      "on_success": "o2",
      "on_fail": "o1",
@@ -177,8 +177,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Gunnar, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Gunnar has come out to set the road to Galplen right. The werewolfs are coming back for it!",
+     "objective": "Protect Roadwarden Jorulf, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Jorulf has come out to set the road to Galplen right. The werewolves are coming back for it!",
      "center": [
       657,
       799,
@@ -187,7 +187,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Gunnar",
+      "name": "Roadwarden Jorulf",
       "level": 21,
       "pos": [
        657,
@@ -236,8 +236,8 @@
       ]
      },
      "thanks": "\"That's done - the road to Galplen is safe again. Thank you.\"",
-     "success": "The werewolfs break and scatter. The road to Galplen is open again.",
-     "fail": "Roadwarden Gunnar falls, and the werewolfs take the road back.",
+     "success": "The werewolves break and scatter. The road to Galplen is open again.",
+     "fail": "Roadwarden Jorulf falls, and the werewolves take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -486,9 +486,9 @@
      "objective": "Drive the arachite shadowslinkers off the road to Galplen",
      "announce": "With The Arachite Brood lost, the arachite shadowslinkers have spread down onto the road to Galplen and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      470,
-      590,
-      120.7
+      440,
+      560,
+      122.5
      ],
      "radius": 70,
      "count": 10,
@@ -524,9 +524,9 @@
       "name": "Arachite shadowslinker warleader",
       "level": 17,
       "pos": [
-       470,
-       590,
-       120.7
+       440,
+       560,
+       122.5
       ],
       "health_mult": 2
      },
@@ -544,22 +544,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Ylva, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Ylva has come out to set the road to Galplen right. The arachite shadowslinkers are coming back for it!",
+     "objective": "Protect Roadwarden Thorir, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Thorir has come out to set the road to Galplen right. The arachite shadowslinkers are coming back for it!",
      "center": [
-      470,
-      590,
-      120.7
+      440,
+      560,
+      122.5
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Ylva",
+      "name": "Roadwarden Thorir",
       "level": 16,
       "pos": [
-       470,
-       590,
-       120.7
+       440,
+       560,
+       122.5
       ],
       "health_mult": 10,
       "template": 60167290,
@@ -571,19 +571,19 @@
       "count": 2,
       "from": [
        [
-        522,
-        620,
-        121.8
-       ],
-       [
-        425,
+        492,
         590,
-        123.0
+        121.6
        ],
        [
-        470,
-        635,
-        123.1
+        395,
+        560,
+        123.5
+       ],
+       [
+        440,
+        605,
+        123.0
        ]
       ],
       "mobs": [
@@ -615,7 +615,7 @@
      },
      "thanks": "\"That's done - the road to Galplen is safe again. Thank you.\"",
      "success": "The arachite shadowslinkers break and scatter. The road to Galplen is open again.",
-     "fail": "Roadwarden Ylva falls, and the arachite shadowslinkers take the road back.",
+     "fail": "Roadwarden Thorir falls, and the arachite shadowslinkers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -633,10 +633,10 @@
     10,
     13
    ],
-   "hint": "Flayer Thrand is looking for help in Galplen.",
+   "hint": "Flayer Kjallak is looking for help in Galplen.",
    "rest_s": 45,
    "giver": {
-    "name": "Flayer Thrand",
+    "name": "Flayer Kjallak",
     "template": 60167290,
     "level": 14,
     "model": 138,
@@ -672,8 +672,8 @@
      "id": "g1",
      "type": "escort",
      "name": "The Road to Rotting Hollow",
-     "objective": "Go with Flayer Thrand to the rotting hollow",
-     "announce": "Flayer Thrand leads the Galplen guard out to burn the undying trolls.",
+     "objective": "Go with Flayer Kjallak to the rotting hollow",
+     "announce": "Flayer Kjallak leads the Galplen guard out to burn the undying trolls.",
      "radius": 60,
      "time_s": 1500,
      "path": [
@@ -758,8 +758,8 @@
        ]
       }
      ],
-     "success": "Flayer Thrand reaches the rotting hollow. \"There they are. Clear them out!\"",
-     "fail": "Flayer Thrand falls on the road. The others carry the body home.",
+     "success": "Flayer Kjallak reaches the rotting hollow. \"There they are. Clear them out!\"",
+     "fail": "Flayer Kjallak falls on the road. The others carry the body home.",
      "on_success": "g2",
      "on_fail": "o1",
      "reward": {
@@ -937,8 +937,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Sten, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Sten has come out to set the road to Galplen right. The decaying trolls are coming back for it!",
+     "objective": "Protect Roadwarden Oddkel, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Oddkel has come out to set the road to Galplen right. The decaying trolls are coming back for it!",
      "center": [
       1333,
       994,
@@ -947,7 +947,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Sten",
+      "name": "Roadwarden Oddkel",
       "level": 13,
       "pos": [
        1333,
@@ -1008,7 +1008,7 @@
      },
      "thanks": "\"That's done - the road to Galplen is safe again. Thank you.\"",
      "success": "The decaying trolls break and scatter. The road to Galplen is open again.",
-     "fail": "Roadwarden Sten falls, and the decaying trolls take the road back.",
+     "fail": "Roadwarden Oddkel falls, and the decaying trolls take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1044,7 +1044,7 @@
     "model": 141,
     "equipment": "MidTownGuard6",
     "template": 60165798,
-    "name": "Quartermaster Hrefna",
+    "name": "Quartermaster Gjaflaug",
     "level": 18,
     "pos": [
      892,
@@ -1339,9 +1339,9 @@
      "objective": "Clear the mora's ring",
      "announce": "The mora are riding the sleepers of Myrkwood every night from their dancing ring. Break the ring.",
      "center": [
-      1010,
-      1492,
-      119.7
+      845,
+      1352,
+      128.2
      ],
      "radius": 60,
      "time_s": 1200,
@@ -1365,7 +1365,7 @@
        ]
       }
      ],
-     "success": "You have cleared the mora's ring. The Mora Mother comes out to fight.",
+     "success": "You have cleared the mora's ring. The Ring-Mare comes out to fight.",
      "fail": "They hold the mora's ring. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -1377,25 +1377,25 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "The Mora Mother",
-     "objective": "Defeat the Mora Mother",
-     "announce": "The Mora Mother stands at the mora's ring. Bring friends.",
+     "name": "The Ring-Mare",
+     "objective": "Defeat the Ring-Mare",
+     "announce": "The Ring-Mare stands at the mora's ring. Bring friends.",
      "center": [
-      1010,
-      1492,
-      119.7
+      845,
+      1352,
+      128.2
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 60164161,
-      "name": "The Mora Mother",
+      "name": "The Ring-Mare",
       "level": 18,
       "size": 54,
       "pos": [
-       1010,
-       1492,
-       119.7
+       845,
+       1352,
+       128.2
       ],
       "health_mult": 2.5
      },
@@ -1413,8 +1413,8 @@
        }
       ]
      },
-     "success": "The Mora Mother falls. The way is safe again.",
-     "fail": "The Mora Mother slips away - for now.",
+     "success": "The Ring-Mare falls. The way is safe again.",
+     "fail": "The Ring-Mare slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1486,8 +1486,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Sten, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Sten has come out to set the road to Galplen right. The mora dancers are coming back for it!",
+     "objective": "Protect Roadwarden Oddkel, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Oddkel has come out to set the road to Galplen right. The mora dancers are coming back for it!",
      "center": [
       1042,
       1189,
@@ -1496,7 +1496,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Sten",
+      "name": "Roadwarden Oddkel",
       "level": 16,
       "pos": [
        1042,
@@ -1546,7 +1546,7 @@
      },
      "thanks": "\"That's done - the road to Galplen is safe again. Thank you.\"",
      "success": "The mora dancers break and scatter. The road to Galplen is open again.",
-     "fail": "Roadwarden Sten falls, and the mora dancers take the road back.",
+     "fail": "Roadwarden Oddkel falls, and the mora dancers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1583,9 +1583,9 @@
      "objective": "Break the worg packs running under the red moon",
      "announce": "A blood-moon over Myrkwood! The worgs are running in the middle wood - break the packs before they reach Gna Faste!",
      "center": [
-      700,
-      1000,
-      124.3
+      625,
+      1300,
+      125.8
      ],
      "radius": 90,
      "time_s": 900,
@@ -1637,42 +1637,47 @@
      "objective": "Hunt down the Blood-Moon Wolf",
      "announce": "The Blood-Moon Wolf - a werewolf as tall as a longhouse door, its fur red in the moonlight: Hati's own get, out of Raumarik. It runs the west wood - hunt it down. A fight for the whole forest: bring friends.",
      "center": [
-      700,
-      1000,
-      124.3
+      625,
+      1300,
+      125.8
      ],
      "radius": 120,
      "time_s": 1500,
      "path": [
       [
-       700,
-       1000,
-       124.3
+       625,
+       1300,
+       125.8
       ],
       [
-       560,
-       1080,
+       540,
+       1220,
        125.6
       ],
       [
-       420,
-       1000,
-       130.4
-      ],
-      [
-       330,
-       1130,
-       135.3
-      ],
-      [
-       506,
+       620,
        1180,
-       125.4
+       125.2
+      ],
+      [
+       740,
+       1260,
+       126.8
       ],
       [
        700,
-       1000,
-       124.3
+       1430,
+       126.0
+      ],
+      [
+       560,
+       1400,
+       125.8
+      ],
+      [
+       625,
+       1300,
+       125.8
       ]
      ],
      "boss": {
@@ -1681,9 +1686,9 @@
       "level": 32,
       "size": 90,
       "pos": [
-       700,
-       1000,
-       124.3
+       625,
+       1300,
+       125.8
       ],
       "health_mult": 3.0,
       "guild": "Get of Hati"
@@ -1760,8 +1765,8 @@
      "id": "s1",
      "type": "defend",
      "name": "The Volva's Door",
-     "objective": "Keep Hallveig, Groa's apprentice, alive at the volva's door",
-     "announce": "Werewolves from the west and svartalf from the south are both coming for Volva Groa's hut tonight! Her apprentice Hallveig holds the door - keep her alive!",
+     "objective": "Keep the seidr-woman alive at the volva's door",
+     "announce": "Werewolves from the west and svartalf from the south are both coming for the volva's hut tonight! A seidr-woman holds the door - keep her alive!",
      "center": [
       640,
       540,
@@ -1773,7 +1778,7 @@
       "template": 60157473,
       "model": 168,
       "guild": "the Seidr-Folk",
-      "name": "Hallveig the Apprentice",
+      "name": "a seidr-woman of the willows",
       "level": 28,
       "pos": [
        640,
@@ -1853,9 +1858,9 @@
        "say": "Svartalf younglings come swarming in - a whole rabble of them!"
       }
      },
-     "thanks": "\"Groa saw this night years ago. She said someone would come. I didn't believe her.\"",
+     "thanks": "\"The volva saw this night years ago. She said someone would come. I didn't believe her.\"",
      "success": "Wolves and svartalf both fall back - and a wyrm-priest in red scale walks out of the willows, alone, smiling.",
-     "fail": "Hallveig falls at the door, and Groa has to flee into the willows.",
+     "fail": "The seidr-woman is driven in behind the door, and the hunters tear the shutters off before they melt back into the willows.",
      "on_success": "s2",
      "on_fail": "end",
      "reward": {
@@ -1867,9 +1872,9 @@
     {
      "id": "s2",
      "type": "boss",
-     "name": "Wyrm-Priest Ormr",
-     "objective": "Defeat Wyrm-Priest Ormr",
-     "announce": "Wyrm-Priest Ormr, a drakulv in robes of red scale: 'The wolves want her end. We only want her words. Stand aside, and she lives.'",
+     "name": "the Scale-Robed Priest",
+     "objective": "Defeat the Scale-Robed Priest",
+     "announce": "The Scale-Robed Priest, a drakulv in robes of red scale: 'The old woman, alive. Stand aside.'",
      "center": [
       640,
       540,
@@ -1879,7 +1884,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60160115,
-      "name": "Wyrm-Priest Ormr",
+      "name": "the Scale-Robed Priest",
       "level": 31,
       "size": 65,
       "pos": [
@@ -1905,8 +1910,8 @@
        }
       ]
      },
-     "success": "Ormr falls in the volva's garden. Groa comes to the door and looks at him for a long time. 'He'd have killed me, after,' she says.",
-     "fail": "Ormr drives you off, and the volva's hut burns.",
+     "success": "The scale-robed priest falls in the volva's garden. From the door the volva says: 'They'll send another. They always do.'",
+     "fail": "The Scale-Robed Priest drives you off, and his lanterns ring the hut till dawn.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {

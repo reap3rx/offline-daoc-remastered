@@ -287,13 +287,14 @@ namespace DOL.GS.GameEvents
 		private static bool IsPlayerRealm(eRealm realm) =>
 			realm is eRealm.Albion or eRealm.Midgard or eRealm.Hibernia;
 
-		private static bool IsClassicOrSiStartRegion(eRealm realm, int regionId) => realm switch
+		// (owner 2026-12-13: not the Shrouded Isles while they are closed)
+		private static bool IsClassicOrSiStartRegion(eRealm realm, int regionId) => (realm switch
 		{
 			eRealm.Albion => regionId is 1 or 51,
 			eRealm.Midgard => regionId is 100 or 151,
 			eRealm.Hibernia => regionId is 200 or 181,
 			_ => false,
-		};
+		}) && WorldMgr.GetRegion((ushort) regionId) is not { IsDisabled: true };
 		
 		public static StartupLocation GetNonTutorialLocation(GamePlayer player)
 		{

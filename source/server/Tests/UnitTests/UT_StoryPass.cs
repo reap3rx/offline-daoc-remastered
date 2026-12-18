@@ -16,7 +16,22 @@ namespace DOL.UnitTests;
 [TestFixture]
 public class UT_StoryPass
 {
-    static readonly HashSet<string> Travellers = new() { "Druid Ceallach" };   // (Lough Gur, then Sheeroe)
+    static readonly HashSet<string> Travellers = new() { "Sveck", "Druid Ceallach",   // (Lough Gur, then Sheeroe)
+        // the realm threads' recurring people (round 3: they walk from zone to zone, shown in one at a time)
+        "Tiernan", "Seeress Ingrith", "Asny", "Sir Bedwyr", "Lady Enid", "Besje", "Lady Nimue", "Kethrek the Scale-Purse", "Kethrek, the Scale-Purse", "Kethrek", "Emmerick Averrson", "Ottar", "Ottar Averrson",
+        // (round 6: Salisbury Plains' giant thread walks on into Cornwall; Shannon's fili and Azure man into Lough Gur)
+        "Outrider Ebrel", "Ebrel's horse", "Bolster, Herald of Golestandt", "Ceallach the Fili", "Brother Aonghus",
+        // (round 7: the Unseelie envoy, never named, and his frightened stand-in walk from Lough Gur to the Cliffs)
+        "a pale man in grey court clothes", "a thin young man in grey court clothes",
+        // (round 9: the Fimbulwinter's people met again in Raumarik)
+        "Vargfostra, the Wolf-Fed", "the Moonbinder", "Warden-Captain Steinunn", "Ranger-Captain Jodur", "the white wolf", "Hrodny", "Torvard",
+        // (round 9: Malmohus - Groa comes south; the pens' freed walk home)
+        "Volva Groa", "Hauk", "Jofrid", "Hamund", "Ishvra the Hatch-Warden",
+        // (round 9: Sheeroe - Ennis and the Voice end there; Dartmoor - the bearers carry the head across the moor)
+        "Brother Ennis of the Azure", "the Voice of the Azure", "a bearer of the king's head",
+        // (round 9: cast shared on purpose - Llyn Barfog with Salisbury; Cursed Forest with Bri Leith, Connacht, Lough Derg)
+        "the Abbess of Amesbury", "Celain", "Accolon of Gaul", "Overman Gortan", "Cucugar", "Champion Fiachra", "Seer Clodagh",
+        "Sadhbh the Lorewoman", "Gormla" };
 
     static List<StoryFileDef> Files()
     {

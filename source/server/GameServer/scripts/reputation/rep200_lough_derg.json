@@ -217,7 +217,21 @@
     "word_nessa": "mag_mell_guard",
     "word_oran": "lucht_feasa",
     "word_ignius": "lucht_feasa",
-    "word_fergal": "lucht_feasa"
+    "word_fergal": "lucht_feasa",
+    "ld_cq_wind": "lucht_feasa",
+    "ld_salt_skin": "lucht_feasa",
+    "ld_quiet_mere": "lucht_feasa",
+    "ld_fiachna": "mag_mell_guard",
+    "ld_thorn_ring": "lucht_feasa",
+    "ld_thorn_glass": "lucht_feasa",
+    "ld_red_hand": "mag_mell_guard",
+    "ld_mid_spring": "lucht_feasa",
+    "ld_mid_sump": "mag_mell_guard",
+    "ld_mid_oath": "lucht_feasa",
+    "ld_mid_coffin": "mag_mell_guard",
+    "ld_mid_sexton": "lucht_feasa",
+    "ld_mid_song": "mag_mell_guard",
+    "ld_rt_nobodys_son": "mag_mell_guard"
   },
   "events": {
     "lough_derg_summoners_muster": "lucht_feasa",

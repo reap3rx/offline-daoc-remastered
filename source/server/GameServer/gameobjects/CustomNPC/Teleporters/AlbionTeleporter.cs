@@ -60,14 +60,14 @@ namespace DOL.GS
 
 			TurnTo(player, 10000);
 			
-			SayTo(player, "Greetings, " + player.Name +
+			SayTo(player, ClosedLands.StripMenu("Greetings, " + player.Name +
 			              " I am able to channel energy to transport you to distant lands. I can send you to the following locations:\n\n" +
 			              "[Castle Sauvage] in Camelot Hills or \n[Snowdonia Fortress] in Black Mtns. North\n" +
 			              "[Avalon Marsh] wharf\n" +
 			              "[Gothwaite Harbor] in the [Shrouded Isles]\n" +
 			              "[Camelot] our glorious capital\n" +
 			              "[Entrance] to the areas of [housing]\n\n" +
-			              "Or one of the many [towns] throughout Albion");
+			              "Or one of the many [towns] throughout Albion"));
 			
 			return true;
 		}
@@ -79,6 +79,12 @@ namespace DOL.GS
 		/// <param name="subSelection"></param>
 		protected override void OnSubSelectionPicked(GamePlayer player, DbTeleport subSelection)
 		{
+			if (ClosedLands.IsClosedChoice(subSelection.TeleportID))      // (owner 2026-12-13)
+			{
+				SayTo(player, ClosedLands.Line);
+				return;
+			}
+
 			switch (subSelection.TeleportID.ToLower())
 			{
 				case "shrouded isles":

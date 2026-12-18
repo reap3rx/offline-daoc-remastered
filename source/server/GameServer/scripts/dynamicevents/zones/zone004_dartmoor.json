@@ -2,7 +2,7 @@
  "zone": 4,
  "region": 1,
  "name": "Dartmoor",
- "lore": "Dartmoor, Golestandt's moor. The white dragon that fled Vortigern's tower is awake in his lair in the south, and every giant of the moor marches to his tune: the Stonecrush dig his road north, the stonecallers sing in their ring, and the stonelords are cutting a crown for Cormoran of the Mount, to sit him on Gogmagog's empty throne. Sir Constantine's Dragon-Watch means to stop them.",
+ "lore": "Dartmoor, Golestandt's moor. The white dragon that fled Vortigern's tower four hundred years ago lies in his lair in the south, walled in his giants' granite, and every giant of the moor marches to his tune: the Stonecrush dig his road north, the stonecallers sing in their ring, and the stonelords keep Gogmagog's throne for a king. Grimspound, on its hill in the north-west, keeps an old oath with the giants - and Sir Constantine's Dragon-Watch musters there to break them.",
  "chains": [
   {
    "id": "dartmoor_herdsmen_cairn",
@@ -30,9 +30,9 @@
      "objective": "Clear the herdsmen's cairn",
      "announce": "The granite giants are raising a great cairn on the moor, and every stone of it was torn from an Albion wall.",
      "center": [
-      1154,
-      425,
-      5.0
+      1360,
+      272,
+      41.0
      ],
      "radius": 60,
      "time_s": 1200,
@@ -56,7 +56,7 @@
        ]
       }
      ],
-     "success": "You have cleared the herdsmen's cairn. Gorm the Cairn-Builder comes out to fight.",
+     "success": "You have cleared the herdsmen's cairn. Crugg the Cairn-Builder comes out to fight.",
      "fail": "They hold the herdsmen's cairn. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -68,25 +68,25 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Gorm the Cairn-Builder",
-     "objective": "Defeat Gorm the Cairn-Builder",
-     "announce": "Gorm the Cairn-Builder stands at the herdsmen's cairn. Bring friends.",
+     "name": "Crugg the Cairn-Builder",
+     "objective": "Defeat Crugg the Cairn-Builder",
+     "announce": "Crugg the Cairn-Builder stands at the herdsmen's cairn. Bring friends.",
      "center": [
-      1154,
-      425,
-      5.0
+      1360,
+      272,
+      41.0
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 770005,
-      "name": "Gorm the Cairn-Builder",
+      "name": "Crugg the Cairn-Builder",
       "level": 59,
       "size": 110,
       "pos": [
-       1154,
-       425,
-       5.0
+       1360,
+       272,
+       41.0
       ],
       "health_mult": 2.5
      },
@@ -104,8 +104,8 @@
        }
       ]
      },
-     "success": "Gorm the Cairn-Builder falls. The way is safe again.",
-     "fail": "Gorm the Cairn-Builder slips away - for now.",
+     "success": "Crugg the Cairn-Builder falls. The way is safe again.",
+     "fail": "Crugg the Cairn-Builder slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -127,9 +127,9 @@
      "objective": "Drive the granite giant herdsmans off the road",
      "announce": "With The Herdsmen's Cairn lost, the granite giant herdsmans have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      884,
-      284,
-      39.5
+      1154,
+      425,
+      5.0
      ],
      "radius": 70,
      "count": 10,
@@ -157,9 +157,9 @@
       "name": "Granite giant herdsman warleader",
       "level": 58,
       "pos": [
-       884,
-       284,
-       39.5
+       1154,
+       425,
+       5.0
       ],
       "health_mult": 2
      },
@@ -180,9 +180,9 @@
      "objective": "Protect Roadwarden Cuthbert, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Cuthbert has come out to set the road right. The granite giant herdsmans are coming back for it!",
      "center": [
-      884,
-      284,
-      39.5
+      1154,
+      425,
+      5.0
      ],
      "radius": 70,
      "duration_s": 120,
@@ -190,9 +190,9 @@
       "name": "Roadwarden Cuthbert",
       "level": 57,
       "pos": [
-       884,
-       284,
-       39.5
+       1154,
+       425,
+       5.0
       ],
       "health_mult": 10
      },
@@ -201,19 +201,19 @@
       "count": 2,
       "from": [
        [
-        964,
-        257,
-        58.8
+        1220.8,
+        393.2,
+        8.8
        ],
        [
-        959,
-        323,
-        40.6
+        1229,
+        464,
+        7.4
        ],
        [
-        908,
-        365,
-        35.2
+        1173.0,
+        497.3,
+        13.7
        ]
       ],
       "mobs": [
@@ -270,27 +270,27 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Warden Ysolde",
-     "objective": "Protect Warden Ysolde, who is breaking the ward-stones before the rite",
-     "announce": "The stonecallers are waking the tors. Warden Ysolde knows how to break their ward-stones - if she lives long enough.",
+     "name": "Protect Warden Ailith",
+     "objective": "Protect Warden Ailith, who is breaking the ward-stones before the rite",
+     "announce": "The stonecallers are waking the tors. Warden Ailith knows how to break their ward-stones - if she lives long enough.",
      "center": [
-      776,
-      573,
-      5.0
+      715,
+      475,
+      6.4
      ],
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Warden Ysolde",
+      "name": "Warden Ailith",
       "template": 60167630,
       "level": 57,
-      "model": 28,
+      "model": 259,
       "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
       "health_mult": 10,
       "pos": [
-       776,
-       573,
-       5.0
+       715,
+       475,
+       6.4
       ]
      },
      "waves": {
@@ -298,19 +298,19 @@
       "count": 2,
       "from": [
        [
-        806,
-        645,
-        5.6
+        745,
+        547,
+        5.0
        ],
        [
-        753,
-        611,
-        8.5
+        692,
+        513,
+        5.2
        ],
        [
-        695,
-        586,
-        8.9
+        634,
+        488,
+        7.5
        ]
       ],
       "mobs": [
@@ -344,8 +344,8 @@
        "say": "Granite giant whelps come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Warden Ysolde. \"They came from over there - let's finish this.\"",
-     "fail": "Warden Ysolde falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Warden Ailith. \"They came from over there - let's finish this.\"",
+     "fail": "Warden Ailith falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -360,9 +360,9 @@
      "objective": "Clear the standing stones",
      "announce": "They came from the standing stones. Follow them back and clear it out.",
      "center": [
-      654,
-      812,
-      6.3
+      525,
+      620,
+      9.1
      ],
      "radius": 60,
      "time_s": 1200,
@@ -402,9 +402,9 @@
      "objective": "Defeat Stonelord Vaurn",
      "announce": "Stonelord Vaurn stands at the standing stones. Bring friends.",
      "center": [
-      654,
-      812,
-      6.3
+      525,
+      620,
+      9.1
      ],
      "radius": 70,
      "time_s": 1200,
@@ -414,9 +414,9 @@
       "level": 59,
       "size": 110,
       "pos": [
-       654,
-       812,
-       6.3
+       525,
+       620,
+       9.1
       ],
       "health_mult": 2.5
      },
@@ -457,9 +457,9 @@
      "objective": "Drive the granite giant stonecallers off the road",
      "announce": "With The Stonecallers' Rite lost, the granite giant stonecallers have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      380,
-      790,
-      7.0
+      340,
+      520,
+      5.6
      ],
      "radius": 70,
      "count": 10,
@@ -487,9 +487,9 @@
       "name": "Granite giant stonecaller warleader",
       "level": 58,
       "pos": [
-       380,
-       790,
-       7.0
+       340,
+       520,
+       5.6
       ],
       "health_mult": 2
      },
@@ -510,9 +510,9 @@
      "objective": "Protect Roadwarden Edith, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Edith has come out to set the road right. The granite giant stonecallers are coming back for it!",
      "center": [
-      380,
-      790,
-      7.0
+      340,
+      520,
+      5.6
      ],
      "radius": 70,
      "duration_s": 120,
@@ -520,9 +520,9 @@
       "name": "Roadwarden Edith",
       "level": 57,
       "pos": [
-       380,
-       790,
-       7.0
+       340,
+       520,
+       5.6
       ],
       "health_mult": 10,
       "template": 60167630,
@@ -534,19 +534,19 @@
       "count": 2,
       "from": [
        [
-        433,
-        755,
-        10.1
+        393,
+        485,
+        7.3
        ],
        [
-        442,
-        803,
-        8.1
+        402,
+        533,
+        6.9
        ],
        [
-        415,
-        849,
-        11.8
+        363.7,
+        574.9,
+        13.4
        ]
       ],
       "mobs": [
@@ -607,9 +607,9 @@
      "objective": "Clear the giants' quarry",
      "announce": "The granite giants have opened a quarry on the moor, and their pounding has brought down the old tor. Stop them before they take the rest.",
      "center": [
-      724,
-      1100,
-      6.5
+      440,
+      1180,
+      7.9
      ],
      "radius": 60,
      "time_s": 1200,
@@ -649,9 +649,9 @@
      "objective": "Defeat Thunderfist",
      "announce": "Thunderfist stands at the giants' quarry. Bring friends.",
      "center": [
-      724,
-      1100,
-      6.5
+      440,
+      1180,
+      7.9
      ],
      "radius": 70,
      "time_s": 1200,
@@ -661,9 +661,9 @@
       "level": 60,
       "size": 110,
       "pos": [
-       724,
-       1100,
-       6.5
+       440,
+       1180,
+       7.9
       ],
       "health_mult": 2.5
      },
@@ -704,9 +704,9 @@
      "objective": "Drive the granite giant outlookers off the old road",
      "announce": "With The Pounders of the Moor lost, the granite giant outlookers have spread down onto the old road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      433,
-      1191,
-      6.6
+      610,
+      1400,
+      8.3
      ],
      "radius": 70,
      "count": 10,
@@ -734,9 +734,9 @@
       "name": "Granite giant outlooker warleader",
       "level": 59,
       "pos": [
-       433,
-       1191,
-       6.6
+       610,
+       1400,
+       8.3
       ],
       "health_mult": 2
      },
@@ -757,9 +757,9 @@
      "objective": "Protect Roadwarden Hal, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Hal has come out to set the old road right. The granite giant outlookers are coming back for it!",
      "center": [
-      433,
-      1191,
-      6.6
+      610,
+      1400,
+      8.3
      ],
      "radius": 70,
      "duration_s": 120,
@@ -767,9 +767,9 @@
       "name": "Roadwarden Hal",
       "level": 58,
       "pos": [
-       433,
-       1191,
-       6.6
+       610,
+       1400,
+       8.3
       ],
       "health_mult": 10
      },
@@ -778,19 +778,19 @@
       "count": 2,
       "from": [
        [
-        471,
-        1115,
-        5.7
+        649.5,
+        1325.3,
+        109.0
        ],
        [
-        514,
-        1166,
-        10.6
+        691,
+        1375,
+        107.1
        ],
        [
-        508,
-        1232,
-        8.5
+        685,
+        1441,
+        9.8
        ]
       ],
       "mobs": [
@@ -832,7 +832,7 @@
     52,
     56
    ],
-   "hint": "Smoke out of the ground along the south road - Golestandt is breathing out in his sleep, and the moor is burning...",
+   "hint": "Smoke out of the ground along the south road - Golestandt is breathing out in his lair, and the moor is burning...",
    "rest_s": 45,
    "first_delay_s": [
     300,
@@ -848,8 +848,8 @@
      "id": "b1",
      "type": "defend",
      "name": "The Burning Road",
-     "objective": "Keep Quarry-Warden Tamsin alive while she stops the vents",
-     "announce": "Golestandt breathed out under the south road, and the moor is on fire! Quarry-Warden Tamsin is stopping the vents with Grimspound stone - and the giants are coming to keep them open!",
+     "objective": "Keep Quarry-Warden Wilmot alive while he stops the vents",
+     "announce": "Golestandt breathed out under the south road, and the moor is on fire! Quarry-Warden Wilmot is stopping the vents with Grimspound stone - and the giants are coming to keep them open!",
      "center": [
       877,
       1156,
@@ -862,7 +862,7 @@
       "model": 32,
       "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
       "guild": "the Quarry-Oath of Grimspound",
-      "name": "Quarry-Warden Tamsin",
+      "name": "Quarry-Warden Wilmot",
       "level": 54,
       "pos": [
        877,
@@ -934,7 +934,7 @@
      },
      "thanks": "\"Stopped. Every one. He'll have to breathe somewhere else.\"",
      "success": "The last vent is stopped - and the giant who was feeding them comes down off the ridge.",
-     "fail": "Tamsin falls, and the road burns till dawn.",
+     "fail": "Wilmot falls, and the road burns till dawn.",
      "on_success": "b2",
      "on_fail": "end",
      "reward": {
@@ -1290,8 +1290,8 @@
       ],
       [
        960,
-       420,
-       35.6
+       402,
+       22.4
       ]
      ],
      "ward_names": [
@@ -1410,7 +1410,7 @@
    "bots": 12,
    "bot_min_level": 50,
    "min_people": 6,
-   "hint": "Dame Ysolt is forming the Dragon-Watch up for the Stonecallers' Ring.",
+   "hint": "Dame Aveline is forming the Dragon-Watch up for the Stonecallers' Ring.",
    "rest_s": 15,
    "start": "s1",
    "giver": {
@@ -1418,7 +1418,7 @@
     "model": 260,
     "equipment": "38762ab0-5f99-47cd-85b0-0bfaa37d71f9",
     "guild": "the Dragon-Watch",
-    "name": "Dame Ysolt",
+    "name": "Dame Aveline",
     "level": 56,
     "pos": [
      599,
@@ -1426,7 +1426,7 @@
      100.5
     ],
     "health_mult": 5,
-    "greet": "The Stonecallers' Ring. We take it, and Quarry-Mother Hedda's people put the quarry-oath back on the speaking-stone - and the giants will come for her. Six at least, and say [forward].",
+    "greet": "The Stonecallers' Ring. We take it, and Quarry-Mother Hedda's people cut Grimspound's mark fresh on the speaking-stone - and the giants will come for her. Six at least, and say [forward].",
     "accept": "forward",
     "reply": "Into the ring! Break the callers - then keep Hedda's people alive!",
     "busy": "Not yet. The host is still forming up - rest, and gather.",
@@ -1504,8 +1504,8 @@
      "id": "s2",
      "type": "defend",
      "name": "The Oath-Stone",
-     "objective": "Keep Oath-Cutter Peran alive while he cuts the oath back into the speaking-stone",
-     "announce": "Oath-Cutter Peran is cutting the quarry-oath back into the speaking-stone - and the giants are coming to stop him!",
+     "objective": "Keep Oath-Cutter Peran alive while he cuts Grimspound's mark fresh on the speaking-stone",
+     "announce": "Oath-Cutter Peran is cutting Grimspound's mark fresh on the speaking-stone - and the giants are coming to stop him!",
      "center": [
       740,
       800,
@@ -2400,7 +2400,7 @@
      "type": "boss",
      "name": "Cormoran of the Mount",
      "objective": "Defeat Cormoran of the Mount",
-     "announce": "Cormoran of the Mount stands up from Gogmagog's throne, a crown of raw granite on his head, and the moor shakes: 'KING. I AM KING. THE DRAGON SAYS SO.'",
+     "announce": "Cormoran of the Mount stands up from Gogmagog's throne, with Gogmagog's skull set in the king-stone behind him and a crown of raw granite on his head, and the moor shakes: 'KING. I AM KING. THE DRAGON SAYS SO.'",
      "center": [
       1240,
       1420,

@@ -22,7 +22,7 @@ namespace DOL.GS.StoryQuests
     /// chain of their own, ChainRuntime with Allow = them and their group), the map marker of the step. Their people are
     /// StoryNpcs: a click talks (the step's words, or the quest's offer), a [keyword] answers.
     /// </summary>
-    public static class StoryQuestManager
+    public static partial class StoryQuestManager
     {
         static readonly Logging.Logger log = Logging.LoggerManager.Create(MethodBase.GetCurrentMethod().DeclaringType);
         public const uint MarkerBase = 0xFFFF0000;
@@ -152,6 +152,10 @@ namespace DOL.GS.StoryQuests
             npc.Y = (int) at.Y;
             npc.Z = (int) at.Z;
             npc.Heading = d.Pos.Length > 3 ? (ushort) d.Pos[3] : (ushort) 0;
+            if (d.Pos.Length <= 3 && d.Face is { Length: >= 2 })
+            {
+                npc.Heading = npc.GetHeading(new Point2D((int) (z.XOffset + d.Face[0] * 40), (int) (z.YOffset + d.Face[1] * 40)));
+            }
             npc.CurrentRegion = z.ZoneRegion;
             npc.RespawnInterval = -1;
             npc.RoamingRange = 0;
@@ -176,6 +180,7 @@ namespace DOL.GS.StoryQuests
             return npc;
         }
 
+        /// <summary>(claude 2026-12-08: not an encounter's own boss of the same name - EventNpc - review BMS 4)
         /// <summary>The zone's old NPC of a story person's name (an old quest's giver, now in a story arc) leaves the world
         /// until the next start, so there aren't two of them. Run again now and then (StoryQuestManager.Tick), in case
         /// the world's NPCs came in after the story's.</summary>
@@ -185,10 +190,11 @@ namespace DOL.GS.StoryQuests
             if (objects == null)
                 return;
             foreach (GameObject o in objects)
-                if (o is GameNPC n && n is not StoryNpc && n is not StoryMob && n.CurrentZone == z && Same(n.Name, d.Name) &&
+                if (o is GameNPC n && n is not StoryNpc && n is not StoryMob && n is not EventNpc && n.CurrentZone == z && Same(n.Name, d.Name) &&
                     n.ObjectState == GameObject.eObjectState.Active && !n.InCombat)
                 {
                     n.RemoveFromWorld();
+                    ZoneBuilds.SteppedAside[n] = true;          // (and the zone's night timer doesn't put it back)
                     log.Info($"Story quests: {d.Id} replaces the old {n.Name} ({n.InternalID})");
                 }
         }
@@ -220,7 +226,9 @@ namespace DOL.GS.StoryQuests
             int realm = q.Realm > 0 ? q.Realm : giver?.Realm > 0 ? giver.Realm : giver != null && ZoneOf(giver.Zone) is Zone z ? (int) RealmOf(z.ZoneRegion.ID) : 0;
             if (realm > 0 && (int) p.Realm != realm)
                 return false;
-            if (!string.IsNullOrEmpty(q.Requires) && !Done(p, q.Requires))
+            // (round 2: a quest can follow either of two - "a,b" - or one ending of one - "a:farm"; Meets reads both, and
+            // a plain quest id as before)
+            if (!string.IsNullOrEmpty(q.Requires) && !Meets(p, q.Requires))
                 return false;
             if (!string.IsNullOrWhiteSpace(q.Unless) && Meets(p, q.Unless))
                 return false;
@@ -244,6 +252,11 @@ namespace DOL.GS.StoryQuests
                     return eQuestIndicator.Finish;
             if (_quests.Values.Any(q => Same(q.Giver, npc.Def.Id) && CanTake(p, q)))
                 return eQuestIndicator.Available;
+            // (a story person who replaced an old giver also gives that giver's classic quests that are still on - the
+            // DataQuests load by name - so their marks show too: Alomali's Klippa's Claw, Sveck's Cape of the Mother Wolf)
+            eQuestIndicator classic = npc.ClassicIndicator(p);
+            if (classic != eQuestIndicator.None)
+                return classic;
             if (Active(p).Any(s => Same(s.Def.Giver, npc.Def.Id)))
                 return eQuestIndicator.Pending;
             return eQuestIndicator.None;
@@ -256,7 +269,12 @@ namespace DOL.GS.StoryQuests
             foreach (StoryNpc n in _npcs.Values)
                 if (n.ObjectState == GameObject.eObjectState.Active && n.CurrentRegion == p.CurrentRegion && n.IsWithinRadius(p, 6000))
                     p.Out.SendNPCsQuestEffect(n, n.GetQuestIndicator(p));
-            BuildLocks.Tell(p);                  // (a story taken or done: the build-tool doors it shuts - the grain store)
+            // a story changed: the next Sight tick checks every conditional person afresh, as if the client had them -
+            // one shown and hidden again between two ticks (a quest dropped and retaken) was sent by the world update but
+            // never seen by Sight, and stayed beside the version that replaced it (claude 2026-12-10: the photo tour's two
+            // Fire-Keeper Grottas). A remove for a person the client never had does nothing.
+            RecheckSight(p);
+            BuildLocks.Tell(p);                 // (a story taken or done: the build-tool doors it shuts - the grain store)
         }
 
         // ---------------------------------------------------------------- talking
@@ -326,8 +344,18 @@ namespace DOL.GS.StoryQuests
                     : $"{mine.Step_.Goal}. I'm counting on you.", "talk", null, mine);
                 return;
             }
-            if (!string.IsNullOrEmpty(npc.Def.Idle))
-                StoryDialog.Say(p, npc, Words(npc.Def.Idle, p), "idle");
+            if (IdleOf(p, npc.Def) is string idle)
+                StoryDialog.Say(p, npc, Words(idle, p), "idle");
+        }
+
+        /// <summary>What a story person says when they've nothing for you: their first Idles line whose If you meet, else
+        /// Idle (null: nothing).</summary>
+        public static string IdleOf(GamePlayer p, StoryNpcDef d)
+        {
+            if (d == null)
+                return null;
+            string alt = d.Idles?.FirstOrDefault(a => !string.IsNullOrWhiteSpace(a.If) && Meets(p, a.If))?.Say;
+            return !string.IsNullOrEmpty(alt) ? alt : string.IsNullOrEmpty(d.Idle) ? null : d.Idle;
         }
 
         public static void OnWhisper(GamePlayer p, StoryNpc npc, string text)
@@ -622,8 +650,16 @@ namespace DOL.GS.StoryQuests
         }
 
         /// <summary>A step begun: a talk step whose npc isn't there yet comes; the marker moves.</summary>
+        static void RecheckSight(GamePlayer p)
+        {
+            foreach (StoryNpc n in _npcs.Values)
+                if ((n.Def.ShownIf != null || n.Def.HiddenIf != null) && n.CurrentRegion == p.CurrentRegion)
+                    _sight[p.ObjectId + "|" + n.ObjectID] = true;
+        }
+
         static void StepEntered(GamePlayer p, StoryQuest s)
         {
+            RecheckSight(p);
             _markers.TryRemove(p, out _);
             Look(p, s);
             CompanionSays(p, s.Step_?.Companion);
@@ -732,7 +768,8 @@ namespace DOL.GS.StoryQuests
             // a share of a level at YOUR level, whatever the quest's (owner 2026-11-22: "you can't 'outlevel' quests ...
             // you still get level appropriate rewards, since the goal is to make every zone relevant all the time")
             // ... and at least half again what the same time spent grinding would pay (ContentXp, owner 2026-12-03)
-            long xp = (long) (ContentXp.Quest(lvl, r.XpPct) * ContentXp.Rate);
+            // (claude 2026-12-11, bug doc: breadcrumb XP) a walk-and-talk quest pays one monster's worth (ContentXp.StoryQuest)
+            long xp = (long) (ContentXp.StoryQuest(lvl, r.XpPct, s.Def?.Steps?.Select(st => st.Type)) * ContentXp.Rate);
             if (xp > 0 && lvl < 50)
                 p.GainExperience(eXPSource.Quest, xp, false);
             long copper = (long) r.CopperPerLevel * lvl;
@@ -1096,7 +1133,7 @@ namespace DOL.GS.StoryQuests
             m.LoadedFromScript = true;
             m.SetOwnBrain(new StandardMobBrain { AggroLevel = 100, AggroRange = 450 });
             // its con: as written, or the zone's ordinary one (EventCons.Trash - a story's fights are solo-sized)
-            sbyte tier = TierOf(d.Tier) ?? EventCons.Trash(ZoneRates.RatingOf(z));
+            sbyte tier = TierOf(d.Tier) ?? EventCons.StoryGrunt(q.Level);     // (owner 2026-12-09: by the quest's level)
             MonsterTiers.SetTier(m, tier);
             if (!m.AddToWorld())
                 return null;
@@ -1203,8 +1240,9 @@ namespace DOL.GS.StoryQuests
                 ZoneDef = zd,
                 // (owner 2026-11-22: story quests are solo or solo with a companion - their bosses by the zone's rating and
                 // the quest's level among the zone's; a GROUP quest's two cons more)
-                BossTier = EventCons.StoryBoss(ZoneRates.RatingOf(z), UpperHalf(s.Def), s.Def.Group),
-                HostileTier = EventCons.Trash(ZoneRates.RatingOf(z)),
+                // (owner 2026-12-09: by the quest's level - EventCons.StoryBoss / StoryGrunt)
+                BossTier = TierOf(st.BossTier) ?? EventCons.StoryBoss(s.Def.Level, s.Def.Group),
+                HostileTier = EventCons.StoryGrunt(s.Def.Level),
             };
             GamePlayer owner = p;
             var chain = new ChainRuntime(def, z.ZoneRegion, z, Now)
@@ -1294,7 +1332,7 @@ namespace DOL.GS.StoryQuests
                 if (s.Step_ is StepDef st && st.Type is "talk" or "choice" && Same(st.Npc, n.Def.Id) && string.IsNullOrEmpty(s.Choosing))
                     return Words(st.Talk.Count > 0 ? st.Talk[0].Say : st.Say, p);
             if (_quests.Values.Any(q => Same(q.Giver, n.Def.Id) && CanTake(p, q)))
-                return !string.IsNullOrEmpty(n.Def.Idle) ? Words(n.Def.Idle, p) : null;
+                return IdleOf(p, n.Def) is string idle ? Words(idle, p) : null;
             return null;
         }
 
@@ -1384,29 +1422,43 @@ namespace DOL.GS.StoryQuests
                 return false;
             if (d.ShownIf == null || Meets(p, d.ShownIf))
                 return true;
-            return d.During.Any(x => OnStep(p, x));
+            // a During step shows them - unless their ShownIf names that step with more to it ("q/s3&q2:man": one of two
+            // versions of a person, by an earlier ending), which then decides (claude 2026-12-10: the photo tour found both
+            // of West Svealand's Kolskeggs at the den at once)
+            return d.During.Any(x => OnStep(p, x) && !GatedStep(d.ShownIf, x));
         }
 
+        static bool GatedStep(string shownIf, string step) =>
+            shownIf.Split(',').Any(t => t.Contains('&') && Same(t.Split('&')[0].Trim(), step));
+
+        /// <summary>How a story person stands for this player: the first of its Poses whose key holds - a step
+        /// ("quest/step": on it) or, without a "/", any condition Meets reads (review_ld_late_1: "quest:ending", so an
+        /// earlier ending's pose stays with the person a later quest has to share) - else its Pose.</summary>
         public static string PoseFor(GamePlayer p, StoryNpcDef d)
         {
             foreach (var (step, pose) in d.Poses)
-                if (OnStep(p, step))
+                if (step.Contains('/') ? OnStep(p, step) : Meets(p, step))
                     return pose ?? "";
             return d.Pose ?? "";
         }
 
         static readonly ConcurrentDictionary<string, bool> _sight = new();      // "<player>|<npc oid>": seen last tick
         static readonly ConcurrentDictionary<string, string> _poseSent = new(); // "<player>|<npc oid>": the pose sent
+        static readonly ConcurrentDictionary<string, long> _poseAt = new();     // "<player>|<npc oid>": when it was sent
 
         /// <summary>Once a second: a story person who just went out of someone's sight leaves their screen (the world
         /// update only stops sending it), and how each one in sight stands is told to the new client ("#POSE|oid|pose").</summary>
         static void Sight(GamePlayer p)
         {
+            long now = Now;
             foreach (StoryNpc n in _npcs.Values)
             {
-                if (n.ObjectState != GameObject.eObjectState.Active || n.CurrentRegion != p.CurrentRegion || !n.IsWithinRadius(p, 7000))
-                    continue;
                 string key = p.ObjectId + "|" + n.ObjectID;
+                if (n.ObjectState != GameObject.eObjectState.Active || n.CurrentRegion != p.CurrentRegion || !n.IsWithinRadius(p, 7000))
+                {
+                    _poseSent.TryRemove(key, out _);       // (out of reach: the client forgets them; tell it again on return)
+                    continue;
+                }
                 bool seen = SeenBy(p, n.Def);
                 if (n.Def.ShownIf != null || n.Def.HiddenIf != null)
                 {
@@ -1421,10 +1473,15 @@ namespace DOL.GS.StoryQuests
                 if (!seen)
                     continue;
                 string pose = PoseFor(p, n.Def);
-                if ((_poseSent.TryGetValue(key, out string sent) ? sent : "") != pose)
+                // sent when it changes - and a held pose again every few seconds, as the client makes a person afresh
+                // whenever they come back into its view (a teleport, a ride past and back) and would have them stand
+                // (claude 2026-12-10: the photo tour found seated people standing after the first visit)
+                bool changed = (_poseSent.TryGetValue(key, out string sent) ? sent : "") != pose;
+                if (changed || pose != "" && (!_poseAt.TryGetValue(key, out long at) || now - at > 5_000))
                 {
                     NewClient.Send(p, $"#POSE|{n.ObjectID}|{pose}");
                     _poseSent[key] = pose;
+                    _poseAt[key] = now;
                 }
             }
         }
@@ -1594,6 +1651,22 @@ namespace DOL.GS.StoryQuests
                 case "done" when args.Length > 2 && Doing(p, args[2]) is StoryQuest s2:
                     StepDone(p, s2);
                     return $"{s2.QuestId}: step done.";
+                // (the photo tour: an earlier quest done, with an ending - so the people a later step needs are there)
+                case "finish" when args.Length > 2 && Quest(args[2]) is StoryQuestDef fq:
+                {
+                    if (p.GetFinishedQuests().OfType<StoryQuest>().Any(x => Same(x.QuestId, fq.Id)))
+                        return $"{fq.Id} already done.";
+                    if (Doing(p, fq.Id) is not StoryQuest fs)
+                    {
+                        fs = new StoryQuest(p, fq);
+                        if (!p.AddQuest(fs))
+                            return "Couldn't add it.";
+                    }
+                    ClearStepWorld(p, fs);
+                    fs.Complete(args.Length > 3 ? args[3] : "default", null);
+                    RefreshIndicators(p);
+                    return $"{fq.Id} finished ({(args.Length > 3 ? args[3] : "default")}).";
+                }
                 case "reset" when args.Length > 2:
                 {
                     foreach (StoryQuest s3 in p.QuestList.Keys.OfType<StoryQuest>().Where(x => Same(x.QuestId, args[2])).ToList())
@@ -1636,6 +1709,12 @@ namespace DOL.GS.StoryQuests
                         else if (Npc(gs.Npc) is StoryNpc gn)
                         {
                             region = gn.CurrentRegionID; x = gn.X + 120; y = gn.Y; z = gn.Z;
+                        }
+                        else if (gs.Npc != null && _npcDefs.TryGetValue(gs.Npc, out StoryNpcDef gd) && ZoneOf(gd.Zone) is Zone gdz)
+                        {
+                            // (one there only for the step, not come yet - the tour asked the moment the step began)
+                            Vector3 w = ToWorld(gd.Zone, gd.Pos);
+                            region = gdz.ZoneRegion.ID; x = (int) w.X + 120; y = (int) w.Y; z = (int) w.Z;
                         }
                     }
                     if (region == 0)
@@ -1694,6 +1773,9 @@ namespace DOL.GS.StoryQuests
         }
 
         public override eQuestIndicator GetQuestIndicator(GamePlayer player) => StoryQuestManager.Indicator(player, this);
+
+        /// <summary>The marks of the classic quests this person gives (an old giver's, by name), or None.</summary>
+        public eQuestIndicator ClassicIndicator(GamePlayer player) => Def.Hostile ? eQuestIndicator.None : base.GetQuestIndicator(player);
 
         /// <summary>Some story people are only there for some players (StoryNpcDef.ShownIf / HiddenIf).</summary>
         public override bool IsVisibleTo(GameObject checkObject) =>

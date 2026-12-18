@@ -30,9 +30,9 @@
      "objective": "Clear the ant hills",
      "announce": "Salt water has flooded the ant hills from below, and the giant ants are pouring out onto the road. Their queen has come up with them - kill her.",
      "center": [
-      914,
-      865,
-      137.8
+      985,
+      1025,
+      132.9
      ],
      "radius": 60,
      "time_s": 1200,
@@ -48,7 +48,7 @@
        ]
       }
      ],
-     "success": "You have cleared the ant hills. The Ant Queen of the Shannon comes out to fight.",
+     "success": "You have cleared the ant hills. A young ant queen comes out to fight.",
      "fail": "They hold the ant hills. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -60,25 +60,25 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "The Ant Queen of the Shannon",
-     "objective": "Defeat the Ant Queen of the Shannon",
-     "announce": "The Ant Queen of the Shannon stands at the ant hills. Bring friends.",
+     "name": "A young ant queen",
+     "objective": "Defeat a young ant queen",
+     "announce": "A young ant queen stands at the ant hills. Bring friends.",
      "center": [
-      914,
-      865,
-      137.8
+      985,
+      1025,
+      132.9
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 12353,
-      "name": "The Ant Queen of the Shannon",
+      "name": "A young ant queen",
       "level": 22,
       "size": 65,
       "pos": [
-       914,
-       865,
-       137.8
+       985,
+       1025,
+       132.9
       ],
       "health_mult": 2.2
      },
@@ -109,8 +109,8 @@
        "say": "The Ant Queen calls - workers stream out of the earth!"
       }
      },
-     "success": "The Ant Queen of the Shannon falls. The way is safe again.",
-     "fail": "The Ant Queen of the Shannon slips away - for now.",
+     "success": "A young ant queen falls. The way is safe again.",
+     "fail": "A young ant queen slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -132,9 +132,9 @@
      "objective": "Drive the giant ants off the road",
      "announce": "With The Giant Ants lost, the giant ants have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      880,
-      592,
-      122.1
+      800,
+      500,
+      121.8
      ],
      "radius": 70,
      "count": 10,
@@ -154,9 +154,9 @@
       "name": "Giant ant warleader",
       "level": 21,
       "pos": [
-       880,
-       592,
-       122.1
+       800,
+       500,
+       121.8
       ],
       "health_mult": 2
      },
@@ -174,22 +174,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Cormac, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Cormac has come out to set the road right. The giant ants are coming back for it!",
+     "objective": "Protect Roadwarden Ultach, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Ultach has come out to set the road right. The giant ants are coming back for it!",
      "center": [
-      880,
-      592,
-      122.1
+      800,
+      500,
+      121.8
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Cormac",
+      "name": "Roadwarden Ultach",
       "level": 20,
       "pos": [
-       880,
-       592,
-       122.1
+       800,
+       500,
+       121.8
       ],
       "health_mult": 10
      },
@@ -198,19 +198,19 @@
       "count": 2,
       "from": [
        [
-        948,
-        643,
-        135.2
+        868,
+        551,
+        116.8
        ],
        [
-        890,
-        676,
-        134.9
+        810,
+        584,
+        115.2
        ],
        [
-        827,
-        658,
-        122.9
+        734.0,
+        543.5,
+        120.2
        ]
       ],
       "mobs": [
@@ -226,7 +226,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The giant ants break and scatter. The road is open again.",
-     "fail": "Roadwarden Cormac falls, and the giant ants take the road back.",
+     "fail": "Roadwarden Ultach falls, and the giant ants take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -259,9 +259,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Fiachra the Ferryman",
-     "objective": "Protect Fiachra the Ferryman, who is mending his ferry",
-     "announce": "The eriu are hunting along the river, and Fiachra the ferryman is stuck mending his boat. Keep them off him.",
+     "name": "Protect Labhras the Boatwright",
+     "objective": "Protect Labhras the Boatwright, who is mending Iasc's ferry",
+     "announce": "The eriu are hunting along the river, and Labhras the boatwright is stuck mending his boat. Keep them off him.",
      "center": [
       1303,
       1218,
@@ -270,7 +270,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Fiachra the Ferryman",
+      "name": "Labhras the Boatwright",
       "template": 60161797,
       "level": 23,
       "model": 361,
@@ -325,8 +325,8 @@
        "say": "Eriu younglings come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Fiachra the Ferryman. \"They came from over there - let's finish this.\"",
-     "fail": "Fiachra the Ferryman falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Labhras the Boatwright. \"They came from over there - let's finish this.\"",
+     "fail": "Labhras the Boatwright falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -431,9 +431,9 @@
      "objective": "Drive the eriu henters off the road to Ceannai",
      "announce": "With The Eriu Hunters lost, the eriu henters have spread down onto the road to Ceannai and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1070,
-      1215,
-      127.4
+      790,
+      1530,
+      127.5
      ],
      "radius": 70,
      "count": 10,
@@ -453,9 +453,9 @@
       "name": "Eriu henter warleader",
       "level": 24,
       "pos": [
-       1070,
-       1215,
-       127.4
+       790,
+       1530,
+       127.5
       ],
       "health_mult": 2
      },
@@ -473,22 +473,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Aine, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Aine has come out to set the road to Ceannai right. The eriu henters are coming back for it!",
+     "objective": "Protect Roadwarden Tuathla, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Tuathla has come out to set the road to Ceannai right. The eriu henters are coming back for it!",
      "center": [
-      1070,
-      1215,
-      127.4
+      790,
+      1530,
+      127.5
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Aine",
+      "name": "Roadwarden Tuathla",
       "level": 23,
       "pos": [
-       1070,
-       1215,
-       127.4
+       790,
+       1530,
+       127.5
       ],
       "health_mult": 10,
       "template": 60161797,
@@ -500,19 +500,19 @@
       "count": 2,
       "from": [
        [
-        1050,
-        1132,
-        154.1
+        770,
+        1447,
+        151.8
        ],
        [
-        1115,
-        1143,
-        134.2
+        835,
+        1458,
+        157.0
        ],
        [
-        1153,
-        1197,
-        127.6
+        873,
+        1512,
+        129.4
        ]
       ],
       "mobs": [
@@ -528,7 +528,7 @@
      },
      "thanks": "\"That's done - the road to Ceannai is safe again. Thank you.\"",
      "success": "The eriu henters break and scatter. The road to Ceannai is open again.",
-     "fail": "Roadwarden Aine falls, and the eriu henters take the road back.",
+     "fail": "Roadwarden Tuathla falls, and the eriu henters take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -546,10 +546,10 @@
     12,
     18
    ],
-   "hint": "Sentinel Ronnat is looking for help in Ceannai.",
+   "hint": "Sentinel Cebha is looking for help in Ceannai.",
    "rest_s": 45,
    "giver": {
-    "name": "Sentinel Ronnat",
+    "name": "Sentinel Cebha",
     "template": 60165769,
     "level": 18,
     "model": 328,
@@ -585,8 +585,8 @@
      "id": "g1",
      "type": "escort",
      "name": "The Road to Sheerie Ring",
-     "objective": "Go with Sentinel Ronnat to the sheerie ring",
-     "announce": "Sentinel Ronnat sets out for the sheerie ring to fetch the lost children home.",
+     "objective": "Go with Sentinel Cebha to the sheerie ring",
+     "announce": "Sentinel Cebha sets out for the sheerie ring to fetch the lost children home.",
      "radius": 60,
      "time_s": 1500,
      "path": [
@@ -691,8 +691,8 @@
        ]
       }
      ],
-     "success": "Sentinel Ronnat reaches the sheerie ring. \"There they are. Clear them out!\"",
-     "fail": "Sentinel Ronnat falls on the road. The others carry the body home.",
+     "success": "Sentinel Cebha reaches the sheerie ring. \"There they are. Clear them out!\"",
+     "fail": "Sentinel Cebha falls on the road. The others carry the body home.",
      "on_success": "g2",
      "on_fail": "o1",
      "reward": {
@@ -707,9 +707,9 @@
      "objective": "Clear the sheerie ring",
      "announce": "Clear the sheerie ring!",
      "center": [
-      601,
-      994,
-      158.6
+      470,
+      1080,
+      137.5
      ],
      "radius": 60,
      "time_s": 1200,
@@ -741,7 +741,7 @@
        ]
       }
      ],
-     "success": "You have cleared the sheerie ring. Queen Aoibheall comes out to fight.",
+     "success": "You have cleared the sheerie ring. The Moss Queen comes out to fight.",
      "fail": "They hold the sheerie ring. They will be bolder next time.",
      "on_success": "g3",
      "on_fail": "end",
@@ -753,25 +753,25 @@
     {
      "id": "g3",
      "type": "boss",
-     "name": "Queen Aoibheall",
-     "objective": "Defeat Queen Aoibheall",
-     "announce": "Queen Aoibheall stands at the sheerie ring. Bring friends.",
+     "name": "The Moss Queen",
+     "objective": "Defeat the Moss Queen",
+     "announce": "The Moss Queen stands at the sheerie ring. Bring friends.",
      "center": [
-      601,
-      994,
-      158.6
+      470,
+      1080,
+      137.5
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 30002,
-      "name": "Queen Aoibheall",
+      "name": "The Moss Queen",
       "level": 19,
       "size": 65,
       "pos": [
-       601,
-       994,
-       158.6
+       470,
+       1080,
+       137.5
       ],
       "health_mult": 2.2,
       "model": 2111
@@ -790,8 +790,8 @@
        }
       ]
      },
-     "success": "Queen Aoibheall falls. Ceannai will hear of this in the taverns tonight.",
-     "fail": "Queen Aoibheall slips away - for now.",
+     "success": "The Moss Queen goes back into the thorn. Ceannai will hear of this in the taverns tonight.",
+     "fail": "The Moss Queen slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -804,7 +804,9 @@
         "silver_chance": 20
        }
       ]
-     }
+     },
+     "yield_at": 20,
+     "yield_says": "The Moss Queen drops to her knees in the moss. 'Take them, take them - we only wanted someone to dance with.'"
     },
     {
      "id": "o1",
@@ -813,9 +815,9 @@
      "objective": "Drive the moss sheeries off the road",
      "announce": "With The Sheerie Ring lost, the moss sheeries have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      420,
-      853,
-      121.2
+      690,
+      930,
+      128.3
      ],
      "radius": 70,
      "count": 10,
@@ -851,9 +853,9 @@
       "name": "Moss sheerie warleader",
       "level": 18,
       "pos": [
-       420,
-       853,
-       121.2
+       690,
+       930,
+       128.3
       ],
       "health_mult": 2
      },
@@ -871,22 +873,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Fiona, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Fiona has come out to set the road right. The moss sheeries are coming back for it!",
+     "objective": "Protect Roadwarden Ena, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Ena has come out to set the road right. The moss sheeries are coming back for it!",
      "center": [
-      420,
-      853,
-      121.2
+      690,
+      930,
+      128.3
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Fiona",
+      "name": "Roadwarden Ena",
       "level": 17,
       "pos": [
-       420,
-       853,
-       121.2
+       690,
+       930,
+       128.3
       ],
       "health_mult": 10,
       "template": 60165769,
@@ -898,19 +900,19 @@
       "count": 2,
       "from": [
        [
-        504,
-        841,
-        119.3
+        774,
+        918,
+        132.3
        ],
        [
-        487,
-        905,
-        121.3
+        754.0,
+        976.8,
+        133.5
        ],
        [
-        429,
-        937,
-        121.3
+        699,
+        1014,
+        127.3
        ]
       ],
       "mobs": [
@@ -942,7 +944,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The moss sheeries break and scatter. The road is open again.",
-     "fail": "Roadwarden Fiona falls, and the moss sheeries take the road back.",
+     "fail": "Roadwarden Ena falls, and the moss sheeries take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1029,8 +1031,8 @@
      "id": "a2",
      "type": "defend",
      "name": "Mend the Nets",
-     "objective": "Keep Net-Mender Aoife alive while she drags the nets clear of the tide",
-     "announce": "Net-Mender Aoife comes down the dunes for Connla's nets before the tide takes them. The sand is getting up again behind her.",
+     "objective": "Keep Net-Mender Saorla alive while she drags the nets clear of the tide",
+     "announce": "Net-Mender Saorla comes down the dunes for Connla's nets before the tide takes them. The sand is getting up again behind her.",
      "center": [
       282,
       510,
@@ -1040,7 +1042,7 @@
      "duration_s": 150,
      "protect": {
       "template": 60167226,
-      "name": "Net-Mender Aoife",
+      "name": "Net-Mender Saorla",
       "level": 7,
       "model": 540,
       "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca",
@@ -1105,7 +1107,7 @@
      },
      "thanks": "Every net, and not a hole in one. You'll eat well in Connla tonight - I'll see to it.",
      "success": "The nets are up the dunes and the sand lies down. The strand is only a strand again.",
-     "fail": "Aoife drops the nets and runs. The tide takes them, and the sand walks on.",
+     "fail": "Saorla drops the nets and runs. The tide takes them, and the sand walks on.",
      "on_success": "end",
      "on_fail": "o1"
     },
@@ -1166,8 +1168,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Fiona, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Fiona has come out to set the road to Connla right. The sand crabs are coming back for it!",
+     "objective": "Protect Roadwarden Ena, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Ena has come out to set the road to Connla right. The sand crabs are coming back for it!",
      "center": [
       438,
       609,
@@ -1176,7 +1178,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Fiona",
+      "name": "Roadwarden Ena",
       "level": 6,
       "pos": [
        438,
@@ -1226,7 +1228,7 @@
      },
      "thanks": "\"That's done - the road to Connla is safe again. Thank you.\"",
      "success": "The sand crabs break and scatter. The road to Connla is open again.",
-     "fail": "Roadwarden Fiona falls, and the sand crabs take the road back.",
+     "fail": "Roadwarden Ena falls, and the sand crabs take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1261,8 +1263,8 @@
      "id": "t1",
      "type": "defend",
      "name": "The Quay",
-     "objective": "Keep Quay-Warden Sorcha alive while the river floods the docks",
-     "announce": "The tide is running UP the river in a dead calm, and the drowned are walking out of it onto Connla's quay! Quay-Warden Sorcha won't leave her post.",
+     "objective": "Keep Quay-Warden Finnseng alive while the river floods the docks",
+     "announce": "The tide is running UP the river in a dead calm, and the drowned are walking out of it onto Connla's quay! Quay-Warden Finnseng won't leave her post.",
      "center": [
       165,
       690,
@@ -1272,7 +1274,7 @@
      "duration_s": 150,
      "protect": {
       "template": 60163820,
-      "name": "Quay-Warden Sorcha",
+      "name": "Quay-Warden Finnseng",
       "level": 15,
       "model": 541,
       "pos": [
@@ -1338,7 +1340,7 @@
      },
      "thanks": "\"The quay's still ours. Wet, but ours.\"",
      "success": "The water steadies - and a figure in a rotted captain's coat wades up out of the river.",
-     "fail": "Quay-Warden Sorcha falls, and the river takes the docks.",
+     "fail": "Quay-Warden Finnseng falls, and the river takes the docks.",
      "on_success": "t2",
      "on_fail": "o1",
      "reward": {
@@ -1402,13 +1404,13 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Drowned Hold the Docks",
-     "objective": "Drive the drowned off Connla's quay",
+     "name": "The Drowned Hold the Reed Pier",
+     "objective": "Drive the drowned off the reed pier",
      "announce": "The drowned stand on Connla's quay in the river-water, looking inland. The docks are shut.",
      "center": [
-      165,
-      690,
-      121.4
+      160,
+      1040,
+      131.3
      ],
      "radius": 55,
      "count": 8,
@@ -1437,9 +1439,9 @@
       "name": "drowned bosun",
       "level": 14,
       "pos": [
-       165,
-       690,
-       121.4
+       160,
+       1040,
+       131.3
       ],
       "health_mult": 2,
       "model": 902
@@ -1528,9 +1530,9 @@
     {
      "id": "b2",
      "type": "boss",
-     "name": "Big Donncha",
-     "objective": "Defeat Big Donncha",
-     "announce": "Big Donncha, the gang's enforcer, a head taller than anyone in Connla: 'Two coppers to cross. Ten to leave.'",
+     "name": "Big Torna",
+     "objective": "Defeat Big Torna",
+     "announce": "Big Torna, the gang's enforcer, a head taller than anyone in Connla: 'Two coppers to cross. Ten to leave.'",
      "center": [
       688,
       648,
@@ -1540,7 +1542,7 @@
      "time_s": 900,
      "boss": {
       "template": 60165444,
-      "name": "Big Donncha",
+      "name": "Big Torna",
       "level": 10,
       "size": 65,
       "health_mult": 2.0,
@@ -1560,8 +1562,8 @@
        }
       ]
      },
-     "success": "Big Donncha sits down in the road and cries. The chain comes down.",
-     "fail": "Big Donncha keeps the bridge.",
+     "success": "Big Torna sits down in the road and cries. The chain comes down.",
+     "fail": "Big Torna keeps the bridge.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1627,7 +1629,8 @@
       "xp_pct": 14,
       "copper_per_level": 70,
       "tokens": 5
-     }
+     },
+     "displace_m": 95
     }
    ]
   },
@@ -1657,9 +1660,9 @@
      "objective": "Drive the eriu fisceres out of the hazel grove",
      "announce": "The nine hazels are dropping their nuts out of season, and the eriu fisceres are in the grove with sacks! Every nut they take is a little of the well's wisdom gone.",
      "center": [
-      1530,
+      1490,
       820,
-      172.9
+      171.6
      ],
      "radius": 60,
      "time_s": 900,
@@ -1707,9 +1710,9 @@
      "objective": "Defeat the Hazel-Warden",
      "announce": "The Hazel-Warden, the grove's own guardian, has woken angry and can't tell friend from thief. Bring friends.",
      "center": [
-      1530,
+      1490,
       820,
-      172.9
+      171.6
      ],
      "radius": 70,
      "time_s": 900,
@@ -1780,9 +1783,9 @@
      "objective": "Hunt down Arracht",
      "announce": "Arracht, the great ollipheist, is roaming the south-west shore on its way upriver to the well. It's the worst thing on the estuary - groups, or the strong.",
      "center": [
-      400,
-      1310,
-      147.0
+      380,
+      1490,
+      117.4
      ],
      "radius": 90,
      "time_s": 1500,
@@ -1899,9 +1902,9 @@
      "objective": "Take the three singing stones from the well-callers and hold them together",
      "announce": "The eriu well-callers are singing at the standing stones round Connla's Well, and the stones are answering - the water is rising! Take the stones from them: west, south and east, all at once!",
      "center": [
-      1240,
-      770,
-      127.1
+      1260,
+      820,
+      135.5
      ],
      "radius": 150,
      "time_s": 1200,
@@ -1911,19 +1914,19 @@
      "hold_s": 20,
      "wards": [
       [
-       1225,
-       690,
-       120.0
+       1245,
+       740,
+       117.9
       ],
       [
-       1300,
-       775,
-       119.7
+       1314.4,
+       827.1,
+       137.6
       ],
       [
-       1480,
-       680,
-       120.9
+       1503.8,
+       731.4,
+       145.1
       ]
      ],
      "ward_names": [
@@ -1979,11 +1982,11 @@
      "type": "boss",
      "name": "the Wave of Sinann",
      "objective": "Break the Wave of Sinann",
-     "announce": "The Wave of Sinann - the drowned river's own herald - comes up the bank. 'Who stopped my singers?' Bring friends.",
+     "announce": "The Wave of Sinann comes up the bank. 'Sing,' it says, in a voice that is not a river's. 'Sing her up.' Bring friends.",
      "center": [
-      1240,
-      770,
-      127.1
+      1260,
+      820,
+      135.5
      ],
      "radius": 70,
      "time_s": 900,
@@ -2032,9 +2035,9 @@
      "objective": "Drive the well's water back into the pool",
      "announce": "Connla's Well has overflowed its stones. Its waters walk the glade as elementals, and the hazels are drowning.",
      "center": [
-      1240,
-      770,
-      127.1
+      1260,
+      820,
+      135.5
      ],
      "radius": 70,
      "count": 10,
@@ -2070,9 +2073,9 @@
       "name": "the Flood-Herald",
       "level": 28,
       "pos": [
-       1240,
-       770,
-       127.1
+       1260,
+       820,
+       135.5
       ],
       "health_mult": 2
      },
@@ -2328,7 +2331,7 @@
    "rest_s": 15,
    "start": "w1",
    "giver": {
-    "name": "Sentinel-Commander Grainne",
+    "name": "Sentinel-Commander Mugain",
     "level": 30,
     "pos": [
      960,
@@ -2340,9 +2343,9 @@
     "template": 60165769,
     "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
     "guild": "Sentinels of Ceannai",
-    "greet": "Kedger's war-camp holds the eriu woods, and while it stands his well-callers sing every night. Six at least - bots and all - and when you're ready, say [storm the camp].",
+    "greet": "The clans' war-camp holds the eriu woods, and while it stands its well-callers sing every night. Six at least - bots and all - and when you're ready, say [storm the camp].",
     "accept": "storm the camp",
-    "reply": "Sentinels, with me! Through the gate, down the totem-stones, and Kedger's heir in his longhouse - go!",
+    "reply": "Sentinels, with me! Through the gate, down the totem-stones, and the war-chief in the longhouse - go!",
     "busy": "Not yet. Rest, and gather.",
     "cooldown_s": 120,
     "thanks": "The war-camp is ours. The eriu woods are open.",
@@ -2501,7 +2504,7 @@
        ]
       }
      ],
-     "success": "The last totem-stone cracks and falls. The chanting stops - and from the longhouse, Kaen Kedger roars.",
+     "success": "The last totem-stone cracks and falls. The chanting stops - and from the longhouse, the war-chief roars.",
      "fail": "The totem-stones stand. The war band falls back.",
      "on_success": "w3",
      "on_fail": "end",
@@ -2514,9 +2517,9 @@
     {
      "id": "w3",
      "type": "boss",
-     "name": "Fergus Scale-Cloak",
-     "objective": "Defeat Fergus Scale-Cloak in Kedger's longhouse",
-     "announce": "Fergus Scale-Cloak comes out of Kedger's longhouse in the dead chief's cloak of fish scales, his huscarls round him: 'Kedger is gone and the river is still ours. She promised it to us!'",
+     "name": "Uallach Scale-Cloak",
+     "objective": "Defeat Uallach Scale-Cloak in the clans' longhouse",
+     "announce": "Uallach Scale-Cloak comes out of the clans' longhouse in the chief's cloak of fish scales, his huscarls round him: 'The river is ours. She promised it to us!'",
      "center": [
       1260,
       1120,
@@ -2526,11 +2529,11 @@
      "time_s": 1200,
      "boss": {
       "template": 60160566,
-      "name": "Fergus Scale-Cloak",
+      "name": "Uallach Scale-Cloak",
       "level": 30,
       "size": 62,
       "health_mult": 2.2,
-      "guild": "Kedger's Heir",
+      "guild": "War-Chief of the Clans",
       "model": 339
      },
      "adds": {
@@ -2557,8 +2560,8 @@
        }
       ]
      },
-     "success": "Fergus Scale-Cloak falls among his broken totem-stones. The war-camp is the Sentinels' - and already they're raising the banner of Ceannai.",
-     "fail": "Kedger drives the war band out of his camp.",
+     "success": "Uallach Scale-Cloak falls among his broken totem-stones. The war-camp is the Sentinels' - and already they're raising the banner of Ceannai.",
+     "fail": "The clans drive the war band out of the camp.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -2595,7 +2598,7 @@
      "id": "r1",
      "type": "defend",
      "name": "Hold the Watch-Post",
-     "objective": "Keep Watch-Warden Cathal alive",
+     "objective": "Keep Watch-Warden Cumman alive",
      "announce": "Eriu war-bands are coming through the woods for the watch-post! Keep the watch-warden alive and the camp stands.",
      "center": [
       1260,
@@ -2609,7 +2612,7 @@
       "model": 328,
       "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
       "guild": "Sentinels of Ceannai",
-      "name": "Watch-Warden Cathal",
+      "name": "Watch-Warden Cumman",
       "level": 28,
       "pos": [
        1260,
@@ -2671,7 +2674,7 @@
      },
      "thanks": "They're falling back into the trees. Well held!",
      "success": "The eriu break and melt back into the woods. The watch-post stands.",
-     "fail": "Watch-Warden Cathal falls, and the watch-post with him.",
+     "fail": "Watch-Warden Cumman falls, and the watch-post with him.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -2701,7 +2704,7 @@
      "id": "r1",
      "type": "defend",
      "name": "Hold the Watch-Post",
-     "objective": "Keep Watch-Warden Cathal alive",
+     "objective": "Keep Watch-Warden Cumman alive",
      "announce": "Eriu war-bands are coming through the woods for the watch-post! Keep the watch-warden alive and the camp stands.",
      "center": [
       1260,
@@ -2715,7 +2718,7 @@
       "model": 328,
       "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
       "guild": "Sentinels of Ceannai",
-      "name": "Watch-Warden Cathal",
+      "name": "Watch-Warden Cumman",
       "level": 28,
       "pos": [
        1260,
@@ -2785,7 +2788,7 @@
      },
      "thanks": "They're falling back into the trees. Well held!",
      "success": "The eriu break and melt back into the woods. The watch-post stands.",
-     "fail": "Watch-Warden Cathal falls, and the watch-post with him.",
+     "fail": "Watch-Warden Cumman falls, and the watch-post with him.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -2815,7 +2818,7 @@
      "id": "x1",
      "type": "defend",
      "name": "Every Clan at Once",
-     "objective": "Keep Watch-Warden Cathal alive against the whole eriu host",
+     "objective": "Keep Watch-Warden Cumman alive against the whole eriu host",
      "announce": "They come from every side of the woods at once. Hold the watch-post!",
      "center": [
       1260,
@@ -2829,7 +2832,7 @@
       "model": 328,
       "equipment": "0b7ecfe0-b579-44bc-819f-753a18263762",
       "guild": "Sentinels of Ceannai",
-      "name": "Watch-Warden Cathal",
+      "name": "Watch-Warden Cumman",
       "level": 29,
       "pos": [
        1260,
@@ -2922,7 +2925,7 @@
      "type": "boss",
      "name": "Bodhmall the Drowned-Speaker",
      "objective": "Defeat Bodhmall the Drowned-Speaker",
-     "announce": "Bodhmall the Drowned-Speaker, Kedger's chief well-caller, with river-water running from her mouth when she speaks: 'Sinann chose me now. The camp is hers.'",
+     "announce": "Bodhmall the Drowned-Speaker, the clans' chief well-caller, with river-water running from her mouth when she speaks: 'She sings to me in the water now. The camp is hers.'",
      "center": [
       1260,
       1120,
@@ -3036,7 +3039,7 @@
    "brehon_aodh"
   ],
   "bots_go_after_m": 30,
-  "open_text": "Hear me! Ceannai's resolve is high - the eriu war-camp can be taken! Sentinel-Commander Grainne is mustering a war band at Ceannai. If no one leads them within the half-hour, the Sentinels will go without you.",
+  "open_text": "Hear me! Ceannai's resolve is high - the eriu war-camp can be taken! Sentinel-Commander Mugain is mustering a war band at Ceannai. If no one leads them within the half-hour, the Sentinels will go without you.",
   "taken_text": "The eriu war-camp is ours! The Sentinels hold it, and the eriu woods are open - go and see.",
   "repelled_text": "The attack on the eriu war-camp has been thrown back. The clans grow bolder.",
   "raid_text": "Eriu war-bands are making for the war-camp watch-post!",
@@ -3069,7 +3072,7 @@
   "camp_npcs": [
    {
     "kind": "marks",
-    "name": "Quartermaster Ailbhe",
+    "name": "Quartermaster Ercan",
     "model": 365,
     "level": 28,
     "pos": [
@@ -3112,7 +3115,7 @@
    },
    {
     "kind": "coin",
-    "name": "Healer Muadhnait",
+    "name": "Healer Cairech",
     "model": 365,
     "level": 26,
     "pos": [
@@ -3142,7 +3145,7 @@
    },
    {
     "kind": "ferry",
-    "name": "Iasc's cousin Beag",
+    "name": "Iasc's cousin Ronchu",
     "model": 337,
     "level": 20,
     "pos": [
@@ -3160,7 +3163,7 @@
    },
    {
     "kind": "idle",
-    "name": "Watch-Warden Cathal",
+    "name": "Watch-Warden Cumman",
     "level": 28,
     "pos": [
      1260,
@@ -3222,7 +3225,7 @@
    },
    {
     "kind": "holdout",
-    "name": "Holdout Huscarl Faolan",
+    "name": "Holdout Huscarl Murt",
     "template": 60160565,
     "level": 29,
     "pos": [

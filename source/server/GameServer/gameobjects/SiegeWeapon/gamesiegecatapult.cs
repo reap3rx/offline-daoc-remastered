@@ -55,6 +55,7 @@ namespace DOL.GS
 		public override void Aim()
 		{
 			if (!CanUse()) return;
+			if (TryQueueAim()) return; // (claude 2026-12-13, siege controls) aim as soon as arming / aiming ends
 			if(SiegeWeaponTimer.IsAlive || this.IsMoving)
 			{
 				OwnerOut?.SendMessage(GetName(0, true) +" isn't ready to be aimed yet!", eChatType.CT_Say, eChatLoc.CL_SystemWindow);
@@ -62,11 +63,24 @@ namespace DOL.GS
 			}
 			
 			Point3D newGroundTarget = null;
+			GameObject newTargetObject = null;
 
-			if (Owner.TargetObject != null)
-				newGroundTarget = TargetObject;
-			else if (Owner.GroundTarget.IsValid)
-				newGroundTarget = Owner.GroundTarget;
+			// (claude 2026-12-13, frontier bugs) the operator's ground target or the operator's target - this read the
+			// catapult's own TargetObject (null), so a selected target gave "You must have a target!".
+			// (claude 2026-12-13, siege controls) which of the two: the one the operator chose MOST RECENTLY (the ground
+			// target and target packets stamp their time - PlayerSiegeControls.ChooseArtilleryAim), and the target only
+			// if it is something the operator may attack. A ground shot forgets the old target object, or Fire() would
+			// snap the shot back onto it.
+			switch (PlayerSiegeControls.ChooseArtilleryAim(this))
+			{
+				case PlayerSiegeControls.AimSource.Ground:
+					newGroundTarget = new Point3D(Owner.GroundTarget.X, Owner.GroundTarget.Y, Owner.GroundTarget.Z);
+					break;
+				case PlayerSiegeControls.AimSource.Target:
+					newGroundTarget = new Point3D(Owner.TargetObject.X, Owner.TargetObject.Y, Owner.TargetObject.Z);
+					newTargetObject = Owner.TargetObject;
+					break;
+			}
 
 			if (newGroundTarget == null)
 			{
@@ -87,6 +101,7 @@ namespace DOL.GS
 			}
 
 			CurrentState &= ~eState.Aimed;
+			TargetObject = newTargetObject; // (claude 2026-12-13, siege controls) null for a ground shot
 			SetGroundTarget(newGroundTarget.X, newGroundTarget.Y, newGroundTarget.Z);
 			SiegeWeaponTimer.CurrentAction = SiegeTimer.eAction.Aiming;
             Heading = GetHeading( GroundTarget );

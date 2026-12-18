@@ -53,7 +53,7 @@ namespace DOL.GS.PropertyCalc
             }
 
             regen *= ServerProperties.Properties.ENDURANCE_REGEN_AMOUNT_MODIFIER;
-            return Math.Max(0, (int) regen);
+            return Math.Max(0, (int) regen + WeatherEffects.EndRegen(living));   // (fine weather)
         }
     }
 }

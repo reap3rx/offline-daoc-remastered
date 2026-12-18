@@ -50,7 +50,7 @@
     "cuuldurach"
    ],
    "quartermaster": {
-    "name": "Muster-Quartermaster Fearghus",
+    "name": "Muster-Quartermaster Ferchar",
     "guild": "the Southern Muster",
     "model": 328,
     "anchor": "sr_maeve",
@@ -106,7 +106,11 @@
   "sh_venlar": "southern_muster",
   "sh_answer": "southern_muster",
   "sh_saumer": "southern_muster",
-  "sh_broken_bargain": "southern_muster"
+  "sh_broken_bargain": "southern_muster",
+  "sr_hidden_host": "southern_muster",
+  "sr_lamplighters": "southern_muster",
+  "sr_last_word": "southern_muster",
+  "sr_valley_after": "southern_muster"
  },
  "events": {
   "sh_cp1_assault": "southern_muster",

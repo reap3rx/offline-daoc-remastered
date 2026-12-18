@@ -367,28 +367,6 @@
  },
  "sites": [
   {
-   "id": "fort_atla",
-   "kind": "clear",
-   "at": [
-    28360,
-    12800
-   ],
-   "r": 4800,
-   "names": [
-    "wild hog",
-    "wood imp",
-    "pine imp",
-    "dryad sprout",
-    "wolf nipper",
-    "hobgoblin snagger",
-    "water strider",
-    "green serpent",
-    "smiera-gatto",
-    "rattling skeleton"
-   ],
-   "block": "all"
-  },
-  {
    "id": "nalliten",
    "kind": "clear",
    "at": [
@@ -522,14 +500,13 @@
    "id": "drowned_ship",
    "kind": "camp",
    "at": [
-    42280,
-    18960
+    42640,
+    19120
    ],
    "r": 480,
    "respawn": 420,
    "spawn": {
-    "skeletal oarsman": 3,
-    "skeletal seafarer": 3
+    "skeletal oarsman": 2
    }
   },
   {
@@ -603,11 +580,7 @@
    ],
    "r": 400,
    "respawn": 420,
-   "spawn": {
-    "seithkona": 2,
-    "gotawitch": 3,
-    "seithr orb": 3
-   }
+   "spawn": {}
   },
   {
    "id": "seithkona_ring",
@@ -687,6 +660,1362 @@
    ],
    "r": 200,
    "dress": "hermit"
+  },
+  {
+   "id": "gt_herdis_racks",
+   "kind": "scene",
+   "note": "Herdis the Fisher's net-racks beside her jetty, east of Fort Atla (gt_boiled_fish, gt_hobgoblins)",
+   "at": [
+    33720,
+    13520
+   ],
+   "r": 120,
+   "props": [
+    [
+     479,
+     0,
+     0
+    ],
+    [
+     479,
+     120,
+     40
+    ],
+    [
+     1542,
+     200,
+     -60
+    ],
+    [
+     32021,
+     -80,
+     -100
+    ],
+    [
+     3470,
+     60,
+     140
+    ]
+   ]
+  },
+  {
+   "id": "gt_jetty_clear",
+   "kind": "clear",
+   "at": [
+    33920,
+    13200
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_channel_racks",
+   "kind": "scene",
+   "note": "Herdis's old racks on the channel's west bank, left to the boiled fish (gt_boiled_fish)",
+   "at": [
+    34520,
+    18480
+   ],
+   "r": 80,
+   "props": [
+    [
+     479,
+     0,
+     0
+    ],
+    [
+     4222,
+     80,
+     60
+    ],
+    [
+     3470,
+     -40,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "gt_channel_clear",
+   "kind": "clear",
+   "at": [
+    34760,
+    18880
+   ],
+   "r": 1280,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_nipper_wall",
+   "kind": "clear",
+   "at": [
+    25120,
+    16080
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_net_stakes",
+   "kind": "scene",
+   "note": "The hobgoblins' stakes in the shallows at the north end of the lake (gt_hobgoblins)",
+   "at": [
+    32880,
+    8120
+   ],
+   "r": 60,
+   "props": [
+    [
+     4222,
+     0,
+     0
+    ],
+    [
+     4222,
+     60,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "gt_north_shore",
+   "kind": "clear",
+   "at": [
+    32800,
+    8200
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_eilif_shore",
+   "kind": "clear",
+   "at": [
+    33440,
+    10160
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_iron_cart_wreck",
+   "kind": "scene",
+   "note": "The svartalf post's iron cart, overturned on the post road (gt_iron_cart)",
+   "at": [
+    24800,
+    18000
+   ],
+   "r": 120,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3470,
+     70,
+     50
+    ],
+    [
+     3470,
+     100,
+     -20
+    ],
+    [
+     3473,
+     -60,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "gt_cart_clear",
+   "kind": "clear",
+   "at": [
+    24640,
+    17840
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_arnor_bench",
+   "kind": "scene",
+   "note": "The crate by Armourer Arnor's anvil, where the Blood-Hall's bar lies (gt_iron_cart)",
+   "at": [
+    29880,
+    13600
+   ],
+   "r": 20,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "gt_wildling_edge",
+   "kind": "clear",
+   "at": [
+    22960,
+    19960
+   ],
+   "r": 1040,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_drowned_flats",
+   "kind": "clear",
+   "at": [
+    44000,
+    18000
+   ],
+   "r": 1440,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_wreck_clear",
+   "kind": "clear",
+   "at": [
+    41520,
+    18720
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_wreck_hold",
+   "kind": "scene",
+   "note": "The chest in the wreck's hold, beside the hull (gt_drowned_ship)",
+   "at": [
+    41760,
+    18800
+   ],
+   "r": 20,
+   "props": [
+    [
+     3474,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "gt_pook_shore",
+   "kind": "clear",
+   "at": [
+    55600,
+    35360
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_arnbjorg_shore",
+   "kind": "clear",
+   "at": [
+    53120,
+    33840
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_outcast_ridge",
+   "kind": "scene",
+   "note": "The outcasts' stop on the trade road's ridge, north of the old tower (gt_outcasts)",
+   "at": [
+    23840,
+    38480
+   ],
+   "r": 100,
+   "props": [
+    [
+     3405,
+     0,
+     0
+    ],
+    [
+     32011,
+     160,
+     -60
+    ],
+    [
+     3470,
+     120,
+     40
+    ],
+    [
+     3470,
+     140,
+     70
+    ]
+   ]
+  },
+  {
+   "id": "gt_ridge_clear",
+   "kind": "clear",
+   "at": [
+    24080,
+    38000
+   ],
+   "r": 1280,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_ledger_cart",
+   "kind": "scene",
+   "note": "The Scale-Traders: the handcart the guards walk the book up the road in",
+   "at": [
+    22400,
+    34000
+   ],
+   "r": 120,
+   "props": [
+    [
+     3405,
+     0,
+     0
+    ],
+    [
+     3473,
+     60,
+     50
+    ],
+    [
+     1565,
+     -50,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "gt_ledger_road",
+   "kind": "clear",
+   "at": [
+    22400,
+    34000
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_vale_sack",
+   "kind": "scene",
+   "note": "The Warm Vale: a split sack of fire-salt on the wagon-track in the carrion vale",
+   "at": [
+    47040,
+    56960
+   ],
+   "r": 60,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "gt_vale_clear",
+   "kind": "clear",
+   "at": [
+    47400,
+    56600
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_salt_cache",
+   "kind": "scene",
+   "note": "Salt in the Hill: the dverge's pit of fire-salt in the spirit hills",
+   "at": [
+    16800,
+    55200
+   ],
+   "r": 160,
+   "props": [
+    [
+     3470,
+     -80,
+     80
+    ],
+    [
+     3470,
+     -40,
+     110
+    ],
+    [
+     3470,
+     -110,
+     40
+    ],
+    [
+     1565,
+     -70,
+     60
+    ],
+    [
+     3473,
+     90,
+     -60
+    ],
+    [
+     32011,
+     200,
+     -150
+    ]
+   ]
+  },
+  {
+   "id": "gt_salt_cache_clear",
+   "kind": "clear",
+   "at": [
+    16800,
+    55200
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_eirny_house",
+   "kind": "clear",
+   "at": [
+    21600,
+    46880
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_hosts_slope",
+   "kind": "clear",
+   "at": [
+    18880,
+    51920
+   ],
+   "r": 1000,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_black_pool_bank",
+   "kind": "clear",
+   "at": [
+    12960,
+    50000
+   ],
+   "r": 1000,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_southern_edge",
+   "kind": "clear",
+   "at": [
+    36200,
+    62800
+   ],
+   "r": 1000,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_seith_island",
+   "kind": "clear",
+   "at": [
+    39600,
+    56600
+   ],
+   "r": 2400,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_circle_landing",
+   "kind": "clear",
+   "at": [
+    42480,
+    51320
+   ],
+   "r": 640,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_far_ring_path",
+   "kind": "clear",
+   "at": [
+    8880,
+    55280
+   ],
+   "r": 1000,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_far_ring",
+   "kind": "scene",
+   "note": "The turned seithkona's far ring in the west hills (gt_half_name)",
+   "at": [
+    4800,
+    55600
+   ],
+   "r": 400,
+   "props": [
+    [
+     1468,
+     360,
+     0
+    ],
+    [
+     1469,
+     224,
+     281
+    ],
+    [
+     1470,
+     -80,
+     351
+    ],
+    [
+     1471,
+     -324,
+     156
+    ],
+    [
+     1468,
+     -324,
+     -156
+    ],
+    [
+     1469,
+     -80,
+     -351
+    ],
+    [
+     1470,
+     224,
+     -281
+    ]
+   ]
+  },
+  {
+   "id": "gt_c_old_wall",
+   "kind": "scene",
+   "note": "The Old Wall: Jofrid the Warm-Handed's fire, and Hrafnkel's preaching-stone (gt_rt_old_wall)",
+   "at": [
+    30720,
+    32880
+   ],
+   "r": 280,
+   "props": [
+    [
+     32011,
+     -60,
+     40
+    ],
+    [
+     1565,
+     -150,
+     120
+    ],
+    [
+     3470,
+     -120,
+     -20
+    ],
+    [
+     1469,
+     260,
+     -120
+    ]
+   ]
+  },
+  {
+   "id": "gt_c_old_wall_clear",
+   "kind": "clear",
+   "at": [
+    30880,
+    32960
+   ],
+   "r": 1280,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_c_debt_pen",
+   "kind": "scene",
+   "note": "The factor's debt-pen by the lean-tos west of the post (gt_net_debt, gt_black_hand)",
+   "at": [
+    11200,
+    31880
+   ],
+   "r": 200,
+   "props": [
+    [
+     4222,
+     -100,
+     40
+    ],
+    [
+     4222,
+     0,
+     140
+    ],
+    [
+     4222,
+     100,
+     80
+    ],
+    [
+     3473,
+     400,
+     -160
+    ],
+    [
+     1565,
+     300,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "gt_c_debt_pen_clear",
+   "kind": "clear",
+   "at": [
+    11560,
+    31680
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_c_post_yard",
+   "kind": "scene",
+   "note": "The svartalf post's yard: the caravans' crates (gt_rt_scale_purse, gt_first_snow)",
+   "at": [
+    18240,
+    27040
+   ],
+   "r": 160,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ],
+    [
+     3473,
+     40,
+     30
+    ],
+    [
+     3470,
+     -40,
+     50
+    ],
+    [
+     1560,
+     60,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "gt_c_ivald_box",
+   "kind": "scene",
+   "note": "Ivald's iron box behind the near cabin (gt_black_hand)",
+   "at": [
+    19140,
+    27060
+   ],
+   "r": 20,
+   "props": [
+    [
+     3474,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "gt_c_egg_wagon",
+   "kind": "scene",
+   "note": "The egg-wagon on the road north of the post (gt_rt_egg_wagon)",
+   "at": [
+    20000,
+    22400
+   ],
+   "r": 120,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3473,
+     80,
+     -80
+    ],
+    [
+     3480,
+     -100,
+     60
+    ],
+    [
+     1561,
+     120,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "gt_c_wagon_clear",
+   "kind": "clear",
+   "at": [
+    20000,
+    22480
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_c_tent_camp_clear",
+   "kind": "clear",
+   "at": [
+    8200,
+    12200
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_c_hill_path_clear",
+   "kind": "clear",
+   "at": [
+    9440,
+    13440
+   ],
+   "r": 640,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_c_burial_ship_clear",
+   "kind": "clear",
+   "at": [
+    43200,
+    16680
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_c_bell_clear",
+   "kind": "clear",
+   "at": [
+    39720,
+    16040
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_c_nalliten_fire",
+   "kind": "scene",
+   "note": "Nalliten's fire (gt_stave_returns, gt_next_preacher)",
+   "at": [
+    49520,
+    34920
+   ],
+   "r": 60,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     32021,
+     40,
+     -30
+    ]
+   ]
+  },
+  {
+   "id": "gt_c_west_road_clear",
+   "kind": "clear",
+   "at": [
+    45600,
+    35280
+   ],
+   "r": 1120,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_c_trade_bend_clear",
+   "kind": "clear",
+   "at": [
+    24120,
+    37800
+   ],
+   "r": 1280,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_c_longhouse_fire",
+   "kind": "scene",
+   "note": "The long house's west-end fire (gt_rt_warm_hands, gt_first_snow)",
+   "at": [
+    26560,
+    13200
+   ],
+   "r": 80,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1565,
+     -120,
+     40
+    ],
+    [
+     1563,
+     100,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "gt_c_jetty_clear",
+   "kind": "clear",
+   "at": [
+    34000,
+    12840
+   ],
+   "r": 640,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "gt_spot_1",
+   "kind": "clear",
+   "at": [
+    47280,
+    56640
+   ],
+   "r": 3000,
+   "names": [
+    "carrion eater"
+   ],
+   "note": "spot-safety 2026-12-10: gt_carrion"
+  },
+  {
+   "id": "gt_spot_1_blue",
+   "kind": "clear",
+   "at": [
+    47280,
+    56640
+   ],
+   "r": 1560,
+   "names": [
+    "carrion crawler"
+   ],
+   "note": "spot-safety 2026-12-10: gt_carrion (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_2",
+   "kind": "clear",
+   "at": [
+    42480,
+    51320
+   ],
+   "r": 2600,
+   "names": [
+    "carrion eater"
+   ],
+   "note": "spot-safety 2026-12-10: rune_stave s2"
+  },
+  {
+   "id": "gt_spot_2_blue",
+   "kind": "clear",
+   "at": [
+    42480,
+    51320
+   ],
+   "r": 1200,
+   "names": [
+    "carrion crawler"
+   ],
+   "note": "spot-safety 2026-12-10: rune_stave s2 (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_3a",
+   "kind": "clear",
+   "at": [
+    39800,
+    56720
+   ],
+   "r": 2800,
+   "names": [
+    "carrion eater"
+   ],
+   "note": "spot-safety 2026-12-10: rune_stave (Svala)"
+  },
+  {
+   "id": "gt_spot_3b",
+   "kind": "clear",
+   "at": [
+    38400,
+    56000
+   ],
+   "r": 2600,
+   "names": [
+    "carrion eater"
+   ],
+   "note": "spot-safety 2026-12-10: gt_drakelings (Ljufa)"
+  },
+  {
+   "id": "gt_spot_4a",
+   "kind": "clear",
+   "at": [
+    24560,
+    17760
+   ],
+   "r": 1600,
+   "names": [
+    "dryad sprig",
+    "tawny lynx",
+    "water snake"
+   ],
+   "note": "spot-safety 2026-12-10: gt_iron_cart (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_4b",
+   "kind": "clear",
+   "at": [
+    24240,
+    16560
+   ],
+   "r": 1200,
+   "names": [
+    "dryad sprig",
+    "tawny lynx",
+    "water snake"
+   ],
+   "note": "spot-safety 2026-12-10: gt_nippers (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_4c",
+   "kind": "clear",
+   "at": [
+    25840,
+    16400
+   ],
+   "r": 1200,
+   "names": [
+    "dryad sprig",
+    "tawny lynx",
+    "water snake"
+   ],
+   "note": "spot-safety 2026-12-10: gt_nippers (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_4d",
+   "kind": "clear",
+   "at": [
+    25280,
+    15360
+   ],
+   "r": 1200,
+   "names": [
+    "dryad sprig",
+    "tawny lynx",
+    "water snake"
+   ],
+   "note": "spot-safety 2026-12-10: gt_nippers (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_4e",
+   "kind": "clear",
+   "at": [
+    23280,
+    19680
+   ],
+   "r": 1200,
+   "names": [
+    "dryad sprig",
+    "tawny lynx",
+    "water snake"
+   ],
+   "note": "spot-safety 2026-12-10: gt_wildlings (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_4f",
+   "kind": "clear",
+   "at": [
+    22640,
+    20240
+   ],
+   "r": 1200,
+   "names": [
+    "dryad sprig",
+    "tawny lynx",
+    "water snake"
+   ],
+   "note": "spot-safety 2026-12-10: gt_wildlings (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_5a",
+   "kind": "clear",
+   "at": [
+    34640,
+    18080
+   ],
+   "r": 1200,
+   "names": [
+    "dryad sprig",
+    "tawny lynx"
+   ],
+   "note": "spot-safety 2026-12-10: gt_boiled_fish (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_5b",
+   "kind": "clear",
+   "at": [
+    34880,
+    19680
+   ],
+   "r": 1800,
+   "names": [
+    "dryad sprig",
+    "tawny lynx",
+    "water snake"
+   ],
+   "note": "spot-safety 2026-12-10: gt_boiled_fish (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_6a",
+   "kind": "clear",
+   "at": [
+    34120,
+    12800
+   ],
+   "r": 1200,
+   "names": [
+    "dryad sprig",
+    "tawny lynx",
+    "water snake"
+   ],
+   "note": "spot-safety 2026-12-10: gt_boiled_fish (Herdis) (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_6b",
+   "kind": "clear",
+   "at": [
+    33360,
+    10080
+   ],
+   "r": 1200,
+   "names": [
+    "water snake"
+   ],
+   "note": "spot-safety 2026-12-10: gt_lake_fiddle (Eilif) (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_6c",
+   "kind": "clear",
+   "at": [
+    33720,
+    13520
+   ],
+   "r": 1200,
+   "names": [
+    "dryad sprig",
+    "tawny lynx",
+    "water snake"
+   ],
+   "note": "spot-safety 2026-12-10: gt_hobgoblins (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_7a",
+   "kind": "clear",
+   "at": [
+    44400,
+    16720
+   ],
+   "r": 2600,
+   "names": [
+    "Styrimathr Ygna"
+   ],
+   "note": "spot-safety 2026-12-10: gt_drowned_souls"
+  },
+  {
+   "id": "gt_spot_7a_blue",
+   "kind": "clear",
+   "at": [
+    44400,
+    16720
+   ],
+   "r": 1200,
+   "names": [
+    "dryad sprig",
+    "tawny lynx"
+   ],
+   "note": "spot-safety 2026-12-10: gt_drowned_souls (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_7b",
+   "kind": "clear",
+   "at": [
+    43520,
+    19120
+   ],
+   "r": 2640,
+   "names": [
+    "Styrimathr Ygna"
+   ],
+   "note": "spot-safety 2026-12-10: gt_drowned_souls"
+  },
+  {
+   "id": "gt_spot_7b_blue",
+   "kind": "clear",
+   "at": [
+    43520,
+    19120
+   ],
+   "r": 1240,
+   "names": [
+    "dryad sprig",
+    "tawny lynx"
+   ],
+   "note": "spot-safety 2026-12-10: gt_drowned_souls (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_7c",
+   "kind": "clear",
+   "at": [
+    44000,
+    18080
+   ],
+   "r": 2600,
+   "names": [
+    "Styrimathr Ygna"
+   ],
+   "note": "spot-safety 2026-12-10: gt_drowned_souls"
+  },
+  {
+   "id": "gt_spot_7d",
+   "kind": "clear",
+   "at": [
+    43240,
+    16640
+   ],
+   "r": 2600,
+   "names": [
+    "Styrimathr Ygna"
+   ],
+   "note": "spot-safety 2026-12-10: gt_steersman"
+  },
+  {
+   "id": "gt_spot_8a",
+   "kind": "clear",
+   "at": [
+    54880,
+    34640
+   ],
+   "r": 1200,
+   "names": [
+    "dryad sprig",
+    "spindly rock crab",
+    "tawny lynx"
+   ],
+   "note": "spot-safety 2026-12-10: gt_pooks (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_8b",
+   "kind": "clear",
+   "at": [
+    56160,
+    36000
+   ],
+   "r": 1400,
+   "names": [
+    "dryad sprig",
+    "spindly rock crab",
+    "tawny lynx"
+   ],
+   "note": "spot-safety 2026-12-10: gt_pooks (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_9",
+   "kind": "clear",
+   "at": [
+    35800,
+    62480
+   ],
+   "r": 3120,
+   "names": [
+    "carrion eater",
+    "envy drakeling"
+   ],
+   "note": "spot-safety 2026-12-10: gt_drakelings"
+  },
+  {
+   "id": "gt_spot_10a",
+   "kind": "clear",
+   "at": [
+    23840,
+    38640
+   ],
+   "r": 1480,
+   "names": [
+    "dryad sprig",
+    "tawny lynx"
+   ],
+   "note": "spot-safety 2026-12-10: gt_outcasts (Tofi) (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_10b",
+   "kind": "clear",
+   "at": [
+    24480,
+    37440
+   ],
+   "r": 1200,
+   "names": [
+    "dryad sprig",
+    "tawny lynx"
+   ],
+   "note": "spot-safety 2026-12-10: gt_outcasts (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_11",
+   "kind": "clear",
+   "at": [
+    32720,
+    8240
+   ],
+   "r": 1360,
+   "names": [
+    "water snake"
+   ],
+   "note": "spot-safety 2026-12-10: gt_hobgoblins (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_spot_12",
+   "kind": "clear",
+   "at": [
+    22400,
+    34000
+   ],
+   "r": 1280,
+   "names": [
+    "dryad sprig",
+    "tawny lynx",
+    "water snake"
+   ],
+   "note": "spot-safety 2026-12-10: gt_scale_guards (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_fort_atla_core",
+   "kind": "clear",
+   "at": [
+    28360,
+    12800
+   ],
+   "r": 2800,
+   "block": "all",
+   "names": [],
+   "note": "spot-safety 2026-12-10: Fort Atla itself"
+  },
+  {
+   "id": "fort_atla",
+   "kind": "clear",
+   "at": [
+    28360,
+    12800
+   ],
+   "r": 2880,
+   "names": [
+    "dryad sprig",
+    "tawny lynx",
+    "water snake"
+   ],
+   "note": "spot-safety 2026-12-10: the ring round Fort Atla - the out-of-band aggressive kinds (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "gt_y_spot_hearth",
+   "kind": "clear",
+   "at": [
+    7980,
+    12100
+   ],
+   "r": 1280,
+   "names": [
+    "dryad sprig",
+    "sapherd"
+   ],
+   "note": "classic pass 2026-12-10: gt_looking_ahead s2 (the old tent-camp's hearth)"
+  },
+  {
+   "id": "gt_y_spot_keywife",
+   "kind": "clear",
+   "at": [
+    7600,
+    9840
+   ],
+   "r": 1280,
+   "names": [
+    "dryad sprig",
+    "sapherd"
+   ],
+   "note": "classic pass 2026-12-10: gt_looking_ahead s3 (Hrisla, at the valley head)"
+  },
+  {
+   "id": "gt_y_spot_greyfell",
+   "kind": "clear",
+   "at": [
+    28276,
+    10796
+   ],
+   "r": 1240,
+   "names": [
+    "water snake"
+   ],
+   "note": "classic pass 2026-12-10: gt_looking_ahead (Greyfell, in the tavern)"
   }
  ]
 }

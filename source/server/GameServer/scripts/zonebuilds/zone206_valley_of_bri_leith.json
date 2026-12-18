@@ -17,23 +17,13 @@
  "notes": "Zone brief 2026-11-23 (Zone Reviews, Valley of Bri Leith tab), owner's notes: Wild, blending into Dangerous toward the Cursed Forest (Elite); the Empyrean Heights a difficult area; about 650 monsters; Brynach a starting zone. Coordinates are zone-local units (metres x 40).",
  "keep": [],
  "tiers": {
-  "Mikka": "red",
-  "The Blademaster": "yellow",
-  "Keeper Rasa": "orange",
-  "Niy the Overseer": "red",
-  "Guardian Hru": "yellow",
   "Tric": "yellow",
   "Nymir": "yellow",
   "Erhael": "yellow",
-  "Riocard": "yellow",
-  "Lusmorebane": "yellow",
   "Watcher Rylie": "yellow",
   "Lashold": "orange",
   "Wilde": "yellow",
-  "Glare": "blue",
-  "Fearan": "blue",
-  "Sloithi": "yellow",
-  "Miner Cucugar": "blue"
+  "Fearan": "blue"
  },
  "factions": {
   "wind": {
@@ -573,10 +563,7 @@
    ],
    "r": 560,
    "respawn": 300,
-   "spawn": {
-    "renegade druid": 5,
-    "circle-keeper": 1
-   }
+   "spawn": {}
   },
   {
    "id": "thorn_kennel",
@@ -616,11 +603,7 @@
    ],
    "r": 560,
    "respawn": 300,
-   "spawn": {
-    "siog footpad": 5,
-    "siog piller": 3,
-    "siog fence": 1
-   },
+   "spawn": {},
    "dress": "outlaws"
   },
   {
@@ -632,10 +615,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "siog piller": 4,
-    "siog footpad": 2
-   },
+   "spawn": {},
    "dress": "miners"
   },
   {
@@ -647,9 +627,7 @@
    ],
    "r": 320,
    "respawn": 300,
-   "spawn": {
-    "siog footpad": 4
-   },
+   "spawn": {},
    "dress": "diggings"
   },
   {
@@ -724,10 +702,7 @@
    ],
    "r": 320,
    "respawn": 300,
-   "spawn": {
-    "fury sprite": 3,
-    "wrath sprite": 1
-   },
+   "spawn": {},
    "time": "night"
   },
   {
@@ -805,10 +780,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "siog waylayer": 3,
-    "siog seeker": 1
-   },
+   "spawn": {},
    "dress": "lookouts"
   },
   {
@@ -852,10 +824,7 @@
    ],
    "r": 480,
    "respawn": 300,
-   "spawn": {
-    "empyrean keeper": 3,
-    "empyrean sentinel": 2
-   }
+   "spawn": {}
   },
   {
    "id": "overseer_ridge",
@@ -866,10 +835,7 @@
    ],
    "r": 480,
    "respawn": 360,
-   "spawn": {
-    "empyrean overseer": 1,
-    "empyrean guardian": 2
-   }
+   "spawn": {}
   },
   {
    "id": "guardian_stones",
@@ -880,10 +846,7 @@
    ],
    "r": 480,
    "respawn": 360,
-   "spawn": {
-    "empyrean guardian": 3,
-    "empyrean sentinel": 2
-   }
+   "spawn": {}
   },
   {
    "id": "elders_spire",
@@ -907,9 +870,7 @@
    ],
    "r": 400,
    "respawn": 3600,
-   "spawn": {
-    "Fuamnach": 1
-   },
+   "spawn": {},
    "dress": "stone_ring"
   },
   {
@@ -1040,9 +1001,7 @@
    ],
    "r": 320,
    "respawn": 300,
-   "spawn": {
-    "wrath sprite": 4
-   },
+   "spawn": {},
    "dress": "stone_group"
   },
   {
@@ -1069,10 +1028,7 @@
    ],
    "r": 480,
    "respawn": 300,
-   "spawn": {
-    "mad changeling": 5,
-    "hillock changeling": 1
-   }
+   "spawn": {}
   },
   {
    "id": "changeling_cradles",
@@ -1083,9 +1039,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "mad changeling": 4
-   },
+   "spawn": {},
    "time": "night"
   },
   {
@@ -1179,6 +1133,1270 @@
    ],
    "r": 240,
    "dress": "lookouts"
+  },
+  {
+   "id": "bl_west_gap",
+   "kind": "scene",
+   "note": "Keep the Cows In: the west field's gap, two broken hurdles where the cows go out",
+   "at": [
+    22080,
+    43440
+   ],
+   "r": 120,
+   "props": [
+    [
+     4222,
+     -100,
+     0,
+     1024
+    ],
+    [
+     4222,
+     110,
+     30,
+     1100
+    ]
+   ]
+  },
+  {
+   "id": "bl_dye_rack",
+   "kind": "scene",
+   "note": "The Harvest Play: Dunlaith the Weaver's dye-pot over a small fire, and her drying rack",
+   "at": [
+    24100,
+    45380
+   ],
+   "r": 120,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     32021,
+     0,
+     0
+    ],
+    [
+     479,
+     -110,
+     50
+    ],
+    [
+     3470,
+     60,
+     -70
+    ]
+   ]
+  },
+  {
+   "id": "bl_players_cart",
+   "kind": "scene",
+   "note": "The Harvest Play: Corrgenn's players' cart, with the masks' keg and crate",
+   "at": [
+    25380,
+    46140
+   ],
+   "r": 120,
+   "props": [
+    [
+     3405,
+     0,
+     0,
+     1024
+    ],
+    [
+     1560,
+     90,
+     40
+    ],
+    [
+     3473,
+     -80,
+     70
+    ]
+   ]
+  },
+  {
+   "id": "bl_stage",
+   "kind": "scene",
+   "note": "Etain's Lines: the harvest fair's stage on Brynach green, two carts end to end with torches",
+   "at": [
+    24480,
+    46960
+   ],
+   "r": 360,
+   "props": [
+    [
+     3406,
+     -170,
+     0,
+     1024
+    ],
+    [
+     3406,
+     170,
+     0,
+     1024
+    ],
+    [
+     1561,
+     -300,
+     -60
+    ],
+    [
+     1561,
+     300,
+     -60
+    ]
+   ]
+  },
+  {
+   "id": "bl_road_cart",
+   "kind": "scene",
+   "note": "The Lough Derg Cart: Carter Ernan's cart from Mag Mell, stopped on the road west of Brynach - crates of masks, a barrel, a sack of costumes",
+   "at": [
+    13200,
+    47600
+   ],
+   "r": 160,
+   "props": [
+    [
+     3406,
+     0,
+     0,
+     1024
+    ],
+    [
+     3473,
+     100,
+     60
+    ],
+    [
+     1542,
+     -90,
+     70
+    ],
+    [
+     3470,
+     60,
+     -90
+    ]
+   ]
+  },
+  {
+   "id": "bl_masks",
+   "kind": "scene",
+   "note": "The Lough Derg Cart: the crates of masks at Brynach's west edge",
+   "at": [
+    23460,
+    45500
+   ],
+   "r": 80,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ],
+    [
+     3473,
+     45,
+     -35
+    ],
+    [
+     1542,
+     -55,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "bl_ring_stones",
+   "kind": "scene",
+   "note": "The Road to Caille / The Crock at the Ring: a little ring of seven grey stones off the Caille road, a bigger ring-stone among them with Caille's crock on it",
+   "at": [
+    30400,
+    38400
+   ],
+   "r": 260,
+   "props": [
+    [
+     1468,
+     200,
+     0
+    ],
+    [
+     1469,
+     125,
+     156
+    ],
+    [
+     1470,
+     -45,
+     195
+    ],
+    [
+     1471,
+     -180,
+     87
+    ],
+    [
+     1468,
+     -180,
+     -87
+    ],
+    [
+     1469,
+     -45,
+     -195
+    ],
+    [
+     1470,
+     125,
+     -156
+    ],
+    [
+     1469,
+     100,
+     0
+    ],
+    [
+     32021,
+     125,
+     15
+    ]
+   ]
+  },
+  {
+   "id": "bl_veil_stones",
+   "kind": "scene",
+   "note": "Beyond the Veil: two old stones at the west end of the thin place, the gap between",
+   "at": [
+    10880,
+    37920
+   ],
+   "r": 200,
+   "props": [
+    [
+     1468,
+     -120,
+     80
+    ],
+    [
+     1470,
+     120,
+     -80
+    ]
+   ]
+  },
+  {
+   "id": "bl_brogan_tents",
+   "kind": "scene",
+   "note": "Brogan's Tools on: the lurikeen miners' new camp - two tents, a fire and pot, a tool crate, a barrel, and Overman Gortan's crate",
+   "at": [
+    17200,
+    9600
+   ],
+   "r": 360,
+   "props": [
+    [
+     1600,
+     -240,
+     -160
+    ],
+    [
+     1600,
+     280,
+     -160
+    ],
+    [
+     32011,
+     0,
+     -280
+    ],
+    [
+     32021,
+     40,
+     -300
+    ],
+    [
+     3473,
+     40,
+     240
+    ],
+    [
+     3473,
+     -130,
+     200
+    ],
+    [
+     1542,
+     -170,
+     150
+    ],
+    [
+     3470,
+     110,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "bl_lough_derg_road",
+   "kind": "clear",
+   "at": [
+    13200,
+    47600
+   ],
+   "r": 2800,
+   "names": [
+    "grass sheerie"
+   ]
+  },
+  {
+   "id": "bl_tower",
+   "kind": "clear",
+   "at": [
+    6800,
+    52400
+   ],
+   "r": 4000,
+   "names": [
+    "faerie drake",
+    "faerie horse",
+    "fee lion",
+    "grass sheerie",
+    "hill hound"
+   ]
+  },
+  {
+   "id": "bl_veil_gap",
+   "kind": "clear",
+   "at": [
+    11000,
+    37920
+   ],
+   "r": 3000,
+   "names": [
+    "grass sheerie",
+    "valley badger",
+    "badger"
+   ]
+  },
+  {
+   "id": "bl_grove",
+   "kind": "clear",
+   "at": [
+    7240,
+    30440
+   ],
+   "r": 2800,
+   "names": [
+    "grass sheerie",
+    "valley badger",
+    "badger"
+   ]
+  },
+  {
+   "id": "bl_caille",
+   "kind": "clear",
+   "at": [
+    36320,
+    32600
+   ],
+   "r": 3000,
+   "names": [
+    "empyrean wisp",
+    "fury sprite",
+    "valley badger",
+    "badger"
+   ]
+  },
+  {
+   "id": "bl_ring_3",
+   "kind": "clear",
+   "at": [
+    30400,
+    38400
+   ],
+   "r": 2800,
+   "names": [
+    "empyrean wisp",
+    "fury sprite",
+    "valley badger",
+    "badger",
+    "wrath sprite"
+   ]
+  },
+  {
+   "id": "bl_road_1",
+   "kind": "clear",
+   "at": [
+    28000,
+    41200
+   ],
+   "r": 2400,
+   "names": [
+    "empyrean wisp",
+    "fury sprite",
+    "valley badger",
+    "badger"
+   ]
+  },
+  {
+   "id": "bl_road_2",
+   "kind": "clear",
+   "at": [
+    31200,
+    38000
+   ],
+   "r": 2400,
+   "names": [
+    "empyrean wisp",
+    "fury sprite",
+    "valley badger",
+    "badger",
+    "wrath sprite"
+   ]
+  },
+  {
+   "id": "bl_road_3",
+   "kind": "clear",
+   "at": [
+    34000,
+    35200
+   ],
+   "r": 2400,
+   "names": [
+    "empyrean wisp",
+    "fury sprite",
+    "valley badger",
+    "badger"
+   ]
+  },
+  {
+   "id": "bl_brogan_camp",
+   "kind": "clear",
+   "at": [
+    17280,
+    9720
+   ],
+   "r": 3000,
+   "names": [
+    "hill hound",
+    "siog footpad",
+    "siog piller"
+   ]
+  },
+  {
+   "id": "bl_ore_carts",
+   "kind": "clear",
+   "at": [
+    7680,
+    9280
+   ],
+   "r": 2800,
+   "names": [
+    "hill hound",
+    "siog footpad",
+    "siog piller"
+   ]
+  },
+  {
+   "id": "bl_mine_mouth",
+   "kind": "clear",
+   "at": [
+    12400,
+    6400
+   ],
+   "r": 2800,
+   "names": [
+    "hill hound",
+    "siog footpad",
+    "siog piller"
+   ]
+  },
+  {
+   "id": "bl_siog_camp",
+   "kind": "clear",
+   "at": [
+    10000,
+    11800
+   ],
+   "r": 3400,
+   "names": [
+    "hill hound",
+    "siog footpad",
+    "siog piller"
+   ]
+  },
+  {
+   "id": "bl_cucugar_goes",
+   "kind": "clear",
+   "at": [
+    8720,
+    10480
+   ],
+   "r": 480,
+   "names": [
+    "Miner Cucugar"
+   ]
+  },
+  {
+   "id": "bl_glare_goes",
+   "kind": "clear",
+   "at": [
+    34440,
+    33200
+   ],
+   "r": 480,
+   "names": [
+    "Glare"
+   ]
+  },
+  {
+   "id": "bl_b_tuathal_fence",
+   "kind": "scene",
+   "note": "The Host Is Searching: Tuathal's bottom fence, the rails snapped outward",
+   "at": [
+    21080,
+    53800
+   ],
+   "r": 400,
+   "props": [
+    [
+     4222,
+     -280,
+     -200
+    ],
+    [
+     4222,
+     -120,
+     -100
+    ],
+    [
+     4222,
+     40,
+     0
+    ],
+    [
+     4222,
+     180,
+     100
+    ],
+    [
+     4222,
+     320,
+     200
+    ]
+   ]
+  },
+  {
+   "id": "bl_b_riders_fire",
+   "kind": "scene",
+   "note": "The Host Is Searching: the riders' fire that gives no smoke, by the hermit's tents",
+   "at": [
+    24880,
+    54880
+   ],
+   "r": 120,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bl_b_cradles",
+   "kind": "scene",
+   "note": "Fair Swap: the changelings' nests and the reed cradle",
+   "at": [
+    52000,
+    62400
+   ],
+   "r": 300,
+   "props": [
+    [
+     1565,
+     80,
+     80
+    ],
+    [
+     1563,
+     -120,
+     40
+    ],
+    [
+     1563,
+     40,
+     -160
+    ],
+    [
+     3470,
+     160,
+     -60
+    ],
+    [
+     1563,
+     -200,
+     -120
+    ]
+   ]
+  },
+  {
+   "id": "bl_b_circle_ring",
+   "kind": "scene",
+   "note": "The Druid Circle: nine standing stones in a ring, and the tallest, where the satchel hung",
+   "at": [
+    18000,
+    16800
+   ],
+   "r": 1000,
+   "props": [
+    [
+     1468,
+     845,
+     309
+    ],
+    [
+     1470,
+     449,
+     780
+    ],
+    [
+     1468,
+     -157,
+     886
+    ],
+    [
+     1470,
+     -690,
+     578
+    ],
+    [
+     1468,
+     -900,
+     -1
+    ],
+    [
+     1470,
+     -689,
+     -579
+    ],
+    [
+     1468,
+     -155,
+     -886
+    ],
+    [
+     1470,
+     451,
+     -779
+    ],
+    [
+     1468,
+     846,
+     -307
+    ],
+    [
+     1469,
+     -360,
+     440
+    ]
+   ]
+  },
+  {
+   "id": "bl_b_den_heap",
+   "kind": "scene",
+   "note": "Fair Swap: the heap of old cradles Lusmorebane sits on, like a midden",
+   "at": [
+    59800,
+    61400
+   ],
+   "r": 200,
+   "props": [
+    [
+     1565,
+     0,
+     0
+    ],
+    [
+     1565,
+     60,
+     40
+    ],
+    [
+     1563,
+     -60,
+     30
+    ],
+    [
+     1563,
+     30,
+     -70
+    ],
+    [
+     3470,
+     -40,
+     -60
+    ],
+    [
+     3470,
+     80,
+     -20
+    ],
+    [
+     4222,
+     -100,
+     80
+    ],
+    [
+     1565,
+     20,
+     100
+    ]
+   ]
+  },
+  {
+   "id": "bl_b_den_stones",
+   "kind": "scene",
+   "note": "Fair Swap: a second tall standing stone beside the shore menhir",
+   "at": [
+    58480,
+    59520
+   ],
+   "r": 60,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bl_tuathal_edge",
+   "kind": "clear",
+   "at": [
+    22400,
+    53400
+   ],
+   "r": 4400,
+   "names": [
+    "faerie drake",
+    "faerie horse",
+    "fee lion",
+    "grass sheerie",
+    "rage wolf"
+   ]
+  },
+  {
+   "id": "bl_hermit_tents",
+   "kind": "clear",
+   "at": [
+    26400,
+    54720
+   ],
+   "r": 3800,
+   "names": [
+    "faerie drake",
+    "faerie horse",
+    "fee lion",
+    "rage wolf",
+    "rider of Bri Leith"
+   ]
+  },
+  {
+   "id": "bl_fence_track",
+   "kind": "clear",
+   "at": [
+    15200,
+    10400
+   ],
+   "r": 2800,
+   "names": [
+    "hill hound",
+    "renegade druid",
+    "siog footpad",
+    "siog piller",
+    "siog seeker",
+    "thorn-bound hound"
+   ]
+  },
+  {
+   "id": "bl_waylay_rocks",
+   "kind": "clear",
+   "at": [
+    30400,
+    10400
+   ],
+   "r": 2800,
+   "names": [
+    "siog seeker",
+    "siog waylayer"
+   ]
+  },
+  {
+   "id": "bl_holed_stone",
+   "kind": "clear",
+   "at": [
+    43320,
+    53880
+   ],
+   "r": 2800,
+   "names": [
+    "faerie drake",
+    "faerie horse",
+    "fee lion",
+    "lake merman",
+    "rage wolf",
+    "wrath sprite"
+   ]
+  },
+  {
+   "id": "bl_hill_menhir",
+   "kind": "clear",
+   "at": [
+    47400,
+    50200
+   ],
+   "r": 2800,
+   "names": [
+    "lake merman",
+    "wrath sprite"
+   ]
+  },
+  {
+   "id": "bl_den",
+   "kind": "clear",
+   "at": [
+    59800,
+    61400
+   ],
+   "r": 4400,
+   "names": [
+    "hillock changeling",
+    "mad changeling"
+   ]
+  },
+  {
+   "id": "bl_cradles",
+   "kind": "clear",
+   "at": [
+    52000,
+    62400
+   ],
+   "r": 2800,
+   "names": [
+    "mad changeling"
+   ]
+  },
+  {
+   "id": "bl_b_blademaster_goes",
+   "kind": "clear",
+   "at": [
+    25800,
+    54680
+   ],
+   "r": 1200,
+   "names": [
+    "The Blademaster",
+    "Blademaster"
+   ]
+  },
+  {
+   "id": "bl_b_mikka_goes",
+   "kind": "clear",
+   "at": [
+    26720,
+    54680
+   ],
+   "r": 1200,
+   "names": [
+    "Mikka"
+   ]
+  },
+  {
+   "id": "bl_b_sloithi_goes",
+   "kind": "clear",
+   "at": [
+    10200,
+    12200
+   ],
+   "r": 1200,
+   "names": [
+    "Sloithi"
+   ]
+  },
+  {
+   "id": "bl_b_lusmorebane_goes",
+   "kind": "clear",
+   "at": [
+    59600,
+    61240
+   ],
+   "r": 1200,
+   "names": [
+    "Lusmorebane"
+   ]
+  },
+  {
+   "id": "bl_b_tressa_goes",
+   "kind": "clear",
+   "at": [
+    41200,
+    8120
+   ],
+   "r": 400,
+   "names": [
+    "Tressa Gorrym'jiarg"
+   ]
+  },
+  {
+   "id": "bl_b_old_hermit_goes",
+   "kind": "clear",
+   "at": [
+    25480,
+    54640
+   ],
+   "r": 400,
+   "names": [
+    "Old Hermit"
+   ]
+  },
+  {
+   "id": "bl_b_circle_look",
+   "kind": "clear",
+   "at": [
+    16200,
+    16000
+   ],
+   "r": 2480,
+   "names": [
+    "hill hound",
+    "siog footpad"
+   ]
+  },
+  {
+   "id": "bl_b_riocard_goes",
+   "kind": "clear",
+   "at": [
+    18200,
+    17000
+   ],
+   "r": 1200,
+   "names": [
+    "Riocard"
+   ]
+  },
+  {
+   "id": "bl_circle",
+   "kind": "clear",
+   "at": [
+    17600,
+    16720
+   ],
+   "r": 4200,
+   "names": [
+    "circle-keeper",
+    "renegade druid",
+    "siog piller",
+    "siog seeker",
+    "thorn-bound hound"
+   ]
+  },
+  {
+   "id": "bl_south_shore",
+   "kind": "clear",
+   "at": [
+    48400,
+    60000
+   ],
+   "r": 4200,
+   "names": [
+    "mad changeling"
+   ]
+  },
+  {
+   "id": "bl_c_binding_stone",
+   "kind": "scene",
+   "note": "the binding-stone in the middle of the Druid Circle (#24)",
+   "at": [
+    18040,
+    16560
+   ],
+   "r": 60,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bl_c_guardian_stones",
+   "kind": "scene",
+   "note": "the guardian stones on the Heights, a ring of five (#26, #29; Hru stands in it)",
+   "at": [
+    56000,
+    28000
+   ],
+   "r": 320,
+   "props": [
+    [
+     1468,
+     280,
+     0
+    ],
+    [
+     1469,
+     87,
+     266
+    ],
+    [
+     1470,
+     -227,
+     165
+    ],
+    [
+     1471,
+     -227,
+     -165
+    ],
+    [
+     1468,
+     87,
+     -266
+    ]
+   ]
+  },
+  {
+   "id": "bl_c_thorn_ring",
+   "kind": "scene",
+   "note": "the court's ring of twelve thorn trees at the last halt (#34)",
+   "at": [
+    58800,
+    46600
+   ],
+   "r": 480,
+   "props": [
+    [
+     4210,
+     440,
+     0
+    ],
+    [
+     4210,
+     381,
+     220
+    ],
+    [
+     4210,
+     220,
+     381
+    ],
+    [
+     4210,
+     0,
+     440
+    ],
+    [
+     4210,
+     -220,
+     381
+    ],
+    [
+     4210,
+     -381,
+     220
+    ],
+    [
+     4210,
+     -440,
+     0
+    ],
+    [
+     4210,
+     -381,
+     -220
+    ],
+    [
+     4210,
+     -220,
+     -381
+    ],
+    [
+     4210,
+     0,
+     -440
+    ],
+    [
+     4210,
+     220,
+     -381
+    ],
+    [
+     4210,
+     381,
+     -220
+    ]
+   ]
+  },
+  {
+   "id": "bl_lower_heights",
+   "kind": "clear",
+   "at": [
+    47200,
+    30400
+   ],
+   "r": 2800,
+   "names": [
+    "empyrean sentinel"
+   ]
+  },
+  {
+   "id": "bl_rasa_hut",
+   "kind": "clear",
+   "at": [
+    51240,
+    14800
+   ],
+   "r": 3600,
+   "names": [
+    "empyrean guardian",
+    "empyrean keeper",
+    "empyrean sentinel"
+   ]
+  },
+  {
+   "id": "bl_guardian_stones",
+   "kind": "clear",
+   "at": [
+    56000,
+    28000
+   ],
+   "r": 2800,
+   "names": [
+    "empyrean guardian",
+    "empyrean sentinel"
+   ]
+  },
+  {
+   "id": "bl_ridge",
+   "kind": "clear",
+   "at": [
+    60240,
+    15800
+   ],
+   "r": 3000,
+   "names": [
+    "empyrean guardian",
+    "empyrean keeper",
+    "empyrean overseer",
+    "empyrean sentinel"
+   ]
+  },
+  {
+   "id": "bl_eye",
+   "kind": "clear",
+   "at": [
+    60800,
+    6880
+   ],
+   "r": 3000,
+   "names": [
+    "Fuamnach",
+    "empyrean guardian"
+   ]
+  },
+  {
+   "id": "bl_rangers_post",
+   "kind": "clear",
+   "at": [
+    57000,
+    39680
+   ],
+   "r": 3200,
+   "names": [
+    "empyrean sentinel"
+   ]
+  },
+  {
+   "id": "bl_c_riocard_gone",
+   "kind": "clear",
+   "at": [
+    18200,
+    17000
+   ],
+   "r": 240,
+   "names": [
+    "Riocard"
+   ]
+  },
+  {
+   "id": "bl_c_rasa_gone",
+   "kind": "clear",
+   "at": [
+    51240,
+    14280
+   ],
+   "r": 240,
+   "names": [
+    "Keeper Rasa"
+   ]
+  },
+  {
+   "id": "bl_c_hru_gone",
+   "kind": "clear",
+   "at": [
+    57120,
+    34240
+   ],
+   "r": 240,
+   "names": [
+    "Guardian Hru"
+   ]
+  },
+  {
+   "id": "bl_c_niy_gone",
+   "kind": "clear",
+   "at": [
+    60224,
+    15804
+   ],
+   "r": 240,
+   "names": [
+    "Niy the Overseer"
+   ]
+  },
+  {
+   "id": "bl_c_watering_hurdles",
+   "kind": "scene",
+   "note": "the broken hurdles at the reed-bed on Moon Lake's south shore (#32)",
+   "at": [
+    49760,
+    59280
+   ],
+   "r": 120,
+   "props": [
+    [
+     4222,
+     -60,
+     0,
+     900
+    ],
+    [
+     4222,
+     70,
+     25,
+     1150
+    ]
+   ]
   }
  ]
 }

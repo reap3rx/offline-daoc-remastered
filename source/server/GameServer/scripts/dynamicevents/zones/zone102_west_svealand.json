@@ -30,9 +30,9 @@
      "objective": "Clear the Blodfelag camp",
      "announce": "Hjalmar has sworn the Blodfelag to march on Huginfel. Break his camp first.",
      "center": [
-      417,
-      1182,
-      114.2
+      159,
+      581,
+      119.7
      ],
      "radius": 60,
      "time_s": 1200,
@@ -64,7 +64,7 @@
        ]
       }
      ],
-     "success": "You have cleared the Blodfelag camp. Hjalmar Blood-Oath comes out to fight.",
+     "success": "You have cleared the Blodfelag camp. Hjalmar Wolf-Sworn comes out to fight.",
      "fail": "They hold the Blodfelag camp. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -76,25 +76,25 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Hjalmar Blood-Oath",
-     "objective": "Defeat Hjalmar Blood-Oath",
-     "announce": "Hjalmar Blood-Oath stands at the Blodfelag camp. Bring friends.",
+     "name": "Hjalmar Wolf-Sworn",
+     "objective": "Defeat Hjalmar Wolf-Sworn",
+     "announce": "Hjalmar Wolf-Sworn stands at the Blodfelag camp. Bring friends.",
      "center": [
-      417,
-      1182,
-      114.2
+      159,
+      581,
+      119.7
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 60158532,
-      "name": "Hjalmar Blood-Oath",
+      "name": "Hjalmar Wolf-Sworn",
       "level": 19,
       "size": 74,
       "pos": [
-       417,
-       1182,
-       114.2
+       159,
+       581,
+       119.7
       ],
       "health_mult": 2.2
      },
@@ -112,8 +112,8 @@
        }
       ]
      },
-     "success": "Hjalmar Blood-Oath falls. The way is safe again.",
-     "fail": "Hjalmar Blood-Oath slips away - for now.",
+     "success": "Hjalmar Wolf-Sworn falls. The way is safe again.",
+     "fail": "Hjalmar Wolf-Sworn slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -131,13 +131,13 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Blodfelag Drengs Hold the Road to Vindsaul Faste",
-     "objective": "Drive the blodfelag drengs off the road to Vindsaul Faste",
-     "announce": "With The Blodfelag Camp lost, the blodfelag drengs have spread down onto the road to Vindsaul Faste and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "The Blodfelag Drengs Hold the Road to Huginfel",
+     "objective": "Drive the blodfelag drengs off the road to Huginfel",
+     "announce": "With The Blodfelag Camp lost, the blodfelag drengs have spread down onto the road to Huginfel and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      676,
-      808,
-      145.5
+      240,
+      1030,
+      118.2
      ],
      "radius": 70,
      "count": 10,
@@ -173,9 +173,9 @@
       "name": "Blodfelag dreng warleader",
       "level": 19,
       "pos": [
-       676,
-       808,
-       145.5
+       240,
+       1030,
+       118.2
       ],
       "health_mult": 2
      },
@@ -193,22 +193,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Gunnar, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Gunnar has come out to set the road to Vindsaul Faste right. The blodfelag drengs are coming back for it!",
+     "objective": "Protect Roadwarden Geirmund, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Geirmund has come out to set the road to Huginfel right. The blodfelag drengs are coming back for it!",
      "center": [
-      676,
-      808,
-      145.5
+      240,
+      1030,
+      118.2
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Gunnar",
+      "name": "Roadwarden Geirmund",
       "level": 18,
       "pos": [
-       676,
-       808,
-       145.5
+       240,
+       1030,
+       118.2
       ],
       "health_mult": 10
      },
@@ -217,19 +217,19 @@
       "count": 2,
       "from": [
        [
-        692,
-        891,
-        145.2
+        256,
+        1113,
+        117.0
        ],
        [
-        627,
-        878,
-        146.0
+        191,
+        1100,
+        116.5
        ],
        [
-        592,
-        822,
-        149.9
+        153.2,
+        1059.8,
+        115.3
        ]
       ],
       "mobs": [
@@ -261,7 +261,7 @@
      },
      "thanks": "\"That's done - the road to Vindsaul Faste is safe again. Thank you.\"",
      "success": "The blodfelag drengs break and scatter. The road to Vindsaul Faste is open again.",
-     "fail": "Roadwarden Gunnar falls, and the blodfelag drengs take the road back.",
+     "fail": "Roadwarden Geirmund falls, and the blodfelag drengs take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -294,9 +294,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Runner Eydis",
-     "objective": "Protect Runner Eydis, who is binding her horse's leg",
-     "announce": "Runner Eydis carries word to Vindsaul Faste, and the oathbreakers mean to stop her. Her horse is lame - hold them off.",
+     "name": "Protect Runner Saeunn",
+     "objective": "Protect Runner Saeunn, who is binding her horse's leg",
+     "announce": "Runner Saeunn carries word to Vindsaul Faste, and the oathbreakers mean to stop her. Her horse is lame - hold them off.",
      "center": [
       1117,
       1033,
@@ -305,7 +305,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Runner Eydis",
+      "name": "Runner Saeunn",
       "template": 60167654,
       "level": 15,
       "model": 156,
@@ -376,8 +376,8 @@
        "say": "Blodfelag whelps come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Runner Eydis. \"They came from over there - let's finish this.\"",
-     "fail": "Runner Eydis falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Runner Saeunn. \"They came from over there - let's finish this.\"",
+     "fail": "Runner Saeunn falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -388,13 +388,13 @@
     {
      "id": "d2",
      "type": "cull",
-     "name": "Clear Runner's Rest",
-     "objective": "Clear the runner's rest",
-     "announce": "They came from the runner's rest. Follow them back and clear it out.",
+     "name": "Clear Oathbreaker Camp",
+     "objective": "Clear the oathbreaker camp",
+     "announce": "They came from the oathbreaker camp. Follow them back and clear it out.",
      "center": [
-      893,
-      1100,
-      139.7
+      1261,
+      938,
+      115.0
      ],
      "radius": 60,
      "time_s": 1200,
@@ -426,7 +426,7 @@
        ]
       }
      ],
-     "success": "You have cleared the runner's rest. Ulf the Faithless comes out to fight.",
+     "success": "You have cleared the runner's rest. Ozur the Faithless comes out to fight.",
      "fail": "They hold the runner's rest. They will be bolder next time.",
      "on_success": "d3",
      "on_fail": "end",
@@ -438,25 +438,25 @@
     {
      "id": "d3",
      "type": "boss",
-     "name": "Ulf the Faithless",
-     "objective": "Defeat Ulf the Faithless",
-     "announce": "Ulf the Faithless stands at the runner's rest. Bring friends.",
+     "name": "Ozur the Faithless",
+     "objective": "Defeat Ozur the Faithless",
+     "announce": "Ozur the Faithless stands at the oathbreaker camp. Bring friends.",
      "center": [
-      893,
-      1100,
-      139.7
+      1261,
+      938,
+      115.0
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 60158521,
-      "name": "Ulf the Faithless",
+      "name": "Ozur the Faithless",
       "level": 16,
       "size": 70,
       "pos": [
-       893,
-       1100,
-       139.7
+       1261,
+       938,
+       115.0
       ],
       "health_mult": 2.2
      },
@@ -474,8 +474,8 @@
        }
       ]
      },
-     "success": "Ulf the Faithless falls. The way is safe again.",
-     "fail": "Ulf the Faithless slips away - for now.",
+     "success": "Ozur the Faithless falls. The way is safe again.",
+     "fail": "Ozur the Faithless slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -497,9 +497,9 @@
      "objective": "Drive the blodfelag oathbreakers off the road to Vindsaul Faste",
      "announce": "With The Oathbreakers' Raid lost, the blodfelag oathbreakers have spread down onto the road to Vindsaul Faste and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      997,
-      750,
-      142.6
+      1280,
+      320,
+      118.4
      ],
      "radius": 70,
      "count": 10,
@@ -535,9 +535,9 @@
       "name": "Blodfelag oathbreaker warleader",
       "level": 16,
       "pos": [
-       997,
-       750,
-       142.6
+       1280,
+       320,
+       118.4
       ],
       "health_mult": 2
      },
@@ -555,22 +555,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hild has come out to set the road to Vindsaul Faste right. The blodfelag oathbreakers are coming back for it!",
+     "objective": "Protect Roadwarden Oddny, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Oddny has come out to set the road to Vindsaul Faste right. The blodfelag oathbreakers are coming back for it!",
      "center": [
-      997,
-      750,
-      142.6
+      1280,
+      320,
+      118.4
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Hild",
+      "name": "Roadwarden Oddny",
       "level": 15,
       "pos": [
-       997,
-       750,
-       142.6
+       1280,
+       320,
+       118.4
       ],
       "health_mult": 10,
       "template": 60167654,
@@ -582,19 +582,19 @@
       "count": 2,
       "from": [
        [
-        1038,
-        824,
-        146.1
+        1321,
+        394,
+        125.0
        ],
        [
-        972,
-        832,
-        142.4
+        1255,
+        402,
+        125.5
        ],
        [
-        921,
-        789,
-        144.3
+        1204,
+        359,
+        121.3
        ]
       ],
       "mobs": [
@@ -626,7 +626,7 @@
      },
      "thanks": "\"That's done - the road to Vindsaul Faste is safe again. Thank you.\"",
      "success": "The blodfelag oathbreakers break and scatter. The road to Vindsaul Faste is open again.",
-     "fail": "Roadwarden Hild falls, and the blodfelag oathbreakers take the road back.",
+     "fail": "Roadwarden Oddny falls, and the blodfelag oathbreakers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -644,10 +644,10 @@
     13,
     14
    ],
-   "hint": "Huscarl Bjorn is looking for help in Vindsaul Faste.",
+   "hint": "Huscarl Askell is looking for help in Vindsaul Faste.",
    "rest_s": 45,
    "giver": {
-    "name": "Huscarl Bjorn",
+    "name": "Huscarl Askell",
     "template": 60167654,
     "level": 15,
     "model": 156,
@@ -683,8 +683,8 @@
      "id": "g1",
      "type": "escort",
      "name": "The Road to Skogsfru Wood",
-     "objective": "Go with Huscarl Bjorn to the skogsfru wood",
-     "announce": "Huscarl Bjorn goes into the skogsfru wood after his lost men.",
+     "objective": "Go with Huscarl Askell to the skogsfru wood",
+     "announce": "Huscarl Askell goes into the skogsfru wood after his lost men.",
      "radius": 60,
      "time_s": 1500,
      "path": [
@@ -770,8 +770,8 @@
        ]
       }
      ],
-     "success": "Huscarl Bjorn reaches the skogsfru wood. \"There they are. Clear them out!\"",
-     "fail": "Huscarl Bjorn falls on the road. The others carry the body home.",
+     "success": "Huscarl Askell reaches the skogsfru wood. \"There they are. Clear them out!\"",
+     "fail": "Huscarl Askell falls on the road. The others carry the body home.",
      "on_success": "g2",
      "on_fail": "o1",
      "reward": {
@@ -951,8 +951,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Ylva, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Ylva has come out to set the road to Vindsaul Faste right. The skogsfrus are coming back for it!",
+     "objective": "Protect Roadwarden Torleif, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Torleif has come out to set the road to Vindsaul Faste right. The skogsfrus are coming back for it!",
      "center": [
       868,
       181,
@@ -961,7 +961,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Ylva",
+      "name": "Roadwarden Torleif",
       "level": 14,
       "pos": [
        868,
@@ -1023,7 +1023,7 @@
      },
      "thanks": "\"That's done - the road to Vindsaul Faste is safe again. Thank you.\"",
      "success": "The skogsfrus break and scatter. The road to Vindsaul Faste is open again.",
-     "fail": "Roadwarden Ylva falls, and the skogsfrus take the road back.",
+     "fail": "Roadwarden Torleif falls, and the skogsfrus take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1056,9 +1056,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Skald Bersi",
-     "objective": "Protect Skald Bersi, who is singing the old wards over the cairn",
-     "announce": "Skald Bersi is renewing the wards on the old cairn, and the svartalfar want what is buried there. Keep them off him.",
+     "name": "Protect Skald Hallstein",
+     "objective": "Protect Skald Hallstein, who is singing the old wards over the cairn",
+     "announce": "Skald Hallstein is renewing the wards on the old cairn, and the svartalfar want what is buried there. Keep them off him.",
      "center": [
       874,
       1365,
@@ -1067,7 +1067,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Skald Bersi",
+      "name": "Skald Hallstein",
       "template": 60167654,
       "level": 15,
       "model": 156,
@@ -1130,8 +1130,8 @@
        "say": "Svartalf younglings come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Skald Bersi. \"They came from over there - let's finish this.\"",
-     "fail": "Skald Bersi falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Skald Hallstein. \"They came from over there - let's finish this.\"",
+     "fail": "Skald Hallstein falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -1146,9 +1146,9 @@
      "objective": "Clear the svartalf camp",
      "announce": "They came from the svartalf camp. Follow them back and clear it out.",
      "center": [
-      632,
-      1301,
-      121.4
+      985,
+      1360,
+      112.2
      ],
      "radius": 60,
      "time_s": 1200,
@@ -1188,9 +1188,9 @@
      "objective": "Defeat Ulfhild the Svartalf",
      "announce": "Ulfhild the Svartalf stands at the svartalf camp. Bring friends.",
      "center": [
-      632,
-      1301,
-      121.4
+      985,
+      1360,
+      112.2
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1200,9 +1200,9 @@
       "level": 16,
       "size": 65,
       "pos": [
-       632,
-       1301,
-       121.4
+       985,
+       1360,
+       112.2
       ],
       "health_mult": 2.2
      },
@@ -1239,13 +1239,13 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Svartalf Hunters Hold the Road to Vindsaul Faste",
-     "objective": "Drive the svartalf hunters off the road to Vindsaul Faste",
-     "announce": "With The Svartalf Hunt lost, the svartalf hunters have spread down onto the road to Vindsaul Faste and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "The Svartalf Hunters Hold the South Road",
+     "objective": "Drive the svartalf hunters off the south road",
+     "announce": "With The Svartalf Hunt lost, the svartalf hunters have spread down onto the south road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      425,
-      896,
-      150.3
+      650,
+      1270,
+      119.1
      ],
      "radius": 70,
      "count": 10,
@@ -1273,9 +1273,9 @@
       "name": "Svartalf hunter warleader",
       "level": 16,
       "pos": [
-       425,
-       896,
-       150.3
+       650,
+       1270,
+       119.1
       ],
       "health_mult": 2
      },
@@ -1293,22 +1293,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Gunnar, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Gunnar has come out to set the road to Vindsaul Faste right. The svartalf hunters are coming back for it!",
+     "objective": "Protect Roadwarden Bergthora, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Bergthora has come out to set the south road right. The svartalf hunters are coming back for it!",
      "center": [
-      425,
-      896,
-      150.3
+      650,
+      1270,
+      119.1
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Gunnar",
+      "name": "Roadwarden Bergthora",
       "level": 15,
       "pos": [
-       425,
-       896,
-       150.3
+       650,
+       1270,
+       119.1
       ],
       "health_mult": 10,
       "template": 60167654,
@@ -1320,19 +1320,19 @@
       "count": 2,
       "from": [
        [
-        506,
-        921,
-        150.6
+        731,
+        1295,
+        117.0
        ],
        [
-        464,
-        972,
-        144.4
+        689,
+        1346,
+        116.7
        ],
        [
-        398,
-        976,
-        143.3
+        623,
+        1350,
+        125.6
        ]
       ],
       "mobs": [
@@ -1356,7 +1356,7 @@
      },
      "thanks": "\"That's done - the road to Vindsaul Faste is safe again. Thank you.\"",
      "success": "The svartalf hunters break and scatter. The road to Vindsaul Faste is open again.",
-     "fail": "Roadwarden Gunnar falls, and the svartalf hunters take the road back.",
+     "fail": "Roadwarden Bergthora falls, and the svartalf hunters take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1393,9 +1393,9 @@
      "objective": "Keep Farmer Torgny alive at his snowbound farm",
      "announce": "The Blodfelag's windcallers are singing a blizzard down on the western farms! Farmer Torgny won't leave his beasts - keep him alive!",
      "center": [
-      560,
-      1060,
-      136.5
+      350,
+      1141,
+      115.2
      ],
      "radius": 70,
      "duration_s": 180,
@@ -1406,9 +1406,9 @@
       "name": "Farmer Torgny",
       "level": 16,
       "pos": [
-       560,
-       1060,
-       136.5
+       350,
+       1141,
+       115.2
       ],
       "health_mult": 8
      },
@@ -1417,19 +1417,19 @@
       "count": 3,
       "from": [
        [
-        500,
-        1010,
-        141.5
+        290,
+        1091,
+        115.2
        ],
        [
-        620,
-        1100,
-        133.6
+        410,
+        1181,
+        114.8
        ],
        [
-        520,
-        1120,
-        137.7
+        340.0,
+        1201.0,
+        115.2
        ]
       ],
       "mobs": [
@@ -1492,37 +1492,32 @@
      "objective": "Defeat the Storm-Haxa",
      "announce": "The Storm-Haxa, her bowl of blood frozen to her hands: 'The Wolf's son hunts the moon, and the winter comes behind him!' A fight for many - bring friends.",
      "center": [
-      560,
-      1060,
-      136.5
+      350,
+      1141,
+      115.2
      ],
      "radius": 90,
      "time_s": 1200,
      "path": [
       [
-       560,
-       1060,
-       136.5
+       350,
+       1141
       ],
       [
-       470,
-       980,
-       144.0
+       440,
+       1070
       ],
       [
-       380,
-       1060,
-       117.3
+       480,
+       1160
       ],
       [
-       470,
-       1150,
-       115.4
+       410,
+       1230
       ],
       [
-       560,
-       1060,
-       136.5
+       350,
+       1141
       ]
      ],
      "boss": {
@@ -1531,9 +1526,9 @@
       "level": 19,
       "size": 65,
       "pos": [
-       560,
-       1060,
-       136.5
+       350,
+       1141,
+       115.2
       ],
       "health_mult": 2.2,
       "guild": "of the Blodfelag"
@@ -1598,7 +1593,7 @@
    "bots": 8,
    "min_people": 4,
    "bot_min_level": 12,
-   "hint": "Shield-Marshal Ase is gathering the Huginfel Shieldwall on the rise east of the Blood-Hall.",
+   "hint": "Shield-Captain Sigvaldi is gathering the Huginfel Shieldwall on the rise east of the Blood-Hall.",
    "rest_s": 15,
    "start": "b1",
    "giver": {
@@ -1606,7 +1601,7 @@
     "model": 160,
     "equipment": "SvasudGuard",
     "guild": "the Huginfel Shieldwall",
-    "name": "Shield-Marshal Ase",
+    "name": "Shield-Captain Sigvaldi",
     "level": 20,
     "pos": [
      640,
@@ -1780,9 +1775,9 @@
     {
      "id": "b3",
      "type": "boss",
-     "name": "Hrolf Blood-Oath",
-     "objective": "Defeat Hrolf Blood-Oath, Jarl of the Blodfelag",
-     "announce": "Hrolf Blood-Oath, a wolf's pelt over his mail and his arms scarred with oaths: 'I swore to hold the door when the Wolf breaks his chain. I'll hold this one first.'",
+     "name": "Grjotgard Blood-Oath",
+     "objective": "Defeat Grjotgard Blood-Oath, Jarl of the Blodfelag",
+     "announce": "Grjotgard Blood-Oath, a wolf's pelt over his mail and his arms scarred with oaths: 'I swore to hold the door when the Wolf breaks his chain. I'll hold this one first.'",
      "center": [
       420,
       820,
@@ -1792,7 +1787,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60158532,
-      "name": "Hrolf Blood-Oath",
+      "name": "Grjotgard Blood-Oath",
       "level": 21,
       "size": 62,
       "health_mult": 2.5,
@@ -1822,8 +1817,8 @@
        }
       ]
      },
-     "success": "Hrolf falls in his own doorway. The Shieldwall's banner goes up over the Blood-Hall, and the chains come down.",
-     "fail": "Hrolf drives the Shieldwall out of the yard.",
+     "success": "Grjotgard falls in his own doorway. The Shieldwall's banner goes up over the Blood-Hall, and the chains come down.",
+     "fail": "Grjotgard drives the Shieldwall out of the yard.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -1843,7 +1838,7 @@
   },
   {
    "id": "ws_blood_hall_return",
-   "title": "The Haxa-Mother",
+   "title": "Isgerd's Blizzard",
    "levels": [
     17,
     20
@@ -1851,7 +1846,7 @@
    "manual": true,
    "bots": 8,
    "bot_min_level": 12,
-   "hint": "A blizzard out of the west, and the howling of the wolfwarriors: the Haxa-Mother has come for the Blood-Hall.",
+   "hint": "A blizzard out of the west, and the howling of the wolfwarriors: Isgerd, the Wolf-Fed's eldest, has come for the Blood-Hall.",
    "wake_m": 200,
    "auto_fail_s": 900,
    "start": "x1",
@@ -1954,7 +1949,7 @@
        "say": "Blodfelag whelps come swarming in - a whole rabble of them!"
       }
      },
-     "success": "The first rush breaks - and the Haxa-Mother walks out of the snow.",
+     "success": "The first rush breaks - and Isgerd walks out of the snow.",
      "fail": "Shield-Warden Sola falls at the door.",
      "on_success": "x2",
      "on_fail": "end",
@@ -1967,9 +1962,9 @@
     {
      "id": "x2",
      "type": "boss",
-     "name": "the Haxa-Mother",
-     "objective": "Defeat the Haxa-Mother",
-     "announce": "The Haxa-Mother - bent and white-haired, frost spreading from her feet, with a bowl of blood that steams in the cold: 'I read your end in it. Come and see.'",
+     "name": "Isgerd",
+     "objective": "Defeat Isgerd",
+     "announce": "Isgerd, Vargfostra's Eldest - wolf-pelted, frost spreading from her feet, a wolf's bowl of blood steaming in her hands: 'A she-wolf fed my mother. Come and see what it made.'",
      "center": [
       420,
       820,
@@ -1979,11 +1974,11 @@
      "time_s": 900,
      "boss": {
       "template": 20016,
-      "name": "the Haxa-Mother",
+      "name": "Isgerd",
       "level": 21,
       "size": 70,
       "health_mult": 2.5,
-      "guild": "Mother of the Blodfelag"
+      "guild": "Vargfostra's Eldest"
      },
      "adds": {
       "every_s": 35,
@@ -2009,8 +2004,8 @@
        }
       ]
      },
-     "success": "The Haxa-Mother falls. The Blood-Hall holds - for now.",
-     "fail": "The Haxa-Mother takes the Blood-Hall back.",
+     "success": "Isgerd goes back into the snow with a Huginfel spear in her, and the blizzard goes with her. The Blood-Hall holds - for now.",
+     "fail": "Isgerd, Vargfostra's Eldest takes the Blood-Hall back.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -2054,7 +2049,9 @@
    "ws_haxa": 15,
    "ws_blood_hall": 25,
    "oathbreaker": 10,
-   "wolf_cord": 10
+   "wolf_cord": 10,
+   "ws_helda": 10,
+   "ws_she_wolves": 5
   },
   "enemy_feeds": {
    "ws_windcallers_night": 15
@@ -2075,13 +2072,13 @@
    "huscarl_grettir"
   ],
   "bots_go_after_m": 30,
-  "open_text": "Hear me! The Huginfel Shieldwall means to storm the Blodfelag's Blood-Hall! Shield-Marshal Ase waits on the rise east of the hall. If no one leads within the half-hour, the Shieldwall goes without you.",
+  "open_text": "Hear me! The Huginfel Shieldwall means to storm the Blodfelag's Blood-Hall! Shield-Captain Sigvaldi waits on the rise east of the hall. If no one leads within the half-hour, the Shieldwall goes without you.",
   "taken_text": "The Blood-Hall is broken! The thralls are free, and the Shieldwall keeps the hall - go and see.",
   "repelled_text": "The Shieldwall has been thrown back from the Blood-Hall. The Blodfelag grow bolder.",
   "raid_text": "A blizzard out of the west: the Blodfelag are coming back for the Blood-Hall!",
   "held_text": "The Blodfelag are thrown back from the walls. The Blood-Hall holds.",
-  "fall_text": "The Blood-Hall has fallen to the Haxa-Mother. The Blodfelag have their hall again, and the Shieldwall must rebuild its resolve.",
-  "carry_text": "Shield-Marshal Ase leads you down the rise at a run.",
+  "fall_text": "The Blood-Hall has fallen to Isgerd, the Wolf-Fed's eldest. The Blodfelag have their hall again, and the Shieldwall must rebuild its resolve.",
+  "carry_text": "Shield-Captain Sigvaldi leads you down the rise at a run.",
   "carried_cry": "The Shieldwall wouldn't wait any longer - they have stormed {0}!",
   "hostile_tier": "yellow",
   "sites": [

@@ -131,6 +131,10 @@ namespace DOL.GS.PacketHandler
 					return;
 			}
 
+			// (owner 2026-12-18) the new client's names options tell the bots apart: told before the object itself
+			if (npc is GameBot && NewClient.Is(m_gameClient.Player))
+				NewClient.Send(m_gameClient.Player, "#BOT|" + npc.ObjectID);
+
 			if (npc is GameMovingObject)
 				SendMovingObjectCreate(npc as GameMovingObject);
 			else
@@ -755,6 +759,26 @@ namespace DOL.GS.PacketHandler
 						pak.WritePascalString(item.Name);
 				}
 				pak.WritePascalString(name + " (" + siegeWeapon.CurrentState.ToString() + ")");
+				// (claude 2026-12-13, siege controls) the new client's siege HUD: a tail after the name (a real client stops
+				// reading at the name): 0xC5 marker, state (1 armed | 2 aimed), queued (1 aim | 2 fire), kind (1 catapult,
+				// 2 trebuchet, 3 ballista, 4 ram, 5 cauldron, 0 other), min / max range (units, 0xFFFF none), health %,
+				// repairs used
+				pak.WriteByte(0xC5);
+				pak.WriteByte((byte)siegeWeapon.CurrentState);
+				pak.WriteByte((byte)((siegeWeapon.AimQueued ? 1 : 0) | (siegeWeapon.FireQueued ? 2 : 0)));
+				pak.WriteByte((byte)(siegeWeapon switch
+				{
+					GameSiegeTrebuchet => 2,
+					GameSiegeCatapult => 1,
+					GameSiegeBallista => 3,
+					GameSiegeRam => 4,
+					GameSiegeCauldron => 5,
+					_ => 0
+				}));
+				pak.WriteShort((ushort)(siegeWeapon.MinAttackRange < 0 ? 0xFFFF : Math.Min(siegeWeapon.MinAttackRange, 0xFFFE)));
+				pak.WriteShort((ushort)(siegeWeapon.MaxAttackRange < 0 ? 0xFFFF : Math.Min(siegeWeapon.MaxAttackRange, 0xFFFE)));
+				pak.WriteByte(siegeWeapon.HealthPercent);
+				pak.WriteByte((byte)Math.Clamp(siegeWeapon.TimesRepaired, 0, 255));
 				SendTCP(pak);
 			}
 		}

@@ -2,7 +2,7 @@
  "zone": 9,
  "region": 1,
  "name": "Avalon Marsh",
- "lore": "Avalon Marsh, round the Isle where Arthur sleeps. Caer Witrin stands on its island of apples, the Drowned Vigil still holds its keep in the north-west, and the black barge that carried the King is crossing again by night - for Morgana's people. In the west, Golestandt's giants lay a road of Cornish granite toward the Isle.",
+ "lore": "Avalon Marsh, round the Isle where Arthur sleeps. Caer Witrin stands on its tor, the Drowned Vigil still holds its keep in the north-west, and on moonless nights Morgana's people call the black barge that carried the King from the landing. In the west, giants carry grey stone east across the marsh.",
  "chains": [
   {
    "id": "avalon_marsh_ghoul_court",
@@ -127,9 +127,9 @@
      "objective": "Drive the ghouls off the causeway",
      "announce": "The ghoul lord's knights have come out of the drowned court and hold the causeway to Caer Witrin.",
      "center": [
-      544,
-      733,
-      47.6
+      700,
+      772,
+      44.2
      ],
      "radius": 70,
      "count": 10,
@@ -157,9 +157,9 @@
       "name": "Ghoul Banneret",
       "level": 19,
       "pos": [
-       544,
-       733,
-       47.6
+       700,
+       772,
+       44.2
       ],
       "health_mult": 2
      },
@@ -177,22 +177,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Brother Anselm, who is blessing the causeway stones",
-     "announce": "Brother Anselm is blessing the causeway stones. The dead are coming back!",
+     "objective": "Protect Brother Gildas, who is blessing the causeway stones",
+     "announce": "Brother Gildas is blessing the causeway stones. The dead are coming back!",
      "center": [
-      544,
-      733,
-      47.6
+      700,
+      772,
+      44.2
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Brother Anselm",
+      "name": "Brother Gildas",
       "level": 18,
       "pos": [
-       544,
-       733,
-       47.6
+       700,
+       772,
+       44.2
       ],
       "health_mult": 10
      },
@@ -201,19 +201,19 @@
       "count": 2,
       "from": [
        [
-        464,
-        704,
-        60.0
+        620,
+        743,
+        57.7
        ],
        [
-        509,
-        655,
-        58.8
+        665,
+        694,
+        50.7
        ],
        [
-        575,
-        654,
-        49.1
+        731,
+        693,
+        43.7
        ]
       ],
       "mobs": [
@@ -236,8 +236,8 @@
       ]
      },
      "thanks": "\"Rest now, all of you. The causeway is holy ground again.\"",
-     "success": "The ghoul footmans break and scatter. The road to Caer Witrin is open again.",
-     "fail": "Brother Anselm falls, and the ghoul footmans take the road back.",
+     "success": "The ghoul footmen break and scatter. The road to Caer Witrin is open again.",
+     "fail": "Brother Gildas falls, and the ghoul footmen take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -270,9 +270,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Sister Enid",
-     "objective": "Protect Sister Enid, who is gathering healing herbs",
-     "announce": "Sister Enid of Caer Witrin is gathering herbs for the sick, and the bogmen have smelled her.",
+     "name": "Protect Sister Gwawr",
+     "objective": "Protect Sister Gwawr, who is gathering healing herbs",
+     "announce": "Sister Gwawr of Caer Witrin is gathering herbs for the sick, and the bogmen have smelled her.",
      "center": [
       990,
       970,
@@ -281,7 +281,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Sister Enid",
+      "name": "Sister Gwawr",
       "template": 60161835,
       "level": 11,
       "model": 37,
@@ -352,8 +352,8 @@
        "say": "Bogman runts come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Sister Enid. \"They came from over there - let's finish this.\"",
-     "fail": "Sister Enid falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Sister Gwawr. \"They came from over there - let's finish this.\"",
+     "fail": "Sister Gwawr falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -368,9 +368,9 @@
      "objective": "Clear the herb beds",
      "announce": "They came from the herb beds. Follow them back and clear it out.",
      "center": [
-      1064,
-      626,
-      48.2
+      895,
+      1030,
+      41.4
      ],
      "radius": 60,
      "time_s": 1200,
@@ -418,9 +418,9 @@
      "objective": "Defeat Mudgrip the Bog-Chief",
      "announce": "Mudgrip the Bog-Chief stands at the herb beds. Bring friends.",
      "center": [
-      1064,
-      626,
-      48.2
+      895,
+      1030,
+      41.4
      ],
      "radius": 70,
      "time_s": 1200,
@@ -430,9 +430,9 @@
       "level": 12,
       "size": 74,
       "pos": [
-       1064,
-       626,
-       48.2
+       895,
+       1030,
+       41.4
       ],
       "health_mult": 2.2
      },
@@ -473,9 +473,9 @@
      "objective": "Drive the bogman gatherers off the road to Adibard's Retreat",
      "announce": "With The Bogmen lost, the bogman gatherers have spread down onto the road to Adibard's Retreat and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1377,
-      560,
-      48.5
+      860,
+      790,
+      46.8
      ],
      "radius": 70,
      "count": 10,
@@ -511,9 +511,9 @@
       "name": "Bogman gatherer warleader",
       "level": 12,
       "pos": [
-       1377,
-       560,
-       48.5
+       860,
+       790,
+       46.8
       ],
       "health_mult": 2
      },
@@ -534,9 +534,9 @@
      "objective": "Protect Roadwarden Mabyn, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Mabyn has come out to set the road to Adibard's Retreat right. The bogman gatherers are coming back for it!",
      "center": [
-      1377,
-      560,
-      48.5
+      860,
+      790,
+      46.8
      ],
      "radius": 70,
      "duration_s": 120,
@@ -544,9 +544,9 @@
       "name": "Roadwarden Mabyn",
       "level": 11,
       "pos": [
-       1377,
-       560,
-       48.5
+       860,
+       790,
+       46.8
       ],
       "health_mult": 10,
       "template": 60161835,
@@ -558,19 +558,19 @@
       "count": 2,
       "from": [
        [
-        1332,
-        632,
-        51.7
+        815,
+        862,
+        42.3
        ],
        [
-        1294,
-        578,
-        41.0
+        781.0,
+        808.0,
+        39.2
        ],
        [
-        1307,
-        513,
-        50.5
+        797.5,
+        745.7,
+        39.2
        ]
       ],
       "mobs": [
@@ -721,7 +721,7 @@
       }
      ],
      "success": "Guardian Sergeant Lyle reaches the sinking causeway. \"There they are. Clear them out!\"",
-     "fail": "Guardian Sergeant Lyle falls on the road. The others carry the body home.",
+     "fail": "Guardian Sergeant Lyle falls on the road. The others carry him home wounded.",
      "on_success": "g2",
      "on_fail": "o1",
      "reward": {
@@ -1104,9 +1104,9 @@
      "objective": "Drive the water leapers off the road to Caer Witrin",
      "announce": "With The Leapers' Pool lost, the water leapers have spread down onto the road to Caer Witrin and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      758,
-      951,
-      49.9
+      780,
+      1346,
+      51.0
      ],
      "radius": 70,
      "count": 10,
@@ -1134,9 +1134,9 @@
       "name": "Water leaper warleader",
       "level": 16,
       "pos": [
-       758,
-       951,
-       49.9
+       780,
+       1346,
+       51.0
       ],
       "health_mult": 2
      },
@@ -1157,9 +1157,9 @@
      "objective": "Protect Roadwarden Hal, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Hal has come out to set the road to Caer Witrin right. The water leapers are coming back for it!",
      "center": [
-      758,
-      951,
-      49.9
+      780,
+      1346,
+      51.0
      ],
      "radius": 70,
      "duration_s": 120,
@@ -1167,9 +1167,9 @@
       "name": "Roadwarden Hal",
       "level": 15,
       "pos": [
-       758,
-       951,
-       49.9
+       780,
+       1346,
+       51.0
       ],
       "health_mult": 10
      },
@@ -1178,19 +1178,19 @@
       "count": 2,
       "from": [
        [
-        840,
-        974,
-        41.3
+        862,
+        1369,
+        48.6
        ],
        [
-        799,
-        1026,
-        38.9
+        821,
+        1421,
+        50.6
        ],
        [
-        733,
-        1033,
-        38.4
+        755,
+        1428,
+        45.8
        ]
       ],
       "mobs": [
@@ -1232,7 +1232,7 @@
     18,
     22
    ],
-   "hint": "No moon tonight - and a long black boat is sliding through the mist toward the Isle...",
+   "hint": "No moon tonight - and Morgana's people are on the hill road to the landing, carrying torches...",
    "rest_s": 45,
    "first_delay_s": [
     300,
@@ -1248,17 +1248,17 @@
      "id": "b1",
      "type": "cull",
      "name": "The Mist",
-     "objective": "Cut through the mist round the landing",
-     "announce": "The black barge is crossing to the Isle with Morgana's people aboard, and the mist round the landing has turned on everyone. Get to the landing!",
+     "objective": "Stop the Crimson on the hill road south of the landing",
+     "announce": "It's the new moon, and Morgana's people are on the hill road south of the landing, going down to call the black barge from the Lady's stones - and the mist has come up the road to meet them. Stop them on the road!",
      "center": [
-      1090,
-      490,
-      46.6
+      1000,
+      705,
+      50.8
      ],
-     "radius": 80,
+     "radius": 35,
      "time_s": 1200,
      "kill": 12,
-     "alive": 6,
+     "alive": 4,
      "mobs": [
       {
        "template": 12029,
@@ -1286,8 +1286,8 @@
        "guild": "the Crimson"
       }
      ],
-     "success": "The mist thins. The barge grinds onto the landing, and its oarsmen stand up.",
-     "fail": "The barge reaches the Isle.",
+     "success": "The Crimson break on the road. Down at the water, the oars go still - and the barge's drowned oarsmen come up the road out of the mist to fetch the passengers who called them.",
+     "fail": "The Crimson reach the Lady's stones.",
      "on_success": "b2",
      "on_fail": "end",
      "reward": {
@@ -1301,13 +1301,13 @@
      "type": "boss",
      "name": "the Oarsmaster",
      "objective": "Defeat the barge's Oarsmaster",
-     "announce": "The Oarsmaster, drowned three hundred years, lifts his oar like a spear: 'We row for the key and the crown.' Bring friends.",
+     "announce": "The Oarsmaster, drowned these twenty years, lifts his oar like a spear: 'We row for whoever holds the order.' Bring friends.",
      "center": [
-      1090,
-      490,
-      46.6
+      1000,
+      705,
+      50.8
      ],
-     "radius": 80,
+     "radius": 35,
      "time_s": 1200,
      "boss": {
       "template": 12016,
@@ -1315,9 +1315,9 @@
       "level": 22,
       "size": 62,
       "pos": [
-       1090,
-       490,
-       46.6
+       1000,
+       705,
+       50.8
       ],
       "health_mult": 2.2,
       "guild": "of the Black Barge"
@@ -1346,8 +1346,8 @@
        }
       ]
      },
-     "success": "The Oarsmaster falls back into the water, and the barge drifts empty on the mist.",
-     "fail": "The barge lands its passengers on the Isle.",
+     "success": "The Oarsmaster goes back down the road into the water, and out in the mist the oars go quiet.",
+     "fail": "The Crimson call into the mist from the stones.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -1393,7 +1393,7 @@
      56.7
     ],
     "health_mult": 3,
-    "greet": "The Vigil's held that keep for three hundred years with nobody to relieve them. We're the relief. Four at least, bots and all - say [relieve the Vigil].",
+    "greet": "Relieved or not, Vrask won't stand his men down. We'll take the keep from him. Four at least, bots and all - say [relieve the Vigil].",
     "accept": "relieve the Vigil",
     "reply": "Through the walls! Hold the gate, the chapel and the tower, and put down whoever commands them!",
     "busy": "Not yet. Rest, and gather.",
@@ -1543,7 +1543,7 @@
      "type": "boss",
      "name": "Ghoul-Marshal Vrask",
      "objective": "Defeat Ghoul-Marshal Vrask",
-     "announce": "Ghoul-Marshal Vrask, in drowned plate: 'No relief came. No relief will come. Stand to!'",
+     "announce": "Ghoul-Marshal Vrask, in drowned plate: 'Nobody stands my men down but me. Stand to!'",
      "center": [
       360,
       245,
@@ -1604,7 +1604,7 @@
   },
   {
    "id": "am_vigil_return",
-   "title": "The Drowned Lord-Commander",
+   "title": "The Drowned Seneschal",
    "levels": [
     21,
     24
@@ -1706,7 +1706,7 @@
        "say": "Ghoul levies come swarming in - a whole rabble of them!"
       }
      },
-     "success": "The first rush breaks - and the Lord-Commander walks up out of the water.",
+     "success": "The first rush breaks - and the Seneschal walks up out of the water.",
      "fail": "Mabon falls in the chapel.",
      "on_success": "x2",
      "on_fail": "end",
@@ -1719,9 +1719,9 @@
     {
      "id": "x2",
      "type": "boss",
-     "name": "the Drowned Lord-Commander",
-     "objective": "Defeat the Drowned Lord-Commander",
-     "announce": "The Drowned Lord-Commander, streaming marsh-water: 'Who relieved my Vigil without my order?'",
+     "name": "the Drowned Seneschal",
+     "objective": "Defeat the Drowned Seneschal",
+     "announce": "The Drowned Seneschal, streaming marsh-water: 'Who relieved my Vigil without my order?'",
      "center": [
       360,
       245,
@@ -1731,7 +1731,7 @@
      "time_s": 900,
      "boss": {
       "template": 12019,
-      "name": "the Drowned Lord-Commander",
+      "name": "the Drowned Seneschal",
       "level": 25,
       "size": 66,
       "health_mult": 2.5,
@@ -1752,7 +1752,7 @@
        }
       ]
      },
-     "success": "The Lord-Commander sinks back into the marsh. The keep holds - for now.",
+     "success": "The Seneschal sinks back into the marsh. The keep holds - for now.",
      "fail": "The Vigil take their keep back.",
      "on_success": "end",
      "on_fail": "end",
@@ -1819,7 +1819,7 @@
   "repelled_text": "The Wardens have been thrown back from the Vigil Keep. The drowned grow bolder.",
   "raid_text": "The water is rising round the Vigil Keep: the drowned are coming back for it!",
   "held_text": "The drowned are thrown back into the marsh. The keep holds.",
-  "fall_text": "The Vigil Keep has fallen to the Drowned Lord-Commander. The Wardens must rebuild their resolve.",
+  "fall_text": "The Vigil Keep has fallen to the Drowned Seneschal. The Wardens must rebuild their resolve.",
   "carry_text": "Warden-Sergeant Cai leads you through the reeds at a run.",
   "carried_cry": "The Wardens wouldn't wait any longer - they have stormed {0}!",
   "hostile_tier": "orange",

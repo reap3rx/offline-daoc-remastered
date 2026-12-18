@@ -16,31 +16,14 @@
  "notes": "Albion's plan 2026-11-24 (Zone Reviews, 'Albion - the plan'): Peaceful; Burhoff's Vetusta Abbey the set-piece; about 900 monsters. Coordinates are zone-local units (metres x 40).",
  "keep": [],
  "tiers": {
-  "Dark Bishop Burhoff": "red",
-  "Sacrificer Harish": "orange",
-  "Goblin Lord": "yellow",
-  "Grilk": "yellow",
-  "The Great Gobzini": "red",
-  "Grilk's bonescraper": "blue",
-  "Grilk's ratmaker": "blue",
-  "Grilk's footscratcher": "blue",
   "Nain Dwarf": "blue",
-  "Frund": "yellow",
   "Jari": "yellow",
-  "Throatripper": "yellow",
   "Fusnup": "blue",
   "Grilo": "blue",
   "Goblin Storm Shaman": "yellow",
-  "Slith": "blue",
-  "Summoner Salizern": "yellow",
-  "Shaman Aslis": "orange",
-  "Agisthil": "yellow",
   "Brodic": "yellow",
   "Gundron McCory": "blue",
-  "Aldous Wynedd": "blue",
-  "Bouditha Wynedd": "blue",
   "Welsh hobgoblin": "blue",
-  "Lurking Stranger": "yellow",
   "Vetusta Abbey Bell": "blue"
  },
  "factions": {
@@ -258,7 +241,7 @@
   },
   "undead goblin fisherman": {
    "from": "undead goblin fisherman",
-   "tier": "blue",
+   "tier": "green",
    "faction": "dead",
    "aggro": [
     85,
@@ -358,7 +341,7 @@
   },
   "red dwarf chief": {
    "from": "red dwarf chief",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "reddwarves",
    "aggro": [
     85,
@@ -368,7 +351,8 @@
    "roam": 50,
    "guards": {
     "red dwarf bandit": 2
-   }
+   },
+   "name": "red dwarf war-leader"
   },
   "dwarf brawler": {
    "from": "dwarf brawler",
@@ -650,9 +634,8 @@
    "r": 480,
    "respawn": 300,
    "spawn": {
-    "weak skeleton": 6,
-    "puny skeleton": 4,
-    "skeleton": 3
+    "weak skeleton": 4,
+    "puny skeleton": 2
    },
    "dress": "stone_group"
   },
@@ -694,10 +677,7 @@
    ],
    "r": 360,
    "respawn": 360,
-   "spawn": {
-    "highwayman": 2,
-    "bandit": 3
-   },
+   "spawn": {},
    "dress": "bandits"
   },
   {
@@ -832,14 +812,13 @@
    "id": "singing_pool",
    "kind": "camp",
    "at": [
-    21440,
-    21440
+    21520,
+    22080
    ],
-   "r": 400,
+   "r": 320,
    "respawn": 360,
    "spawn": {
-    "undead goblin fisherman": 6,
-    "undead goblin warrior": 2
+    "undead goblin fisherman": 2
    },
    "dress": "lookouts"
   },
@@ -876,14 +855,13 @@
    "id": "robbers_landing",
    "kind": "camp",
    "at": [
-    21480,
-    30400
+    22400,
+    27440
    ],
-   "r": 400,
+   "r": 320,
    "respawn": 300,
    "spawn": {
-    "robber": 5,
-    "cutpurse": 3
+    "cutpurse": 2
    },
    "dress": "outlaws"
   },
@@ -1016,9 +994,7 @@
    "r": 640,
    "respawn": 360,
    "spawn": {
-    "goblin": 8,
-    "goblin scout": 3,
-    "goblin lookout": 3,
+    "goblin": 4,
     "goblin shaman": 2,
     "goblin war-boss": 1
    },
@@ -1091,8 +1067,8 @@
    "r": 480,
    "respawn": 360,
    "spawn": {
-    "devout filidh": 6,
-    "filidh sacrificer": 4
+    "devout filidh": 3,
+    "filidh sacrificer": 1
    }
   },
   {
@@ -1131,6 +1107,1074 @@
    ],
    "r": 200,
    "dress": "lookouts"
+  },
+  {
+   "id": "bm_cabbages",
+   "kind": "scene",
+   "note": "Ants in the Cabbages: Reeve Gwenda's cabbage rows south of Ludlow",
+   "at": [
+    46000,
+    47600
+   ],
+   "r": 160,
+   "dress": "farmyard"
+  },
+  {
+   "id": "bm_bone_cart",
+   "kind": "scene",
+   "note": "What the Goblins Dug: a cart of Badon bones at the bend below Tepok's Mine mouth, waiting for the river",
+   "at": [
+    6000,
+    4200
+   ],
+   "r": 80,
+   "props": [
+    [
+     3405,
+     0,
+     0
+    ],
+    [
+     3470,
+     70,
+     30
+    ],
+    [
+     3470,
+     60,
+     -40
+    ],
+    [
+     3470,
+     -50,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "bm_badon_cairn",
+   "kind": "scene",
+   "note": "What the Goblins Dug: the Badon cairn in the mine hills, where Morfudd's scouts sit",
+   "at": [
+    12000,
+    13200
+   ],
+   "r": 120,
+   "dress": "cairn"
+  },
+  {
+   "id": "bm_dwarf_cache",
+   "kind": "scene",
+   "note": "The Bell Clapper: Agisthil's cache-hollow west of the red dwarf camp - stolen pots and iron",
+   "at": [
+    52000,
+    18200
+   ],
+   "r": 80,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ],
+    [
+     32021,
+     50,
+     30
+    ],
+    [
+     3470,
+     -40,
+     40
+    ],
+    [
+     1542,
+     60,
+     -40
+    ],
+    [
+     3473,
+     -50,
+     -30
+    ]
+   ]
+  },
+  {
+   "id": "bm_dwarf_cairn",
+   "kind": "scene",
+   "note": "The Red Chief: the red dwarves' cairn of their grandfathers, east of their camp",
+   "at": [
+    55600,
+    17600
+   ],
+   "r": 120,
+   "props": [
+    [
+     1468,
+     150,
+     0
+    ],
+    [
+     1469,
+     46,
+     143
+    ],
+    [
+     1470,
+     -121,
+     88
+    ],
+    [
+     1471,
+     -121,
+     -88
+    ],
+    [
+     1468,
+     46,
+     -143
+    ]
+   ],
+   "dress": "cairn"
+  },
+  {
+   "id": "bm_vigil",
+   "kind": "scene",
+   "note": "The Dark Bishop: Burhoff's vigil in Vetusta's south graveyard - a ring of old stones, torches",
+   "at": [
+    21640,
+    63680
+   ],
+   "r": 240,
+   "props": [
+    [
+     1468,
+     260,
+     0
+    ],
+    [
+     1469,
+     162,
+     203
+    ],
+    [
+     1470,
+     -58,
+     253
+    ],
+    [
+     1471,
+     -234,
+     113
+    ],
+    [
+     1468,
+     -234,
+     -113
+    ],
+    [
+     1469,
+     -58,
+     -253
+    ],
+    [
+     1470,
+     162,
+     -203
+    ],
+    [
+     1561,
+     0,
+     -60
+    ],
+    [
+     1561,
+     120,
+     40
+    ],
+    [
+     1561,
+     -120,
+     40
+    ],
+    [
+     1561,
+     60,
+     -200
+    ],
+    [
+     1561,
+     -90,
+     -330
+    ],
+    [
+     1563,
+     0,
+     40
+    ],
+    [
+     1469,
+     -80,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "bm_nain_child_sack",
+   "kind": "scene",
+   "note": "Ants in the Cabbages: the nain child's sack of Gwenda's cabbages by the ant hill",
+   "at": [
+    36072,
+    53064
+   ],
+   "r": 20,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bm_madoc_crate",
+   "kind": "scene",
+   "note": "The Singing Bridge: the crate Old Madoc sits on by Ludlow's well",
+   "at": [
+    48140,
+    44860
+   ],
+   "r": 20,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bm_lowri_sack",
+   "kind": "scene",
+   "note": "Robbers' Landing: the reed-sack Lowri the Reed-Cutter sits on by Huw's landing",
+   "at": [
+    30096,
+    26696
+   ],
+   "r": 20,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     30,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "bm_owain_cart",
+   "kind": "scene",
+   "note": "The Bishop's Letters: Owain the carter's cart at the south edge of Humberton",
+   "at": [
+    25140,
+    44520
+   ],
+   "r": 60,
+   "props": [
+    [
+     3405,
+     0,
+     0
+    ],
+    [
+     3470,
+     60,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "bm_gwenda_pots",
+   "kind": "scene",
+   "note": "The Red Chief: the heap of Ludlow's pots Brisa brought back, at the reeve's feet",
+   "at": [
+    47660,
+    45040
+   ],
+   "r": 40,
+   "props": [
+    [
+     32021,
+     0,
+     0
+    ],
+    [
+     32021,
+     25,
+     -30
+    ],
+    [
+     32021,
+     -20,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "bm_ratmaker_fire",
+   "kind": "scene",
+   "note": "Price of Courage: Grilk's ratmaker's fire on the goblins' raid-path",
+   "at": [
+    17680,
+    17600
+   ],
+   "r": 40,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     3470,
+     40,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "bm_footscratcher_fire",
+   "kind": "scene",
+   "note": "Price of Courage: Grilk's footscratcher's fire, next along the path",
+   "at": [
+    18280,
+    17000
+   ],
+   "r": 40,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bm_bonescraper_fire",
+   "kind": "scene",
+   "note": "Price of Courage: Grilk's bonescraper's fire, last along the path",
+   "at": [
+    17280,
+    18400
+   ],
+   "r": 40,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     32021,
+     40,
+     -30
+    ]
+   ]
+  },
+  {
+   "id": "bm_hovel_sacks",
+   "kind": "scene",
+   "note": "Goblin Incursion: the empty sacks heaped by the Hovel by the river",
+   "at": [
+    18740,
+    31100
+   ],
+   "r": 40,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     30,
+     25
+    ],
+    [
+     3470,
+     -25,
+     30
+    ],
+    [
+     3473,
+     40,
+     -30
+    ]
+   ]
+  },
+  {
+   "id": "bm_summoner_ring",
+   "kind": "scene",
+   "note": "The Summoner in the West Field: Salizern's ring of torches",
+   "at": [
+    12640,
+    41640
+   ],
+   "r": 280,
+   "props": [
+    [
+     1561,
+     240,
+     0
+    ],
+    [
+     1561,
+     170,
+     170
+    ],
+    [
+     1561,
+     0,
+     240
+    ],
+    [
+     1561,
+     -170,
+     170
+    ],
+    [
+     1561,
+     -240,
+     0
+    ],
+    [
+     1561,
+     -170,
+     -170
+    ],
+    [
+     1561,
+     0,
+     -240
+    ],
+    [
+     1561,
+     170,
+     -170
+    ]
+   ]
+  },
+  {
+   "id": "bm_nain_farm",
+   "kind": "scene",
+   "note": "The Nain Raids: the west farms the raiders come up out of the valley to",
+   "at": [
+    12000,
+    48000
+   ],
+   "r": 200,
+   "dress": "farmyard"
+  },
+  {
+   "id": "bm_gobzini_fire",
+   "kind": "scene",
+   "note": "The Great Gobzini: his smoking fire and pot in the far north-west corner",
+   "at": [
+    2960,
+    720
+   ],
+   "r": 60,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     32021,
+     50,
+     20
+    ],
+    [
+     3470,
+     -50,
+     40
+    ],
+    [
+     3474,
+     40,
+     -60
+    ]
+   ]
+  },
+  {
+   "id": "bm_brisa_fire",
+   "kind": "scene",
+   "note": "The Red Chief: Brisa's fire at the wood's edge below the red dwarf camp",
+   "at": [
+    52000,
+    19200
+   ],
+   "r": 40,
+   "props": [
+    [
+     32011,
+     80,
+     60
+    ],
+    [
+     32021,
+     120,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "bm_clear_slith",
+   "kind": "clear",
+   "at": [
+    42560,
+    55880
+   ],
+   "r": 1200,
+   "names": [
+    "Slith"
+   ]
+  },
+  {
+   "id": "bm_clear_frund",
+   "kind": "clear",
+   "at": [
+    8600,
+    50560
+   ],
+   "r": 1200,
+   "names": [
+    "Frund"
+   ]
+  },
+  {
+   "id": "bm_clear_salizern",
+   "kind": "clear",
+   "at": [
+    12640,
+    41640
+   ],
+   "r": 1200,
+   "names": [
+    "Summoner Salizern"
+   ]
+  },
+  {
+   "id": "bm_clear_ripper",
+   "kind": "clear",
+   "at": [
+    6360,
+    48040
+   ],
+   "r": 1200,
+   "names": [
+    "Throatripper"
+   ]
+  },
+  {
+   "id": "bm_clear_grilk",
+   "kind": "clear",
+   "at": [
+    4240,
+    5600
+   ],
+   "r": 800,
+   "names": [
+    "Grilk"
+   ]
+  },
+  {
+   "id": "bm_clear_grilk_servants",
+   "kind": "clear",
+   "at": [
+    4720,
+    5600
+   ],
+   "r": 1200,
+   "names": [
+    "Grilk's bonescraper",
+    "Grilk's ratmaker",
+    "Grilk's footscratcher"
+   ]
+  },
+  {
+   "id": "bm_clear_wynedds",
+   "kind": "clear",
+   "at": [
+    49820,
+    32280
+   ],
+   "r": 600,
+   "names": [
+    "Aldous Wynedd",
+    "Bouditha Wynedd"
+   ]
+  },
+  {
+   "id": "bm_clear_goblin_lord",
+   "kind": "clear",
+   "at": [
+    4320,
+    6400
+   ],
+   "r": 800,
+   "names": [
+    "Goblin Lord"
+   ]
+  },
+  {
+   "id": "bm_clear_gobzini",
+   "kind": "clear",
+   "at": [
+    2960,
+    720
+   ],
+   "r": 1000,
+   "names": [
+    "The Great Gobzini"
+   ]
+  },
+  {
+   "id": "bm_clear_harish",
+   "kind": "clear",
+   "at": [
+    42480,
+    120
+   ],
+   "r": 1000,
+   "names": [
+    "Sacrificer Harish"
+   ]
+  },
+  {
+   "id": "bm_clear_red_chiefs",
+   "kind": "clear",
+   "at": [
+    53920,
+    17240
+   ],
+   "r": 800,
+   "names": [
+    "Agisthil",
+    "Shaman Aslis"
+   ]
+  },
+  {
+   "id": "bm_clear_stranger",
+   "kind": "clear",
+   "at": [
+    31280,
+    16440
+   ],
+   "r": 800,
+   "names": [
+    "Lurking Stranger"
+   ]
+  },
+  {
+   "id": "bm_clear_burhoff",
+   "kind": "clear",
+   "at": [
+    21640,
+    63920
+   ],
+   "r": 800,
+   "names": [
+    "Dark Bishop Burhoff"
+   ]
+  },
+  {
+   "id": "bm_cache_clear",
+   "kind": "clear",
+   "at": [
+    52000,
+    18200
+   ],
+   "r": 800,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "bm_cairn_clear",
+   "kind": "clear",
+   "at": [
+    55600,
+    17600
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "bm_stone_clear",
+   "kind": "clear",
+   "at": [
+    42480,
+    1600
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "bm_filidh_path_clear",
+   "kind": "clear",
+   "at": [
+    43000,
+    3000
+   ],
+   "r": 600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "bm_eastwood_clear",
+   "kind": "clear",
+   "at": [
+    50600,
+    22200
+   ],
+   "r": 600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "bm_stranger_clear",
+   "kind": "clear",
+   "at": [
+    31280,
+    16440
+   ],
+   "r": 1000,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "bm_brisa_clear",
+   "kind": "clear",
+   "at": [
+    52000,
+    19200
+   ],
+   "r": 600,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "bm_brisa_chief_clear",
+   "kind": "clear",
+   "at": [
+    52880,
+    18480
+   ],
+   "r": 480,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "bm_cairn_scout_clear",
+   "kind": "clear",
+   "at": [
+    12000,
+    13200
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "bm_pouch_shamans_clear",
+   "kind": "clear",
+   "at": [
+    6880,
+    5520
+   ],
+   "r": 400,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "bm_cart_bend_clear",
+   "kind": "clear",
+   "at": [
+    6000,
+    4200
+   ],
+   "r": 400,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "audit_2_5a_blue",
+   "kind": "clear",
+   "at": [
+    43200,
+    5600
+   ],
+   "r": 1240,
+   "names": [
+    "devout filidh"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_2_5_camp",
+   "kind": "clear",
+   "at": [
+    44400,
+    1600
+   ],
+   "r": 640,
+   "names": [
+    "filidh sacrificer",
+    "devout filidh"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_2_5b_blue",
+   "kind": "clear",
+   "at": [
+    42560,
+    1840
+   ],
+   "r": 1240,
+   "names": [
+    "devout filidh"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_2_hound_0",
+   "kind": "clear",
+   "at": [
+    47600,
+    45000
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_1",
+   "kind": "clear",
+   "at": [
+    46000,
+    47600
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_2",
+   "kind": "clear",
+   "at": [
+    47120,
+    46080
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_3",
+   "kind": "clear",
+   "at": [
+    46600,
+    44840
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_4",
+   "kind": "clear",
+   "at": [
+    47960,
+    44120
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_5",
+   "kind": "clear",
+   "at": [
+    48120,
+    44840
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_6",
+   "kind": "clear",
+   "at": [
+    47520,
+    43760
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_7",
+   "kind": "clear",
+   "at": [
+    47720,
+    43880
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_8",
+   "kind": "clear",
+   "at": [
+    47760,
+    43840
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_9",
+   "kind": "clear",
+   "at": [
+    47160,
+    44000
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_10",
+   "kind": "clear",
+   "at": [
+    48520,
+    45680
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_11",
+   "kind": "clear",
+   "at": [
+    42720,
+    37840
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_12",
+   "kind": "clear",
+   "at": [
+    42240,
+    37200
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_13",
+   "kind": "clear",
+   "at": [
+    42360,
+    37120
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_14",
+   "kind": "clear",
+   "at": [
+    39600,
+    41600
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_15",
+   "kind": "clear",
+   "at": [
+    39720,
+    41720
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
+  },
+  {
+   "id": "audit_2_hound_16",
+   "kind": "clear",
+   "at": [
+    51960,
+    33600
+   ],
+   "r": 1240,
+   "names": [
+    "spectral hound"
+   ],
+   "note": "spot-safety audit 2026-12-10 (blue 30 m)"
   }
  ]
 }

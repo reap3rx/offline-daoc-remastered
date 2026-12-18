@@ -25,7 +25,7 @@
     "Raven of Vanern",
     "Holder of Hrafnsholm"
    ],
-   "speaker": "vn_steinunn",
+   "speaker": "gunnvor",
    "town": "the Wardens' camp",
    "kills": [
     "hagbui",
@@ -40,7 +40,7 @@
     "name": "Warden-Quartermaster Orlyg",
     "guild": "the Wardens of Vanern",
     "model": 213,
-    "anchor": "vn_steinunn",
+    "anchor": "gunnvor",
     "offset": [
      4,
      3
@@ -130,18 +130,24 @@
   "vn_vipers": "vanern_wardens",
   "vn_clay_pits": "vanern_wardens",
   "vn_broken_jotun": "eiriks_huscarls",
-  "vn_crippled": "vanern_wardens",
-  "vn_orm_runners": "eiriks_huscarls",
-  "vn_outcasts": "eiriks_huscarls",
+  "vn_crippled": "eiriks_huscarls",
+  "vn_orm_runners": "vanern_wardens",
   "vn_spiders": "vanern_wardens",
   "vn_berserkers": "vanern_wardens",
   "vn_spiritmasters": "vanern_wardens",
-  "vn_runemasters": "vanern_wardens",
   "vn_hrafnsholm": "vanern_wardens",
   "vn_mud_frogs": "vanern_wardens",
   "vn_small_orms": "vanern_wardens",
   "vn_black_orms": "vanern_wardens",
-  "vn_clay_hall": "vanern_wardens"
+  "vn_clay_hall": "vanern_wardens",
+  "vn_grave_gold": "vanern_wardens",
+  "vn_rowan": "vanern_wardens",
+  "vn_eleven": "eiriks_huscarls",
+  "vn_rt_frost": "vanern_wardens",
+  "vn_rt_road": "vanern_wardens",
+  "vn_first_rain": "vanern_wardens",
+  "vn_rt_north": "eiriks_huscarls",
+  "vn_dark_moon": "vanern_wardens"
  },
  "events": {
   "vn_ice_road": "eiriks_huscarls",

@@ -176,6 +176,10 @@ public static class CharacterStyle
         }
         if (p == null || item?.Template == null || !IsLookSlot(item.Item_Type) || item.OwnModel <= 0)
             return;
+        // a piece wearing another slot's or armour type's model unlocks no look (it would put that model on the slot)
+        // (claude 2026-12-11, bug doc: loot looks)
+        if (LootLookCheck.ArmorLookProblem(item.Object_Type, item.Item_Type, item.OwnModel) != null)
+            return;
         UnlockGlow(p, item, announce);
         List<DbStyleUnlock> list = UnlocksOf(p);
         lock (list)

@@ -780,19 +780,21 @@ class Calendar extends Part:
 		if bool(cal.dungeon):
 			text(thin, Vector2(0, 75), "UNDERGROUND", 9, UiArt.DIM, HORIZONTAL_ALIGNMENT_CENTER, W)
 			return
+		# (owner 2026-12-18: "the HUD clock can change ... to just the current weather and previous weather" - the
+		# outlook is the calendar's now, and the folk's talk)
 		var night := not day
 		var row := 72.0
-		_icon(Vector2(28, row), int(cal.prev), night, 0.55, 7.0)
-		_chevron(Vector2(50, row))
-		_icon(Vector2(76, row), int(cal.now), night, 1.0, 9.5)
-		_chevron(Vector2(102, row))
-		_icon(Vector2(124, row), int(cal.next), night, 0.55, 7.0)
+		_icon(Vector2(26, row), int(cal.prev), night, 0.55, 7.0)
+		_chevron(Vector2(46, row))
+		_icon(Vector2(70, row), int(cal.now), night, 1.0, 9.5)
 		var kname := String(NAMES[clampi(int(cal.now), 0, NAMES.size() - 1)])
 		if float(cal.cell) > 0.3:
 			kname = "STORM CELL"
 		var col := Color(1.0, 0.45, 0.35) if bool(cal.severe) else UiArt.CREAM
-		text(f, Vector2(142, row + 4), kname, 8, col, HORIZONTAL_ALIGNMENT_LEFT, W - 146)
-		text(thin, Vector2(142, row - 7), "NOW", 7, UiArt.DIM)
+		text(thin, Vector2(92, row - 7), "NOW", 7, UiArt.DIM)
+		text(f, Vector2(92, row + 4), kname, 8, col, HORIZONTAL_ALIGNMENT_LEFT, W - 136)
+		if cal.has("temp"):
+			text(f, Vector2(W - 44, row + 3), "%d°" % int(round(float(cal.temp))), 11, UiArt.CREAM, HORIZONTAL_ALIGNMENT_RIGHT, 38)
 
 	func _chevron(p: Vector2) -> void:
 		draw_polyline(PackedVector2Array([p + Vector2(-2, -4), p + Vector2(2, 0), p + Vector2(-2, 4)]), LINE * Color(1, 1, 1, 0.6), 1.2, true)

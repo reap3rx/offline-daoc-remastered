@@ -107,13 +107,35 @@ func setup(zone_dir: String, sky_system: SkySystem, follow: Node3D, start := tru
 		set_process(false)
 
 
-func begin(entry_music := true) -> void:
+## fade_in_s > 0 (a zone line crossed - ZoneViewer._switch_audio): the entry music and the first music parts come in
+## from silence over that time while the old zone's fade out (claude 2026-12-11, bug doc: zone music crossfade).
+func begin(entry_music := true, fade_in_s := 0.0) -> void:
 	set_process(true)
+	_fade_in_s = fade_in_s
+	_fade_in_until = _time + fade_in_s
 	if entry_music and data.get("entry_music_id") != null:
 		play_mp3(int(data["entry_music_id"]))
+		if fade_in_s > 0.0:
+			fade_amp(create_tween(), _mp3, 0.0, 1.0, fade_in_s)
 
 
-const CROSS_FADE_S := 2.0                  # a zone line crossed: the old zone's sounds fade out over this
+## (claude 2026-12-11, bug doc: zone music crossfade) Was 2 s, tweened in dB: -60 dB reached linearly sounds gone in
+## well under a second (half way it is already -30 dB) - an abrupt cut. Now 3.5 s, faded in amplitude (fade_amp), and
+## the next zone's music fades in over the same time, so the two overlap: a crossfade.
+const CROSS_FADE_S := 3.5
+var _fade_in_s := 0.0
+var _fade_in_until := 0.0
+
+
+## Fades a player's loudness linearly in amplitude (from / to: 0 .. 1 of the volume it is set to now - the full
+## volume to fade in to, or the one to fade out from) - an even, audible fade, not the dB tween's sudden drop.
+static func fade_amp(tw: Tween, p: AudioStreamPlayer, from: float, to: float, secs: float) -> void:
+	var base := db_to_linear(p.volume_db)
+	p.volume_db = linear_to_db(maxf(base * from, 0.0001))
+	var step := func(a: float) -> void:
+		if is_instance_valid(p):
+			p.volume_db = linear_to_db(maxf(base * a, 0.0001))
+	tw.tween_method(step, from, to, secs)
 
 
 ## Crossing a zone line inside a region - no loading screen (owner 2026-10-14: "when I cross zone lines my music
@@ -143,7 +165,7 @@ func hand_over(next: ZoneAudio) -> bool:
 	var any := false
 	for c in get_children():
 		if c is AudioStreamPlayer and (c as AudioStreamPlayer).playing:
-			tw.tween_property(c, "volume_db", -60.0, CROSS_FADE_S)
+			fade_amp(tw, c, 1.0, 0.0, CROSS_FADE_S)        # (claude 2026-12-11: amplitude, not dB - see CROSS_FADE_S)
 			any = true
 	if any:
 		tw.chain().tween_callback(queue_free)
@@ -342,6 +364,10 @@ func _one_shot(st: Dictionary, snd: Dictionary, music: bool) -> void:
 		_voices[group].append(player)
 	player.finished.connect(player.queue_free)
 	player.play()
+	if music and _time < _fade_in_until:
+		# (claude 2026-12-11, bug doc: zone music crossfade) a music part starting while the old zone's fades out
+		# comes in gently over the rest of the crossfade (at least a second)
+		fade_amp(create_tween(), player, 0.0, 1.0, maxf(_fade_in_until - _time, 1.0))
 
 
 func _make_player(row: Dictionary, loop: bool, music: bool) -> AudioStreamPlayer:
@@ -537,6 +563,16 @@ func _weather_beds(delta: float) -> void:
 		want.wind_low = smoothstep(1.1, 3.2, w) * 0.7
 		want.wind_howl = smoothstep(2.3, 4.6, w) * 0.75 + smoothstep(0.6, 1.0, snow) * smoothstep(1.8, 3.0, w) * 0.25
 	var gain := SkySystem._t("weather_audio", 1.0)
+	# under a roof (owner 2026-12-18: shelter): the rain and the wind heard through it - muffled, the wind much lower,
+	# the rain a drumming on the roof
+	_cover_k = move_toward(_cover_k, 1.0 if sky.has_method("is_sheltered") and sky.is_sheltered() else 0.0, delta / 0.8)
+	want.rain_light *= 1.0 - 0.15 * _cover_k
+	want.rain_heavy *= 1.0 - 0.3 * _cover_k
+	want.wind_low *= 1.0 - 0.55 * _cover_k
+	want.wind_howl *= 1.0 - 0.65 * _cover_k
+	_bed_bus()
+	if _lowpass:
+		_lowpass.cutoff_hz = lerpf(20000.0, 900.0, pow(_cover_k, 0.6))
 	for n in want:
 		var v := float(_bed_vol.get(n, 0.0))
 		v = move_toward(v, float(want[n]) * gain, delta / 2.5)
@@ -552,12 +588,35 @@ func _weather_beds(delta: float) -> void:
 				continue                                   # (being read: next frame)
 			p = AudioStreamPlayer.new()
 			p.stream = st
-			p.bus = "Ambient"
+			p.bus = "WeatherBeds" if AudioServer.get_bus_index("WeatherBeds") >= 0 else "Ambient"
 			add_child(p)
 			_beds[n] = p
 		if not p.playing:
 			p.play(_rng.randf_range(0.0, 6.0))
 		p.volume_db = linear_to_db(maxf(v, 0.0001))
+
+
+var _cover_k := 0.0
+var _lowpass: AudioEffectLowPassFilter
+
+
+## The rain and wind beds' own bus (into Ambient), with the low-pass a roof over you closes.
+func _bed_bus() -> void:
+	if _lowpass:
+		return
+	var i := AudioServer.get_bus_index("WeatherBeds")
+	if i < 0:
+		AudioServer.add_bus()
+		i = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(i, "WeatherBeds")
+		AudioServer.set_bus_send(i, "Ambient")
+	for k in AudioServer.get_bus_effect_count(i):
+		if AudioServer.get_bus_effect(i, k) is AudioEffectLowPassFilter:
+			_lowpass = AudioServer.get_bus_effect(i, k)
+			return
+	_lowpass = AudioEffectLowPassFilter.new()
+	_lowpass.cutoff_hz = 20000.0
+	AudioServer.add_bus_effect(i, _lowpass)
 
 
 func _weather_shot(file: String, volume: float, pitch: float, centred := false) -> void:

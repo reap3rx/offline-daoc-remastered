@@ -275,9 +275,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Forester Hale",
-     "objective": "Protect Forester Hale, who is barring the lodge shutters",
-     "announce": "The wood ogres have come for Forester Hale's lodge. Hold them off while he bars it.",
+     "name": "Protect Forester Heulyn",
+     "objective": "Protect Forester Heulyn, who is barring the lodge shutters",
+     "announce": "The wood ogres have come for Forester Heulyn's lodge - hungry, since the feed-carts stopped. Hold them off while he bars it.",
      "center": [
       471,
       698,
@@ -286,7 +286,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Forester Hale",
+      "name": "Forester Heulyn",
       "template": 60163241,
       "level": 15,
       "model": 9,
@@ -357,8 +357,8 @@
        "say": "Wood ogre runts come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Forester Hale. \"They came from over there - let's finish this.\"",
-     "fail": "Forester Hale falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Forester Heulyn. \"They came from over there - let's finish this.\"",
+     "fail": "Forester Heulyn falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -373,9 +373,9 @@
      "objective": "Clear the forester's lodge",
      "announce": "They came from the forester's lodge. Follow them back and clear it out.",
      "center": [
-      401,
-      957,
-      45.4
+      700,
+      1000,
+      44.4
      ],
      "radius": 60,
      "time_s": 1200,
@@ -423,9 +423,9 @@
      "objective": "Defeat Mog the Ogre-Mystic",
      "announce": "Mog the Ogre-Mystic stands at the forester's lodge. Bring friends.",
      "center": [
-      401,
-      957,
-      45.4
+      700,
+      1000,
+      44.4
      ],
      "radius": 70,
      "time_s": 1200,
@@ -435,9 +435,9 @@
       "level": 16,
       "size": 71,
       "pos": [
-       401,
-       957,
-       45.4
+       700,
+       1000,
+       44.4
       ],
       "health_mult": 2.2
      },
@@ -625,10 +625,10 @@
     6,
     12
    ],
-   "hint": "Magister Ithel is looking for help in Lethantis.",
+   "hint": "Magister Mererid is looking for help in Lethantis.",
    "rest_s": 45,
    "giver": {
-    "name": "Magister Ithel",
+    "name": "Magister Mererid",
     "template": 60163241,
     "level": 13,
     "model": 9,
@@ -664,8 +664,8 @@
      "id": "g1",
      "type": "escort",
      "name": "The Road to Goblin Warcamp",
-     "objective": "Go with Magister Ithel to the goblin warcamp",
-     "announce": "Magister Ithel and the Lethantis guards set out for the goblin warcamp.",
+     "objective": "Go with Magister Mererid to the goblin warcamp",
+     "announce": "Magister Mererid and the Lethantis guards set out for the goblin warcamp.",
      "radius": 60,
      "time_s": 1500,
      "path": [
@@ -745,8 +745,8 @@
        ]
       }
      ],
-     "success": "Magister Ithel reaches the goblin warcamp. \"There they are. Clear them out!\"",
-     "fail": "Magister Ithel falls on the road. The others carry the body home.",
+     "success": "Magister Mererid reaches the goblin warcamp. \"There they are. Clear them out!\"",
+     "fail": "Magister Mererid falls on the road. The others carry her home wounded.",
      "on_success": "g2",
      "on_fail": "o1",
      "reward": {
@@ -858,9 +858,9 @@
      "objective": "Drive the sylvan goblin hunters off the road",
      "announce": "With The Goblin Warband lost, the sylvan goblin hunters have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      471,
-      436,
-      48.2
+      1062,
+      304,
+      41.2
      ],
      "radius": 70,
      "count": 10,
@@ -888,9 +888,9 @@
       "name": "Sylvan goblin hunter warleader",
       "level": 13,
       "pos": [
-       471,
-       436,
-       48.2
+       1062,
+       304,
+       41.2
       ],
       "health_mult": 2
      },
@@ -911,9 +911,9 @@
      "objective": "Protect Roadwarden Edith, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Edith has come out to set the road right. The sylvan goblin hunters are coming back for it!",
      "center": [
-      471,
-      436,
-      48.2
+      1062,
+      304,
+      41.2
      ],
      "radius": 70,
      "duration_s": 120,
@@ -921,9 +921,9 @@
       "name": "Roadwarden Edith",
       "level": 12,
       "pos": [
-       471,
-       436,
-       48.2
+       1062,
+       304,
+       41.2
       ],
       "health_mult": 10,
       "template": 60163241,
@@ -935,19 +935,19 @@
       "count": 2,
       "from": [
        [
-        530,
-        374,
-        71.8
+        1121,
+        242,
+        45.0
        ],
        [
-        556,
-        435,
-        47.0
+        1147,
+        303,
+        44.7
        ],
        [
-        531,
-        496,
-        44.4
+        1122,
+        364,
+        45.1
        ]
       ],
       "mobs": [
@@ -1007,7 +1007,7 @@
     "model": 74,
     "equipment": "00679a79-3ba2-4abd-b484-a25eff3f4ac7",
     "template": 60161836,
-    "name": "Quartermaster Bede",
+    "name": "Quartermaster Cein",
     "level": 17,
     "pos": [
      662,
@@ -1023,8 +1023,8 @@
      "id": "t1",
      "type": "defend",
      "name": "Hold Westwood Tower",
-     "objective": "Keep Sergeant Aldric alive while the sylvan goblins attack the tower",
-     "announce": "The sylvan goblins are attacking Westwood Tower! Sergeant Aldric calls for every sword nearby.",
+     "objective": "Keep Sergeant Cynfelyn alive while the sylvan goblins attack the tower",
+     "announce": "The sylvan goblins are attacking Westwood Tower! Sergeant Cynfelyn calls for every sword nearby.",
      "center": [
       653,
       582,
@@ -1036,7 +1036,7 @@
       "model": 74,
       "equipment": "00679a79-3ba2-4abd-b484-a25eff3f4ac7",
       "template": 60161836,
-      "name": "Sergeant Aldric",
+      "name": "Sergeant Cynfelyn",
       "level": 14,
       "pos": [
        658,
@@ -1166,8 +1166,8 @@
      "id": "c2",
      "type": "defend",
      "name": "Hold the Gate",
-     "objective": "Keep Sergeant Aldric alive until the garrison is back",
-     "announce": "Sergeant Aldric is raising the realm's colours again - and the sylvan goblins are coming back for the tower!",
+     "objective": "Keep Sergeant Cynfelyn alive until the garrison is back",
+     "announce": "Sergeant Cynfelyn is raising the realm's colours again - and the sylvan goblins are coming back for the tower!",
      "center": [
       653,
       582,
@@ -1179,7 +1179,7 @@
       "model": 74,
       "equipment": "00679a79-3ba2-4abd-b484-a25eff3f4ac7",
       "template": 60161836,
-      "name": "Sergeant Aldric",
+      "name": "Sergeant Cynfelyn",
       "level": 14,
       "pos": [
        658,
@@ -1241,7 +1241,7 @@
      },
      "thanks": "\"Westwood Tower is ours again. The quartermaster will be glad to see you.\"",
      "success": "Westwood Tower is held by the realm again. Its garrison and quartermaster are back.",
-     "fail": "Sergeant Aldric falls, and the sylvan goblins take the tower back.",
+     "fail": "Sergeant Cynfelyn falls, and the sylvan goblins take the tower back.",
      "on_success": "end",
      "on_fail": "c1",
      "reward": {
@@ -1293,8 +1293,8 @@
      "id": "t1",
      "type": "defend",
      "name": "Hold Ogre's Watch",
-     "objective": "Keep Sergeant Wenna alive while the wood ogres attack the tower",
-     "announce": "The wood ogres are attacking Ogre's Watch! Sergeant Wenna calls for every sword nearby.",
+     "objective": "Keep Sergeant Dilys alive while the wood ogres attack the tower",
+     "announce": "The wood ogres are attacking Ogre's Watch! Sergeant Dilys calls for every sword nearby.",
      "center": [
       518,
       1338,
@@ -1306,7 +1306,7 @@
       "model": 74,
       "equipment": "99165a61-8682-4084-ad89-ec5efcde5dcb",
       "template": 60161836,
-      "name": "Sergeant Wenna",
+      "name": "Sergeant Dilys",
       "level": 17,
       "pos": [
        523,
@@ -1452,8 +1452,8 @@
      "id": "c2",
      "type": "defend",
      "name": "Hold the Gate",
-     "objective": "Keep Sergeant Wenna alive until the garrison is back",
-     "announce": "Sergeant Wenna is raising the realm's colours again - and the wood ogres are coming back for the tower!",
+     "objective": "Keep Sergeant Dilys alive until the garrison is back",
+     "announce": "Sergeant Dilys is raising the realm's colours again - and the wood ogres are coming back for the tower!",
      "center": [
       518,
       1338,
@@ -1465,7 +1465,7 @@
       "model": 74,
       "equipment": "99165a61-8682-4084-ad89-ec5efcde5dcb",
       "template": 60161836,
-      "name": "Sergeant Wenna",
+      "name": "Sergeant Dilys",
       "level": 17,
       "pos": [
        523,
@@ -1535,7 +1535,7 @@
      },
      "thanks": "\"Ogre's Watch is ours again. The quartermaster will be glad to see you.\"",
      "success": "Ogre's Watch is held by the realm again. Its garrison and quartermaster are back.",
-     "fail": "Sergeant Wenna falls, and the wood ogres take the tower back.",
+     "fail": "Sergeant Dilys falls, and the wood ogres take the tower back.",
      "on_success": "end",
      "on_fail": "c1",
      "reward": {
@@ -1829,9 +1829,9 @@
      "objective": "Cut down the Green Knight's green men",
      "announce": "A knight all in green sits his horse at the edge of the wood by Caer Ulfwych. 'Who will trade me a blow for a blow?' Round him, the wood itself stands up - green men, with leaves for faces.",
      "center": [
-      1010,
-      960,
-      68.8
+      890,
+      1060,
+      45.1
      ],
      "radius": 80,
      "time_s": 1200,
@@ -1882,9 +1882,9 @@
      "objective": "Answer the Green Knight's game",
      "announce": "The Green Knight sets down his axe and bares his neck: 'Strike, then - and in a year and a day, I strike you.' It's a trick. It's always a trick. Bring everyone.",
      "center": [
-      1010,
-      960,
-      68.8
+      890,
+      1060,
+      45.1
      ],
      "radius": 80,
      "time_s": 1500,
@@ -1894,9 +1894,9 @@
       "level": 25,
       "size": 66,
       "pos": [
-       1010,
-       960,
-       68.8
+       890,
+       1060,
+       45.1
       ],
       "health_mult": 2.2,
       "guild": "of the Green Chapel"
@@ -1945,9 +1945,9 @@
      "objective": "Drive the green men off the road to Caer Ulfwych",
      "announce": "The Green Knight's green men have rooted themselves across the road to Caer Ulfwych.",
      "center": [
-      1000,
-      1000,
-      86.8
+      1125,
+      1220,
+      41.4
      ],
      "radius": 70,
      "count": 10,
@@ -1977,9 +1977,9 @@
       "level": 22,
       "health_mult": 2,
       "pos": [
-       1000,
-       1000,
-       86.8
+       1125,
+       1220,
+       41.4
       ]
      },
      "success": "The road is clear again.",
@@ -2103,7 +2103,7 @@
      },
      "thanks": "\"Sealed. Sleep, old man. Sleep.\"",
      "success": "The roots are sealed - and the one who led the bleeding steps out of the trees, knife red to the wrist.",
-     "fail": "Cerys falls, and the roots drink all night.",
+     "fail": "Cerys is carried back to the Caer, and the roots drink all night.",
      "on_success": "t2",
      "on_fail": "end",
      "reward": {
@@ -2115,9 +2115,9 @@
     {
      "id": "t2",
      "type": "boss",
-     "name": "the Root-Bleeder",
-     "objective": "Defeat the Root-Bleeder",
-     "announce": "The Root-Bleeder, a druid in a red robe: 'He'll wake for my Lady. They all do in the end.'",
+     "name": "the Bleeder's knife",
+     "objective": "Drive off the Bleeder's knife",
+     "announce": "The Bleeder's knife, a druid in a red robe with the Bleeder's knife's blade: 'The roots remember. So does my Lady.'",
      "center": [
       1240,
       1150,
@@ -2127,7 +2127,7 @@
      "time_s": 1200,
      "boss": {
       "template": 12468,
-      "name": "the Root-Bleeder",
+      "name": "the Bleeder's knife",
       "level": 23,
       "size": 58,
       "pos": [
@@ -2152,8 +2152,8 @@
        }
       ]
      },
-     "success": "The Root-Bleeder falls across the roots, and the thorn's flowers close for the night.",
-     "fail": "The Root-Bleeder melts into the dark.",
+     "success": "The Bleeder's knife goes into the trees, south-east, bleeding. The thorn's flowers close for the night.",
+     "fail": "The Bleeder's knife melts into the dark.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -2167,7 +2167,13 @@
         "silver_chance": 20
        }
       ]
-     }
+     },
+     "yield_at": 20,
+     "yield_says": "The Bleeder's knife backs into the roots. 'The roots remember. So does my Lady.' He is gone into the trees, south-east.",
+     "yield_to": [
+      1330,
+      1250
+     ]
     }
    ],
    "time": "night"

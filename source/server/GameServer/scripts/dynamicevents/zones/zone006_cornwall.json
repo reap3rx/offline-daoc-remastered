@@ -2,7 +2,7 @@
  "zone": 6,
  "region": 1,
  "name": "Cornwall",
- "lore": "Cornwall: giants' country since Corineus wrestled Gogmagog off its cliffs. The Ghostly Church keeps Gorlois's knights, the beech woods keep the old fae, and out of the Catacombs of Cardova march the Drowned Ninth, a lost legion the giants have bound to dig their quarry. Cornwall Station is Albion's hard start: only the moor round it is gentle.",
+ "lore": "Cornwall: giants' country since Corineus wrestled Gogmagog off the Leap and swore the Oath at its stone. The Men of Tintagel hold Cornwall Station, Albion's hard start - only the moor round it is gentle. Gorlois's knights walk out of the ghostly church at dusk, the little folk and the old beeches are going over to the giants, and out of the Catacombs of Cardova march the Drowned Ninth, whose eagle the giants took this spring.",
  "chains": [
   {
    "id": "cornwall_muryan_mounds",
@@ -28,11 +28,11 @@
      "type": "cull",
      "name": "Clear Muryan Mounds",
      "objective": "Clear the muryan mounds",
-     "announce": "The bucca have stirred the muryan against the tinners. Old Tregeagle, who should be bailing his pool for eternity, is behind it.",
+     "announce": "The muryan are out against the tinners again, with Old Tregeagle at their head - and the big folk's promise in his mouth: they'll be big again, when the Sleeper wakes.",
      "center": [
-      674,
-      971,
-      139.2
+      560,
+      1090,
+      141.7
      ],
      "radius": 60,
      "time_s": 1200,
@@ -72,9 +72,9 @@
      "objective": "Defeat Old Tregeagle",
      "announce": "Old Tregeagle stands at the muryan mounds. Bring friends.",
      "center": [
-      674,
-      971,
-      139.2
+      560,
+      1090,
+      141.7
      ],
      "radius": 70,
      "time_s": 1200,
@@ -84,9 +84,9 @@
       "level": 26,
       "size": 32,
       "pos": [
-       674,
-       971,
-       139.2
+       560,
+       1090,
+       141.7
       ],
       "health_mult": 2.5
      },
@@ -140,9 +140,9 @@
      "objective": "Drive the muryans off the road",
      "announce": "With The Muryan Mounds lost, the muryans have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      426,
-      1048,
-      151.5
+      450,
+      1215,
+      139.4
      ],
      "radius": 70,
      "count": 10,
@@ -170,9 +170,9 @@
       "name": "Muryan warleader",
       "level": 25,
       "pos": [
-       426,
-       1048,
-       151.5
+       450,
+       1215,
+       139.4
       ],
       "health_mult": 2
      },
@@ -193,9 +193,9 @@
      "objective": "Protect Roadwarden Edith, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Edith has come out to set the road right. The muryans are coming back for it!",
      "center": [
-      426,
-      1048,
-      151.5
+      450,
+      1215,
+      139.4
      ],
      "radius": 70,
      "duration_s": 120,
@@ -203,9 +203,9 @@
       "name": "Roadwarden Edith",
       "level": 24,
       "pos": [
-       426,
-       1048,
-       151.5
+       450,
+       1215,
+       139.4
       ],
       "health_mult": 10
      },
@@ -214,19 +214,19 @@
       "count": 2,
       "from": [
        [
-        464,
-        972,
-        161.3
+        488,
+        1139,
+        142.8
        ],
        [
-        507,
-        1023,
-        147.8
+        531,
+        1190,
+        143.8
        ],
        [
-        500,
-        1089,
-        142.6
+        524,
+        1256,
+        140.8
        ]
       ],
       "mobs": [
@@ -287,9 +287,9 @@
      "objective": "Protect Jenefer the Tinner, who is loading tin onto her mule",
      "announce": "The moor wolves have Jenefer the tinner and her mule cornered. Keep them off her while she gets the load on.",
      "center": [
-      1164,
-      678,
-      128.6
+      1160,
+      695,
+      130.0
      ],
      "radius": 70,
      "duration_s": 180,
@@ -301,9 +301,9 @@
       "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
       "health_mult": 10,
       "pos": [
-       1164,
-       678,
-       128.6
+       1160,
+       695,
+       130.0
       ]
      },
      "waves": {
@@ -311,19 +311,19 @@
       "count": 2,
       "from": [
        [
-        1236,
-        722,
-        135.4
+        1232,
+        739,
+        134.8
        ],
        [
-        1183,
-        761,
-        132.6
+        1179,
+        778,
+        132.9
        ],
        [
-        1117,
-        750,
-        135.4
+        1113,
+        767,
+        136.4
        ]
       ],
       "mobs": [
@@ -381,9 +381,9 @@
      "objective": "Clear the tinners' track",
      "announce": "They came from the tinners' track. Follow them back and clear it out.",
      "center": [
-      1221,
-      927,
-      126.3
+      1170,
+      1040,
+      126.5
      ],
      "radius": 60,
      "time_s": 1200,
@@ -431,9 +431,9 @@
      "objective": "Defeat Greyjaw of the Moor",
      "announce": "Greyjaw of the Moor stands at the tinners' track. Bring friends.",
      "center": [
-      1221,
-      927,
-      126.3
+      1170,
+      1040,
+      126.5
      ],
      "radius": 70,
      "time_s": 1200,
@@ -443,9 +443,9 @@
       "level": 19,
       "size": 91,
       "pos": [
-       1221,
-       927,
-       126.3
+       1170,
+       1040,
+       126.5
       ],
       "health_mult": 2.5
      },
@@ -482,9 +482,9 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Moor Wolfs Hold the Road",
-     "objective": "Drive the moor wolfs off the road",
-     "announce": "With The Moor Wolves lost, the moor wolfs have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
+     "name": "The Moor Wolves Hold the Road",
+     "objective": "Drive the moor wolves off the road",
+     "announce": "With The Moor Wolves lost, the moor wolves have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
       945,
       765,
@@ -530,7 +530,7 @@
       ],
       "health_mult": 2
      },
-     "success": "The moor wolfs are gone from the road. It will need setting right.",
+     "success": "The moor wolves are gone from the road. It will need setting right.",
      "fail": "",
      "on_success": "o2",
      "on_fail": "o1",
@@ -545,7 +545,7 @@
      "type": "defend",
      "name": "Set It Right",
      "objective": "Protect Roadwarden Hal, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hal has come out to set the road right. The moor wolfs are coming back for it!",
+     "announce": "Roadwarden Hal has come out to set the road right. The moor wolves are coming back for it!",
      "center": [
       945,
       765,
@@ -614,8 +614,8 @@
       ]
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
-     "success": "The moor wolfs break and scatter. The road is open again.",
-     "fail": "Roadwarden Hal falls, and the moor wolfs take the road back.",
+     "success": "The moor wolves break and scatter. The road is open again.",
+     "fail": "Roadwarden Hal falls, and the moor wolves take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -749,9 +749,9 @@
      "objective": "Drive the giant rooters off the road",
      "announce": "With The Rooters' Dig lost, the giant rooters have spread down onto the road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      500,
-      1400,
-      145.3
+      700,
+      983,
+      140.7
      ],
      "radius": 70,
      "count": 10,
@@ -779,9 +779,9 @@
       "name": "Giant rooter warleader",
       "level": 35,
       "pos": [
-       500,
-       1400,
-       145.3
+       700,
+       983,
+       140.7
       ],
       "health_mult": 2
      },
@@ -802,9 +802,9 @@
      "objective": "Protect Roadwarden Hal, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Hal has come out to set the road right. The giant rooters are coming back for it!",
      "center": [
-      500,
-      1400,
-      145.3
+      700,
+      983,
+      140.7
      ],
      "radius": 70,
      "duration_s": 120,
@@ -812,9 +812,9 @@
       "name": "Roadwarden Hal",
       "level": 34,
       "pos": [
-       500,
-       1400,
-       145.3
+       700,
+       983,
+       140.7
       ],
       "health_mult": 10
      },
@@ -823,19 +823,19 @@
       "count": 2,
       "from": [
        [
-        538,
-        1324,
-        140.0
+        738,
+        907,
+        140.5
        ],
        [
-        581,
-        1374,
-        147.5
+        781,
+        957,
+        145.5
        ],
        [
-        575,
-        1440,
-        158.8
+        775,
+        1023,
+        150.6
        ]
       ],
       "mobs": [
@@ -892,27 +892,27 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Woodcutter Jory",
-     "objective": "Protect Woodcutter Jory, who is marking the old trees for the mill",
-     "announce": "Woodcutter Jory has come to mark the old beeches for felling, and the beeches have noticed. Keep them off him.",
+     "name": "Protect Woodcutter Hedrek",
+     "objective": "Protect Woodcutter Hedrek, who is marking the old trees for the mill",
+     "announce": "Woodcutter Hedrek has come to mark the old beeches for felling, and the beeches have noticed. Keep them off him.",
      "center": [
-      956,
-      437,
-      135.7
+      900,
+      560,
+      160.0
      ],
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Woodcutter Jory",
+      "name": "Woodcutter Hedrek",
       "template": 60167630,
       "level": 27,
       "model": 28,
       "equipment": "eab1762c-33e7-4620-9e02-985d820d0369",
       "health_mult": 10,
       "pos": [
-       956,
-       437,
-       135.7
+       900,
+       560,
+       160.0
       ]
      },
      "waves": {
@@ -920,19 +920,19 @@
       "count": 2,
       "from": [
        [
-        916,
-        512,
-        146.4
+        860,
+        635,
+        166.8
        ],
        [
-        874,
-        460,
-        140.0
+        818,
+        583,
+        165.9
        ],
        [
-        882,
-        394,
-        136.4
+        826,
+        517,
+        150.5
        ]
       ],
       "mobs": [
@@ -958,8 +958,8 @@
        "say": "Beech saplings come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Woodcutter Jory. \"They came from over there - let's finish this.\"",
-     "fail": "Woodcutter Jory falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Woodcutter Hedrek. \"They came from over there - let's finish this.\"",
+     "fail": "Woodcutter Hedrek falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -974,9 +974,9 @@
      "objective": "Clear the heart of the beech wood",
      "announce": "They came from the heart of the beech wood. Follow them back and clear it out.",
      "center": [
-      718,
-      504,
-      143.4
+      1000,
+      640,
+      140.5
      ],
      "radius": 60,
      "time_s": 1200,
@@ -1008,9 +1008,9 @@
      "objective": "Defeat the Old Beech",
      "announce": "The Old Beech stands at the heart of the beech wood. Bring friends.",
      "center": [
-      718,
-      504,
-      143.4
+      1000,
+      640,
+      140.5
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1020,9 +1020,9 @@
       "level": 29,
       "size": 52,
       "pos": [
-       718,
-       504,
-       143.4
+       1000,
+       640,
+       140.5
       ],
       "health_mult": 2.5
      },
@@ -1063,9 +1063,9 @@
      "objective": "Drive the elder beeches off the old road",
      "announce": "With The Beech Wood Wakes lost, the elder beeches have spread down onto the old road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1200,
-      450,
-      139.9
+      1240,
+      612,
+      130.0
      ],
      "radius": 70,
      "count": 10,
@@ -1085,9 +1085,9 @@
       "name": "Elder beech warleader",
       "level": 28,
       "pos": [
-       1200,
-       450,
-       139.9
+       1240,
+       612,
+       130.0
       ],
       "health_mult": 2
      },
@@ -1108,9 +1108,9 @@
      "objective": "Protect Roadwarden Cuthbert, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Cuthbert has come out to set the old road right. The elder beeches are coming back for it!",
      "center": [
-      1200,
-      450,
-      139.9
+      1240,
+      612,
+      130.0
      ],
      "radius": 70,
      "duration_s": 120,
@@ -1118,9 +1118,9 @@
       "name": "Roadwarden Cuthbert",
       "level": 27,
       "pos": [
-       1200,
-       450,
-       139.9
+       1240,
+       612,
+       130.0
       ],
       "health_mult": 10,
       "template": 60167630,
@@ -1132,19 +1132,19 @@
       "count": 2,
       "from": [
        [
-        1148,
-        518,
-        140.1
+        1188,
+        680,
+        129.2
        ],
        [
-        1116,
-        460,
-        140.0
+        1156,
+        622,
+        129.2
        ],
        [
-        1134,
-        396,
-        137.4
+        1174,
+        558,
+        136.4
        ]
       ],
       "mobs": [
@@ -1173,12 +1173,12 @@
   },
   {
    "id": "cw_eagle_marches",
-   "title": "The Eagle Marches",
+   "title": "The Ninth March",
    "levels": [
     36,
     42
    ],
-   "hint": "Trumpets under the earth - the Drowned Ninth are marching out of Cardova behind their eagle...",
+   "hint": "Trumpets under the earth - the Drowned Ninth are marching out of Cardova...",
    "rest_s": 45,
    "first_delay_s": [
     300,
@@ -1195,11 +1195,11 @@
      "type": "cull",
      "name": "The Column",
      "objective": "Break the Ninth's marching column",
-     "announce": "The Drowned Ninth are marching out of Cardova in full column, eagle at the front, to dig for the giants! Break the column!",
+     "announce": "The Drowned Ninth are marching out of Cardova in full column, the century's standard at the front, as they have every night for five hundred years! Break the column!",
      "center": [
-      1000,
+      1180,
       1240,
-      142.7
+      130.4
      ],
      "radius": 90,
      "time_s": 1200,
@@ -1234,8 +1234,8 @@
        "guild": "the Drowned Ninth"
       }
      ],
-     "success": "The column breaks - and the eagle-bearer turns to face you, the legate beside him.",
-     "fail": "The Ninth march on to the giants' quarry.",
+     "success": "The column breaks - and the standard-bearer turns to face you, a silver hand on a pole raised over his head.",
+     "fail": "The Ninth march on along the legion's road.",
      "on_success": "e2",
      "on_fail": "o1",
      "reward": {
@@ -1247,25 +1247,25 @@
     {
      "id": "e2",
      "type": "boss",
-     "name": "the Aquilifer",
-     "objective": "Defeat the Aquilifer of the Ninth",
-     "announce": "The Aquilifer, the eagle-bearer, lifts the gilt eagle high: 'The eagle does not fall while I stand!' A fight for a group.",
+     "name": "the Signifer",
+     "objective": "Defeat the Signifer of the Ninth",
+     "announce": "The Signifer, the standard-bearer, lifts the century's standard high - a silver hand on a pole: 'The standard does not fall while I stand!' A fight for a group.",
      "center": [
-      1000,
+      1180,
       1240,
-      142.7
+      130.4
      ],
      "radius": 90,
      "time_s": 1500,
      "boss": {
       "template": 12720,
-      "name": "the Aquilifer of the Ninth",
+      "name": "the Signifer of the Ninth",
       "level": 42,
       "size": 64,
       "pos": [
-       1000,
+       1180,
        1240,
-       142.7
+       130.4
       ],
       "health_mult": 3.0,
       "guild": "the Drowned Ninth"
@@ -1294,8 +1294,8 @@
        }
       ]
      },
-     "success": "The Aquilifer falls, and the eagle with him. For one night the Ninth lie down along the road.",
-     "fail": "The Aquilifer leads the column on.",
+     "success": "The Signifer falls, and the standard with him. For one night the Ninth lie down along the road.",
+     "fail": "The Signifer leads the column on.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1396,12 +1396,12 @@
      "id": "b1",
      "type": "defend",
      "name": "The Cliff-Foot",
-     "objective": "Keep Oath-Keeper Tamsin alive while she lights the storm-beacon",
-     "announce": "A white storm is driving the buccas up the north cliffs! Oath-Keeper Tamsin is lighting the old storm-beacon to turn them back.",
+     "objective": "Keep Oath-Keeper Morvoren alive while she lights the storm-beacon",
+     "announce": "A white storm is driving the buccas up the north cliffs! Oath-Keeper Morvoren is lighting the old storm-beacon to turn them back.",
      "center": [
-      1250,
-      300,
-      140.2
+      1010,
+      265,
+      142.0
      ],
      "radius": 70,
      "duration_s": 180,
@@ -1410,12 +1410,12 @@
       "model": 38,
       "equipment": "38762ab0-5f99-47cd-85b0-0bfaa37d71f9",
       "guild": "the Oath of Corineus",
-      "name": "Oath-Keeper Tamsin",
+      "name": "Oath-Keeper Morvoren",
       "level": 26,
       "pos": [
-       1250,
-       300,
-       140.2
+       1010,
+       265,
+       142.0
       ],
       "health_mult": 8
      },
@@ -1424,19 +1424,19 @@
       "count": 3,
       "from": [
        [
-        1220,
-        260,
-        152.0
+        1004,
+        258,
+        142.3
        ],
        [
-        1290,
-        270,
-        147.1
+        1050,
+        235,
+        139.8
        ],
        [
-        1240,
-        340,
-        137.7
+        1000,
+        305,
+        143.6
        ]
       ],
       "mobs": [
@@ -1480,7 +1480,7 @@
      },
      "thanks": "\"Lit! Let the sea see it, and remember.\"",
      "success": "The beacon flares and the squall breaks - and out of the spray comes the bucca who called it.",
-     "fail": "Tamsin falls, and the storm takes the cliff.",
+     "fail": "Morvoren falls, and the storm takes the cliff.",
      "on_success": "b2",
      "on_fail": "end",
      "reward": {
@@ -1496,9 +1496,9 @@
      "objective": "Defeat Bucca Gwidden",
      "announce": "Bucca Gwidden, the white bucca of the storm: 'The white one in the clouds pays better than your fish-bones.' Bring friends.",
      "center": [
-      1250,
-      300,
-      140.2
+      1010,
+      265,
+      142.0
      ],
      "radius": 70,
      "time_s": 1200,
@@ -1508,9 +1508,9 @@
       "level": 28,
       "size": 62,
       "pos": [
-       1250,
-       300,
-       140.2
+       1010,
+       265,
+       142.0
       ],
       "health_mult": 3
      },

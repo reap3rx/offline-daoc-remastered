@@ -32,7 +32,9 @@
   "Fallen One": "red",
   "Bertha": "orange",
   "Hughar": "red",
-  "Nock": "orange"
+  "Nock": "orange",
+  "Xerxes": "green",
+  "Duana": "green"
  },
  "factions": {
   "bandits": {
@@ -109,14 +111,15 @@
    }
   },
   "gang hound": {
-   "from": "lough wolf",
+   "from": "lough wolf cadger",
    "name": "gang hound",
    "tier": "green",
    "faction": "bandits",
    "aggro": [
     80,
     500
-   ]
+   ],
+   "model": 56
   },
   "rowdy": {
    "from": "rowdy",
@@ -909,6 +912,69 @@
     "rat boy bully": 2,
     "rat boy": 2
    }
+  },
+  "outpost fury": {
+   "from": "dergan fury",
+   "tier": "green",
+   "name": "dergan fury"
+  },
+  "outpost siabra": {
+   "from": "siabra",
+   "tier": "green",
+   "aggro": [
+    60,
+    450
+   ],
+   "model": 336,
+   "name": "siabra"
+  },
+  "outpost whistler": {
+   "from": "whistler",
+   "tier": "green",
+   "name": "whistler"
+  },
+  "cart courier": {
+   "from": "curmudgeon courier",
+   "tier": "green",
+   "faction": "curmudgeons",
+   "aggro": [
+    60,
+    450
+   ],
+   "name": "curmudgeon courier"
+  },
+  "cart mudman": {
+   "from": "mudman",
+   "tier": "green",
+   "faction": "curmudgeons",
+   "aggro": [
+    60,
+    400
+   ],
+   "roam": 200,
+   "name": "mudman"
+  },
+  "store mudman": {
+   "from": "mudman",
+   "tier": "green",
+   "faction": "curmudgeons",
+   "aggro": [
+    60,
+    400
+   ],
+   "roam": 200,
+   "name": "mudman"
+  },
+  "thicket blackthorn": {
+   "from": "blackthorn",
+   "tier": "green",
+   "name": "blackthorn"
+  },
+  "ring lunantishee": {
+   "from": "lunantishee",
+   "tier": "green",
+   "roam": 300,
+   "name": "lunantishee"
   }
  },
  "sites": [
@@ -965,10 +1031,8 @@
    "r": 650,
    "respawn": 300,
    "spawn": {
-    "recruit": 5,
-    "thug": 2,
-    "lieutenant": 1,
-    "gang hound": 1
+    "recruit": 6,
+    "gang hound": 2
    },
    "dress": "outlaws"
   },
@@ -982,10 +1046,8 @@
    "r": 450,
    "respawn": 300,
    "spawn": {
-    "recruit": 3,
-    "thug": 2,
-    "gang hound": 1,
-    "lieutenant": 1
+    "recruit": 4,
+    "gang hound": 2
    },
    "dress": "bandits"
   },
@@ -1045,8 +1107,7 @@
    "r": 300,
    "respawn": 300,
    "spawn": {
-    "recruit": 2,
-    "thug": 1,
+    "recruit": 3,
     "gang hound": 1
    },
    "dress": "lookouts"
@@ -1104,8 +1165,7 @@
     ]
    ],
    "spawn": {
-    "thug": 1,
-    "recruit": 2
+    "recruit": 3
    }
   },
   {
@@ -1334,7 +1394,7 @@
    "r": 700,
    "respawn": 300,
    "spawn": {
-    "blackthorn": 10
+    "thicket blackthorn": 10
    }
   },
   {
@@ -1347,7 +1407,7 @@
    "r": 450,
    "respawn": 300,
    "spawn": {
-    "lunantishee": 6,
+    "ring lunantishee": 6,
     "cluricaun trip": 3
    }
   },
@@ -1561,15 +1621,25 @@
    "spawn": {
     "harvester": 4,
     "crab-catcher": 2,
-    "courier": 2,
-    "fighter": 1,
-    "mudman": 3
+    "store mudman": 3
    },
    "dress": "curmudgeons",
    "avoid": [
-    [43788, 6400, 260],
-    [44544, 5504, 340],
-    [43520, 6656, 40]
+    [
+     43788,
+     6400,
+     260
+    ],
+    [
+     44544,
+     5504,
+     340
+    ],
+    [
+     43520,
+     6656,
+     40
+    ]
    ],
    "note_avoid": "the zone's own A-frame tent, the three overturned boats and the pole (owner 2026-12-08: a cart would clip into the tent)"
   },
@@ -1596,8 +1666,8 @@
    "id": "east_wolf_wood",
    "kind": "camp",
    "at": [
-    50500,
-    33000
+    51680,
+    32600
    ],
    "r": 1200,
    "respawn": 300,
@@ -1683,9 +1753,9 @@
    "r": 500,
    "respawn": 300,
    "spawn": {
-    "dergan fury": 3,
-    "siabra": 3,
-    "whistler": 2,
+    "outpost fury": 3,
+    "outpost siabra": 3,
+    "outpost whistler": 2,
     "changeling": 2
    },
    "dress": "dergans"
@@ -1695,20 +1765,12 @@
    "kind": "patrol",
    "route": [
     [
-     58500,
-     30000
+     54480,
+     50480
     ],
     [
-     57000,
-     38000
-    ],
-    [
-     51800,
-     46400
-    ],
-    [
-     57000,
-     38000
+     57200,
+     50000
     ]
    ],
    "spawn": {
@@ -1902,8 +1964,8 @@
     ]
    ],
    "spawn": {
-    "courier": 1,
-    "mudman": 2
+    "cart courier": 1,
+    "cart mudman": 2
    }
   },
   {
@@ -1915,16 +1977,16 @@
      46400
     ],
     [
-     58500,
-     30000
+     56000,
+     47400
     ],
     [
-     60000,
-     37500
+     58800,
+     45000
     ],
     [
-     51800,
-     46400
+     56000,
+     47400
     ]
    ],
    "spawn": {
@@ -1939,24 +2001,28 @@
    "time": "night",
    "route": [
     [
-     37000,
-     11700
-    ],
-    [
      40000,
-     5500
+     3400
     ],
     [
      47000,
-     3500
+     2800
     ],
     [
      55000,
      8000
     ],
     [
-     56000,
-     19000
+     60000,
+     9200
+    ],
+    [
+     58800,
+     18800
+    ],
+    [
+     60000,
+     9200
     ],
     [
      55000,
@@ -1964,11 +2030,7 @@
     ],
     [
      47000,
-     3500
-    ],
-    [
-     40000,
-     5500
+     2800
     ]
    ],
    "spawn": {
@@ -2099,20 +2161,20 @@
    "kind": "patrol",
    "route": [
     [
-     49000,
-     24000
+     51680,
+     31120
     ],
     [
-     52000,
-     34000
+     52880,
+     32600
     ],
     [
-     50000,
-     44000
+     51680,
+     34080
     ],
     [
-     52000,
-     34000
+     50480,
+     32600
     ]
    ],
    "spawn": {
@@ -2142,17 +2204,14 @@
    "id": "mere_court",
    "kind": "camp",
    "at": [
-    8000,
-    34500
+    7600,
+    34960
    ],
    "r": 750,
    "respawn": 420,
    "spawn": {
     "lady of the mere": 1,
-    "mere guardian": 3,
-    "melancholic fairy": 3,
-    "moss sheerie": 3,
-    "lunantishee": 3
+    "mere guardian": 3
    }
   },
   {
@@ -2948,8 +3007,8 @@
    "kind": "scene",
    "note": "Lights in the Grey Wood: the ring of burned-down torches at the wood's edge",
    "at": [
-    55760,
-    11680
+    55240,
+    11840
    ],
    "r": 300,
    "dress": "torch_ring"
@@ -2977,8 +3036,8 @@
    "kind": "scene",
    "note": "The Bug Catcher's Studies: Ignius's stall of crates and jars outside Tir na Nog's east entrance, his tent behind",
    "at": [
-    13200,
-    3200
+    13200.0,
+    3200.0
    ],
    "r": 60,
    "props": [
@@ -3352,8 +3411,8 @@
    "kind": "scene",
    "note": "Bones on the Road: Seanchai Oran's fire by the waystone on the ridge east of Mag Mell (the zone's own fire there is only a sound)",
    "at": [
-    31920,
-    4520
+    31920.0,
+    4520.0
    ],
    "r": 20,
    "props": [
@@ -3414,6 +3473,1560 @@
      60
     ]
    ]
+  },
+  {
+   "id": "mere_north_clear",
+   "kind": "clear",
+   "at": [
+    8880,
+    31520
+   ],
+   "r": 1040,
+   "names": [
+    "moss sheerie",
+    "cluricaun trip",
+    "orchard nipper",
+    "faerie beetle",
+    "lough wolf",
+    "veil wisp",
+    "melancholic fairy",
+    "grass spirit",
+    "rainbow sprite"
+   ],
+   "note": "The Quiet Mere: the shallows below Sabha's rock, where the each-uisce stands, and the mere's north shore where its drowned walk (review_ld_late_1: the fae mere's own water, 106.75; mere_court is 64 m off)"
+  },
+  {
+   "id": "mid_spring_gap",
+   "kind": "scene",
+   "at": [
+    26080,
+    29520
+   ],
+   "r": 120,
+   "props": [
+    [
+     4210,
+     0,
+     -180
+    ],
+    [
+     4210,
+     -40,
+     200
+    ]
+   ],
+   "note": "Until Spring: the west gap of the blackthorn fort's ring, grown shut - a thorn tree either side of it"
+  },
+  {
+   "id": "mid_sump_cart",
+   "kind": "scene",
+   "at": [
+    41360,
+    8160
+   ],
+   "r": 120,
+   "props": [
+    [
+     3405,
+     0,
+     0
+    ],
+    [
+     3470,
+     110,
+     60
+    ],
+    [
+     3470,
+     150,
+     -40
+    ],
+    [
+     3470,
+     -90,
+     120
+    ],
+    [
+     3473,
+     190,
+     90
+    ]
+   ],
+   "note": "A Bell for Sump: Sump's cart in the ditch on the shore road short of the curmudgeons' store, its sacks pulled out and split"
+  },
+  {
+   "id": "mid_oath_ring",
+   "kind": "scene",
+   "at": [
+    52240,
+    55680
+   ],
+   "r": 320,
+   "props": [
+    [
+     1468,
+     0,
+     -300
+    ],
+    [
+     1470,
+     260,
+     -150
+    ],
+    [
+     1469,
+     260,
+     150
+    ],
+    [
+     1471,
+     0,
+     300
+    ],
+    [
+     1468,
+     -260,
+     150
+    ],
+    [
+     1470,
+     -260,
+     -150
+    ],
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     3470,
+     40,
+     30
+    ],
+    [
+     3470,
+     -35,
+     35
+    ],
+    [
+     3470,
+     25,
+     -40
+    ],
+    [
+     3470,
+     -40,
+     -25
+    ]
+   ],
+   "note": "The Oath-Stones: the oath-sworn's ring of standing stones on the rise above the Dergans' dock (the zone's Pole and dock at 1287,1400), and in the middle the sacks of war-stones the Oath-Keeper sits on"
+  },
+  {
+   "id": "mid_burying_ground",
+   "kind": "scene",
+   "at": [
+    15280,
+    63040
+   ],
+   "r": 900,
+   "props": [
+    [
+     1470,
+     -560,
+     -480
+    ],
+    [
+     1468,
+     480,
+     -560
+    ],
+    [
+     1470,
+     640,
+     200
+    ],
+    [
+     1469,
+     -520,
+     400
+    ],
+    [
+     1468,
+     80,
+     720
+    ],
+    [
+     1471,
+     -800,
+     -560
+    ],
+    [
+     1469,
+     -80,
+     180
+    ],
+    [
+     1469,
+     100,
+     200
+    ]
+   ],
+   "note": "The Light Coffin / The Sexton's Supper: the old burying ground's stones round the Gravewarden and his standing dead (zone build gravewarden, grave_horde; derg_mid.py's standing dead in their rows, 376-388, 1560-1572); the little graves by the stone at its north-west edge (362,1562); the two new-cut stones behind the Gravewarden, DIARMAIT and DERVLA (380-384.5, 1580.5)"
+  },
+  {
+   "id": "mid_burying_clear",
+   "kind": "clear",
+   "at": [
+    15280,
+    63040
+   ],
+   "r": 2200,
+   "names": [
+    "grave zombie",
+    "risen zombie",
+    "barrow skeleton"
+   ],
+   "note": "The Light Coffin / The Sexton's Supper: the burying ground's passive dead, who stand in derg_mid.py's rows instead"
+  },
+  {
+   "id": "mid_gormla_nets",
+   "kind": "scene",
+   "at": [
+    30880,
+    45120
+   ],
+   "r": 80,
+   "props": [
+    [
+     3473,
+     70,
+     20
+    ],
+    [
+     1542,
+     -90,
+     -30
+    ]
+   ],
+   "note": "The Light Coffin: where Gormla sits netting on the bank above the shore east of Tir na mBeo - a crate of net beside her, a barrel (review_ld_mid_1: out of town, where her story ends)"
+  },
+  {
+   "id": "ld_rt_dock_gear",
+   "kind": "scene",
+   "at": [
+    51680,
+    56080
+   ],
+   "r": 120,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ],
+    [
+     3470,
+     45,
+     30
+    ],
+    [
+     3470,
+     -35,
+     40
+    ],
+    [
+     3470,
+     60,
+     -25
+    ],
+    [
+     3470,
+     10,
+     70
+    ]
+   ],
+   "note": "Nobody's Son (sworn): the band's gear waiting on the last boat at the Dergans' dock - a crate of spear-heads and the sacks with a dozen men's things in them"
+  },
+  {
+   "id": "spot_200_mere_shore",
+   "kind": "clear",
+   "at": [
+    10440,
+    36240
+   ],
+   "r": 2640,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: the mere's south shore (Dew from the Mere, The Balance of Nature, Beautiful Music: the fishers' trap, the dew, Tavie's stone, the Lady in the shallows)"
+  },
+  {
+   "id": "spot_200_lady",
+   "kind": "clear",
+   "at": [
+    10720,
+    35520
+   ],
+   "r": 2560,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: the Lady of the Mere in the shallows"
+  },
+  {
+   "id": "spot_200_sabha",
+   "kind": "clear",
+   "at": [
+    8640,
+    31920
+   ],
+   "r": 2560,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: Sabha's rock north of the mere (The Balance of Nature)"
+  },
+  {
+   "id": "spot_200_trout",
+   "kind": "clear",
+   "at": [
+    10000,
+    32240
+   ],
+   "r": 2560,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: The Balance of Nature: the trout in the mere's northern shallows"
+  },
+  {
+   "id": "spot_200_each_uisce",
+   "kind": "clear",
+   "at": [
+    8600,
+    32120
+   ],
+   "r": 2640,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: The Quiet Mere: Sabha at the water's edge, the each-uisce's shallows"
+  },
+  {
+   "id": "spot_200_drowned",
+   "kind": "clear",
+   "at": [
+    9200,
+    30720
+   ],
+   "r": 2480,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: The Quiet Mere: the drowned on the north shore"
+  },
+  {
+   "id": "spot_200_orlaith",
+   "kind": "clear",
+   "at": [
+    17520,
+    32480
+   ],
+   "r": 2600,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: Orlaith's camp"
+  },
+  {
+   "id": "spot_200_fergal",
+   "kind": "clear",
+   "at": [
+    26920,
+    41480
+   ],
+   "r": 2600,
+   "names": [
+    "moss sheerie",
+    "red wolfhound",
+    "red wolfhound alpha"
+   ],
+   "note": "spot-safety 2026-12-10: Fergal the Fisher"
+  },
+  {
+   "id": "spot_200_aoibhe",
+   "kind": "clear",
+   "at": [
+    33240,
+    41400
+   ],
+   "r": 2600,
+   "names": [
+    "moss sheerie",
+    "red wolfhound",
+    "red wolfhound alpha"
+   ],
+   "note": "spot-safety 2026-12-10: Aoibhe on the west dock"
+  },
+  {
+   "id": "spot_200_riona",
+   "kind": "clear",
+   "at": [
+    34400,
+    33120
+   ],
+   "r": 2840,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: Rolney and Riona"
+  },
+  {
+   "id": "spot_200_grain_cart",
+   "kind": "clear",
+   "at": [
+    33200,
+    30200
+   ],
+   "r": 2600,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: The Watch's New Armour: the grain cart"
+  },
+  {
+   "id": "spot_200_outpost",
+   "kind": "clear",
+   "at": [
+    58080,
+    30320
+   ],
+   "r": 3160,
+   "names": [
+    "red wolfhound",
+    "red wolfhound alpha",
+    "rounder"
+   ],
+   "note": "spot-safety 2026-12-10: the Dergan outpost (Riona's Revenge, Orders from the Outpost)"
+  },
+  {
+   "id": "spot_200_grey_wood",
+   "kind": "clear",
+   "at": [
+    55240,
+    11880
+   ],
+   "r": 2880,
+   "names": [
+    "Lelly",
+    "fog wraith",
+    "ghastly siabra",
+    "mourning shade",
+    "roane maiden",
+    "siabra revenant",
+    "wailing wraith"
+   ],
+   "note": "spot-safety 2026-12-10: Lights in the Grey Wood: the ring of torches"
+  },
+  {
+   "id": "spot_200_skinners_camp",
+   "kind": "clear",
+   "at": [
+    54320,
+    36480
+   ],
+   "r": 2800,
+   "names": [
+    "red wolfhound",
+    "red wolfhound alpha",
+    "nofier"
+   ],
+   "note": "spot-safety 2026-12-10: The Roane Wife / Fiachna: the skinners' old camp, Muirne and Ronnat"
+  },
+  {
+   "id": "spot_200_maiden_1",
+   "kind": "clear",
+   "at": [
+    48720,
+    36480
+   ],
+   "r": 2560,
+   "names": [
+    "red wolfhound"
+   ],
+   "note": "spot-safety 2026-12-10: The Roane Wife: the first maiden"
+  },
+  {
+   "id": "spot_200_maiden_2",
+   "kind": "clear",
+   "at": [
+    48000,
+    35200
+   ],
+   "r": 2560,
+   "names": [
+    "red wolfhound"
+   ],
+   "note": "spot-safety 2026-12-10: The Roane Wife: the second maiden"
+  },
+  {
+   "id": "spot_200_maiden_3",
+   "kind": "clear",
+   "at": [
+    47720,
+    34240
+   ],
+   "r": 2560,
+   "names": [
+    "red wolfhound"
+   ],
+   "note": "spot-safety 2026-12-10: The Roane Wife: the third maiden, the skinners"
+  },
+  {
+   "id": "spot_200_fereinn",
+   "kind": "clear",
+   "at": [
+    49040,
+    28200
+   ],
+   "r": 3120,
+   "names": [
+    "red wolfhound",
+    "red wolfhound alpha",
+    "nofier",
+    "parthanan"
+   ],
+   "note": "spot-safety 2026-12-10: The Lesser of Two Evils: Fereinn and the shore road"
+  },
+  {
+   "id": "spot_200_sprites",
+   "kind": "clear",
+   "at": [
+    32720,
+    38000
+   ],
+   "r": 2600,
+   "names": [
+    "moss sheerie",
+    "red wolfhound",
+    "red wolfhound alpha"
+   ],
+   "note": "spot-safety 2026-12-10: Beautiful Music: the anger sprites"
+  },
+  {
+   "id": "spot_200_snares",
+   "kind": "clear",
+   "at": [
+    57600,
+    40800
+   ],
+   "r": 2600,
+   "names": [
+    "dew sheerie",
+    "rock sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: Beautiful Music: the trapper's snares"
+  },
+  {
+   "id": "spot_200_blackthorn",
+   "kind": "clear",
+   "at": [
+    26760,
+    29560
+   ],
+   "r": 2880,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: The Changeling / Until Spring: the blackthorn fort"
+  },
+  {
+   "id": "spot_200_changeling",
+   "kind": "clear",
+   "at": [
+    27080,
+    30160
+   ],
+   "r": 2880,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: The Changeling: the fort's lunantishee and the meeting in the thicket"
+  },
+  {
+   "id": "spot_200_spring_gap",
+   "kind": "clear",
+   "at": [
+    25920,
+    29240
+   ],
+   "r": 2600,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: Until Spring: the fort's west gap"
+  },
+  {
+   "id": "spot_200_thorn_kill",
+   "kind": "clear",
+   "at": [
+    28000,
+    26480
+   ],
+   "r": 2600,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: The Lady of the Blackthorn: the walking thorns"
+  },
+  {
+   "id": "spot_200_poiara",
+   "kind": "clear",
+   "at": [
+    55040,
+    22480
+   ],
+   "r": 2840,
+   "names": [
+    "fog wraith",
+    "ghastly siabra",
+    "parthanan",
+    "wailing wraith"
+   ],
+   "note": "spot-safety 2026-12-10: Lights in the Grey Wood: Poiara and the haystack"
+  },
+  {
+   "id": "spot_200_mudmen",
+   "kind": "clear",
+   "at": [
+    49520,
+    20000
+   ],
+   "r": 2600,
+   "names": [
+    "fog wraith",
+    "ghastly siabra",
+    "wailing wraith"
+   ],
+   "note": "spot-safety 2026-12-10: The Watch's New Armour: the cart's mudmen on the shore road"
+  },
+  {
+   "id": "spot_200_tir_west",
+   "kind": "clear",
+   "at": [
+    23120,
+    45120
+   ],
+   "r": 2800,
+   "names": [
+    "large eirebug",
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: Tir na mBeo's west side: Reidie, Tavie"
+  },
+  {
+   "id": "spot_200_tir_east",
+   "kind": "clear",
+   "at": [
+    24080,
+    45680
+   ],
+   "r": 2600,
+   "names": [
+    "large eirebug"
+   ],
+   "note": "spot-safety 2026-12-10: Sadhbh the Lorewoman"
+  },
+  {
+   "id": "spot_200_dervla",
+   "kind": "clear",
+   "at": [
+    23360,
+    46640
+   ],
+   "r": 2600,
+   "names": [
+    "large eirebug"
+   ],
+   "note": "spot-safety 2026-12-10: Dervla"
+  },
+  {
+   "id": "spot_200_spraggonoll",
+   "kind": "clear",
+   "at": [
+    12800,
+    46000
+   ],
+   "r": 2600,
+   "names": [
+    "large eirebug"
+   ],
+   "note": "spot-safety 2026-12-10: Wind (classic): the spraggonoll"
+  },
+  {
+   "id": "spot_200_little_graves",
+   "kind": "clear",
+   "at": [
+    14800,
+    62400
+   ],
+   "r": 2960,
+   "names": [
+    "large eirebug"
+   ],
+   "note": "spot-safety 2026-12-10: The Light Coffin / The Sexton's Supper"
+  },
+  {
+   "id": "spot_200_new_stones",
+   "kind": "clear",
+   "at": [
+    15280,
+    63200
+   ],
+   "r": 2600,
+   "names": [
+    "large eirebug"
+   ],
+   "note": "spot-safety 2026-12-10: The Sexton's Supper: the new-cut stones"
+  },
+  {
+   "id": "spot_200_gormla",
+   "kind": "clear",
+   "at": [
+    30880,
+    45120
+   ],
+   "r": 2600,
+   "names": [
+    "moss sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: Gormla's nets"
+  },
+  {
+   "id": "spot_200_eoghan",
+   "kind": "clear",
+   "at": [
+    63120,
+    15040
+   ],
+   "r": 2800,
+   "names": [
+    "fog wraith",
+    "ghastly siabra",
+    "mourning shade",
+    "siabra revenant",
+    "wailing wraith"
+   ],
+   "note": "spot-safety 2026-12-10: Eoghan's errand (Connacht)"
+  },
+  {
+   "id": "spot_200_war_stone",
+   "kind": "clear",
+   "at": [
+    54480,
+    50480
+   ],
+   "r": 2600,
+   "names": [
+    "dew sheerie",
+    "rock sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: What the Roane Saw: the war-stone"
+  },
+  {
+   "id": "spot_200_war_camp_east",
+   "kind": "clear",
+   "at": [
+    53520,
+    47520
+   ],
+   "r": 2600,
+   "names": [
+    "dew sheerie",
+    "rock sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: Scouting the War Camp: the camp's east side"
+  },
+  {
+   "id": "spot_200_war_camp_rise",
+   "kind": "clear",
+   "at": [
+    53920,
+    44640
+   ],
+   "r": 2600,
+   "names": [
+    "dew sheerie",
+    "rock sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: Scouting the War Camp: the rise north-east of the camp"
+  },
+  {
+   "id": "spot_200_captives",
+   "kind": "clear",
+   "at": [
+    43440,
+    59120
+   ],
+   "r": 2600,
+   "names": [
+    "dergan fury",
+    "dergan sergeant"
+   ],
+   "note": "spot-safety 2026-12-10: The Roane Captives: the pens"
+  },
+  {
+   "id": "spot_200_oath_stones",
+   "kind": "clear",
+   "at": [
+    52000,
+    55840
+   ],
+   "r": 3000,
+   "names": [
+    "dew sheerie",
+    "rock sheerie"
+   ],
+   "note": "spot-safety 2026-12-10: The Oath-Stones / Nobody's Son"
+  },
+  {
+   "id": "spot_200_wolf_0",
+   "kind": "clear",
+   "at": [
+    26760,
+    29560
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_1",
+   "kind": "clear",
+   "at": [
+    26160,
+    29560
+   ],
+   "r": 1300,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_2",
+   "kind": "clear",
+   "at": [
+    27440,
+    29920
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_3",
+   "kind": "clear",
+   "at": [
+    26720,
+    30400
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_4",
+   "kind": "clear",
+   "at": [
+    25920,
+    29240
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_5",
+   "kind": "clear",
+   "at": [
+    26920,
+    41480
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_6",
+   "kind": "clear",
+   "at": [
+    33240,
+    41400
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_7",
+   "kind": "clear",
+   "at": [
+    48720,
+    36480
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_8",
+   "kind": "clear",
+   "at": [
+    48000,
+    35200
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_9",
+   "kind": "clear",
+   "at": [
+    47720,
+    34240
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_10",
+   "kind": "clear",
+   "at": [
+    54640,
+    36840
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_11",
+   "kind": "clear",
+   "at": [
+    54080,
+    36200
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_12",
+   "kind": "clear",
+   "at": [
+    23880,
+    10400
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_13",
+   "kind": "clear",
+   "at": [
+    23440,
+    10840
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_14",
+   "kind": "clear",
+   "at": [
+    20960,
+    13840
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_15",
+   "kind": "clear",
+   "at": [
+    21200,
+    13200
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_16",
+   "kind": "clear",
+   "at": [
+    21600,
+    12800
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_17",
+   "kind": "clear",
+   "at": [
+    18320,
+    15280
+   ],
+   "r": 1420,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_18",
+   "kind": "clear",
+   "at": [
+    17280,
+    16320
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_19",
+   "kind": "clear",
+   "at": [
+    17520,
+    32480
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_20",
+   "kind": "clear",
+   "at": [
+    8560,
+    31840
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_21",
+   "kind": "clear",
+   "at": [
+    10000,
+    32240
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_22",
+   "kind": "clear",
+   "at": [
+    23040,
+    45040
+   ],
+   "r": 1340,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_23",
+   "kind": "clear",
+   "at": [
+    24080,
+    45680
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_24",
+   "kind": "clear",
+   "at": [
+    10720,
+    35520
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_25",
+   "kind": "clear",
+   "at": [
+    10440,
+    36280
+   ],
+   "r": 1460,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_26",
+   "kind": "clear",
+   "at": [
+    49160,
+    27520
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_27",
+   "kind": "clear",
+   "at": [
+    48880,
+    28880
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_28",
+   "kind": "clear",
+   "at": [
+    55040,
+    22560
+   ],
+   "r": 1340,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_29",
+   "kind": "clear",
+   "at": [
+    46720,
+    40960
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_30",
+   "kind": "clear",
+   "at": [
+    58080,
+    30080
+   ],
+   "r": 1580,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_31",
+   "kind": "clear",
+   "at": [
+    13200,
+    3200
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_32",
+   "kind": "clear",
+   "at": [
+    32720,
+    38000
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_33",
+   "kind": "clear",
+   "at": [
+    49520,
+    20000
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_34",
+   "kind": "clear",
+   "at": [
+    33200,
+    30200
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_35",
+   "kind": "clear",
+   "at": [
+    18080,
+    9440
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_36",
+   "kind": "clear",
+   "at": [
+    18200,
+    5600
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_wolf_37",
+   "kind": "clear",
+   "at": [
+    12800,
+    46000
+   ],
+   "r": 1220,
+   "names": [
+    "lough wolf"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' lough wolves, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_shore_point",
+   "kind": "clear",
+   "at": [
+    11000,
+    37000
+   ],
+   "r": 480,
+   "names": [
+    "veil wisp",
+    "faerie beetle"
+   ],
+   "note": "spot-safety 2026-12-10: the mere_shore line's south point"
+  },
+  {
+   "id": "spot_200_blue_0",
+   "kind": "clear",
+   "at": [
+    26760,
+    29560
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_1",
+   "kind": "clear",
+   "at": [
+    26920,
+    41480
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_2",
+   "kind": "clear",
+   "at": [
+    33240,
+    41400
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_3",
+   "kind": "clear",
+   "at": [
+    17520,
+    32480
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle",
+    "melancholic fairy",
+    "veil wisp"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_4",
+   "kind": "clear",
+   "at": [
+    8560,
+    31840
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle",
+    "melancholic fairy",
+    "veil wisp"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_5",
+   "kind": "clear",
+   "at": [
+    10720,
+    35520
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle",
+    "melancholic fairy",
+    "veil wisp"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_6",
+   "kind": "clear",
+   "at": [
+    10440,
+    36280
+   ],
+   "r": 1460,
+   "names": [
+    "faerie beetle",
+    "melancholic fairy",
+    "veil wisp"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_7",
+   "kind": "clear",
+   "at": [
+    55040,
+    22560
+   ],
+   "r": 1340,
+   "names": [
+    "mist wraith"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_8",
+   "kind": "clear",
+   "at": [
+    26160,
+    29560
+   ],
+   "r": 1300,
+   "names": [
+    "faerie beetle"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_9",
+   "kind": "clear",
+   "at": [
+    27440,
+    29920
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_10",
+   "kind": "clear",
+   "at": [
+    26720,
+    30400
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_11",
+   "kind": "clear",
+   "at": [
+    10000,
+    32240
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle",
+    "melancholic fairy",
+    "veil wisp"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_12",
+   "kind": "clear",
+   "at": [
+    32720,
+    38000
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_13",
+   "kind": "clear",
+   "at": [
+    49520,
+    20000
+   ],
+   "r": 1220,
+   "names": [
+    "mist wraith"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_14",
+   "kind": "clear",
+   "at": [
+    33200,
+    30200
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_15",
+   "kind": "clear",
+   "at": [
+    55200,
+    11880
+   ],
+   "r": 1280,
+   "names": [
+    "empyrean orb"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
+  },
+  {
+   "id": "spot_200_blue_16",
+   "kind": "clear",
+   "at": [
+    25920,
+    29240
+   ],
+   "r": 1220,
+   "names": [
+    "faerie beetle"
+   ],
+   "note": "spot-safety 2026-12-10: the woods' blue wildlife, 30 m off a quest spot"
   }
  ]
 }

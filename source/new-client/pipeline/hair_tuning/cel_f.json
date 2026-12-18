@@ -278,12 +278,17 @@
    "disabled": false,
    "done": "2026-11-07",
    "fit": {
+    "flare": -0.74,
     "fwd": -0.14,
-    "height": 0.37,
+    "height": 0.01,
+    "len": -0.32,
     "size": 0.51,
     "up": -0.55,
-    "width": -0.26
-   }
+    "volume": 2.0,
+    "width": -0.66,
+    "wrap": -0.37
+   },
+   "node": "new_hair_6"
   },
   "hair:Human/Var 7.obj": {
    "copied_from": "bri_f",

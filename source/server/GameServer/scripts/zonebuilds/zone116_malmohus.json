@@ -254,10 +254,10 @@
     "svartalf foister": 2
    }
   },
-  "Temple-Warden Brandr": {
+  "Temple-Warden Vharsk": {
    "from": "drakulv executioner",
    "tier": "purple",
-   "name": "Temple-Warden Brandr",
+   "name": "Temple-Warden Vharsk",
    "size": 1.25,
    "faction": "drakulv",
    "guild": "Warden of the Wyrm-Temple",
@@ -497,8 +497,8 @@
    "r": 480,
    "respawn": 1200,
    "spawn": {
-    "Temple-Warden Brandr": 1,
-    "drakulv attendant": 2
+    "drakulv attendant": 2,
+    "Temple-Warden Vharsk": 1
    },
    "dress": "torch_ring"
   },
@@ -530,7 +530,7 @@
     "svartalf foister",
     "svartalf bloodbinder",
     "Scale-Lord Kariig",
-    "Temple-Warden Brandr"
+    "Temple-Warden Vharsk"
    ]
   },
   {
@@ -561,7 +561,7 @@
     "svartalf foister",
     "svartalf bloodbinder",
     "Scale-Lord Kariig",
-    "Temple-Warden Brandr"
+    "Temple-Warden Vharsk"
    ]
   },
   {
@@ -592,7 +592,7 @@
     "svartalf foister",
     "svartalf bloodbinder",
     "Scale-Lord Kariig",
-    "Temple-Warden Brandr"
+    "Temple-Warden Vharsk"
    ],
    "block": "all"
   },
@@ -628,6 +628,829 @@
    ],
    "r": 160,
    "dress": "torch_ring"
+  },
+  {
+   "id": "mh_a_camp",
+   "kind": "scene",
+   "note": "Halla's camp in the hunters' valley: the camp fire, the hunters' hide rack, two tents, the Oath's banner, Gauti's quench barrel",
+   "at": [
+    40000,
+    20200
+   ],
+   "r": 1200,
+   "props": [
+    [
+     32011,
+     80,
+     120
+    ],
+    [
+     479,
+     -240,
+     -200
+    ],
+    [
+     1600,
+     880,
+     440
+    ],
+    [
+     1600,
+     1040,
+     840
+    ],
+    [
+     4276,
+     320,
+     -80
+    ],
+    [
+     1542,
+     360,
+     -320
+    ]
+   ]
+  },
+  {
+   "id": "mh_a_road_post",
+   "kind": "scene",
+   "note": "The drakulv's post on the Missionary Road: a tent, a crate, their banner",
+   "at": [
+    16520,
+    9120
+   ],
+   "r": 300,
+   "props": [
+    [
+     1600,
+     -200,
+     -160
+    ],
+    [
+     3473,
+     120,
+     80
+    ],
+    [
+     4276,
+     200,
+     -160
+    ]
+   ]
+  },
+  {
+   "id": "mh_a_tally_frame",
+   "kind": "scene",
+   "note": "The forward camp: the tally-keeper's hide on its frame behind the crate stack",
+   "at": [
+    28640,
+    24480
+   ],
+   "r": 40,
+   "props": [
+    [
+     479,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mh_a_north_road",
+   "kind": "clear",
+   "at": [
+    30000,
+    16800
+   ],
+   "r": 2200,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_a_marodor_fire",
+   "kind": "clear",
+   "at": [
+    5800,
+    29680
+   ],
+   "r": 2000,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_a_c_road_post",
+   "kind": "clear",
+   "at": [
+    16560,
+    9200
+   ],
+   "r": 2000,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_a_forward_camp",
+   "kind": "clear",
+   "at": [
+    28800,
+    24640
+   ],
+   "r": 2000,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_a_scout_slope",
+   "kind": "clear",
+   "at": [
+    46000,
+    26920
+   ],
+   "r": 1800,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_a_were_watch",
+   "kind": "clear",
+   "at": [
+    6000,
+    27520
+   ],
+   "r": 1800,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_a_patrol_road",
+   "kind": "clear",
+   "at": [
+    28000,
+    18000
+   ],
+   "r": 1800,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_a_ljornrn_go",
+   "kind": "clear",
+   "at": [
+    5240,
+    28520
+   ],
+   "r": 600,
+   "names": [
+    "Ljornrn"
+   ]
+  },
+  {
+   "id": "mh_a_gunnolf_go",
+   "kind": "clear",
+   "at": [
+    5200,
+    26320
+   ],
+   "r": 600,
+   "names": [
+    "Gunnolf"
+   ]
+  },
+  {
+   "id": "mh_b_rite_flame",
+   "kind": "scene",
+   "note": "The drakulv rite-fire on the lines: a fire inside its ring of torches",
+   "at": [
+    36200,
+    36200
+   ],
+   "r": 40,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mh_lines_west",
+   "kind": "clear",
+   "at": [
+    26000,
+    34400
+   ],
+   "r": 1800,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_groa_road",
+   "kind": "clear",
+   "at": [
+    33600,
+    15600
+   ],
+   "r": 2000,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_rite_fire",
+   "kind": "clear",
+   "at": [
+    35800,
+    36080
+   ],
+   "r": 2000,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_steinolf_go",
+   "kind": "clear",
+   "at": [
+    35880,
+    36960
+   ],
+   "r": 600,
+   "names": [
+    "Steinolf"
+   ]
+  },
+  {
+   "id": "mh_binders",
+   "kind": "clear",
+   "at": [
+    56080,
+    24600
+   ],
+   "r": 2200,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_steps_west",
+   "kind": "clear",
+   "at": [
+    24000,
+    46000
+   ],
+   "r": 1800,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_foist_road",
+   "kind": "clear",
+   "at": [
+    51640,
+    16840
+   ],
+   "r": 1800,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_foist_east",
+   "kind": "clear",
+   "at": [
+    56800,
+    15200
+   ],
+   "r": 1800,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_forge",
+   "kind": "clear",
+   "at": [
+    58720,
+    5920
+   ],
+   "r": 2000,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_rider_road",
+   "kind": "clear",
+   "at": [
+    36160,
+    17440
+   ],
+   "r": 1800,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_pen",
+   "kind": "clear",
+   "at": [
+    20480,
+    37800
+   ],
+   "r": 2800,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_disciple_rock",
+   "kind": "clear",
+   "at": [
+    16000,
+    48000
+   ],
+   "r": 1800,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_lair_lip",
+   "kind": "clear",
+   "at": [
+    23400,
+    53400
+   ],
+   "r": 1800,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_temple_steps",
+   "kind": "clear",
+   "at": [
+    32000,
+    49000
+   ],
+   "r": 2000,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_temple_flat",
+   "kind": "clear",
+   "at": [
+    34000,
+    51800
+   ],
+   "r": 1800,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_road_tents",
+   "kind": "clear",
+   "at": [
+    19800,
+    5680
+   ],
+   "r": 2200,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_ambush_road",
+   "kind": "clear",
+   "at": [
+    23200,
+    21040
+   ],
+   "r": 1800,
+   "names": [
+    "scaled varg yearling",
+    "scaled varg snarler",
+    "enraged mara",
+    "venomous tree crawler",
+    "backwoods marodor",
+    "drakulv missionary",
+    "patrolling drakulv",
+    "drakulv armguard",
+    "drakulv axehand",
+    "drakulv sacrificer",
+    "drakulv attendant",
+    "drakulv protector",
+    "drakulv executioner",
+    "drakulv disciple",
+    "drakulv soultrapper",
+    "svartalf infiltrator",
+    "svartalf foister",
+    "svartalf bloodbinder"
+   ]
+  },
+  {
+   "id": "mh_c_groa_fire",
+   "kind": "scene",
+   "note": "Halla's camp: Volva Groa's own small fire on the west bank",
+   "at": [
+    38680,
+    20280
+   ],
+   "r": 40,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ]
+   ]
   }
  ]
 }

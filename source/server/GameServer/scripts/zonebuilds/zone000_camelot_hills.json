@@ -1071,8 +1071,8 @@
    "kind": "patrol",
    "route": [
     [
-     53200,
-     39800
+     51200,
+     37800
     ],
     [
      50400,
@@ -1133,10 +1133,7 @@
    ],
    "r": 400,
    "respawn": 300,
-   "spawn": {
-    "manes demon": 6,
-    "grumoz demon": 1
-   }
+   "spawn": {}
   },
   {
    "id": "df_spill",
@@ -1280,8 +1277,8 @@
    "kind": "scene",
    "note": "What the Tomb Keeps: Caddoc's cold camp below the tomb",
    "at": [
-    52000,
-    41400
+    53000,
+    43200
    ],
    "r": 160,
    "dress": "lookouts",
@@ -1614,6 +1611,615 @@
      40
     ]
    ]
+  },
+  {
+   "id": "grove_west_clear",
+   "kind": "clear",
+   "at": [
+    28120,
+    60080
+   ],
+   "r": 800,
+   "names": [
+    "filidh",
+    "brownie nomad",
+    "bear",
+    "small bear",
+    "adder",
+    "grass snake"
+   ],
+   "note": "Spears at the Grove: the grove's west path, where Aithne holds the dead off"
+  },
+  {
+   "id": "door_north_clear",
+   "kind": "clear",
+   "at": [
+    51040,
+    52080
+   ],
+   "r": 720,
+   "names": [
+    "manes demon",
+    "boulderling",
+    "Weakened demon"
+   ],
+   "note": "The Name at the Door: the tower's north side, where Ysgarel comes up"
+  },
+  {
+   "id": "fielath_gone",
+   "kind": "clear",
+   "at": [
+    50280,
+    52600
+   ],
+   "r": 320,
+   "names": [
+    "Fielath"
+   ],
+   "note": "The Cracked Door brings its own Fielath now (seen off once, and gone - The Name at the Door says so)"
+  },
+  {
+   "id": "door_torches",
+   "kind": "scene",
+   "at": [
+    50880,
+    52240
+   ],
+   "r": 280,
+   "props": [
+    [
+     1561,
+     -200,
+     -160
+    ],
+    [
+     1561,
+     200,
+     -160
+    ],
+    [
+     1561,
+     -240,
+     120
+    ],
+    [
+     1561,
+     240,
+     120
+    ],
+    [
+     1561,
+     0,
+     260
+    ]
+   ],
+   "note": "The Name at the Door: the Watch's torches round the door"
+  },
+  {
+   "id": "tower_top_clear",
+   "kind": "clear",
+   "at": [
+    50240,
+    55560
+   ],
+   "r": 600,
+   "names": [
+    "manes demon",
+    "boulderling"
+   ],
+   "note": "The Name at the Door: the fallen tower top, Cynwal's daybook"
+  },
+  {
+   "id": "hewer_clear",
+   "kind": "clear",
+   "at": [
+    58080,
+    16800
+   ],
+   "r": 1000,
+   "names": [
+    "hound of the Difwych",
+    "black wolf",
+    "gray wolf",
+    "adder"
+   ],
+   "note": "The Last Huntsman: the high heath where Llwydawg the Hewer comes"
+  },
+  {
+   "id": "boar_pool_clear",
+   "kind": "clear",
+   "at": [
+    43600,
+    56080
+   ],
+   "r": 1200,
+   "block": "all",
+   "names": [],
+   "note": "The Twrch Trwyth: the beach where the river opens out below the barrow hills"
+  },
+  {
+   "id": "boar_run_clear",
+   "kind": "clear",
+   "at": [
+    45600,
+    59000
+   ],
+   "r": 1800,
+   "names": [
+    "bear",
+    "small bear",
+    "grass snake",
+    "adder",
+    "brownie nomad"
+   ],
+   "note": "The Twrch Trwyth: the west bank he runs down for the sea"
+  },
+  {
+   "id": "three_notes_stones",
+   "kind": "scene",
+   "at": [
+    9040,
+    7840
+   ],
+   "r": 400,
+   "props": [
+    [
+     1468,
+     0,
+     -300
+    ],
+    [
+     1469,
+     280,
+     160
+    ],
+    [
+     1470,
+     -280,
+     160
+    ]
+   ],
+   "note": "The Three Notes: the three stones of the ring the brothers hold their notes at"
+  },
+  {
+   "id": "deep_hall_ring",
+   "kind": "scene",
+   "note": "The Three Notes: the Brothers of the Deep Hall's new ring of stones on the north-west downs, with their fire: the fire and three low flat stones opposite the three standing ones (not a dress's ring of six - review_ch_late_2: nine stones and nothing marked out the three)",
+   "at": [
+    9040,
+    7840
+   ],
+   "r": 280,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1471,
+     0,
+     300
+    ],
+    [
+     1471,
+     -260,
+     -150
+    ],
+    [
+     1471,
+     260,
+     -150
+    ]
+   ]
+  },
+  {
+   "id": "audit_0_1a",
+   "kind": "clear",
+   "at": [
+    53000,
+    43200
+   ],
+   "r": 2600,
+   "names": [
+    "rotting zombie",
+    "undead filidh"
+   ],
+   "note": "spot-safety audit 2026-12-10: tomb_keeps, ch_mid_back_by_dark"
+  },
+  {
+   "id": "audit_0_1a_blue",
+   "kind": "clear",
+   "at": [
+    53000,
+    43200
+   ],
+   "r": 1400,
+   "names": [
+    "large skeleton",
+    "putrid zombie",
+    "skeleton",
+    "spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10: tomb_keeps, ch_mid_back_by_dark"
+  },
+  {
+   "id": "audit_0_2",
+   "kind": "clear",
+   "at": [
+    50240,
+    12720
+   ],
+   "r": 2720,
+   "names": [
+    "Difwych huntsman",
+    "hound of the Difwych",
+    "Cyfwlch Difwych"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_arthurs_huntsmen, ch_hunt_never_ended"
+  },
+  {
+   "id": "audit_0_3a",
+   "kind": "clear",
+   "at": [
+    49440,
+    55040
+   ],
+   "r": 2600,
+   "names": [
+    "manes demon"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_cq_frip"
+  },
+  {
+   "id": "audit_0_3b",
+   "kind": "clear",
+   "at": [
+    50240,
+    55400
+   ],
+   "r": 2600,
+   "names": [
+    "manes demon"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_cq_frip, ch_name_at_door"
+  },
+  {
+   "id": "audit_0_3c",
+   "kind": "clear",
+   "at": [
+    50320,
+    52800
+   ],
+   "r": 2640,
+   "names": [
+    "manes demon"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_cracked_door"
+  },
+  {
+   "id": "audit_0_3d",
+   "kind": "clear",
+   "at": [
+    50920,
+    52120
+   ],
+   "r": 2600,
+   "names": [
+    "manes demon",
+    "rotting zombie",
+    "undead filidh"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_name_at_door"
+  },
+  {
+   "id": "audit_0_3e",
+   "kind": "clear",
+   "at": [
+    52200,
+    51640
+   ],
+   "r": 240,
+   "names": [
+    "Weakened demon"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_cracked_door, ch_name_at_door (the DB's own, by the Watch)"
+  },
+  {
+   "id": "audit_0_4",
+   "kind": "clear",
+   "at": [
+    56680,
+    44920
+   ],
+   "r": 2600,
+   "names": [
+    "rotting zombie",
+    "undead filidh"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_dead_wont_lie"
+  },
+  {
+   "id": "audit_0_4_blue",
+   "kind": "clear",
+   "at": [
+    56680,
+    44920
+   ],
+   "r": 1400,
+   "names": [
+    "spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_dead_wont_lie"
+  },
+  {
+   "id": "audit_0_5",
+   "kind": "clear",
+   "at": [
+    51320,
+    29960
+   ],
+   "r": 2600,
+   "names": [
+    "Difwych huntsman",
+    "hound of the Difwych"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_arthurs_huntsmen"
+  },
+  {
+   "id": "audit_0_6_camp",
+   "kind": "clear",
+   "at": [
+    39400,
+    21400
+   ],
+   "r": 640,
+   "names": [
+    "bandit henchman",
+    "bandit lieutenant",
+    "bandit thaumaturge"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_cq_bounty, ch_red_seal - the camp's out-of-band members"
+  },
+  {
+   "id": "audit_0_7",
+   "kind": "clear",
+   "at": [
+    30480,
+    25600
+   ],
+   "r": 2720,
+   "names": [
+    "Ygwrch Gyrg"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_cq_sil"
+  },
+  {
+   "id": "audit_0_9a_blue",
+   "kind": "clear",
+   "at": [
+    36600,
+    49640
+   ],
+   "r": 1400,
+   "names": [
+    "large skeleton",
+    "putrid zombie",
+    "skeleton",
+    "spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_cq_frip et al."
+  },
+  {
+   "id": "audit_0_9b_blue",
+   "kind": "clear",
+   "at": [
+    35520,
+    49920
+   ],
+   "r": 1400,
+   "names": [
+    "large skeleton",
+    "putrid zombie",
+    "skeleton",
+    "spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_cracked_door"
+  },
+  {
+   "id": "audit_0_9c_blue",
+   "kind": "clear",
+   "at": [
+    36560,
+    50800
+   ],
+   "r": 1720,
+   "names": [
+    "large skeleton",
+    "putrid zombie",
+    "skeleton",
+    "spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_cq_frip, ch_old_fort"
+  },
+  {
+   "id": "audit_0_9d_blue",
+   "kind": "clear",
+   "at": [
+    36080,
+    51840
+   ],
+   "r": 1400,
+   "names": [
+    "large skeleton",
+    "putrid zombie",
+    "skeleton",
+    "spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_cq_sacrifice"
+  },
+  {
+   "id": "audit_0_10",
+   "kind": "clear",
+   "at": [
+    47440,
+    47720
+   ],
+   "r": 3000,
+   "names": [
+    "manes demon"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_dead_wont_lie"
+  },
+  {
+   "id": "audit_0_10_blue",
+   "kind": "clear",
+   "at": [
+    47440,
+    47720
+   ],
+   "r": 1800,
+   "names": [
+    "large skeleton",
+    "putrid zombie",
+    "skeleton",
+    "spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_dead_wont_lie"
+  },
+  {
+   "id": "audit_0_13_blue",
+   "kind": "clear",
+   "at": [
+    40240,
+    40480
+   ],
+   "r": 1400,
+   "names": [
+    "large skeleton",
+    "putrid zombie",
+    "skeleton",
+    "spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_dead_wont_lie"
+  },
+  {
+   "id": "audit_0_11a",
+   "kind": "clear",
+   "at": [
+    26480,
+    17840
+   ],
+   "r": 2720,
+   "names": [
+    "Lady Leana"
+   ],
+   "note": "spot-safety audit 2026-12-10: bell_price"
+  },
+  {
+   "id": "audit_0_11b",
+   "kind": "clear",
+   "at": [
+    23600,
+    16800
+   ],
+   "r": 2600,
+   "names": [
+    "Lady Leana"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_kings_deer"
+  },
+  {
+   "id": "audit_0_12",
+   "kind": "clear",
+   "at": [
+    53800,
+    22600
+   ],
+   "r": 400,
+   "names": [
+    "Difwych huntsman"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_arthurs_huntsmen - the camp's out-of-band member"
+  },
+  {
+   "id": "audit_0_14a",
+   "kind": "clear",
+   "at": [
+    28800,
+    9840
+   ],
+   "r": 2600,
+   "names": [
+    "Dwarven Priest"
+   ],
+   "note": "spot-safety audit 2026-12-10: pilgrims"
+  },
+  {
+   "id": "audit_0_14b",
+   "kind": "clear",
+   "at": [
+    28000,
+    10080
+   ],
+   "r": 2600,
+   "names": [
+    "Dwarven Priest"
+   ],
+   "note": "spot-safety audit 2026-12-10: pilgrims"
+  },
+  {
+   "id": "audit_0_15",
+   "kind": "clear",
+   "at": [
+    51440,
+    46880
+   ],
+   "r": 2760,
+   "names": [
+    "rotting zombie",
+    "undead filidh"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_mid_singers_ring"
+  },
+  {
+   "id": "audit_0_16",
+   "kind": "clear",
+   "at": [
+    47200,
+    20800
+   ],
+   "r": 2600,
+   "names": [
+    "hound of the Difwych"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_ants_in_the_furrow"
+  },
+  {
+   "id": "audit_0_17",
+   "kind": "clear",
+   "at": [
+    44040,
+    53400
+   ],
+   "r": 2600,
+   "names": [
+    "manes demon"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_mid_masons_stones"
+  },
+  {
+   "id": "audit_0_18",
+   "kind": "clear",
+   "at": [
+    28000,
+    32000
+   ],
+   "r": 2600,
+   "names": [
+    "zombie farmer"
+   ],
+   "note": "spot-safety audit 2026-12-10: ch_little_green_legs"
   }
  ]
 }

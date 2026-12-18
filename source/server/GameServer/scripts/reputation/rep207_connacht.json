@@ -237,7 +237,21 @@
   "cn_close_the_gate": "fianna_druim_ligen",
   "cn_salmon_of_knowledge": "order_of_the_rowan",
   "cn_fire_carrier:rowan": "order_of_the_rowan",
-  "wickerman:spy": "fianna_druim_ligen"
+  "wickerman:spy": "fianna_druim_ligen",
+  "cn_beetle_ring": "fianna_druim_ligen",
+  "cn_whelps": "fianna_druim_ligen",
+  "cn_dullahan": "fianna_druim_ligen",
+  "cn_cq_cristin": "fianna_druim_ligen",
+  "cn_cq_straw": "fianna_druim_ligen",
+  "cn_cq_fearan": "fianna_druim_ligen",
+  "cn_cq_larylle": "fianna_druim_ligen",
+  "cn_cq_wolves": "order_of_the_rowan",
+  "cn_cq_wand": "order_of_the_rowan",
+  "cn_cq_evan": "order_of_the_rowan",
+  "cn_cq_keara": "order_of_the_rowan",
+  "cn_cq_gogarty": "order_of_the_rowan",
+  "cn_cq_eoghan": "order_of_the_rowan",
+  "cn_rt_mortal_born": "fianna_druim_ligen"
  },
  "events": {
   "connacht_wickermen": "order_of_the_rowan",

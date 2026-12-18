@@ -54,6 +54,8 @@ static var _mutex := Mutex.new()
 static var _manifest = null                 # trees.json, or {} when there is none
 static var _species := {}                    # species -> {near: Array[ArrayMesh], far_mesh, far_mat}
 static var _far_quad: ArrayMesh
+static var _missing_mutex := Mutex.new()
+static var _missing := {}                    # (claude 2026-12-11, bug doc: white trees) textures already reported missing
 
 
 static func _load_manifest() -> Dictionary:
@@ -77,7 +79,20 @@ static func deciduous(sp: String) -> bool:
 ## The species that replaces this original model (its file name without the extension), or "".
 static func species_of(model_file: String) -> String:
 	var m: Dictionary = _load_manifest()
-	return String(m.get("models", {}).get(model_file.get_file().get_basename().to_lower(), ""))
+	var orig := model_file.get_file().get_basename().to_lower()
+	if seasonal and SNOW_ORIG.has(orig):
+		orig = SNOW_ORIG[orig]
+	return String(m.get("models", {}).get(orig, ""))
+
+
+## THE SNOWY PINES GO WITH THE WEATHER (owner 2026-12-18: "replace the permanent snow textures with non snowy
+## versions" - the snow then the weather's): with the seasons on (SkySystem sets `seasonal`), the frosted originals
+## become their green species, and every pine that has a frosted twin wears the twin's leaf picture (and far picture,
+## where the twin's has the same layout) as far as snow lies on it - frosted in a Midgard winter, green in summer,
+## wherever it snows. Takes effect as zones load.
+static var seasonal := true
+const SNOW_ORIG := {"npinea-s": "npinea", "npinetree-s": "npinetree", "npintre-s": "npintre1", "nvrgrn1-s": "vrgrn1"}
+const SNOW_TWIN := {"npinea": "npinea_s", "npinetree": "npinetree_s", "npintre1": "npintre_s", "vrgrn1": "nvrgrn1_s"}
 
 
 static func _near_init() -> void:
@@ -225,9 +240,25 @@ static func _on_ground(xforms: Array[Transform3D], ground: Callable, sink: float
 
 
 static func _texture(file: String, mipmaps := true, compress := false) -> Texture2D:
-	var img := Image.load_from_file(DIR + "/" + file)
+	# (claude 2026-12-11, bug doc: white trees) a picture that isn't there made a white tree - an untextured trunk and
+	# solid white leaf cards (the shader's default texture, no alpha to cut). Try the name's other spellings (lower
+	# case, .png / .jpg / .webp) before giving up, and say once which file is missing; the callers then keep the
+	# original tree instead (_load_species) or leave the bush out (Foliage).
+	var img: Image = null
+	if file != "":
+		var base := file.get_basename()
+		for f in [file, file.to_lower(), base + ".png", base + ".jpg", base + ".webp", base.to_lower() + ".png"]:
+			if FileAccess.file_exists(DIR + "/" + f):
+				img = Image.load_from_file(DIR + "/" + f)
+				if img != null and not img.is_empty():
+					break
 	if img == null or img.is_empty():
-		push_warning("trees: no texture %s" % file)
+		_missing_mutex.lock()                      # (its own lock: build() holds _mutex while it loads a species)
+		var first := not _missing.has(file)
+		_missing[file] = true
+		_missing_mutex.unlock()
+		if first:
+			push_error("trees: missing texture %s/%s - the trees or bushes that use it fall back" % [DIR, file])
 		return null
 	if mipmaps:
 		img.generate_mipmaps()
@@ -246,16 +277,29 @@ static func _load_species(sp: String) -> Dictionary:
 	# (tone, sat: a species held back from the rest - owner 2026-11-17: the far birches "pop too much")
 	var tone := float(d.get("tone", 1.0))
 	var sat := float(d.get("sat", 1.0))
+	# (claude 2026-12-11, bug doc: white trees) no leaf or bark picture: keep the original tree (build() -> false)
+	# rather than draw a white one
+	var leaf_tex := _texture(String(d.get("leaf", "")))
+	var bark_tex := _texture(String(d.get("bark", "")))
+	if leaf_tex == null or bark_tex == null:
+		push_error("trees: species '%s' has no %s picture - drawing the original trees for it" % [sp, "leaf" if leaf_tex == null else "bark"])
+		return {}
 	var leaves := ShaderMaterial.new()
 	leaves.shader = LEAVES_SHADER
-	leaves.set_shader_parameter("albedo_tex", _texture(String(d.leaf)))
+	leaves.set_shader_parameter("albedo_tex", leaf_tex)
 	leaves.set_shader_parameter("tint", Vector3(tint.r, tint.g, tint.b) * tone)
 	leaves.set_shader_parameter("sat", sat)
 	leaves.set_shader_parameter("height", height)
 	leaves.set_shader_parameter("deciduous", 1.0 if deciduous(sp) else 0.0)
+	var twin: Dictionary = m.get("species", {}).get(String(SNOW_TWIN.get(sp, "")), {})
+	if not twin.is_empty():
+		var snow_leaf := _texture(String(twin.get("leaf", "")))
+		if snow_leaf:
+			leaves.set_shader_parameter("snow_leaf_tex", snow_leaf)
+			leaves.set_shader_parameter("has_snow_leaf", true)
 	var bark := ShaderMaterial.new()
 	bark.shader = BARK_SHADER
-	bark.set_shader_parameter("albedo_tex", _texture(String(d.bark)))
+	bark.set_shader_parameter("albedo_tex", bark_tex)
 	bark.set_shader_parameter("height", height)
 	bark.set_shader_parameter("tone", tone * float(d.get("bark_tone", 1.0)))
 	bark.set_shader_parameter("sat", sat)
@@ -277,10 +321,40 @@ static func _load_species(sp: String) -> Dictionary:
 	far.set_shader_parameter("tone", tone)
 	far.set_shader_parameter("sat", sat)
 	far.set_shader_parameter("deciduous", 1.0 if deciduous(sp) else 0.0)
+	if not twin.is_empty() and twin.has("far") and int(twin.far.get("rows", -1)) == int(d.far.get("rows", near.size())) \
+			and int(twin.far.get("views", 8)) == int(d.far.get("views", 8)):
+		var snow_atlas := _texture(String(twin.far.atlas), true, true)
+		if snow_atlas:
+			far.set_shader_parameter("snow_atlas", snow_atlas)
+			far.set_shader_parameter("has_snow_atlas", true)
 	var quad := _far_quad_mesh().duplicate() as ArrayMesh
 	quad.surface_set_material(0, far)
 	return {"near": near, "far_mesh": quad, "far_cards": d.far.cards, "sink": float(d.get("sink", 0.0)), "trunks": trunks,
 			"height": height, "max_ratio": float(d.get("max_ratio", 3.0))}
+
+
+## One remastered tree standing on its own (claude 2026-12-16, owner's bug: "bugged trees" in Shannon Estuary,
+## Connacht ...): the story scenes' thorn trees are server objects of item model 4210 (Spring_TreeWhite), whose
+## picture the client never had - its leaf planes drew as tan slabs. The server's prop is drawn as one of these instead.
+## `height_m` the tree's height; `pick` chooses the variant. Null when the species can't be loaded.
+static func single(sp: String, pick: int, height_m: float) -> Node3D:
+	if "--classic-trees" in OS.get_cmdline_user_args():
+		return null
+	_mutex.lock()
+	var s = _species.get(sp)
+	if s == null:
+		s = _load_species(sp)
+		_species[sp] = s
+	_mutex.unlock()
+	if s.is_empty() or (s.near as Array).is_empty():
+		return null
+	var mi := MeshInstance3D.new()
+	mi.name = "PropTree_" + sp
+	mi.mesh = s.near[posmod(pick, (s.near as Array).size())]
+	var k := height_m / maxf(float(s.height), 1.0)
+	mi.scale = Vector3.ONE * k
+	mi.position.y = -float(s.sink) * k * 0.5
+	return mi
 
 
 ## One variant's glTF: its "bark" and "leaves" meshes as the two surfaces of one mesh.

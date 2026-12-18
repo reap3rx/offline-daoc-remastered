@@ -7973,6 +7973,14 @@ namespace DOL.GS
             if (rgn == null || !GameServer.ServerRules.IsAllowedToZone(this, rgn))
                 return false;
 
+            // (owner 2026-12-13: the Shrouded Isles and the Underground Forest are closed until their zones are built)
+            // every way in - portals, teleporters, zone lines - stops here; staff can still go
+            if (rgn.IsDisabled && changingRegion && Client != null && Client.Account != null && Client.Account.PrivLevel <= 1)
+            {
+                Out.SendMessage("That land is closed for now.", eChatType.CT_System, eChatLoc.CL_SystemWindow);
+                return false;
+            }
+
             if (rgn.GetZone(x, y) == null)
                 return false;
 
@@ -10217,7 +10225,9 @@ namespace DOL.GS
                 Heading = (ushort) DBCharacter.Direction;
                 CurrentRegionID = (ushort) DBCharacter.Region; // Sets `Region` too.
 
-                if (CurrentRegion == null || CurrentRegion.GetZone(m_x, m_y) == null)
+                // (owner 2026-12-13) a character left in a closed land (the Shrouded Isles) wakes at its bind point
+                if (CurrentRegion == null || CurrentRegion.GetZone(m_x, m_y) == null ||
+                    (CurrentRegion.IsDisabled && WorldMgr.GetRegion((ushort) DBCharacter.BindRegion) is { IsDisabled: false }))
                 {
                     log.WarnFormat("Invalid region/zone on char load ({0}): x={1} y={2} z={3} reg={4}; moving to bind point.", DBCharacter.Name, X, Y, Z, DBCharacter.Region);
                     m_x = DBCharacter.BindXpos;

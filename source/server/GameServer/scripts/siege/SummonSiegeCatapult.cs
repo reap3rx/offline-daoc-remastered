@@ -9,6 +9,8 @@ namespace DOL.GS.Spells
 	    public SummonSiegeCatapult(GameLiving caster, Spell spell, SpellLine line)
             : base(caster, spell, line) { }
 
+        private Point3D _spot; // (claude 2026-12-13, siege controls) where the engine is set up
+
         public override bool StartSpell(GameLiving target)
         {
             if (!Caster.CurrentZone.IsOF || Caster.CurrentRegion.IsDungeon)
@@ -16,6 +18,14 @@ namespace DOL.GS.Spells
 			    MessageToCaster("You cannot use siege weapons here!", PacketHandler.eChatType.CT_SpellResisted);
 			    return false;
 		    }
+            // (claude 2026-12-13, siege controls) set up where the client chose (/siegeplace), within 20 m - or at the
+            // caster's feet as always when no point was sent
+            if (!PlayerSiegeControls.TryTakePlacement(Caster, out _spot, out string placeError))
+            {
+                MessageToCaster(placeError, PacketHandler.eChatType.CT_SpellResisted);
+                return false;
+            }
+
             
             foreach (AbstractArea area in Caster.CurrentAreas)
             {
@@ -31,7 +41,7 @@ namespace DOL.GS.Spells
 
             //Only allow one treb/catapult in the radius
             ushort catapultSummonRadius = 500;
-			foreach (GameNPC npc in Caster.GetNPCsInRadius(catapultSummonRadius))
+			foreach (GameNPC npc in WorldMgr.GetNPCsCloseToSpot(Caster.CurrentRegionID, _spot, catapultSummonRadius)) // (claude 2026-12-13, siege controls) around the spot
 			{
 				if (npc is GameSiegeCatapult)
 				{
@@ -54,18 +64,18 @@ namespace DOL.GS.Spells
             base.ApplyEffectOnTarget(target);
             
             GameSiegeCatapult cat = new GameSiegeCatapult();
-            cat.X = Caster.X;
-            cat.Y = Caster.Y;
-            cat.Z = Caster.Z;
-            cat.Heading = Caster.Heading;
+            Point3D spot = _spot ?? new Point3D(Caster.X, Caster.Y, Caster.Z); // (claude 2026-12-13, siege controls)
+            cat.X = spot.X;
+            cat.Y = spot.Y;
+            cat.Z = spot.Z;
+            cat.Heading = PlayerSiegeControls.PlacedHeading(Caster, spot);
             cat.CurrentRegion = Caster.CurrentRegion;
             cat.Model = 0xA26;
             cat.Level = 3;
             cat.Name = "catapult";
             cat.Realm = Caster.Realm;
             cat.AddToWorld();
-            if(Caster is GamePlayer player)
-                cat.TakeControl(player);
+            PlayerSiegeControls.ControlIfNear(cat, Caster); // (claude 2026-12-13, siege controls) placed away: walk to it
             
         }
 

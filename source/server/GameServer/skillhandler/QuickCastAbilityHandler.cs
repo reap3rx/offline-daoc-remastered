@@ -40,13 +40,8 @@ namespace DOL.GS.SkillHandler
 		/// <param name="player">The player that used the ability</param>
 		public void Execute(Ability ab, GamePlayer player)
 		{									
-			// Cannot change QC state if already casting a spell (can't turn it off!)
-			if(player.CurrentSpellHandler != null)
-			{
-                player.Out.SendMessage(LanguageMgr.GetTranslation(player.Client.Account.Language, "Skill.Ability.QuickCast.CannotUseIsCasting"), eChatType.CT_System, eChatLoc.CL_SystemWindow);
-                return;
-			}
-
+			// (claude 2026-12-11, bug doc: quickcast toggle) A toggle: on until used again. It can be flipped at any time -
+			// mid-cast, in melee, with no 30 s wait (a spell already started keeps the state it began with: SpellHandler).
 			QuickCastECSGameEffect quickcast = (QuickCastECSGameEffect)EffectListService.GetAbilityEffectOnTarget(player, eEffect.QuickCast);
 			if (quickcast!=null)
 			{
@@ -61,25 +56,8 @@ namespace DOL.GS.SkillHandler
                 return;
 			}
 
-			// Can't quick cast if in attack mode
-			if(player.attackComponent.AttackState)
-			{
-                player.Out.SendMessage(LanguageMgr.GetTranslation(player.Client.Account.Language, "Skill.Ability.QuickCast.CannotUseInMeleeCombat"), eChatType.CT_System, eChatLoc.CL_SystemWindow);
-                return;
-			}
-
-			long quickcastChangeTick = player.TempProperties.GetProperty<long>(GamePlayer.QUICK_CAST_CHANGE_TICK);
-			long changeTime = player.CurrentRegion.Time - quickcastChangeTick;
-			if(changeTime < DISABLE_DURATION)
-			{
-                player.Out.SendMessage(LanguageMgr.GetTranslation(player.Client.Account.Language, "Skill.Ability.QuickCast.CannotUseChangeTick", ((DISABLE_DURATION - changeTime) / 1000)), eChatType.CT_System, eChatLoc.CL_SystemWindow);
-                //30 sec is time between 2 quick cast 
-				return;
-			}
-
-			//TODO: more checks in this order
-
-			//player.DisableSkill(ab,DURATION / 10);
+			// (the old melee and 30 s change-time checks are gone with the one-shot design - claude 2026-12-11, bug doc: quickcast toggle)
+			player.RemoveDisabledSkill(ab);   // (a stale old-style 30 s lockout from before the change)
 
 			ECSGameEffectFactory.Create(new(player, QuickCastECSGameEffect.DURATION, 1), static (in i) => new QuickCastECSGameEffect(i));
 		}

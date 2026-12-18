@@ -143,7 +143,7 @@ namespace DOL.GS.PropertyCalc
                 speedIncrease = mountedBot.PersonalMountSpeedFactor;
             if (living is GameBot && GameRelic.IsPlayerCarryingRelic(living))
                 speedIncrease = Math.Min(speedIncrease, 1.0);
-            return (int) Math.Round(maxSpeedBase * speedIncrease);
+            return (int) Math.Round(maxSpeedBase * speedIncrease * WeatherEffects.SpeedMult(living) * DynamicEvents.StageRuntime.CarrySpeed(living));   // (deep snow, a gale: WeatherEffects; an event's carrier: DynamicEventMarks)
         }
     }
 }

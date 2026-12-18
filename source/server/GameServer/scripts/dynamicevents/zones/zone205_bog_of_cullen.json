@@ -2,7 +2,7 @@
  "zone": 205,
  "region": 200,
  "name": "Bog of Cullen",
- "lore": "The Bog of Cullen: Siopa and Alainn Bin on the edges of a bog where the lights walk at night. The Glimmer has taken the Gemstone Tower in the middle of it, Cliodna's old tower, and the gems in its walls send its lights out over the water. The siabra guide them; the Order of the Azure has come down the north road to burn the bog; and Badb, the battle-crow, has settled on her mound to feed on the war.",
+ "lore": "The Bog of Cullen: Siopa and Alainn Bin on the edges of a bog where the lights walk at night. The Glimmer holds the Gemstone Tower in the middle of it, Cliodna's old tower, and the gems in its walls send its lights out over the water. The siabra guide them; the Order of the Azure has come down the north road to burn the bog; and Badb, the battle-crow, has settled on the old watch-tower to feed on the war.",
  "chains": [
   {
    "id": "bog_of_cullen_waterwalkers",
@@ -128,8 +128,8 @@
      "objective": "Drive the siabra waterwalkers off the road to Siopa",
      "announce": "With The Siabra Waterwalkers lost, the siabra waterwalkers have spread down onto the road to Siopa and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      554,
-      665,
+      455,
+      690,
       122.2
      ],
      "radius": 70,
@@ -158,8 +158,8 @@
       "name": "Siabra waterwalker warleader",
       "level": 48,
       "pos": [
-       554,
-       665,
+       455,
+       690,
        122.2
       ],
       "health_mult": 2
@@ -178,21 +178,21 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Cormac, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Cormac has come out to set the road to Siopa right. The siabra waterwalkers are coming back for it!",
+     "objective": "Protect Roadwarden Lomman, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Lomman has come out to set the road to Siopa right. The siabra waterwalkers are coming back for it!",
      "center": [
-      554,
-      665,
+      455,
+      690,
       122.2
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Cormac",
+      "name": "Roadwarden Lomman",
       "level": 47,
       "pos": [
-       554,
-       665,
+       455,
+       690,
        122.2
       ],
       "health_mult": 10,
@@ -204,18 +204,18 @@
       "count": 2,
       "from": [
        [
-        614,
-        695,
-        125.3
-       ],
-       [
-        504,
-        705,
+        515,
+        720,
         122.2
        ],
        [
-        564,
-        605,
+        405,
+        730,
+        122.2
+       ],
+       [
+        465,
+        630,
         122.2
        ]
       ],
@@ -240,7 +240,7 @@
      },
      "thanks": "\"That's done - the road to Siopa is safe again. Thank you.\"",
      "success": "The siabra waterwalkers break and scatter. The road to Siopa is open again.",
-     "fail": "Roadwarden Cormac falls, and the siabra waterwalkers take the road back.",
+     "fail": "Roadwarden Lomman falls, and the siabra waterwalkers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -273,9 +273,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Tomas the Peat-Cutter",
-     "objective": "Protect Tomas the Peat-Cutter, who is loading his peat cart",
-     "announce": "Ciaran has cut too deep into the bog, and what was under the peat is crawling out. Hold it off while he loads his cart.",
+     "name": "Protect Dimma the Peat-Cutter",
+     "objective": "Protect Dimma the Peat-Cutter, who is loading his peat cart",
+     "announce": "Dimma has cut too deep into the bog, and what was under the peat is crawling out. Hold it off while he loads his cart.",
      "center": [
       480,
       1000,
@@ -284,7 +284,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Tomas the Peat-Cutter",
+      "name": "Dimma the Peat-Cutter",
       "template": 60165763,
       "level": 46,
       "model": 305,
@@ -355,8 +355,8 @@
        "say": "Leechlings come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Tomas the Peat-Cutter. \"They came from over there - let's finish this.\"",
-     "fail": "Tomas the Peat-Cutter falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Dimma the Peat-Cutter. \"They came from over there - let's finish this.\"",
+     "fail": "Dimma the Peat-Cutter falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -534,8 +534,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Aine, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Aine has come out to set the road to Siopa right. The bog creepers are coming back for it!",
+     "objective": "Protect Roadwarden Sillan, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Sillan has come out to set the road to Siopa right. The bog creepers are coming back for it!",
      "center": [
       402,
       967,
@@ -544,7 +544,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Aine",
+      "name": "Roadwarden Sillan",
       "level": 46,
       "pos": [
        402,
@@ -605,7 +605,7 @@
      },
      "thanks": "\"That's done - the road to Siopa is safe again. Thank you.\"",
      "success": "The bog creepers break and scatter. The road to Siopa is open again.",
-     "fail": "Roadwarden Aine falls, and the bog creepers take the road back.",
+     "fail": "Roadwarden Sillan falls, and the bog creepers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -673,24 +673,29 @@
        123.6
       ],
       [
-       244,
-       1090,
+       250,
+       960,
        123.6
       ],
       [
-       252,
-       1194,
+       330,
+       905,
        123.6
       ],
       [
-       252,
-       1226,
-       123.6
+       432,
+       898,
+       123.2
       ],
       [
-       260,
-       1234,
-       123.6
+       475,
+       850,
+       124.8
+      ],
+      [
+       503,
+       819,
+       124.9
       ]
      ],
      "ambushes": [
@@ -734,9 +739,9 @@
      "objective": "Clear the wayguard post",
      "announce": "Clear the wayguard post!",
      "center": [
-      258,
-      1237,
-      123.6
+      503,
+      819,
+      124.9
      ],
      "radius": 60,
      "time_s": 1200,
@@ -760,7 +765,7 @@
        ]
       }
      ],
-     "success": "You have cleared the wayguard post. Wayguard Captain Fiach comes out to fight.",
+     "success": "You have cleared the wayguard post. Wayguard Captain Ternoc comes out to fight.",
      "fail": "They hold the wayguard post. They will be bolder next time.",
      "on_success": "g3",
      "on_fail": "end",
@@ -772,25 +777,25 @@
     {
      "id": "g3",
      "type": "boss",
-     "name": "Wayguard Captain Fiach",
-     "objective": "Defeat Wayguard Captain Fiach",
-     "announce": "Wayguard Captain Fiach stands at the wayguard post. Bring friends.",
+     "name": "Wayguard Captain Ternoc",
+     "objective": "Defeat Wayguard Captain Ternoc",
+     "announce": "Wayguard Captain Ternoc stands at the wayguard post. Bring friends.",
      "center": [
-      258,
-      1237,
-      123.6
+      503,
+      819,
+      124.9
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 60165995,
-      "name": "Wayguard Captain Fiach",
+      "name": "Wayguard Captain Ternoc",
       "level": 46,
       "size": 70,
       "pos": [
-       258,
-       1237,
-       123.6
+       503,
+       819,
+       124.9
       ],
       "health_mult": 2.5
      },
@@ -808,8 +813,8 @@
        }
       ]
      },
-     "success": "Wayguard Captain Fiach falls. Siopa will hear of this in the taverns tonight.",
-     "fail": "Wayguard Captain Fiach slips away - for now.",
+     "success": "Wayguard Captain Ternoc falls. Siopa will hear of this in the taverns tonight.",
+     "fail": "Wayguard Captain Ternoc slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -881,8 +886,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Cormac, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Cormac has come out to set the road to Siopa right. The siabra wayguards are coming back for it!",
+     "objective": "Protect Roadwarden Lomman, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Lomman has come out to set the road to Siopa right. The siabra wayguards are coming back for it!",
      "center": [
       209,
       754,
@@ -891,7 +896,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Cormac",
+      "name": "Roadwarden Lomman",
       "level": 44,
       "pos": [
        209,
@@ -944,7 +949,7 @@
      },
      "thanks": "\"That's done - the road to Siopa is safe again. Thank you.\"",
      "success": "The siabra wayguards break and scatter. The road to Siopa is open again.",
-     "fail": "Roadwarden Cormac falls, and the siabra wayguards take the road back.",
+     "fail": "Roadwarden Lomman falls, and the siabra wayguards take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1129,8 +1134,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Ruadh, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Ruadh has come out to set the road to Siopa right. The siabra raiders are coming back for it!",
+     "objective": "Protect Roadwarden Crimthann, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Crimthann has come out to set the road to Siopa right. The siabra raiders are coming back for it!",
      "center": [
       400,
       460,
@@ -1139,7 +1144,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Ruadh",
+      "name": "Roadwarden Crimthann",
       "level": 42,
       "pos": [
        400,
@@ -1191,7 +1196,7 @@
      },
      "thanks": "\"That's done - the road to Siopa is safe again. Thank you.\"",
      "success": "The siabra raiders break and scatter. The road to Siopa is open again.",
-     "fail": "Roadwarden Ruadh falls, and the siabra raiders take the road back.",
+     "fail": "Roadwarden Crimthann falls, and the siabra raiders take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -1211,12 +1216,12 @@
    ],
    "time": "night",
    "rest_s": 45,
-   "hint": "Lamplighter Nessa is gathering travellers in Siopa for the night road to Alainn Bin.",
+   "hint": "Lamplighter Gnathnat is gathering travellers in Siopa for the night road to Alainn Bin.",
    "giver": {
     "template": 60163820,
     "model": 314,
     "guild": "the Keeners of Cullen",
-    "name": "Lamplighter Nessa",
+    "name": "Lamplighter Gnathnat",
     "level": 44,
     "pos": [
      236,
@@ -1249,8 +1254,8 @@
      "id": "e1",
      "type": "escort",
      "name": "The Night Road",
-     "objective": "Walk with Lamplighter Nessa and the travellers from Siopa to Alainn Bin",
-     "announce": "Lamplighter Nessa leads the travellers out of Siopa onto the night road. The bog-lights are already moving.",
+     "objective": "Walk with Lamplighter Gnathnat and the travellers from Siopa to Alainn Bin",
+     "announce": "Lamplighter Gnathnat leads the travellers out of Siopa onto the night road. The bog-lights are already moving.",
      "radius": 60,
      "time_s": 1500,
      "path": [
@@ -1375,8 +1380,8 @@
        ]
       }
      ],
-     "success": "The travellers come in under Alainn Bin's gate lamps. Nessa counts them twice.",
-     "fail": "Nessa's lamp goes out on the bog.",
+     "success": "The travellers come in under Alainn Bin's gate lamps. Gnathnat counts them twice.",
+     "fail": "Gnathnat's lamp goes out on the bog.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -1418,8 +1423,8 @@
      "id": "k1",
      "type": "defend",
      "name": "The Gate",
-     "objective": "Keep Keener Brid alive at Alainn Bin's north gate while she keens the dead down",
-     "announce": "The banshee of Cullen is keening, and the drowned dead of the bog are rising and coming for Alainn Bin. Keener Brid stands at the north gate to keen them back down - keep them off her!",
+     "objective": "Keep Keener Cainnear alive at Alainn Bin's north gate while she keens the dead down",
+     "announce": "The banshee of Cullen is keening, and the drowned dead of the bog are rising and coming for Alainn Bin. Keener Cainnear stands at the north gate to keen them back down - keep them off her!",
      "center": [
       1250,
       1250,
@@ -1431,7 +1436,7 @@
       "template": 60163820,
       "model": 314,
       "guild": "the Keeners of Cullen",
-      "name": "Keener Brid",
+      "name": "Keener Cainnear",
       "level": 45,
       "pos": [
        1250,
@@ -1807,8 +1812,8 @@
      "id": "c1",
      "type": "defend",
      "name": "The Hoard",
-     "objective": "Keep Tomas the Peat-Cutter alive while he lifts the hoard",
-     "announce": "Tomas the Peat-Cutter has found another hoard in the far cuttings - collars, cups, a king's ransom of old gold. The siabra are coming for it. Keep them off him!",
+     "objective": "Keep Gormgal the Peat-Cutter alive while he lifts the hoard",
+     "announce": "Gormgal the Peat-Cutter has found another hoard in the far cuttings - collars, cups, a king's ransom of old gold. The siabra are coming for it. Keep them off him!",
      "center": [
       300,
       1290,
@@ -1818,7 +1823,7 @@
      "duration_s": 180,
      "protect": {
       "template": 60161797,
-      "name": "Tomas the Peat-Cutter",
+      "name": "Gormgal the Peat-Cutter",
       "level": 44,
       "model": 305,
       "pos": [
@@ -1972,8 +1977,8 @@
      "objective": "Break the battle between the Azure and the siabra",
      "announce": "An Azure column has run into a siabra war band on the open bog by the tower, and they're killing each other. Whoever wins comes for Alainn Bin next - break them both.",
      "center": [
-      700,
-      700,
+      790,
+      830,
       122.2
      ],
      "radius": 100,
@@ -2058,8 +2063,8 @@
      "objective": "Drive off Badb's Shade",
      "announce": "Badb's shade comes down on the dead - a crow as big as a horse. She's here to feed, and you're still standing. Bring friends.",
      "center": [
-      700,
-      700,
+      790,
+      830,
       122.2
      ],
      "radius": 80,
@@ -2087,7 +2092,7 @@
        }
       ]
      },
-     "success": "Badb's shade lifts off the field with a scream like a war-horn and flies back to her mound.",
+     "success": "Badb's shade lifts off the field with a scream like a war-horn and flies back to the old watch-tower.",
      "fail": "Badb's shade feeds.",
      "on_success": "end",
      "on_fail": "end",
@@ -2123,7 +2128,7 @@
     "template": 60163820,
     "model": 541,
     "guild": "the Keeners of Cullen",
-    "name": "Keener-Captain Muadhnait",
+    "name": "Keener-Captain Muirgen",
     "level": 47,
     "pos": [
      1080,
@@ -2571,7 +2576,7 @@
   ],
   "criers": [],
   "bots_go_after_m": 30,
-  "open_text": "Hear me! The Keeners of Cullen mean to put out the Gemstone Tower! Keener-Captain Muadhnait waits on the bog south-east of it. If no one leads within the half-hour, the Keeners go without you.",
+  "open_text": "Hear me! The Keeners of Cullen mean to put out the Gemstone Tower! Keener-Captain Muirgen waits on the bog south-east of it. If no one leads within the half-hour, the Keeners go without you.",
   "taken_text": "The Gemstone Tower is dark! The Keeners have lit their own lamp at its top - go and see.",
   "repelled_text": "The attack on the Gemstone Tower has been thrown back. The bog-lights grow bolder.",
   "raid_text": "The bog-lights are gathering round the dark tower: the Glimmer is coming back for it!",
@@ -2603,7 +2608,7 @@
   "camp_npcs": [
    {
     "kind": "marks",
-    "name": "Tower-Quartermaster Fionnuala",
+    "name": "Tower-Quartermaster Ladcenn",
     "level": 46,
     "pos": [
      900,
@@ -2702,7 +2707,7 @@
    },
    {
     "kind": "holdout",
-    "name": "Glimmer Knight Aodhan",
+    "name": "Glimmer Knight Cennfaelad",
     "template": 60161425,
     "level": 47,
     "pos": [

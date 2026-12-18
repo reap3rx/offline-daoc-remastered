@@ -254,6 +254,10 @@ func load_figure(prefix: String, texture_set := "x4plus") -> bool:
 		layers.name = "Layers"
 		layers.fig = self
 		(skels[0] as Skeleton3D).add_child(layers)
+		var inert := Inertia.new()                  # (after the legs' layer: the pose as the clips have it, eased)
+		inert.name = "Inertia"
+		inert.fig = self
+		(skels[0] as Skeleton3D).add_child(inert)
 		var body := BodyShape.new()                 # (first: the sway works on the shaped body)
 		body.name = "BodyShape"
 		body.fig = self
@@ -541,6 +545,7 @@ func apply(changes: Dictionary) -> void:
 	# the scalp cap under the hair, if worn (figure.json hair_under, pipeline/import_hair.py): in the hair's colour
 	_hair_under()
 	_apply_hair_fit()
+	_apply_hd_hair()
 	# the turban over the hair: its cloth from the original texture (the remastered one drew strands into it), dyed
 	var tb: Array = meta.get("turbans", [])
 	var ti := turban_index()
@@ -851,6 +856,24 @@ func _apply_hair_fit() -> void:
 			for mi in _parts(nd):
 				for f in HAIR_FIT:
 					_blend(mi, "hf_" + String(f[0]), clampf(float(fit.get(String(f[0]), 0.0)), -FIT_RANGE, FIT_RANGE))
+	# the HD styles: Length and Volume, each two shapes (longer / shorter, fuller / flatter), the slider's ends at 1
+	var own: Dictionary = look.get("hair_fit", {})
+	for st in hd_styles():
+		var nd := String(st.node)
+		if not _meshes.has(nd):
+			continue
+		var fit: Dictionary = own.get(nd, {})
+		var ln := clampf(float(fit.get("len", 0.0)) / FIT_RANGE, -1.0, 1.0)
+		var vo := clampf(float(fit.get("volume", 0.0)) / FIT_RANGE, -1.0, 1.0)
+		if _hair_mat is ShaderMaterial and (_hair_mat as ShaderMaterial).shader == _hdh_shader:
+			for mi in _parts(nd):
+				if mi.visible:
+					(_hair_mat as ShaderMaterial).set_shader_parameter("vscale", 1.0 - 0.25 * maxf(-ln, 0.0))
+		for mi in _parts(nd):
+			_blend(mi, "hf_len", maxf(ln, 0.0))
+			_blend(mi, "hf_len_s", maxf(-ln, 0.0))
+			_blend(mi, "hf_volume", maxf(vo, 0.0))
+			_blend(mi, "hf_volume_s", maxf(-vo, 0.0))
 
 
 ## A part's rings (a dwarf beard's braids, owner 2026-11-06: "missing the models for the rings"): drawn from their own
@@ -1066,6 +1089,219 @@ static func beard_colour_of(look_: Dictionary, styles: Array, bcols: Array) -> i
 
 
 ## A hair style colour's material: its texture x tint, lit as hair.
+# --- the HD hair (claude 2026-12-15, owner: "build new ones that are perfectly fitted to the HD head and can much
+# better have the movement and collisions we're looking for") ----------------------------------------------------
+# pipeline/hd_hair/build_hd_hair.py grows them on each race's HD head: races/<race>/hd_hair.gltf (a skinned mesh per
+# style on the head bone, with its physics locks per vertex for hair_sim, the face sliders that reach it and the
+# creator's Length / Volume shapes) and hd_hair.json (the styles, their locks, the hair colours' tints). Worn with the
+# HD head only, instead of the race's own styles (look "hd_hair": the style, -1 none); the classic head keeps those.
+static var _hdh_meta := {}                   # race -> hd_hair.json ({} none)
+static var _hdh_scenes := {}                 # race -> its hd_hair.gltf, packed
+static var _hdh_atlas: Texture2D
+var _hdh_loaded := false
+
+
+static func hd_hair_meta(race_: String) -> Dictionary:
+	if not _hdh_meta.has(race_):
+		var path := "%s/races/%s/hd_hair.json" % [ROOT, race_]
+		var d = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+		_hdh_meta[race_] = d if d is Dictionary else {}
+	return _hdh_meta[race_]
+
+
+## The race's HD styles (none without its HD head).
+func hd_styles() -> Array:
+	return (hd_hair_meta(race).get("styles", []) as Array) if has_hd() else []
+
+
+## This figure wears the HD styles (its HD head on, and the race has them).
+func hd_hair_on() -> bool:
+	return is_hd() and not hd_styles().is_empty()
+
+
+## The HD style worn: 0.. into hd_styles(), -1 none.
+func hd_hair_index() -> int:
+	return clampi(int(look.get("hd_hair", 0)), -1, hd_styles().size() - 1)
+
+
+## The HD style entry by its mesh node ({} none).
+func hd_style_of(node: String) -> Dictionary:
+	for st in hd_styles():
+		if String(st.node) == node:
+			return st
+	return {}
+
+
+func _load_hd_hair() -> void:
+	if _hdh_loaded or not has_hd() or hd_hair_meta(race).is_empty():
+		return
+	_hdh_loaded = true
+	if not _hdh_scenes.has(race):
+		var doc := GLTFDocument.new()
+		var st := GLTFState.new()
+		var dir := "%s/races/%s" % [ROOT, race]
+		st.base_path = ProjectSettings.globalize_path(dir)
+		var ps: PackedScene = null
+		if doc.append_from_file(dir + "/hd_hair.gltf", st) == OK:
+			var root := doc.generate_scene(st)
+			ps = PackedScene.new()
+			ps.pack(root)
+			root.free()
+		else:
+			push_warning("hd hair missing: " + race)
+		_hdh_scenes[race] = ps
+	var ps: PackedScene = _hdh_scenes[race]
+	if ps == null:
+		return
+	# beside the HD head: its skeleton, its place
+	var head: MeshInstance3D = null
+	for mi in _parts("head"):
+		if String(mi.name).begins_with("head__hd") and (mi as MeshInstance3D).skin:
+			head = mi
+			break
+	if head == null:
+		return
+	var sk := head.get_node_or_null(head.skeleton) as Skeleton3D
+	if sk == null:
+		return
+	var inst := ps.instantiate()
+	for x in inst.find_children("*", "MeshInstance3D", true, false):
+		var src := x as MeshInstance3D
+		if src.skin == null or src.skin.get_bind_count() < 1:
+			continue
+		var mi := MeshInstance3D.new()
+		mi.name = src.name
+		mi.mesh = src.mesh
+		var skin := Skin.new()                          # (bound by the head bone's name, in the figure's skeleton)
+		skin.add_named_bind("Bip01 Head", src.skin.get_bind_pose(0))
+		mi.skin = skin
+		mi.visible = false
+		mi.transform = head.transform
+		head.get_parent().add_child(mi)
+		mi.skeleton = mi.get_path_to(sk)
+		_meshes[String(mi.name)] = [mi]
+	inst.free()
+
+
+static func _hd_atlas() -> Texture2D:
+	if _hdh_atlas == null:
+		var path := "%s/hd_hair/hd_hair_atlas.png" % ROOT
+		var img := Image.load_from_file(path) if FileAccess.file_exists(path) else null
+		if img:
+			img.generate_mipmaps()
+			_hdh_atlas = ImageTexture.create_from_image(img)
+	return _hdh_atlas
+
+
+static var _hdh_shader: Shader
+
+
+var _hdh_mat: ShaderMaterial = null
+
+
+func _hd_hair_material(col: Dictionary) -> ShaderMaterial:
+	if _hdh_shader == null:
+		_hdh_shader = Shader.new()
+		_hdh_shader.code = HD_HAIR_SHADER
+	# (one material kept and its colour updated: redrawing the hair - a weapon drawn or put away - made a new one each
+	# time, owner 2026-12-16)
+	if _hdh_mat == null:
+		_hdh_mat = ShaderMaterial.new()
+		_hdh_mat.shader = _hdh_shader
+	var m := _hdh_mat
+	m.set_shader_parameter("albedo_tex", _hd_atlas())
+	var t: Array = col.get("tint", [1, 1, 1])
+	m.set_shader_parameter("tint", Color(float(t[0]), float(t[1]), float(t[2])))
+	m.set_shader_parameter("desat", float(col.get("desat", 0.0)))
+	return m
+
+
+## The HD style shown (and the race's own hidden) when the HD hair is worn; none of it otherwise. Under a helm or a
+## raised hood it isn't drawn yet (the helm and hood versions are to come).
+func _apply_hd_hair() -> void:
+	_load_hd_hair()
+	var sts := hd_styles()
+	if sts.is_empty():
+		return
+	var on := hd_hair_on()
+	var wi := hd_hair_index() if on else -1
+	# (owner 2026-12-16, helmets: under a helm the HD hair stays, drawn in under the scalp where that helm type covers
+	# it - hf_helm2 / hf_helm3, the classic styles' helm morphs' reach - and out below its rim; a circlet (type 1)
+	# leaves it as it is. A full helm or a raised hood still hides it.)
+	var show := on and not _hair_covered() and turban_index() == 0
+	if on:
+		for st in meta.get("hair_styles", []):
+			if st.node != null and _meshes.has(st.node):
+				for mi in _parts(st.node):
+					mi.visible = false
+				_jewels(st, false)
+		var hu: Dictionary = meta.get("hair_under", {})
+		if not hu.is_empty():
+			for mi in _parts(String(hu.node)):
+				mi.visible = false
+	var ht := _helm_hair if _helm != null else 0
+	for i in sts.size():
+		var nd := String(sts[i].node)
+		for mi in _parts(nd):
+			mi.visible = show and i == wi
+			_blend(mi, "hf_helm2", 1.0 if ht == 2 else 0.0)
+			_blend(mi, "hf_helm3", 1.0 if ht >= 3 else 0.0)
+	if on and wi >= 0:
+		var cols: Array = hd_hair_meta(race).get("colours", [])
+		if not cols.is_empty():
+			var m := _hd_hair_material(hair_colour(cols))
+			var hfit: Dictionary = (look.get("hair_fit", {}) as Dictionary).get(String(sts[wi].node), {})
+			m.set_shader_parameter("vscale", 1.0 - 0.25 * maxf(-clampf(float(hfit.get("len", 0.0)) / FIT_RANGE, -1.0, 1.0), 0.0))
+			_hair_mat = m
+			for mi in _parts(String(sts[wi].node)):
+				mi.material_override = m
+
+
+const HD_HAIR_SHADER := """
+shader_type spatial;
+render_mode cull_disabled, depth_draw_opaque;
+// the HD hair's strands: the shared grey atlas (4 strand cards, the scalp cap, the band's leather) x the hair colour's
+// tint (not the band: COLOR.a 0), COLOR.rgb the strands' shade (deeper layers and roots darker); lit with a highlight
+// stretched along the strand (TANGENT runs root to tip)
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform vec3 tint : source_color = vec3(1.0);
+uniform float desat = 0.0;
+uniform float cut = 0.3;
+uniform float vscale = 1.0;      // (the Length slider shorter: the strand's texture cut, not squeezed - owner 2026-12-16)
+uniform float fade = 1.0;        // stealth: the same dither as the figure's own (Player._apply_hidden_look; owner 2026-12-17)
+global uniform float snow_dust;  // snow gathered while it snows (SkySystem; owner 2026-12-18)
+varying vec3 dust_p;
+void vertex() {
+	dust_p = VERTEX;
+}
+void fragment() {
+	if (fade < 0.999) {
+		vec2 px = floor(FRAGCOORD.xy);
+		float ign = fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715))));
+		if (ign >= fade) discard;
+	}
+	vec4 c = texture(albedo_tex, vec2(UV.x, UV.y * vscale));
+	vec3 col = mix(c.rgb, c.rgb * tint, COLOR.a);
+	float g = dot(col, vec3(0.3, 0.59, 0.11));
+	col = mix(col, vec3(g), desat * COLOR.a);
+	ALBEDO = col * COLOR.rgb;
+	if (snow_dust > 0.0) {
+		float dust_up = dot(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+		float dust_n = fract(sin(dot(floor(dust_p * 40.0), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+		ALBEDO = mix(ALBEDO, vec3(0.9, 0.92, 0.96), 0.85 * smoothstep(dust_n - 0.2, dust_n + 0.2, snow_dust * smoothstep(0.2, 0.8, abs(dust_up)) * 1.2));
+	}
+	ALPHA = c.a;
+	ALPHA_SCISSOR_THRESHOLD = cut;
+	ALPHA_ANTIALIASING_EDGE = 0.25;
+	// (owner 2026-12-16: "too much shine on the hair" - rougher, a softer highlight, less light through it)
+	ROUGHNESS = mix(0.85, 0.72, COLOR.a);
+	SPECULAR = 0.18 * COLOR.a;
+	ANISOTROPY = 0.6 * COLOR.a;
+	BACKLIGHT = vec3(0.06) * col;
+}
+"""
+
+
 func _hair_material(col: Dictionary) -> ShaderMaterial:
 	var flow := hair_flow(String(col.tex))
 	var m := _material(true, false, false, flow != null)
@@ -1992,6 +2228,7 @@ func _refresh_hair() -> void:
 			mi.visible = k + 1 == bi and not _hair_covered()
 			for h in morphs:
 				_blend(mi, String(morphs[h]), 1.0 if _helm != null and int(h) == _helm_hair and _helm_hair != 1 else 0.0)
+	_apply_hd_hair()
 
 
 ## The helm / hat for this race and gender (content/helms: the item's Catacombs helm, its texture and scale) on the
@@ -2753,6 +2990,8 @@ uniform float metal_bias = 2.0;      // the same for which parts shine as metal 
 uniform float metal = 0.0;
 uniform float sheen = 0.0;
 global uniform float remaster_fx;
+global uniform float snow_dust;      // snow gathered on people while it snows (SkySystem; owner 2026-12-18)
+varying vec3 dust_p;
 // hair away from the skull (a ponytail, long hair down the back) trails behind as the figure moves (Fig3Figure.Sway):
 // the further from the skull's middle the more, only the part behind the head (never forward into the face)
 uniform vec3 sway_dir = vec3(0.0);
@@ -3062,6 +3301,7 @@ float hd_contour(float au, float v) {
 }
 
 void vertex() {
+	dust_p = VERTEX;
 	logo_uv = CUSTOM0.xy;
 	if (bulge_a.w > 0.0 || bulge_c.w > 0.0) {
 		vec3 wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -3412,6 +3652,17 @@ void fragment() {
 			SPECULAR = mix(SPECULAR, 0.34, sheen);
 		}
 	}
+	if (snow_dust > 0.0) {                // a dusting of snow on heads, shoulders, the tops of packs: speckled, then whole
+		float dust_up = dot(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+		vec3 dq = dust_p * 30.0;
+		dq += 0.5 * sin(dq.yzx * 1.7);
+		float dust_n = fract(sin(dot(floor(dq), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+		float dust_k = smoothstep(dust_n - 0.2, dust_n + 0.2, snow_dust * smoothstep(0.3, 0.85, dust_up) * 1.25);
+		ALBEDO = mix(ALBEDO, vec3(0.9, 0.92, 0.96), dust_k * 0.92);
+		ROUGHNESS = mix(ROUGHNESS, 0.85, dust_k);
+		SPECULAR = mix(SPECULAR, 0.3, dust_k);
+		METALLIC = mix(METALLIC, 0.0, dust_k);
+	}
 	//CUTOUT
 	cloud_k = cloud_shade((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
 	cloud_spec = SPECULAR;
@@ -3429,6 +3680,9 @@ var fx_on := true                             # false: no sway, cloak swing, fee
 var back_gear := false                        # something rides on the back (Player.dress; the cloak keeps under it: figure_cloth.gd)
 var _hair_mat: ShaderMaterial                # the hair's material (its sway uniforms)
 static var wind := 1.0                       # SkySystem: the storm's wind (as the trees')
+static var wind_dir := Vector2(1, 0)         # (claude 2026-12-14, cloak cloth) SkySystem: where it blows to (x east, y south)
+var cloth_sim := false                        # (claude 2026-12-14, cloak cloth) the player's own figure / their companion's:
+                                              # the cloak a real cloth (cloak_cloth.gd via figure_cloth.gd)
 static var hair_flow_on := true              # the hair's flow (side locks, strand ripple, wispy ends: owner 2026-11-26)
 const SWAY_RANGE_M := 35.0
 
@@ -3810,6 +4064,125 @@ class Layers extends SkeletonModifier3D:
 			_set_local(sk, b, _local(sk, a, m, b), w, false)
 
 
+## Inertial blending (owner 2026-12-16: the moves feel "instantaneous ... a quick blend ... might look better than the
+## instant, quick snappy movements"). The player's and companion's figures (cloth_sim) only. When a clip changes - or
+## jumps (a restart) - the new clip plays at once, and what the pose was a moment ago is carried as an offset that dies
+## away over INERT_TIME on an easing curve: the move starts at once, nothing pops. (Their callers play these clips with
+## no crossfade of their own - Fig3Figure.xfade.)
+const INERT_TIME := 0.2
+const INERT_PER_90 := 0.12                       # s more per 90 degrees the body's pose changes by
+const INERT_MAX := 0.42
+
+
+## The crossfade for a clip played on `f`: none for an inertial figure (Inertia blends it), `t` for any other.
+static func xfade(f, t: float) -> float:
+	if inertia_on and f != null and is_instance_valid(f) and f is Fig3Figure and f.cloth_sim:
+		f.set("inert_time", clampf(t * 1.4, 0.16, 0.4))   # (the blend it would have had, a little longer: eased)
+		return 0.0
+	return t
+
+
+static var inertia_on := true                    # (tests: off to compare)
+static var inert_jumps := 0                     # (tests: how many switches it eased, the largest)
+static var inert_max := 0.0
+static var inert_log := false
+
+
+var inert_time := INERT_TIME                  # (the coming switch's blend: Fig3Figure.xfade)
+
+
+class Inertia extends SkeletonModifier3D:
+	var fig: Fig3Figure
+	var _clip := ""
+	var _pos := 0.0
+	var _t := INF
+	var _last_q := []                            # the pose shown last frame, per bone
+	var _last_p := []
+	var _off_q := []                             # the offset dying away, per bone
+	var _off_p := []
+	var _dur := INERT_TIME
+	var _prev_clip := ""
+
+	var _majors: Array[int] = []
+
+	## The bones whose turn shows the body's change of pose: the root, the hips, the back, the head, the arms, the legs.
+	func _major(sk: Skeleton3D) -> Array[int]:
+		if _majors.is_empty():
+			for nm in ["Bip01", "Bip01 Pelvis", "Bip01 Spine", "Bip01 Spine1", "Bip01 Head", "Bip01 L UpperArm",
+					"Bip01 R UpperArm", "Bip01 L Thigh", "Bip01 R Thigh"]:
+				var b := sk.find_bone(nm)
+				if b >= 0:
+					_majors.append(b)
+		return _majors
+
+	func _process_modification_with_delta(delta: float) -> void:
+		var sk := get_skeleton()
+		if sk == null or fig == null or fig.anim == null or not fig.cloth_sim or not Fig3Figure.inertia_on:
+			_last_q = []
+			_clip = ""
+			return
+		var n := sk.get_bone_count()
+		var anim := fig.anim
+		var cur := String(anim.current_animation)
+		var pos := anim.current_animation_position if cur != "" else 0.0
+		var jump := false
+		if cur != _clip:
+			jump = true
+		elif cur != "":
+			var length := anim.current_animation_length
+			var expect := _pos + delta * anim.get_playing_speed()
+			var d := absf(pos - expect)
+			if length > 0.0:
+				d = minf(d, absf(d - length))                # (a loop's wrap is no jump)
+			jump = d > 0.12
+		_prev_clip = _clip
+		_clip = cur
+		_pos = pos
+		if jump and _last_q.size() == n:
+			_off_q.resize(n)
+			_off_p.resize(n)
+			for b in n:
+				var q: Quaternion = sk.get_bone_pose_rotation(b)
+				_off_q[b] = (_last_q[b] as Quaternion) * q.inverse()
+				_off_p[b] = (_last_p[b] as Vector3) - sk.get_bone_pose_position(b)
+			_t = 0.0
+			Fig3Figure.inert_jumps += 1
+			var big := []
+			for b in n:
+				var ang := rad_to_deg((_off_q[b] as Quaternion).get_angle())
+				Fig3Figure.inert_max = maxf(Fig3Figure.inert_max, ang)
+				if ang > 40.0:
+					big.append("%s %.0f" % [sk.get_bone_name(b), ang])
+			if Fig3Figure.inert_log and not big.is_empty():
+				print("[inertia] %s -> %s: %s" % [_prev_clip, cur, ", ".join(big)])
+		if jump:
+			# (owner 2026-12-16: the evade "seems to snap instantly ... maybe it's too stark of a transition" - the
+			# bigger the change of pose, the longer it eases: a small change as quick as before, a dodge out of a
+			# swing - the whole body turned 100 degrees - over about a third of a second)
+			var big := 0.0
+			if _off_q.size() == n:
+				for b in _major(sk):
+					big = maxf(big, (_off_q[b] as Quaternion).get_angle())
+			_dur = clampf(fig.inert_time + INERT_PER_90 * rad_to_deg(big) / 90.0, fig.inert_time, INERT_MAX)
+			fig.inert_time = INERT_TIME
+		if _t < _dur and _off_q.size() == n:
+			_t += delta
+			var k := clampf(_t / _dur, 0.0, 1.0)
+			var w := 1.0 - k * k * k * (k * (k * 6.0 - 15.0) + 10.0)     # (smootherstep: eases in and out)
+			for b in n:
+				var oq: Quaternion = _off_q[b]
+				sk.set_bone_pose_rotation(b, Quaternion.IDENTITY.slerp(oq, w) * sk.get_bone_pose_rotation(b))
+				var op: Vector3 = _off_p[b]
+				if op.length_squared() > 1e-10:
+					sk.set_bone_pose_position(b, sk.get_bone_pose_position(b) + op * w)
+		if _last_q.size() != n:
+			_last_q.resize(n)
+			_last_p.resize(n)
+		for b in n:
+			_last_q[b] = sk.get_bone_pose_rotation(b)
+			_last_p[b] = sk.get_bone_pose_position(b)
+
+
 ## The hair lies over what is behind it (owner 2026-11-14: "If hair can have the same physics/collision as the
 ## cloaks"): after the cloak's springs have moved it, the back, the cloak's chains and the gear on the back go to the
 ## hair's shader (hair_collide), which pushes the long hair out over them. Remastered and in range only.
@@ -3843,7 +4216,7 @@ class HairCollide extends SkeletonModifier3D:
 		var top: float = sk.get_bone_global_rest(head).origin.dot(up)
 		var m: float = cloth._m()
 		for k in fig._meshes:
-			if not String(k).begins_with("hair"):
+			if not (String(k).begins_with("hair") or String(k).begins_with("new_hair")):
 				continue
 			for mi in fig._meshes[k]:
 				var g := mi as MeshInstance3D
@@ -3988,7 +4361,7 @@ class Sway extends SkeletonModifier3D:
 		var top := (sk.global_transform * sk.get_bone_global_pose(hb).origin).y
 		var low := top
 		for k in fig._meshes:
-			if not String(k).begins_with("hair"):
+			if not (String(k).begins_with("hair") or String(k).begins_with("new_hair")):
 				continue
 			for mi in fig._meshes[k]:
 				var g := mi as MeshInstance3D
@@ -4130,6 +4503,7 @@ class Sway extends SkeletonModifier3D:
 			tp = Fig3Figure.mark("sway: lean", tp)
 		if fig._cloth:
 			fig._cloth.tick(dt, v, fresh)
+			fig._cloth.tick_hair(dt, fresh)                  # (claude 2026-12-14: the long hair a cloth, over the cloak)
 			if Fig3Figure.prof_on:
 				tp = Fig3Figure.mark("cloak and gear", tp)
 		else:
@@ -4146,8 +4520,11 @@ class Sway extends SkeletonModifier3D:
 			var head_w := sk.global_transform * (hb.origin + (to_skel * Vector3.UP).normalized() * 0.1 / maxf(sk.global_basis.get_scale().y, 0.01))
 			var speed := Vector2(v.x, v.z).length()
 			# running: the hair swings back and bounces / swishes with the stride (owner 2026-10-31: too subtle)
-			var bob := sin(t * 10.0 + _phase) * minf(speed, 8.0) * 0.006
-			var swish := sin(t * 5.0 + _phase) * minf(speed, 8.0) * 0.008
+			# (claude 2026-12-14, owner: no bounce - the stride's bob and swish gone; it trails back and swings round
+			# with the turns, and ripples)
+			var bob := 0.0
+			var swish := 0.0
+			var simmed: bool = fig._cloth != null and fig._cloth.hair_live()
 			hm.set_shader_parameter("sway_head", head_w)
 			hm.set_shader_parameter("sway_back", back_w)
 			if Fig3Figure.hair_flow_on:
@@ -4163,8 +4540,13 @@ class Sway extends SkeletonModifier3D:
 			else:
 				hm.set_shader_parameter("hair_wave", Vector4.ZERO)
 				hm.set_shader_parameter("hair_len", 0.0)
-			hm.set_shader_parameter("sway_dir", back_w * (sin(back_h) * 0.75 + absf(bob)) + side_w * (sin(side_ang) * 0.6 + swish)
-					+ up_w * bob)
+			if simmed:                                   # (its own bones move it: no bend, a little ripple)
+				hm.set_shader_parameter("sway_dir", Vector3.ZERO)
+				if Fig3Figure.hair_flow_on:
+					hm.set_shader_parameter("hair_wave", Vector4(_rip * 0.35, 2.2, 0.0, 0.0))
+			else:
+				hm.set_shader_parameter("sway_dir", back_w * (sin(back_h) * 0.75 + absf(bob)) + side_w * (sin(side_ang) * 0.6 + swish)
+						+ up_w * bob)
 			_hair_live = true
 		if Fig3Figure.prof_on:
 			Fig3Figure.mark("sway: hair", tp)

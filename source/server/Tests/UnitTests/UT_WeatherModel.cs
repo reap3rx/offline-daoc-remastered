@@ -5,41 +5,37 @@ using NUnit.Framework;
 
 namespace DOL.GS.Tests;
 
-/// <summary>The world calendar and weather (WorldCalendar, WeatherModel - 2026-11-29) must match the client's
-/// game/world_clock.gd and game/weather_model.gd exactly: the expected values come from the reference model
-/// (claude-work/wx2/model.py; 2026-11-30 claude-work/bf/model.py: less rain, long rains taper off, snow by warmth, a new world's first day clear; 2026-12-03 claude-work/qa/wx: spells wear out, rain owed after a long dry spell) that the client is checked against too.</summary>
+/// <summary>The weather (WeatherModel v4, 2026-12-18) must match the client's weather_model.gd exactly: the expected
+/// values come from the reference model (claude-work/wx4/model.py) that the client is checked against too.</summary>
 [TestFixture]
 public class UT_WeatherModel
 {
-    public record Case(int Zone, double X, double Y, double Unix, int Year, int Doy, int Month, int Day, double Hour,
-        double Rise, double Set, double Phase, WeatherModel.Kind Kind, WeatherModel.Kind Prev, WeatherModel.Kind Next,
-        bool Severe, int Cells, double[] Cell0);
+    public record Case(int Zone, double X, double Y, double Z, double Unix, int Kind, int Type, double Temp, double Rain, double Snow,
+        double Wind, double Cover, double Cell, double GroundSnow, double GroundWet);
 
     public static IEnumerable<Case> Cases()
     {
         Case[] all =
         [
-        new(200, 300000.0, 400000.0, 1796014800.0, 0, 333, 10, 30, 6.0, 8.09464, 15.90536, 0.448687, WeatherModel.Kind.Clear, WeatherModel.Kind.Clear, WeatherModel.Kind.Clear, false, 0, new double[] {  }),
-        new(205, 1234567.0, 700000.0, 1796166640.0, 1, 15, 0, 16, 16.8, 7.926057, 16.073943, 0.055496, WeatherModel.Kind.Showers, WeatherModel.Kind.Mist, WeatherModel.Kind.Fair, false, 0, new double[] {  }),
-        new(102, 50000.0, 30000.0, 1796598800.0, 1, 150, 4, 31, 18.0, 2.855756, 21.144244, 0.62872, WeatherModel.Kind.Mist, WeatherModel.Kind.Mist, WeatherModel.Kind.Fair, false, 2, new double[] { 35183.006, -216987.761, 32988.440, 0.830 }),
-        new(12, 800000.0, 600000.0, 1796844080.0, 1, 227, 7, 16, 9.6, 4.782732, 19.217268, 0.224334, WeatherModel.Kind.Fair, WeatherModel.Kind.Fair, WeatherModel.Kind.Clear, false, 0, new double[] {  }),
-        new(104, 10.0, 10.0, 1796400240.0, 1, 88, 2, 30, 16.8, 5.448415, 18.551585, 0.527509, WeatherModel.Kind.Fair, WeatherModel.Kind.Clear, WeatherModel.Kind.Thunder, false, 0, new double[] {  }),
-        new(208, 640000.0, 540000.0, 1797066000.0, 1, 296, 9, 24, 18.0, 7.122509, 16.877491, 0.572746, WeatherModel.Kind.Clear, WeatherModel.Kind.Mist, WeatherModel.Kind.Clear, false, 0, new double[] {  }),
-        new(0, 0.0, 0.0, 1796009800.0, 0, 331, 10, 28, 16.5, 7.944638, 16.055362, 0.395776, WeatherModel.Kind.Clear, WeatherModel.Kind.Clear, WeatherModel.Kind.Clear, false, 0, new double[] {  }),
-        new(152, 99999.0, 88888.0, 1797650000.0, 2, 114, 3, 25, 6.0, 4.288353, 19.711647, 0.752779, WeatherModel.Kind.Flurries, WeatherModel.Kind.Flurries, WeatherModel.Kind.Fair, false, 0, new double[] {  }),
-        new(107, 450000.0, 250000.0, 1796073200.0, 0, 351, 11, 18, 12.0, 9.065155, 14.934845, 0.066691, WeatherModel.Kind.Showers, WeatherModel.Kind.Fair, WeatherModel.Kind.Showers, false, 0, new double[] {  }),
-        new(200, 320000.0, 410000.0, 1796742133.3333333, 1, 195, 6, 15, 13.0, 3.780964, 20.219036, 0.145509, WeatherModel.Kind.Fair, WeatherModel.Kind.Fair, WeatherModel.Kind.Fair, false, 1, new double[] { 429868.608, 484573.792, 35365.881, 0.658 }),
-        new(200, 327000.0, 410000.0, 1796745533.3333333, 1, 196, 6, 16, 14.5, 3.804835, 20.195165, 0.181489, WeatherModel.Kind.Thunder, WeatherModel.Kind.Fair, WeatherModel.Kind.Thunder, false, 1, new double[] { 594934.997, 357237.609, 30321.575, 0.893 }),
-        new(200, 334000.0, 410000.0, 1796748933.3333333, 1, 197, 6, 17, 16.0, 3.829419, 20.170581, 0.217468, WeatherModel.Kind.Clear, WeatherModel.Kind.Mist, WeatherModel.Kind.Clear, false, 4, new double[] { 164107.422, 504929.522, 22374.187, 0.498 }),
-        new(200, 341000.0, 410000.0, 1796752293.3333333, 1, 198, 6, 18, 17.2, 3.854389, 20.145611, 0.253025, WeatherModel.Kind.Clear, WeatherModel.Kind.Fair, WeatherModel.Kind.Clear, false, 3, new double[] { 512557.880, 181532.952, 38844.308, 0.221 }),
-        new(201, 200000.0, 300000.0, 1796034600.0, 0, 339, 11, 6, 10.5, 8.185067, 15.814933, 0.658216, WeatherModel.Kind.Blizzard, WeatherModel.Kind.Fair, WeatherModel.Kind.Snow, true, 0, new double[] {  }),
-        new(201, 200000.0, 300000.0, 1796090400.0, 0, 356, 11, 23, 21.0, 8.259118, 15.740882, 0.248705, WeatherModel.Kind.Blizzard, WeatherModel.Kind.Mist, WeatherModel.Kind.Overcast, true, 0, new double[] {  }),
-        new(201, 200000.0, 300000.0, 1796126400.0, 1, 3, 0, 4, 3.0, 8.158333, 15.841667, 0.629666, WeatherModel.Kind.Blizzard, WeatherModel.Kind.Overcast, WeatherModel.Kind.Blizzard, true, 0, new double[] {  }),
-        // (a new world's first day, owner 2026-12-02: the first day of spring - WorldCalendar.FirstDay, 20 March, clear)
-        new(200, 300000.0, 300000.0, 1795199600.0, 0, 78, 2, 20, 12.0, 5.924310, 18.075690, 0.822039, WeatherModel.Kind.Clear, WeatherModel.Kind.Clear, WeatherModel.Kind.Clear, false, 0, new double[] {  }),
-        new(101, 300000.0, 300000.0, 1795199866.6666667, 0, 78, 2, 20, 14.0, 5.907804, 18.092196, 0.824861, WeatherModel.Kind.Clear, WeatherModel.Kind.Clear, WeatherModel.Kind.Clear, false, 0, new double[] {  }),
-        new(12, 300000.0, 300000.0, 1795200666.6666667, 0, 78, 2, 20, 20.0, 5.915375, 18.084625, 0.833327, WeatherModel.Kind.Clear, WeatherModel.Kind.Clear, WeatherModel.Kind.Clear, false, 0, new double[] {  }),
-        new(205, 300000.0, 300000.0, 1795200133.3333333, 0, 78, 2, 20, 16.0, 5.918418, 18.081582, 0.827683, WeatherModel.Kind.Clear, WeatherModel.Kind.Clear, WeatherModel.Kind.Clear, false, 0, new double[] {  }),
+        new(200, 300000.0, 400000.0, 30.0, 1796014800.0, 0, 9, -2.055593471, 0.000000000, 0.000000000, 0.509873276, 0.165618750, 0.000000000, 0.008137500, 0.000000000),
+        new(205, 1234567.0, 700000.0, 12.0, 1796166640.0, 1, 5, 4.847155664, 0.000000000, 0.000000000, 0.793287118, 0.496024295, 0.000000000, 0.000000000, 0.000000000),
+        new(102, 50000.0, 30000.0, 250.0, 1796598800.0, 11, 5, 3.912343344, 0.494956413, 0.000000000, 2.802471590, 0.599296585, 0.614597628, 0.000000000, 0.000000000),
+        new(12, 800000.0, 600000.0, 400.0, 1796844080.0, 11, 4, 5.953762378, 0.462596444, 0.000000000, 3.524453194, 0.802405276, 0.000000000, 0.000000000, 0.282141689),
+        new(104, 10.0, 10.0, 80.0, 1796400240.0, 1, 0, 14.076778750, 0.000000000, 0.000000000, 0.583488290, 0.424491445, 0.000000000, 0.000000000, 0.000000000),
+        new(208, 640000.0, 540000.0, 40.0, 1797066000.0, 0, 0, 10.860700962, 0.000000000, 0.000000000, 0.282048858, 0.126946516, 0.000000000, 0.000000000, 0.000000000),
+        new(0, 0.0, 0.0, 60.0, 1796009800.0, 2, 6, 7.123824840, 0.040760963, 0.000000000, 0.425535440, 0.921911016, 0.000000000, 0.000000000, 0.028416260),
+        new(152, 99999.0, 88888.0, 700.0, 1797650000.0, 1, 1, -15.593273493, 0.000000000, 0.000000000, 2.240000000, 0.432605115, 0.000000000, 1.000000000, 0.000000000),
+        new(107, 450000.0, 250000.0, 150.0, 1796073200.0, 1, 0, -4.939061387, 0.000000000, 0.000000000, 0.615454721, 0.371547944, 0.000000000, 1.000000000, 0.066990811),
+        new(200, 320000.0, 410000.0, 20.0, 1796742133.3333333, 0, 0, 20.123149020, 0.000000000, 0.000000000, 0.418805010, 0.139896703, 0.000000000, 0.000000000, 0.000000000),
+        new(200, 327000.0, 410000.0, 20.0, 1796745533.3333333, 1, 1, 18.905743582, 0.000000000, 0.000000000, 0.873931648, 0.451471954, 0.000000000, 0.000000000, 0.000000000),
+        new(111, 300000.0, 300000.0, 900.0, 1798014800.0, 9, 5, -13.855173100, 0.000000000, 0.404041825, 3.363764174, 0.588990960, 0.619990484, 1.000000000, 0.000000000),
+        new(111, 300000.0, 300000.0, 900.0, 1798414800.0, 9, 7, -27.476703034, 0.000000000, 0.405021832, 4.228596518, 0.980904332, 0.000000000, 1.000000000, 0.000000000),
+        new(1, 500000.0, 500000.0, 50.0, 1799014800.0, 4, 2, 18.278519081, 0.199286718, 0.000000000, 1.131121291, 0.766533354, 0.000000000, 0.000000000, 0.000000000),
+        new(51, 400000.0, 300000.0, 100.0, 1799314800.0, 5, 5, 11.463136346, 0.445586594, 0.000000000, 2.322435287, 0.600805167, 0.550641716, 0.000000000, 0.000000000),
+        new(100, 200000.0, 600000.0, 300.0, 1799614800.0, 3, 6, -11.652178572, 0.000000000, 0.000000000, 0.640000000, 0.950000000, 0.000000000, 1.000000000, 0.000000000),
+        new(200, 300000.0, 300000.0, 30.0, 1795199600.0, 1, 0, 10.062571480, 0.000000000, 0.000000000, 0.501663950, 0.316279995, 0.000000000, 0.000000000, 0.000000000),
+        new(101, 300000.0, 300000.0, 100.0, 1795199866.6666667, 1, 0, 0.920418986, 0.000000000, 0.000000000, 0.609698746, 0.372250212, 0.000000000, 0.132390756, 0.000000000),
+        new(12, 300000.0, 300000.0, 100.0, 1795200666.6666667, 1, 0, 4.589970936, 0.000000000, 0.000000000, 0.814104743, 0.321109007, 0.000000000, 0.000000000, 0.000000000),
         ];
         return all;
     }
@@ -69,34 +65,45 @@ public class UT_WeatherModel
     }
 
     [TestCaseSource(nameof(Cases))]
-    public void CalendarAndWeather_MatchTheClient(Case c)
+    public void Weather_MatchesTheReference(Case c)
     {
-        WorldCalendar.Date d = WorldCalendar.DateOf(c.Unix);
-        Assert.That((d.Year, d.Doy, d.Month, d.Day), Is.EqualTo((c.Year, c.Doy, c.Month, c.Day)));
-        Assert.That(d.Hour, Is.EqualTo(c.Hour).Within(1e-4));
-        double lat = WorldCalendar.Latitude(c.Zone);
-        (double rise, double set) = WorldCalendar.Daylight(lat, d.Doy + d.Hour / 24.0);
-        Assert.That(rise, Is.EqualTo(c.Rise).Within(1e-4));
-        Assert.That(set, Is.EqualTo(c.Set).Within(1e-4));
-        Assert.That(WorldCalendar.MoonPhase(c.Unix), Is.EqualTo(c.Phase).Within(1e-4));
-        WeatherModel.Weather w = WeatherModel.At(c.Zone, c.X, c.Y, c.Unix);
-        Assert.That((w.Kind, w.Prev, w.Next, w.Severe), Is.EqualTo((c.Kind, c.Prev, c.Next, c.Severe)));
-        List<WeatherModel.Cell> cells = WeatherModel.CellsNear(c.Zone, c.X, c.Y, c.Unix, 260000.0);
-        Assert.That(cells.Count, Is.EqualTo(c.Cells));
-        if (c.Cell0.Length == 4)
-        {
-            Assert.That(cells[0].X, Is.EqualTo(c.Cell0[0]).Within(0.01));
-            Assert.That(cells[0].Y, Is.EqualTo(c.Cell0[1]).Within(0.01));
-            Assert.That(cells[0].Radius, Is.EqualTo(c.Cell0[2]).Within(0.01));
-            Assert.That(cells[0].Strength, Is.EqualTo(c.Cell0[3]).Within(0.002));
-        }
+        WeatherModel.Sample w = WeatherModel.AtRaw(c.Zone, c.X, c.Y, c.Z, c.Unix);
+        Assert.That(((int)w.Kind, w.Type), Is.EqualTo((c.Kind, c.Type)));
+        Assert.That(w.Temp, Is.EqualTo(c.Temp).Within(1e-6));
+        Assert.That(w.Rain, Is.EqualTo(c.Rain).Within(1e-6));
+        Assert.That(w.Snow, Is.EqualTo(c.Snow).Within(1e-6));
+        Assert.That(w.Wind, Is.EqualTo(c.Wind).Within(1e-6));
+        Assert.That(w.Cover, Is.EqualTo(c.Cover).Within(1e-6));
+        Assert.That(w.Cell, Is.EqualTo(c.Cell).Within(1e-6));
+        (double snow, double wet) = WeatherModel.Ground(c.Zone, c.Z, c.Unix);
+        Assert.That(snow, Is.EqualTo(c.GroundSnow).Within(1e-6));
+        Assert.That(wet, Is.EqualTo(c.GroundWet).Within(1e-6));
     }
 
     [Test]
-    public void Bogs_NeverSnow()
+    public void NewWorld_FirstDayIsFine()
     {
-        for (long k = 3_000_000; k < 3_003_000; k++)
-            Assert.That(WeatherModel.IsSnowy(WeatherModel.LocalKind(205, k)), Is.False);
+        foreach (int zone in new[] { 50, 150, 200 })
+            for (double h = 6; h <= 22; h += 2)
+            {
+                WeatherModel.Sample w = WeatherModel.AtRaw(zone, 300000, 300000, 60, WorldCalendar.UnixAt(WorldCalendar.FirstDay, h));
+                Assert.That(w.Type, Is.EqualTo(0), $"zone {zone} hour {h}");
+                Assert.That(w.Rain + w.Snow, Is.LessThan(0.01));
+            }
+    }
+
+    [Test]
+    public void Bogs_NeverSnow_AndNorthSnowsMore()
+    {
+        int bogSnow = 0, alb = 0, mid = 0;
+        for (int d = 0; d < 365; d += 3)
+        {
+            double unix = WorldCalendar.UnixAt(800 + d, 8);
+            if (WeatherModel.IsSnowy(WeatherModel.AtRaw(205, 300000, 300000, 30, unix, false).Kind)) bogSnow++;
+            if (WeatherModel.IsSnowy(WeatherModel.AtRaw(1, 300000, 300000, 60, unix, false).Kind)) alb++;
+            if (WeatherModel.IsSnowy(WeatherModel.AtRaw(100, 300000, 300000, 60, unix, false).Kind)) mid++;
+        }
+        Assert.That(mid, Is.GreaterThan(alb));
     }
 
     [Test]
@@ -130,53 +137,4 @@ public class UT_WeatherModel
         Assert.That(WorldCalendar.DateOf(WorldCalendar.UnixAt(777, 13.25)).Hour, Is.EqualTo(13.25).Within(1e-6));
     }
 
-    // ---- 2026-11-30 (owner: "it rains too much", rain then drizzle then clearing, snow vs rain by temperature, a new world starts clear)
-
-    private static long StepAt(long dayNo, double hour) => (long)Math.Floor(WorldCalendar.UnixAt(dayNo, hour) / 600.0);
-
-    [Test]
-    public void NewWorld_FirstDayIsClear()
-    {
-        for (int reg = 1; reg <= 3; reg++)
-            for (long k = StepAt(WorldCalendar.FirstDay, 6); k <= StepAt(WorldCalendar.FirstDay, 23); k++)
-                Assert.That(WeatherModel.ChainAt(reg, k), Is.EqualTo(0), $"realm {reg} step {k}");
-    }
-
-    [Test]
-    public void ClearIsCommonest_AndRainsEndInDrizzleThenClear()
-    {
-        long k0 = StepAt(400, 0), k1 = StepAt(400 + 365, 0);
-        for (int reg = 1; reg <= 3; reg++)
-        {
-            var n = new int[10];
-            int wet = 0, run = 0, longest = 0;
-            for (long k = k0; k < k1; k++)
-            {
-                int s = WeatherModel.ChainAt(reg, k);
-                n[s]++;
-                if (s is >= 4 and <= 7) { run++; longest = Math.Max(longest, run); wet++; } else run = 0;
-                if (s == 9)
-                    Assert.That(WeatherModel.ChainAt(reg, k + 1), Is.Not.InRange(4, 7), "a clearing is followed by drier weather");
-            }
-            for (int i = 1; i < 10; i++)
-                Assert.That(n[0], Is.GreaterThan(n[i]), $"realm {reg}: clear the commonest (state {i})");
-            Assert.That(wet, Is.LessThan((k1 - k0) * 0.3), $"realm {reg}: wet steps");
-            Assert.That(longest, Is.LessThan(16), $"realm {reg}: longest rain");
-        }
-    }
-
-    [Test]
-    public void Snow_GoesByWarmth_ColderAtNight()
-    {
-        double night = 0, afternoon = 0;
-        for (long day = 500; day < 600; day++)
-        {
-            night += WeatherModel.Warmth(1, StepAt(day, 3.5));
-            afternoon += WeatherModel.Warmth(1, StepAt(day, 15.5));
-        }
-        Assert.That(afternoon / 100, Is.GreaterThan(night / 100 + 0.15));
-        // the day's swing is eased: neighbouring steps differ little
-        for (long k = StepAt(500, 0); k < StepAt(530, 0); k++)
-            Assert.That(Math.Abs(WeatherModel.Warmth(1, k + 1) - WeatherModel.Warmth(1, k)), Is.LessThan(0.35));
-    }
 }

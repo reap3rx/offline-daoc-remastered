@@ -2701,6 +2701,8 @@ namespace DOL.GS
 				player.Out.SendMessage("The dead can only read the graves.", eChatType.CT_System, eChatLoc.CL_SystemWindow);
 				return false;
 			}
+			if (DOL.GS.DynamicEvents.Hostages.Refuses(this, player))   // (claude 2026-12-11, bug doc: captured towns)
+				return false;
 			if (!base.Interact(player))
 				return false;
 
@@ -2764,6 +2766,8 @@ namespace DOL.GS
 		/// <returns></returns>
 		public override bool WhisperReceive(GameLiving source, string text)
 		{
+			if (source is GamePlayer whisperer && DOL.GS.DynamicEvents.Hostages.Refuses(this, whisperer))   // (claude 2026-12-11, bug doc: captured towns)
+				return false;
 			if (!base.WhisperReceive(source, text))
 				return false;
 

@@ -15,23 +15,15 @@
  "notes": "Albion's plan 2026-11-24, round 2: Wild, Deadly round the Giants' Dance and the great barrow (owner: 'more dangerous/deadly near Stonehenge Barrows'); the south thread - Golestandt's giants take back the stones. Coordinates are zone units (metres x 40).",
  "keep": [],
  "tiers": {
-  "Abagu": "yellow",
   "Growler": "blue",
-  "Slythcur": "yellow",
-  "Water Spider Gleek": "red",
   "White Horse": "orange",
   "Kedalinde Teanidd": "blue",
   "Berik Liglim": "red",
-  "Celain Elrich": "red",
-  "Cynewulf the Ghostwalker": "yellow",
   "Halena Edulan": "yellow",
   "Kearcs": "yellow",
   "Lonry Aetheoc": "yellow",
   "Slave Master Cottrel": "orange",
-  "Tuka": "orange",
-  "Veviel": "yellow",
-  "Zelsania Nodith": "yellow",
-  "Archdruid Glasan": "red"
+  "Tuka": "orange"
  },
  "factions": {
   "brownies": {
@@ -364,7 +356,7 @@
   },
   "tomb raider digger": {
    "from": "tomb raider digger",
-   "tier": "blue",
+   "tier": "green",
    "faction": "raiders",
    "aggro": [
     70,
@@ -650,12 +642,7 @@
    ],
    "r": 560,
    "respawn": 360,
-   "spawn": {
-    "bandit": 7,
-    "bandit henchman": 4,
-    "bandit thaumaturge": 2,
-    "bandit leader": 1
-   }
+   "spawn": {}
   },
   {
    "id": "downs_riders_walk",
@@ -678,10 +665,7 @@
      8000
     ]
    ],
-   "spawn": {
-    "bandit": 2,
-    "bandit henchman": 1
-   }
+   "spawn": {}
   },
   {
    "id": "cottrels_pens",
@@ -692,9 +676,7 @@
    ],
    "r": 400,
    "respawn": 360,
-   "spawn": {
-    "slaver": 6
-   }
+   "spawn": {}
   },
   {
    "id": "filidh_west",
@@ -721,10 +703,7 @@
    ],
    "r": 400,
    "respawn": 360,
-   "spawn": {
-    "filidh sacrificer": 5,
-    "undead druid": 2
-   }
+   "spawn": {}
   },
   {
    "id": "diggers_fields",
@@ -751,10 +730,7 @@
    ],
    "r": 480,
    "respawn": 300,
-   "spawn": {
-    "tomb raider digger": 6,
-    "tomb raider scout": 2
-   },
+   "spawn": {},
    "dress": "diggings"
   },
   {
@@ -1016,8 +992,7 @@
     ]
    ],
    "spawn": {
-    "Salisbury giant": 2,
-    "Cornish stone-bearer": 1
+    "Salisbury giant": 2
    }
   },
   {
@@ -1058,10 +1033,7 @@
    ],
    "r": 480,
    "respawn": 360,
-   "spawn": {
-    "mercenary tomb raider": 6,
-    "tomb raider": 3
-   },
+   "spawn": {},
    "dress": "diggings"
   },
   {
@@ -1088,10 +1060,7 @@
    ],
    "r": 400,
    "respawn": 600,
-   "spawn": {
-    "escaped bandit leader": 1,
-    "escaped bandit": 3
-   },
+   "spawn": {},
    "dress": "lookouts"
   },
   {
@@ -1110,11 +1079,1961 @@
    "kind": "scene",
    "note": "Under the Stones: the barrow-king's grave on the eastern barrows",
    "at": [
-    52400,
-    29600
+    12000,
+    44880
    ],
    "r": 160,
    "dress": "cairn"
+  },
+  {
+   "id": "ch_graid_stone_clear",
+   "kind": "clear",
+   "at": [
+    5000,
+    31240
+   ],
+   "r": 1200,
+   "names": [
+    "wind mephit",
+    "young brown bear",
+    "red adder"
+   ],
+   "note": "Guarding the Stone (Camelot Hills): Sir Bedwyr's stone on the western downs - Graid's fights"
+  },
+  {
+   "id": "sp_nettle_hay",
+   "kind": "scene",
+   "note": "Who Drinks First: a haystack at the stable's east end",
+   "at": [
+    30480,
+    8120
+   ],
+   "r": 20,
+   "props": [
+    [
+     3480,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sp_ford_cairn",
+   "kind": "scene",
+   "note": "The Man at the Ford: the old cairn at the water's edge on the ford's north bank, with a stubby torch the Abbess lights at dusk",
+   "at": [
+    28960,
+    9040
+   ],
+   "r": 30,
+   "props": [
+    [
+     1471,
+     0,
+     0
+    ],
+    [
+     1469,
+     28,
+     18
+    ],
+    [
+     1470,
+     -24,
+     22
+    ],
+    [
+     1468,
+     6,
+     -26
+    ],
+    [
+     1561,
+     -60,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "sp_ford_clear",
+   "kind": "clear",
+   "at": [
+    28800,
+    9440
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_west_hill_thorn",
+   "kind": "scene",
+   "note": "The Dun Gelding: the thorn on top of the west hill where the filidh tied Mwg",
+   "at": [
+    18200,
+    12080
+   ],
+   "r": 20,
+   "props": [
+    [
+     4210,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sp_west_hill_clear",
+   "kind": "clear",
+   "at": [
+    18080,
+    12200
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_common_paddock",
+   "kind": "scene",
+   "note": "The common paddock at West Downs' west end",
+   "at": [
+    27320,
+    8800
+   ],
+   "r": 60,
+   "props": [
+    [
+     4222,
+     -200,
+     -60
+    ],
+    [
+     4222,
+     -200,
+     80
+    ],
+    [
+     4222,
+     180,
+     120
+    ],
+    [
+     3480,
+     120,
+     -80
+    ],
+    [
+     3470,
+     260,
+     150
+    ]
+   ]
+  },
+  {
+   "id": "sp_riders_pen",
+   "kind": "scene",
+   "note": "The Wild Herd: the Downs Riders' horse-pen by their camp",
+   "at": [
+    35440,
+    5080
+   ],
+   "r": 40,
+   "props": [
+    [
+     4222,
+     -160,
+     60
+    ],
+    [
+     4222,
+     -40,
+     200
+    ],
+    [
+     4222,
+     120,
+     180
+    ],
+    [
+     3480,
+     60,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "sp_riders_pen_clear",
+   "kind": "clear",
+   "at": [
+    35520,
+    5040
+   ],
+   "r": 480,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_penry_seat",
+   "kind": "scene",
+   "note": "Abagu: Old Penry's stone and his little fire, halfway from the town to Abagu's rise",
+   "at": [
+    29680,
+    16200
+   ],
+   "r": 20,
+   "props": [
+    [
+     1469,
+     0,
+     -50
+    ],
+    [
+     32011,
+     70,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "sp_penry_clear",
+   "kind": "clear",
+   "at": [
+    29680,
+    16200
+   ],
+   "r": 640,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_abagu_clear",
+   "kind": "clear",
+   "at": [
+    29600,
+    22880
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_slythcur_goes",
+   "kind": "clear",
+   "at": [
+    12160,
+    12440
+   ],
+   "r": 1600,
+   "names": [
+    "Slythcur"
+   ]
+  },
+  {
+   "id": "sp_meilyr_clear",
+   "kind": "clear",
+   "at": [
+    46680,
+    10560
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_veviel_thorns",
+   "kind": "scene",
+   "note": "The Grove Nymphs' Bargain: Veviel's old thorn and the younger thorns round it",
+   "at": [
+    18440,
+    26560
+   ],
+   "r": 400,
+   "props": [
+    [
+     4210,
+     60,
+     80
+    ],
+    [
+     4210,
+     363,
+     112
+    ],
+    [
+     4210,
+     27,
+     379
+    ],
+    [
+     4210,
+     -326,
+     196
+    ],
+    [
+     4210,
+     -301,
+     -233
+    ],
+    [
+     4210,
+     108,
+     -364
+    ]
+   ]
+  },
+  {
+   "id": "sp_veviel_clear",
+   "kind": "clear",
+   "at": [
+    17520,
+    26480
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_sacrificers_ring",
+   "kind": "scene",
+   "note": "The Red Stone: the sacrificers' ring of stones west of the hill, and the flat stone at its heart",
+   "at": [
+    10360,
+    14600
+   ],
+   "r": 340,
+   "props": [
+    [
+     1468,
+     320,
+     0
+    ],
+    [
+     1469,
+     160,
+     277
+    ],
+    [
+     1470,
+     -160,
+     277
+    ],
+    [
+     1471,
+     -320,
+     0
+    ],
+    [
+     1468,
+     -160,
+     -277
+    ],
+    [
+     1469,
+     160,
+     -277
+    ],
+    [
+     1471,
+     30,
+     10
+    ],
+    [
+     32011,
+     -120,
+     90
+    ]
+   ]
+  },
+  {
+   "id": "sp_zelsania_pen",
+   "kind": "scene",
+   "note": "The Red Stone: Zelsania's horse-pen and packs on the heath's edge",
+   "at": [
+    4120,
+    13920
+   ],
+   "r": 60,
+   "props": [
+    [
+     4222,
+     -200,
+     120
+    ],
+    [
+     4222,
+     -60,
+     300
+    ],
+    [
+     4222,
+     -260,
+     260
+    ],
+    [
+     3470,
+     140,
+     -60
+    ],
+    [
+     3470,
+     170,
+     -20
+    ],
+    [
+     3405,
+     260,
+     100
+    ]
+   ]
+  },
+  {
+   "id": "sp_zelsania_clear",
+   "kind": "clear",
+   "at": [
+    4120,
+    13840
+   ],
+   "r": 640,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_ashby_wagon",
+   "kind": "scene",
+   "note": "Under the Stones: the surveyors' wagon, abandoned, north-east of the diggers' fire",
+   "at": [
+    15200,
+    43200
+   ],
+   "r": 30,
+   "props": [
+    [
+     3405,
+     0,
+     0
+    ],
+    [
+     3474,
+     90,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "sp_aled_ring_torches",
+   "kind": "scene",
+   "note": "Under the Stones: the diggers' torches at the barrow-ring on the western fields",
+   "at": [
+    11880,
+    28280
+   ],
+   "r": 60,
+   "props": [
+    [
+     1561,
+     120,
+     80
+    ],
+    [
+     1561,
+     -100,
+     110
+    ]
+   ]
+  },
+  {
+   "id": "sp_aled_clear",
+   "kind": "clear",
+   "at": [
+    12000,
+    28480
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_lonry_goes",
+   "kind": "clear",
+   "at": [
+    12680,
+    29000
+   ],
+   "r": 1200,
+   "names": [
+    "Lonry Aetheoc"
+   ]
+  },
+  {
+   "id": "sp_pask_diggings",
+   "kind": "scene",
+   "note": "Spades on the Plain: Ganger Pask's cart and coffer at the fresh diggings",
+   "at": [
+    13200,
+    38400
+   ],
+   "r": 80,
+   "props": [
+    [
+     3405,
+     -120,
+     80
+    ],
+    [
+     3474,
+     -90,
+     140
+    ],
+    [
+     3470,
+     60,
+     -60
+    ],
+    [
+     3470,
+     100,
+     -20
+    ],
+    [
+     3473,
+     20,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "sp_pask_clear",
+   "kind": "clear",
+   "at": [
+    13200,
+    38480
+   ],
+   "r": 720,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_cynewulf_clear",
+   "kind": "clear",
+   "at": [
+    16000,
+    35200
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_b_picket",
+   "kind": "scene",
+   "note": "Iestyn's picket: tent, fire, cart, the Watch's banner",
+   "at": [
+    30040,
+    28640
+   ],
+   "r": 400,
+   "props": [
+    [
+     1600,
+     0,
+     360
+    ],
+    [
+     32011,
+     120,
+     -40
+    ],
+    [
+     3406,
+     480,
+     120
+    ],
+    [
+     4276,
+     -160,
+     -200
+    ]
+   ]
+  },
+  {
+   "id": "sp_b_picket_clear",
+   "kind": "clear",
+   "at": [
+    30040,
+    28400
+   ],
+   "r": 1120,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_b_dropped_blocks",
+   "kind": "scene",
+   "note": "Stone for Stone s1: the giants' dropped blocks",
+   "at": [
+    24000,
+    42400
+   ],
+   "r": 240,
+   "props": [
+    [
+     1468,
+     80,
+     40
+    ],
+    [
+     1469,
+     -120,
+     80
+    ],
+    [
+     1470,
+     0,
+     -140
+    ]
+   ]
+  },
+  {
+   "id": "sp_b_stacked_blocks",
+   "kind": "scene",
+   "note": "Stone for Stone s2: the blocks stacked at the camp's edge, each cut for a stone",
+   "at": [
+    28920,
+    53400
+   ],
+   "r": 320,
+   "props": [
+    [
+     1468,
+     -200,
+     0
+    ],
+    [
+     1469,
+     -100,
+     40
+    ],
+    [
+     1470,
+     0,
+     0
+    ],
+    [
+     1471,
+     100,
+     40
+    ],
+    [
+     1468,
+     200,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sp_b_halena",
+   "kind": "scene",
+   "note": "The Raiders' Paymaster: the paymaster's strongbox among her stones",
+   "at": [
+    53800,
+    28520
+   ],
+   "r": 200,
+   "props": [
+    [
+     3474,
+     80,
+     120
+    ],
+    [
+     3473,
+     140,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "sp_b_bait_sack",
+   "kind": "scene",
+   "note": "The Giants' Swine: the giants' empty bean-sack by the stones",
+   "at": [
+    21360,
+    45080
+   ],
+   "r": 160,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sp_b_morien_stone",
+   "kind": "scene",
+   "note": "The Night of the Long Knives: Lord Morien's stone and the Sisters' burnt-down torches",
+   "at": [
+    17200,
+    31600
+   ],
+   "r": 160,
+   "props": [
+    [
+     1468,
+     0,
+     0
+    ],
+    [
+     1561,
+     -60,
+     40
+    ],
+    [
+     1561,
+     60,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "sp_b_truce_stone",
+   "kind": "scene",
+   "note": "Little Bones: the truce-stone set on end",
+   "at": [
+    31440,
+    34880
+   ],
+   "r": 120,
+   "props": [
+    [
+     1471,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sp_b_watch_camp",
+   "kind": "scene",
+   "note": "The Stone-Caller s3: the Watch's camp north of the Dance",
+   "at": [
+    35360,
+    30960
+   ],
+   "r": 320,
+   "props": [
+    [
+     1600,
+     -240,
+     200
+    ],
+    [
+     1600,
+     200,
+     220
+    ],
+    [
+     32011,
+     0,
+     120
+    ],
+    [
+     4276,
+     280,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "sp_b_watch_camp_clear",
+   "kind": "clear",
+   "at": [
+    35360,
+    30880
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_b_post_fire",
+   "kind": "scene",
+   "note": "The Huntingtons' post: Coel's fire",
+   "at": [
+    9520,
+    52080
+   ],
+   "r": 120,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sp_b_pen",
+   "kind": "scene",
+   "note": "Slave Master Cottrel: Cottrel's pen of hurdles",
+   "at": [
+    57120,
+    16000
+   ],
+   "r": 240,
+   "props": [
+    [
+     4222,
+     -200,
+     -120
+    ],
+    [
+     4222,
+     0,
+     -200
+    ],
+    [
+     4222,
+     200,
+     -120
+    ],
+    [
+     4222,
+     -200,
+     160
+    ],
+    [
+     4222,
+     200,
+     160
+    ]
+   ]
+  },
+  {
+   "id": "sp_b_tower_clear",
+   "kind": "clear",
+   "at": [
+    56520,
+    51720
+   ],
+   "r": 1040,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_c_pool_clear",
+   "kind": "clear",
+   "at": [
+    51160,
+    58080
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_c_glasan_clear",
+   "kind": "clear",
+   "at": [
+    41400,
+    30800
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_c_se_edge_clear",
+   "kind": "clear",
+   "at": [
+    42400,
+    39680
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_c_skull_cart",
+   "kind": "scene",
+   "note": "The Road South: the giants' decoy cart on the rise, a hide roped over its load",
+   "at": [
+    40040,
+    58280
+   ],
+   "r": 120,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     1565,
+     40,
+     -30
+    ],
+    [
+     1469,
+     -70,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "sp_c_cart_clear",
+   "kind": "clear",
+   "at": [
+    40040,
+    58200
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_c_ebrel_march_clear",
+   "kind": "clear",
+   "at": [
+    42000,
+    57800
+   ],
+   "r": 560,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_c_heel_diggings",
+   "kind": "scene",
+   "note": "The Last Grave: the hired diggers' cart, sacks and torches by the heel stone",
+   "at": [
+    37800,
+    34240
+   ],
+   "r": 200,
+   "props": [
+    [
+     3405,
+     180,
+     -60
+    ],
+    [
+     3470,
+     130,
+     40
+    ],
+    [
+     3470,
+     150,
+     80
+    ],
+    [
+     3473,
+     200,
+     20
+    ],
+    [
+     1561,
+     -90,
+     140
+    ],
+    [
+     1561,
+     70,
+     180
+    ],
+    [
+     1561,
+     -40,
+     -30
+    ]
+   ]
+  },
+  {
+   "id": "sp_c_heel_clear",
+   "kind": "clear",
+   "at": [
+    37640,
+    34320
+   ],
+   "r": 880,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_c_walk_w1_clear",
+   "kind": "clear",
+   "at": [
+    35200,
+    29800
+   ],
+   "r": 960,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_c_walk_w2_clear",
+   "kind": "clear",
+   "at": [
+    29920,
+    23680
+   ],
+   "r": 480,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_c_enid_tent",
+   "kind": "scene",
+   "note": "The Bishop's Map: Lady Enid's tent and the Round Table's banner, south-west edge of West Downs",
+   "at": [
+    28000,
+    8560
+   ],
+   "r": 160,
+   "props": [
+    [
+     3408,
+     0,
+     0
+    ],
+    [
+     4276,
+     160,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "sp_c_crimson_north_w",
+   "kind": "scene",
+   "note": "The Bishop's Map: the Crimson's torches and banner at the west of the Dance's three north outer stones",
+   "at": [
+    35584,
+    33536
+   ],
+   "r": 120,
+   "props": [
+    [
+     1561,
+     60,
+     70
+    ],
+    [
+     1561,
+     -70,
+     60
+    ],
+    [
+     4276,
+     90,
+     -80
+    ]
+   ]
+  },
+  {
+   "id": "sp_c_crimson_north_m",
+   "kind": "scene",
+   "note": "The Bishop's Map: the Crimson's torches at the middle north outer stone",
+   "at": [
+    38784,
+    33280
+   ],
+   "r": 100,
+   "props": [
+    [
+     1561,
+     60,
+     60
+    ],
+    [
+     1561,
+     -60,
+     70
+    ]
+   ]
+  },
+  {
+   "id": "sp_c_crimson_north_e",
+   "kind": "scene",
+   "note": "The Bishop's Map: the Crimson's torch and banner at the east north outer stone",
+   "at": [
+    39552,
+    33792
+   ],
+   "r": 100,
+   "props": [
+    [
+     1561,
+     -60,
+     60
+    ],
+    [
+     4276,
+     70,
+     -70
+    ]
+   ]
+  },
+  {
+   "id": "sp_c_north_stones_clear",
+   "kind": "clear",
+   "at": [
+    36200,
+    33840
+   ],
+   "r": 960,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "sp_c_hill_ring_clear",
+   "kind": "clear",
+   "at": [
+    21880,
+    45440
+   ],
+   "r": 1680,
+   "block": "all",
+   "names": []
+  },
+  {
+   "id": "audit_1_1",
+   "kind": "clear",
+   "at": [
+    46480,
+    46360
+   ],
+   "r": 2760,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit",
+    "giant skeleton",
+    "mercenary tomb raider",
+    "small skeletal legionnaire"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_2",
+   "kind": "clear",
+   "at": [
+    51280,
+    57960
+   ],
+   "r": 2720,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit",
+    "giant skeleton",
+    "mercenary tomb raider",
+    "small skeletal legionnaire"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_3a",
+   "kind": "clear",
+   "at": [
+    35200,
+    47600
+   ],
+   "r": 2600,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_3b",
+   "kind": "clear",
+   "at": [
+    36200,
+    48000
+   ],
+   "r": 2600,
+   "names": [
+    "aged basilisk",
+    "huge boar",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_3c",
+   "kind": "clear",
+   "at": [
+    31920,
+    46600
+   ],
+   "r": 2600,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit",
+    "White Horse"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_4a",
+   "kind": "clear",
+   "at": [
+    24000,
+    42400
+   ],
+   "r": 2600,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit",
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit",
+    "green ghast",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_4b",
+   "kind": "clear",
+   "at": [
+    21360,
+    45080
+   ],
+   "r": 3240,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "wind mephit",
+    "green ghast",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_4c",
+   "kind": "clear",
+   "at": [
+    22240,
+    45800
+   ],
+   "r": 3400,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit",
+    "green ghast",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_4d",
+   "kind": "clear",
+   "at": [
+    22080,
+    44720
+   ],
+   "r": 2600,
+   "names": [
+    "aged basilisk"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_4e",
+   "kind": "clear",
+   "at": [
+    22960,
+    45240
+   ],
+   "r": 2600,
+   "names": [
+    "aged basilisk"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_5",
+   "kind": "clear",
+   "at": [
+    28920,
+    53400
+   ],
+   "r": 2600,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_7",
+   "kind": "clear",
+   "at": [
+    56520,
+    51720
+   ],
+   "r": 2600,
+   "names": [
+    "giant skeleton",
+    "mercenary tomb raider",
+    "small skeletal legionnaire"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_8a",
+   "kind": "clear",
+   "at": [
+    44560,
+    55880
+   ],
+   "r": 2840,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit",
+    "giant skeleton",
+    "mercenary tomb raider",
+    "small skeletal legionnaire"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_8b",
+   "kind": "clear",
+   "at": [
+    42000,
+    57800
+   ],
+   "r": 2600,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_9a",
+   "kind": "clear",
+   "at": [
+    29600,
+    22880
+   ],
+   "r": 2600,
+   "names": [
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_9b",
+   "kind": "clear",
+   "at": [
+    29040,
+    21800
+   ],
+   "r": 2600,
+   "names": [
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_9c",
+   "kind": "clear",
+   "at": [
+    32800,
+    24800
+   ],
+   "r": 2600,
+   "names": [
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_10",
+   "kind": "clear",
+   "at": [
+    9440,
+    52360
+   ],
+   "r": 3280,
+   "names": [
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_11a",
+   "kind": "clear",
+   "at": [
+    17440,
+    26440
+   ],
+   "r": 2920,
+   "names": [
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit",
+    "green ghast",
+    "wandering spirit",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_11b",
+   "kind": "clear",
+   "at": [
+    18080,
+    27600
+   ],
+   "r": 2600,
+   "names": [
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit",
+    "green ghast",
+    "wandering spirit",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_12a",
+   "kind": "clear",
+   "at": [
+    17320,
+    31760
+   ],
+   "r": 3200,
+   "names": [
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit",
+    "green ghast",
+    "wandering spirit",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_12b",
+   "kind": "clear",
+   "at": [
+    16000,
+    35200
+   ],
+   "r": 2600,
+   "names": [
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit",
+    "green ghast",
+    "wandering spirit",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_13a",
+   "kind": "clear",
+   "at": [
+    11760,
+    44680
+   ],
+   "r": 3240,
+   "names": [
+    "green ghast",
+    "wandering spirit",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_13b",
+   "kind": "clear",
+   "at": [
+    15120,
+    43360
+   ],
+   "r": 3200,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit",
+    "green ghast",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_14a",
+   "kind": "clear",
+   "at": [
+    57120,
+    15720
+   ],
+   "r": 3320,
+   "names": [
+    "basilisk",
+    "black dog",
+    "tomb raider",
+    "tomb raider scout",
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_14b",
+   "kind": "clear",
+   "at": [
+    56000,
+    15360
+   ],
+   "r": 3400,
+   "names": [
+    "basilisk",
+    "black dog",
+    "tomb raider",
+    "tomb raider scout",
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_15a",
+   "kind": "clear",
+   "at": [
+    11880,
+    28280
+   ],
+   "r": 2600,
+   "names": [
+    "green ghast",
+    "wandering spirit",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_15b",
+   "kind": "clear",
+   "at": [
+    12560,
+    28880
+   ],
+   "r": 2600,
+   "names": [
+    "green ghast",
+    "wandering spirit",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_16",
+   "kind": "clear",
+   "at": [
+    13240,
+    38520
+   ],
+   "r": 2960,
+   "names": [
+    "disturbed presence",
+    "green ghast",
+    "pseudo basilisk",
+    "wandering spirit",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_17",
+   "kind": "clear",
+   "at": [
+    29680,
+    16200
+   ],
+   "r": 2600,
+   "names": [
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_18a",
+   "kind": "clear",
+   "at": [
+    46240,
+    10560
+   ],
+   "r": 2800,
+   "names": [
+    "basilisk",
+    "black dog",
+    "tomb raider",
+    "tomb raider scout"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_18b",
+   "kind": "clear",
+   "at": [
+    46800,
+    10880
+   ],
+   "r": 2600,
+   "names": [
+    "basilisk",
+    "black dog",
+    "tomb raider",
+    "tomb raider scout"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_19",
+   "kind": "clear",
+   "at": [
+    53840,
+    28560
+   ],
+   "r": 2760,
+   "names": [
+    "basilisk",
+    "black dog",
+    "tomb raider",
+    "tomb raider scout",
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_20",
+   "kind": "clear",
+   "at": [
+    40280,
+    58080
+   ],
+   "r": 2920,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_21",
+   "kind": "clear",
+   "at": [
+    29680,
+    28200
+   ],
+   "r": 3400,
+   "names": [
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_22",
+   "kind": "clear",
+   "at": [
+    5040,
+    31280
+   ],
+   "r": 2960,
+   "names": [
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_23",
+   "kind": "clear",
+   "at": [
+    25320,
+    58920
+   ],
+   "r": 2800,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_24",
+   "kind": "clear",
+   "at": [
+    42360,
+    39600
+   ],
+   "r": 2680,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit",
+    "Salisbury giant",
+    "basilisk",
+    "disturbed presence",
+    "basilisk",
+    "black dog",
+    "tomb raider",
+    "tomb raider scout",
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_25a",
+   "kind": "clear",
+   "at": [
+    31840,
+    34960
+   ],
+   "r": 3280,
+   "names": [
+    "Salisbury giant",
+    "basilisk",
+    "disturbed presence",
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_25b",
+   "kind": "clear",
+   "at": [
+    30800,
+    34000
+   ],
+   "r": 2600,
+   "names": [
+    "Salisbury giant",
+    "basilisk",
+    "disturbed presence",
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_26_blue",
+   "kind": "clear",
+   "at": [
+    4200,
+    13680
+   ],
+   "r": 1240,
+   "names": [
+    "carrion drake"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_28_blue",
+   "kind": "clear",
+   "at": [
+    10360,
+    14600
+   ],
+   "r": 1240,
+   "names": [
+    "carrion drake"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "audit_1_27",
+   "kind": "clear",
+   "at": [
+    41400,
+    30800
+   ],
+   "r": 2600,
+   "names": [
+    "Salisbury giant",
+    "basilisk",
+    "disturbed presence",
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "spot-safety audit 2026-12-10"
+  },
+  {
+   "id": "solo_1_midsummer",
+   "kind": "clear",
+   "at": [
+    41520,
+    39680
+   ],
+   "r": 2480,
+   "names": [
+    "aged basilisk"
+   ],
+   "note": "solo pass 2026-12-11: sp_midsummer s5c"
+  },
+  {
+   "id": "solo_1_stonecaller",
+   "kind": "clear",
+   "at": [
+    36320,
+    33920
+   ],
+   "r": 2600,
+   "names": [
+    "Salisbury giant",
+    "basilisk",
+    "disturbed presence",
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "solo pass 2026-12-11: sp_stonecaller / sp_hired_spades / sp_giants_dead"
+  },
+  {
+   "id": "solo_1_abbess_camp",
+   "kind": "clear",
+   "at": [
+    35280,
+    30800
+   ],
+   "r": 2600,
+   "names": [
+    "Salisbury giant",
+    "basilisk",
+    "disturbed presence",
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit"
+   ],
+   "note": "solo pass 2026-12-11: sp_stonecaller / sp_hired_spades / sp_giants_dead"
+  },
+  {
+   "id": "solo_1_dig",
+   "kind": "clear",
+   "at": [
+    51400,
+    50480
+   ],
+   "r": 2640,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit",
+    "giant skeleton",
+    "mercenary tomb raider",
+    "small skeletal legionnaire"
+   ],
+   "note": "solo pass 2026-12-11: sp_stonecaller / sp_hired_spades / sp_giants_dead"
+  },
+  {
+   "id": "solo_1_barrow_rise",
+   "kind": "clear",
+   "at": [
+    51480,
+    51840
+   ],
+   "r": 2600,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit",
+    "giant skeleton",
+    "mercenary tomb raider",
+    "small skeletal legionnaire"
+   ],
+   "note": "solo pass 2026-12-11: sp_stonecaller / sp_hired_spades / sp_giants_dead"
+  },
+  {
+   "id": "sp_y_seer_ring_clear",
+   "kind": "clear",
+   "at": [
+    26840,
+    54520
+   ],
+   "r": 2640,
+   "names": [
+    "Salisbury giant",
+    "aged basilisk",
+    "huge boar",
+    "wind mephit"
+   ],
+   "note": "classic pass 2026-12-10"
+  },
+  {
+   "id": "sp_y_pond_clear",
+   "kind": "clear",
+   "at": [
+    39680,
+    29000
+   ],
+   "r": 2640,
+   "names": [
+    "disturbed presence",
+    "pseudo basilisk",
+    "wandering spirit",
+    "brownie rover",
+    "Salisbury giant",
+    "basilisk",
+    "disturbed presence"
+   ],
+   "note": "classic pass 2026-12-10"
   }
  ]
 }

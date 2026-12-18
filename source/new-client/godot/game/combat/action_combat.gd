@@ -47,6 +47,8 @@ static var _swung_early := {}
 
 var viewer: Node
 const FLOAT_TEXT := preload("res://game/ui/float_text.gd")
+const SIEGE_CONTROL := preload("res://game/combat/siege_control.gd")   # (claude 2026-12-13, siege controls)
+var siege = null                      # the siege weapon you control / a deploy kit being placed (combat/siege_control.gd)
 var _fct = null                       # the floating combat text's layer (ui/float_text.gd)
 var on := false
 var _queried := false
@@ -151,6 +153,10 @@ func setup(v: Node) -> void:
 	_alert.draw.connect(_draw_alert)
 	_alert_layer.add_child(_alert)
 	_prefetch_area_art()
+	siege = SIEGE_CONTROL.new()                          # (claude 2026-12-13, siege controls)
+	siege.name = "SiegeControl"
+	add_child(siege)
+	siege.setup(self)
 	_load_layout()
 	Server.client_cfg_changed.connect(_server_cfg)
 	Pad.attach(self, v)                                  # a gamepad plays action combat too (Pad)
@@ -1207,6 +1213,11 @@ func _input(event: InputEvent) -> void:
 	var p := _player()
 	if p == null or not Server.playing:
 		return
+	# (claude 2026-12-13, siege controls) a deploy kit being placed (either mode) or a siege weapon you control (action
+	# combat): its keys come first - fire / aim on the mouse, no swings or weapon drawing
+	if siege != null and not _editing and siege.handle_input(event):
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and not event.echo and Keybinds.pressed(event, "action_toggle") and not _typing():
 		_toggle()
 		get_viewport().set_input_as_handled()
@@ -1817,6 +1828,9 @@ func _use_npc(n: Npc) -> void:
 	if npcs == null or not is_instance_valid(n):
 		return
 	WorldLink.clear_bot_target()
+	if SIEGE_CONTROL.is_engine(n) and not _hostile(n):
+		npcs.interact(n)                                   # (claude 2026-12-13, siege controls) take control - your
+		return                                             # target stays what it was
 	npcs.select(n)
 	if not _hostile(n):
 		npcs.interact(n)                                   # talk, trade, train - as a right-click on it
@@ -1850,6 +1864,8 @@ func keep_drawn() -> bool:
 
 func _has_target() -> bool:
 	var npcs: NpcManager = viewer.npcs if viewer else null
+	if npcs != null and int(npcs.get("target_door") if "target_door" in npcs else 0) != 0:
+		return true                                        # a keep door (claude 2026-12-13, frontier bugs: it whiffed)
 	return npcs != null and is_instance_valid(npcs.target) and npcs.target.state.alive
 
 
@@ -2142,7 +2158,9 @@ func _ui_window_open() -> bool:
 	if not get_tree().get_nodes_in_group("ui_modal").is_empty():
 		return true                                        # (a question to answer: UiArt.confirm)
 	for id in ["bags", "hero", "journal", "options", "events_window", "guild_window", "warmap", "potions", "poisons",
-			"ac_styles", "exchange", "emblem_window", "companion_sell"]:   # (not the quiver: it stays up while you play)
+			"ac_styles", "exchange", "emblem_window", "companion_sell", "siege"]:
+		# ("siege": the classic siege window, if it is up - in action combat it is hidden while you control one:
+		# claude 2026-12-13, siege controls)   # (not the quiver: it stays up while you play)
 		# (companion_sell, owner 2026-12-04: the companion's selling window came up with the camera still locked)
 		var w = ui.get(id)
 		if w != null and is_instance_valid(w) and (w as CanvasItem).visible:
@@ -2157,7 +2175,8 @@ func _ui_window_open() -> bool:
 
 
 func _hold_sprint(p: Player) -> void:
-	var want := on and p != null and Server.playing and p.input_enabled and not p.dead and not _typing() \
+	var want: bool = on and p != null and Server.playing and p.input_enabled and not p.dead and not _typing() \
+			and not (siege != null and siege.controlling()) \
 			and ((Input.is_physical_key_pressed(KEY_SHIFT) and (_moving_keys() or p.autorun)) or Pad.sprinting())
 	if want == _sprint_held:
 		return
@@ -2191,13 +2210,15 @@ func _reticle_tick(p: Player, now: int) -> void:
 		return
 	_aim_check_at = now + 80
 	var npcs: NpcManager = viewer.npcs if viewer else null
-	if npcs == null or p.camera == null or p.action_cursor:
-		_aim = null
+	if npcs == null or p.camera == null or p.action_cursor or (siege != null and siege.reticle_off()):
+		_aim = null                                        # (claude 2026-12-13, siege controls: a catapult aims at the ground)
 		return
+	var reach: float = siege.reticle_range(RETICLE_RANGE_M) if siege != null else RETICLE_RANGE_M   # (a ballista: 100 m)
 	var cam := p.camera
 	var centre := get_viewport().get_visible_rect().size * 0.5
 	var hit: Npc = npcs.pick(cam, centre)
-	var best: Npc = hit if hit and _aimable(hit) and hit.global_position.distance_to(p.global_position) <= RETICLE_RANGE_M else null
+	var best: Npc = hit if hit and _aimable(hit) and hit.global_position.distance_to(p.global_position) <= reach \
+			and _seen(npcs, p, hit) else null
 	var critter: Npc = null                                # a grey under the crosshair: taken only if nothing else is
 	if best and _critter(best):
 		critter = best
@@ -2213,11 +2234,11 @@ func _reticle_tick(p: Player, now: int) -> void:
 			var mid := n.global_position + Vector3(0, n.height * 0.5, 0)
 			var to := mid - from
 			var dist := to.length()
-			if dist < 0.5 or dist > RETICLE_RANGE_M + 5.0:
+			if dist < 0.5 or dist > reach + 5.0:
 				continue
 			var ang := rad_to_deg(fwd.angle_to(to))
 			var allow := maxf(2.5, rad_to_deg(atan2(maxf(0.6, n.height * 0.5), dist)))
-			if ang <= allow and ang < best_ang:
+			if ang <= allow and ang < best_ang and _seen(npcs, p, n):
 				if _critter(n):
 					if critter == null:
 						critter = n
@@ -2232,12 +2253,25 @@ func _reticle_tick(p: Player, now: int) -> void:
 	var cur = npcs.target
 	if _aim == null or (is_instance_valid(cur) and cur == _aim):
 		return
+	# a targeted keep door is held like any target: the reticle moves off it only on a full dwell (claude 2026-12-13,
+	# frontier bugs: with the door "no target", a guard on the wall took it in 80 ms)
+	var on_door := int(npcs.get("target_door") if "target_door" in npcs else 0) != 0
+	if on_door and now - _aim_since < RETICLE_DWELL_MS:
+		return
 	if _critter(_aim):                                     # a critter: only when you keep looking at it
 		if now - _aim_since >= CRITTER_DWELL_MS:
 			_select_quiet(_aim)
 		return
 	if not is_instance_valid(cur) or not cur.state.alive or now - _aim_since >= RETICLE_DWELL_MS:
 		_select_quiet(_aim)
+
+
+## Not behind a wall (claude 2026-12-13, frontier bugs): the reticle took guards inside a keep through its walls, and
+## then every blow and spell was "not in view". The same line of sight the server is told (ServerWorld.sees).
+func _seen(npcs: NpcManager, p: Player, n: Npc) -> bool:
+	if not npcs.has_method("sees"):
+		return true
+	return bool(npcs.call("sees", p.global_position, n.global_position))
 
 
 ## A grey critter (MonsterTiers' grey: flavour wildlife) - the reticle and soft targeting pass over it.
@@ -2490,6 +2524,8 @@ func _select_quiet(n: Npc) -> void:
 	npcs.target = n
 	if "target_object" in npcs:
 		npcs.set("target_object", 0)
+	if "target_door" in npcs:
+		npcs.set("target_door", 0)                         # (the door's health no longer fills the new target's bar)
 	PlayerData.set_target({"name": String(n.spawn.name), "level": n.state.level, "con_color": n.con_color(PlayerData.level),
 			"health": n.state.health, "guild": String(n.spawn.get("guild", ""))})
 	if Server.client:

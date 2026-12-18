@@ -119,8 +119,9 @@
     "fwd": -0.15,
     "height": 0.45,
     "size": 0.43,
-    "up": -0.45,
-    "width": -0.25
+    "up": -0.58,
+    "volume": 2.0,
+    "width": -0.52
    },
    "node": "new_hair_19"
   },
@@ -135,6 +136,7 @@
     "lr": 0.03,
     "size": 0.43,
     "up": -0.36,
+    "volume": 1.39,
     "width": -0.37
    },
    "node": "new_hair_20"
@@ -183,12 +185,15 @@
    "done": "2026-11-07",
    "fit": {
     "depth": 0.04,
+    "flare": -0.53,
     "fwd": 0.07,
     "height": 0.75,
-    "len": -1.0,
+    "len": -0.57,
     "size": 0.47,
+    "tilt": 0.95,
     "up": -0.79,
-    "width": -0.21,
+    "volume": 0.58,
+    "width": -0.24,
     "wrap": 0.29
    },
    "node": "new_hair_23"
@@ -313,13 +318,16 @@
    "done": "2026-11-07",
    "fit": {
     "depth": -0.28,
-    "fwd": -0.19,
+    "flare": -1.02,
+    "fwd": -0.08,
     "height": 0.42,
     "len": -0.71,
     "size": 0.86,
-    "up": -0.58,
+    "tilt": 0.14,
+    "up": -0.71,
+    "volume": 2.0,
     "width": -1.0,
-    "wrap": -0.54
+    "wrap": -0.82
    },
    "node": "new_hair_9"
   },

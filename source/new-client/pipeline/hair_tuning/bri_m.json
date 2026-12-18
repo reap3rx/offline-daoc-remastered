@@ -220,13 +220,15 @@
   "beard:Beards/Var 8a.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-10",
    "fit": {
     "fwd": -0.08,
     "lr": -0.11,
     "size": -0.75,
     "up": -0.21,
     "width": -0.36
-   }
+   },
+   "node": "new_beard_20"
   },
   "beard:Beards/Var 8aa.obj": {
    "copied_from": "cel_m",
@@ -342,6 +344,16 @@
   "hair:Human/Var 15.obj": {
    "disabled": true,
    "done": "2026-11-07",
+   "fit": {
+    "flare": -2.0,
+    "fwd": 0.02,
+    "height": 0.87,
+    "len": -0.18,
+    "tilt": 1.49,
+    "up": -0.48,
+    "volume": 2.0,
+    "width": -0.33
+   },
    "node": "new_hair_14"
   },
   "hair:Human/Var 16.obj": {
@@ -373,14 +385,17 @@
    "disabled": false,
    "done": "2026-11-07",
    "fit": {
-    "depth": -0.38,
-    "fwd": -0.17,
+    "depth": -0.64,
+    "flare": -1.91,
+    "fwd": 0.24,
     "height": 0.42,
-    "len": 1.0,
-    "size": 0.53,
-    "up": -0.35,
-    "width": -0.46,
-    "wrap": -1.0
+    "len": 2.0,
+    "size": 0.59,
+    "tilt": 1.43,
+    "up": -0.53,
+    "volume": 2.0,
+    "width": -0.84,
+    "wrap": -0.29
    },
    "node": "new_hair_1"
   },
@@ -516,14 +531,16 @@
    "disabled": false,
    "done": "2026-11-07",
    "fit": {
-    "depth": -0.68,
-    "fwd": 0.02,
+    "depth": -0.25,
+    "fwd": -0.13,
     "height": 0.02,
-    "len": -0.87,
+    "len": -0.38,
     "lr": -0.02,
     "size": 0.25,
-    "up": 0.15,
-    "width": -0.24,
+    "tilt": 1.38,
+    "up": -0.25,
+    "volume": 2.0,
+    "width": -0.13,
     "wrap": -0.48
    },
    "node": "new_hair_7"
@@ -609,15 +626,29 @@
   },
   "moustache:Moustaches/Var 1a.obj": {
    "copied_from": "cel_m",
-   "disabled": true,
-   "fit": {}
+   "disabled": false,
+   "done": "2026-12-10",
+   "fit": {
+    "flare": -0.57,
+    "fwd": -0.54,
+    "tilt": 2.0,
+    "up": -0.57
+   },
+   "node": "new_must_1"
   },
   "moustache:Moustaches/Var 2.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-10",
    "fit": {
-    "up": 0.14
-   }
+    "fwd": 0.04,
+    "size": -1.04,
+    "up": 0.18,
+    "volume": -0.35,
+    "width": 0.39,
+    "wrap": 1.6
+   },
+   "node": "new_must_2"
   },
   "moustache:Moustaches/Var 2a.obj": {
    "copied_from": "cel_m",
@@ -838,12 +869,15 @@
   "sideburns:Beards/Var 2aa.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-10",
    "fit": {
     "fwd": 0.02,
     "size": -0.05,
     "up": -0.23,
+    "volume": 0.59,
     "wrap": 0.9
-   }
+   },
+   "node": "new_side_1"
   },
   "sideburns:Beards/Var 2aaa.obj": {
    "copied_from": "cel_m",

@@ -64,7 +64,7 @@
        ]
       }
      ],
-     "success": "You have cleared the sheevra camp. Fergna the War-Leader comes out to fight.",
+     "success": "You have cleared the sheevra camp. Breccan the War-Leader comes out to fight.",
      "fail": "They hold the sheevra camp. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -76,9 +76,9 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Fergna the War-Leader",
-     "objective": "Defeat Fergna the War-Leader",
-     "announce": "Fergna, Dergal's war-leader, stands at the lake camp in silver mail. Bring friends.",
+     "name": "Breccan the War-Leader",
+     "objective": "Defeat Breccan the War-Leader",
+     "announce": "Breccan, Morc's war-leader, stands at the lake camp in silver mail. Bring friends.",
      "center": [
       1134,
       1020,
@@ -88,7 +88,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60165946,
-      "name": "Fergna the War-Leader",
+      "name": "Breccan the War-Leader",
       "level": 24,
       "size": 70,
       "pos": [
@@ -112,8 +112,8 @@
        }
       ]
      },
-     "success": "Fergna the War-Leader falls. The way is safe again.",
-     "fail": "Fergna the War-Leader slips away - for now.",
+     "success": "Breccan the War-Leader falls. The way is safe again.",
+     "fail": "Breccan the War-Leader slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -135,9 +135,9 @@
      "objective": "Drive the sheevra swordsmen off the road to Howth",
      "announce": "With The Sheevra Warband lost, the sheevra swordsmen have spread down onto the road to Howth and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      663,
-      906,
-      128.0
+      470,
+      1300,
+      130.3
      ],
      "radius": 70,
      "count": 10,
@@ -173,9 +173,9 @@
       "name": "Sheevra swordsman warleader",
       "level": 23,
       "pos": [
-       663,
-       906,
-       128.0
+       470,
+       1300,
+       130.3
       ],
       "health_mult": 2
      },
@@ -193,22 +193,22 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Aine, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Aine has come out to set the road to Howth right. The sheevra swordsmen are coming back for it!",
+     "objective": "Protect Roadwarden Ite, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Ite has come out to set the road to Howth right. The sheevra swordsmen are coming back for it!",
      "center": [
-      663,
-      906,
-      128.0
+      470,
+      1300,
+      130.3
      ],
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Aine",
+      "name": "Roadwarden Ite",
       "level": 22,
       "pos": [
-       663,
-       906,
-       128.0
+       470,
+       1300,
+       130.3
       ],
       "health_mult": 10,
       "model": 314,
@@ -219,19 +219,19 @@
       "count": 2,
       "from": [
        [
-        735,
-        860,
-        99.5
+        542,
+        1254,
+        130.1
        ],
        [
-        745,
-        926,
-        92.1
+        552,
+        1320,
+        145.6
        ],
        [
-        706,
-        979,
-        101.3
+        513,
+        1373,
+        165.2
        ]
       ],
       "mobs": [
@@ -263,7 +263,7 @@
      },
      "thanks": "\"That's done - the road to Howth is safe again. Thank you.\"",
      "success": "The sheevra swordsmen break and scatter. The road to Howth is open again.",
-     "fail": "Roadwarden Aine falls, and the sheevra swordsmen take the road back.",
+     "fail": "Roadwarden Ite falls, and the sheevra swordsmen take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -296,9 +296,9 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Brother Cillian",
-     "objective": "Protect Brother Cillian, who is blessing the miners' cairn",
-     "announce": "Brother Cillian is blessing the cairn of the miners who died in the collapse. Their spectres are coming for him.",
+     "name": "Protect Sister Ailis",
+     "objective": "Protect Sister Ailis, who is saying the names at the miners' cairn",
+     "announce": "Sister Ailis is saying the forty-one names at the miners' cairn. Their spectres are coming for her.",
      "center": [
       1250,
       1180,
@@ -307,7 +307,7 @@
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Brother Cillian",
+      "name": "Sister Ailis",
       "template": 60165767,
       "level": 27,
       "model": 361,
@@ -370,8 +370,8 @@
        "say": "Pebble deamhan come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Brother Cillian. \"They came from over there - let's finish this.\"",
-     "fail": "Brother Cillian falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Sister Ailis. \"They came from over there - let's finish this.\"",
+     "fail": "Sister Ailis falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -426,7 +426,7 @@
      "type": "boss",
      "name": "The Gray Lady of Silvermine",
      "objective": "Defeat the Gray Lady of Silvermine",
-     "announce": "The Gray Lady of Silvermine stands at the fallen camp. Bring friends.",
+     "announce": "The Gray Lady of Silvermine - Forewoman Slaine, who led the forty-one down - stands at the fallen camp. Bring friends.",
      "center": [
       1530,
       1500,
@@ -460,7 +460,7 @@
        }
       ]
      },
-     "success": "The Gray Lady of Silvermine falls. The way is safe again.",
+     "success": "The Gray Lady falls, and for a moment she is only Slaine, looking for her crew. The way is safe again.",
      "fail": "The Gray Lady of Silvermine slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
@@ -483,9 +483,9 @@
      "objective": "Drive the gray spectres off the mine road",
      "announce": "With The Gray Spectres lost, the gray spectres have spread down onto the mine road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1150,
-      1150,
-      133.5
+      1260,
+      1000,
+      128.3
      ],
      "radius": 70,
      "count": 10,
@@ -513,9 +513,9 @@
       "name": "Gray spectre warleader",
       "level": 28,
       "pos": [
-       1150,
-       1150,
-       133.5
+       1260,
+       1000,
+       128.3
       ],
       "health_mult": 2
      },
@@ -536,9 +536,9 @@
      "objective": "Protect Roadwarden Fiona, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Fiona has come out to set the mine road right. The gray spectres are coming back for it!",
      "center": [
-      1150,
-      1150,
-      133.5
+      1260,
+      1000,
+      128.3
      ],
      "radius": 70,
      "duration_s": 120,
@@ -546,9 +546,9 @@
       "name": "Roadwarden Fiona",
       "level": 27,
       "pos": [
-       1150,
-       1150,
-       133.5
+       1260,
+       1000,
+       128.3
       ],
       "health_mult": 10,
       "template": 60165767,
@@ -560,19 +560,19 @@
       "count": 2,
       "from": [
        [
-        1200,
-        1220,
-        127.2
+        1310,
+        1070,
+        166.1
        ],
        [
-        1100,
-        1220,
-        157.4
+        1226.9,
+        1076.2,
+        142.0
        ],
        [
-        1180,
-        1100,
-        144.0
+        1282.5,
+        952.7,
+        134.7
        ]
       ],
       "mobs": [
@@ -614,10 +614,10 @@
     12,
     17
    ],
-   "hint": "Sentinel Aodh is looking for help in Ardagh.",
+   "hint": "Sentinel Ernin is looking for help in Ardagh.",
    "rest_s": 45,
    "giver": {
-    "name": "Sentinel Aodh",
+    "name": "Sentinel Ernin",
     "template": 60165767,
     "level": 18,
     "model": 303,
@@ -653,8 +653,8 @@
      "id": "g1",
      "type": "escort",
      "name": "The Road to Spraggon Warren",
-     "objective": "Go with Sentinel Aodh to the spraggon warren",
-     "announce": "Sentinel Aodh leads the sentinels of Ardagh to the spraggon warren.",
+     "objective": "Go with Sentinel Ernin to the spraggon warren",
+     "announce": "Sentinel Ernin leads the sentinels of Ardagh to the spraggon warren.",
      "radius": 60,
      "time_s": 1500,
      "path": [
@@ -701,8 +701,8 @@
        ]
       }
      ],
-     "success": "Sentinel Aodh reaches the spraggon warren. \"There they are. Clear them out!\"",
-     "fail": "Sentinel Aodh falls on the road. The others carry the body home.",
+     "success": "Sentinel Ernin reaches the spraggon warren. \"There they are. Clear them out!\"",
+     "fail": "Sentinel Ernin falls on the road. The others carry the body home.",
      "on_success": "g2",
      "on_fail": "o1",
      "reward": {
@@ -921,7 +921,7 @@
     5,
     9
    ],
-   "hint": "Miner Fiach is in trouble in the Stone Fields...",
+   "hint": "Miner Gobban is in trouble in the Stone Fields...",
    "rest_s": 45,
    "first_delay_s": [
     120,
@@ -936,27 +936,27 @@
     {
      "id": "d1",
      "type": "defend",
-     "name": "Protect Miner Fiach",
-     "objective": "Protect Miner Fiach, who is clearing the blocked adit",
-     "announce": "Miner Fiach is digging out the blocked adit, and the rocks of the rockfall have got up to stop him. Keep them off.",
+     "name": "Protect Miner Gobban",
+     "objective": "Protect Miner Gobban, who is clearing the blocked adit",
+     "announce": "Miner Gobban is digging out the blocked adit, and the rocks of Seireadan's rockfall have got up - his song isn't holding them - to stop him. Keep them off.",
      "center": [
-      323,
-      474,
-      187.1
+      165,
+      515,
+      129.0
      ],
      "radius": 70,
      "duration_s": 180,
      "protect": {
-      "name": "Miner Fiach",
+      "name": "Miner Gobban",
       "template": 60165767,
       "level": 7,
       "model": 306,
       "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca",
       "health_mult": 10,
       "pos": [
-       323,
-       474,
-       187.1
+       165,
+       515,
+       129.0
       ]
      },
      "waves": {
@@ -964,19 +964,19 @@
       "count": 2,
       "from": [
        [
-        332,
-        555,
-        178.1
+        190.0,
+        600.0,
+        127.8
        ],
        [
-        273,
-        543,
-        183.8
+        180.0,
+        630.0,
+        128.9
        ],
        [
-        251,
-        486,
-        185.9
+        200.0,
+        580.0,
+        129.6
        ]
       ],
       "mobs": [
@@ -1010,8 +1010,8 @@
        "say": "Walking pebbles come swarming in - a whole rabble of them!"
       }
      },
-     "success": "\"That's done,\" says Miner Fiach. \"They came from over there - let's finish this.\"",
-     "fail": "Miner Fiach falls. The attackers are left to do as they please - for now.",
+     "success": "\"That's done,\" says Miner Gobban. \"They came from over there - let's finish this.\"",
+     "fail": "Miner Gobban falls. The attackers are left to do as they please - for now.",
      "on_success": "d2",
      "on_fail": "end",
      "reward": {
@@ -1123,9 +1123,9 @@
      "objective": "Drive the small walking rocks off the road to Howth",
      "announce": "With The Walking Rocks lost, the small walking rocks have spread down onto the road to Howth and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      220,
-      901,
-      127.8
+      240,
+      1370,
+      128.1
      ],
      "radius": 70,
      "count": 10,
@@ -1153,9 +1153,9 @@
       "name": "Small walking rock warleader",
       "level": 8,
       "pos": [
-       220,
-       901,
-       127.8
+       240,
+       1370,
+       128.1
       ],
       "health_mult": 2
      },
@@ -1176,9 +1176,9 @@
      "objective": "Protect Roadwarden Fiona, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Fiona has come out to set the road to Howth right. The small walking rocks are coming back for it!",
      "center": [
-      220,
-      901,
-      127.8
+      240,
+      1370,
+      128.1
      ],
      "radius": 70,
      "duration_s": 120,
@@ -1186,9 +1186,9 @@
       "name": "Roadwarden Fiona",
       "level": 7,
       "pos": [
-       220,
-       901,
-       127.8
+       240,
+       1370,
+       128.1
       ],
       "health_mult": 10,
       "template": 60165767,
@@ -1200,19 +1200,19 @@
       "count": 2,
       "from": [
        [
-        180,
-        850,
-        129.9
+        200,
+        1319,
+        127.8
        ],
        [
-        197,
-        819,
-        128.5
+        217,
+        1288,
+        127.5
        ],
        [
-        263,
-        827,
-        129.9
+        283,
+        1296,
+        129.1
        ]
       ],
       "mobs": [
@@ -1270,25 +1270,25 @@
     {
      "id": "n1",
      "type": "defend",
-     "name": "Farmer Lasair's Field",
-     "objective": "Keep Farmer Lasair alive in her potato field",
-     "announce": "The small stones are marching out of the Stone Fields onto Howth's potato fields, grinding everything flat. Farmer Lasair won't leave her crop!",
+     "name": "Farmer Sinech's Field",
+     "objective": "Keep Farmer Sinech alive in her potato field",
+     "announce": "The small stones are marching out of the Stone Fields onto Howth's potato fields, grinding everything flat. Farmer Sinech won't leave her crop!",
      "center": [
-      600,
-      980,
-      130.5
+      530,
+      900,
+      133.2
      ],
      "radius": 60,
      "duration_s": 150,
      "protect": {
       "template": 0,
-      "name": "Farmer Lasair",
+      "name": "Farmer Sinech",
       "level": 8,
       "model": 299,
       "pos": [
-       600,
-       980,
-       130.5
+       530,
+       900,
+       133.2
       ],
       "health_mult": 10,
       "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
@@ -1298,19 +1298,19 @@
       "count": 3,
       "from": [
        [
-        560,
-        900,
-        131.5
+        465.6,
+        828.9,
+        188.1
        ],
        [
-        520,
-        940,
-        134.9
+        449.0,
+        861.7,
+        191.9
        ],
        [
-        640,
-        920,
-        129.2
+        570,
+        840,
+        129.9
        ]
       ],
       "mobs": [
@@ -1346,7 +1346,7 @@
      },
      "thanks": "\"My spuds! You saved my spuds!\"",
      "success": "The stones stop - and one, bigger than the rest, rolls out of the dark.",
-     "fail": "Farmer Lasair falls, and the stones grind her field to gravel.",
+     "fail": "Farmer Sinech falls, and the stones grind her field to gravel.",
      "on_success": "n2",
      "on_fail": "o1",
      "reward": {
@@ -1361,9 +1361,9 @@
      "objective": "Defeat the Leading Stone",
      "announce": "The Leading Stone, an old standing-stone with a sliver of silver glowing in its crack, grinds towards the farm. Bring friends.",
      "center": [
-      600,
-      980,
-      130.5
+      530,
+      900,
+      133.2
      ],
      "radius": 70,
      "time_s": 900,
@@ -1412,9 +1412,9 @@
      "objective": "Drive the walking stones off the field road",
      "announce": "The walking stones squat on the field road north of Howth. No cart gets past.",
      "center": [
-      560,
-      900,
-      131.5
+      630,
+      930,
+      129.5
      ],
      "radius": 60,
      "count": 10,
@@ -1442,9 +1442,9 @@
       "name": "field-road boulder",
       "level": 10,
       "pos": [
-       560,
-       900,
-       131.5
+       630,
+       930,
+       129.5
       ],
       "health_mult": 2
      },
@@ -1729,7 +1729,7 @@
      "type": "defend",
      "name": "The Pasture Gate",
      "objective": "Keep Herder Dunlang alive while he gets the herd through the pasture gate",
-     "announce": "Dunlang gets the herd moving for Ardagh's pasture gate - and Old Greyback, the oldest boar of the High Pastures, comes down with his sons to cut it off.",
+     "announce": "Dunlang gets the herd moving for Ardagh's pasture gate - and the oldest boar of the High Pastures comes down with his sons to cut it off.",
      "center": [
       1260,
       260,
@@ -1790,7 +1790,7 @@
        },
        {
         "template": 60166045,
-        "name": "Old Greyback",
+        "name": "the old boar",
         "level": [
          23,
          23
@@ -1799,8 +1799,8 @@
        }
       ]
      },
-     "thanks": "Every last one, and the gate shut behind them. Greyback can sulk on his side of it.",
-     "success": "The last cow trots through the gate and Dunlang drops the bar behind it. Old Greyback snorts at the fence, and lumbers off.",
+     "thanks": "Every last one, and the gate shut behind them. The old boar can sulk on his side of it.",
+     "success": "The last cow trots through the gate and Dunlang drops the bar behind it. the old boar snorts at the fence, and lumbers off.",
      "fail": "Dunlang goes down, and the herd scatters across the High Pastures. The badgers eat well tonight.",
      "on_success": "end",
      "on_fail": "end"
@@ -1832,39 +1832,39 @@
      "type": "boss",
      "name": "the Storm's Heart",
      "objective": "Hunt down the Storm's Heart on the Heights",
-     "announce": "A cold storm pours off the Heights, and the deamhan aeir ride it. At its heart is something that wants out of the valley. Hunt it down!",
+     "announce": "A cold storm pours off the Heights, and the deamhan aeir ride it. It comes up out of the old shaft like breath, and something rides at its heart. Hunt it down!",
      "center": [
-      1250,
-      1300,
-      130.5
+      1200,
+      1450,
+      182.3
      ],
      "radius": 90,
      "time_s": 1500,
      "path": [
       [
-       1110,
-       1400,
-       236.2
+       1069.4,
+       1546.6,
+       185.8
+      ],
+      [
+       1150,
+       1600,
+       236.3
+      ],
+      [
+       1265.3,
+       1562.9,
+       256.5
+      ],
+      [
+       1180,
+       1480,
+       193.3
       ],
       [
        1200,
        1450,
        182.3
-      ],
-      [
-       1300,
-       1400,
-       175.6
-      ],
-      [
-       1230,
-       1330,
-       131.4
-      ],
-      [
-       1250,
-       1300,
-       130.5
       ]
      ],
      "boss": {
@@ -1930,7 +1930,7 @@
    "rest_s": 15,
    "start": "m1",
    "giver": {
-    "name": "Warden-Sergeant Cass",
+    "name": "Warden-Sergeant Cerball",
     "level": 24,
     "pos": [
      1300,
@@ -2011,7 +2011,7 @@
        ]
       }
      ],
-     "success": "The huts are ours. From the main working, a horn - Dergal and his overseer are coming out together.",
+     "success": "The huts are ours. From the main working, a horn - Morc and his overseer are coming out together.",
      "fail": "The war band is driven back down the mine road.",
      "on_success": "m2",
      "on_fail": "end",
@@ -2024,9 +2024,9 @@
     {
      "id": "m2",
      "type": "boss",
-     "name": "Chieftain Dergal",
-     "objective": "Defeat Chieftain Dergal and Overseer Camlin",
-     "announce": "Chieftain Dergal comes out of the main working in silver mail, Overseer Camlin at his side with a whip. 'Howth's diggers want their hole back? Come and take it.'",
+     "name": "Chieftain Morc",
+     "objective": "Defeat Chieftain Morc and Overseer Camlin",
+     "announce": "Chieftain Morc comes out of the main working in silver mail, Overseer Camlin at his side with a whip. 'Howth's diggers want their hole back? Come and take it.'",
      "center": [
       1460,
       690,
@@ -2036,7 +2036,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60159138,
-      "name": "Chieftain Dergal",
+      "name": "Chieftain Morc",
       "level": 27,
       "size": 62,
       "equipment": "5cf6a14c-ba00-40c0-9659-3d5ef1d3dc92",
@@ -2072,8 +2072,8 @@
        }
       ]
      },
-     "success": "Dergal falls, and Camlin with him. The sheevra break for the high pastures. The Silver Mine is Howth's!",
-     "fail": "Dergal holds his mine. The war band breaks for the road.",
+     "success": "Morc falls, and Camlin with him. The sheevra break for the high pastures. The Silver Mine is Howth's!",
+     "fail": "Morc holds his mine. The war band breaks for the road.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -2110,7 +2110,7 @@
      "id": "x1",
      "type": "defend",
      "name": "The Mine Gate",
-     "objective": "Keep Mine-Steward Eoin alive at the mine",
+     "objective": "Keep Mine-Steward Lonan alive at the mine",
      "announce": "Sheevra from every slope! Hold the mine!",
      "center": [
       1440,
@@ -2124,7 +2124,7 @@
       "model": 307,
       "equipment": "12fdc433-8617-4016-848a-b2bdd3508a64",
       "guild": "Mine-Wardens of Howth",
-      "name": "Mine-Steward Eoin",
+      "name": "Mine-Steward Lonan",
       "level": 24,
       "pos": [
        1440,
@@ -2207,7 +2207,7 @@
      "type": "boss",
      "name": "War-Chief Druimne",
      "objective": "Defeat War-Chief Druimne",
-     "announce": "War-Chief Druimne, Dergal's sister, in her brother's silver: 'Every vein in this mountain is ours. Every one.'",
+     "announce": "War-Chief Druimne, Morc's sister, in her brother's silver: 'Every vein in this mountain is ours. Every one.'",
      "center": [
       1440,
       700,
@@ -2295,7 +2295,7 @@
   ],
   "criers": [],
   "bots_go_after_m": 30,
-  "open_text": "Hear me! The Mine-Wardens say the sheevra can be driven out of the Silver Mine! Warden-Sergeant Cass waits on the mine road for a war band. If no one leads them within the half-hour, they'll go without you.",
+  "open_text": "Hear me! The Mine-Wardens say the sheevra can be driven out of the Silver Mine! Warden-Sergeant Cerball waits on the mine road for a war band. If no one leads them within the half-hour, they'll go without you.",
   "taken_text": "The Silver Mine is Howth's again! The Mine-Wardens are reopening the workings - go and see.",
   "repelled_text": "The assault on the Silver Mine has been thrown back. The sheevra grow bolder.",
   "raid_text": "The sheevra are coming back for the Silver Mine!",
@@ -2326,7 +2326,7 @@
   "camp_npcs": [
    {
     "kind": "marks",
-    "name": "Warden-Quartermaster Ceallach",
+    "name": "Warden-Quartermaster Eochu",
     "model": 337,
     "level": 26,
     "pos": [
@@ -2395,7 +2395,7 @@
    },
    {
     "kind": "idle",
-    "name": "Smith Flann",
+    "name": "Smith Muadan",
     "model": 337,
     "level": 24,
     "pos": [

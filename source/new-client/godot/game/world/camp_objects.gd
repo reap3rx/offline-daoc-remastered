@@ -7,6 +7,12 @@ extends RefCounted
 ##   32021-32027  a cooking pot over a fire, tiers grey .. purple
 ##   32033-32034  a farm cart overturned in the road / set back on its wheels (a dynamic event's repairs)
 ##   32032        a pot of gold at a rainbow's end (RealmPhenomena's "gold" find): a squat black pot heaped with coins
+##   32091-32092  a dynamic event's cage, shut / broken open (rescue) - claude 2026-12-18, the events quality pass
+##   32093-32094  a beacon pyre, dark / burning (beacons)
+##   32095        a bundle to carry off (carry): a lashed sack and a small chest under a marker pennant
+##   32096-32097  an enemy camp's tent, standing / burned (burn)
+##   32098        a faerie ring: a circle of pale toadstools with a faint glow (a ward to stand in)
+##   32099        a bundle of sheaves to carry off (carry, when it's grain): two tied sheaves and the glint
 ##   32031        a story quest's search spot (StoryQuestManager's clue): a small golden glint over the ground with a
 ##                faint column of light, so it is found from a distance and never mistaken for the zone's own crates
 ## Models: pipeline/build_camping.py -> content/camping (the zones' fire models with their textures); the bind stones
@@ -25,11 +31,21 @@ const SEARCH_SPOT := 32031
 const POT_OF_GOLD := 32032
 const CART_OVERTURNED := 32033
 const CART_RIGHTED := 32034
+const CAGE_SHUT := 32091
+const CAGE_OPEN := 32092
+const PYRE_DARK := 32093
+const PYRE_LIT := 32094
+const BUNDLE := 32095
+const TENT_UP := 32096
+const TENT_BURNED := 32097
+const FAERIE_RING := 32098
+const SHEAVES := 32099
 
 
 static func is_custom(model: int) -> bool:
 	return SOULBIND.has(model) or (model >= 32011 and model <= 32017) or (model >= 32021 and model <= 32027) \
-			or model == SEARCH_SPOT or model == POT_OF_GOLD or model == CART_OVERTURNED or model == CART_RIGHTED
+			or model == SEARCH_SPOT or model == POT_OF_GOLD or model == CART_OVERTURNED or model == CART_RIGHTED \
+			or (model >= CAGE_SHUT and model <= SHEAVES)
 
 
 ## The object's model, or null when its files are missing (the caller then shows the loot bag).
@@ -49,7 +65,293 @@ static func make(model: int) -> Node3D:
 		return _pot_of_gold()
 	if model == CART_OVERTURNED or model == CART_RIGHTED:
 		return _cart(model == CART_OVERTURNED)
+	if model == CAGE_SHUT or model == CAGE_OPEN:
+		return _cage(model == CAGE_OPEN)
+	if model == PYRE_DARK or model == PYRE_LIT:
+		return _pyre(model == PYRE_LIT)
+	if model == BUNDLE:
+		return _bundle()
+	if model == TENT_UP or model == TENT_BURNED:
+		return _tent(model == TENT_BURNED)
+	if model == FAERIE_RING:
+		return _faerie_ring()
+	if model == SHEAVES:
+		return _sheaves()
 	return null
+
+
+## A faerie ring (a ward to stand in): a circle of pale toadstools three metres across, a faint green-gold glow in it.
+static func _faerie_ring() -> Node3D:
+	var root := Node3D.new()
+	root.name = "FaerieRing"
+	var stem := _mat(Color(0.86, 0.83, 0.74), 0.9)
+	var cap := _mat(Color(0.93, 0.9, 0.82), 0.7)
+	cap.emission_enabled = true
+	cap.emission = Color(0.55, 0.75, 0.45)
+	cap.emission_energy_multiplier = 0.35
+	var n := 16
+	for i in n:
+		var a := TAU * i / float(n) + randf() * 0.15
+		var r := 1.8 + randf() * 0.2
+		var h := 0.22 + randf() * 0.18
+		var at := Vector3(cos(a) * r, 0, sin(a) * r)
+		_pole(root, at, at + Vector3(0, h, 0), 0.035, stem)
+		var mi := MeshInstance3D.new()
+		var sp := SphereMesh.new()
+		sp.radius = 0.13 + randf() * 0.07
+		sp.height = sp.radius
+		sp.is_hemisphere = true
+		sp.material = cap
+		mi.mesh = sp
+		mi.position = at + Vector3(0, h, 0)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(mi)
+	var glow := _mat(Color(0.55, 0.85, 0.45), 1.0)       # a faint ring of light on the grass, so it reads by day too
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glow.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	glow.albedo_color = Color(0.45, 0.8, 0.35, 0.35)
+	var band := MeshInstance3D.new()
+	var tor := TorusMesh.new()
+	tor.inner_radius = 1.65
+	tor.outer_radius = 2.05
+	tor.rings = 48
+	tor.ring_segments = 6
+	tor.material = glow
+	band.mesh = tor
+	band.scale = Vector3(1, 0.08, 1)
+	band.position = Vector3(0, 0.03, 0)
+	band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(band)
+	var light := OmniLight3D.new()
+	light.light_color = Color(0.6, 0.9, 0.5)
+	light.light_energy = 0.9
+	light.omni_range = 4.5
+	light.position = Vector3(0, 0.4, 0)
+	light.distance_fade_enabled = true
+	light.distance_fade_begin = 50.0
+	light.distance_fade_length = 15.0
+	root.add_child(light)
+	return root
+
+
+## Two tied sheaves leaning together (carry, when it's grain), with the search spots' glint so they're seen.
+static func _sheaves() -> Node3D:
+	var root := Node3D.new()
+	root.name = "Sheaves"
+	var straw := _mat(Color(0.82, 0.68, 0.36), 1.0)
+	var tie := _mat(Color(0.45, 0.33, 0.18))
+	for k in 2:
+		var s := Node3D.new()
+		root.add_child(s)
+		s.position = Vector3(-0.18 + 0.36 * k, 0, 0)
+		s.rotation = Vector3(0, 0, 0.18 * (1 if k == 0 else -1))
+		var mi := MeshInstance3D.new()
+		var c := CylinderMesh.new()
+		c.top_radius = 0.2
+		c.bottom_radius = 0.14
+		c.height = 0.9
+		c.material = straw
+		mi.mesh = c
+		mi.position = Vector3(0, 0.45, 0)
+		s.add_child(mi)
+		_box(s, Vector3(0.32, 0.06, 0.32), Vector3(0, 0.5, 0), tie)
+	var spot := _search_spot()
+	if spot:
+		spot.position = Vector3(0, 0.3, 0)
+		root.add_child(spot)
+	return root
+
+
+static func _mat(c: Color, rough := 0.92, metal := 0.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = rough
+	m.metallic = metal
+	return m
+
+
+static func _box(parent: Node3D, size: Vector3, at: Vector3, mat: Material, rot := Vector3.ZERO) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var b := BoxMesh.new()
+	b.size = size
+	b.material = mat
+	mi.mesh = b
+	mi.position = at
+	mi.rotation = rot
+	parent.add_child(mi)
+	return mi
+
+
+static func _pole(parent: Node3D, from: Vector3, to: Vector3, r: float, mat: Material) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	var d := to - from
+	c.top_radius = r
+	c.bottom_radius = r * 1.1
+	c.height = d.length()
+	c.radial_segments = 6
+	c.material = mat
+	mi.mesh = c
+	parent.add_child(mi)
+	mi.position = (from + to) * 0.5
+	var up := d.normalized()
+	if absf(up.dot(Vector3.UP)) < 0.999:
+		var axis := Vector3.UP.cross(up).normalized()
+		mi.basis = Basis(axis, Vector3.UP.angle_to(up))
+	return mi
+
+
+## A pen of lashed poles on a plank floor, a captive's (rescue). Broken open, its door hangs off and two bars are gone.
+static func _cage(open: bool) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Cage"
+	var wood := _mat(Color(0.36, 0.25, 0.15))
+	var dark := _mat(Color(0.22, 0.15, 0.09), 0.95)
+	var rope := _mat(Color(0.55, 0.47, 0.32))
+	var w := 1.8
+	var h := 1.9
+	_box(root, Vector3(w + 0.2, 0.12, w + 0.2), Vector3(0, 0.06, 0), dark)
+	_box(root, Vector3(w + 0.2, 0.12, w + 0.2), Vector3(0, h, 0), dark)
+	var n := 6
+	for side in 4:
+		for i in n + 1:
+			var t := -w * 0.5 + w * float(i) / n
+			if open and side == 0 and (i == 2 or i == 3):
+				continue                                  # the broken bars
+			var a := Vector3(t, 0.1, -w * 0.5)
+			match side:
+				1: a = Vector3(w * 0.5, 0.1, t)
+				2: a = Vector3(-t, 0.1, w * 0.5)
+				3: a = Vector3(-w * 0.5, 0.1, -t)
+			_pole(root, a, a + Vector3(0, h - 0.1, 0), 0.04, wood)
+	for y: float in [0.55, 1.35]:
+		_box(root, Vector3(w + 0.1, 0.05, 0.05), Vector3(0, y, -w * 0.5 - 0.03), rope)
+		_box(root, Vector3(w + 0.1, 0.05, 0.05), Vector3(0, y, w * 0.5 + 0.03), rope)
+	if open:
+		var door := Node3D.new()                          # the door, torn and hanging askew in front
+		root.add_child(door)
+		door.position = Vector3(-0.2, 0.05, -w * 0.5 - 0.6)
+		door.rotation = Vector3(0.35, 0.6, 0.2)
+		for i in 4:
+			_pole(door, Vector3(i * 0.18, 0, 0), Vector3(i * 0.18, 1.3, 0), 0.035, wood)
+		_box(door, Vector3(0.65, 0.05, 0.05), Vector3(0.27, 0.9, 0), rope)
+	return root
+
+
+## A signal beacon: a stone footing and a stack of split logs and brush on it. Lit, it roars - a big fire, a strong
+## flickering light seen far off (beacons).
+static func _pyre(lit: bool) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Beacon"
+	var stone := _mat(Color(0.45, 0.44, 0.41), 0.97)
+	var wood := _mat(Color(0.3, 0.21, 0.13) if not lit else Color(0.12, 0.08, 0.06))
+	for i in 8:
+		var a := TAU * i / 8.0
+		_box(root, Vector3(0.55, 0.45, 0.4), Vector3(cos(a) * 1.0, 0.22, sin(a) * 1.0), stone, Vector3(0, -a, 0))
+	for i in 10:
+		var a := TAU * i / 10.0 + 0.2
+		var foot := Vector3(cos(a) * 0.75, 0.3, sin(a) * 0.75)
+		_pole(root, foot, Vector3(cos(a) * 0.12, 2.3, sin(a) * 0.12), 0.07, wood)
+	if lit:
+		var logs_file := DIR + "/effect_campfire_sfx.gltf"
+		var fire: Node3D = NifScene.copy_of(logs_file) if FileAccess.file_exists(logs_file) else null
+		if fire:
+			fire.scale = Vector3.ONE * 2.4
+			fire.position = Vector3(0, 0.5, 0)
+			root.add_child(fire)
+			NifParticles.fit_to_scale(fire)
+		var light := OmniLight3D.new()
+		light.light_color = Color(1.0, 0.58, 0.25)
+		light.light_energy = 3.2
+		light.omni_range = 16.0
+		light.omni_attenuation = 1.2
+		light.shadow_enabled = true
+		light.distance_fade_enabled = true
+		light.distance_fade_begin = 140.0
+		light.distance_fade_length = 40.0
+		light.position = Vector3(0, 2.4, 0)
+		root.add_child(light)
+		var tw := light.create_tween().set_loops()
+		tw.tween_property(light, "light_energy", 2.6, 0.21)
+		tw.tween_property(light, "light_energy", 3.5, 0.16)
+		tw.tween_property(light, "light_energy", 2.9, 0.27)
+	return root
+
+
+## Something to carry off (carry): a lashed sack against a small iron-bound chest, a pennant on a stake over them so
+## it is seen across a camp, and the faint column of light the search spots have.
+static func _bundle() -> Node3D:
+	var root := Node3D.new()
+	root.name = "Bundle"
+	var sack := MeshInstance3D.new()
+	var sm := CapsuleMesh.new()
+	sm.radius = 0.3
+	sm.height = 0.9
+	sm.material = _mat(Color(0.6, 0.52, 0.36), 1.0)
+	sack.mesh = sm
+	sack.position = Vector3(-0.25, 0.3, 0)
+	sack.rotation = Vector3(0, 0, 1.35)
+	root.add_child(sack)
+	var chest := Node3D.new()
+	root.add_child(chest)
+	chest.position = Vector3(0.35, 0, 0.1)
+	_box(chest, Vector3(0.6, 0.38, 0.4), Vector3(0, 0.19, 0), _mat(Color(0.38, 0.24, 0.12)))
+	var iron := _mat(Color(0.15, 0.14, 0.13), 0.5, 0.6)
+	_box(chest, Vector3(0.62, 0.05, 0.42), Vector3(0, 0.36, 0), iron)
+	_box(chest, Vector3(0.05, 0.4, 0.42), Vector3(-0.2, 0.19, 0), iron)
+	_box(chest, Vector3(0.05, 0.4, 0.42), Vector3(0.2, 0.19, 0), iron)
+	_pole(root, Vector3(0.05, 0, -0.35), Vector3(0.05, 2.2, -0.35), 0.03, _mat(Color(0.3, 0.2, 0.12)))
+	var flag := _mat(Color(0.75, 0.62, 0.2), 0.8)
+	flag.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_box(root, Vector3(0.55, 0.32, 0.02), Vector3(0.33, 1.95, -0.35), flag)
+	var spot := _search_spot()
+	if spot:
+		spot.position = Vector3(0, 0.4, 0)
+		root.add_child(spot)
+	return root
+
+
+## An enemy camp's tent (burn): an A-frame of hide over a ridge pole. Burned, a charred frame on a black patch with the
+## fire still at it and smoke going up.
+static func _tent(burned: bool) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Tent"
+	var wood := _mat(Color(0.3, 0.21, 0.13) if not burned else Color(0.07, 0.06, 0.05))
+	var hide := _mat(Color(0.55, 0.45, 0.3), 1.0)
+	hide.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var L := 3.0
+	var h := 2.0
+	var half := 1.5
+	_pole(root, Vector3(0, 0, -L * 0.5), Vector3(0, h, -L * 0.5), 0.06, wood)
+	_pole(root, Vector3(0, 0, L * 0.5), Vector3(0, h, L * 0.5), 0.06, wood)
+	_pole(root, Vector3(0, h, -L * 0.6), Vector3(0, h, L * 0.6), 0.05, wood)
+	if not burned:
+		var slope := sqrt(h * h + half * half)
+		var ang := atan2(h, half)
+		for sgn: float in [-1.0, 1.0]:
+			_box(root, Vector3(slope, 0.03, L), Vector3(sgn * half * 0.5, h * 0.5, 0), hide, Vector3(0, 0, -sgn * ang))
+		return root
+	var ash := _mat(Color(0.05, 0.05, 0.05), 1.0)
+	_box(root, Vector3(3.6, 0.03, 4.0), Vector3(0, 0.015, 0), ash)
+	for i in 3:
+		_pole(root, Vector3(-half + i * 0.3, 0, -0.8 + i * 0.7), Vector3(-0.2 + i * 0.15, h * 0.7, -0.6 + i * 0.6), 0.05, wood)
+	var logs_file := DIR + "/effect_campfire_sfx.gltf"
+	var fire: Node3D = NifScene.copy_of(logs_file) if FileAccess.file_exists(logs_file) else null
+	if fire:
+		fire.scale = Vector3.ONE * 1.6
+		root.add_child(fire)
+		NifParticles.fit_to_scale(fire)
+	var light := OmniLight3D.new()
+	light.light_color = Color(1.0, 0.5, 0.2)
+	light.light_energy = 1.8
+	light.omni_range = 9.0
+	light.distance_fade_enabled = true
+	light.distance_fade_begin = 80.0
+	light.distance_fade_length = 20.0
+	light.position = Vector3(0, 1.0, 0)
+	root.add_child(light)
+	return root
 
 
 ## A two-wheeled farm cart (owner 2026-11-30, the Curmudgeon Harvest's Set It Right): its plank bed, sides, two spoked

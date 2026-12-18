@@ -35,6 +35,13 @@ namespace DOL.GS
         public enum Rating { Peaceful, Wild, Dangerous, Deadly, Elite }
 
         public const double ExploreStart = 2.0, ExploreStep = 0.5, ExploreFloor = 0.5;
+        /// <summary>(owner 2026-12-11: "option 1 plus smaller camp bonus ... Exempt bots") A player's fresh zone pays 1.25x,
+        /// not 2x (it still drops 0.5 an hour to the 0.5x floor); bots keep ExploreStart, so they still roam as before.</summary>
+        public const double PlayerExploreStart = 1.25;
+
+        /// <summary>The factor a fresh zone pays this one: bots ExploreStart, players PlayerExploreStart.</summary>
+        public static double StartFor(GameLiving who) => who is GameBot || (who as GameNPC)?.Brain is DOL.AI.Brain.IControlledBrain { Owner: GameBot }
+            ? ExploreStart : PlayerExploreStart;
         public const double StepMinutes = 60, ResetHours = 24;
         /// <summary>Away from a zone (elsewhere or logged out), its exploration comes back: half a minute of its hours for
         /// every minute away - 0.5x back for every 2 hours, full 2x again 6 hours after its floor (owner 2026-11-20: "A
@@ -217,7 +224,7 @@ namespace DOL.GS
             if (who == null || zone == null)
                 return 1.0;
             int steps = (int) Math.Floor(MinutesNow(Of(who), zone) / StepMinutes);
-            return Math.Max(ExploreFloor, ExploreStart - ExploreStep * steps);
+            return Math.Max(ExploreFloor, StartFor(who) - ExploreStep * steps);
         }
 
         /// <summary>The rate where they are now: the zone's rating x their exploration there.</summary>

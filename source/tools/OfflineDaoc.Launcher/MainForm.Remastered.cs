@@ -9,7 +9,7 @@ namespace OfflineDaoc.Launcher;
 ///   - The installer puts only this launcher on the computer; the first start downloads the game (INSTALL GAME).
 ///   - Each start asks the release feed whether there is a newer version; UPDATE fetches only what changed.
 ///   - Options > CLOUD SAVE connects a Google Drive folder; with it on, the cloud's save is taken before you play and
-///     yours goes up each time the server stops.
+///     yours goes up each time the server stops. Only ever the Standard world's save (MainForm.Worlds.cs).
 /// </summary>
 internal sealed partial class MainForm
 {
@@ -17,10 +17,10 @@ internal sealed partial class MainForm
     private Updater? _updater;
     private Updater.Plan? _updatePlan;
     private bool _updating;
-    private readonly Button _updateButton = ActionButton("CHECK UPDATES", Color.FromArgb(150, 118, 52));
+    private readonly RuneButton _updateButton = ActionButton("CHECK UPDATES", Color.FromArgb(150, 118, 52), "button-update.png");
     private CloudSave? _cloud;
-    private readonly Label _cloudStatus = new() { AutoSize = true, MaximumSize = new Size(620, 0), ForeColor = DaocTheme.Parchment, Font = new Font("Georgia", 9f) };
-    private readonly Button _cloudButton = new() { AutoSize = true, Text = "Connect Google Drive…" };
+    private readonly Label _cloudStatus = new() { AutoSize = true, Dock = DockStyle.Fill, ForeColor = DaocTheme.Parchment, Font = new Font(DaocTheme.Serif, 9f), Margin = new Padding(0, 8, 0, 4) };
+    private readonly RuneButton _cloudButton = ActionButton("CONNECT GOOGLE DRIVE…", DaocTheme.Gold, "button-cloud.png");
 
     private Label? _versionLabel;
 
@@ -32,7 +32,7 @@ internal sealed partial class MainForm
     {
         GameVersionText = text;
         if (_versionLabel != null) _versionLabel.Text = text.ToUpperInvariant();
-        Text = $"Offline DAoC Remastered - {text}";
+        Text = $"{GameTitle} — {GameSubtitle}  ·  {text}";
     }
 
     private string ClientSaveFolder => Path.GetFullPath(Path.Combine(_launcherRoot, "..", "save", "Godot", "app_userdata", "MMOEngine"));
@@ -55,7 +55,7 @@ internal sealed partial class MainForm
     /// <summary>When the window first shows: the install (first start), the update check, the cloud's save.</summary>
     private async Task RemasteredShownAsync()
     {
-        ShowVersion(GameVersionText);                    // (the header's label is built after InitRemastered)
+        ShowVersion(GameVersionText);                    // (the Home page's label is built after InitRemastered)
         if (_updater == null || !_updater.Enabled)
         {
             await CloudSyncInAsync();
@@ -86,7 +86,7 @@ internal sealed partial class MainForm
             {
                 ShowVersion($"Version {p.Latest.Version}");
                 _updateButton.Text = "INSTALL GAME";
-                _footer.Text = $"Ready to install Offline DAoC Remastered {p.Latest.Version}: {p.DownloadBytes / 1e9:F1} GB to download. Click INSTALL GAME.";
+                _footer.Text = $"Ready to install {GameTitle} {p.Latest.Version}: {p.DownloadBytes / 1e9:F1} GB to download. Click INSTALL GAME.";
             }
             else if (p.UpToDate)
             {
@@ -152,7 +152,7 @@ internal sealed partial class MainForm
             restart = await _updater.ApplyAsync(plan, (d, t, w) => report.Report((d, t, w)), CancellationToken.None);
             if (first)
                 await FirstInstallAsync();
-            _footer.Text = first ? $"Offline DAoC Remastered {plan.Latest.Version} is installed. Click START SERVER, then ENTER REALM." :
+            _footer.Text = first ? $"{GameTitle} {plan.Latest.Version} is installed. Click START SERVER, then ENTER REALM." :
                 $"Updated to {plan.Latest.Version}.";
             _updatePlan = null;
             _updateButton.Text = "UP TO DATE";
@@ -161,7 +161,7 @@ internal sealed partial class MainForm
         catch (Exception e)
         {
             MessageBox.Show(this, $"The {(first ? "install" : "update")} stopped: {e.Message}\n\nClick the button again to carry on where it left off.",
-                "Offline DAoC Remastered", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                GameTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             _updateButton.Text = first ? "INSTALL GAME" : "RETRY UPDATE";
         }
         finally
@@ -172,7 +172,7 @@ internal sealed partial class MainForm
         }
         if (restart)
         {
-            MessageBox.Show(this, "The launcher itself was updated - it will restart now.", "Offline DAoC Remastered", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this, "The launcher itself was updated - it will restart now.", GameTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
             Process.Start(new ProcessStartInfo(Path.Combine(_launcherRoot, Path.GetFileName(Environment.ProcessPath!))) { UseShellExecute = true });
             _closeAfterServerStop = true;
             Close();
@@ -189,13 +189,13 @@ internal sealed partial class MainForm
         }
         catch (Exception e)
         {
-            MessageBox.Show(this, "The bot roster could not be made (" + e.Message + "). Use the Population tab's BUILD ROSTER later.",
-                "Offline DAoC Remastered", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(this, "The bot roster could not be made (" + e.Message + "). It can be made later from a command prompt: OfflineDAoC.exe --build-roster " + FirstRosterPerRealm + ".",
+                GameTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
         if (_cloud != null && !_cloud.Enabled &&
             MessageBox.Show(this,
                 "Do you want to play on more than one computer?\n\n" +
-                "Offline DAoC Remastered can keep your progress in your Google Drive, so another computer with the game picks up where you left off. " +
+                GameTitle + " can keep your progress in your Google Drive, so another computer with the game picks up where you left off. " +
                 "It needs Google Drive for desktop, signed in to your Google account.\n\n" +
                 "If you only play here, choose No - you can turn it on later in Options.",
                 "Cloud save (optional)", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
@@ -219,30 +219,29 @@ internal sealed partial class MainForm
 
     // ---------------------------------------------------------------- cloud save
 
-    internal Control BuildCloudSavePanel()
+    /// <summary>Options > CLOUD SAVE: what it does, the one button, and its state.</summary>
+    internal Control BuildCloudSaveSection()
     {
-        var surface = new InsetPanel { Dock = DockStyle.Top, Height = 150, Margin = new Padding(18), Padding = new Padding(20), Accent = DaocTheme.Gold };
-        var flow = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, BackColor = Color.Transparent };
-        flow.Controls.Add(new Label { AutoSize = true, Text = "CLOUD SAVE  •  GOOGLE DRIVE", Font = new Font("Georgia", 13f, FontStyle.Bold), ForeColor = DaocTheme.GoldLight });
-        flow.Controls.Add(new Label
+        var stack = NewStack();
+        stack.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        AddRow(stack, new Label
         {
-            AutoSize = true, MaximumSize = new Size(820, 0), ForeColor = DaocTheme.Parchment, Font = new Font("Georgia", 9f), Margin = new Padding(3, 6, 3, 6),
-            Text = "Optional: play on more than one computer. Your progress is kept in Google Drive (My Drive\\OfflineDAoC Saves) - taken when the launcher starts, " +
-                   "saved each time you stop the server. Needs Google Drive for desktop, signed in. Don't play on two computers at once.",
+            AutoSize = true,
+            Dock = DockStyle.Fill,
+            ForeColor = DaocTheme.Muted,
+            Font = new Font(DaocTheme.Serif, 9f),
+            Margin = new Padding(0, 0, 0, 6),
+            Text = "Optional: play on more than one computer. The Standard world's progress is kept in Google Drive (My Drive\\OfflineDAoC Saves) - " +
+                   "taken when the launcher starts, saved each time you stop the server. The Hardcore world always stays on this computer. " +
+                   "Needs Google Drive for desktop, signed in. Don't play on two computers at once.",
         });
-        StyleInputButton(_cloudButton);
-        flow.Controls.Add(_cloudButton);
-        flow.Controls.Add(_cloudStatus);
-        surface.Controls.Add(flow);
-        return surface;
-    }
-
-    private static void StyleInputButton(Button b)
-    {
-        b.FlatStyle = FlatStyle.Flat;
-        b.BackColor = DaocTheme.StoneLight;
-        b.ForeColor = DaocTheme.GoldLight;
-        b.Font = new Font("Georgia", 9f, FontStyle.Bold);
+        _cloudButton.AutoSize = true;
+        _cloudButton.MinimumSize = new Size(240, 34);
+        _cloudButton.Anchor = AnchorStyles.Left | AnchorStyles.Top;
+        _cloudButton.Margin = new Padding(0, 2, 0, 0);
+        AddRow(stack, _cloudButton);
+        AddRow(stack, _cloudStatus);
+        return stack;
     }
 
     private void ShowCloudState()
@@ -251,15 +250,24 @@ internal sealed partial class MainForm
             return;
         if (!_cloud.Enabled)
         {
-            _cloudButton.Text = "Connect Google Drive…";
+            _cloudButton.Text = "CONNECT GOOGLE DRIVE…";
             _cloudStatus.Text = "Off - your progress stays on this computer.";
+            _homeCloudValue.Text = "OFF";
+            _homeCloudValue.ForeColor = DaocTheme.Muted;
+            _homeCloudDetail.Text = HardcoreActive ? "The Hardcore world always stays on this computer." : "Your progress stays on this computer. Options connects Google Drive.";
             return;
         }
-        _cloudButton.Text = "Turn off cloud save";
-        CloudSave.Info? info = _cloud.Reachable ? _cloud.CloudInfo() : null;
-        _cloudStatus.Text = !_cloud.Reachable ? $"On, but {_cloud.Folder} can't be reached - is Google Drive for desktop running?" :
+        _cloudButton.Text = "TURN OFF CLOUD SAVE";
+        bool reachable = _cloud.Reachable;
+        CloudSave.Info? info = reachable ? _cloud.CloudInfo() : null;
+        string last = info == null ? "" : $"Last save from {info.Computer}, {(DateTime.TryParse(info.SavedAt, out DateTime t) ? t.ToLocalTime().ToString("g") : info.SavedAt)}.";
+        _cloudStatus.Text = !reachable ? $"On, but {_cloud.Folder} can't be reached - is Google Drive for desktop running?" :
             info == null ? $"On - {_cloud.Folder} (no save there yet)." :
-            $"On - {_cloud.Folder}. Last save from {info.Computer}, {(DateTime.TryParse(info.SavedAt, out DateTime t) ? t.ToLocalTime().ToString("g") : info.SavedAt)}.";
+            $"On - {_cloud.Folder}. {last}";
+        _homeCloudValue.Text = !reachable ? "UNREACHABLE" : HardcoreActive ? "STANDARD ONLY" : "ON";
+        _homeCloudValue.ForeColor = !reachable ? DaocTheme.Danger : HardcoreActive ? DaocTheme.Muted : DaocTheme.Success;
+        _homeCloudDetail.Text = HardcoreActive ? "The Hardcore world stays on this computer; the Standard world's save waits in Google Drive." :
+            !reachable ? "Is Google Drive for desktop running?" : info == null ? "No save in Google Drive yet." : last;
     }
 
     private void ToggleCloud()
@@ -281,7 +289,7 @@ internal sealed partial class MainForm
             return;
         if (HardcoreActive)
         {
-            MessageBox.Show(this, "Cloud saves cover the Standard world. Switch to it (the WORLD button) to connect Google Drive.", "Cloud save");
+            MessageBox.Show(this, "Cloud saves cover the Standard world. Switch to it (the STANDARD half of the world strip) to connect Google Drive.", "Cloud save");
             return;
         }
         string myDrive = CloudSave.FindMyDrive();
@@ -378,14 +386,25 @@ internal sealed partial class MainForm
     }
 
     /// <summary>Before playing: the cloud's save, when it is newer (asks when both changed). Runs in the background.</summary>
+    private bool _cloudSyncRunning;   // (one CloudSyncInAsync at a time: its questions are modal and the next could start under them)
+
     private async Task CloudSyncInAsync()
+    {
+        if (_cloudSyncRunning)
+            return;
+        _cloudSyncRunning = true;
+        try { await CloudSyncInCoreAsync(); }
+        finally { _cloudSyncRunning = false; }
+    }
+
+    private async Task CloudSyncInCoreAsync()
     {
         if (_cloud is { Enabled: true } && !_cloudBusy && HardcoreActive)
         {
             try { if (_cloud.Reachable) _cloud.ClearInUse(); } catch { /* the next switch tries again */ }
             return;                                      // (playing Hardcore here: the Standard save is free for another computer)
         }
-        if (_cloud == null || !_cloud.Enabled || _cloudBusy || HardcoreActive || IsServerRunning() || FindExactServerProcess() is not null)
+        if (_cloud == null || !_cloud.Enabled || _cloudBusy || _switchingWorld || HardcoreActive || IsServerRunning() || FindExactServerProcess() is not null)
             return;                                      // (cloud saves are the Standard world's: MainForm.Worlds.cs)
         if (!_cloud.Reachable)
         {
@@ -422,6 +441,7 @@ internal sealed partial class MainForm
                 return;
             }
             cloud.MarkInUse();
+            _cloudBlocked = false;                       // (a fresh decision: START follows it, not an earlier "wait")
             EndCloudWork(cloud);
         }
         catch (Exception e)
@@ -440,7 +460,9 @@ internal sealed partial class MainForm
     /// <summary>The server stopped: your progress up to the cloud, in the background (START waits for it).</summary>
     private void CloudPushAfterStop()
     {
-        if (_cloud == null || !_cloud.Enabled || _cloudBusy || HardcoreActive)
+        // (never while a world switch or reset has files on the move, nor in the Hardcore world: only the Standard
+        // world's database may sit behind the cloud save)
+        if (_cloud == null || !_cloud.Enabled || _cloudBusy || _switchingWorld || HardcoreActive)
             return;
         CloudSave cloud = _cloud;
         BeginCloudWork(cloud, pulling: false);
@@ -471,7 +493,7 @@ internal sealed partial class MainForm
     /// <summary>The launcher closes (the server stopped): anything not yet saved goes up, and the save is free again.</summary>
     private void CloudOnClose()
     {
-        if (_cloud == null || !_cloud.Enabled || !_cloud.Reachable || HardcoreActive || _serverProcess is { HasExited: false })
+        if (_cloud == null || !_cloud.Enabled || !_cloud.Reachable || _switchingWorld || HardcoreActive || _serverProcess is { HasExited: false })
             return;
         if (_cloudPulling)
             return;                                      // (a download was cut short: this computer's save must not go up)

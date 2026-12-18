@@ -72,7 +72,8 @@ namespace DOL.GS
         private static readonly Dictionary<Tier, string[]> ArmorWords = new()
         {
             [Tier.Shoddy] = ["Frayed", "Dented", "Patched", "Scuffed"],
-            [Tier.Fine] = ["Sturdy", "Fitted", "Reinforced"],
+            // (not "Reinforced": that is an armour type - "Reinforced Leather Leggings" read as reinforced armour; claude 2026-12-11, bug doc: loot looks)
+            [Tier.Fine] = ["Sturdy", "Fitted", "Hardened"],
             [Tier.Superior] = ["Masterwork", "Warded"],
             [Tier.Legendary] = ["Heroic", "Storied"],
         };

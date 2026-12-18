@@ -89,7 +89,9 @@ static func _realm_of(z: ZoneLoader) -> String:
 		realm = "alb"
 	elif id < 180 or id == 251 or (id >= 266 and id < 272):
 		realm = "mid"
-	if realm == "mid":
+	# (owner 2026-12-18: with the seasons on the snow is the weather's - the north's bushes are Midgard's own green ones,
+	# snow settling on them as on the trees; off: the snowy north's frosted bushes, as painted)
+	if realm == "mid" and not TreeSwap.seasonal:
 		for m in z.info.get("models", []):           # (the snowy north: the zone's own trees are the snowy ones)
 			var f := String((m as Dictionary).get("file", "")).to_lower()
 			if f.contains("-s.") or f.contains("_s.") or f.contains("_s-"):
@@ -111,15 +113,21 @@ static func _load_kinds() -> bool:
 		var k: Dictionary = d.kinds[kind]
 		var tint := Color(k.get("tint", "#ffffff"))
 		var h := float(k.get("height", 3.0))
+		# (claude 2026-12-11, bug doc: white trees) a kind whose leaf or bark picture is missing is left out, not drawn white
+		var leaf_tex := TreeSwap._texture(String(k.get("leaf", "")))
+		var bark_tex := TreeSwap._texture(String(k.get("bark", "")))
+		if leaf_tex == null or bark_tex == null:
+			push_error("foliage: bush kind '%s' has no %s picture - left out" % [kind, "leaf" if leaf_tex == null else "bark"])
+			continue
 		var leaves := ShaderMaterial.new()
 		leaves.shader = TreeSwap.LEAVES_SHADER
-		leaves.set_shader_parameter("albedo_tex", TreeSwap._texture(String(k.leaf)))
+		leaves.set_shader_parameter("albedo_tex", leaf_tex)
 		leaves.set_shader_parameter("tint", Vector3(tint.r, tint.g, tint.b))
 		leaves.set_shader_parameter("height", h * 3.0)        # (sway: a bush moves less than a tree its height)
 		leaves.set_shader_parameter("deciduous", 1.0 if TreeSwap.deciduous(String(kind)) and not String(kind).contains("snow") else 0.0)
 		var bark := ShaderMaterial.new()
 		bark.shader = TreeSwap.BARK_SHADER
-		bark.set_shader_parameter("albedo_tex", TreeSwap._texture(String(k.bark)))
+		bark.set_shader_parameter("albedo_tex", bark_tex)
 		bark.set_shader_parameter("height", h * 3.0)
 		for m in [leaves, bark]:
 			m.set_shader_parameter("fade_start", reach_m - FADE_M)

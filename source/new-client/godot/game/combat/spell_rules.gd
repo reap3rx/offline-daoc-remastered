@@ -2,7 +2,7 @@ class_name SpellRules
 extends RefCounted
 ## Spell numbers, written for this engine from the old OfflineDAoC server's rules (SpellHandler / GameLiving /
 ## GamePlayer, read for the formulas - no code reused). Spells come from content/classes/spells.json.
-##   cast time   CastTime x (1 - (DEX - 60) / 600), never under 40% of the listed time; quickcast = 2 s
+##   cast time   CastTime x (1 - (DEX - 60) / 600), never under 40% of the listed time; quickcast / 1.5 after that
 ##   power       Power (negative = % of the max power pool); quickcast doubles it
 ##   max power   max(5, level x 5 + (mana stat - 50))
 ##   power regen 2.5 + level x 0.2 a tick (same ticks as hit points), halved under 50% for list casters
@@ -35,9 +35,8 @@ static func cast_seconds(spell: Dictionary, dex: int, quick := false) -> float:
 	var t := float(spell.get("casttime", 0.0))
 	if t <= 0.0:
 		return 0.0
-	if quick:
-		return 2.0
-	return maxf(t * (1.0 - (dex - 60) / 600.0), t * 0.4)
+	var secs := maxf(t * (1.0 - (dex - 60) / 600.0), t * 0.4)
+	return secs / 1.5 if quick else secs           # quickcast toggle: 1.5x speed after the rest (claude 2026-12-11, bug doc: quickcast toggle)
 
 
 static func power_cost(spell: Dictionary, max_pow: int, quick := false) -> int:

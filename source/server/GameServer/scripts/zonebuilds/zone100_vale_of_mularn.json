@@ -350,7 +350,7 @@
     49800,
     52800
    ],
-   "r": 4800,
+   "r": 3800,
    "names": [
     "small hill cat",
     "hill cat",
@@ -369,7 +369,7 @@
     52000,
     30000
    ],
-   "r": 4400,
+   "r": 1400,
    "names": [
     "small hill cat",
     "hill cat",
@@ -840,6 +840,250 @@
    "dress": "cairn"
   },
   {
+   "id": "rollo_forge",
+   "kind": "scene",
+   "note": "Brack's Hammer: Rollo's fire on the north road above Haggerfel - the forge-fire, a barrel, the crate Brack sits on, a sack",
+   "at": [
+    46720,
+    20200
+   ],
+   "r": 120,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1542,
+     70,
+     -40
+    ],
+    [
+     3473,
+     -52,
+     88
+    ],
+    [
+     3470,
+     60,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "frost_cairn_1",
+   "kind": "scene",
+   "note": "What the Well Shows: the first cairn on the crest of the pass - a waymark stone in a heap of rocks (client: 'the first cairn')",
+   "at": [
+    6400,
+    25200
+   ],
+   "r": 60,
+   "props": [
+    [
+     1470,
+     0,
+     0
+    ],
+    [
+     1468,
+     40,
+     30
+    ],
+    [
+     1469,
+     -30,
+     35
+    ]
+   ]
+  },
+  {
+   "id": "frost_cairn_2",
+   "kind": "scene",
+   "note": "What the Well Shows: the second cairn",
+   "at": [
+    5280,
+    25640
+   ],
+   "r": 60,
+   "props": [
+    [
+     1471,
+     0,
+     0
+    ],
+    [
+     1470,
+     35,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "frost_cairn_3",
+   "kind": "scene",
+   "note": "What the Well Shows: the third cairn, the cairn-wright's own",
+   "at": [
+    4000,
+    25600
+   ],
+   "r": 60,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ],
+    [
+     1468,
+     40,
+     25
+    ],
+    [
+     1470,
+     -35,
+     30
+    ],
+    [
+     1471,
+     10,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "hidden_door_clear",
+   "kind": "clear",
+   "at": [
+    9680,
+    35360
+   ],
+   "r": 880,
+   "names": [
+    "huldu stalker",
+    "huldu hunter",
+    "huldu lurker",
+    "huldu outcast"
+   ],
+   "note": "The Last of the Hidden Folk: the door in the hill - the hidden folk are going under, not fighting"
+  },
+  {
+   "id": "grub_ditch_clear",
+   "kind": "clear",
+   "at": [
+    41120,
+    28960
+   ],
+   "r": 720,
+   "names": [
+    "wild hog",
+    "meandering spirit",
+    "small hill cat",
+    "young lynx",
+    "black mauler cub",
+    "hobgoblin snake-finder",
+    "vendo warrior",
+    "vendo shaman",
+    "vendo bone-collector",
+    "vendo stalker",
+    "hobyah"
+   ],
+   "note": "Grubnak Bites: the old field-bank where Haggerfel's fields drop away towards the hobgoblins' camp"
+  },
+  {
+   "id": "web_pines_clear",
+   "kind": "clear",
+   "at": [
+    45200,
+    32480
+   ],
+   "r": 880,
+   "names": [
+    "wild hog",
+    "meandering spirit",
+    "small hill cat",
+    "young lynx",
+    "black mauler cub",
+    "hobgoblin snake-finder"
+   ],
+   "note": "Eyes in the Web: the pines below Haggerfel, west of the road"
+  },
+  {
+   "id": "hob_camp_water",
+   "kind": "scene",
+   "note": "Grubnak Bites ('chief'): the hobgoblins' water-barrel at the back of their camp, where Grubnak carries water",
+   "at": [
+    38504.0,
+    31888.0
+   ],
+   "r": 20,
+   "props": [
+    [
+     1542,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "vendo_mouth_dress",
+   "kind": "scene",
+   "note": "An Army at the Cave Mouth: where the vendo crowd gathers to hear the red cloak - hides on racks, bedrolls, drums (kegs), torches",
+   "at": [
+    27600,
+    7200
+   ],
+   "r": 400,
+   "props": [
+    [
+     479,
+     0,
+     0
+    ],
+    [
+     479,
+     140,
+     -60
+    ],
+    [
+     1565,
+     -80,
+     60
+    ],
+    [
+     1563,
+     100,
+     120
+    ],
+    [
+     1563,
+     160,
+     70
+    ],
+    [
+     1560,
+     -160,
+     -40
+    ],
+    [
+     1560,
+     -150,
+     30
+    ],
+    [
+     1561,
+     200,
+     0
+    ],
+    [
+     1561,
+     -220,
+     100
+    ]
+   ]
+  },
+  {
    "id": "carter_road",
    "kind": "scene",
    "note": "The Snake-Finders: Orm the Carter's cart on the Haggerfel road",
@@ -924,8 +1168,8 @@
    "kind": "scene",
    "note": "Bolli's Knife: the old leatherworker's hides by his stool",
    "at": [
-    49340,
-    50244
+    49340.0,
+    50244.0
    ],
    "r": 20,
    "props": [
@@ -974,6 +1218,297 @@
      0
     ]
    ]
+  },
+  {
+   "id": "spot_100_1a",
+   "kind": "clear",
+   "at": [
+    28120,
+    24160
+   ],
+   "r": 2800,
+   "names": [
+    "rabid wolfhound"
+   ],
+   "note": "spot-safety 2026-12-10: gormr"
+  },
+  {
+   "id": "spot_100_1a_blue",
+   "kind": "clear",
+   "at": [
+    28120,
+    24160
+   ],
+   "r": 1360,
+   "names": [
+    "hill cat",
+    "phantom hound",
+    "vein spider"
+   ],
+   "note": "spot-safety 2026-12-10: gormr (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_100_1b",
+   "kind": "clear",
+   "at": [
+    24880,
+    23080
+   ],
+   "r": 3000,
+   "names": [
+    "rabid wolfhound"
+   ],
+   "note": "spot-safety 2026-12-10: md_vendo_shamans"
+  },
+  {
+   "id": "spot_100_1b_blue",
+   "kind": "clear",
+   "at": [
+    24880,
+    23080
+   ],
+   "r": 1560,
+   "names": [
+    "hill cat",
+    "phantom hound",
+    "vein spider"
+   ],
+   "note": "spot-safety 2026-12-10: md_vendo_shamans (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_100_1c",
+   "kind": "clear",
+   "at": [
+    30400,
+    25600
+   ],
+   "r": 3200,
+   "names": [
+    "rabid wolfhound"
+   ],
+   "note": "spot-safety 2026-12-10: gormr (s2's search; s3 spawns its own green hounds, which a clear doesn't touch)"
+  },
+  {
+   "id": "spot_100_1c_blue",
+   "kind": "clear",
+   "at": [
+    30400,
+    25600
+   ],
+   "r": 1680,
+   "names": [
+    "hill cat",
+    "phantom hound",
+    "vein spider"
+   ],
+   "note": "spot-safety 2026-12-10: gormr (s2's search; s3 spawns its own green hounds, which a clear doesn't touch) (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_100_2a",
+   "kind": "clear",
+   "at": [
+    24280,
+    17680
+   ],
+   "r": 2600,
+   "names": [
+    "rabid wolfhound"
+   ],
+   "note": "spot-safety 2026-12-10: gormr"
+  },
+  {
+   "id": "spot_100_2a_blue",
+   "kind": "clear",
+   "at": [
+    24280,
+    17680
+   ],
+   "r": 1200,
+   "names": [
+    "hill cat",
+    "phantom hound",
+    "vein spider"
+   ],
+   "note": "spot-safety 2026-12-10: gormr (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_100_2b",
+   "kind": "clear",
+   "at": [
+    23000,
+    21200
+   ],
+   "r": 2600,
+   "names": [
+    "rabid wolfhound"
+   ],
+   "note": "spot-safety 2026-12-10: md_bone_collectors"
+  },
+  {
+   "id": "spot_100_2b_blue",
+   "kind": "clear",
+   "at": [
+    23000,
+    21200
+   ],
+   "r": 1200,
+   "names": [
+    "hill cat",
+    "phantom hound",
+    "vein spider"
+   ],
+   "note": "spot-safety 2026-12-10: md_bone_collectors (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_100_2c",
+   "kind": "clear",
+   "at": [
+    22800,
+    19200
+   ],
+   "r": 2600,
+   "names": [
+    "rabid wolfhound"
+   ],
+   "note": "spot-safety 2026-12-10: md_bone_collectors"
+  },
+  {
+   "id": "spot_100_2c_blue",
+   "kind": "clear",
+   "at": [
+    22800,
+    19200
+   ],
+   "r": 1200,
+   "names": [
+    "hill cat",
+    "phantom hound",
+    "vein spider"
+   ],
+   "note": "spot-safety 2026-12-10: md_bone_collectors (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_100_3a",
+   "kind": "clear",
+   "at": [
+    15800,
+    31760
+   ],
+   "r": 1200,
+   "names": [
+    "hill cat",
+    "vein spider"
+   ],
+   "note": "spot-safety 2026-12-10: md_wolfhounds (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_100_3b",
+   "kind": "clear",
+   "at": [
+    16200,
+    29240
+   ],
+   "r": 1200,
+   "names": [
+    "hill cat",
+    "vein spider"
+   ],
+   "note": "spot-safety 2026-12-10: md_wolfhounds (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_100_4a",
+   "kind": "clear",
+   "at": [
+    18080,
+    36200
+   ],
+   "r": 1200,
+   "names": [
+    "hill cat",
+    "vein spider"
+   ],
+   "note": "spot-safety 2026-12-10: huldra (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_100_4b",
+   "kind": "clear",
+   "at": [
+    19760,
+    35880
+   ],
+   "r": 1480,
+   "names": [
+    "hill cat",
+    "vein spider"
+   ],
+   "note": "spot-safety 2026-12-10: md_cq_bolli (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_100_5",
+   "kind": "clear",
+   "at": [
+    39200,
+    31600
+   ],
+   "r": 1760,
+   "names": [
+    "hill cat",
+    "vein spider"
+   ],
+   "note": "spot-safety 2026-12-10: md_cq_anklebiter (blue kinds, 30 m rule)"
+  },
+  {
+   "id": "spot_100_6",
+   "kind": "clear",
+   "at": [
+    11680,
+    27200
+   ],
+   "r": 2600,
+   "names": [
+    "Gors",
+    "Hrrgyf"
+   ],
+   "note": "spot-safety 2026-12-10: md_phantom_hounds"
+  },
+  {
+   "id": "spot_100_7",
+   "kind": "clear",
+   "at": [
+    40880,
+    6920
+   ],
+   "r": 2600,
+   "names": [
+    "Rasczel"
+   ],
+   "note": "spot-safety 2026-12-10: md_mid_galkvinne"
+  },
+  {
+   "id": "spot_100_8a",
+   "kind": "clear",
+   "at": [
+    9600,
+    35200
+   ],
+   "r": 2800,
+   "names": [
+    "Quirk"
+   ],
+   "note": "spot-safety 2026-12-10: md_hidden_folk"
+  },
+  {
+   "id": "spot_100_9",
+   "kind": "clear",
+   "at": [
+    18720,
+    47680
+   ],
+   "r": 2600,
+   "names": [
+    "Scout Haurg"
+   ],
+   "note": "spot-safety 2026-12-10: md_to_groa"
   }
  ]
 }

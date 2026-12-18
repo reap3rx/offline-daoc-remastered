@@ -194,8 +194,14 @@
    "disabled": false,
    "done": "2026-11-08",
    "fit": {
-    "up": 0.34,
-    "wrap": 0.06
+    "flare": -0.28,
+    "fwd": -0.25,
+    "len": -0.3,
+    "tilt": 0.37,
+    "up": 0.18,
+    "volume": 2.0,
+    "width": 0.15,
+    "wrap": 0.81
    },
    "node": "new_beard_15"
   },
@@ -479,8 +485,14 @@
    "done": "2026-11-07",
    "fit": {
     "fwd": -0.1,
-    "height": 0.62
-   }
+    "height": 0.62,
+    "len": 0.44,
+    "tilt": 0.98,
+    "up": -0.33,
+    "volume": 1.29,
+    "width": -0.19
+   },
+   "node": "new_hair_23"
   },
   "hair:Human/Var 3.obj": {
    "copied_from": "bri_m",
@@ -883,7 +895,7 @@
    "fit": {
     "size": -0.53,
     "up": 0.18,
-    "wrap": 0.42
+    "wrap": 1.73
    },
    "node": "new_must_22"
   },

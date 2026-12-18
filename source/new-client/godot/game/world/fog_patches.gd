@@ -26,6 +26,10 @@ var _debug := "--fogdebug" in OS.get_cmdline_user_args()
 const ET := preload("res://game/ui/event_tracker.gd")
 var _lift := {}                              # lift key -> 0 (fog) .. 1 (lifted)
 var _debug_at := 0
+## For the low cloud pass (LowClouds, owner 2026-12-18: the themed fog in the new volumetric fog too): the patches near
+## you now - {pts (world x, z), strength, height} - and every patch of the zones loaded (their outlines for its map).
+static var active: Array = []
+static var active_all: Array = []
 
 
 func setup(r: RegionWorld) -> void:
@@ -58,6 +62,9 @@ func _process_timed(_dt: float) -> void:
 	var dense_end := 45.0
 	_update_lifts(_dt)
 	var seen := {}
+	var act := []
+	var all := []
+	var wxk := _weather_k()
 	for zid in _patches:
 		var zl: ZoneLoader = region.zones.get(zid)
 		if zl == null or not is_instance_valid(zl):
@@ -74,6 +81,7 @@ func _process_timed(_dt: float) -> void:
 			var edge := float(p.get("edge_m", 40.0))
 			var here := Vector2(cam.global_position.x, cam.global_position.z)
 			var sd := _signed_dist(here, pts)
+			all.append({"pts": pts})
 			var key := "%d:%d" % [zid, i]
 			seen[key] = true
 			var vol: FogVolume = _vols.get(key)
@@ -81,9 +89,12 @@ func _process_timed(_dt: float) -> void:
 			if vol == null:
 				vol = _make_volume(p)
 				_vols[key] = vol
-			var strength := _strength(p, night)
+			var strength := _strength(p, night) * wxk
 			if p.has("lift"):
 				strength *= 1.0 - float(_lift.get(String(p["lift"]), 0.0))
+			if sd < 400.0 and strength >= 0.02:
+				act.append({"pts": pts, "strength": strength * clampf(1.0 - sd / 400.0, 0.0, 1.0) if sd > 0.0 else strength,
+						"height": float(p.get("height_m", 30.0)) * 0.6})
 			if strength < 0.02:                         # a night-only mist by day: none at all
 				near = false
 			vol.visible = near
@@ -109,6 +120,8 @@ func _process_timed(_dt: float) -> void:
 			_vols[key].queue_free()
 			_vols.erase(key)
 	_deep = deep
+	active = act
+	active_all = all
 	_distance_fog(deep, dense, dense_end)
 	if _debug and Time.get_ticks_msec() > _debug_at:
 		_debug_at = Time.get_ticks_msec() + 1000
@@ -139,6 +152,17 @@ func _distance_fog(deep: float, strength: float, night_end := 45.0) -> void:
 	var mist := MIST_NIGHT.lerp(env.fog_light_color, 1.0 - clampf(sky.night_level, 0.0, 1.0))
 	env.fog_light_color = env.fog_light_color.lerp(mist, deep)
 	env.fog_sky_affect = lerpf(_sky_affect, 1.0, deep * strength)
+
+
+## The weather's hand in a patch (always there, but): thicker on a misty, still or drizzly night or morning, thinner in a
+## strong wind - 0.65 .. 1.4 of its own strength.
+func _weather_k() -> float:
+	if sky == null or sky.wx.is_empty():
+		return 1.0
+	var w: Dictionary = sky.wx
+	var k := 1.0 + 0.35 * float(w.get("mist", 0.0)) + 0.25 * float(w.get("valley", 0.0)) + 0.15 * float(w.get("rain", 0.0))
+	k -= 0.25 * clampf((float(w.get("wind", 1.0)) - 1.2) / 1.5, 0.0, 1.0)
+	return clampf(k, 0.65, 1.4)
 
 
 func _update_lifts(dt: float) -> void:

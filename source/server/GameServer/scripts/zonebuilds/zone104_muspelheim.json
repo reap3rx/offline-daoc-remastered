@@ -653,12 +653,7 @@
    ],
    "r": 640,
    "respawn": 900,
-   "spawn": {
-    "Hatch-Mother Ingrid": 1,
-    "brood-priest": 2,
-    "brood-keeper": 3,
-    "young fire wyrm": 3
-   },
+   "spawn": {},
    "dress": "order_camp"
   },
   {
@@ -748,10 +743,7 @@
    ],
    "r": 480,
    "respawn": 900,
-   "spawn": {
-    "pyrotasm": 3,
-    "magmatasm": 2
-   },
+   "spawn": {},
    "dress": "torch_ring"
   },
   {
@@ -824,6 +816,959 @@
    ],
    "r": 200,
    "dress": "cairn"
+  },
+  {
+   "id": "mu_camp_fire",
+   "kind": "scene",
+   "note": "Brika's camp: the huscarls' fire (Ragnvald sings by it on ragnvald 'song')",
+   "at": [
+    51600,
+    5600
+   ],
+   "r": 40,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mu_camp_tents",
+   "kind": "scene",
+   "note": "Brika's camp: the huscarls' tents on the upper shelf",
+   "at": [
+    52880,
+    4640
+   ],
+   "r": 320,
+   "props": [
+    [
+     2898,
+     -120,
+     -160
+    ],
+    [
+     2898,
+     200,
+     40
+    ],
+    [
+     1600,
+     -40,
+     240
+    ]
+   ]
+  },
+  {
+   "id": "mu_camp_banner",
+   "kind": "scene",
+   "note": "Brika's camp: King Eirik's banner at the bottom of the camp, by Hallkel",
+   "at": [
+    51360,
+    6860
+   ],
+   "r": 20,
+   "props": [
+    [
+     4276,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mu_brika_barrels",
+   "kind": "scene",
+   "note": "Water-Skins / Cold-Folk: Brika's water-barrels (Vali's scale nailed to one) and the iron pot he keeps Hrafnhild's salt in",
+   "at": [
+    51860,
+    4600
+   ],
+   "r": 120,
+   "props": [
+    [
+     1542,
+     0,
+     0
+    ],
+    [
+     1542,
+     50,
+     30
+    ],
+    [
+     1542,
+     -30,
+     60
+    ],
+    [
+     3470,
+     -80,
+     -20
+    ],
+    [
+     32021,
+     90,
+     70
+    ]
+   ]
+  },
+  {
+   "id": "mu_cache_rock",
+   "kind": "scene",
+   "note": "Water-Skins: the cache-rock up the pass (a tall grey stone stood on end - the words say so), the carriers' water-skins stacked in its lee",
+   "at": [
+    53200,
+    2000
+   ],
+   "r": 140,
+   "props": [
+    [
+     1471,
+     0,
+     0
+    ],
+    [
+     3470,
+     60,
+     40
+    ],
+    [
+     3470,
+     95,
+     10
+    ],
+    [
+     3470,
+     70,
+     75
+    ]
+   ]
+  },
+  {
+   "id": "mu_road_fire",
+   "kind": "scene",
+   "note": "Hounds at the Fire: the huscarls' night-fire on the bend of the road east of the camp",
+   "at": [
+    56000,
+    8320
+   ],
+   "r": 40,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mu_working_forge",
+   "kind": "scene",
+   "note": "Khizil's working forge: Thrain's forge-fire, salt sacks, kegs",
+   "at": [
+    22880,
+    52960
+   ],
+   "r": 160,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1559,
+     100,
+     -70
+    ],
+    [
+     3470,
+     -80,
+     60
+    ],
+    [
+     3470,
+     -55,
+     95
+    ],
+    [
+     3473,
+     -110,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "mu_hraf_sack",
+   "kind": "scene",
+   "note": "Cold-Folk: the sack of fire-salt Hrafnhild leaves by the arch for Brika's camp",
+   "at": [
+    23500,
+    51180
+   ],
+   "r": 20,
+   "props": [
+    [
+     3470,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mu_pit_gear",
+   "kind": "scene",
+   "note": "The Sulphur Pits: the hold's diggers' gear, left in the spring",
+   "at": [
+    12080,
+    24080
+   ],
+   "r": 80,
+   "props": [
+    [
+     3473,
+     0,
+     0
+    ],
+    [
+     3470,
+     60,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "mu_ant_pit",
+   "kind": "clear",
+   "at": [
+    12000,
+    24000
+   ],
+   "r": 1400,
+   "names": [
+    "fire ant gatherer"
+   ]
+  },
+  {
+   "id": "mu_salt_cart",
+   "kind": "scene",
+   "note": "The Ash Road: the hold's cart slewed off the road, axle snapped, eight salt sacks",
+   "at": [
+    25600,
+    40400
+   ],
+   "r": 120,
+   "props": [
+    [
+     3405,
+     0,
+     0
+    ],
+    [
+     3470,
+     -60,
+     40
+    ],
+    [
+     3470,
+     -95,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "mu_cart",
+   "kind": "clear",
+   "at": [
+    25560,
+    40320
+   ],
+   "r": 2200,
+   "names": [
+    "ashmonger",
+    "noxious hound",
+    "fire toad"
+   ]
+  },
+  {
+   "id": "mu_facing_north",
+   "kind": "clear",
+   "at": [
+    22400,
+    33680
+   ],
+   "r": 2080,
+   "names": [
+    "burnt skeletal sentry",
+    "charred skeletal warrior",
+    "seared skeleton",
+    "mephitic ghoul",
+    "fire phantom"
+   ]
+  },
+  {
+   "id": "mu_seller_hill",
+   "kind": "clear",
+   "at": [
+    25120,
+    61920
+   ],
+   "r": 1600,
+   "names": [
+    "dverge sparker",
+    "dverge igniter",
+    "dverge crackler"
+   ]
+  },
+  {
+   "id": "mu_hold_sinyr",
+   "kind": "clear",
+   "at": [
+    21840,
+    54000
+   ],
+   "r": 800,
+   "names": [
+    "Sinyr"
+   ]
+  },
+  {
+   "id": "mu_hold_armard",
+   "kind": "clear",
+   "at": [
+    20560,
+    55160
+   ],
+   "r": 800,
+   "names": [
+    "Armard"
+   ]
+  },
+  {
+   "id": "mu_redhands_gone",
+   "kind": "clear",
+   "at": [
+    28560,
+    12720
+   ],
+   "r": 800,
+   "names": [
+    "Konung Botolf Redhands"
+   ]
+  },
+  {
+   "id": "mu_hatch_pens",
+   "kind": "scene",
+   "note": "The hatchery: Kethrek's pens on the shelf above the pits (mu_hatchery on; facts)",
+   "at": [
+    28400,
+    6320
+   ],
+   "r": 300,
+   "props": [
+    [
+     4222,
+     300,
+     0,
+     1024
+    ],
+    [
+     4222,
+     243,
+     176,
+     1434
+    ],
+    [
+     4222,
+     93,
+     285,
+     1843
+    ],
+    [
+     4222,
+     -93,
+     285,
+     2253
+    ],
+    [
+     4222,
+     -243,
+     176,
+     2662
+    ],
+    [
+     4222,
+     -300,
+     0,
+     3072
+    ],
+    [
+     4222,
+     -243,
+     -176,
+     3482
+    ],
+    [
+     4222,
+     -93,
+     -285,
+     3891
+    ],
+    [
+     4222,
+     93,
+     -285,
+     205
+    ],
+    [
+     4222,
+     243,
+     -176,
+     614
+    ]
+   ]
+  },
+  {
+   "id": "mu_hatch_tun",
+   "kind": "scene",
+   "note": "The hatchery: the tun and its barrels on the shelf's lip, the camp's water-skins by it",
+   "at": [
+    28480,
+    6800
+   ],
+   "r": 120,
+   "props": [
+    [
+     1542,
+     0,
+     0
+    ],
+    [
+     1542,
+     40,
+     20
+    ],
+    [
+     1559,
+     -50,
+     10
+    ],
+    [
+     1560,
+     30,
+     -40
+    ],
+    [
+     1565,
+     -30,
+     60
+    ],
+    [
+     1563,
+     60,
+     70
+    ]
+   ]
+  },
+  {
+   "id": "mu_hatch_pits",
+   "kind": "scene",
+   "note": "The hatchery: the salt-banked hollows on the lava's dry west lip (eggs: words only)",
+   "at": [
+    28880,
+    8400
+   ],
+   "r": 900,
+   "props": [
+    [
+     3470,
+     -600,
+     -120
+    ],
+    [
+     3470,
+     -360,
+     80
+    ],
+    [
+     3470,
+     -80,
+     -160
+    ],
+    [
+     3470,
+     200,
+     120
+    ],
+    [
+     3470,
+     480,
+     -60
+    ],
+    [
+     3470,
+     640,
+     140
+    ]
+   ]
+  },
+  {
+   "id": "mu_hatchery_ground",
+   "kind": "clear",
+   "at": [
+    28600,
+    7400
+   ],
+   "r": 3600,
+   "names": [
+    "young fire wyrm",
+    "firecat",
+    "noxious hound"
+   ]
+  },
+  {
+   "id": "mu_bridge",
+   "kind": "clear",
+   "at": [
+    32400,
+    29520
+   ],
+   "r": 1800,
+   "names": [
+    "burnt skeletal sentry",
+    "charred skeletal warrior",
+    "seared skeleton",
+    "mephitic ghoul",
+    "fire phantom"
+   ]
+  },
+  {
+   "id": "mu_chest",
+   "kind": "clear",
+   "at": [
+    17320,
+    31480
+   ],
+   "r": 1400,
+   "names": [
+    "burnt skeletal sentry",
+    "charred skeletal warrior",
+    "seared skeleton",
+    "mephitic ghoul",
+    "fire phantom",
+    "fire ant gatherer"
+   ]
+  },
+  {
+   "id": "mu_dagny_tent",
+   "kind": "scene",
+   "note": "Dagny's tent at the edge of Brika's camp (dagnar: Dagnar sits at its mouth)",
+   "at": [
+    51560,
+    5240
+   ],
+   "r": 80,
+   "props": [
+    [
+     1600,
+     0,
+     0,
+     1024
+    ],
+    [
+     3474,
+     -60,
+     50
+    ],
+    [
+     1563,
+     -90,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "mu_cairn",
+   "kind": "clear",
+   "at": [
+    32400,
+    26400
+   ],
+   "r": 1800,
+   "names": [
+    "burnt skeletal sentry",
+    "charred skeletal warrior",
+    "seared skeleton",
+    "mephitic ghoul",
+    "fire phantom"
+   ]
+  },
+  {
+   "id": "mu_commander",
+   "kind": "clear",
+   "at": [
+    24160,
+    26280
+   ],
+   "r": 1800,
+   "names": [
+    "Charred Skeletal Commander",
+    "burnt skeletal sentry",
+    "charred skeletal warrior",
+    "seared skeleton",
+    "mephitic ghoul",
+    "fire phantom"
+   ]
+  },
+  {
+   "id": "mu_seller_path",
+   "kind": "clear",
+   "at": [
+    23600,
+    58400
+   ],
+   "r": 1600,
+   "names": [
+    "dverge sparker",
+    "dverge igniter",
+    "dverge crackler"
+   ]
+  },
+  {
+   "id": "mu_marker_cairn",
+   "kind": "scene",
+   "note": "Watchers on the Marches: the giants' marker-cairn on the heights, its long stone laid west at the smoke",
+   "at": [
+    57800,
+    7840
+   ],
+   "r": 60,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ],
+    [
+     1471,
+     30,
+     10
+    ],
+    [
+     1470,
+     -20,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "mu_forward",
+   "kind": "clear",
+   "at": [
+    54560,
+    35680
+   ],
+   "r": 2400,
+   "names": [
+    "flaming raukomaz",
+    "magmatasm",
+    "noxious hound",
+    "firecat"
+   ]
+  },
+  {
+   "id": "mu_lookout_camp",
+   "kind": "clear",
+   "at": [
+    52000,
+    22600
+   ],
+   "r": 1800,
+   "names": [
+    "fire giant lookout",
+    "fire giant scout",
+    "noxious hound",
+    "vapor wraith",
+    "firecat",
+    "flaming raukomaz",
+    "magmatasm"
+   ]
+  },
+  {
+   "id": "mu_south_road",
+   "kind": "clear",
+   "at": [
+    50560,
+    42080
+   ],
+   "r": 1400,
+   "names": [
+    "flaming raukomaz",
+    "magmatasm",
+    "noxious hound",
+    "firecat"
+   ]
+  },
+  {
+   "id": "mu_seam_step",
+   "kind": "scene",
+   "note": "The Deep Seam: the step at the mine mouth where the salt is set out",
+   "at": [
+    21520,
+    55320
+   ],
+   "r": 60,
+   "props": [
+    [
+     3470,
+     40,
+     30
+    ],
+    [
+     3470,
+     70,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "mu_c_pyre_stones",
+   "kind": "scene",
+   "note": "The Pyre That Never Goes Out: the giants' grave-fire and its three binding-stones (mu_pyre; Eldgrim relights it)",
+   "at": [
+    45040,
+    39960
+   ],
+   "r": 320,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     32011,
+     60,
+     20
+    ],
+    [
+     1468,
+     0,
+     -280
+    ],
+    [
+     1469,
+     -260,
+     140
+    ],
+    [
+     1470,
+     240,
+     160
+    ]
+   ]
+  },
+  {
+   "id": "mu_c_pyre",
+   "kind": "clear",
+   "at": [
+    45040,
+    39960
+   ],
+   "r": 2240,
+   "names": [
+    "pyrotasm",
+    "Lord Fire",
+    "flaming raukomaz",
+    "magmatasm",
+    "noxious hound",
+    "firecat"
+   ]
+  },
+  {
+   "id": "mu_c_salt_carts",
+   "kind": "scene",
+   "note": "Salt Day: the dverge salt-train's two carts below the east bridge (mu_rt_salt_train)",
+   "at": [
+    38000,
+    42000
+   ],
+   "r": 200,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3405,
+     170,
+     90
+    ],
+    [
+     3470,
+     60,
+     -60
+    ],
+    [
+     3470,
+     210,
+     20
+    ],
+    [
+     3470,
+     120,
+     140
+    ]
+   ]
+  },
+  {
+   "id": "mu_front",
+   "kind": "clear",
+   "at": [
+    55440,
+    54400
+   ],
+   "r": 2000,
+   "names": [
+    "flaming raukomaz",
+    "magmatasm",
+    "noxious hound",
+    "firecat"
+   ]
+  },
+  {
+   "id": "mu_c_west_stakes",
+   "kind": "scene",
+   "note": "Goods of the Mother: the camp's west stakes, where Emmerick sits facing the smoke",
+   "at": [
+    50200,
+    4200
+   ],
+   "r": 160,
+   "props": [
+    [
+     4222,
+     -40,
+     -120,
+     1024
+    ],
+    [
+     4222,
+     -60,
+     0,
+     1024
+    ],
+    [
+     4222,
+     -40,
+     120,
+     1024
+    ],
+    [
+     1561,
+     -20,
+     180
+    ],
+    [
+     3470,
+     0,
+     0
+    ],
+    [
+     1565,
+     60,
+     100
+    ]
+   ]
+  },
+  {
+   "id": "mu_c_south_gate",
+   "kind": "scene",
+   "note": "North Gate, South Gate: the south gate on the shelf's west edge (Kethrek stands by it)",
+   "at": [
+    28000,
+    6400
+   ],
+   "r": 120,
+   "props": [
+    [
+     4222,
+     -40,
+     -110,
+     0
+    ],
+    [
+     4222,
+     -40,
+     110,
+     0
+    ],
+    [
+     1561,
+     -70,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "mu_c_north_gate",
+   "kind": "scene",
+   "note": "North Gate, South Gate: the north gate, where the lip road comes up onto the shelf",
+   "at": [
+    28880,
+    6040
+   ],
+   "r": 120,
+   "props": [
+    [
+     4222,
+     -100,
+     0,
+     1024
+    ],
+    [
+     4222,
+     100,
+     0,
+     1024
+    ],
+    [
+     1561,
+     0,
+     -60
+    ]
+   ]
+  },
+  {
+   "id": "mu_c_lower_forge",
+   "kind": "scene",
+   "note": "The Forge-Fire (event): the lower forge on the hold's lower floor",
+   "at": [
+    19800,
+    58480
+   ],
+   "r": 120,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ],
+    [
+     1559,
+     80,
+     -40
+    ],
+    [
+     3470,
+     -70,
+     50
+    ]
+   ]
   }
  ]
 }

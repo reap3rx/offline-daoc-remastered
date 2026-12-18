@@ -1194,6 +1194,15 @@ public partial class DaocClient : Node
 				}
 				d["ammo"] = ammo;
 				d["name"] = r.Pascal();
+				// (claude 2026-12-13, siege controls) the server's tail for the siege HUD (PacketLib1124): 0xC5, state
+				// (1 armed | 2 aimed), queued (1 aim | 2 fire), kind (1 catapult 2 trebuchet 3 ballista 4 ram 5 cauldron),
+				// min / max range in units (0xFFFF none), health %, repairs used
+				if (r.Left >= 10 && r.Byte() == 0xC5)
+				{
+					d["state"] = (int)r.Byte(); d["queued"] = (int)r.Byte(); d["siege_kind"] = (int)r.Byte();
+					d["min_range"] = (int)r.Short(); d["max_range"] = (int)r.Short();
+					d["health"] = (int)r.Byte(); d["repairs"] = (int)r.Byte();
+				}
 				return d;
 			}
 			case 0xE3:                                    // SiegeWeaponAnimation (1124): aiming / arming / loading / firing

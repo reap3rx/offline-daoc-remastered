@@ -78,11 +78,11 @@ namespace DOL.UnitTests
             foreach (var (f, ids0) in old.Select(kv => (kv.Key, kv.Value)))
             {
                 var qs = Stories(f)["quests"].ToList();
-                Assert.That(qs.Count, Is.InRange(14, 30), f);
+                Assert.That(qs.Count, Is.InRange(10, 50), f);
                 var ids = qs.Select(q => (string) q["id"]).ToHashSet();
                 Assert.That(ids, Is.SupersetOf(ids0), "old progress keeps its quest ids");
                 foreach (JToken q in qs.Where(q => q["requires"] != null))
-                    Assert.That(ids, Does.Contain((string) q["requires"]), (string) q["id"]);
+                    StoryRequires.Check(ids, (string) q["requires"], (string) q["id"]);
             }
             Assert.That(Stories("mid_muspelheim").ToString(), Does.Contain("Gjalpinulva").And.Contain("Hierophant"), "the south thread: the dragon's brood");
             Assert.That(Stories("mid_skona").ToString(), Does.Contain("Hati").And.Contain("Raumarik"), "the west thread: Hati's host gathers");

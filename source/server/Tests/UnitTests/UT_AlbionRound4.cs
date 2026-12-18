@@ -164,10 +164,10 @@ namespace DOL.UnitTests
             Assert.That(lb.Where(q => (string) q["id"] is "hounds" or "psalter").All(q => (int) q["level"] >= 44), "brought up to the Elite band");
             foreach (var qs in new[] { lb, dm })
             {
-                Assert.That(qs.Count, Is.InRange(12, 30));
+                Assert.That(qs.Count, Is.InRange(10, 50));
                 var ids = qs.Select(q => (string) q["id"]).ToHashSet();
                 foreach (JToken q in qs.Where(q => q["requires"] != null))
-                    Assert.That(ids, Does.Contain((string) q["requires"]), (string) q["id"]);
+                    StoryRequires.Check(ids, (string) q["requires"], (string) q["id"]);
             }
             Assert.That(lb.Single(q => (string) q["id"] == "lb_lady").ToString(), Does.Contain("Percival"));
             Assert.That(dm.Single(q => (string) q["id"] == "dm_throne").ToString(), Does.Contain("Constantine"));

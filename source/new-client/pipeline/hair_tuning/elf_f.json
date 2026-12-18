@@ -331,8 +331,12 @@
    "done": "2026-11-07",
    "fit": {
     "depth": -0.02,
+    "flare": 0.34,
+    "fwd": -0.28,
     "len": 0.77,
     "size": 0.04,
+    "up": -0.15,
+    "volume": 2.0,
     "width": -0.21
    },
    "node": "new_hair_9"

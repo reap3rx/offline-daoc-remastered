@@ -16,12 +16,11 @@
  "keep": [],
  "tiers": {
   "Badb": "purple",
-  "Riolda": "orange",
   "Kunsgnos": "orange",
   "Madawg": "orange",
-  "Saemus": "orange",
-  "Muroi": "orange",
-  "Enan": "orange",
+  "Saemus": "red",
+  "Muroi": "red",
+  "Enan": "red",
   "Geas Bound Protector": "red"
  },
  "factions": {
@@ -244,7 +243,7 @@
   },
   "lhiannan-sidhe": {
    "from": "lhiannan-sidhe",
-   "tier": "orange",
+   "tier": "red",
    "faction": "glimmer",
    "aggro": [
     90,
@@ -421,7 +420,7 @@
   },
   "glimmer ward": {
    "from": "glimmer ward",
-   "tier": "orange",
+   "tier": "yellow",
    "faction": "glimmer",
    "guild": "the Glimmer",
    "aggro": [
@@ -536,8 +535,8 @@
     44000
    ],
    "spawn": {
-    "bog frog": 12,
-    "swamp hopper": 12,
+    "bog frog": 14,
+    "swamp hopper": 14,
     "black badger": 9,
     "deamhan hound": 6
    },
@@ -621,9 +620,7 @@
    "r": 560,
    "respawn": 360,
    "spawn": {
-    "siabra post-captain": 1,
-    "siabra raider": 2,
-    "siabra lookout": 1
+    "siabra lookout": 2
    },
    "dress": "war_squad"
   },
@@ -637,9 +634,7 @@
    "r": 560,
    "respawn": 360,
    "spawn": {
-    "siabra post-captain": 1,
-    "siabra venator": 2,
-    "siabra lookout": 1
+    "siabra lookout": 2
    },
    "dress": "war_squad"
   },
@@ -668,8 +663,7 @@
    "r": 560,
    "respawn": 360,
    "spawn": {
-    "siabra waterwalker": 2,
-    "siabra mireguard": 2
+    "siabra seeker": 2
    },
    "dress": "torch_ring"
   },
@@ -802,8 +796,6 @@
    "r": 640,
    "respawn": 420,
    "spawn": {
-    "glimmer warshade": 1,
-    "glimmer striker": 2,
     "glimmer ward": 2
    }
   },
@@ -980,8 +972,7 @@
    "r": 480,
    "respawn": 360,
    "spawn": {
-    "banshee": 3,
-    "black wraith": 1
+    "lesser banshee": 2
    }
   },
   {
@@ -1023,10 +1014,7 @@
    "r": 720,
    "respawn": 300,
    "spawn": {
-    "azure banisher": 1,
-    "azure crusader": 3,
-    "azure cleanser": 2,
-    "azure idolater": 2
+    "azure idolater": 3
    },
    "dress": "order_camp"
   },
@@ -1040,8 +1028,6 @@
    "r": 480,
    "respawn": 360,
    "spawn": {
-    "azure banisher": 1,
-    "azure cleanser": 2,
     "azure idolater": 2
    },
    "dress": "woodcutter"
@@ -1101,13 +1087,36 @@
    ]
   },
   {
+   "id": "siopa",
+   "kind": "clear",
+   "at": [
+    9000,
+    37000
+   ],
+   "r": 3000,
+   "names": [
+    "bog frog",
+    "swamp hopper",
+    "black badger",
+    "deamhan hound",
+    "corpan side",
+    "detrital crab",
+    "amadan touched",
+    "far darrig",
+    "bog creeper",
+    "morass leech",
+    "bog light",
+    "glimmerling"
+   ]
+  },
+  {
    "id": "alainn_bin",
    "kind": "clear",
    "at": [
     51400,
     52000
    ],
-   "r": 3600,
+   "r": 4000,
    "names": [
     "black wraith",
     "banshee",
@@ -1119,18 +1128,693 @@
    ]
   },
   {
-   "id": "siopa",
+   "id": "bc_a_turf_yard",
+   "kind": "scene",
+   "note": "The Siopa Road: Siopa's turf-yard, Lughaidh's cart and two turf ricks",
+   "at": [
+    9920,
+    37040
+   ],
+   "r": 200,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3480,
+     160,
+     -40
+    ],
+    [
+     3480,
+     240,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "bc_a_road_post",
+   "kind": "scene",
+   "note": "The Siopa Road: the siabra road-post - fence across the road, banner, two torches",
+   "at": [
+    17280,
+    35920
+   ],
+   "r": 160,
+   "props": [
+    [
+     4222,
+     0,
+     0
+    ],
+    [
+     4276,
+     60,
+     -60
+    ],
+    [
+     1561,
+     -100,
+     60
+    ],
+    [
+     1561,
+     110,
+     70
+    ]
+   ]
+  },
+  {
+   "id": "bc_a_dig",
+   "kind": "scene",
+   "note": "The Cullen Gold: Muirchu's cart and a turf rick at the far cuttings",
+   "at": [
+    19360,
+    39840
+   ],
+   "r": 120,
+   "props": [
+    [
+     3406,
+     0,
+     0
+    ],
+    [
+     3480,
+     90,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "bc_a_echtgus_rick",
+   "kind": "scene",
+   "note": "The Cutter on the Rick: Echtgus's turf rick in the shallows, a sack by it",
+   "at": [
+    15280,
+    42320
+   ],
+   "r": 100,
+   "props": [
+    [
+     3480,
+     0,
+     0
+    ],
+    [
+     3470,
+     60,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "bc_a_lamp_poles",
+   "kind": "scene",
+   "note": "The Causeway: the siabra lamp-poles, every forty paces into the bog",
+   "at": [
+    22040,
+    25120
+   ],
+   "r": 1800,
+   "props": [
+    [
+     1561,
+     -840,
+     -1720
+    ],
+    [
+     1561,
+     -240,
+     -520
+    ],
+    [
+     1561,
+     360,
+     680
+    ],
+    [
+     1561,
+     840,
+     1760
+    ]
+   ]
+  },
+  {
+   "id": "bc_a_keening_stone",
+   "kind": "scene",
+   "note": "The Keen: the banshee's keening stone, standing on its own",
+   "at": [
+    40280,
+    54480
+   ],
+   "r": 60,
+   "props": [
+    [
+     1469,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bc_road_post",
    "kind": "clear",
    "at": [
-    9000,
-    37000
+    17200,
+    36000
    ],
-   "r": 2400,
+   "r": 1600,
    "names": [
-    "bog frog",
-    "swamp hopper",
+    "corpan side",
+    "detrital crab",
+    "amadan touched",
+    "far darrig",
+    "bog creeper",
+    "morass leech",
+    "bog light",
+    "glimmerling",
     "black badger",
     "deamhan hound"
+   ]
+  },
+  {
+   "id": "bc_cutters_dig",
+   "kind": "clear",
+   "at": [
+    19200,
+    40000
+   ],
+   "r": 1400,
+   "names": [
+    "corpan side",
+    "detrital crab",
+    "amadan touched",
+    "far darrig",
+    "bog creeper",
+    "morass leech",
+    "bog light",
+    "glimmerling"
+   ]
+  },
+  {
+   "id": "bc_muroi_ring",
+   "kind": "clear",
+   "at": [
+    12680,
+    12760
+   ],
+   "r": 1400,
+   "names": [
+    "siabra seeker",
+    "siabra raider",
+    "siabra venator",
+    "siabra waterwalker",
+    "siabra mireguard",
+    "lesser banshee",
+    "fog wraith",
+    "merman",
+    "aughisky",
+    "alp luachra"
+   ]
+  },
+  {
+   "id": "bc_enan_ring",
+   "kind": "clear",
+   "at": [
+    29040,
+    10640
+   ],
+   "r": 1400,
+   "names": [
+    "siabra seeker",
+    "siabra raider",
+    "siabra venator",
+    "siabra waterwalker",
+    "siabra mireguard",
+    "lesser banshee",
+    "fog wraith",
+    "merman",
+    "aughisky",
+    "alp luachra"
+   ]
+  },
+  {
+   "id": "bc_causeway_ring",
+   "kind": "clear",
+   "at": [
+    21200,
+    23000
+   ],
+   "r": 2200,
+   "names": [
+    "siabra raider",
+    "siabra venator",
+    "siabra waterwalker",
+    "siabra mireguard",
+    "lesser banshee",
+    "fog wraith",
+    "corpan side",
+    "detrital crab",
+    "amadan touched",
+    "far darrig",
+    "bog creeper",
+    "morass leech",
+    "bog light",
+    "glimmerling"
+   ]
+  },
+  {
+   "id": "bc_reeds",
+   "kind": "clear",
+   "at": [
+    22800,
+    30400
+   ],
+   "r": 2200,
+   "names": [
+    "corpan side",
+    "detrital crab",
+    "amadan touched",
+    "far darrig",
+    "bog creeper",
+    "morass leech",
+    "bog light",
+    "glimmerling",
+    "glimmer griever"
+   ]
+  },
+  {
+   "id": "bc_poet_hollow",
+   "kind": "clear",
+   "at": [
+    31600,
+    46600
+   ],
+   "r": 1400,
+   "names": [
+    "glimmer ghoul",
+    "glimmer griever",
+    "glimmerling",
+    "black wraith",
+    "banshee",
+    "lesser banshee",
+    "bog light"
+   ]
+  },
+  {
+   "id": "bc_echtgus_rick",
+   "kind": "clear",
+   "at": [
+    15200,
+    42400
+   ],
+   "r": 1400,
+   "names": [
+    "corpan side",
+    "detrital crab",
+    "amadan touched",
+    "far darrig",
+    "bog creeper",
+    "morass leech",
+    "bog light",
+    "glimmerling",
+    "deamhan hound",
+    "black badger"
+   ]
+  },
+  {
+   "id": "bc_keen_stone",
+   "kind": "clear",
+   "at": [
+    40000,
+    54000
+   ],
+   "r": 1400,
+   "names": [
+    "black wraith",
+    "banshee"
+   ]
+  },
+  {
+   "id": "bc_north_gate",
+   "kind": "scene",
+   "note": "Alainn Bin's north gate: the Keeners' banner and a torch, where Sciath reads the tower",
+   "at": [
+    50080,
+    50320
+   ],
+   "r": 80,
+   "props": [
+    [
+     4276,
+     0,
+     0
+    ],
+    [
+     1561,
+     60,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "bc_ennis_torch",
+   "kind": "scene",
+   "note": "A Keen for Fethnat: Brother Ennis's torch, planted in the shallows by the keening ground",
+   "at": [
+    44720,
+    48480
+   ],
+   "r": 40,
+   "props": [
+    [
+     1561,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bc_fethnat_water",
+   "kind": "clear",
+   "at": [
+    44800,
+    48600
+   ],
+   "r": 1400,
+   "names": [
+    "black wraith",
+    "banshee",
+    "lesser banshee"
+   ]
+  },
+  {
+   "id": "bc_lhiannan_reeds",
+   "kind": "clear",
+   "at": [
+    22400,
+    32000
+   ],
+   "r": 1400,
+   "names": [
+    "corpan side",
+    "detrital crab",
+    "amadan touched",
+    "far darrig",
+    "bog creeper",
+    "morass leech",
+    "bog light"
+   ]
+  },
+  {
+   "id": "bc_lhiannan_east",
+   "kind": "clear",
+   "at": [
+    44000,
+    40000
+   ],
+   "r": 1400,
+   "names": [
+    "savage fishing bear",
+    "bog crawler",
+    "siabra waterwalker",
+    "bog light"
+   ]
+  },
+  {
+   "id": "bc_shelter",
+   "kind": "scene",
+   "note": "The Azure March: the cutters' shelter on the north road, a fire of their turf before it",
+   "at": [
+    48200,
+    11400
+   ],
+   "r": 120,
+   "props": [
+    [
+     1600,
+     0,
+     -60
+    ],
+    [
+     32011,
+     -40,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "bc_march_road",
+   "kind": "clear",
+   "at": [
+    48000,
+    11600
+   ],
+   "r": 1400,
+   "names": [
+    "azure crusader",
+    "azure cleanser",
+    "azure idolater"
+   ]
+  },
+  {
+   "id": "bc_riolda_ground",
+   "kind": "clear",
+   "at": [
+    43160,
+    51160
+   ],
+   "r": 1400,
+   "names": [
+    "black wraith",
+    "banshee",
+    "lesser banshee"
+   ]
+  },
+  {
+   "id": "bc_rioldna_go",
+   "kind": "clear",
+   "at": [
+    44200,
+    52400
+   ],
+   "r": 600,
+   "names": [
+    "Rioldna"
+   ]
+  },
+  {
+   "id": "bc_pyre_barrels",
+   "kind": "scene",
+   "note": "The Pyre: three barrels of the Azure's pitch at the pyre on the north edge",
+   "at": [
+    39280,
+    13320
+   ],
+   "r": 80,
+   "props": [
+    [
+     1542,
+     0,
+     0
+    ],
+    [
+     1542,
+     40,
+     20
+    ],
+    [
+     1542,
+     10,
+     45
+    ]
+   ]
+  },
+  {
+   "id": "bc_pyre_ring",
+   "kind": "clear",
+   "at": [
+    39200,
+    13200
+   ],
+   "r": 1400,
+   "names": [
+    "azure crusader",
+    "azure cleanser",
+    "savage fishing bear",
+    "siabra waterwalker",
+    "bog crawler"
+   ]
+  },
+  {
+   "id": "bc_reed_fire",
+   "kind": "scene",
+   "note": "The Cleansers: a reed-bed burning in the eastern bog",
+   "at": [
+    47360,
+    17120
+   ],
+   "r": 60,
+   "props": [
+    [
+     32011,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bc_reed_fires",
+   "kind": "clear",
+   "at": [
+    47200,
+    17200
+   ],
+   "r": 1400,
+   "names": [
+    "savage fishing bear",
+    "bog crawler",
+    "siabra waterwalker",
+    "bog light",
+    "glimmerling",
+    "azure crusader",
+    "azure cleanser"
+   ]
+  },
+  {
+   "id": "bc_idol_road",
+   "kind": "clear",
+   "at": [
+    49200,
+    8800
+   ],
+   "r": 1400,
+   "names": [
+    "azure crusader",
+    "azure cleanser",
+    "azure idolater"
+   ]
+  },
+  {
+   "id": "bc_watchtower_w",
+   "kind": "clear",
+   "at": [
+    30600,
+    37400
+   ],
+   "r": 1400,
+   "names": [
+    "glimmer ghoul",
+    "glimmer griever",
+    "glimmerling",
+    "bog light",
+    "corpan side"
+   ]
+  },
+  {
+   "id": "bc_envoy_mire",
+   "kind": "clear",
+   "at": [
+    23200,
+    27200
+   ],
+   "r": 1400,
+   "names": [
+    "corpan side",
+    "detrital crab",
+    "amadan touched",
+    "far darrig",
+    "bog creeper",
+    "morass leech",
+    "bog light",
+    "glimmerling",
+    "glimmer griever"
+   ]
+  },
+  {
+   "id": "bc_wraith_east",
+   "kind": "clear",
+   "at": [
+    55400,
+    50320
+   ],
+   "r": 1800,
+   "names": [
+    "black wraith",
+    "banshee",
+    "lesser banshee"
+   ]
+  },
+  {
+   "id": "bc_tower_face",
+   "kind": "clear",
+   "at": [
+    35120,
+    39600
+   ],
+   "r": 2200,
+   "names": [
+    "glimmer ghoul",
+    "glimmer griever",
+    "glimmerling",
+    "bog light",
+    "Queen Cliodna"
+   ]
+  },
+  {
+   "id": "bc_queen_go",
+   "kind": "clear",
+   "at": [
+    36000,
+    39800
+   ],
+   "r": 600,
+   "names": [
+    "Queen Cliodna"
+   ]
+  },
+  {
+   "id": "bc_badb_foot",
+   "kind": "clear",
+   "at": [
+    31240,
+    31480
+   ],
+   "r": 1600,
+   "names": [
+    "glimmer ghoul",
+    "glimmer griever",
+    "glimmerling",
+    "bog light"
+   ]
+  },
+  {
+   "id": "bc_marshal_camp",
+   "kind": "clear",
+   "at": [
+    44400,
+    7000
+   ],
+   "r": 2200,
+   "names": [
+    "azure crusader",
+    "azure cleanser"
+   ]
+  },
+  {
+   "id": "bc_north_edge",
+   "kind": "clear",
+   "at": [
+    34000,
+    4800
+   ],
+   "r": 1400,
+   "names": [
+    "azure crusader",
+    "azure cleanser"
    ]
   }
  ]

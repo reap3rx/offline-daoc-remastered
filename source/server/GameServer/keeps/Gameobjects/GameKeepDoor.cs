@@ -312,7 +312,7 @@ namespace DOL.GS.Keeps
                     //portal keeps are considered towers too, so we check component count
                     if (IsObjectInFront(player, 180))
                     {
-                        if (DoorId == 1)
+                        if (DoorIndex == 1)                     // (claude 2026-12-13: was DoorId, never 1 - tower entry fell to door height)
                             keepz = Z + 83;
                         else
                             distance = 150;

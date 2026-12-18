@@ -47,7 +47,7 @@ namespace DOL.GS.PropertyCalc
 			}
 			int buff = CalcValueFromBuffs(living, property);
 		    int item = CalcValueFromItems(living, property);
-		    return Math.Max(0, 100 + (buff + item) - debuff);
+		    return Math.Max(0, 100 + (buff + item) - debuff + WeatherEffects.SpellRangePct(living));   // (fog)
 		}
 
         public override int CalcValueFromBuffs(GameLiving living, eProperty property)

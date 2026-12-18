@@ -157,6 +157,17 @@ namespace DOL.GS
         SpeedOfSound,
         Ichor,
         // Generic parry chance buff (e.g. the Sluaghbinder's Barrow Deflection).
-        ParryBuff
+        ParryBuff,
+        // The weather's effects (WeatherEffects, 2026-12-18): ten in a row, WeatherFirst + index
+        WeatherFirst,
+        WeatherBitterCold,
+        WeatherHeat,
+        WeatherDownpour,
+        WeatherCharged,
+        WeatherFog,
+        WeatherGale,
+        WeatherFine,
+        WeatherStill,
+        WeatherGentleRain
     }
 }

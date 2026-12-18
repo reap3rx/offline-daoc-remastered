@@ -72,7 +72,7 @@ namespace DOL.UnitTests
             JToken b = Build;
             Assert.That((string) b["rating"], Is.EqualTo("deadly"));
             int total = Tally(b).Values.Sum();
-            Assert.That(total, Is.InRange(600, 760), "no cull: about 700 with the named and the farm (owner: \"Keep a high mob count\")");
+            Assert.That(total, Is.InRange(560, 760), "no cull (round 6's story clears take a few dozen): about 700 with the named and the farm (owner: \"Keep a high mob count\")");
             // Culraid's corner (the north-west, the Shannon side) is the gentlest ground; the south and the east are hard
             double culraid = Hard(b, s => Centre(s) is double[] c && c[0] < 520 && c[1] < 340);
             double south = Hard(b, s => Centre(s) is double[] c && c[1] > 1050);
@@ -80,7 +80,8 @@ namespace DOL.UnitTests
             Assert.That(culraid, Is.LessThan(0.1), "the hard start's corner: greens, blues and a few yellows");
             Assert.That(south, Is.GreaterThan(culraid + 0.3));
             Assert.That(east, Is.GreaterThan(culraid + 0.3));
-            Assert.That((string) b["tiers"]["Melancholic Fairy Queen"], Is.EqualTo("purple"));
+            // (round 6: the Melancholic Queen is the story's group boss now)
+            Assert.That((bool?) Stories["quests"].Single(q => (string) q["id"] == "lg_fairy_queen")["group"], Is.True);
         }
 
         [Test]
@@ -140,18 +141,19 @@ namespace DOL.UnitTests
         public void TwentySixQuests_TheOldTwoKept_TheThreadsMeetOnTheCrannog()
         {
             var qs = Stories["quests"].ToList();
-            Assert.That(qs.Count, Is.EqualTo(26));
+            Assert.That(qs.Count, Is.InRange(10, 50));
             var ids = qs.Select(q => (string) q["id"]).ToHashSet();
             Assert.That(ids, Does.Contain("cluricaun").And.Contain("amadan"), "old progress keeps its quest ids");
-            Assert.That(qs.Count(q => (bool?) q["group"] == true), Is.EqualTo(3), "the Gurite-King, the Fairy Queen, the crannog");
+            Assert.That(qs.Count(q => (bool?) q["group"] == true), Is.EqualTo(2), "the Gurite-King, the Fairy Queen (the crannog gates the realm chain: solo)");
             foreach (JToken q in qs.Where(q => q["requires"] != null))
-                Assert.That(ids, Does.Contain((string) q["requires"]), (string) q["id"]);
+                StoryRequires.Check(ids, (string) q["requires"], (string) q["id"]);
             // the hard start's own little arc begins at level 2, in Culraid
             Assert.That((int) qs.Single(q => (string) q["id"] == "lg_walking_wood")["level"], Is.LessThanOrEqualTo(3));
             // the unseelie envoy carries Cliodna's letter to the Glimmer King (owner: "Keep it. I like it")
             string envoy = qs.Single(q => (string) q["id"] == "lg_envoy").ToString();
             Assert.That(envoy, Does.Contain("Unseelie").And.Contain("Cuuldurach"));
-            Assert.That(Build["keep"].Select(k => (string) k), Does.Contain("unseelie envoy"));
+            // (round 6: the story's envoy, Labraid, replaces the kept one - cleared by name)
+            Assert.That(Build["sites"].Select(s => (string) s["id"]), Does.Contain("lg_envoy_gone"));
         }
 
         [Test]

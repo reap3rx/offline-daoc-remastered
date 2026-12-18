@@ -683,6 +683,14 @@ public static class AutonomousWorldTalk
             });
             if (Rng.NextDouble() < 0.3)
                 pool.AddRange(SeasonTalk[(int)wx.Season]);
+            if (wx.Temp <= -4)
+                pool.AddRange(ColdTalk);
+            else if (wx.Temp >= 26)
+                pool.AddRange(HotTalk);
+            if (wx.SnowDepth >= 0.4)
+                pool.Add(("The snow's deep enough to swallow a boot.", ["Slow going today.", "Lift your knees and keep moving."]));
+            if (Rng.NextDouble() < 0.35)
+                pool.Add(Prediction(wx));
         }
         if (!dungeon)
         {
@@ -705,6 +713,47 @@ public static class AutonomousWorldTalk
         (string open, string[] replies) = pool[Rng.Next(pool.Count)];
         string Fill(string s) => s.Replace("{zone}", zone).Replace("{monster}", string.IsNullOrWhiteSpace(monster) ? "beasts" : monster);
         return new Topic(Fill(open), replies.Select(Fill).ToArray());
+    }
+
+    private static readonly (string, string[])[] ColdTalk =
+    [
+        ("Bitter cold. I can't feel my fingers.", ["Keep moving, it helps.", "A fire tonight, I hope."]),
+        ("Cold enough to freeze the words in your mouth.", ["Then stop talking and walk.", "The frost mages love this weather."]),
+    ];
+
+    private static readonly (string, string[])[] HotTalk =
+    [
+        ("This heat... I'm cooking in my armour.", ["Should have worn cloth.", "Find some shade."]),
+        ("Too hot to swing a sword.", ["The fire casters don't seem to mind.", "Drink something."]),
+    ];
+
+    private static readonly string[] Forecast =
+    [
+        "clear skies", "fair weather", "grey skies", "mist", "drizzle", "showers", "rain", "a thunderstorm", "a few flakes",
+        "snow", "a blizzard", "a gale", "a great storm", "a howling gale",
+    ];
+
+    /// <summary>A bot's guess at the weather to come (owner 2026-12-18: "bots and companions sometimes attempting to
+    /// predict the next weather") - right most of the time, wrong now and then, as any farmer's.</summary>
+    public static (string, string[]) Prediction(WeatherModel.Weather wx)
+    {
+        WeatherModel.Kind next = wx.Next;
+        if (Rng.NextDouble() < 0.25)
+            next = (WeatherModel.Kind)Rng.Next(0, 12);
+        string what = Forecast[(int)next];
+        if (next == wx.Kind)
+        {
+            string[] same = ["Looks set to stay like this a while yet.", "My knee says no change before nightfall.", "This weather's not going anywhere."];
+            return (same[Rng.Next(same.Length)], ["I hope you're wrong.", "You'd know, I suppose.", "We'll see."]);
+        }
+        string[] opens =
+        [
+            $"Smell that? There'll be {what} before long.",
+            $"The sky to the west says {what} is coming.",
+            $"My old bones tell me {what} later on.",
+            $"Mark my words, {what} by this evening.",
+        ];
+        return (opens[Rng.Next(opens.Length)], ["I'll believe it when I see it.", "You're never right about these things.", "Then we'd best hurry.", "Here's hoping."]);
     }
 
     /// <summary>The hour of the game day (0-23).</summary>

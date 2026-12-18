@@ -73,7 +73,26 @@ public static class AutonomousCapnBryGoalCatalog
 
     // Region.Expansion exposes the raw database value + 1. Classic is 1,
     // Shrouded Isles is 2, and ToA begins at 3.
-    public static bool IsClassicOrShroudedIslesExpansion(int expansion) => expansion is 1 or 2;
+    // (owner 2026-12-13: the Shrouded Isles are closed for now - disabled_expansions holds 2 - and then no bot plans a
+    // goal, a camp or a route there)
+    public static bool IsClassicOrShroudedIslesExpansion(int expansion) => expansion == 1 || (expansion == 2 && !ShroudedIslesClosed);
+
+    private static string _closedFrom;
+    private static bool _closed;
+
+    public static bool ShroudedIslesClosed
+    {
+        get
+        {
+            string now = DOL.GS.ServerProperties.Properties.DISABLED_EXPANSIONS ?? "";
+            if (!ReferenceEquals(now, _closedFrom))
+            {
+                _closed = DOL.GS.Util.SplitCSV(now, true).Contains("2");
+                _closedFrom = now;
+            }
+            return _closed;
+        }
+    }
 
     private static CatalogData Load()
     {

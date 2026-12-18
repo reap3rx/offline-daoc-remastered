@@ -13,6 +13,7 @@ const SHAPES := [Vector2(0.052, 0.052), Vector2(0.034, 0.034), Vector2(0.02, 0.0
 
 var zone: Node                                  # the ZoneLoader (its height_at / water_level_at)
 var follow: Node3D
+var shelter: Node                               # (world/shelter.gd: splashes land on the roofs, none under them)
 var emitting := false
 var amount_ratio := 1.0
 
@@ -105,7 +106,10 @@ func _process(delta: float) -> void:
 				var d := sqrt(_rng.randf()) * REACH
 				var x := c.x + cos(a) * d
 				var z := c.z + sin(a) * d
-				_pos[i] = Vector3(x, _ground(x, z, c.y) + 0.02, z)
+				var gy := _ground(x, z, c.y)
+				if shelter:
+					gy = shelter.top_at(x, z, gy)
+				_pos[i] = Vector3(x, gy + 0.02, z)
 				var up := _rng.randf_range(0.6, 1.5)
 				var side := _rng.randf() * TAU
 				var out := up * _rng.randf_range(0.0, 0.6)

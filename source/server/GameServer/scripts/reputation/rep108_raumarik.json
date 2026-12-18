@@ -2,8 +2,8 @@
  "zone": 108,
  "name": "Raumarik",
  "levels": [
-  44,
-  54
+  43,
+  50
  ],
  "realm": 2,
  "factions": [
@@ -23,9 +23,9 @@
    "titles": [
     "Host-Friend",
     "Moon-Warden",
-    "Breaker of Hati"
+    "Holder of the Door"
    ],
-   "speaker": "rk_steinar",
+   "speaker": "rk_bera",
    "town": "the trappers' camp",
    "kills": [
     "fenrir",
@@ -44,13 +44,13 @@
     "undead"
    ],
    "quartermaster": {
-    "name": "Host-Quartermaster Gudrun",
+    "name": "Host-Quartermaster Finnbogi",
     "guild": "King Eirik's Host",
     "model": 168,
-    "anchor": "rk_steinar",
+    "anchor": "rk_bera",
     "offset": [
-     4,
-     3
+     6,
+     -2
     ],
     "greet": "The Host's stores, for those who march with it. Show me your standing.",
     "stock": [
@@ -89,10 +89,10 @@
  "quartermasters": [
   {
    "faction": "seithkona_circle",
-   "name": "Seithkona Thordis",
+   "name": "Seithkona Signy",
    "guild": "the Seithkona Circle",
    "model": 157,
-   "anchor": "rk_ylva",
+   "anchor": "rk_halldis",
    "offset": [
     4,
     3
@@ -134,7 +134,6 @@
   "red_dagger": "kings_host",
   "grani": "kings_host",
   "rk_chillers": "kings_host",
-  "rk_frostweavers": "kings_host",
   "rk_wraiths": "seithkona_circle",
   "rk_wights": "seithkona_circle",
   "rk_winterwolves": "kings_host",
@@ -143,7 +142,13 @@
   "rk_mystics": "seithkona_circle",
   "rk_kings_march": "kings_host",
   "rk_winter_wolves": "kings_host",
-  "rk_interceptors": "kings_host"
+  "rk_interceptors": "kings_host",
+  "rk_rt_sveck": "kings_host",
+  "rk_rt_blood_sworn": "kings_host",
+  "rk_rt_horn": "kings_host",
+  "rk_white_wolf": "kings_host",
+  "rk_first_jarl": "seithkona_circle",
+  "rk_rt_longest_night": "kings_host"
  },
  "events": {
   "rk_cp1_assault": "kings_host",

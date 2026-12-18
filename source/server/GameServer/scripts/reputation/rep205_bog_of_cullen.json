@@ -30,7 +30,6 @@
    "kills": [
     "siabra",
     "azure",
-    "cathbarr",
     "sorlaith",
     "torch-bearer",
     "fire-warden",
@@ -53,7 +52,8 @@
     "corpan",
     "deamhan",
     "far darrig",
-    "badger"
+    "badger",
+    "maelruain"
    ],
    "quartermaster": {
     "name": "Clann-Quartermaster Donncha",
@@ -132,10 +132,12 @@
     "merman",
     "alp luachra",
     "amadan",
-    "irewood"
+    "irewood",
+    "drowned",
+    "swollen light"
    ],
    "quartermaster": {
-    "name": "Keener Aoife",
+    "name": "Keener Derbail",
     "guild": "the Keeners of Cullen",
     "model": 365,
     "anchor": "bc_brid",
@@ -187,16 +189,20 @@
   "bc_muse_light": "keeners_of_cullen",
   "bc_keen_heard": "keeners_of_cullen",
   "bc_riolda": "keeners_of_cullen",
-  "bc_steward_letters": "keeners_of_cullen",
+  "bc_steward_letters": "clann_of_alainn_bin",
   "keening": "keeners_of_cullen",
   "bc_azure_march": "clann_of_alainn_bin",
   "bc_pyre": "clann_of_alainn_bin",
   "bc_cleansers": "clann_of_alainn_bin",
-  "bc_marshal": "clann_of_alainn_bin",
+  "bc_marshal": "keeners_of_cullen",
   "bc_tower_lights": "keeners_of_cullen",
-  "bc_three_gems": "keeners_of_cullen",
+  "bc_three_gems": "clann_of_alainn_bin",
   "bc_badb": "keeners_of_cullen",
-  "bc_lantern_bearer": "keeners_of_cullen"
+  "bc_lantern_bearer": "keeners_of_cullen",
+  "bc_echtgus": "clann_of_alainn_bin",
+  "bc_rt_fethnat": "keeners_of_cullen",
+  "bc_rt_envoy": "keeners_of_cullen",
+  "bc_rt_north_road": "keeners_of_cullen"
  },
  "events": {
   "bog_of_cullen_waterwalkers": "keeners_of_cullen",

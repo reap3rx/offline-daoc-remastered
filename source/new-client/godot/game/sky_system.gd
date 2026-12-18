@@ -6,7 +6,7 @@ extends Node3D
 ##     (18:00-06:00) 25% faster, so a full day/night is 30 + 24 = 54 real minutes (server DayNightCycleTimer data)
 ##   - dawn / day / dusk / night colour sets for ambient light, sun light, distance fog, sky rings and cloud rings,
 ##     each with a clear and a stormy version, blended by time of day and storm level
-##   - storms from [storm_system]: every `period` minutes a `percent_chance` roll starts one; rain from [rain]
+##   - the weather from WeatherModel (systems on the game clock - the same as the server's); rain from [rain]
 ## Gap-fills (mine, not in the files): how the four colour sets blend across the hours, light strength scaling to
 ## Godot units, rain drawn as thin streak particles, storm ramp time.
 
@@ -45,8 +45,8 @@ var _snow_target := 0.0
 const SNOW_MAP_N := 40
 const SNOW_MAP_M := 8000.0
 var _sm_tex: ImageTexture
-var _sm_now := PackedFloat32Array()      # shown (-1: not yet - takes its value at once)
-var _sm_want := PackedFloat32Array()     # worked out
+var _sm_now: Array[Vector4] = []        # shown (x -1: not yet - takes its value at once): (snow, per m up, per m down, height)
+var _sm_want: Array[Vector4] = []       # worked out
 var _sm_centre := Vector2.INF            # the map's middle in the region's game units (on its own grid)
 var _sm_left := 0.0
 var _sm_max := 0.0
@@ -57,6 +57,14 @@ var _season_set := Vector4(-1, -1, -1, -1)
 static var _zone_index := {}
 const WeatherModel := preload("res://game/weather_model.gd")
 const Clock := preload("res://game/world_clock.gd")
+const LowCloudsS := preload("res://game/world/low_clouds.gd")   # low clouds and valley fog (owner 2026-12-17)
+const TreeSwapS := preload("res://game/tree_swap.gd")
+const SnowPrintsS := preload("res://game/world/snow_prints.gd")
+const ShelterS := preload("res://game/world/shelter.gd")
+var shelter: Node3D = null
+var snow_prints: Node3D = null
+var _snow_seasonal := -1
+var low_clouds: Node3D
 ## The world's calendar (Clock, owner 2026-11-29): the hour and date come from the real clock, the same everywhere;
 ## _shift_s moves this client's clock for tests (set_hour, set_date) and /weather preview of the time.
 var _shift_s := 0.0
@@ -255,9 +263,9 @@ func _snow_map_tick(unix: float, zid: int) -> void:
 	var snapped := Vector2(roundf(here.x / cell_u), roundf(here.y / cell_u)) * cell_u
 	if _sm_now.size() != n * n:
 		_sm_now.resize(n * n)
-		_sm_now.fill(-1.0)
+		_sm_now.fill(Vector4(-1.0, 0.0, 0.0, 0.0))
 		_sm_want.resize(n * n)
-		_sm_want.fill(0.0)
+		_sm_want.fill(Vector4.ZERO)
 	var moved := _sm_centre == Vector2.INF or snapped.distance_to(_sm_centre) > cell_u * 5.0
 	if moved and _sm_centre != Vector2.INF:
 		_sm_shift(int(roundf((snapped.x - _sm_centre.x) / cell_u)), int(roundf((snapped.y - _sm_centre.y) / cell_u)))
@@ -270,7 +278,10 @@ func _snow_map_tick(unix: float, zid: int) -> void:
 	var changed := false
 	for i in n * n:
 		var c := _sm_now[i]
-		var v := _sm_want[i] if c < 0.0 or snow_forced >= 0.0 else move_toward(c, _sm_want[i], 0.008)
+		var wv := _sm_want[i]
+		var v := wv
+		if c.x >= 0.0 and snow_forced < 0.0:
+			v = Vector4(move_toward(c.x, wv.x, 0.008), move_toward(c.y, wv.y, 0.0002), move_toward(c.z, wv.z, 0.0002), wv.w)
 		if v != c:
 			_sm_now[i] = v
 			changed = true
@@ -278,13 +289,17 @@ func _snow_map_tick(unix: float, zid: int) -> void:
 	if changed or f != _sm_f or _sm_tex == null:
 		_sm_f = f
 		var px := PackedFloat32Array()
-		px.resize(n * n)
+		px.resize(n * n * 4)
 		var mx := 0.0
 		for i in n * n:
-			px[i] = clampf(_sm_now[i] * f, 0.0, 1.0)
-			mx = maxf(mx, px[i])
+			var c4 := _sm_now[i]
+			px[i * 4] = clampf(c4.x, 0.0, 1.0) * f
+			px[i * 4 + 1] = c4.y * f
+			px[i * 4 + 2] = c4.z * f
+			px[i * 4 + 3] = c4.w
+			mx = maxf(mx, clampf((c4.x + maxf(c4.y, 0.0) * 250.0) * f, 0.0, 1.0))   # (the most lying on its highest ground)
 		_sm_max = mx
-		var img := Image.create_from_data(n, n, false, Image.FORMAT_RF, px.to_byte_array())
+		var img := Image.create_from_data(n, n, false, Image.FORMAT_RGBAF, px.to_byte_array())
 		if _sm_tex == null:
 			_sm_tex = ImageTexture.create_from_image(img)
 			RenderingServer.global_shader_parameter_set("snow_map_tex", _sm_tex)
@@ -313,9 +328,9 @@ func _sm_build(unix: float, zid: int, cell_u: float) -> void:
 	var forced_wx := 0.25 * float(wx_forced - 7) if wx_forced in [8, 9, 10] and snow_forced < 0.0 else 0.0
 	for j in n:
 		for i in n:
-			var v := 0.0
+			var v := Vector4.ZERO
 			if snow_forced >= 0.0:
-				v = snow_forced
+				v = Vector4(snow_forced, 0.0, 0.0, 0.0)
 			else:
 				var u := _sm_centre + (Vector2(i, j) + Vector2(0.5 - n * 0.5, 0.5 - n * 0.5)) * cell_u
 				var id := zid
@@ -323,14 +338,30 @@ func _sm_build(unix: float, zid: int, cell_u: float) -> void:
 					var zl: ZoneLoader = region.zone_at((u.x - zoff.x) * 0.025, (u.y - zoff.y) * 0.025)
 					if zl:
 						id = int(zl.info.get("id", zid))
-				var key := id * 1000 + i
-				if cache.has(key):
-					v = cache[key]
+				if cache.has(id):
+					v = cache[id]
 				else:
-					v = WeatherModel.snow_cover(id, u.x, unix)
-					cache[key] = v
-				v = maxf(v, forced_wx)
+					v = _sm_zone(id, unix)
+					cache[id] = v
+				v.x = maxf(v.x, forced_wx)
 			_sm_want[j * n + i] = v
+
+
+## A zone's snow lying for the map: (at its middle height, how much more per metre above it, how much less per metre
+## below it, that height) - from the snow at its low, middle and high ground (WeatherModel.snow_cover, kept per zone and
+## height band): the snow line on the hills, the valleys bare.
+func _sm_zone(id: int, unix: float) -> Vector4:
+	var zh = WeatherModel.wx().get("zone_h", {}).get(str(id))
+	if not (zh is Array):
+		var one := WeatherModel.snow_cover(id, 60.0, unix)
+		return Vector4(one, 0.0, 0.0, 60.0)
+	var lo := float(zh[0])
+	var mid := float(zh[1])
+	var hi := float(zh[2])
+	var s_lo := WeatherModel.snow_cover(id, lo, unix)
+	var s_mid := WeatherModel.snow_cover(id, mid, unix)
+	var s_hi := WeatherModel.snow_cover(id, hi, unix)
+	return Vector4(s_mid, (s_hi - s_mid) / maxf(hi - mid, 5.0), (s_mid - s_lo) / maxf(mid - lo, 5.0), mid)
 
 
 ## The map moved with you by (dx, dy) cells: what's still on it keeps its place; the new edge takes its value at once.
@@ -341,7 +372,7 @@ func _sm_shift(dx: int, dy: int) -> void:
 		for i in n:
 			var si := i + dx
 			var sj := j + dy
-			_sm_now[j * n + i] = old[sj * n + si] if si >= 0 and sj >= 0 and si < n and sj < n else -1.0
+			_sm_now[j * n + i] = old[sj * n + si] if si >= 0 and sj >= 0 and si < n and sj < n else Vector4(-1.0, 0.0, 0.0, 0.0)
 
 
 func _zones() -> Array:
@@ -526,6 +557,7 @@ func _process(delta: float) -> void:
 
 
 func _process_timed(delta: float) -> void:
+	_dust_tick(delta)
 	if zone and int(zone.info.get("id", -1)) != _look_zone:
 		apply_look()
 	if _look_mix < 1.0:
@@ -567,16 +599,7 @@ func _weather(delta: float) -> void:
 			_refresh_wx()
 		storm = move_toward(storm, float(wx.get("storm", 0.0)), delta / 20.0)
 		return
-	var ss: Dictionary = data.get("storm_system", {})
-	var period := _f(ss, "period", 5) * 60.0
-	_storm_clock += delta
-	if _storm_clock >= period and not server_driven:
-		_storm_clock = 0.0
-		if _storm_seed.randf() * 100.0 < _f(ss, "percent_chance", 25):
-			storm_target = _storm_seed.randf_range(_f(ss, "min_intensity", 0), _f(ss, "max_intensity", 100)) / 100.0
-		else:
-			storm_target = 0.0
-	var target := storm_forced if storm_forced >= 0.0 else storm_target
+	var target := storm_forced                                   # (a held storm: tests; the old storm_system's dice are gone)
 	storm = move_toward(storm, target, delta / 45.0)          # storms build and clear over ~45 s
 
 
@@ -588,7 +611,17 @@ func _refresh_wx() -> void:
 	var unix := now_unix() + wx_shift * 3600.0
 	var xy := region_xy()
 	var x := xy.x
-	var l := WeatherModel.now_look(zid, xy.x, xy.y, unix)
+	var zm := height_m()
+	var l := WeatherModel.now_look(zid, xy.x, xy.y, zm, unix)
+	# the weather before this one (the HUD's "before"): looked back for now and then (it changes by the hour)
+	_prev_left -= 0.5
+	if _prev_left <= 0.0 or int(l.kind) != _prev_for:
+		_prev_left = 10.0
+		_prev_for = int(l.kind)
+		_prev_kind = WeatherModel.prev_kind(zid, xy.x, xy.y, zm, unix, int(l.kind))
+	l.prev_kind = _prev_kind
+	# a rainbow: the sun back out after rain (a shower passing, a front's tail)
+	l.rainbow = smoothstep(0.2, 0.55, float(l.was_rain)) * (1.0 - smoothstep(0.03, 0.12, float(l.rain))) * (1.0 - smoothstep(0.55, 0.8, float(l.cover)))
 	if wx_forced >= 0:                                  # (tests and /wx: one kind, held)
 		var forced := WeatherModel.look(wx_forced)
 		for k in forced:
@@ -612,7 +645,8 @@ func _refresh_wx() -> void:
 	_steam = maxf(0.0, _steam - 0.5 / 180.0)                # (three minutes to burn off)
 	l.mist = maxf(float(l.mist), 0.3 * _steam)              # (wisps, not a fog bank: 0.7 whited the land out)
 	if wx_forced < 0:
-		_character(l, zid, xy.x, unix)
+		l.heavy = 1.0 if float(l.rain) > 0.8 or float(l.snow) > 0.7 else 0.0
+		l.windy = 1.0 if float(l.wind) > 2.2 and float(l.rain) < 0.05 and float(l.snow) < 0.05 else 0.0
 	else:
 		_character_forced(l)
 	wx = l
@@ -620,11 +654,13 @@ func _refresh_wx() -> void:
 	_cells_left -= 0.5
 	if _cells_left <= 0.0:
 		_cells_left = 2.0
-		_cells = WeatherModel.cells_near(zid, xy.x, xy.y, unix, 260000.0) if wx_forced < 0 else []
+		_cells = WeatherModel.cells_near(zid, xy.x, xy.y, zm, unix, 180000.0) if wx_forced < 0 else []
 	_snow_left -= 0.5
 	if _snow_left <= 0.0 or snow_forced >= 0.0:
 		_snow_left = 20.0
-		_snow_target = snow_forced if snow_forced >= 0.0 else WeatherModel.snow_cover(zid, x, unix)
+		var gr := WeatherModel.ground(zid, zm, unix)
+		_snow_target = snow_forced if snow_forced >= 0.0 else float(gr.snow)
+		_ground_wet = float(gr.wet) if wx_forced < 0 else 0.0
 		if wx_forced in [8, 9, 10] and snow_forced < 0.0:
 			_snow_target = maxf(_snow_target, 0.25 * float(wx_forced - 7))
 		# a blizzard or a heavy snowfall piles it up fast (owner 2026-12-03: "high accumulation") - over the model's own
@@ -636,6 +672,17 @@ func _refresh_wx() -> void:
 	snow_cover = _snow_target if snow_forced >= 0.0 else move_toward(snow_cover, _snow_target, 0.008)
 	_snow_map_tick(unix, zid)
 	_season_look(unix)
+
+
+var _ground_wet := 0.0                  # how wet the ground still is here (WeatherModel.ground)
+var _prev_left := 0.0
+var _prev_for := -1
+var _prev_kind := 0
+
+
+## How high you stand (metres: the terrain's own heights, as the weather's climate reads them).
+func height_m() -> float:
+	return _follow.global_position.y if _follow and is_instance_valid(_follow) else 60.0
 
 
 ## Where you stand in the region (game units, x east, y south): the fronts come from the west.
@@ -667,6 +714,12 @@ func _season_look(unix: float) -> void:
 		doy_f = float(SEASON_MID_DOY[season_forced])
 	var y := WeatherModel.year_look(doy_f)
 	var on := remastered and _t("seasons", 1.0) > 0.5
+	if int(on) != _snow_seasonal:
+		# (owner 2026-12-18: the permanent snow goes with the weather - the snow caps on rocks and roofs and the frosted
+		# pines come and go with the snow lying; Remastered or the seasons off: as painted)
+		_snow_seasonal = int(on)
+		RenderingServer.global_shader_parameter_set("snow_seasonal", 1.0 if on else 0.0)
+		TreeSwapS.seasonal = on
 	var leaf: Color = y.leaf
 	var leaf_a := float(y.leaf_a) if on else 0.0
 	var bare := float(y.bare) if on else 0.0
@@ -698,7 +751,7 @@ func calendar() -> Dictionary:
 			"phase": float(sky_now.get("phase", 0.5)), "dungeon": dungeon,
 			"prev": int(wx.get("prev_kind", wx.get("kind", 0))), "now": int(wx.get("kind", 0)),
 			"next": int(wx.get("next_kind", wx.get("kind", 0))), "severe": bool(wx.get("severe_now", false)),
-			"cell": float(wx.get("cell", 0.0))}
+			"cell": float(wx.get("cell", 0.0)), "temp": float(wx.get("temp", 12.0))}
 
 
 func _phase_weights(h: float) -> Dictionary:
@@ -902,6 +955,11 @@ func _build_rain() -> void:
 	pm.particle_flag_align_y = true                       # (each streak along its fall: slanted in the wind)
 	pm.scale_min = 0.9
 	pm.scale_max = 1.25
+	# (owner 2026-12-18: shelter) the drops end on whatever is over them - roofs, awnings, crowns: world/shelter.gd's
+	# heightfield of everything round you, seen from above
+	pm.collision_mode = ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT
+	pm.collision_use_scale = false
+	_rain.collision_base_size = 0.05
 	_rain_speed = speed
 	_rain_fall_s = (ceiling - floor_y) / maxf(speed, 0.1)
 	_rain.process_material = pm
@@ -960,6 +1018,7 @@ static func _cross_strip(size: Vector2) -> ArrayMesh:
 func _build_splashes() -> void:
 	_splash = preload("res://game/rain_splashes.gd").new()
 	_splash.name = "RainSplashes"
+	_splash.shelter = shelter
 	add_child(_splash)
 
 
@@ -1167,6 +1226,8 @@ func set_remastered(on: bool) -> void:
 			_world.camera_attributes = null
 		if _mist:
 			_mist.visible = false
+		if low_clouds:
+			low_clouds.visible = false
 		_set_extras(false)
 		_weather_off()
 		if _life:
@@ -1227,6 +1288,20 @@ func set_remastered(on: bool) -> void:
 	_cam_attr.auto_exposure_speed = _t("aespeed", 0.15)
 	if _world:
 		_world.camera_attributes = _cam_attr
+	if low_clouds == null:
+		low_clouds = LowCloudsS.new()
+		low_clouds.setup(self)
+		add_child(low_clouds)
+	if snow_prints == null:
+		snow_prints = SnowPrintsS.new()                  # footprints in the snow (owner 2026-12-18)
+		snow_prints.setup(self)
+		add_child(snow_prints)
+	if shelter == null:
+		shelter = ShelterS.new()                         # shelter from the rain under roofs (owner 2026-12-18)
+		shelter.setup(self)
+		add_child(shelter)
+		if _splash:
+			_splash.shelter = shelter
 	if _mist == null:
 		_mist = FogVolume.new()
 		_mist.name = "GroundMist"
@@ -1287,15 +1362,20 @@ func _remaster_frame(w: Dictionary = {}, sun_dir := Vector3.UP) -> void:
 		environment.volumetric_fog_albedo = col.lerp(Color(0.8, 0.8, 0.85), 0.35)
 		environment.volumetric_fog_emission = col * _t("dungeon_emit", 0.004)
 		mist = 0.01 + 0.03 * amount
+		if low_clouds:
+			low_clouds.visible = false
 	else:
 		var haze := 0.0015 + 0.00012 * amount * 100.0     # the zone's own fog amount: 15 a light haze, 60 thick
 		var wmist := float(wx.get("mist", 0.0)) * _t("wx_mist", 1.0)
-		haze *= 1.0 + 2.0 * dawn + 0.5 * night + 0.6 * dusk + 2.0 * storm + 5.0 * wmist
+		haze *= 1.0 + 2.0 * dawn + 0.5 * night + 0.6 * dusk + 2.0 * storm + 2.5 * wmist   # (the mist's patches: LowClouds' ground fog)
 		environment.volumetric_fog_density = clampf(haze * _t("fog", 1.0), 0.0005, 0.04)
 		# near-white: the light's own colour tints it (the zone fog's blue-grey made a cyan wash)
 		environment.volumetric_fog_albedo = environment.fog_light_color.lerp(Color(1, 1, 1), _t("albedo_white", 0.8)) * _t("albedo", 0.85)
 		environment.volumetric_fog_emission = environment.fog_light_color * (0.01 * night)
-		mist = 0.05 * dawn + 0.025 * night + 0.015 * dusk + 0.02 * storm + 0.06 * wmist
+		mist = 0.05 * dawn + 0.025 * night + 0.015 * dusk + 0.02 * storm + 0.035 * wmist
+		if low_clouds:                                       # (in the low cloud or the valley fog: in it, not beside it)
+			low_clouds.frame(get_process_delta_time(), w, sun_dir)
+			mist += _t("lc_mist", 0.09) * float(low_clouds.inside)
 		# sunlight lights the haze strongly (shafts); the moon only faintly, and scattered less toward you - a bright
 		# moon washed the whole night sky and the ground's colours out (owner 2026-10-28); bloom softer at night
 		var day := clampf((sun_dir.y + 0.05) * 8.0, 0.0, 1.0)
@@ -1525,11 +1605,12 @@ func _weather_fx(delta: float, sun_dir: Vector3) -> void:
 	if wind_dir.distance_to(_wind_dir_set) > 0.01:
 		_wind_dir_set = wind_dir
 		RenderingServer.global_shader_parameter_set("wind_dir", wind_dir)
+		Fig3Figure.wind_dir = wind_dir                  # (claude 2026-12-14, cloak cloth: the breeze in the cloth)
 	_water_fx(sun_dir)
 	_night_sky(sun_dir)
 	# wet in the rain (a minute to soak), dry after it (three minutes)
 	var raining := _rain.amount_ratio if _rain and _rain.emitting else 0.0
-	var target := clampf(raining * 1.6, 0.0, 1.0)
+	var target := clampf(maxf(raining * 1.6, _ground_wet * 0.85), 0.0, 1.0)   # (and the ground still wet after rain)
 	_wet = move_toward(_wet, target, delta / (60.0 if target > _wet else 180.0))
 	var wet := _wet * _t("wet", 1.0)
 	if absf(wet - _wet_set) > 0.004:
@@ -1586,6 +1667,27 @@ func _snowing() -> bool:
 	return remastered and zone != null and not dungeon and AmbientLife.snowy(int(zone.info.get("id", -1)))
 
 
+## SNOW ON PEOPLE (owner 2026-12-18: "a dusting on shoulders, heads, anything up facing"): while it snows where you
+## are, a dusting gathers on everyone's upward faces (heads, shoulders, the tops of packs) - a couple of minutes to
+## build to the snowfall's own, gone in about a minute out of it (or indoors). The figures' shaders read snow_dust.
+var snow_dust := 0.0
+var _dust_set := -1.0
+func _dust_tick(delta: float) -> void:
+	var fall := snow_amount() if remastered else 0.0
+	var want := clampf(0.35 + fall * 0.9, 0.0, 1.0) if fall > 0.03 and not is_sheltered() else 0.0
+	snow_dust = move_toward(snow_dust, want, delta / (120.0 if want > snow_dust else 60.0))
+	if dust_forced >= 0.0:
+		snow_dust = dust_forced
+	if absf(snow_dust - _dust_set) > 0.004 or (snow_dust == 0.0 and _dust_set != 0.0):
+		_dust_set = snow_dust
+		RenderingServer.global_shader_parameter_set("snow_dust", snow_dust)
+## A roof over your head now (world/shelter.gd) - out of the rain and the snow.
+func is_sheltered() -> bool:
+	return shelter != null and bool(shelter.sheltered)
+## (tests) the dusting held at this (-1: the weather's)
+var dust_forced := -1.0
+
+
 ## How hard it snows here now (0..1).
 func snow_amount() -> float:
 	if dungeon or zone == null:
@@ -1605,7 +1707,7 @@ var _bolt_rng := RandomNumberGenerator.new()
 func _far_lightning(delta: float, _sun_dir: Vector3) -> void:
 	var coming := 0.0
 	if not wx.is_empty():
-		coming = float(wx.next_bolt) * smoothstep(0.35, 0.8, float(wx.f))
+		coming = float(wx.next_bolt) * 0.6
 		if float(wx.bolt) > 0.3:
 			coming = maxf(coming, 0.6)                    # (in the storm: bolts in the distance too)
 	coming *= _t("far_lightning", 1.0)
@@ -1648,6 +1750,7 @@ var _heavy_mix := 0.0
 var _windy_want := 0.0
 var _heavy_want := 0.0
 var _gust := 0.0
+var _wind_az := 0.0
 signal strike(distance_m: float, strength: float)   # a bolt to the ground (ZoneAudio: its crack and its thunder)
 const LightningStrike := preload("res://game/lightning_strike.gd")
 
@@ -1657,7 +1760,10 @@ const LightningStrike := preload("res://game/lightning_strike.gd")
 func _wind_tick(delta: float, base: float) -> void:
 	_wind_t += delta
 	var unix := now_unix()
-	var az := 0.55 * sin(unix / 2700.0) + 0.35 * sin(unix / 830.0 + 1.3) + 0.12 * sin(_wind_t * 0.21)
+	var az := 0.3 * sin(unix / 2700.0) + 0.2 * sin(unix / 830.0 + 1.3) + 0.12 * sin(_wind_t * 0.21)
+	if not wx.is_empty():                                   # (the system's own wind: WeatherModel wind_az)
+		_wind_az = lerp_angle(_wind_az, float(wx.get("wind_az", 0.0)), clampf(delta / 40.0, 0.0, 1.0))
+		az += _wind_az
 	wind_dir = Vector2(cos(az), sin(az))
 	var g := 0.5 + 0.5 * sin(_wind_t * 0.37) * sin(_wind_t * 0.113 + 0.7)   # (0..1, a slow beat)
 	var spike := maxf(0.0, sin(_wind_t * 0.71 + 2.0 * sin(_wind_t * 0.19)))
@@ -1665,34 +1771,6 @@ func _wind_tick(delta: float, base: float) -> void:
 	var amp := clampf(0.12 + 0.11 * base, 0.12, 0.6) * _t("gusts", 1.0)
 	wind_now = base * (1.0 + amp * (_gust * 2.0 - 0.6))
 
-
-## The weather's character for a step of the realm's weather (WeatherModel's own hash of the step: every client and the
-## same moment agree): a front's rain a downpour three times in ten, a clear or fair day blustery now and then (more in
-## the stormy months), a snowfall a heavy one three times in ten; severe weather always the worst of it.
-func _character(l: Dictionary, zid: int, x: float, unix: float) -> void:
-	var kind := int(l.get("kind", 0))
-	var ft := unix - x / WeatherModel.front_units_s()
-	var k := int(floor(ft / WeatherModel.step_s()))
-	if float(l.get("f", 0.0)) > 0.9:
-		k += 1                                              # (the next step's character as its front comes over)
-	var u := WeatherModel.u01(WeatherModel.weather_region(zid), k, 0x57A2)
-	var month := int(Clock.date_of(unix).month)
-	var blustery := month in [1, 2, 3, 4, 10, 11, 12]
-	_windy_want = 0.0
-	_heavy_want = 0.0
-	match kind:
-		0, 1, 2:
-			if u < (0.16 if blustery else 0.07):
-				_windy_want = 1.0
-		5, 6, 7:
-			if u < 0.3:
-				_heavy_want = 1.0
-		9:
-			if u < 0.3:
-				_heavy_want = 1.0
-		10, 11, 12, 13:
-			_heavy_want = 1.0
-	_apply_character(l, 0.5)
 
 
 ## /wx with a kind held: that kind at its wildest (tests).
@@ -1815,6 +1893,10 @@ var moon_illumination := 1.0
 
 
 var _moon_base := Color(1.0, 0.97, 0.75)
+## (claude 2026-12-11, bug doc: northern lights) Albion's and Hibernia's northernmost zones - Black Mountains North,
+## Llyn Barfog; Connacht, Cliffs of Moher - where the northern lights show now and then in winter (Clock.aurora_south).
+## (Snowdonia, 12, is a snow zone and already has Midgard's.)
+const AURORA_SOUTH_ZONES := [3, 7, 203, 207]
 var eclipse_now := 0.0                                      # how much of the sun is covered (Clock.eclipse_at)
 var blood_now := 0.0                                        # a blood moon tonight (Clock.blood_moon)
 
@@ -1833,8 +1915,11 @@ func _night_sky(sun_dir: Vector3) -> void:
 	# server blesses and the map's calendar marks: winter's, some of them)
 	var night := Clock.night_no(now_unix())
 	var a := 0.0
-	if _realm() == "mid" or AmbientLife.snowy(int(zone.info.get("id", -1))):
-		var strength := Clock.aurora(night)
+	var zid := int(zone.info.get("id", -1)) if zone else -1
+	var mid_sky := _realm() == "mid" or AmbientLife.snowy(zid)
+	if mid_sky or zid in AURORA_SOUTH_ZONES:
+		# (claude 2026-12-11, bug doc: northern lights) Albion's / Hibernia's north: winter only, rarer, fainter
+		var strength := Clock.aurora(night) if mid_sky else Clock.aurora_south(night)
 		if _t("aurora_force", -1.0) >= 0.0:
 			strength = _t("aurora_force", 1.0)
 		var dark := clampf(-sun_dir.y * 6.0, 0.0, 1.0)

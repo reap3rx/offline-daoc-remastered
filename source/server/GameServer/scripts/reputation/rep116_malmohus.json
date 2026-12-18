@@ -33,7 +33,7 @@
     "crawler"
    ],
    "quartermaster": {
-    "name": "Oath-Quartermaster Thorgerd",
+    "name": "Oath-Quartermaster Hlenni",
     "guild": "the Oath of the Volur",
     "model": 157,
     "anchor": "mh_asa",
@@ -78,7 +78,7 @@
  "quartermasters": [
   {
    "faction": "eiriks_huscarls",
-   "name": "Huscarl-Quartermaster Bersi",
+   "name": "Huscarl-Quartermaster Ingjald",
    "guild": "King Eirik's Huscarls",
    "model": 213,
    "anchor": "mh_ketil",
@@ -124,7 +124,6 @@
   "svartalf_steel": "eiriks_huscarls",
   "mh_missionaries": "eiriks_huscarls",
   "mh_patrols": "eiriks_huscarls",
-  "mh_infiltrators": "eiriks_huscarls",
   "mh_bloodbinders": "volur_oath",
   "mh_vargs": "eiriks_huscarls",
   "mh_armguards": "eiriks_huscarls",
@@ -135,7 +134,12 @@
   "mh_preachers": "eiriks_huscarls",
   "mh_marodors": "eiriks_huscarls",
   "mh_forward_camp": "eiriks_huscarls",
-  "mh_svartalf_scouts": "eiriks_huscarls"
+  "mh_svartalf_scouts": "eiriks_huscarls",
+  "mh_rt_groa_south": "volur_oath",
+  "mh_rt_pens": "volur_oath",
+  "mh_rt_her_face": "volur_oath",
+  "mh_rt_temple": "volur_oath",
+  "mh_kings_rider": "eiriks_huscarls"
  },
  "events": {
   "mh_cp1_assault": "volur_oath",

@@ -180,8 +180,9 @@ public static partial class AutonomousPopulationController
                 if (!TryPlaceFreshBotAtAuthoritativeStart(bot, record))
                     PlaceAtCapitalFallback(bot, record);
             }
-            else if (record.RegionId == 0)
+            else if (record.RegionId == 0 || WorldMgr.GetRegion((ushort) record.RegionId) is not { IsDisabled: false })
             {
+                // (owner 2026-12-13: also a bot saved in a closed land - the Shrouded Isles - comes back in its capital)
                 // Preserve legacy handling for existing records with no usable
                 // stored position. Recovery and bind paths intentionally remain
                 // capital-based and are not part of new-character placement.
@@ -264,7 +265,7 @@ public static partial class AutonomousPopulationController
         foreach (StartupLocation candidate in candidates)
         {
             Region region = WorldMgr.GetRegion((ushort)candidate.Region);
-            if (region == null || region.IsCapitalCity)
+            if (region == null || region.IsCapitalCity || region.IsDisabled)      // (owner 2026-12-13: not a closed land)
                 continue;
 
             Zone zone = region.GetZone(candidate.XPos, candidate.YPos);

@@ -1,0 +1,21 @@
+{
+	"_about": "Baked snow made seasonal (owner 2026-12-18: Midgard follows Scandinavian weather - the snow melts when the climate says so). Zones listed here: their splat layers named *snow* turn into the 'summer' ground (a mix of the first texture and, on steep or rocky ground, the second) as the snow lying (cloud_shade.gdshaderinc snow_at) goes; the zone colour map and the far ground blend to their generated <name>_summer.png (tools/gen_summer.py). 'zoneNNN:tex' takes a texture from another zone's folder. Remove a zone (or set 'on': false) to keep its snow all year.",
+	"melt": [0.12, 0.7],
+	"zones": {
+		"100": {"summer": ["grassdry", "rock2"]},
+		"101": {"summer": ["grassdry", "rock2"]},
+		"102": {"summer": ["grassdry", "rock2"]},
+		"103": {"summer": ["grassdry", "rock2"]},
+		"104": {"summer": ["rockyground", "rock3"]},
+		"105": {"summer": ["grassdry", "rock2"]},
+		"108": {"summer": ["grassdry", "rock2"]},
+		"111": {"summer": ["zone102:grassdry", "rock2"]},
+		"112": {"summer": ["zone102:grassdry", "rock2"]},
+		"113": {"summer": ["grassdry", "rock2"]},
+		"115": {"summer": ["zone102:grassdry", "rock2"]},
+		"152": {"summer": ["grassdry", "rock9"]},
+		"153": {"summer": ["grassdry", "rocksurface"]},
+		"3": {"on": false, "summer": ["lightgrass2", "bouldersnrocks"]},
+		"12": {"on": false, "summer": ["darkgrass3", "bouldersnrocks"]}
+	}
+}

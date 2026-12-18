@@ -139,6 +139,33 @@ internal sealed class CloudSave
         return s == null || string.CompareOrdinal(LocalStamp(), s["local_stamp"]?.GetValue<string>() ?? "") > 0;
     }
 
+    /// <summary>The Standard world is about to be put away by a world switch, in step with the cloud (just uploaded, or
+    /// nothing new): remember that. While it is away its files are moved (and checkpointed), and play in the Hardcore
+    /// world changes the shared client files, so their dates say "changed" when it comes back although none of it is
+    /// Standard-world progress (2026-12-14 review: that made SyncIn ask "both have new progress" after a switch back,
+    /// and choosing this computer's save there would have replaced a newer cloud save from another computer).</summary>
+    public void MarkParked()
+    {
+        if (ReadJson(StatePath) is not JsonObject state)
+            return;                                      // (never synced: there is nothing to be in step with)
+        state["parked"] = true;
+        WriteJson(StatePath, state);
+    }
+
+    /// <summary>The Standard world is back from a switch. If it was parked in step with the cloud, today's dates are
+    /// taken as that same save (the cloud's newer save, if another computer played, is then simply taken).</summary>
+    public void UnparkAfterSwitch()
+    {
+        JsonNode? state = ReadJson(StatePath);
+        bool parked;
+        try { parked = state?["parked"]?.GetValue<bool>() == true; } catch { parked = false; }
+        if (!parked)
+            return;
+        string synced;
+        try { synced = state?["synced_saved_at"]?.GetValue<string>() ?? ""; } catch { synced = ""; }
+        WriteState(synced, LocalStamp());                // (a new state: "parked" is gone with it)
+    }
+
     public enum Choice { Cloud, Local, Cancel }
 
     /// <summary>A long copy's progress: what is happening, bytes done, bytes in all. Called on the copying thread

@@ -32,11 +32,11 @@
      "objective": "Put down the dead climbing out of the barrow",
      "announce": "The old barrow is open, and the dead are climbing out of it in rows. Someone is calling them.",
      "center": [
-      925,
-      292,
-      118.3
+      965,
+      235,
+      121.0
      ],
-     "radius": 80,
+     "radius": 60,
      "time_s": 1200,
      "kill": 20,
      "alive": 9,
@@ -95,9 +95,9 @@
      "objective": "Keep Barrow-Warden Grainne alive while she seals the barrow door",
      "announce": "Barrow-Warden Grainne comes up the road with a bag of salt and an old song. 'Hold them off me. A door that was opened has to be sung shut.'",
      "center": [
-      925,
-      292,
-      118.3
+      965,
+      235,
+      121.0
      ],
      "radius": 60,
      "duration_s": 120,
@@ -108,9 +108,9 @@
       "model": 963,
       "equipment": "b7e04459-66fd-4c9f-965c-4710fd9290eb",
       "pos": [
-       921,
-       300,
-       118.3
+       961,
+       243,
+       120.2
       ],
       "health_mult": 4,
       "guild": "Barrow-Warden of Mag Mell"
@@ -120,19 +120,19 @@
       "count": 3,
       "from": [
        [
-        930,
-        284,
-        118.3
+        970,
+        227,
+        123.5
        ],
        [
-        944,
-        300,
-        118.3
+        984,
+        243,
+        119.9
        ],
        [
-        912,
-        280,
-        118.3
+        952,
+        223,
+        125.8
        ]
       ],
       "mobs": [
@@ -250,19 +250,19 @@
       "count": 2,
       "from": [
        [
-        672,
-        339,
+        650,
+        340,
         128.0
        ],
        [
-        720,
-        384,
-        103.6
+        600,
+        415,
+        127.7
        ],
        [
-        721,
-        450,
-        99.0
+        660,
+        500,
+        122.8
        ]
       ],
       "mobs": [
@@ -324,9 +324,9 @@
      "objective": "Keep Niamh alive while she reads the old rites",
      "announce": "Niamh the Lorekeeper has come to the edge of the haunted wood to lay its dead to rest. The dead don't want to go.",
      "center": [
-      1340,
-      520,
-      127.9
+      1381,
+      296,
+      126.2
      ],
      "radius": 70,
      "duration_s": 150,
@@ -335,9 +335,9 @@
       "level": 15,
       "model": 343,
       "pos": [
-       1340,
-       520,
-       127.9
+       1381,
+       296,
+       126.2
       ],
       "health_mult": 3,
       "guild": "Lorekeeper of Mardagh",
@@ -348,19 +348,19 @@
       "count": 3,
       "from": [
        [
-        1440,
-        420,
-        132.8
+        1481,
+        196,
+        122.1
        ],
        [
-        1480,
-        520,
-        126.4
+        1521,
+        296,
+        129.7
        ],
        [
-        1400,
-        400,
-        131.9
+        1441,
+        176,
+        121.5
        ]
       ],
       "mobs": [
@@ -517,9 +517,9 @@
      "objective": "Drive the ghostly siabras off the farm road",
      "announce": "With The Ghostly Siabra lost, the ghostly siabras have spread down onto the farm road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1290,
-      470,
-      125.3
+      1350,
+      420,
+      129.4
      ],
      "radius": 70,
      "count": 10,
@@ -547,9 +547,9 @@
       "name": "Ghostly siabra warleader",
       "level": 16,
       "pos": [
-       1290,
-       470,
-       125.3
+       1350,
+       420,
+       129.4
       ],
       "health_mult": 2
      },
@@ -570,9 +570,9 @@
      "objective": "Protect Roadwarden Ruadh, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Ruadh has come out to set the farm road right. The ghostly siabras are coming back for it!",
      "center": [
-      1290,
-      470,
-      125.3
+      1350,
+      420,
+      129.4
      ],
      "radius": 70,
      "duration_s": 120,
@@ -580,9 +580,9 @@
       "name": "Roadwarden Ruadh",
       "level": 15,
       "pos": [
-       1290,
-       470,
-       125.3
+       1350,
+       420,
+       129.4
       ],
       "health_mult": 10,
       "template": 60161797,
@@ -592,21 +592,22 @@
      "waves": {
       "every_s": 30,
       "count": 2,
+      "near_m": 35,
       "from": [
        [
-        445,
-        1217,
-        137.7
+        505,
+        1167,
+        134.8
        ],
        [
-        381,
-        1233,
-        138.6
+        441,
+        1183,
+        134.2
        ],
        [
-        325,
-        1197,
-        134.9
+        385,
+        1147,
+        130.0
        ]
       ],
       "mobs": [
@@ -762,11 +763,11 @@
      "objective": "Drive the curmudgeons out of their store",
      "announce": "Clear the store!",
      "center": [
-      1087,
-      162,
-      118.2
+      1065,
+      172,
+      120.2
      ],
-     "radius": 70,
+     "radius": 60,
      "time_s": 1200,
      "kill": 12,
      "alive": 7,
@@ -890,9 +891,9 @@
      "objective": "Defeat Grogan the Curmudgeon King",
      "announce": "Grogan the Curmudgeon King has come for his grain himself. Bring friends.",
      "center": [
-      1240,
-      480,
-      122.2
+      1545,
+      995,
+      141.5
      ],
      "radius": 80,
      "time_s": 1200,
@@ -940,9 +941,9 @@
      "objective": "Drive the curmudgeons off the Mardagh road",
      "announce": "The curmudgeons have the whole mill road now, and every cart that comes down it.",
      "center": [
-      830,
-      760,
-      123.9
+      770,
+      680,
+      124.1
      ],
      "radius": 70,
      "count": 10,
@@ -970,9 +971,9 @@
       "name": "Grogan's Nephew",
       "level": 13,
       "pos": [
-       830,
-       760,
-       123.9
+       770,
+       680,
+       124.1
       ],
       "health_mult": 2
      },
@@ -993,24 +994,24 @@
      "objective": "Protect Carter Brigid while she rights the overturned carts",
      "announce": "Carter Brigid is righting the overturned carts. The curmudgeons are coming back!",
      "center": [
-      830,
-      760,
-      123.9
+      770,
+      680,
+      124.1
      ],
      "radius": 70,
      "duration_s": 420,
      "repairs": [
       [
-       818,
-       748
+       758,
+       668
       ],
       [
-       844,
-       764
+       784,
+       684
       ],
       [
-       826,
-       786
+       766,
+       706
       ]
      ],
      "repair_s": 22,
@@ -1027,9 +1028,9 @@
       "name": "Carter Brigid",
       "level": 12,
       "pos": [
-       830,
-       760,
-       123.9
+       770,
+       680,
+       124.1
       ],
       "health_mult": 15,
       "model": 297,
@@ -1041,19 +1042,19 @@
       "near_m": 35,
       "from": [
        [
-        826,
-        526,
-        92.0
+        766,
+        446,
+        92.1
        ],
        [
-        872,
-        574,
-        90.1
+        812,
+        494,
+        89.7
        ],
        [
-        869,
-        640,
-        94.3
+        820.3,
+        555.9,
+        116.4
        ]
       ],
       "mobs": [
@@ -1126,9 +1127,9 @@
      "objective": "Break the battle between the Dergans and the curmudgeons",
      "announce": "A Dergan war band has fallen on the curmudgeons' camp at the Bri Leith edge. Whoever wins will be on the roads next.",
      "center": [
-      1500,
-      960,
-      144.9
+      1460,
+      1110,
+      157.8
      ],
      "radius": 100,
      "time_s": 900,
@@ -1206,9 +1207,9 @@
      "objective": "Defeat War Chief Dubhan",
      "announce": "War Chief Dubhan of the Dergans takes the field himself. Bring friends.",
      "center": [
-      1500,
-      960,
-      144.9
+      1460,
+      1110,
+      157.8
      ],
      "radius": 90,
      "time_s": 1200,
@@ -1257,9 +1258,9 @@
      "objective": "Drive the Dergans off the east shore road",
      "announce": "With The Dergan War Bands lost, the Dergans have spread down onto the east shore road and stop anyone who passes. They will stay until someone drives them out.",
      "center": [
-      1230,
-      760,
-      122.3
+      1385,
+      690,
+      130.5
      ],
      "radius": 70,
      "count": 10,
@@ -1295,9 +1296,9 @@
       "name": "Dergan war captain",
       "level": 16,
       "pos": [
-       1230,
-       760,
-       122.3
+       1385,
+       690,
+       130.5
       ],
       "health_mult": 2
      },
@@ -1318,9 +1319,9 @@
      "objective": "Protect Roadwarden Fiona, who is clearing the road and putting up a new waymarker",
      "announce": "Roadwarden Fiona has come out to set the east shore road right. The Dergans are coming back for it!",
      "center": [
-      1230,
-      760,
-      122.3
+      1385,
+      690,
+      130.5
      ],
      "radius": 70,
      "duration_s": 120,
@@ -1328,9 +1329,9 @@
       "name": "Roadwarden Fiona",
       "level": 15,
       "pos": [
-       1230,
-       760,
-       122.3
+       1385,
+       690,
+       130.5
       ],
       "health_mult": 10,
       "model": 314,
@@ -1339,21 +1340,22 @@
      "waves": {
       "every_s": 30,
       "count": 2,
+      "near_m": 35,
       "from": [
        [
-        1133,
-        81,
-        120.7
+        1284.0,
+        4.1,
+        175.1
        ],
        [
-        1163,
-        140,
-        115.3
+        1318,
+        70,
+        125.7
        ],
        [
-        1141,
-        203,
-        90.2
+        1284.0,
+        112.2,
+        115.1
        ]
       ],
       "mobs": [
@@ -1737,11 +1739,11 @@
      "objective": "Pick glowcaps in the fae woods (click them) and bring them to Ailbhe at the woods' edge",
      "announce": "The glowcaps glimmer between the trees of the fae woods. The fae are watching.",
      "center": [
-      300,
-      850,
-      107.2
+      380,
+      1000,
+      130.0
      ],
-     "radius": 130,
+     "radius": 100,
      "time_s": 1200,
      "kill": 15,
      "alive": 5,
@@ -1802,11 +1804,11 @@
      "objective": "Defeat the Fear Dearg, who wants his mushrooms back",
      "announce": "The Fear Dearg - the little red man of the woods - comes for his glowcaps. Bring friends.",
      "center": [
-      300,
-      850,
-      107.2
+      380,
+      1000,
+      130.0
      ],
-     "radius": 80,
+     "radius": 100,
      "time_s": 900,
      "boss": {
       "template": 60159273,
@@ -1868,38 +1870,38 @@
      "objective": "Track down and kill Old Redjaw",
      "announce": "Old Redjaw is out on the east plains - follow the tracks. He doesn't stay in one place.",
      "center": [
-      1340,
-      740,
-      129.4
+      1335,
+      765,
+      130.0
      ],
-     "radius": 160,
+     "radius": 80,
      "time_s": 1800,
      "speed": 140,
      "path": [
       [
-       1250,
-       680,
-       120.4
+       1245,
+       705,
+       120.6
       ],
       [
-       1340,
-       760,
-       130.2
+       1335,
+       785,
+       130.9
       ],
       [
-       1430,
-       800,
-       139.5
+       1425,
+       825,
+       137.1
       ],
       [
-       1360,
-       900,
-       135.4
+       1355,
+       925,
+       136.2
       ],
       [
-       1280,
-       820,
-       127.4
+       1275,
+       845,
+       126.9
       ]
      ],
      "boss": {
@@ -1908,9 +1910,9 @@
       "level": 18,
       "size": 95,
       "pos": [
-       1250,
-       680,
-       120.4
+       1245,
+       705,
+       120.6
       ],
       "health_mult": 1.8
      },
@@ -1953,7 +1955,7 @@
    "rest_s": 15,
    "start": "a1",
    "giver": {
-    "name": "Fionnuala of the Roane",
+    "name": "Dubhlacha of the Roane",
     "model": 310,
     "level": 20,
     "pos": [
@@ -2055,7 +2057,7 @@
      "center": [
       1025,
       1405,
-      126.0
+      126.5
      ],
      "radius": 110,
      "time_s": 1200,
@@ -2067,7 +2069,7 @@
       [
        986,
        1380,
-       123.3
+       124.1
       ],
       [
        1064,
@@ -2075,9 +2077,9 @@
        121.7
       ],
       [
-       1046,
-       1462,
-       117.9
+       1031.0,
+       1467.5,
+       116.0
       ]
      ],
      "ward_names": [
@@ -2942,7 +2944,7 @@
    "cara",
    "orlaith"
   ],
-  "open_text": "Hear me! Hibernian resolve is high - Ruadhan's island can be taken! Fionnuala of the roane waits on the east shore, by Ronnat of the Roane, to carry a war band across. If no one leads them within the hour, the war band will go without you.",
+  "open_text": "Hear me! Hibernian resolve is high - Ruadhan's island can be taken! Dubhlacha of the roane waits on the east shore, by Ronnat of the Roane, to carry a war band across. If no one leads them within the hour, the war band will go without you.",
   "taken_text": "Dergan Island is ours! The roane and the Guard are making camp on it - go and see.",
   "repelled_text": "The assault on Dergan Island has been thrown back. The Dergans grow bolder.",
   "raid_text": "Dergan raiders are making for the island camp!",

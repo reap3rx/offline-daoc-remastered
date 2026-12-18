@@ -581,17 +581,6 @@
    "dress": "hermit"
   },
   {
-   "id": "pitch_carts",
-   "kind": "scene",
-   "note": "The Young Captain: the Azure pitch-carts on the ridge road",
-   "at": [
-    22600,
-    22600
-   ],
-   "r": 240,
-   "dress": "caravan"
-  },
-  {
    "id": "niamh_camp",
    "kind": "scene",
    "note": "Old Debts (companion story): Niamh Brightspear's camp on the upland",
@@ -601,6 +590,318 @@
    ],
    "r": 240,
    "dress": "lookouts"
+  },
+  {
+   "id": "sr_a_camp",
+   "kind": "scene",
+   "note": "The Healers' Camp: two tents, the fire and pot, three pallets for the touched, Bric's pack",
+   "at": [
+    5600,
+    36000
+   ],
+   "r": 1400,
+   "props": [
+    [
+     1600,
+     -480,
+     -400
+    ],
+    [
+     1600,
+     480,
+     -1120
+    ],
+    [
+     32011,
+     80,
+     0
+    ],
+    [
+     32021,
+     120,
+     40
+    ],
+    [
+     1563,
+     -480,
+     720
+    ],
+    [
+     1563,
+     -240,
+     880
+    ],
+    [
+     1563,
+     0,
+     1000
+    ],
+    [
+     3470,
+     280,
+     1240
+    ]
+   ]
+  },
+  {
+   "id": "sr_madmens_camp",
+   "kind": "clear",
+   "at": [
+    7000,
+    28600
+   ],
+   "r": 1800,
+   "names": [
+    "elfshot madman",
+    "raging subverter",
+    "glimmerling"
+   ]
+  },
+  {
+   "id": "sr_archer_vale",
+   "kind": "clear",
+   "at": [
+    7240,
+    45320
+   ],
+   "r": 2200,
+   "names": [
+    "elfshot madman",
+    "raging subverter",
+    "glimmerling"
+   ]
+  },
+  {
+   "id": "sr_valley_floor",
+   "kind": "clear",
+   "at": [
+    6600,
+    42000
+   ],
+   "r": 1600,
+   "names": [
+    "elfshot madman",
+    "raging subverter",
+    "glimmerling"
+   ]
+  },
+  {
+   "id": "sr_village_huts",
+   "kind": "clear",
+   "at": [
+    27880,
+    8600
+   ],
+   "r": 2000,
+   "names": [
+    "azure cleanser",
+    "azure banisher",
+    "azure avenger"
+   ]
+  },
+  {
+   "id": "sr_elders_hut",
+   "kind": "clear",
+   "at": [
+    27520,
+    4000
+   ],
+   "r": 1920,
+   "names": [
+    "azure cleanser",
+    "azure banisher",
+    "azure avenger"
+   ]
+  },
+  {
+   "id": "sr_old_stores",
+   "kind": "clear",
+   "at": [
+    17840,
+    31880
+   ],
+   "r": 1600,
+   "names": [
+    "glimmer ward",
+    "glimmer ardent",
+    "glimmer griever"
+   ]
+  },
+  {
+   "id": "sr_a_orist",
+   "kind": "clear",
+   "at": [
+    6880,
+    25200
+   ],
+   "r": 1440,
+   "names": [
+    "elfshot madman",
+    "raging subverter",
+    "glimmerling"
+   ]
+  },
+  {
+   "id": "sr_a_mianed",
+   "kind": "clear",
+   "at": [
+    10120,
+    5680
+   ],
+   "r": 1440,
+   "names": [
+    "glimmer ghoul",
+    "glimmer ardent",
+    "glimmer ward"
+   ]
+  },
+  {
+   "id": "pitch_carts",
+   "kind": "scene",
+   "note": "The Young Captain: the Azure pitch-carts on the ridge road",
+   "at": [
+    22600,
+    22600
+   ],
+   "r": 320,
+   "dress": "caravan",
+   "props": [
+    [
+     3480,
+     200,
+     -120
+    ],
+    [
+     1542,
+     -160,
+     80
+    ],
+    [
+     1542,
+     -120,
+     120
+    ],
+    [
+     1561,
+     280,
+     -200
+    ]
+   ]
+  },
+  {
+   "id": "sr_b_pen",
+   "kind": "scene",
+   "note": "The Pale Pastures: the Azure's pen - fence and a crate",
+   "at": [
+    56200,
+    8480
+   ],
+   "r": 200,
+   "props": [
+    [
+     4222,
+     0,
+     0
+    ],
+    [
+     4222,
+     100,
+     -60
+    ],
+    [
+     3473,
+     -60,
+     -100
+    ]
+   ]
+  },
+  {
+   "id": "sr_b_chapter",
+   "kind": "scene",
+   "note": "The Last Word: the March's chapter ring - fire, banner, two torches",
+   "at": [
+    41920,
+    7200
+   ],
+   "r": 240,
+   "props": [
+    [
+     32011,
+     0,
+     -80
+    ],
+    [
+     4276,
+     200,
+     -120
+    ],
+    [
+     1561,
+     -200,
+     -40
+    ],
+    [
+     1561,
+     200,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "sr_pen",
+   "kind": "clear",
+   "at": [
+    56000,
+    8600
+   ],
+   "r": 1800,
+   "names": [
+    "pale horse",
+    "glimmer deathwatcher"
+   ]
+  },
+  {
+   "id": "sr_ridge_road",
+   "kind": "clear",
+   "at": [
+    22600,
+    22600
+   ],
+   "r": 1600,
+   "names": [
+    "glimmer ward",
+    "glimmer ardent",
+    "glimmer griever"
+   ]
+  },
+  {
+   "id": "sr_crystal_stand",
+   "kind": "clear",
+   "at": [
+    18960,
+    47920
+   ],
+   "r": 2000,
+   "names": [
+    "glimmer warshade",
+    "glimmer griever",
+    "glimmer ward",
+    "glimmer ardent"
+   ]
+  },
+  {
+   "id": "sr_chapter_ring",
+   "kind": "clear",
+   "at": [
+    41600,
+    7680
+   ],
+   "r": 2200,
+   "names": [
+    "azure cleanser",
+    "azure banisher",
+    "azure avenger"
+   ]
   }
  ]
 }

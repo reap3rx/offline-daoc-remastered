@@ -30,9 +30,9 @@
      "objective": "Clear the icestrider camp",
      "announce": "The icestriders are weaving a frost to bury the passes. Break their camp.",
      "center": [
-      1304,
-      374,
-      116.4
+      1130,
+      280,
+      109.6
      ],
      "radius": 60,
      "time_s": 1200,
@@ -56,7 +56,7 @@
        ]
       }
      ],
-     "success": "You have cleared the icestrider camp. Icestrider Hrimfaxi comes out to fight.",
+     "success": "You have cleared the icestrider camp. Icestrider Svell comes out to fight.",
      "fail": "They hold the icestrider camp. They will be bolder next time.",
      "on_success": "a2",
      "on_fail": "end",
@@ -68,25 +68,25 @@
     {
      "id": "a2",
      "type": "boss",
-     "name": "Icestrider Hrimfaxi",
-     "objective": "Defeat Icestrider Hrimfaxi",
-     "announce": "Icestrider Hrimfaxi stands at the icestrider camp. Bring friends.",
+     "name": "Icestrider Svell",
+     "objective": "Defeat Icestrider Svell",
+     "announce": "Icestrider Svell stands at the icestrider camp. Bring friends.",
      "center": [
-      1304,
-      374,
-      116.4
+      1130,
+      280,
+      109.6
      ],
      "radius": 70,
      "time_s": 1200,
      "boss": {
       "template": 60162362,
-      "name": "Icestrider Hrimfaxi",
+      "name": "Icestrider Svell",
       "level": 48,
       "size": 68,
       "pos": [
-       1304,
-       374,
-       116.4
+       1130,
+       280,
+       109.6
       ],
       "health_mult": 2.5
      },
@@ -104,8 +104,8 @@
        }
       ]
      },
-     "success": "Icestrider Hrimfaxi falls. The way is safe again.",
-     "fail": "Icestrider Hrimfaxi slips away - for now.",
+     "success": "Icestrider Svell falls. The way is safe again.",
+     "fail": "Icestrider Svell slips away - for now.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -177,8 +177,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Sten, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Sten has come out to set the road right. The icestrider chillers are coming back for it!",
+     "objective": "Protect Roadwarden Hroar, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Hroar has come out to set the road right. The icestrider chillers are coming back for it!",
      "center": [
       1475,
       550,
@@ -187,7 +187,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Sten",
+      "name": "Roadwarden Hroar",
       "level": 46,
       "pos": [
        1475,
@@ -203,9 +203,9 @@
       "count": 2,
       "from": [
        [
-        1390,
-        550,
-        100.1
+        1400.7,
+        541.0,
+        109.5
        ],
        [
         1415,
@@ -239,7 +239,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The icestrider chillers break and scatter. The road is open again.",
-     "fail": "Roadwarden Sten falls, and the icestrider chillers take the road back.",
+     "fail": "Roadwarden Hroar falls, and the icestrider chillers take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -276,9 +276,9 @@
      "objective": "Protect Skald Arnbjorn, who is singing the death-song over the cairn",
      "announce": "Skald Arnbjorn is singing the death-song that keeps the wights in their cairns. They have come to silence him.",
      "center": [
-      164,
-      384,
-      177.9
+      276,
+      290,
+      207.4
      ],
      "radius": 70,
      "duration_s": 180,
@@ -290,9 +290,9 @@
       "equipment": "625ff360-c1cf-4560-854a-c3679ec98d55",
       "health_mult": 10,
       "pos": [
-       164,
-       384,
-       177.9
+       276,
+       290,
+       207.4
       ]
      },
      "waves": {
@@ -300,19 +300,19 @@
       "count": 2,
       "from": [
        [
-        142,
-        302,
-        194.0
+        248.4,
+        205.9,
+        178.8
        ],
        [
-        207,
-        310,
-        188.3
+        319,
+        216,
+        207.1
        ],
        [
-        262,
-        389,
-        128.8
+        370.2,
+        296.4,
+        186.9
        ]
       ],
       "mobs": [
@@ -509,8 +509,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Hild, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Hild has come out to set the road right. The windswept wraiths are coming back for it!",
+     "objective": "Protect Roadwarden Aldis, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Aldis has come out to set the road right. The windswept wraiths are coming back for it!",
      "center": [
       515,
       236,
@@ -519,7 +519,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Hild",
+      "name": "Roadwarden Aldis",
       "level": 53,
       "pos": [
        515,
@@ -572,7 +572,7 @@
      },
      "thanks": "\"That's done - the road is safe again. Thank you.\"",
      "success": "The windswept wraiths break and scatter. The road is open again.",
-     "fail": "Roadwarden Hild falls, and the windswept wraiths take the road back.",
+     "fail": "Roadwarden Aldis falls, and the windswept wraiths take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -761,8 +761,8 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect Roadwarden Sten, who is clearing the road and putting up a new waymarker",
-     "announce": "Roadwarden Sten has come out to set the old road right. The frost bound bears are coming back for it!",
+     "objective": "Protect Roadwarden Narfi, who is clearing the road and putting up a new waymarker",
+     "announce": "Roadwarden Narfi has come out to set the old road right. The frost bound bears are coming back for it!",
      "center": [
       1452,
       1270,
@@ -771,7 +771,7 @@
      "radius": 70,
      "duration_s": 120,
      "protect": {
-      "name": "Roadwarden Sten",
+      "name": "Roadwarden Narfi",
       "level": 55,
       "pos": [
        1452,
@@ -797,9 +797,9 @@
         118.1
        ],
        [
-        1374,
-        1237,
-        102.7
+        1376.1,
+        1248.8,
+        112.3
        ]
       ],
       "mobs": [
@@ -824,7 +824,7 @@
      },
      "thanks": "\"That's done - the old road is safe again. Thank you.\"",
      "success": "The frost bound bears break and scatter. The old road is open again.",
-     "fail": "Roadwarden Sten falls, and the frost bound bears take the road back.",
+     "fail": "Roadwarden Narfi falls, and the frost bound bears take the road back.",
      "on_success": "end",
      "on_fail": "o1",
      "reward": {
@@ -846,7 +846,7 @@
    "bots": 12,
    "bot_min_level": 45,
    "min_people": 6,
-   "hint": "The Banner-Huscarl is forming the King's Host up for the Icestrider Fells.",
+   "hint": "Huscarl Orvar is forming the King's Host up for the Icestrider Fells.",
    "rest_s": 15,
    "start": "s1",
    "giver": {
@@ -854,7 +854,7 @@
     "model": 160,
     "equipment": "SvasudGuard",
     "guild": "King Eirik's Host",
-    "name": "Banner-Huscarl Thorvid",
+    "name": "Huscarl Orvar",
     "level": 50,
     "pos": [
      1180,
@@ -889,9 +889,9 @@
      "objective": "Break Hati's post on the Icestrider Fells",
      "announce": "The King's Host is on the Icestrider Fells! Break the post!",
      "center": [
-      1310,
-      455,
-      100.6
+      1355,
+      415,
+      112.0
      ],
      "radius": 75,
      "time_s": 1200,
@@ -948,19 +948,19 @@
     {
      "id": "s2",
      "type": "boss",
-     "name": "Frost-Mystic Hrimgerd",
-     "objective": "Defeat Frost-Mystic Hrimgerd",
-     "announce": "Frost-Mystic Hrimgerd, ice in her braids, a wolf's skull on her staff: 'The fells are the first thing he'll see when he catches her. He'll want them clean.'",
+     "name": "Frost-Mystic Embla",
+     "objective": "Defeat Frost-Mystic Embla",
+     "announce": "Frost-Mystic Embla, ice in her braids, a wolf's skull on her staff: 'The fells are the first thing he'll see when he catches her. He'll want them clean.'",
      "center": [
-      1310,
-      455,
-      100.6
+      1355,
+      415,
+      112.0
      ],
      "radius": 80,
      "time_s": 1200,
      "boss": {
       "template": 60160797,
-      "name": "Frost-Mystic Hrimgerd",
+      "name": "Frost-Mystic Embla",
       "level": 50,
       "model": 462,
       "size": 62,
@@ -991,7 +991,7 @@
        }
       ]
      },
-     "success": "Hrimgerd falls in the snow. The fells are the King's.",
+     "success": "Embla falls in the snow. The fells are the King's.",
      "fail": "The host is driven back.",
      "on_success": "end",
      "on_fail": "end",
@@ -1180,7 +1180,7 @@
      "type": "boss",
      "name": "the Frore Lich",
      "objective": "Defeat the Frore Lich",
-     "announce": "The Frore Lich, a dead jarl in a crown of ice: 'I froze at the first winter. I'll see the last.'",
+     "announce": "The Frore Lich, the frost-stones' keeper, in a crown of ice: 'The moor's dead are the wolf's now. So am I.'",
      "center": [
       850,
       650,
@@ -1243,7 +1243,7 @@
    "bots": 12,
    "bot_min_level": 45,
    "min_people": 6,
-   "hint": "Shield-Maiden Sigrun is forming the King's Host up for the Winterwolf Run.",
+   "hint": "Shield-Maiden Ulla is forming the King's Host up for the Winterwolf Run.",
    "rest_s": 15,
    "start": "s1",
    "giver": {
@@ -1251,7 +1251,7 @@
     "model": 163,
     "equipment": "SvasudGuard",
     "guild": "King Eirik's Host",
-    "name": "Shield-Maiden Sigrun",
+    "name": "Shield-Maiden Ulla",
     "level": 51,
     "pos": [
      820,
@@ -1374,9 +1374,9 @@
         139.4
        ],
        [
-        650,
-        1040,
-        117.2
+        644.4,
+        1037.9,
+        112.5
        ]
       ],
       "mobs": [
@@ -1435,9 +1435,9 @@
     {
      "id": "s3",
      "type": "boss",
-     "name": "the Pack-Mother of the Run",
-     "objective": "Defeat the Pack-Mother of the Run",
-     "announce": "The Pack-Mother, a winterwolf as big as a horse, her muzzle grey with frost: 'My cubs run for Hati. So will yours.'",
+     "name": "Snowfang of the Run",
+     "objective": "Defeat Snowfang of the Run",
+     "announce": "Snowfang, a winterwolf as big as a horse, her muzzle grey with frost: 'My cubs run for Hati. So will yours.'",
      "center": [
       650,
       1100,
@@ -1447,7 +1447,7 @@
      "time_s": 1200,
      "boss": {
       "template": 60165623,
-      "name": "the Pack-Mother of the Run",
+      "name": "Snowfang of the Run",
       "level": 52,
       "size": 85,
       "health_mult": 4.5,
@@ -1477,7 +1477,7 @@
        }
       ]
      },
-     "success": "The Pack-Mother falls, and every wolf on the run howls once and scatters.",
+     "success": "Snowfang breaks off and runs, and every wolf on the run howls once and scatters.",
      "fail": "The host is driven back.",
      "on_success": "end",
      "on_fail": "end",
@@ -1485,7 +1485,9 @@
       "xp_pct": 20,
       "copper_per_level": 200,
       "tokens": 14
-     }
+     },
+     "yield_at": 25,
+     "yield_says": "Snowfang breaks off and runs, and every wolf on the run howls once and scatters."
     }
    ]
   },
@@ -1500,7 +1502,7 @@
    "bots": 12,
    "bot_min_level": 45,
    "min_people": 8,
-   "hint": "Huscarl-Marshal Hallvard's own sword-bearer is forming the King's Host up for the Fenrir Camp.",
+   "hint": "Huscarl-Marshal Thorkel's own sword-bearer is forming the King's Host up for the Fenrir Camp.",
    "rest_s": 15,
    "start": "s1",
    "giver": {
@@ -1508,7 +1510,7 @@
     "model": 160,
     "equipment": "SvasudGuard",
     "guild": "King Eirik's Host",
-    "name": "Sword-Bearer Grim",
+    "name": "Sword-Bearer Vandrad",
     "level": 50,
     "pos": [
      620,
@@ -1742,9 +1744,9 @@
      "objective": "Keep the host's captain alive at the Icestrider Fells",
      "announce": "Hati's host is coming back for the Icestrider Fells! The host will hold as long as it can - help them, or it falls!",
      "center": [
-      1310,
-      455,
-      100.6
+      1355,
+      415,
+      112.0
      ],
      "radius": 80,
      "duration_s": 600,
@@ -1756,9 +1758,9 @@
       "name": "Banner-Huscarl of the King",
       "level": 50,
       "pos": [
-       1310,
-       455,
-       100.6
+       1355,
+       415,
+       112.0
       ],
       "health_mult": 14
      },
@@ -1767,19 +1769,19 @@
       "count": 4,
       "from": [
        [
-        1251,
-        431,
-        100.0
+        1296,
+        391,
+        116.1
        ],
        [
-        1278,
-        401,
+        1323,
+        361,
         113.2
        ],
        [
-        1350,
-        470,
-        100.6
+        1395,
+        430,
+        115.8
        ]
       ],
       "mobs": [
@@ -2009,9 +2011,9 @@
         139.4
        ],
        [
-        650,
-        1040,
-        117.2
+        644.4,
+        1037.9,
+        112.5
        ]
       ],
       "mobs": [
@@ -2125,9 +2127,9 @@
         111.7
        ],
        [
-        450,
-        740,
-        129.5
+        452.4,
+        753.8,
+        120.3
        ]
       ],
       "mobs": [
@@ -2197,7 +2199,7 @@
    "bots": 16,
    "bot_min_level": 47,
    "min_people": 10,
-   "hint": "Huscarl-Marshal Hallvard himself is gathering the King's Host before Hati's Howe.",
+   "hint": "Huscarl-Marshal Thorkel himself is gathering the King's Host before Hati's Howe.",
    "rest_s": 15,
    "start": "h1",
    "giver": {
@@ -2205,7 +2207,7 @@
     "model": 160,
     "equipment": "SvasudGuard",
     "guild": "King Eirik's Host",
-    "name": "Huscarl-Marshal Hallvard",
+    "name": "Huscarl-Marshal Thorkel",
     "level": 60,
     "pos": [
      430,
@@ -2218,7 +2220,7 @@
     "reply": "For the King! Healers to the back - and whatever comes out of the north, hold!",
     "busy": "Not yet. The host is still forming up - rest, and gather.",
     "cooldown_s": 120,
-    "thanks": "Hati is broken. The moon runs free tonight.",
+    "thanks": "Hati is held, and back down in his howe. The moon runs free tonight.",
     "regret": "Back! Back to the camp! We'll come again.",
     "size": 58
    },
@@ -2247,7 +2249,7 @@
      "type": "boss",
      "name": "Hati, Who Hunts the Moon",
      "objective": "Defeat Hati, Who Hunts the Moon",
-     "announce": "Hati comes out of his howe - a wolf the size of a longship, frost pouring off him, his eyes on the moon and then on you: 'She runs closer every night. You can't stop that. You can only be in my way.'",
+     "announce": "Hati puts his head and shoulders through the door of his howe - a wolf the size of a longship, frost pouring off him, his eyes on the moon and then on you: 'She runs closer every night. You can't stop that. You can only be in my way.'",
      "center": [
       290,
       605,
@@ -2296,7 +2298,7 @@
        }
       ]
      },
-     "success": "Hati falls in the snow before his howe with a howl that shakes the mountains - and is gone, into the north, his hide torn and his brother with him. Overhead, the moon runs on. Across Raumarik the winter mist begins to lift.",
+     "success": "Hati is held at his door till the sun comes up, and goes back down into the howe as the moon runs past. Across Raumarik the winter mist begins to lift.",
      "fail": "Hati drives the King's Host from his howe.",
      "on_success": "end",
      "on_fail": "end",
