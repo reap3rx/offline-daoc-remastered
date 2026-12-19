@@ -96,7 +96,7 @@ const ACTIONS := [
 static func _defaults(for_caster := false) -> Dictionary:
 	# (owner 2026-11-12: "/pull ... default Up on the d-pad ... Autorun ... L3 ... Left on the d-pad will be default swap
 	# weapon, hold it to sheath weapon, and right will be torch"; nearest enemy LB + RB + X, you / your group LB + RB + Y)
-	var d := {"a": "jump", "b": "dodge", "b:hold": "sprint_hold", "x": "style_auto", "x:hold": "style_aoe", "y": "interact", "y:hold": "interact_menu",
+	var d := {"a": "jump", "b": "dodge", "b:hold": "sprint_hold", "x": "qb1_9", "y": "interact", "y:hold": "interact_menu",
 			"up": "pull", "left": "weapon_cycle", "left:hold": "sheathe", "right": "torch", "down": "sit",
 			"l3": "run_lock", "r3": "lock_on", "rt": "attack", "lt": "defend",
 			"view": "hero", "view:hold": "menu_wheel", "menu": "escape"}
@@ -107,12 +107,13 @@ static func _defaults(for_caster := false) -> Dictionary:
 	d["lb+rb+y"] = "target_friend"
 	d["lb+rb+b"] = "mount"                             # (owner 2026-11-16: "default being LB+RB+B to mount and dismount")
 	d["up:hold"] = "orders_wheel"                      # (owner 2026-11-16: "holding up will bring up a radial window of commands")
+	d["menu:hold"] = "map"                             # (owner 2026-12-18: his set - hold Menu for the map, hold
+	d["down:hold"] = "bags"                            # d-pad down for the bags)
 	for i in [0, 1, 2, 3, 7]:
 		d["rb+" + SLOTS[i]] = "qb2_%d" % (i + 1)
-	d["rb+x"] = "style_reactive"                       # (owner 2026-11-10: RB + X / Y / B the specific styles)
-	d["rb+y"] = "style_position"
+	d["rb+x"] = "qb1_10"                               # (owner 2026-12-18: his Valewalker's pad made the default -
+	d["rb+y"] = "qb2_5"                                # X, RB + X, RB + Y on quickbar slots, no hold-X / RB + A style)
 	d["rb+b"] = "parry_only"                           # (owner 2026-11-30, Bugs & Fixes: RT + LT never fired - Parry on RB + B,
-	d["rb+a"] = "style_chain"                          # the Chain style on RB + A)
 	if for_caster:
 		for k in CASTER_KEYS:
 			d[k] = CASTER_KEYS[k]

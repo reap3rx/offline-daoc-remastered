@@ -40,7 +40,8 @@ const PARTS := [["crosshair", "Crosshair", false], ["draw", "Bow draw ring", fal
 		["marker", "Monster \"!\" marker", false], ["fct", "Floating combat text", false]]
 const HIDDEN_BY_DEFAULT := ["windup_cross"]
 const INTERACT_M := 6.0                # Interact's reach for what isn't right under the crosshair
-const DEFAULT_OFFSET := {"lights": Vector2(0, 64), "flash": Vector2(0, -48)}
+## (owner 2026-12-18: his Valewalker's layout made the default)
+const DEFAULT_OFFSET := {"lights": Vector2(-35, 395), "flash": Vector2(180, 64)}
 
 ## npc oid -> msec: its blow's swing was already played at the wind-up (ServerWorld skips the second one)
 static var _swung_early := {}
@@ -122,8 +123,8 @@ var _aim = null                        # the monster under the crosshair now (un
 var _aim_since := 0
 var _aim_check_at := 0
 # the over-the-shoulder camera (Arrange Combat HUD's sliders): metres right / up of the usual view
-var cam_side := 0.55
-var cam_up := 0.3
+var cam_side := 0.3
+var cam_up := 0.1
 
 
 static func swung_early(oid: int) -> bool:
@@ -2566,9 +2567,9 @@ func _load_layout() -> void:
 	for id in DEFAULT_OFFSET:
 		var v = cfg.get_value(SECTION, "at_" + String(id), DEFAULT_OFFSET[id])
 		_offset[id] = v if v is Vector2 else DEFAULT_OFFSET[id]
-	cam_side = float(cfg.get_value(SECTION, "cam_side", 0.55))
-	cam_up = float(cfg.get_value(SECTION, "cam_up", 0.3))
-	ac_distance = float(cfg.get_value(SECTION, "cam_distance", -1.0))
+	cam_side = float(cfg.get_value(SECTION, "cam_side", 0.3))
+	cam_up = float(cfg.get_value(SECTION, "cam_up", 0.1))
+	ac_distance = float(cfg.get_value(SECTION, "cam_distance", 1.25))
 	var srv := String(Server.client_cfg.get(_char_name() + ":" + SECTION, "")) if Server.active else ""
 	if srv != "":
 		_apply_packed(srv)                                 # the server's copy goes with the character anywhere
@@ -2657,14 +2658,22 @@ func _check_character() -> void:
 		p.cam_distance = ac_distance
 
 
+## The places are kept in pixels of a 1080-line screen, so a layout made on one screen lands the same on another;
+## each part is kept on the screen whatever its place (owner 2026-12-18: nothing off the screen on other displays).
+func _offset_k() -> float:
+	return maxf(hud.size.y, 1.0) / 1080.0
+
+
 func _part_rect(id: String) -> Rect2:
-	var c := hud.size * 0.5 + (_offset.get(id, Vector2.ZERO) as Vector2)
+	var c := hud.size * 0.5 + (_offset.get(id, Vector2.ZERO) as Vector2) * _offset_k()
+	var r := Rect2(c, Vector2.ZERO)
 	match id:
 		"lights":
-			return Rect2(c + Vector2(-129, 0), Vector2(258, 44))
+			r = Rect2(c + Vector2(-129, 0), Vector2(258, 44))
 		"flash":
-			return Rect2(c + Vector2(-150, -22), Vector2(300, 30))
-	return Rect2(c, Vector2.ZERO)
+			r = Rect2(c + Vector2(-150, -22), Vector2(300, 30))
+	r.position = r.position.clamp(Vector2.ZERO, (hud.size - r.size).max(Vector2.ZERO))
+	return r
 
 
 func _set_editing(v: bool) -> void:
@@ -2741,7 +2750,7 @@ func _hud_input(event: InputEvent) -> void:
 					continue
 				if _part_rect(String(id)).has_point(event.position):
 					_drag = String(id)
-					_drag_from = event.position - (_offset[id] as Vector2)
+					_drag_from = event.position - (_offset[id] as Vector2) * _offset_k()
 					break
 		else:
 			if _drag != "":
@@ -2749,7 +2758,7 @@ func _hud_input(event: InputEvent) -> void:
 			_drag = ""
 		hud.accept_event()
 	elif event is InputEventMouseMotion and _drag != "":
-		_offset[_drag] = event.position - _drag_from
+		_offset[_drag] = (event.position - _drag_from) / _offset_k()
 		hud.accept_event()
 
 

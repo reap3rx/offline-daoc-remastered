@@ -18,6 +18,8 @@ const SHADOW := Color(0, 0, 0, 0.95)
 ## Where the interface keeps its settings; test runs (--ui-test) use their own file so they never move the
 ## owner's windows.
 static var settings_path := "user://settings.cfg"
+## The interface a first start begins with (copied into the settings file once).
+const DEFAULTS := "res://game/ui/default_settings.cfg"
 static var _good: ConfigFile = null              # the settings as last read or written whole ...
 static var _good_path := ""                      # ... and the file they are of
 static var _retry := 0
@@ -40,7 +42,12 @@ static func load_settings() -> ConfigFile:
 		_good_path = settings_path
 		return cfg
 	if not FileAccess.file_exists(settings_path):
-		return cfg                                   # (a first start: nothing yet)
+		# a first start: the default interface (owner 2026-12-18: his layout, keys and look made the defaults),
+		# written as the player's own file so every part of the game reads the same thing
+		if settings_path == "user://settings.cfg" and cfg.load(DEFAULTS) == OK:
+			save_settings(cfg)
+			return _copy(cfg)
+		return ConfigFile.new()                      # (nothing yet)
 	if _good != null and _good_path == settings_path:
 		return _copy(_good)
 	if err == ERR_PARSE_ERROR:                       # (a damaged file: kept beside it, the rest read as far as it goes)

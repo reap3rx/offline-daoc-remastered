@@ -134,6 +134,9 @@ func _rescale() -> void:
 	root.scale = Vector2(s, s)
 	root.size = vp / s
 	_place_event_tracker()
+	for w in root.get_children():                         # (every window kept on the new screen shape)
+		if w is ClassicWindow:
+			(w as ClassicWindow).refit()
 	if modern:
 		modern.layout()
 		if map_window:

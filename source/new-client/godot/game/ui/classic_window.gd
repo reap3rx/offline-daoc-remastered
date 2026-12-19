@@ -158,11 +158,49 @@ func _gui_input(event: InputEvent) -> void:
 					"topright": Control.CURSOR_BDIAGSIZE}.get(edge, Control.CURSOR_ARROW)
 
 
+## The whole window kept on the screen (owner 2026-12-18: "Make sure the UI can not go beyond the boundaries of the
+## screen, and it will automatically push down if it is"): its drawn size (zoom counted) inside the area, a window
+## bigger than the screen pinned to the top left.
 func _clamp_to_screen() -> void:
 	var area := get_parent_area_size()
-	position = position.clamp(Vector2(-size.x + 24, 0), area - Vector2(24, 16))
-	if resizable:                                        # a resized window keeps its bottom edge on the screen
-		position.y = minf(position.y, maxf(0.0, area.y - size.y))
+	if area.x <= 1.0 or area.y <= 1.0:
+		return
+	var drawn := size * scale
+	position = position.clamp(Vector2.ZERO, (area - drawn).max(Vector2.ZERO))
+
+
+## A kept place for another screen shape moved onto this one: a window kept on the right / bottom half of the screen
+## it was placed on keeps its distance from the right / bottom edge here (so a layout made on a wide screen lands
+## the same way on a narrower one), then the whole window is kept on the screen.
+func _anchored(p: Vector2, w: Vector2, ref: Vector2) -> Vector2:
+	var area := get_parent_area_size()
+	if ref.x <= 1.0 or ref.y <= 1.0 or area.x <= 1.0:
+		return p
+	var drawn := w * scale
+	if p.x + drawn.x * 0.5 > ref.x * 0.5:
+		p.x += area.x - ref.x
+	if p.y + drawn.y * 0.5 > ref.y * 0.5:
+		p.y += area.y - ref.y
+	return p
+
+
+## The screen changed shape (a new resolution, the UI scale): the window put back where it was kept for this shape,
+## or its last place anchored to the nearest edges, and kept on the screen.
+func refit() -> void:
+	if window_id == "" or not is_inside_tree():
+		_clamp_to_screen()
+		return
+	var cfg := UiArt.load_settings()
+	if cfg.has_section_key(_section(), window_id):
+		var v = cfg.get_value(_section(), window_id)
+		if v is Array and v.size() >= 2:
+			position = Vector2(v[0], v[1])
+	elif cfg.has_section_key("ui_layout", window_id):
+		var v = cfg.get_value("ui_layout", window_id)
+		var ref = cfg.get_value("ui_layout_ref", window_id, null)
+		if v is Array and v.size() >= 2 and ref is Vector2:
+			position = _anchored(Vector2(v[0], v[1]), size, ref)
+	_clamp_to_screen()
 
 
 func show_window() -> void:
@@ -196,6 +234,7 @@ func save_position() -> void:
 	var cfg := UiArt.load_settings()
 	cfg.set_value(_section(), window_id, [position.x, position.y, visible, size.x, size.y])
 	cfg.set_value("ui_layout", window_id, [position.x, position.y, visible, size.x, size.y])   # game-wide fallback
+	cfg.set_value("ui_layout_ref", window_id, get_parent_area_size())                      # (the screen it was made on)
 	UiArt.save_settings(cfg)
 
 
@@ -203,13 +242,17 @@ func save_position() -> void:
 func restore(default_visible: bool) -> void:
 	var cfg := UiArt.load_settings()
 	var v = cfg.get_value(_section(), window_id) if cfg.has_section_key(_section(), window_id) else null
+	var ref = null
 	if v == null and cfg.has_section_key("ui_layout", window_id):
 		v = cfg.get_value("ui_layout", window_id)              # another window shape: the last layout, kept on screen
+		ref = cfg.get_value("ui_layout_ref", window_id, null)
 	if v is Array and v.size() >= 3:
-		position = Vector2(v[0], v[1])
 		visible = bool(v[2])
 		if resizable and v.size() >= 5:
 			set_window_size(Vector2(v[3], v[4]))
+		position = Vector2(v[0], v[1])
+		if ref is Vector2:
+			position = _anchored(position, size, ref)
 	else:
 		visible = default_visible
 	_clamp_to_screen.call_deferred()
