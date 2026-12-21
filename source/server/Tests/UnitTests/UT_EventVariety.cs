@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -14,7 +15,7 @@ namespace DOL.UnitTests
     public sealed class UT_EventVariety
     {
         static readonly string[] Known = { "cull", "defend", "boss", "escort", "occupy", "gather", "intercept", "clash", "wards",
-            "rescue", "beacons", "carry", "track", "disrupt", "burn" };
+            "rescue", "beacons", "carry", "track", "disrupt", "burn", "lead" };
 
         static IEnumerable<(string res, ZoneEventsDef z)> Zones()
         {
@@ -123,6 +124,68 @@ namespace DOL.UnitTests
             Assert.That(c.Stages[1].Drops.Chance, Is.EqualTo(40));
             Assert.That(c.Stages[2].FleeAt, Is.EqualTo(50));
             Assert.That(c.Stages[3].HoldNeed, Is.EqualTo(2));
+        }
+
+        /// <summary>Round 2 (owner 2026-12-19, the Camelot Hills playtest): stages that follow from each other, a world that
+        /// tells the story, and somewhere to go shown for every stage that sends you somewhere.</summary>
+        [Test]
+        public void CamelotHills_Round2()
+        {
+            var (_, z) = Zones().Single(x => x.res.Contains("zone000_camelot_hills"));
+            ChainDef Ch(string id) => z.Chains.Single(c => c.Id == id);
+            StageDef St(string c, string s) => Ch(c).Stages.Single(x => x.Id == s);
+            // who carries goes somewhere with a name, and what follows a carry happens there, not back at the camp
+            foreach (StageDef s in z.Chains.SelectMany(c => c.Stages).Where(s => s.Type is "carry" or "lead"))
+                Assert.That(s.GoalName, Is.Not.Empty, $"{s.Id}: where it goes, in words");
+            StageDef a3 = St("camelot_hills_bandit_hollow", "a3"), a4 = St("camelot_hills_bandit_hollow", a3.OnSuccess);
+            Assert.That(Math.Sqrt(Math.Pow(a4.Center[0] - a3.Safe[0], 2) + Math.Pow(a4.Center[1] - a3.Safe[1], 2)), Is.LessThan(90),
+                "Ranulf comes to the tower the chests went to");
+            StageDef g2 = St("camelot_hills_orchard_spriggarn", "g2"), g3 = St("camelot_hills_orchard_spriggarn", g2.OnSuccess);
+            Assert.That(Math.Sqrt(Math.Pow(g3.Center[0] - g2.Safe[0], 2) + Math.Pow(g3.Center[1] - g2.Safe[1], 2)), Is.LessThan(60),
+                "Old Knotbark comes to the farm the sheaves went to");
+            // the cages: people in them, keybearers, then the road home
+            StageDef t1 = St("ch_taken_travellers", "t1"), t2 = St("ch_taken_travellers", t1.OnSuccess);
+            Assert.That(t1.Keys && t1.HandOn && t1.Keeper != null, Is.True);
+            Assert.That(t1.Marks.All(m => !string.IsNullOrEmpty(m.Who)), "everyone caged has a name");
+            Assert.That(t2.Type, Is.EqualTo("lead"));
+            Assert.That(t2.Safe, Is.Not.Null);
+            Assert.That(t2.Path.Count, Is.GreaterThanOrEqualTo(2), "the road down, not a straight line");
+            // the roadblocks: standing while the gang holds the road, sawn up one by one, then the toll-keeper
+            StageDef o1 = St("camelot_hills_bandit_hollow", "o1"), o2 = St("camelot_hills_bandit_hollow", o1.OnSuccess);
+            StageDef o3 = St("camelot_hills_bandit_hollow", o2.OnSuccess);
+            Assert.That(o1.Props.Count, Is.EqualTo(3));
+            Assert.That(o2.Repairs.Count, Is.EqualTo(o1.Props.Count));
+            for (int i = 0; i < o2.Repairs.Count; i++)
+                Assert.That(o2.Repairs[i][0], Is.EqualTo(o1.Props[i].At[0]), "sawn where they stood");
+            Assert.That(o2.RepairModel, Is.EqualTo(o1.Props[0].Model));
+            Assert.That(o2.HandOn, Is.True, "the sawyer goes on into the toll-keeper's attack");
+            Assert.That(o3.Type == "defend" && o3.Boss != null, Is.True);
+            // every holding-on-to-something stage has the thing to see (no "taking down roadblocks" with nothing there)
+            foreach (StageDef s in z.Chains.SelectMany(c => c.Stages).Where(s => s.Type == "defend" && s.Id.StartsWith("o")))
+                Assert.That(s.Repairs.Count > 0 || s.Boss != null, $"{s.Id} {s.Objective}: nothing to see being done");
+        }
+
+        [Test]
+        public void Round2Fields_Parse()
+        {
+            const string json = @"{""zone"":0,""chains"":[{""id"":""t"",""title"":""T"",""stages"":[
+                {""id"":""a"",""type"":""rescue"",""keys"":true,""hand_on"":true,""keeper"":{""name"":""jailer""},
+                 ""marks"":[{""at"":[1,2],""who"":""Gwen""}],""captive"":{""name"":""x""},""safe"":[3,4],""goal_name"":""the tower""},
+                {""id"":""b"",""type"":""lead"",""follow_m"":20,""path"":[[1,1],[2,2]],""safe"":[3,4]},
+                {""id"":""c"",""type"":""defend"",""props"":[{""at"":[5,6,7,100],""model"":32100}],""repair_guards"":2,""repair_wave"":3,
+                 ""boss"":{""name"":""Hob""},""boss_after_s"":4}]}]}";
+            var c = JsonConvert.DeserializeObject<ZoneEventsDef>(json).Chains[0];
+            Assert.That(c.Stages[0].Keys && c.Stages[0].HandOn, Is.True);
+            Assert.That(c.Stages[0].Keeper.Name, Is.EqualTo("jailer"));
+            Assert.That(c.Stages[0].Marks[0].Who, Is.EqualTo("Gwen"));
+            Assert.That(c.Stages[0].GoalName, Is.EqualTo("the tower"));
+            Assert.That(c.Stages[1].FollowM, Is.EqualTo(20));
+            Assert.That(c.Stages[1].Path.Count, Is.EqualTo(2));
+            Assert.That(c.Stages[2].Props[0].Model, Is.EqualTo(32100));
+            Assert.That(c.Stages[2].Props[0].At[3], Is.EqualTo(100));
+            Assert.That(c.Stages[2].RepairGuards, Is.EqualTo(2));
+            Assert.That(c.Stages[2].RepairWave, Is.EqualTo(3));
+            Assert.That(c.Stages[2].BossAfterS, Is.EqualTo(4));
         }
     }
 }

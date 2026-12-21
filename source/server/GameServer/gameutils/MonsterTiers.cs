@@ -621,10 +621,17 @@ namespace DOL.GS
                 return null;
             int d = level - n.TierBaseLevel;
             short Grow(short v, double perLevel) => (short) Math.Clamp(v + d * perLevel, 1, short.MaxValue);
+            // (owner 2026-12-21: "fighting a green should feel about the same no matter what type of mob it is, the
+            // only differences would be resistances and damage types") - strength, constitution and quickness never
+            // exceed an ordinary monster's at that level (rock crabs had 2.3x the strength: 119 bot deaths in a night)
+            short Fair(short grown, short @base, double perLevel) =>
+                (short) Math.Max(1, Math.Min(grown, @base + (level - 1) * perLevel));
             return new[]
             {
-                Grow(s[0], Properties.MOB_AUTOSET_STR_MULTIPLIER), Grow(s[1], Properties.MOB_AUTOSET_CON_MULTIPLIER),
-                Grow(s[2], Properties.MOB_AUTOSET_DEX_MULTIPLIER), Grow(s[3], Properties.MOB_AUTOSET_QUI_MULTIPLIER),
+                Fair(Grow(s[0], Properties.MOB_AUTOSET_STR_MULTIPLIER), Properties.MOB_AUTOSET_STR_BASE, Properties.MOB_AUTOSET_STR_MULTIPLIER),
+                Fair(Grow(s[1], Properties.MOB_AUTOSET_CON_MULTIPLIER), Properties.MOB_AUTOSET_CON_BASE, Properties.MOB_AUTOSET_CON_MULTIPLIER),
+                Grow(s[2], Properties.MOB_AUTOSET_DEX_MULTIPLIER),
+                Fair(Grow(s[3], Properties.MOB_AUTOSET_QUI_MULTIPLIER), Properties.MOB_AUTOSET_QUI_BASE, Properties.MOB_AUTOSET_QUI_MULTIPLIER),
                 Grow(s[4], Properties.MOB_AUTOSET_INT_MULTIPLIER), Grow(s[5], 1), Grow(s[6], 1), Grow(s[7], 1)
             };
         }
@@ -663,6 +670,9 @@ namespace DOL.GS
                     f = In(c.Level, an.TierFightBase) * InFactor(Tier(an), c.Level) * PurpleCap(an)
                         * ZoneRates.HitsIn(an.CurrentZone)          // (and hit a little harder)
                         * WorldDifficulty.Bite(an);                 // (the world's difficulty)
+                // an off-hand swing is flavour, not extra damage: its blows share the same total
+                if (an.LeftHandSwingChance > 0)
+                    f /= 1.0 + an.LeftHandSwingChance / 100.0;
                 else if (c == null && target is GameNPC tgt && tgt.Realm != eRealm.None && an.Level > tgt.Level)
                     // an event's own people (the pedlar you're keeping alive) against a monster that took a high
                     // fighter's level: as if it fought at theirs

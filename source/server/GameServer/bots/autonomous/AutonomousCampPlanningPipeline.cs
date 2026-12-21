@@ -112,6 +112,18 @@ namespace DOL.GS
             _campBuildInFlight = _campBuilder.TryRequest(snapshot);
         }
 
+        /// <summary>Each zone's monster types and their con tier (claude 2026-12-20, the owner's Hardcore world: "bots are
+        /// really, really struggling to survive or get far at all"). Since the fixed con tiers ("One Tamriel") a monster's
+        /// level no longer says how dangerous it is - its tier does: a level-2 named lieutenant cons orange to a level-1
+        /// bot, a wolf placed at level 1 may be a yellow. Camps were judged by level, so a level-1 bot found nothing it
+        /// could take (everything at its level cons yellow by level) and the ones it did take could be anything.</summary>
+        internal static readonly System.Collections.Concurrent.ConcurrentDictionary<(ushort Zone, string Name), sbyte> TypeTiers = new();
+
+        /// <summary>A camp's monster type's tier, or None (untiered: judged by level as before).</summary>
+        private static sbyte TypeTier(CampCatalogCell cell) =>
+            cell.Zone != null && TypeTiers.TryGetValue((cell.Zone.ID, cell.MonsterName.Trim().ToLowerInvariant()), out sbyte t)
+                ? t : MonsterTiers.None;
+
         private static CampMonster[] CaptureCampMonsters()
         {
             var monsters = new List<CampMonster>();
@@ -126,8 +138,16 @@ namespace DOL.GS
                         AutonomousAuditedCampPolicy.IsBotExcludedNpc(npc)) continue;
                     AutonomousDungeonGoalCatalog.Point point = null;
                     if (npc.CurrentZone.IsDungeon) AutonomousDungeonGoalCatalog.TryGet(npc, out point);
-                    monsters.Add(new(npc.InternalID ?? string.Empty, npc.Name, npc.X, npc.Y, npc.Z, npc.EffectiveLevel,
+                    // a tiered monster keeps the level it took in its last fight until it respawns: the camp goes by
+                    // where it was placed (claude 2026-12-21: level-1 bots read rock crabs placed at 7-14 as level 1-2)
+                    int placedLevel = MonsterTiers.Tier(npc) != MonsterTiers.None && npc.TierBaseLevel > 0
+                        ? npc.TierBaseLevel : npc.EffectiveLevel;
+                    monsters.Add(new(npc.InternalID ?? string.Empty, npc.Name, npc.X, npc.Y, npc.Z, placedLevel,
                         npc.CurrentRegionID, npc.CurrentZone, point));
+                    // its con tier (MonsterTiers: the same for everyone, whatever their level) - how camps are judged
+                    sbyte tier = MonsterTiers.Tier(npc);
+                    if (tier != MonsterTiers.None)
+                        TypeTiers[(npc.CurrentZone.ID, npc.Name.Trim().ToLowerInvariant())] = tier;
                 }
             }
             return monsters.ToArray();

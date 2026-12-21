@@ -85,6 +85,8 @@ public static class AutonomousBotChatCoordinator
             return;                                        // a yes or no to a bot that asked you to group
         if (AutonomousWorldTalk.OnPlayerSaid(player, message))
             return;                                        // a thank-you to a bot that helped you
+        if (AutonomousJoinRequests.OnPlayerSaid(player, message))
+            return;                                        // "can I join?" to a nearby bot party
         if (AutonomousChatIntentModel.Predict(message) == eAutonomousChatIntent.IgnoreOutOfWorld)
             return;
         lock (Sync)

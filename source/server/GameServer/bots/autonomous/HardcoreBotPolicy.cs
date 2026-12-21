@@ -9,7 +9,9 @@ public static class HardcoreBotPolicy
 {
     /// <summary>The hardest con a lone mortal bot plans a camp around: greens. Below level 5 the con table has few or no
     /// greens (at level 1 there are none), so a young bot hunts what is no higher than itself, then below itself.</summary>
-    public static ConColor SoloCampCeiling(int level) => level switch
+    /// (claude 2026-12-20: with the fixed con tiers - MonsterTiers - there are greens at every level, so a mortal bot
+    /// plans around greens from level 1; the level steps below are only for a world without tiers.)
+    public static ConColor SoloCampCeiling(int level) => MonsterTiers.Enabled ? ConColor.GREEN : level switch
     {
         <= 1 => ConColor.YELLOW,
         <= 4 => ConColor.BLUE,
@@ -18,8 +20,14 @@ public static class HardcoreBotPolicy
 
     /// <summary>May a lone mortal bot pull this one? Greens; a young bot (under 5) what is below it (its own level at 1);
     /// from level 10 a blue too, but only at full health and with nothing else near it to join in.</summary>
-    public static bool SoloMayPull(int botLevel, int targetLevel, ConColor con, int healthPercent, bool othersNear)
+    /// (claude 2026-12-20: a tiered monster - nearly all of them - by its tier alone: its level is only where it was
+    /// placed, and a young bot pulling "anything below its level" pulled named lieutenants and yellow wolves.)
+    public static bool SoloMayPull(int botLevel, int targetLevel, ConColor con, int healthPercent, bool othersNear, bool tiered = false,
+        int competence = 50)
     {
+        if (tiered)
+            return con == ConColor.GREEN ||
+                con == ConColor.BLUE && botLevel >= 10 && healthPercent >= 95 && !othersNear && competence >= 40;
         if (botLevel <= 1)
             return targetLevel <= 1;
         if (botLevel <= 4)
@@ -33,16 +41,31 @@ public static class HardcoreBotPolicy
 
     /// <summary>A lone mortal bot losing a fight breaks off: very low, low with a second foe or anything yellow or
     /// worse on it, or three on it at all.</summary>
-    public static bool ShouldRun(int healthPercent, int foesNow, int hardestCon)
+    /// (claude 2026-12-20: a little sooner - at 35% alone with one, 65% with a second or a yellow - since a bot runs
+    /// at its own speed with the thing still hitting its back for the first few seconds.)
+    /// (claude 2026-12-21: and by its competence - AutonomousBotCompetence: a green hand panics late, a seasoned one
+    /// knows a lost fight a little sooner; up to 5% either way.)
+    public static bool ShouldRun(int healthPercent, int foesNow, int hardestCon, int competence = 50)
     {
         if (foesNow <= 0)
             return false;
-        if (healthPercent < 30)
+        int read = Math.Clamp((competence - 50) / 5, -5, 5);
+        if (healthPercent < 35 + read)
             return true;
-        if (healthPercent < 60 && (foesNow >= 2 || hardestCon >= (int)ConColor.YELLOW))
+        if (healthPercent < 65 + read && (foesNow >= 2 || hardestCon >= (int)ConColor.YELLOW))
+            return true;
+        if (hardestCon >= (int)ConColor.ORANGE && healthPercent < 85)
             return true;
         return foesNow >= 3 && healthPercent < 85;
     }
+
+    /// <summary>A mortal bot joins an event only with company: grouped, or with this many others already at it or on
+    /// their way (claude 2026-12-20: a quarter of the Hardcore bots' event visits ended in their death - mostly a
+    /// level 1-5 bot alone against a stage's waves).</summary>
+    public const int EventCompanyOthers = 2;
+
+    public static bool EventCompanyOk(bool hardcore, int groupSize, int othersThere) =>
+        !hardcore || groupSize >= 2 || othersThere >= EventCompanyOthers;
 
     /// <summary>How far it looks for guards to run to, and how long it runs.</summary>
     public const int GuardSearchRadius = 7_000;

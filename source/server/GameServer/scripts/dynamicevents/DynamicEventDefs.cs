@@ -75,7 +75,7 @@ namespace DOL.GS.DynamicEvents
     public class StageDef
     {
         public string Id;
-        public string Type;                        // cull | defend | boss | escort | occupy | gather | intercept | clash
+        public string Type;                        // cull | defend | boss | escort | occupy | gather | intercept | clash | lead (+ the mark types)
         public string Name;
         public string Objective;
         public string Announce;
@@ -175,6 +175,20 @@ namespace DOL.GS.DynamicEvents
         [JsonProperty("flee_says")] public string FleeSays;
         [JsonProperty("hold_need")] public int HoldNeed;   // wards: this many held at once is enough (0: all) - control points
         [JsonProperty("ward_model")] public ushort WardModel;   // wards: an object standing at each (a faerie ring: 32098)
+
+        // ---- round 2 (claude 2026-12-19, the owner's Camelot Hills playtest: "who has the flag and where does it go",
+        // "does this step make sense to follow the previous one", "is the world telling the story or just the text boxes")
+        public bool Keys;                          // rescue: the captives stand caged from the start; a cage opens only with
+                                                   // a key, and a key is taken off one of the keybearers (Keeper, one a cage)
+        public MobDef Keeper;
+        [JsonProperty("goal_name")] public string GoalName;   // Safe in words ("the guard tower"): the tracker and the marker
+        public List<MarkDef> Props = new();        // things that stand while the stage runs (the gang's roadblocks)
+        [JsonProperty("hand_on")] public bool HandOn;          // won: the one kept alive, or the freed, go on into the next stage
+        [JsonProperty("repair_guards")] public int RepairGuards;   // defend with repairs: Mobs posted at each broken thing
+        [JsonProperty("repair_wave")] public int RepairWave;       // and this many more come as the work on each begins
+        [JsonProperty("repair_wave_says")] public string RepairWaveSays;
+        [JsonProperty("boss_after_s")] public int BossAfterS = 10;  // defend with a Boss: it comes this long in, for the one kept alive
+        [JsonProperty("follow_m")] public double FollowM = 24;     // lead: the freed walk on only while one of you is this near
     }
 
     /// <summary>One place a stage is done at (see StageDef.Marks).</summary>
@@ -184,6 +198,7 @@ namespace DOL.GS.DynamicEvents
         public string Name;
         public ushort Model;                       // what stands there (0: the type's own - DynamicEventMarks.ModelFor)
         [JsonProperty("done_model")] public ushort DoneModel;   // and after (0: the type's own; burn: the fire)
+        public string Who;                         // rescue with keys: the one caged there (else the stage's Captive's name)
     }
 
     /// <summary>A cull's fallen drop something (stolen grain, a hive's honeycomb) - picked up, it counts toward Need.</summary>

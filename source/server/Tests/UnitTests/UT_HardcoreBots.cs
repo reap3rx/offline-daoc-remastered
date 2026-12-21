@@ -29,9 +29,73 @@ public class UT_HardcoreBots
         Assert.That(HardcoreBotPolicy.SoloMayPull(12, 11, ConColor.BLUE, 80, false), Is.False, "not rested");
         Assert.That(HardcoreBotPolicy.SoloMayPull(12, 11, ConColor.BLUE, 100, true), Is.False, "something else near");
         Assert.That(HardcoreBotPolicy.SoloMayPull(12, 12, ConColor.YELLOW, 100, false), Is.False);
-        Assert.That(HardcoreBotPolicy.SoloCampCeiling(1), Is.EqualTo(ConColor.YELLOW));
-        Assert.That(HardcoreBotPolicy.SoloCampCeiling(4), Is.EqualTo(ConColor.BLUE));
-        Assert.That(HardcoreBotPolicy.SoloCampCeiling(20), Is.EqualTo(ConColor.GREEN));
+        bool was = MonsterTiers.Enabled;
+        try
+        {
+            MonsterTiers.Enabled = false;                 // (a world without con tiers: by level, as before)
+            Assert.That(HardcoreBotPolicy.SoloCampCeiling(1), Is.EqualTo(ConColor.YELLOW));
+            Assert.That(HardcoreBotPolicy.SoloCampCeiling(4), Is.EqualTo(ConColor.BLUE));
+            Assert.That(HardcoreBotPolicy.SoloCampCeiling(20), Is.EqualTo(ConColor.GREEN));
+            MonsterTiers.Enabled = true;                  // with tiers there are greens at every level
+            Assert.That(HardcoreBotPolicy.SoloCampCeiling(1), Is.EqualTo(ConColor.GREEN));
+            Assert.That(HardcoreBotPolicy.SoloCampCeiling(20), Is.EqualTo(ConColor.GREEN));
+        }
+        finally { MonsterTiers.Enabled = was; }
+    }
+
+    /// <summary>A tiered monster by its tier alone (claude 2026-12-20): a low-level named lieutenant is an orange, never
+    /// "below the bot's level".</summary>
+    [Test]
+    public void SoloPulls_Tiered_ByTierNotLevel()
+    {
+        Assert.That(HardcoreBotPolicy.SoloMayPull(1, 1, ConColor.GREEN, 60, true, tiered: true), Is.True);
+        Assert.That(HardcoreBotPolicy.SoloMayPull(4, 2, ConColor.ORANGE, 100, false, tiered: true), Is.False, "a lieutenant placed low");
+        Assert.That(HardcoreBotPolicy.SoloMayPull(3, 1, ConColor.YELLOW, 100, false, tiered: true), Is.False);
+        Assert.That(HardcoreBotPolicy.SoloMayPull(5, 1, ConColor.BLUE, 100, false, tiered: true), Is.False, "no blue under 10");
+        Assert.That(HardcoreBotPolicy.SoloMayPull(12, 30, ConColor.BLUE, 100, false, tiered: true), Is.True, "its level is only where it was placed");
+        Assert.That(HardcoreBotPolicy.SoloMayPull(12, 30, ConColor.BLUE, 90, false, tiered: true), Is.False);
+    }
+
+    /// <summary>A world bot's competence (claude 2026-12-21): its Skill, what it has learnt, a little from its level.</summary>
+    [Test]
+    public void Competence_GrowsWithFights()
+    {
+        int fresh = AutonomousBotCompetence.Of(50, 0, 1);
+        int seasoned = AutonomousBotCompetence.Of(50, 300, 20);
+        Assert.That(fresh, Is.InRange(20, 30));
+        Assert.That(seasoned, Is.GreaterThan(fresh + 30));
+        Assert.That(AutonomousBotCompetence.Of(100, 100000, 50), Is.LessThanOrEqualTo(100));
+        Assert.That(AutonomousBotCompetence.Of(90, 0, 1), Is.GreaterThan(AutonomousBotCompetence.Of(10, 0, 1)), "a natural feel for it");
+        // a seasoned bot knows a lost fight sooner, a green hand later
+        Assert.That(HardcoreBotPolicy.ShouldRun(37, 1, (int)ConColor.GREEN, 75), Is.True);
+        Assert.That(HardcoreBotPolicy.ShouldRun(33, 1, (int)ConColor.GREEN, 20), Is.False);
+        Assert.That(HardcoreBotPolicy.SoloMayPull(12, 30, ConColor.BLUE, 100, false, tiered: true, competence: 30), Is.False, "not yet");
+    }
+
+    [Test]
+    public void Mortal_MostSoloGoesToGroups()
+    {
+        bool was = Hardcore.On;
+        try
+        {
+            Hardcore.On = false;
+            Assert.That(AutonomousObjectiveAssignments.MortalShare(0.6, 0.4), Is.EqualTo((0.6, 0.4)));
+            Hardcore.On = true;
+            (double solo, double group) = AutonomousObjectiveAssignments.MortalShare(0.6, 0.4);
+            Assert.That(solo, Is.EqualTo(0.6 * AutonomousObjectiveAssignments.MortalSoloKept).Within(1e-9));
+            Assert.That(solo + group, Is.EqualTo(1.0).Within(1e-9));
+        }
+        finally { Hardcore.On = was; }
+    }
+
+    [Test]
+    public void Events_HardcoreNeedsCompany()
+    {
+        Assert.That(HardcoreBotPolicy.EventCompanyOk(false, 1, 0), Is.True, "the Standard world: as before");
+        Assert.That(HardcoreBotPolicy.EventCompanyOk(true, 1, 0), Is.False);
+        Assert.That(HardcoreBotPolicy.EventCompanyOk(true, 1, 1), Is.False);
+        Assert.That(HardcoreBotPolicy.EventCompanyOk(true, 1, 2), Is.True);
+        Assert.That(HardcoreBotPolicy.EventCompanyOk(true, 3, 0), Is.True, "grouped");
     }
 
     [Test]
@@ -40,6 +104,8 @@ public class UT_HardcoreBots
         Assert.That(HardcoreBotPolicy.ShouldRun(90, 1, (int)ConColor.GREEN), Is.False);
         Assert.That(HardcoreBotPolicy.ShouldRun(25, 1, (int)ConColor.GREEN), Is.True, "very low");
         Assert.That(HardcoreBotPolicy.ShouldRun(50, 1, (int)ConColor.BLUE), Is.False, "one easy foe at half: fight on");
+        Assert.That(HardcoreBotPolicy.ShouldRun(33, 1, (int)ConColor.GREEN), Is.True, "a third left: go");
+        Assert.That(HardcoreBotPolicy.ShouldRun(80, 1, (int)ConColor.ORANGE), Is.True, "an orange on it at all");
         Assert.That(HardcoreBotPolicy.ShouldRun(50, 2, (int)ConColor.GREEN), Is.True, "an add joined");
         Assert.That(HardcoreBotPolicy.ShouldRun(55, 1, (int)ConColor.YELLOW), Is.True, "a hard one");
         Assert.That(HardcoreBotPolicy.ShouldRun(80, 3, (int)ConColor.GREEN), Is.True, "three on it");
@@ -52,5 +118,21 @@ public class UT_HardcoreBots
         Assert.That(HardcoreBotPolicy.EventLevelOk(1, 3, false), Is.True);
         Assert.That(HardcoreBotPolicy.EventLevelOk(1, 3, true), Is.False);
         Assert.That(HardcoreBotPolicy.EventLevelOk(3, 3, true), Is.True);
+    }
+
+    [Test]
+    public void Grouping_IsNotPicky_AndPartiesMerge()
+    {
+        var none = new System.Collections.Generic.List<BotPveGroupRole>();
+        Assert.That(AutonomousBotGroupCoordinator.FlexibleRole(eCharacterClass.Warrior, none), Is.EqualTo(BotPveGroupRole.Tank));
+        var tanked = new System.Collections.Generic.List<BotPveGroupRole> { BotPveGroupRole.Tank };
+        Assert.That(AutonomousBotGroupCoordinator.FlexibleRole(eCharacterClass.Warrior, tanked), Is.Not.EqualTo(BotPveGroupRole.Healer));
+        Assert.That(AutonomousBotGroupCoordinator.CanMergePveParties(3, 2, 4, 8), Is.True);
+        Assert.That(AutonomousBotGroupCoordinator.CanMergePveParties(5, 4, 4, 8), Is.False);
+        Assert.That(AutonomousBotGroupCoordinator.CanMergePveParties(3, 2, 2, 9), Is.False);
+        Assert.That(AutonomousJoinRequests.IsJoinRequest("can I join?"), Is.True);
+        Assert.That(AutonomousJoinRequests.IsJoinRequest("Room for one more?"), Is.True);
+        Assert.That(AutonomousJoinRequests.IsJoinRequest("want to join me?"), Is.False);
+        Assert.That(AutonomousJoinRequests.IsJoinRequest("nice weather"), Is.False);
     }
 }

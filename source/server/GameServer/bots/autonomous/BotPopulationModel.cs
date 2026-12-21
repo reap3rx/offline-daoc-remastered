@@ -29,6 +29,9 @@ public sealed class BotPersona
     public int Skill { get; set; } = 50;
     public int Chat { get; set; } = 45;
     public string Sched { get; set; } = "evening";
+    /// <summary>Fights it has come through (and a little more for the close ones): with Skill, how good a player of its
+    /// class it has become (the server's AutonomousBotCompetence, claude 2026-12-21).</summary>
+    public int Fights { get; set; }
 
     public const string Casual = "casual", Regular = "regular", Tryhard = "tryhard";
 

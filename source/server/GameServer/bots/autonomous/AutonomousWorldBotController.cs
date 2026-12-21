@@ -3316,14 +3316,14 @@ namespace DOL.GS
                     _camp.MonsterName, npc.Name, npc.EffectiveLevel))
                 // Level 50 solo bots never pull below the solo camp floor (no waiting on a
                 // rare green among greys: with none left the empty-camp timeout moves on).
-                .Where(npc => _groupDirective?.IsDynamic == true ||
+                .Where(npc => _groupDirective?.IsDynamic == true || MonsterTiers.IsTiered(npc) ||
                     AutonomousSoloCampFloor.Allows(bot.Level, npc.EffectiveLevel))
                 .Where(npc => !_failedSavageMeleePullTargets.TryGetValue(npc.ObjectID,
                     out long retryTick) || retryTick <= nowTick)
                 // a lone mortal bot pulls greens - a blue from level 10, rested and alone (HardcoreBotPolicy)
                 .Where(npc => !Hardcore.On || _groupDirective?.IsDynamic == true || (bot.Group?.MemberCount ?? 1) >= 2 ||
                     HardcoreBotPolicy.SoloMayPull(bot.Level, npc.Level, ConLevels.GetConColor(bot.GetConLevel(npc)),
-                        bot.HealthPercent, HardcoreOthersNear(npc)))
+                        bot.HealthPercent, HardcoreOthersNear(npc), MonsterTiers.IsTiered(npc), AutonomousBotCompetence.Of(bot)))
                 // Ordinary outdoor Savages use the same live-target search as
                 // other melee classes. Only dungeons and audited risky camps
                 // require the extra reversible approach proof below.
@@ -3532,6 +3532,37 @@ namespace DOL.GS
                                             cell.Zone?.ID ?? 0) &&
                                         AutonomousAuditedCampPolicy.CanAssignToParty(cell.Id, groupSize)))
             {
+                // A tiered monster type (MonsterTiers) is judged by its tier, not its level: it takes the level that
+                // cons its tier to whoever fights it, so every bot meets a green as a green wherever it is
+                // (claude 2026-12-20 - see TypeTiers). Solo planning only; parties keep their level-band choice.
+                sbyte typeTier = sharedGroup || cell.RegionId == AutonomousDarknessFallsPolicy.RegionId
+                    ? MonsterTiers.None : TypeTier(cell);
+                if (typeTier != MonsterTiers.None)
+                {
+                    if (typeTier <= MonsterTiers.Grey || (ConColor)typeTier > naturalMaximumTargetCon)
+                        continue;
+                    // ...but where the camp is still goes by its placed level: a zone made for higher levels is full
+                    // of what a young bot can't survive on the way to its one green (claude 2026-12-21: with only the
+                    // tier, level-1 bots set out for Shrouded Isles camps and died on the road - 2,200 in a night)
+                    bool levelFits = false;
+                    foreach (int level in cell.Levels)
+                    {
+                        ConColor byLevel = ConLevels.GetConColor(ConLevels.GetConLevel(bot.EffectiveLevel, level));
+                        if (byLevel >= ConColor.GREEN && byLevel <= ConColor.YELLOW) { levelFits = true; break; }
+                    }
+                    if (!levelFits)
+                        continue;
+                    ConColor tierCon = (ConColor)typeTier;
+                    destinations[cell.Id] = new(cell.Id, cell.MonsterName, cell.ZoneName, cell.RegionId,
+                        cell.X, cell.Y, cell.Z, cell.LiveMobCount, cell.IsDungeon, cell.IsFrontier);
+                    camps.Add(new(cell.Id, cell.ZoneName, cell.MonsterName, bot.Realm, cell.RegionId, tierCon, tierCon,
+                        true, cell.IsDungeon, cell.IsFrontier, cell.LiveMobCount,
+                        string.Equals(cell.Id, bot.PersistentRecord?.CurrentCampId, StringComparison.OrdinalIgnoreCase) ? bot.PersistentRecord.DeathCount : 0,
+                        0, cell.Levels.Length > 0 ? (int)Math.Round(cell.Levels.Average()) : bot.Level,
+                        cell.IsDungeon ? AutonomousDungeonPopulationPolicy.Population(cell.RegionId) : 0,
+                        cell.IsDungeon ? AutonomousDungeonPopulationPolicy.Capacity(cell.RegionId, cell.LiveMobCount) : 0));
+                    continue;
+                }
                 // Filled into a reused buffer; only a camp that qualifies gets its own array (this per-cell
                 // filter was the largest single allocation in a 30 s trace, 2026-10-17).
                 int validCount = 0;
@@ -3669,6 +3700,10 @@ namespace DOL.GS
                 // outdoors: recruitment needs it in an overworld region, and a
                 // dungeon camp would only be abandoned when the party forms.
                 if (AutonomousObjectiveAssignments.IsAwaitingGroupMatchmaking(bot))
+                    legal = legal.Where(camp => !camp.IsDungeon);
+                // a lone mortal bot keeps to the open air: a dungeon's packs and corridors give nowhere to run
+                // (claude 2026-12-20, the Hardcore world)
+                if (Hardcore.On && groupSize < 2)
                     legal = legal.Where(camp => !camp.IsDungeon);
                 legal = AutonomousDeathRecoveryPolicy.PreferFreshTargets(
                     legal, _recentFailedSoloTargets, GameLoop.GameLoopTime);

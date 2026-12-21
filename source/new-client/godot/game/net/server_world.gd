@@ -1173,6 +1173,9 @@ func _message(d: Dictionary) -> void:
 	if String(d.text).begins_with("#EVWARD|"):            # who an event has you keep alive (DynamicEventRuntime.SayWards)
 		preload("res://game/npcs/health_plates.gd").guard(String(d.text).substr(8))
 		return
+	if String(d.text).begins_with("#EVCARRY|"):           # who carries / holds a key / bears one (SayWards)
+		preload("res://game/npcs/health_plates.gd").carry(String(d.text).substr(9))
+		return
 	if String(d.text).begins_with("#EVBOSS|"):            # an event stage's boss: a crest over its head (SayWards)
 		preload("res://game/npcs/health_plates.gd").boss(String(d.text).substr(8))
 		return

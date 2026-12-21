@@ -186,7 +186,7 @@ public static class AutonomousWorldTalk
             // whatever its class (owner 2026-12-02: "Run and call for help")
             if (Hardcore.On && bot.Group == null && !bot.IsPlayerLedGroup && !IsFleeing(bot) &&
                 (w.RanAt == 0 || now - w.RanAt > HardcoreBotPolicy.RerunAfterMs) &&
-                HardcoreBotPolicy.ShouldRun(bot.HealthPercent, w.Foes, w.HardestCon))
+                HardcoreBotPolicy.ShouldRun(bot.HealthPercent, w.Foes, w.HardestCon, AutonomousBotCompetence.Of(bot)))
             {
                 w.RanAt = now;
                 w.Called = true;
@@ -210,6 +210,15 @@ public static class AutonomousWorldTalk
         if (!w.InFight)
             return;
         w.InFight = false;
+        // what it learnt from it, and a close call making a mortal bot give up going out alone (AutonomousBotCompetence)
+        try
+        {
+            AutonomousBotCompetence.FightSurvived(bot, w.MinHealth, now);
+            if (AutonomousBotCompetence.Wary(bot, now) && bot.Group == null &&
+                bot.PersistentRecord?.ObjectiveKind == nameof(eAutonomousObjectiveKind.SoloPve))
+                bot.PersistentRecord.ObjectiveExpiresUtc = DateTime.UtcNow.ToString("O");   // (re-assigned: a group, likely)
+        }
+        catch (Exception) { }
         try { FightOver(bot, w, now); }
         catch (Exception) { }
     }

@@ -26,6 +26,7 @@ extends CanvasLayer
 ##   mini_pct       the percent beside it (default off)
 
 const RANGE := 40.0                         # metres: the overhead names' range (NamePlates.NAME_RANGE)
+const ICON_RANGE := 46.9                    # metres: an event's marks over heads - a bolt's range (1875 units)
 const BAR := Vector2(112, 8)                # px at 1080 lines and size 1.0
 const HOSTILE := Color(0.82, 0.13, 0.1)
 const NEUTRAL := Color(0.92, 0.78, 0.12)
@@ -67,6 +68,30 @@ static func boss(text: String) -> void:
 	var now := Time.get_ticks_msec()
 	for part in text.split(",", false):
 		bosses[int(part)] = now
+
+
+## Who carries an event's things off, holds a cage key, or bears one (owner 2026-12-19: "If you have the cargo/flag, (or
+## a bot does) you should get a glow or flag UI icon or something to help identify who has the flag, so you know who to
+## defend"): "#EVCARRY|oid:kind,..." every two seconds (DynamicEventRuntime.SayWards) - kind carry | key | keyring.
+## A gold pennant over a carrier, a gold key over one with a key, an iron key over a keybearer to take it from; you too.
+static var carriers := {}                    # oid -> [kind, msec it was last named]
+const CARRY_KEEP_MS := 5000
+
+
+static func carry(text: String) -> void:
+	var now := Time.get_ticks_msec()
+	for part in text.split(",", false):
+		var kv := part.split(":")
+		if kv.size() >= 2:
+			carriers[int(kv[0])] = [kv[1], now]
+
+
+## Where an event wants you now (the tracker's rows: "goal" {x, y, label, mine} - Safe, the next trail mark, the next
+## broken thing): a column of light standing there, its name and distance over it, an arrow at the screen's edge
+## pointing the way when it is off the screen (owner 2026-12-19: "There should be a glowing path to the drop off
+## target or arrow or something").
+var _goal := {}                              # {at: Vector3, label, dist, mine} or empty
+var _pillar: Node3D
 
 
 ## The settings, read again at most once a second (Options writes them; reload() after a change).
@@ -135,6 +160,16 @@ func _gather() -> void:
 	var now := Time.get_ticks_msec()
 	var have_target := manager.target != null and is_instance_valid(manager.target)
 	_shields.clear()
+	_gather_goal(cam, pp)
+	if not carriers.is_empty():
+		for k in carriers.keys():
+			if now - int(carriers[k][1]) > CARRY_KEEP_MS:
+				carriers.erase(k)
+		var me := int(Server.me_oid)
+		if carriers.has(me) and is_instance_valid(manager.player):
+			var top: Vector3 = manager.player.global_position + Vector3(0, 2.3, 0)
+			if not cam.is_position_behind(top):
+				_shields.append([cam.unproject_position(top), s, String(carriers[me][0])])
 	if not guarded.is_empty():
 		for k in guarded.keys():
 			if now - int(guarded[k]) > GUARD_KEEP_MS:
@@ -147,14 +182,22 @@ func _gather() -> void:
 		var n: Npc = manager.active[i]
 		if not is_instance_valid(n):
 			continue
-		if not guarded.is_empty() and guarded.has(int(n.spawn.get("oid", -1))) and n.visible and n.state.alive:
+		# the event marks over heads only within bolt range (owner 2026-12-19: "visible from way too far ... at bolt
+		# spell range maximum")
+		var marked := n.visible and n.state.alive and n.global_position.distance_to(pp) <= ICON_RANGE
+		if marked and not guarded.is_empty() and guarded.has(int(n.spawn.get("oid", -1))):
 			var top := n.global_position + Vector3(0, n.height + 1.25, 0)
 			if not cam.is_position_behind(top):
 				_shields.append([cam.unproject_position(top), s])
-		if not bosses.is_empty() and bosses.has(int(n.spawn.get("oid", -1))) and n.visible and n.state.alive:
+		if marked and not bosses.is_empty() and bosses.has(int(n.spawn.get("oid", -1))):
 			var crown := n.global_position + Vector3(0, n.height + 1.5, 0)
 			if not cam.is_position_behind(crown):
 				_shields.append([cam.unproject_position(crown), s, "boss"])
+		if marked and not carriers.is_empty() and carriers.has(int(n.spawn.get("oid", -1))):
+			var lift := 1.25 + (0.75 if guarded.has(int(n.spawn.get("oid", -1))) else 0.0)
+			var over := n.global_position + Vector3(0, n.height + lift, 0)
+			if not cam.is_position_behind(over):
+				_shields.append([cam.unproject_position(over), s, String(carriers[int(n.spawn.get("oid", -1))][0])])
 		var plate := false
 		if mode > 0 and n.visible and n.state.alive:
 			var tgt := n == manager.target
@@ -467,9 +510,15 @@ func _crest(at: Vector2, s: float) -> void:
 
 
 func _draw_plates() -> void:
+	_draw_goal()
 	for sh in _shields:
-		if sh.size() > 2 and String(sh[2]) == "boss":
+		var kind := String(sh[2]) if sh.size() > 2 else ""
+		if kind == "boss":
 			_crest(sh[0], float(sh[1]))
+		elif kind == "carry":
+			_pennant(sh[0], float(sh[1]))
+		elif kind == "key" or kind == "keyring":
+			_key_icon(sh[0], float(sh[1]), kind == "keyring")
 		else:
 			_shield(sh[0], float(sh[1]))
 	for p in _plates:
@@ -641,3 +690,188 @@ func _liquid(bar: Rect2, p: Dictionary, fill: Color, a: float) -> void:
 		_canvas.draw_rect(Rect2(Vector2(gx, bar.position.y + 1.0), Vector2(minf(6.0, xf - gx), maxf(1.0, h * 0.25))), Color(1, 1, 1, 0.22 * a))
 	_canvas.draw_line(Vector2(xf, bar.position.y), Vector2(xf, bar.end.y), Color(fill.lightened(0.5), 0.5 * a), 1.0)
 
+
+
+## A carrier's mark: a gold pennant on a short staff in a soft pulsing glow (the "flag" of a carry stage).
+func _pennant(at: Vector2, s: float) -> void:
+	var w := 30.0 * s
+	var t := Time.get_ticks_msec() / 1000.0
+	var c := at + Vector2(0, sin(t * 3.0) * 2.0 * s)
+	var glow := 0.35 + 0.15 * sin(t * 4.0)
+	_canvas.draw_circle(c + Vector2(0, -w * 0.1), w * 0.85, Color(1.0, 0.82, 0.3, glow * 0.35))
+	_canvas.draw_circle(c + Vector2(0, -w * 0.1), w * 0.55, Color(1.0, 0.86, 0.4, glow * 0.45))
+	var foot := c + Vector2(-w * 0.32, w * 0.55)
+	var top := c + Vector2(-w * 0.32, -w * 0.6)
+	_canvas.draw_line(foot, top, Color(0.08, 0.05, 0.02, 0.95), maxf(3.0, w * 0.14))
+	_canvas.draw_line(foot, top, Color(0.62, 0.44, 0.22), maxf(1.6, w * 0.08))
+	var wave := sin(t * 5.0) * w * 0.06
+	var flag := PackedVector2Array([top, top + Vector2(w * 0.78, w * 0.12 + wave), top + Vector2(w * 0.5, w * 0.27 + wave * 0.5),
+			top + Vector2(w * 0.78, w * 0.46 + wave), top + Vector2(0, w * 0.52)])
+	var rim := PackedVector2Array()
+	var cen := top + Vector2(w * 0.38, w * 0.26)
+	for q in flag:
+		rim.append(cen + (q - cen) * 1.16)
+	_canvas.draw_colored_polygon(rim, Color(0.08, 0.05, 0.02, 0.92))
+	_canvas.draw_colored_polygon(flag, Color(0.98, 0.78, 0.22))
+	_canvas.draw_circle(top, maxf(1.8, w * 0.07), Color(1.0, 0.9, 0.55))
+
+
+## A key's mark: a gold key (one holds it - take it to a cage) or a dark iron one (a keybearer - take it off them).
+func _key_icon(at: Vector2, s: float, bearer: bool) -> void:
+	var w := 28.0 * s
+	var t := Time.get_ticks_msec() / 1000.0
+	var c := at + Vector2(0, sin(t * 3.2) * 2.0 * s)
+	var col := Color(0.55, 0.55, 0.6) if bearer else Color(1.0, 0.82, 0.3)
+	if not bearer:
+		var glow := 0.35 + 0.15 * sin(t * 4.0)
+		_canvas.draw_circle(c, w * 0.8, Color(1.0, 0.82, 0.3, glow * 0.4))
+	var dark := Color(0.06, 0.04, 0.02, 0.95)
+	var ring := c + Vector2(-w * 0.3, 0)
+	_canvas.draw_arc(ring, w * 0.22, 0.0, TAU, 20, dark, maxf(3.5, w * 0.17))
+	_canvas.draw_arc(ring, w * 0.22, 0.0, TAU, 20, col, maxf(2.0, w * 0.1))
+	var a := ring + Vector2(w * 0.22, 0)
+	var b := c + Vector2(w * 0.5, 0)
+	_canvas.draw_line(a, b, dark, maxf(3.5, w * 0.16))
+	_canvas.draw_line(a, b, col, maxf(2.0, w * 0.09))
+	for k in 2:                                           # the bit's two teeth
+		var x := b + Vector2(-w * (0.06 + 0.16 * k), 0)
+		_canvas.draw_line(x, x + Vector2(0, w * 0.18), dark, maxf(3.0, w * 0.13))
+		_canvas.draw_line(x, x + Vector2(0, w * 0.18), col, maxf(1.6, w * 0.07))
+
+
+## The goal (see _goal): the nearest active event's, one you carry for first.
+func _gather_goal(cam: Camera3D, pp: Vector3) -> void:
+	_goal = {}
+	var best := INF
+	for e in preload("res://game/ui/event_tracker.gd").events:
+		if not (e is Dictionary) or not (e.get("goal") is Dictionary) or not bool(e.get("near", false)):
+			continue
+		var g: Dictionary = e.goal
+		var gx := float(g.get("x", 0.0))
+		var gz := float(g.get("y", 0.0))
+		var d := Vector2(gx - pp.x, gz - pp.z).length()
+		var key := d - (100000.0 if bool(g.get("mine", false)) else 0.0)
+		if key < best:
+			best = key
+			var y := float(manager.ground_at(Vector3(gx, pp.y, gz))) if manager.has_method("ground_at") else pp.y
+			_goal = {"at": Vector3(gx, y, gz), "label": String(g.get("label", "")), "dist": d, "mine": bool(g.get("mine", false))}
+	_place_pillar()
+
+
+func _place_pillar() -> void:
+	if _goal.is_empty() or float(_goal.dist) < 5.0:
+		if _pillar and is_instance_valid(_pillar):
+			_pillar.visible = false
+		return
+	if _pillar == null or not is_instance_valid(_pillar):
+		_pillar = _make_pillar()
+		manager.add_child(_pillar)
+	_pillar.visible = true
+	_pillar.global_position = _goal.at
+
+
+static func _make_pillar() -> Node3D:
+	var root := Node3D.new()
+	root.name = "EventGoalPillar"
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+uniform vec4 tint : source_color = vec4(1.0, 0.78, 0.3, 0.55);
+uniform float span = 40.0;
+varying float h;
+void vertex() { h = clamp(VERTEX.y / span + 0.5, 0.0, 1.0); }
+void fragment() {
+	float pulse = 0.75 + 0.25 * sin(TIME * 2.2 - h * 6.0);
+	ALBEDO = tint.rgb;
+	ALPHA = tint.a * pow(1.0 - h, 1.3) * pulse;
+}"""
+	var mi := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.5
+	cyl.bottom_radius = 1.3
+	cyl.height = 40.0
+	cyl.radial_segments = 16
+	cyl.rings = 1
+	mi.mesh = cyl
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.position.y = 20.0
+	root.add_child(mi)
+	var ring := MeshInstance3D.new()                       # a glowing ring on the ground round it
+	var t := TorusMesh.new()
+	t.inner_radius = 3.2
+	t.outer_radius = 3.6
+	t.rings = 32
+	t.ring_segments = 4
+	var rm := StandardMaterial3D.new()
+	rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rm.albedo_color = Color(1.0, 0.8, 0.35, 0.7)
+	rm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	rm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	t.material = rm
+	ring.mesh = t
+	ring.scale = Vector3(1, 0.2, 1)
+	ring.position.y = 0.15
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(ring)
+	return root
+
+
+## The goal's marker: over it on the screen (a gold diamond, its name and distance), or an arrow at the screen's edge.
+func _draw_goal() -> void:
+	if _goal.is_empty() or float(_goal.dist) < 5.0:
+		return
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var vp := get_viewport().get_visible_rect().size
+	var s := vp.y / 1080.0
+	var top: Vector3 = _goal.at + Vector3(0, 3.0, 0)
+	var behind := cam.is_position_behind(top)
+	var sp := cam.unproject_position(top)
+	var gold := Color(1.0, 0.82, 0.32)
+	var dark := Color(0.06, 0.04, 0.02, 0.92)
+	var label := "%s  %d m" % [String(_goal.label).to_upper(), int(round(float(_goal.dist)))]
+	var fs := maxi(10, roundi(15.0 * s * UiArt.text_scale("plates")))
+	var margin := 70.0 * s
+	var inside := not behind and sp.x > margin and sp.x < vp.x - margin and sp.y > margin and sp.y < vp.y - margin
+	if inside:
+		var w := 13.0 * s * (1.0 + 0.08 * sin(Time.get_ticks_msec() / 250.0))
+		var dia := PackedVector2Array([sp + Vector2(0, -w), sp + Vector2(w * 0.7, 0), sp + Vector2(0, w), sp + Vector2(-w * 0.7, 0)])
+		var rim := PackedVector2Array()
+		for q in dia:
+			rim.append(sp + (q - sp) * 1.3)
+		_canvas.draw_colored_polygon(rim, dark)
+		_canvas.draw_colored_polygon(dia, gold)
+		var tw := _font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var at := sp + Vector2(-tw * 0.5, -w - 6.0 * s)
+		_canvas.draw_string_outline(_font, at, label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, maxi(2, roundi(3 * s)), dark)
+		_canvas.draw_string(_font, at, label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, gold)
+		return
+	# off the screen: an arrow on its edge, pointing the way
+	var mid := vp * 0.5
+	var dir := sp - mid
+	if behind:
+		dir = -dir
+	if dir.length() < 1.0:
+		dir = Vector2(0, 1)
+	dir = dir.normalized()
+	var half := mid - Vector2(margin, margin)
+	var k := minf(half.x / maxf(absf(dir.x), 0.001), half.y / maxf(absf(dir.y), 0.001))
+	var p := mid + dir * k
+	var a := 22.0 * s
+	var side := Vector2(-dir.y, dir.x)
+	var tri := PackedVector2Array([p + dir * a, p - dir * a * 0.6 + side * a * 0.75, p - dir * a * 0.25, p - dir * a * 0.6 - side * a * 0.75])
+	var rim2 := PackedVector2Array()
+	for q in tri:
+		rim2.append(p + (q - p) * 1.25)
+	_canvas.draw_colored_polygon(rim2, dark)
+	_canvas.draw_colored_polygon(tri, gold)
+	var tw2 := _font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var lp := p - dir * a * 1.6 + Vector2(-tw2 * 0.5, fs * 0.35)
+	lp.x = clampf(lp.x, 6.0, vp.x - tw2 - 6.0)
+	lp.y = clampf(lp.y, fs + 4.0, vp.y - 6.0)
+	_canvas.draw_string_outline(_font, lp, label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, maxi(2, roundi(3 * s)), dark)
+	_canvas.draw_string(_font, lp, label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, gold)

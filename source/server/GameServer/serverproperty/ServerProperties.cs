@@ -29,6 +29,14 @@ namespace DOL.GS.ServerProperties
 				Load(prop.Value.Item1, prop.Value.Item2, prop.Value.Item3);
 			}
 			
+			// The Shrouded Isles (client expansion 2) are closed in every world until their zones are built for the new
+			// client (owner 2026-12-13). That was a setting in the Standard world's database only, so the Hardcore world's
+			// bots planned camps there and died on the way (claude 2026-12-21) - the code holds it now, whatever a
+			// world's database says. (Reopening them: drop this.)
+			var closed = Util.SplitCSV(DISABLED_EXPANSIONS ?? "", true);
+			if (!closed.Contains("2"))
+				DISABLED_EXPANSIONS = string.IsNullOrWhiteSpace(DISABLED_EXPANSIONS) ? "2" : DISABLED_EXPANSIONS.TrimEnd(';') + ";2";
+
 			// Refresh static dict values for display
 			AllCurrentProperties = propDict.ToDictionary(k => k.Key, v => v.Value.Item2.GetValue(null));
 		}

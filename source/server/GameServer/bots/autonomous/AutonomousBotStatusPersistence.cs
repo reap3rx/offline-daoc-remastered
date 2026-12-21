@@ -37,9 +37,25 @@ public static class AutonomousBotStatusPersistence
 
     public static object DatabaseWriteLock { get; } = new();
 
+    /// <summary>Bots whose record was deleted (a Hardcore bot whose spirit passed, the owner's delete): never saved again.
+    /// (claude 2026-12-20: a deleted bot still in the queue failed every batch it was in - "0 rows affected" - and the
+    /// whole batch was queued again, for good: 37,000 failed saves in a Hardcore afternoon.)</summary>
+    private static readonly HashSet<long> Deleted = new();
+
+    public static void Forget(long botId)
+    {
+        lock (PendingGate)
+        {
+            Deleted.Add(botId);
+            Pending.Remove(botId);
+            PendingPriority.Remove(botId);
+            PendingInventory.Remove(botId);
+        }
+    }
+
     public static void Queue(GameBot bot, bool includeInventory = false)
     {
-        if (bot?.IsAutonomousWorldBot == true && bot.DatabaseID > 0 && bot.PersistentRecord != null)
+        if (bot?.IsAutonomousWorldBot == true && bot.DatabaseID > 0 && bot.PersistentRecord != null && !IsDeleted(bot.DatabaseID))
         {
             lock (PendingGate)
             {
@@ -57,9 +73,15 @@ public static class AutonomousBotStatusPersistence
     /// thousands of routine activity updates. Priority affects only status-row
     /// ordering; it does not bypass the same bounded batch or database lock.
     /// </summary>
+    private static bool IsDeleted(long botId)
+    {
+        lock (PendingGate)
+            return Deleted.Contains(botId);
+    }
+
     public static void QueueGroupMetadata(GameBot bot)
     {
-        if (bot?.IsAutonomousWorldBot != true || bot.DatabaseID <= 0 || bot.PersistentRecord == null)
+        if (bot?.IsAutonomousWorldBot != true || bot.DatabaseID <= 0 || bot.PersistentRecord == null || IsDeleted(bot.DatabaseID))
             return;
         lock (PendingGate)
         {
@@ -154,7 +176,7 @@ public static class AutonomousBotStatusPersistence
                 return 0;
 
             (GameBot Bot, OfflineWorldBotRecord Record)[] snapshots = bots
-                .Where(bot => bot?.PersistentRecord?.IsPersisted == true)
+                .Where(bot => bot?.PersistentRecord?.IsPersisted == true && !IsDeleted(bot.DatabaseID))
                 .Select(bot => (bot, bot.PrepareAutonomousStateSnapshot()))
                 .Where(entry => entry.Item2 != null)
                 .ToArray();

@@ -1305,6 +1305,12 @@ namespace DOL.AI.Brain
             if (AutonomousStuckWatchdog.Observe(BotBody))
                 return;
 
+            // its fights watched every think, whichever part of the brain is fighting them (claude 2026-12-20: the watch
+            // lived in the autonomous controller's turn, which many combat paths return before - so a mortal bot losing
+            // a fight there never broke off: of 141 Hardcore deaths in a day, 2 had tried to run)
+            if (BotBody?.IsAutonomousWorldBot == true && !BotBody.IsPlayerLedGroup)
+                AutonomousWorldTalk.Observe(BotBody);
+
             // running from a fight it is losing (a caster or healer: AutonomousWorldTalk) - nothing else moves it
             if (AutonomousWorldTalk.KeepFleeing(BotBody, this))
                 return;

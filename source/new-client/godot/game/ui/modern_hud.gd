@@ -1537,6 +1537,21 @@ class Minimap extends Part:
 			if inside.call(ep):
 				var pts := PackedVector2Array([ep + Vector2(0, -4), ep + Vector2(4, 0), ep + Vector2(0, 4), ep + Vector2(-4, 0)])
 				draw_colored_polygon(pts, col)
+		# where an event wants you (its goal: Safe, the next trail mark - owner 2026-12-19): a gold pin, or one on the rim
+		for e in preload("res://game/ui/event_tracker.gd").in_zone(z):
+			if not (e.get("goal") is Dictionary) or not bool(e.get("near", false)):
+				continue
+			var gp2: Vector2 = at.call(Vector2(float(e.goal.x), float(e.goal.y)) / 0.025)
+			var gold := Color(1.0, 0.82, 0.32)
+			if inside.call(gp2):
+				var pin := PackedVector2Array([gp2 + Vector2(0, -7), gp2 + Vector2(5, 0), gp2 + Vector2(0, 7), gp2 + Vector2(-5, 0)])
+				var rim := PackedVector2Array()
+				for q in pin:
+					rim.append(gp2 + (q - gp2) * 1.4)
+				draw_colored_polygon(rim, Color(0.06, 0.04, 0.02, 0.9))
+				draw_colored_polygon(pin, gold)
+			else:
+				edges.append([gp2, gold, true])
 		_edge_marks(edges)
 		_edge_pins(pin_edges)
 		# you, in the middle

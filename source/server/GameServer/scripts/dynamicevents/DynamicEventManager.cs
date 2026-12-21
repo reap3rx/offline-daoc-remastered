@@ -256,17 +256,33 @@ namespace DOL.GS.DynamicEvents
             {
                 StageRuntime s = c.Stage;
                 double dx = p.X - s.Center.X, dy = p.Y - s.Center.Y;
-                bool near = Math.Sqrt(dx * dx + dy * dy) <= s.RadiusUnits + 2400;    // within 60 m of its edge
+                bool carrying = s.IsCarrying(p), keyed = s.HoldsKey(p);
+                // within 60 m of its edge - or still part of it (owner 2026-12-19: "if you're out of range of where the
+                // event spawns, that element disappears"): carrying its thing, holding its key, at it in the last 3 minutes
+                bool near = Math.Sqrt(dx * dx + dy * dy) <= s.RadiusUnits + 2400 || carrying || keyed
+                    || (s.Contributed(p) && c.NearAt.TryGetValue(p, out long at) && now - at < 180_000);
                 // carrying a gather-and-deliver stage's things: the marker points to the giver to hand them to
                 int carried = s.Carried(p);
                 Vector3 mark = carried > 0 && c.Leader != null ? new Vector3(c.Leader.X, c.Leader.Y, c.Leader.Z) : s.Center;
+                // where it wants you to go (DynamicEventLead.cs: Safe, the next trail mark, the next broken thing)
+                // shown only to those it is for (owner 2026-12-19: "the drop off locations for events should only show up if
+                // you've A) Got an item that needs to be dropped off on your person now, or B) for escort events, you're
+                // actively participating in it"): a carry's drop-off to the one carrying, the rest to those taking part
+                var goal = s.Def.Type == "carry" ? (carrying ? s.Goal() : null) : s.Contributed(p) ? s.Goal() : null;
+                string objective = carried > 0 ? $"Bring what you carry ({carried}) to {c.Leader.Name}"
+                    : carrying && goal is { } cg ? $"Bring it to {cg.label}!"
+                    : keyed ? "You have a cage key - unlock a cage with it!" : s.Def.Objective;
                 return new
                 {
-                    id = c.Def.Id, title = c.Def.Title, stage = s.Def.Name, kind = s.Def.Type,
-                    objective = carried > 0 ? $"Bring what you carry ({carried}) to {c.Leader.Name}" : s.Def.Objective,
+                    id = c.Def.Id, title = c.Def.Title, stage = s.Def.Name, kind = s.Def.Type, objective,
                     line = s.ProgressLine, progress = Math.Round(s.Progress, 3), time_left = s.TimeLeft,
                     x = Math.Round(c.ZoneMetresX(mark.X), 1), y = Math.Round(c.ZoneMetresY(mark.Y), 1),
-                    r = s.Def.Radius, zone, levels = c.Def.Levels, near, state = s.Def.Type == "occupy" ? "occupied" : "active"
+                    r = s.Def.Radius, zone, levels = c.Def.Levels, near, state = s.Def.Type == "occupy" ? "occupied" : "active",
+                    goal = goal is { } g && near ? new
+                    {
+                        x = Math.Round(c.ZoneMetresX(g.at.X), 1), y = Math.Round(c.ZoneMetresY(g.at.Y), 1), z = Math.Round(g.at.Z / 40.0, 1),
+                        label = g.label, mine = carrying
+                    } : null
                 };
             }
             if (c.PendingId != null)
@@ -366,6 +382,15 @@ namespace DOL.GS.DynamicEvents
                 // on their way (owner 2026-12-02)
                 if (Hardcore.On && !mine.ContainsKey(bot) && BossShortHanded(c, bot, mine.Count))
                     continue;
+                // nor into any of it alone while still young for it: grouped, a few levels past its lowest, or with two
+                // others there or on their way (claude 2026-12-20, HardcoreBotPolicy.EventCompanyOk)
+                if (Hardcore.On && !mine.ContainsKey(bot) && bot.Level < c.Def.Levels[0] + 3)
+                {
+                    Vector3 here = c.Stage != null ? c.Stage.Center : at;
+                    int others = c.PeopleNear(new Point3D((int) here.X, (int) here.Y, (int) here.Z), 3000).Count(p => p != bot) + mine.Count;
+                    if (!HardcoreBotPolicy.EventCompanyOk(true, bot.Group?.MemberCount ?? 1, others))
+                        continue;
+                }
                 double dx = bot.X - at.X, dy = bot.Y - at.Y, d = Math.Sqrt(dx * dx + dy * dy);
                 // a siege's chains (an island assault, its raids) call from anywhere in the region, and come first
                 // (owner's plan: "bots start heading for the staging camp")

@@ -1,4 +1,4 @@
-{
+﻿{
  "zone": 0,
  "region": 1,
  "name": "Camelot Hills",
@@ -181,9 +181,9 @@
       }
      ],
      "safe": [
-      992,
-      810,
-      72.2
+      988,
+      815,
+      72.1
      ],
      "need": 3,
      "channel_s": 3,
@@ -236,28 +236,100 @@
        }
       ]
      },
-     "success": "The last chest is in at the tower. The watch will be paying the farmers back for weeks.",
+     "success": "The last chest is in at the guard tower. Down on the path, Ranulf Blackhand is shouting for his silver.",
      "fail": "The gang has its silver back.",
-     "on_success": "a2",
+     "on_success": "a4",
      "on_fail": "end",
      "reward": {
       "xp_pct": 14,
       "copper_per_level": 100
+     },
+     "goal_name": "the guard tower"
+    },
+    {
+     "id": "a4",
+     "type": "boss",
+     "name": "Ranulf Comes for His Silver",
+     "objective": "Stop Ranulf Blackhand on the path below the guard tower",
+     "announce": "Ranulf Blackhand comes up the path from the hollow with what is left of his gang. \"That's MY silver in that tower!\"",
+     "center": [
+      966,
+      848,
+      64.5
+     ],
+     "radius": 50,
+     "time_s": 900,
+     "boss": {
+      "template": 12310,
+      "name": "Ranulf Blackhand",
+      "level": 10,
+      "size": 70,
+      "pos": [
+       960,
+       862,
+       62.5
+      ],
+      "health_mult": 1.8,
+      "model": 78
+     },
+     "adds": {
+      "every_s": 50,
+      "count": 2,
+      "from": [
+       [
+        940,
+        880,
+        59.1
+       ]
+      ],
+      "mobs": [
+       {
+        "template": 12447,
+        "name": "bandit",
+        "level": [
+         5,
+         8
+        ]
+       },
+       {
+        "template": 12308,
+        "name": "bandit henchman",
+        "level": [
+         9,
+         9
+        ]
+       }
+      ]
+     },
+     "success": "Ranulf Blackhand is down on the tower path. The toll-silver goes back to the farmers it was taken from.",
+     "fail": "Ranulf Blackhand breaks into the tower's store and carries his silver off.",
+     "on_success": "end",
+     "on_fail": "o1",
+     "reward": {
+      "xp_pct": 20,
+      "copper_per_level": 150,
+      "items": [
+       {
+        "id": "nu0_ranulf_blackhand_s_pendant",
+        "gold_chance": 40,
+        "silver_chance": 20
+       }
+      ]
      }
     },
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Gang's Toll at the Crossroads",
-     "objective": "Drive the bandits off the crossroads east of Cotswold",
-     "announce": "Ranulf Blackhand's bandits have put a toll gate across the crossroads east of Cotswold. Nobody passes without paying - in coin or in blood.",
+     "name": "Roadblocks on the Cotswold Road",
+     "objective": "Break the Road Gang's hold on the road south of the Cotswold crossroads",
+     "announce": "The Road Gang has felled trees across the road south of the Cotswold crossroads and set a toll on everyone who comes by.",
      "center": [
-      548,
-      702,
-      52.1
+      568,
+      788,
+      51.8
      ],
-     "radius": 40,
-     "count": 10,
+     "radius": 50,
+     "count": 8,
      "reinforce_s": 90,
      "mobs": [
       {
@@ -285,19 +357,7 @@
        ]
       }
      ],
-     "boss": {
-      "template": 12447,
-      "name": "Toll-Keeper Wat",
-      "level": 10,
-      "pos": [
-       548,
-       702,
-       52.1
-      ],
-      "health_mult": 2,
-      "model": 61
-     },
-     "success": "The bandits are gone from the road. The watch will want their toll gate down.",
+     "success": "The gang's men are cleared off the road - but their roadblocks are still across it.",
      "fail": "",
      "on_success": "o2",
      "on_fail": "o1",
@@ -306,51 +366,83 @@
       "copper_per_level": 100,
       "tokens": 6
      },
-     "displace_m": 0
+     "displace_m": 0,
+     "props": [
+      {
+       "at": [
+        560,
+        754,
+        53.1,
+        3779
+       ],
+       "name": "the gang's roadblock",
+       "model": 32100
+      },
+      {
+       "at": [
+        568,
+        788,
+        51.8,
+        4040
+       ],
+       "name": "the gang's roadblock",
+       "model": 32100
+      },
+      {
+       "at": [
+        578,
+        822,
+        51.8,
+        3709
+       ],
+       "name": "the gang's roadblock",
+       "model": 32100
+      }
+     ]
     },
     {
      "id": "o2",
      "type": "defend",
-     "name": "Set It Right",
-     "objective": "Protect Wainwright Godric, who is pulling down the bandits' toll gate",
-     "announce": "Wainwright Godric is pulling down the toll gate. The bandits are coming back for it!",
+     "name": "Clear the Roadblocks",
+     "objective": "Keep Osric the sawyer alive while he saws through the gang's roadblocks",
+     "announce": "Osric the sawyer has come up from Cotswold with his big saw. \"Clear them off each one and I'll have it in rounds by supper!\"",
      "center": [
-      548,
-      702,
-      52.1
+      568,
+      788,
+      51.8
      ],
-     "radius": 45,
-     "duration_s": 120,
+     "radius": 55,
+     "duration_s": 480,
      "protect": {
-      "name": "Wainwright Godric",
+      "name": "Osric the sawyer",
       "level": 9,
       "pos": [
-       552,
-       706,
-       51.8
+       553,
+       728,
+       52.1
       ],
       "health_mult": 10,
       "model": 33,
       "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
      },
      "waves": {
-      "every_s": 30,
+      "every_s": 45,
       "count": 2,
       "from": [
        [
         600,
-        740,
-        60.1
+        765,
+        59.4
        ],
        [
-        590,
-        660,
-        55.5
+        532,
+        800,
+        58.0
        ],
        [
-        520,
-        650,
-        68.2
+        605,
+        835,
+        51.8
        ]
       ],
       "mobs": [
@@ -378,17 +470,172 @@
          9
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "min": 4,
+       "mob": {
+        "template": 12567,
+        "name": "gang runner",
+        "level": [
+         3,
+         3
+        ]
+       },
+       "say": "A pack of the gang's runners comes whooping out of the trees!"
+      }
      },
-     "thanks": "\"Down it comes! Cotswold's road is free again.\"",
-     "success": "The bandits break and scatter. The crossroads are open again.",
+     "success": "The last roadblock is sawn into rounds. Osric wipes his saw - and looks up the road.",
      "fail": "Wainwright Godric falls, and the bandits take the road back.",
-     "on_success": "end",
+     "on_success": "o3",
      "on_fail": "o1",
      "reward": {
       "xp_pct": 10,
       "copper_per_level": 80,
       "tokens": 4
+     },
+     "repairs": [
+      [
+       560,
+       754,
+       53.1,
+       3779
+      ],
+      [
+       568,
+       788,
+       51.8,
+       4040
+      ],
+      [
+       578,
+       822,
+       51.8,
+       3709
+      ]
+     ],
+     "repair_s": 25,
+     "repair_model": 32100,
+     "repaired_model": 32101,
+     "repair_name": "roadblock",
+     "repaired_name": "sawn-up roadblock",
+     "repair_says": [
+      "Keep them off me - this trunk's green and the saw's slow!",
+      "Hold them back - halfway through this one!",
+      "Watch the trees - they'll come for the saw!"
+     ],
+     "repair_guards": 2,
+     "repair_wave": 2,
+     "repair_wave_says": "The gang comes running to save their {name}!",
+     "mobs": [
+      {
+       "template": 12447,
+       "name": "bandit",
+       "level": [
+        5,
+        8
+       ]
+      },
+      {
+       "template": 12308,
+       "name": "bandit henchman",
+       "level": [
+        9,
+        9
+       ]
+      }
+     ],
+     "hand_on": true
+    },
+    {
+     "id": "o3",
+     "type": "defend",
+     "name": "The Toll-Keeper",
+     "objective": "Keep Osric alive - the gang's toll-keeper has come for him",
+     "announce": "Hob Ironcrook, the gang's toll-keeper, comes down the road with an axe. \"You've cost me a season's tolls, sawyer.\"",
+     "center": [
+      578,
+      822,
+      51.8
+     ],
+     "radius": 50,
+     "duration_s": 360,
+     "boss_after_s": 6,
+     "protect": {
+      "name": "Osric the sawyer",
+      "level": 9,
+      "pos": [
+       578,
+       815,
+       52.2
+      ],
+      "health_mult": 10,
+      "model": 33,
+      "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca"
+     },
+     "boss": {
+      "template": 12311,
+      "name": "Hob Ironcrook",
+      "level": 10,
+      "model": 61,
+      "health_mult": 1.8
+     },
+     "waves": {
+      "every_s": 50,
+      "count": 1,
+      "from": [
+       [
+        605,
+        845,
+        52.1
+       ],
+       [
+        560,
+        850,
+        54.2
+       ]
+      ],
+      "mobs": [
+       {
+        "template": 12447,
+        "name": "bandit",
+        "level": [
+         5,
+         8
+        ]
+       },
+       {
+        "template": 12308,
+        "name": "bandit henchman",
+        "level": [
+         9,
+         9
+        ]
+       }
+      ],
+      "swarm": {
+       "every_n": 3,
+       "min": 4,
+       "mob": {
+        "template": 12567,
+        "name": "gang runner",
+        "level": [
+         3,
+         3
+        ]
+       },
+       "say": "Hob's runners come pelting down the road!"
+      }
+     },
+     "thanks": "\"That's the road open, and the toll-keeper with it. Cotswold owes you.\"",
+     "success": "Hob Ironcrook is down and the Cotswold road is open again.",
+     "fail": "Osric is down. By morning the gang has new trees across the road.",
+     "on_success": "end",
+     "on_fail": "o1",
+     "reward": {
+      "xp_pct": 14,
+      "copper_per_level": 110,
+      "tokens": 6
      }
     }
    ]
@@ -682,15 +929,15 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "The Dead Hold Ludlow's Graveyard",
-     "objective": "Drive the dead out of Ludlow's graveyard",
-     "announce": "The barrow-dead have walked into Ludlow's graveyard and stand among the graves as if they owned them.",
+     "name": "The Dead at Prydwen Bridge",
+     "objective": "Drive the barrow-dead out of the hamlet at the north end of Prydwen bridge",
+     "announce": "The barrow-dead have come down to the hamlet at the north end of Prydwen bridge. Its people are shut in, and the dead walk the lane.",
      "center": [
-      1066,
-      944,
-      51.8
+      916,
+      1196,
+      53.9
      ],
-     "radius": 55,
+     "radius": 40,
      "count": 10,
      "reinforce_s": 90,
      "mobs": [
@@ -724,9 +971,9 @@
       "name": "Large skeleton warleader",
       "level": 12,
       "pos": [
-       1066,
-       944,
-       51.8
+       916,
+       1192,
+       53.9
       ],
       "health_mult": 2
      },
@@ -738,28 +985,29 @@
       "xp_pct": 15,
       "copper_per_level": 100,
       "tokens": 6
-     }
+     },
+     "displace_m": 42
     },
     {
      "id": "o2",
      "type": "defend",
-     "name": "Set It Right",
-     "objective": "Protect Brother Aelred while he blesses the graveyard again",
-     "announce": "Brother Aelred walks the graves with salt and water. The dead are coming back for him!",
+     "name": "Relight the Ward-Fires",
+     "objective": "Keep Brother Aelred alive while he relights the hamlet's ward-fires",
+     "announce": "Brother Aelred goes from ward-fire to ward-fire with a torch and a prayer. The dead are coming back for him!",
      "center": [
-      1066,
-      944,
-      51.8
+      916,
+      1196,
+      53.9
      ],
-     "radius": 55,
-     "duration_s": 120,
+     "radius": 42,
+     "duration_s": 300,
      "protect": {
       "name": "Brother Aelred",
       "level": 11,
       "pos": [
-       1066,
-       950,
-       51.8
+       916,
+       1185,
+       53.9
       ],
       "health_mult": 10,
       "template": 60167630,
@@ -771,19 +1019,19 @@
       "count": 2,
       "from": [
        [
-        1030,
-        910,
-        50.8
+        965,
+        1200,
+        55.3
        ],
        [
-        1105,
-        975,
-        51.8
+        868,
+        1205,
+        55.5
        ],
        [
-        1100,
-        905,
-        52.2
+        935,
+        1160,
+        53.5
        ]
       ],
       "mobs": [
@@ -811,7 +1059,20 @@
          10
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "min": 4,
+       "mob": {
+        "template": 12368,
+        "name": "barrow-bones",
+        "level": [
+         6,
+         6
+        ]
+       },
+       "say": "A rattle of loose bones comes crawling up the lane!"
+      }
      },
      "thanks": "\"Rest now, all of you. Rest.\"",
      "success": "The graveyard is quiet again.",
@@ -822,7 +1083,33 @@
       "xp_pct": 10,
       "copper_per_level": 80,
       "tokens": 4
-     }
+     },
+     "repairs": [
+      [
+       898,
+       1198,
+       54.4
+      ],
+      [
+       932,
+       1192,
+       51.8
+      ],
+      [
+       918,
+       1222,
+       51.8
+      ]
+     ],
+     "repair_s": 15,
+     "repair_model": 32093,
+     "repaired_model": 32094,
+     "repair_name": "cold ward-fire",
+     "repaired_name": "ward-fire",
+     "repair_says": [
+      "Hold them back while the fire takes!",
+      "Light against the dark - just a moment more!"
+     ]
     }
    ],
    "start_any": [
@@ -1230,9 +1517,9 @@
       "name": "Dragon ant worker warleader",
       "level": 9,
       "pos": [
-       766,
-       496,
-       57.6
+       612,
+       640,
+       54.9
       ],
       "health_mult": 2
      },
@@ -1250,7 +1537,7 @@
      "id": "o2",
      "type": "defend",
      "name": "Set It Right",
-     "objective": "Protect the farmhand while he stops up the ants' holes in the field",
+     "objective": "Keep the farmhand alive while he stops up the ants' holes in the barley",
      "announce": "A farmhand is shovelling earth into the ants' holes. More are digging up under him!",
      "center": [
       612,
@@ -1258,7 +1545,7 @@
       54.9
      ],
      "radius": 45,
-     "duration_s": 120,
+     "duration_s": 300,
      "protect": {
       "name": "a Cotswold farmhand",
       "level": 8,
@@ -1277,19 +1564,19 @@
       "count": 2,
       "from": [
        [
-        650,
-        600,
-        57.2
+        598,
+        624,
+        55.2
        ],
        [
-        660,
-        680,
-        55.7
+        628,
+        648,
+        54.7
        ],
        [
-        570,
-        670,
-        54.9
+        604,
+        662,
+        55.4
        ]
       ],
       "mobs": [
@@ -1317,9 +1604,22 @@
          8
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "min": 4,
+       "mob": {
+        "template": 12082,
+        "name": "dragon ant hatchling",
+        "level": [
+         4,
+         4
+        ]
+       },
+       "say": "The holes spit out a swarm of hatchlings!"
+      }
      },
-     "thanks": "\"That's done - the road to Cotswold Village is safe again. Thank you.\"",
+     "thanks": "\"That's the last hole stopped. Gronyr's barley might see a harvest yet.\"",
      "success": "The dragon ant workers break and scatter. The road to Cotswold Village is open again.",
      "fail": "Roadwarden Edith falls, and the dragon ant workers take the road back.",
      "on_success": "end",
@@ -1328,7 +1628,53 @@
       "xp_pct": 10,
       "copper_per_level": 80,
       "tokens": 4
-     }
+     },
+     "repairs": [
+      [
+       598,
+       624,
+       55.2
+      ],
+      [
+       628,
+       648,
+       54.7
+      ],
+      [
+       604,
+       662,
+       55.4
+      ]
+     ],
+     "repair_s": 18,
+     "repair_model": 32102,
+     "repaired_model": 32103,
+     "repair_name": "ant hole",
+     "repaired_name": "stopped-up ant hole",
+     "repair_says": [
+      "Keep them off me while I fill this one!",
+      "Earth and stones - that'll hold them!"
+     ],
+     "repair_wave": 2,
+     "repair_wave_says": "Ants boil up out of the {name}!",
+     "mobs": [
+      {
+       "template": 12082,
+       "name": "dragon ant worker",
+       "level": [
+        5,
+        5
+       ]
+      },
+      {
+       "template": 12081,
+       "name": "dragon ant soldier",
+       "level": [
+        7,
+        7
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1517,8 +1863,8 @@
       }
      ],
      "safe": [
-      775,
-      798,
+      782,
+      806,
       53.8
      ],
      "waves": {
@@ -1550,20 +1896,21 @@
      "reward": {
       "xp_pct": 12,
       "copper_per_level": 80
-     }
+     },
+     "goal_name": "Fluvon's farm"
     },
     {
      "id": "g3",
      "type": "boss",
-     "name": "Old Knotbark",
-     "objective": "Defeat Old Knotbark",
-     "announce": "Old Knotbark stands at the spriggarn thicket. Bring friends.",
+     "name": "Old Knotbark Comes for the Sheaves",
+     "objective": "Stop Old Knotbark at Fluvon's fence",
+     "announce": "Old Knotbark himself comes stomping down from the thicket after his stolen sheaves - he's at Fluvon's fence!",
      "center": [
-      866,
-      770,
-      54.2
+      797,
+      795,
+      53.8
      ],
-     "radius": 70,
+     "radius": 50,
      "time_s": 1200,
      "boss": {
       "template": 12226,
@@ -1571,9 +1918,9 @@
       "level": 4,
       "size": 67,
       "pos": [
-       866,
-       770,
-       54.2
+       812,
+       786,
+       53.8
       ],
       "health_mult": 1.8
      },
@@ -1651,9 +1998,9 @@
       "name": "Spriggarn warleader",
       "level": 4,
       "pos": [
-       480,
-       919,
-       61.6
+       772,
+       800,
+       53.9
       ],
       "health_mult": 2
      },
@@ -1670,16 +2017,16 @@
     {
      "id": "o2",
      "type": "defend",
-     "name": "Set It Right",
-     "objective": "Protect Fluvon while he mends the barn door they broke",
-     "announce": "Fluvon is nailing his barn door back on. The spriggarns want it off again!",
+     "name": "Mend the Fences",
+     "objective": "Keep Fluvon alive while he mends the fences the spriggarns tore down",
+     "announce": "Fluvon is out with a mallet and new rails. The spriggarns are already coming back for the gaps!",
      "center": [
       775,
       798,
       53.8
      ],
      "radius": 40,
-     "duration_s": 120,
+     "duration_s": 300,
      "protect": {
       "name": "Fluvon",
       "level": 3,
@@ -1730,9 +2077,22 @@
          3
         ]
        }
-      ]
+      ],
+      "swarm": {
+       "every_n": 3,
+       "min": 4,
+       "mob": {
+        "template": 12401,
+        "name": "spriggarn scamp",
+        "level": [
+         1,
+         1
+        ]
+       },
+       "say": "A swarm of spriggarn scamps comes tumbling over the fields!"
+      }
      },
-     "thanks": "\"That's done - the road to Cotswold Village is safe again. Thank you.\"",
+     "thanks": "\"Fences up, sheaves in. Thank you - I'd have lost the whole farm.\"",
      "success": "The spriggarns break and scatter. The road to Cotswold Village is open again.",
      "fail": "Roadwarden Edith falls, and the spriggarns take the road back.",
      "on_success": "end",
@@ -1741,7 +2101,36 @@
       "xp_pct": 10,
       "copper_per_level": 80,
       "tokens": 4
-     }
+     },
+     "repairs": [
+      [
+       758,
+       782,
+       54.2,
+       300
+      ],
+      [
+       792,
+       786,
+       53.9,
+       1200
+      ],
+      [
+       786,
+       818,
+       53.9,
+       2400
+      ]
+     ],
+     "repair_s": 15,
+     "repair_model": 32104,
+     "repaired_model": 32105,
+     "repair_name": "broken fence",
+     "repaired_name": "mended fence",
+     "repair_says": [
+      "Hold them off - two more rails and this one's done!",
+      "Keep the little devils off me!"
+     ]
     }
    ]
   },
@@ -2673,15 +3062,15 @@
     {
      "id": "o1",
      "type": "occupy",
-     "name": "Demons on the Prydwen Road",
-     "objective": "Drive the demons off the road south of Prydwen bridge",
-     "announce": "Things from Darkness Falls stand on the road south of Prydwen bridge, and nothing gets past them.",
+     "name": "The Demons Hold the Door",
+     "objective": "Drive the demons back from the door to Darkness Falls",
+     "announce": "The door to Darkness Falls stands open, and the demons hold the ruin round it.",
      "center": [
-      912,
-      1368,
-      53.8
+      1262,
+      1318,
+      74.0
      ],
-     "radius": 40,
+     "radius": 50,
      "count": 10,
      "reinforce_s": 90,
      "mobs": [
@@ -2708,9 +3097,9 @@
       "level": 14,
       "health_mult": 2,
       "pos": [
-       912,
-       1368,
-       53.8
+       1262,
+       1318,
+       74.0
       ]
      },
      "success": "The road is clear again.",
@@ -2751,19 +3140,20 @@
     {
      "id": "t1",
      "type": "rescue",
-     "name": "Out of the Cages",
-     "objective": "Open the bandits' cages and get the travellers down to the guard tower",
-     "announce": "The ridge bandits have caged three travellers they took on the north road - they mean to ransom them. Break the cages and get them down to the guard tower!",
+     "keys": true,
+     "hand_on": true,
+     "name": "The Locked Cages",
+     "objective": "Take the cage keys off the bandit jailers and unlock the three cages",
+     "announce": "The ridge bandits have three travellers from the north road locked in cages to sell back to their families. Each jailer carries a cage key - take them, and let them out!",
      "center": [
-      985,
-      535,
-      58.1
+      980,
+      538,
+      57.0
      ],
      "radius": 55,
      "time_s": 900,
-     "channel_s": 4,
-     "need": 2,
-     "alive": 2,
+     "channel_s": 3,
+     "alive": 1,
      "mobs": [
       {
        "template": 12447,
@@ -2782,30 +3172,41 @@
        ]
       }
      ],
+     "keeper": {
+      "template": 12308,
+      "name": "bandit jailer",
+      "level": [
+       8,
+       9
+      ]
+     },
      "marks": [
       {
        "at": [
-        972,
-        522,
-        55.5
+        975,
+        515,
+        55.6
        ],
-       "name": "bandits' cage"
+       "name": "bandits' cage",
+       "who": "Old Mother Gwenna"
+      },
+      {
+       "at": [
+        974,
+        541,
+        56.0
+       ],
+       "name": "bandits' cage",
+       "who": "Tamsin the pedlar"
       },
       {
        "at": [
         986,
-        552,
+        562,
         57.8
        ],
-       "name": "bandits' cage"
-      },
-      {
-       "at": [
-        998,
-        532,
-        61.8
-       ],
-       "name": "bandits' cage"
+       "name": "bandits' cage",
+       "who": "Brother Huw"
       }
      ],
      "captive": {
@@ -2816,73 +3217,90 @@
       "equipment": "7f91bd50-fc6b-4114-970c-b84ed21702ca",
       "health_mult": 3
      },
+     "need": 2,
      "safe": [
-      992,
-      810,
-      72.2
+      985,
+      815,
+      72.1
      ],
-     "waves": {
-      "every_s": 30,
-      "count": 2,
-      "mobs": [
-       {
-        "template": 12447,
-        "name": "bandit",
-        "level": [
-         5,
-         8
-        ]
-       },
-       {
-        "template": 12308,
-        "name": "bandit henchman",
-        "level": [
-         9,
-         9
-        ]
-       }
-      ]
-     },
-     "thanks": "\"The tower! Bless you - I thought they'd sell me back to my own family.\"",
-     "success": "The travellers are safe at the guard tower. Up on the ridge, the bandits' captain is roaring for his ransom.",
-     "fail": "The bandits have their prisoners back.",
-     "next_any": [
-      "t2",
-      "end"
-     ],
+     "goal_name": "the guard tower",
+     "success": "The cages are open. Now they have to get down off the ridge alive.",
+     "fail": "The bandits have dragged their prisoners off over the ridge.",
+     "on_success": "t2",
      "on_fail": "end",
      "reward": {
-      "xp_pct": 14,
+      "xp_pct": 12,
       "copper_per_level": 90
      }
     },
     {
      "id": "t2",
-     "type": "boss",
-     "name": "Black Edric",
-     "objective": "Defeat Black Edric, the ridge bandits' captain",
-     "announce": "Black Edric comes out of his tent with a sword in each hand. \"That was a month's ransom you just let walk.\"",
+     "type": "lead",
+     "name": "The Road to the Tower",
+     "objective": "Lead the freed travellers down to the guard tower - stay close to them",
+     "announce": "The freed travellers huddle together. \"The guard tower - get us to the guard tower!\"",
      "center": [
-      985,
-      535,
-      58.1
+      975,
+      548,
+      55.9
      ],
-     "radius": 60,
+     "radius": 45,
      "time_s": 900,
-     "boss": {
-      "template": 12311,
-      "name": "Black Edric",
-      "level": 9,
-      "pos": [
-       985,
-       535,
-       58.1
+     "need": 2,
+     "follow_m": 24,
+     "path": [
+      [
+       958,
+       565,
+       52.8
       ],
-      "health_mult": 1.6
-     },
-     "adds": {
-      "every_s": 60,
+      [
+       955,
+       625,
+       53.4
+      ],
+      [
+       946,
+       700,
+       57.4
+      ],
+      [
+       951,
+       765,
+       56.6
+      ]
+     ],
+     "safe": [
+      985,
+      815,
+      72.1
+     ],
+     "goal_name": "the guard tower",
+     "waves": {
+      "every_s": 40,
       "count": 2,
+      "from": [
+       [
+        925,
+        600,
+        57.0
+       ],
+       [
+        990,
+        655,
+        59.2
+       ],
+       [
+        920,
+        720,
+        59.1
+       ],
+       [
+        985,
+        750,
+        64.4
+       ]
+      ],
       "mobs": [
        {
         "template": 12447,
@@ -2902,8 +3320,10 @@
        }
       ]
      },
-     "success": "Black Edric is down. Nobody will be ransomed off this ridge again.",
-     "fail": "Black Edric slips away over the ridge.",
+     "repair_wave_says": "The ridge bandits come down through the trees after the travellers!",
+     "thanks": "\"The tower! Bless you - I thought they'd sell me back to my own family.\"",
+     "success": "The travellers are safe at the guard tower.",
+     "fail": "The bandits have their prisoners back.",
      "on_success": "end",
      "on_fail": "end",
      "reward": {
@@ -3107,7 +3527,7 @@
     1500,
     2400
    ],
-   "start": "v1",
+   "start": "v2",
    "when": {
     "weather": [
      "wet",
@@ -3118,15 +3538,71 @@
    },
    "stages": [
     {
+     "id": "v2",
+     "type": "boss",
+     "name": "The Swollen River",
+     "objective": "Defeat the great river sprite tearing at the wrecked barge",
+     "announce": "A barge has broken up below the keep, and something huge is tearing at the wreck - a river sprite as tall as a man, angry at the rain.",
+     "center": [
+      700,
+      1252,
+      54.7
+     ],
+     "radius": 60,
+     "time_s": 900,
+     "boss": {
+      "template": 12386,
+      "name": "Swell-Mother",
+      "level": 10,
+      "size": 80,
+      "pos": [
+       700,
+       1252,
+       54.7
+      ],
+      "health_mult": 1.8
+     },
+     "adds": {
+      "every_s": 50,
+      "count": 2,
+      "mobs": [
+       {
+        "template": 12387,
+        "name": "river spriteling",
+        "level": [
+         5,
+         6
+        ]
+       },
+       {
+        "template": 12386,
+        "name": "river sprite",
+        "level": [
+         7,
+         8
+        ]
+       }
+      ]
+     },
+     "success": "The Swell-Mother sinks back into the brown water. The barge's cargo is still strewn along the bank.",
+     "fail": "The Swell-Mother takes back the river bank.",
+     "on_success": "v1",
+     "on_fail": "end",
+     "reward": {
+      "xp_pct": 16,
+      "copper_per_level": 110
+     }
+    },
+    {
      "id": "v1",
      "type": "carry",
      "name": "Save the Cargo",
      "objective": "Carry the barge's cargo up from the riverbank into the keep",
-     "announce": "A Prydwen barge has broken up in the storm, and its cargo is strewn along the bank below the keep. Get it inside before the river - or the things in it - take it!",
+     "announce": "The wreck's cargo lies strewn along the bank. Carry it up into Prydwen Keep before the river - or what is in it - takes it!",
      "center": [
-      665,
-      1256,
-      53.8
+      700,
+      1255,
+      54.6
      ],
      "radius": 70,
      "time_s": 900,
@@ -3179,8 +3655,8 @@
      ],
      "safe": [
       634,
-      1186,
-      72.5
+      1190,
+      72.6
      ],
      "waves": {
       "every_s": 30,
@@ -3214,72 +3690,13 @@
      },
      "success": "The cargo is in. The bargemaster will owe you a drink for life.",
      "fail": "The river takes the last of it.",
-     "next_any": [
-      "v2",
-      "end",
-      "end"
-     ],
      "on_fail": "end",
      "reward": {
       "xp_pct": 14,
       "copper_per_level": 90
-     }
-    },
-    {
-     "id": "v2",
-     "type": "boss",
-     "name": "The Swollen River",
-     "objective": "Defeat the great river sprite the storm woke",
-     "announce": "Something huge rises out of the brown water - a river sprite as tall as a man, angry at the rain.",
-     "center": [
-      700,
-      1252,
-      54.7
-     ],
-     "radius": 60,
-     "time_s": 900,
-     "boss": {
-      "template": 12386,
-      "name": "Swell-Mother",
-      "level": 10,
-      "size": 80,
-      "pos": [
-       700,
-       1252,
-       54.7
-      ],
-      "health_mult": 1.8
      },
-     "adds": {
-      "every_s": 50,
-      "count": 2,
-      "mobs": [
-       {
-        "template": 12387,
-        "name": "river spriteling",
-        "level": [
-         5,
-         6
-        ]
-       },
-       {
-        "template": 12386,
-        "name": "river sprite",
-        "level": [
-         7,
-         8
-        ]
-       }
-      ]
-     },
-     "success": "The Swell-Mother sinks back into the river. The water is already going down.",
-     "fail": "The Swell-Mother takes back the river bank.",
-     "on_success": "end",
-     "on_fail": "end",
-     "reward": {
-      "xp_pct": 16,
-      "copper_per_level": 110
-     }
+     "goal_name": "Prydwen Keep",
+     "on_success": "end"
     }
    ]
   },

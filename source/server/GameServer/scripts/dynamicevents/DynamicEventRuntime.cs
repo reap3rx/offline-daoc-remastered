@@ -21,13 +21,23 @@ namespace DOL.GS.DynamicEvents
         public double ConHealth = 1;                 // a boss's health within its con, by head count (EventCons)
         public bool ConLocked;                       // its con settled as its fight started
         public bool Swarmling;                       // one of a swarm wave: many, weak (StageRuntime.SpawnSwarm)
+        public bool Untouchable;                     // a captive behind bars (a rescue with keys): nobody's blows reach them
 
         public bool IsEnemy => Role is EventRole.Hostile or EventRole.Boss;
         public override int MaxHealth => (int) Math.Max(1, base.MaxHealth * HealthMult);
         public override bool CanDropLoot => Role == EventRole.Boss;
 
+        public override void Notify(DOLEvent e, object sender, EventArgs args)
+        {
+            base.Notify(e, sender, args);
+            if (e == GameLivingEvent.EnemyHealed && args is EnemyHealedEventArgs h && IsEnemy && Stage != null)
+                Stage.OnHealed(h.Enemy, h.HealSource, h.HealAmount);
+        }
+
         public override void TakeDamage(GameObject source, eDamageType damageType, int damageAmount, int criticalAmount)
         {
+            if (Untouchable)
+                return;
             base.TakeDamage(source, damageType, damageAmount, criticalAmount);
             Stage?.OnDamaged(this, source, damageAmount + criticalAmount);
         }
@@ -270,6 +280,8 @@ namespace DOL.GS.DynamicEvents
         public long LastOutcomeUntil;
         public EventNpc Giver;
         public readonly List<EventNpc> Guards = new();
+        public readonly List<EventNpc> Handed = new();
+        public readonly HashSet<GameLiving> Contributors = new();   // did something in an earlier stage of this run     // a won stage's people going on into the next (StageDef.HandOn)
         public long GiverReadyAt;
         public ushort GiverHeading;
         bool _running;
@@ -557,6 +569,16 @@ namespace DOL.GS.DynamicEvents
             Stage?.Finish(false);
             Stage = null;
             PendingId = null;
+            foreach (EventNpc h in Handed)                // (handed on to a stage that never came: home they go)
+                if (h != null && h.ObjectState == GameObject.eObjectState.Active)
+                {
+                    if (outcome == "success" && h.IsAlive)
+                        Lingering.Add((h, now + 20_000));
+                    else
+                        h.RemoveFromWorld();
+                }
+            Handed.Clear();
+            Contributors.Clear();
             Hostages.Release(this);                     // (claude 2026-12-11, bug doc: captured towns) freed
             RestoreDisplaced();
             RestoreHeld();
@@ -1140,6 +1162,7 @@ namespace DOL.GS.DynamicEvents
             Scale = ComputeScale();
             Chain.HoldResidents(HoldAreas(Def, Center, p => Chain.ToWorld(p)));
             _nextHold = _now + 5000;
+            PlaceProps();                                // (DynamicEventLead.cs: what stands while it runs)
             switch (Def.Type)
             {
                 case "cull":
@@ -1158,10 +1181,18 @@ namespace DOL.GS.DynamicEvents
                         _leadNext = 0;
                     }
                     else
-                        Protect = SpawnNpc(Def.Protect, EventRole.Protect);
+                        Protect = TakeHanded().FirstOrDefault() ?? SpawnNpc(Def.Protect, EventRole.Protect);
                     _nextWave = _now + 8000;
                     if (Def.Repairs.Count > 0)
+                    {
                         PlaceRepairs();
+                        PostRepairGuards();
+                    }
+                    if (Def.Boss != null)
+                        _bossDue = _now + 1000L * Math.Max(0, Def.BossAfterS);
+                    break;
+                case "lead":
+                    StartLead();                         // (DynamicEventLead.cs: the freed walk home with you)
                     break;
                 case "boss":
                     Boss = SpawnNpc(Def.Boss, EventRole.Boss);
@@ -1224,9 +1255,17 @@ namespace DOL.GS.DynamicEvents
                     break;
                 default:
                     if (IsMarkType(Def.Type))
+                    {
                         StartMarks();            // (DynamicEventMarks.cs: rescue, beacons, carry, track, disrupt, burn)
+                        if (KeysRescue)
+                            StartKeys();
+                    }
                     break;
             }
+            foreach (EventNpc h in Chain.Handed)         // (handed on to a stage with no use for them)
+                if (h != null && h.ObjectState == GameObject.eObjectState.Active)
+                    Chain.Lingering.Add((h, _now + 15_000));
+            Chain.Handed.Clear();
             LeadPartyHere();
             Announce(Def.Announce, true);
             // the bots there say something - and call the zone when there are few hands (AutonomousWorldTalk)
@@ -1239,7 +1278,7 @@ namespace DOL.GS.DynamicEvents
             _now = now;
             if (now >= _nextWardSay)
             {
-                _nextWardSay = now + 4000;
+                _nextWardSay = now + 2000;
                 SayWards();
             }
             if (Boss != null && !Boss.ConLocked && Boss.IsAlive && (Boss.InCombat || (Boss.Brain as StandardMobBrain)?.HasAggro == true))
@@ -1284,7 +1323,12 @@ namespace DOL.GS.DynamicEvents
                             DynamicEventManager.Trace($"{h.Name}: {h.GetDistanceTo(Protect) / 40:0} m from {Protect?.Name}, moving {h.IsMoving}, " +
                                 $"{(h.Brain as StandardMobBrain)?.FSM?.GetCurrentState()?.StateType}, aggro {(h.Brain as StandardMobBrain)?.HasAggro}, target {h.TargetObject?.Name}");
                     if (Protect == null || !Protect.IsAlive) { Outcome = StageOutcome.Fail; return; }
-                    if (_repairs.Count > 0)
+                    if (Def.Boss != null)
+                    {
+                        if (TickDefendBoss()) return;        // (the toll-keeper comes for him: beaten, it's won)
+                        if (Elapsed >= Def.DurationS) { Outcome = StageOutcome.Fail; return; }
+                    }
+                    else if (_repairs.Count > 0)
                     {
                         if (TickRepairs()) { Outcome = StageOutcome.Success; return; }
                         if (Elapsed >= Def.DurationS) { Outcome = StageOutcome.Fail; return; }
@@ -1383,6 +1427,9 @@ namespace DOL.GS.DynamicEvents
                     break;
                 case "escort":
                     TickEscort();
+                    break;
+                case "lead":
+                    TickLead();
                     break;
                 case "gather":
                 {
@@ -1560,7 +1607,8 @@ namespace DOL.GS.DynamicEvents
                 var thing = new GameStaticItem
                 {
                     Model = Def.RepairModel, Name = Def.RepairName, X = (int) at.X, Y = (int) at.Y, Z = (int) at.Z,
-                    Heading = (ushort) Util.Random(0, 4095), CurrentRegion = Chain.Region,
+                    // (a fourth number: its heading - a roadblock lies across its road)
+                    Heading = (ushort) (p.Length >= 4 ? (int) p[3] % 4096 : Util.Random(0, 4095)), CurrentRegion = Chain.Region,
                 };
                 if (thing.AddToWorld())
                 {
@@ -1608,9 +1656,24 @@ namespace DOL.GS.DynamicEvents
                 Protect.StopMoving();
                 Protect.TurnTo(thing);
                 _repairDone = _now + 1000L * Def.RepairS;
+                RepairBegun(thing);                      // (DynamicEventLead.cs: its owners come running)
                 string say = Def.RepairSays.Count > 0 ? Def.RepairSays[Util.Random(Def.RepairSays.Count - 1)]
                     : "Keep them off me while I get this one back on its wheels!";
                 NpcSpeech.Say(Protect, say);
+                return false;
+            }
+            // its guards still at it: he waits back from it until they're cleared off (owner 2026-12-19: blocks
+            // "guarded by bandits, and you escort a Sawyer or someone in to destroy each road block")
+            if (FoesAt(thing) && !Protect.IsWithinRadius(thing, 900))
+            {
+                if (Protect.IsMoving)
+                    Protect.StopMoving();
+                if (_now >= _repairNextPath)
+                {
+                    _repairNextPath = _now + 12_000;
+                    NpcSpeech.Say(Protect, $"Clear them off the {thing.Name} and I'll get to work on it!");
+                }
+                _repairStuckSince = 0;
                 return false;
             }
             double dist = Protect.GetDistanceTo(thing);
@@ -1676,6 +1739,23 @@ namespace DOL.GS.DynamicEvents
                 Announce(text, false);
             try { AutonomousWorldTalk.OnEventStage(Chain, this, Outcome == StageOutcome.Success); }
             catch (Exception) { }
+            foreach (var kv in _credit)
+                if (kv.Value > 0)
+                    Chain.Contributors.Add(kv.Key);
+            var handed = won ? HandedOn() : new List<EventNpc>();
+            foreach (EventNpc h in handed)
+            {
+                h.Stage = null;
+                h.StopMoving();
+                if (h.Brain is EventAllyBrain hb)
+                {
+                    hb.Steered = true;
+                    hb.ClearAggroList();
+                }
+                Chain.Handed.Add(h);
+                Spawned.Remove(h);
+            }
+            ClearProps(won);
             foreach (EventNpc n in Spawned.ToList())
             {
                 n.Stage = null;
@@ -1707,9 +1787,11 @@ namespace DOL.GS.DynamicEvents
         public double Progress => Def.Type switch
         {
             "cull" => Math.Min(1.0, Kills / (double) Math.Max(1, Def.Kill)),
+            "defend" when Def.Boss != null => Boss == null ? 0.0 : 1.0 - Boss.Health / (double) Math.Max(1, Boss.MaxHealth),
             "defend" => _repairs.Count > 0 ? _repairAt / (double) _repairs.Count : Math.Min(1.0, Elapsed / (double) Math.Max(1, Def.DurationS)),
             "boss" => Boss == null ? 1.0 : 1.0 - Boss.Health / (double) Math.Max(1, Boss.MaxHealth),
             "escort" => Math.Min(1.0, _pathIndex / (double) Math.Max(1, Def.Path.Count)),
+            "lead" => LeadProgress,
             "occupy" => 1.0 - Math.Min(1.0, Spawned.Count(n => n.IsAlive && n.IsEnemy) / (double) Math.Max(1, Def.Count + (Def.Boss != null ? 1 : 0))),
             "gather" or "clash" => Math.Min(1.0, Kills / (double) Math.Max(1, Def.Kill)),
             "intercept" => Math.Min(1.0, _pathIndex / (double) Math.Max(1, Def.Path.Count)),
@@ -1725,6 +1807,8 @@ namespace DOL.GS.DynamicEvents
         {
             "cull" => $"{Kills} / {Def.Kill} defeated" + (Def.Drops != null ? $" - {_dropsPicked} / {Math.Max(1, Def.Need)} {Def.Drops.Node?.Name ?? "found"}" : ""),
             var t when IsMarkType(t) => MarksLine,
+            "lead" => LeadLine,
+            "defend" when Def.Boss != null && Boss != null => $"{Boss.Name}: {Boss.HealthPercent}% health" + (Protect != null ? $" - {Protect.Name}: {Protect.HealthPercent}%" : ""),
             "defend" => Protect != null ? $"{Protect.Name}: {Protect.HealthPercent}% health" +
                 (_repairs.Count > 0 ? $" - {_repairAt} / {_repairs.Count} {Def.RepairName}s set right" : "") : "",
             "boss" => Boss != null ? $"{Boss.Name}: {Boss.HealthPercent}% health" : "",
@@ -2187,6 +2271,25 @@ namespace DOL.GS.DynamicEvents
                 _credit[who] = (_credit.TryGetValue(who, out double c) ? c : 0) + amount;
         }
 
+        /// <summary>One of the event's monsters' foes was healed (GameLivingEvent.EnemyHealed, EventNpc.Notify): the healer
+        /// did their part if the one healed did theirs - or is one the event has you keep alive.</summary>
+        public void OnHealed(GameLiving healed, GameObject source, int amount)
+        {
+            if (amount <= 0 || healed == null)
+                return;
+            GameLiving who = Credit(source);
+            if (who is not (GamePlayer or GameBot))
+                return;
+            bool counts = healed is EventNpc { IsEnemy: false } || (_credit.TryGetValue(healed, out double hc) && hc > 0)
+                || Chain.Contributors.Contains(healed);
+            if (counts)
+                _credit[who] = (_credit.TryGetValue(who, out double c) ? c : 0) + amount;
+        }
+
+        /// <summary>Has done their part in this run of the chain: this stage or an earlier one.</summary>
+        public bool Contributed(GameLiving l) =>
+            l != null && ((_credit.TryGetValue(l, out double c) && c > 0) || Chain.Contributors.Contains(l));
+
         public void OnDied(EventNpc npc, GameObject killer)
         {
             if (!npc.IsEnemy)
@@ -2196,6 +2299,8 @@ namespace DOL.GS.DynamicEvents
                 Kills++;
             if (Def.Type == "cull")
                 MaybeDrop(npc);
+            if (KeysRescue)
+                KeeperDied(npc, killer);
             if (who is GamePlayer || who is GameBot)
                 _credit[who] = (_credit.TryGetValue(who, out double c) ? c : 0) + npc.MaxHealth * 0.1;
         }
@@ -2289,9 +2394,10 @@ namespace DOL.GS.DynamicEvents
         /// at your level where it has level versions. Bots are paid as players are.</summary>
         void GiveRewards()
         {
-            var people = new HashSet<GameLiving>(_presence.Where(kv => kv.Value >= 15).Select(kv => kv.Key));
-            foreach (GameLiving who in _credit.Keys)
-                people.Add(who);
+            // only those who did something - hurt its monsters, healed one who did, carried, freed, lit (owner 2026-12-19:
+            // "You shouldn't count as participating in an event at all unless you've contributed in some way ... This
+            // should apply to getting participation experience as well") - standing about in its circle earns nothing
+            var people = new HashSet<GameLiving>(_credit.Where(kv => kv.Value > 0).Select(kv => kv.Key));
             double best = _credit.Count > 0 ? _credit.Values.Max() : 0;
             RewardDef r = Def.Reward;
             var items = new List<ItemRewardDef>(r.Items ?? new List<ItemRewardDef>());
@@ -2322,7 +2428,7 @@ namespace DOL.GS.DynamicEvents
                         if (chance > 0 && Util.Chance(chance))
                             share.Items.Add(it.Id);
                     }
-                Chain.SpoilsAt = Center;
+                Chain.SpoilsAt = SpoilsSpot();           // (where it ended: Safe for a carry or the road home)
                 if (who is GameBot bot)
                 {
                     if (xp > 0 && bot.Level < 50)
@@ -2399,6 +2505,15 @@ namespace DOL.GS.DynamicEvents
             // and the stage's boss, a crest over its head (owner 2026-12-08: "a boss marker over the event boss' head for
             // those stages along with the guard icon you already made")
             int boss = Boss != null && Boss.IsAlive && Boss.ObjectState == GameObject.eObjectState.Active ? Boss.ObjectID : 0;
+            foreach (EventNpc f in _followers.Concat(_freed))  // (the freed on the road home: a shield over each)
+                if (f.IsAlive && f.ObjectState == GameObject.eObjectState.Active && !oids.Contains(f.ObjectID))
+                    oids.Add(f.ObjectID);
+            // who carries the stage's things off, holds a key, bears one (owner 2026-12-19: "you should get a glow or flag
+            // UI icon or something to help identify who has the flag, so you know who to defend")
+            var carriers = CarrierMarks();
+            if (carriers.Count > 0)
+                foreach (GamePlayer p in Chain.PlayersInZone().Where(p => InArea(p) || IsCarrying(p) || HoldsKey(p)))
+                    NewClient.Send(p, "#EVCARRY|" + string.Join(",", carriers));
             if (oids.Count == 0 && boss == 0)
                 return;
             foreach (GamePlayer p in Chain.PlayersInZone().Where(InArea))

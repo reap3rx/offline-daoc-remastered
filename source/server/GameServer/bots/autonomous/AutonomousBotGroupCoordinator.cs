@@ -1417,11 +1417,12 @@ public static partial class AutonomousBotGroupCoordinator
             ClearMetadata(bot, true);
             if (group != null && Sessions.TryGetValue(group, out Session session))
             {
-                if (!session.ProcessingAttendanceRemovals && !session.Ending &&
-                    session.ObjectiveKind == eAutonomousObjectiveKind.GroupPve)
+                if (session.ObjectiveKind == eAutonomousObjectiveKind.GroupPve)
                 {
-                    FinishGroupTask(session, $"{bot.Name} left the locked PvE party");
-                    return;
+                    // One leaver no longer dissolves the party; two or more carry on.
+                    session.PveRoles.Remove(MemberKey(bot));
+                    if (session.Puller == bot)
+                        session.Puller = null;
                 }
                 if (!session.ProcessingAttendanceRemovals && BotMembers(group).Length < 2)
                     FinishGroupTask(session, "A member left and fewer than two active bots remain");
@@ -1515,6 +1516,9 @@ public static partial class AutonomousBotGroupCoordinator
             FinishGroupTask(expired, AutonomousRealmRaid.TryConsumeRelease(expired.Group, out string releaseReason)
                 ? releaseReason : "Shared group task expired");
 
+        if (objectiveKind == eAutonomousObjectiveKind.GroupPve)
+            TryMergePveGroups();
+
         GameBot[] activeRoster = AutonomousBotRegistry.Snapshot()
             .Where(bot => !bot.IsTemporaryGroupHelper && AutonomousObjectiveAssignments.Is(bot, objectiveKind))
             .ToArray();
@@ -1581,7 +1585,7 @@ public static partial class AutonomousBotGroupCoordinator
                 : 0));
             // PvE prefers a full eight, but a region short on healers or tanks
             // may start a smaller viable party (see PveRosterTemplates).
-            int minimumRequired = objectiveKind == eAutonomousObjectiveKind.GroupPve ? MinimumPveFormationSize : 2;
+            int minimumRequired = 2;
             if (largestAllowed < minimumRequired)
             {
                 // One realm's full reserve must not prevent a later realm from
@@ -1616,8 +1620,11 @@ public static partial class AutonomousBotGroupCoordinator
             GameBot[] compatible;
             if (objectiveKind == eAutonomousObjectiveKind.GroupPve)
             {
+                // Not picky: a full role roster is preferred, but any nearby
+                // two to four of similar level will do. Parties grow by merging.
                 if (!TryBuildPveRoster(leader, compatiblePool, out compatible, out pveRoles,
-                        MinimumPveFormationSize, largestAllowed))
+                        MinimumPveFormationSize, largestAllowed) &&
+                    !TryBuildFlexiblePveParty(leader, compatiblePool, largestAllowed, out compatible, out pveRoles))
                     continue;
                 rolledSize = compatible.Length + 1;
             }
@@ -1709,9 +1716,14 @@ public static partial class AutonomousBotGroupCoordinator
         if (objectiveKind == eAutonomousObjectiveKind.GroupPve && session.PveRoles.Count == 0)
         {
             GameBot[] exact = BotMembers(group);
-            if (!(raidStaging != null ? TryAssignExpeditionRoles(exact, leader, out Dictionary<long, BotPveGroupRole> roles) :
-                TryAssignExactPveRoles(exact, leader, out roles)))
-                return null;
+            Dictionary<long, BotPveGroupRole> roles;
+            if (raidStaging != null ? !TryAssignExpeditionRoles(exact, leader, out roles) :
+                !TryAssignExactPveRoles(exact, leader, out roles))
+            {
+                if (raidStaging != null || exact.Length < 2 || exact.Length > 8)
+                    return null;
+                roles = FlexiblePveRoles(exact, null);
+            }
             foreach ((long key, BotPveGroupRole role) in roles)
                 session.PveRoles[key] = role;
             session.Puller = ChooseLockedPvePuller(session, exact);
@@ -2283,14 +2295,9 @@ public static partial class AutonomousBotGroupCoordinator
     /// </summary>
     private static bool HasViablePveComposition(Session session, GameBot[] members)
     {
-        if (session == null || members == null || members.Length < 3 ||
-            members.Any(member => !session.PveRoles.ContainsKey(MemberKey(member))))
-            return false;
-
-        int tanks = members.Count(member => session.PveRoles[MemberKey(member)] == BotPveGroupRole.Tank);
-        int healers = members.Count(member => session.PveRoles[MemberKey(member)] == BotPveGroupRole.Healer);
-        int attackers = members.Count(member => session.PveRoles[MemberKey(member)] == BotPveGroupRole.Attacker);
-        return tanks > 0 && healers > 0 && attackers > 0;
+        // Any two or more will do: bots are not picky about classes.
+        return session != null && members != null && members.Length >= 2 &&
+               members.All(member => session.PveRoles.ContainsKey(MemberKey(member)));
     }
 
     private static void ReducePvePartyAfterNoShows(Session session, GameBot[] members,
@@ -2839,6 +2846,135 @@ public static partial class AutonomousBotGroupCoordinator
         return false;
     }
 
+    /// <summary>A human joining an autonomous party ends its bot-only session without disbanding the group.</summary>
+    public static void ReleaseSessionForPlayer(Group group)
+    {
+        lock (Sync)
+        {
+            if (group == null || !Sessions.TryGetValue(group, out Session session))
+                return;
+            Sessions.Remove(group);
+            session.Ending = true;
+            foreach (GameBot member in BotMembers(group))
+                ClearMetadata(member, true);
+            Log.Info($"AUTONOMOUS_GROUP_PLAYER_JOINED group={session.Id}");
+        }
+    }
+
+    public const int FlexiblePveMaximum = 4;
+    public const int PveMergeRadius = 2_500;
+
+    /// <summary>Any one to three nearby, level-compatible bots join the leader; roles by what each class can do.</summary>
+    private static bool TryBuildFlexiblePveParty(GameBot leader, GameBot[] candidates, int maximumSize,
+        out GameBot[] selected, out Dictionary<long, BotPveGroupRole> roles)
+    {
+        selected = candidates.Where(candidate => candidate?.CharacterClass != null && candidate.IsWithinRadius(leader, 8_000))
+            .Take(Math.Max(0, Math.Min(FlexiblePveMaximum, maximumSize) - 1)).ToArray();
+        roles = selected.Length == 0 ? null : FlexiblePveRoles(new[] { leader }.Concat(selected), null);
+        return selected.Length > 0;
+    }
+
+    /// <summary>Each member takes a missing role it can fill (tank, healer, buffer, attacker), else what it does best.</summary>
+    public static Dictionary<long, BotPveGroupRole> FlexiblePveRoles(IEnumerable<GameBot> members, IEnumerable<BotPveGroupRole> existing)
+    {
+        var roles = new Dictionary<long, BotPveGroupRole>();
+        var have = new List<BotPveGroupRole>(existing ?? []);
+        foreach (GameBot member in members)
+        {
+            eCharacterClass cls = member.CharacterClass != null ? (eCharacterClass)member.CharacterClass.ID : eCharacterClass.Unknown;
+            BotPveGroupRole pick = FlexibleRole(cls, have);
+            roles[MemberKey(member)] = pick;
+            have.Add(pick);
+        }
+        return roles;
+    }
+
+    public static BotPveGroupRole FlexibleRole(eCharacterClass cls, IReadOnlyCollection<BotPveGroupRole> have)
+    {
+        foreach (BotPveGroupRole want in new[] { T, H, B, A })
+            if (!have.Contains(want) && BotPartyRoles.CanFill(cls, want))
+                return want;
+        foreach (BotPveGroupRole want in new[] { A, T, H, B })
+            if (BotPartyRoles.CanFill(cls, want))
+                return want;
+        return A;
+    }
+
+    public static bool CanMergePveParties(int largerSize, int smallerSize, int lowestLevel, int highestLevel) =>
+        largerSize >= 1 && smallerSize >= 1 && largerSize + smallerSize <= 8 &&
+        LevelsCompatible(lowestLevel, highestLevel);
+
+    /// <summary>
+    /// Two autonomous PvE parties that meet in the field (same realm and region,
+    /// within PveMergeRadius, out of combat, combined eight or fewer, levels
+    /// within five) become one: the smaller joins the larger's leader.
+    /// </summary>
+    private static void TryMergePveGroups()
+    {
+        Session[] open = Sessions.Values.Where(session => session.ObjectiveKind == eAutonomousObjectiveKind.GroupPve &&
+                !session.Ending && session.Group != null && AutonomousRealmRaid.GetView(session.Group) == null &&
+                session.Phase is "Traveling" or "Grinding" or "Choosing group target" or "Regrouping" &&
+                !session.Group.GetMembersInTheGroup().Any(member => member is GamePlayer))
+            .ToArray();
+        if (open.Length < 2)
+            return;
+        var used = new HashSet<Session>();
+        foreach (Session big in open.OrderByDescending(session => BotMembers(session.Group).Length))
+        {
+            if (used.Contains(big)) continue;
+            GameBot[] bigMembers = BotMembers(big.Group);
+            GameBot anchor = big.Leader != null && bigMembers.Contains(big.Leader) ? big.Leader : bigMembers.FirstOrDefault();
+            if (anchor == null || !anchor.IsAlive || bigMembers.Length >= 8 || bigMembers.Any(member => member.InCombat))
+                continue;
+            foreach (Session small in open)
+            {
+                if (small == big || used.Contains(small)) continue;
+                GameBot[] smallMembers = BotMembers(small.Group);
+                if (smallMembers.Length == 0 || smallMembers.Length > bigMembers.Length ||
+                    smallMembers[0].Realm != anchor.Realm ||
+                    smallMembers.Any(member => !member.IsAlive || member.InCombat ||
+                        member.CurrentRegionID != anchor.CurrentRegionID || !member.IsWithinRadius(anchor, PveMergeRadius)))
+                    continue;
+                GameBot[] all = bigMembers.Concat(smallMembers).ToArray();
+                if (!CanMergePveParties(bigMembers.Length, smallMembers.Length, all.Min(member => (int)member.Level),
+                        all.Max(member => (int)member.Level)))
+                    continue;
+                MergePveParty(big, small, smallMembers);
+                used.Add(big);
+                used.Add(small);
+                break;
+            }
+        }
+    }
+
+    private static void MergePveParty(Session big, Session small, GameBot[] movers)
+    {
+        // Detach the smaller session first so disbanding it ends nothing else.
+        Sessions.Remove(small.Group);
+        small.Ending = true;
+        small.Group.DisbandGroup();
+        var joined = new List<GameBot>();
+        foreach (GameBot mover in movers)
+        {
+            if (mover.Group == null && big.Group.AddMember(mover))
+                joined.Add(mover);
+            else
+                AutonomousObjectiveAssignments.BeginSoloAfterGroupTask(mover, "Parties merged without room; choosing independent work");
+        }
+        GameBot[] members = BotMembers(big.Group);
+        foreach ((long key, BotPveGroupRole role) in FlexiblePveRoles(joined,
+                     members.Where(member => big.PveRoles.ContainsKey(MemberKey(member))).Select(member => big.PveRoles[MemberKey(member)])))
+            big.PveRoles[key] = role;
+        big.LockedSize = members.Length;
+        if (big.Puller == null || !members.Contains(big.Puller))
+            big.Puller = ChooseLockedPvePuller(big, members);
+        WriteSessionMetadata(big, members);
+        Log.Info($"AUTONOMOUS_GROUP_MERGED into={big.Id} from={small.Id} size={members.Length} " +
+                 $"joined=\"{string.Join(",", joined.Select(member => member.Name))}\"");
+        if (big.Leader != null && joined.Count > 0)
+            try { AutonomousWorldTalk.GroupedUp(big.Leader, joined.ToArray()); } catch (Exception) { }
+    }
+
     /// <summary>Party size PvE formation would build from these classes (0 when none fits).</summary>
     public static int PveFormationSize(eCharacterClass leader, params eCharacterClass[] candidates) =>
         TryMatchPveRoster(leader, candidates, MinimumPveFormationSize, 8, out BotPveGroupRole[] template, out _)
@@ -2854,8 +2990,7 @@ public static partial class AutonomousBotGroupCoordinator
 
     public static bool CanUsePveCombatRoster(int lockedSize, int activeSize,
         int tanks, int healers, int attackers) =>
-        activeSize >= 3 && activeSize <= 8 && activeSize == lockedSize &&
-        tanks > 0 && healers > 0 && attackers > 0;
+        activeSize >= 2 && activeSize <= 8 && activeSize == lockedSize;
 
     private static GameBot ChooseLockedPvePuller(Session session, GameBot[] members)
     {
@@ -2873,7 +3008,12 @@ public static partial class AutonomousBotGroupCoordinator
             .ToArray();
         bool levelFiftyGroup = members.Length > 0 && members.All(member => member.Level == 50);
         int slot = PreferredPveTankSlot(tanks.Select(member => (int)member.Level).ToArray(), levelFiftyGroup);
-        return slot >= 0 ? tanks[slot] : null;
+        if (slot >= 0) return tanks[slot];
+        // No tank in a small party: the sturdiest attacker pulls, then anyone.
+        return members.Where(member => member.IsAlive)
+            .OrderBy(member => session.PveRoles.TryGetValue(MemberKey(member), out BotPveGroupRole role)
+                ? role == BotPveGroupRole.Attacker ? 0 : role == BotPveGroupRole.Buffer ? 1 : 2 : 3)
+            .ThenByDescending(member => member.MaxHealth).ThenBy(MemberKey).FirstOrDefault();
     }
 
     public static bool UsesDefensivePullGroup(Group group)

@@ -21,14 +21,15 @@ public sealed class UT_OvernightPveGroupRecovery
     }
 
     [Test]
-    public void ReducedPartyCanFightOnlyWithItsLockedViableCore()
+    public void PartyFightsWithAnyTwoOrMoreAtItsLockedSize()
     {
         Assert.That(AutonomousBotGroupCoordinator.CanUsePveCombatRoster(8, 8, 2, 2, 3), Is.True);
         Assert.That(AutonomousBotGroupCoordinator.CanUsePveCombatRoster(7, 7, 1, 1, 3), Is.True);
         Assert.That(AutonomousBotGroupCoordinator.CanUsePveCombatRoster(8, 7, 1, 1, 3), Is.False);
-        Assert.That(AutonomousBotGroupCoordinator.CanUsePveCombatRoster(7, 7, 0, 1, 3), Is.False);
+        Assert.That(AutonomousBotGroupCoordinator.CanUsePveCombatRoster(7, 7, 0, 1, 3), Is.True);
         Assert.That(AutonomousBotGroupCoordinator.CanUsePveCombatRoster(3, 3, 1, 1, 1), Is.True);
-        Assert.That(AutonomousBotGroupCoordinator.CanUsePveCombatRoster(2, 2, 1, 1, 0), Is.False);
+        Assert.That(AutonomousBotGroupCoordinator.CanUsePveCombatRoster(2, 2, 0, 0, 2), Is.True);
+        Assert.That(AutonomousBotGroupCoordinator.CanUsePveCombatRoster(1, 1, 0, 0, 1), Is.False);
     }
 
     [Test]

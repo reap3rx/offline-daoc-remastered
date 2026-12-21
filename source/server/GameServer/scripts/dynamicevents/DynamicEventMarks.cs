@@ -203,13 +203,19 @@ namespace DOL.GS.DynamicEvents
                     break;
                 case "rescue":
                     TickCaptives();
+                    if (KeysRescue)
+                    {
+                        TickKeys();                      // (DynamicEventLead.cs: keys, keybearers, the caged)
+                        if (KeysOutcome())
+                            return;
+                    }
                     break;
             }
             if (Outcome != StageOutcome.None)
                 return;
             foreach (Mark m in _marks.Where(x => x.Shown && !x.Done).ToList())
             {
-                GameLiving w = WorkerAt(m);
+                GameLiving w = KeysRescue ? KeyWorkerAt(m) : WorkerAt(m);
                 if (w == null)
                 {
                     m.Work = Math.Max(0, m.Work - dt * 0.5);  // left alone, the work slips back a little
@@ -217,11 +223,19 @@ namespace DOL.GS.DynamicEvents
                     continue;
                 }
                 if (m.Worker != w && w is GamePlayer wp)
-                    wp.Out.SendMessage($"You begin to {Verb(Def.Type)} the {m.Name}...", eChatType.CT_Important, eChatLoc.CL_SystemWindow);
+                    wp.Out.SendMessage($"You begin to {(KeysRescue ? "unlock" : Verb(Def.Type))} the {m.Name}...", eChatType.CT_Important, eChatLoc.CL_SystemWindow);
                 m.Worker = w;
                 m.Work += dt;
                 if (m.Work >= Math.Max(1, Def.ChannelS))
-                    CompleteMark(m, w);
+                {
+                    if (KeysRescue)
+                    {
+                        m.Work = 0;
+                        OpenWithKey(m, w);
+                    }
+                    else
+                        CompleteMark(m, w);
+                }
             }
             if (Def.Type == "beacons")
                 TickBeaconRaiders(dt);
@@ -239,6 +253,7 @@ namespace DOL.GS.DynamicEvents
                     if (_marks.All(m => m.Done) && (Boss == null || !Boss.IsAlive)) Outcome = StageOutcome.Success;
                     break;
                 case "rescue":
+                    if (KeysRescue && Def.HandOn) break;     // (KeysOutcome: every cage open, the freed on to the road home)
                     if (_saved >= NeedOf(total)) Outcome = StageOutcome.Success;
                     else if (total - _lost < NeedOf(total)) Outcome = StageOutcome.Fail;
                     break;
@@ -589,6 +604,17 @@ namespace DOL.GS.DynamicEvents
                 if (node != null)
                     return new Vector3(node.X, node.Y, node.Z);
             }
+            if (Def.Type == "lead" && _followers.Count > 0)
+                return Centroid();                       // (with the freed on the road home)
+            if (KeysRescue)
+            {
+                var me0 = new Vector3(bot.X, bot.Y, bot.Z);
+                if (_keys.ContainsKey(bot))             // a key: to the nearest shut cage
+                    return _marks.Where(m => !m.Done).OrderBy(m => Vector3.DistanceSquared(m.At, me0)).Select(m => (Vector3?) m.At).FirstOrDefault();
+                EventNpc kb = _keybearers.Where(k => k.IsAlive).OrderBy(k => k.GetDistanceTo(bot)).FirstOrDefault();
+                if (kb != null)                          // none: after a keybearer
+                    return new Vector3(kb.X, kb.Y, kb.Z);
+            }
             if (!IsMarkType(Def.Type))
                 return null;
             if (Def.Type == "disrupt")
@@ -610,6 +636,7 @@ namespace DOL.GS.DynamicEvents
 
         double MarksProgress => Def.Type switch
         {
+            "rescue" when Def.Keys && Def.HandOn => _marks.Count == 0 ? 0 : _marks.Count(m => m.Done) / (double) _marks.Count,
             "rescue" => Math.Min(1.0, _saved / (double) Math.Max(1, NeedOf(_marks.Count))),
             "carry" => Math.Min(1.0, _delivered / (double) Math.Max(1, NeedOf(_marks.Count))),
             "disrupt" or "track" => _marks.Count == 0 ? 0 : _marks.Count(m => m.Done) / (double) _marks.Count,
@@ -618,6 +645,8 @@ namespace DOL.GS.DynamicEvents
 
         string MarksLine => Def.Type switch
         {
+            "rescue" when Def.Keys => $"{_marks.Count(m => m.Done)} / {_marks.Count} cages unlocked" + (_lost > 0 ? $" - {_lost} lost" : "") +
+                (_keys.Count > 0 ? $" - key: {string.Join(", ", _keys.Keys.Select(k => k.Name))}" : ""),
             "rescue" => $"{_saved} / {NeedOf(_marks.Count)} brought to safety" + (_lost > 0 ? $" - {_lost} lost" : "") +
                 $" - {_marks.Count(m => !m.Done)} still caged",
             "beacons" => $"{_marks.Count(m => m.Done)} / {NeedOf(_marks.Count)} beacons lit",

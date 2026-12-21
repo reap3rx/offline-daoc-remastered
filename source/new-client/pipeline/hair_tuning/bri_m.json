@@ -8,14 +8,20 @@
   "beard:Beards/Var 11.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
     "depth": 1.0,
-    "fwd": -0.02,
+    "flare": 0.36,
+    "fwd": 0.19,
     "height": 0.55,
     "len": 0.0,
-    "up": -0.19,
-    "wrap": 0.7
-   }
+    "tilt": -0.99,
+    "up": 0.3,
+    "volume": 1.5,
+    "width": -0.23,
+    "wrap": 2.0
+   },
+   "node": "new_beard_24"
   },
   "beard:Beards/Var 12.obj": {
    "copied_from": "cel_m",
@@ -129,56 +135,90 @@
   "beard:Beards/Var 5.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
-    "fwd": -0.02,
-    "len": 0.01,
-    "up": -0.46,
+    "fwd": -0.23,
+    "len": -0.43,
+    "up": -0.23,
+    "volume": 2.0,
     "wrap": 1.0
-   }
+   },
+   "node": "new_beard_10"
   },
   "beard:Beards/Var 5a.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
+    "flare": 0.04,
     "fwd": -0.11,
     "lr": -0.06,
+    "tilt": -0.19,
     "up": -0.32,
-    "wrap": 1.0
-   }
+    "volume": 2.0,
+    "width": -0.22,
+    "wrap": 1.35
+   },
+   "node": "new_beard_11"
   },
   "beard:Beards/Var 5aa.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
     "fwd": -0.13,
+    "len": -0.67,
     "up": 0.09
-   }
+   },
+   "node": "new_beard_12"
   },
   "beard:Beards/Var 6.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
-    "fwd": -0.12,
-    "up": -0.23,
+    "depth": 1.95,
+    "flare": 0.36,
+    "fwd": -0.59,
+    "len": -0.44,
+    "up": -0.24,
+    "volume": 2.0,
+    "width": 0.17,
     "wrap": 1.0
-   }
+   },
+   "node": "new_beard_13"
   },
   "beard:Beards/Var 6a.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
-    "lr": -0.16,
+    "depth": -0.9,
+    "flare": 0.01,
+    "lr": -0.08,
     "up": -0.28,
-    "wrap": 1.0
-   }
+    "volume": -0.1,
+    "wrap": 2.0
+   },
+   "node": "new_beard_14"
   },
   "beard:Beards/Var 6aa.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
-    "up": 0.34,
-    "wrap": 0.06
-   }
+    "depth": 0.82,
+    "flare": -0.21,
+    "fwd": 0.02,
+    "height": 0.45,
+    "len": -0.79,
+    "tilt": -0.08,
+    "up": 0.29,
+    "volume": 2.0,
+    "width": -0.28,
+    "wrap": -0.91
+   },
+   "node": "new_beard_15"
   },
   "beard:Beards/Var 7.obj": {
    "copied_from": "cel_m",
@@ -188,6 +228,7 @@
   "beard:Beards/Var 7a.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
     "depth": 1.0,
     "fwd": -0.28,
@@ -195,27 +236,36 @@
     "lr": -0.2,
     "size": 1.0,
     "up": -0.33,
+    "volume": 2.0,
     "width": 0.08,
     "wrap": 0.03
-   }
+   },
+   "node": "new_beard_17"
   },
   "beard:Beards/Var 7aa.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
     "fwd": -0.11,
     "wrap": 1.0
-   }
+   },
+   "node": "new_beard_18"
   },
   "beard:Beards/Var 8.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
-    "fwd": -0.12,
-    "size": -0.33,
-    "up": -0.33,
-    "wrap": 1.0
-   }
+    "flare": -2.0,
+    "fwd": 0.14,
+    "size": 2.0,
+    "tilt": 2.0,
+    "up": -0.84,
+    "width": -0.33,
+    "wrap": 2.0
+   },
+   "node": "new_beard_19"
   },
   "beard:Beards/Var 8a.obj": {
    "copied_from": "cel_m",
@@ -233,27 +283,36 @@
   "beard:Beards/Var 8aa.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
-    "depth": 0.81,
+    "depth": 0.09,
     "fwd": -0.51,
     "size": -0.93,
     "up": 0.33,
-    "width": 0.82
-   }
+    "volume": 2.0,
+    "width": 0.82,
+    "wrap": 1.43
+   },
+   "node": "new_beard_21"
   },
   "beard:Beards/Var 9.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
     "depth": 1.0,
-    "fwd": -0.22,
+    "flare": 0.5,
+    "fwd": -0.31,
     "height": -0.04,
     "len": -0.11,
-    "size": -0.84,
-    "up": -0.24,
+    "size": -0.51,
+    "tilt": -0.48,
+    "up": -0.13,
+    "volume": 2.0,
     "width": 0.53,
-    "wrap": -0.04
-   }
+    "wrap": 1.46
+   },
+   "node": "new_beard_22"
   },
   "beard:beard_1": {
    "disabled": false,
@@ -882,19 +941,31 @@
   "sideburns:Beards/Var 2aaa.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
+    "depth": -1.38,
+    "flare": 0.44,
     "fwd": -0.05,
-    "size": 0.06,
-    "wrap": 1.0
-   }
+    "height": 0.31,
+    "size": 0.94,
+    "width": -0.86,
+    "wrap": 2.0
+   },
+   "node": "new_side_2"
   },
   "sideburns:Beards/Var 3aa.obj": {
    "copied_from": "cel_m",
    "disabled": false,
+   "done": "2026-12-18",
    "fit": {
+    "depth": -0.13,
+    "flare": -0.03,
+    "height": 1.02,
+    "up": -0.44,
     "width": 0.02,
     "wrap": 1.0
-   }
+   },
+   "node": "new_side_3"
   }
  },
  "race": "bri_m"

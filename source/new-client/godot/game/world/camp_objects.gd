@@ -13,6 +13,10 @@ extends RefCounted
 ##   32096-32097  an enemy camp's tent, standing / burned (burn)
 ##   32098        a faerie ring: a circle of pale toadstools with a faint glow (a ward to stand in)
 ##   32099        a bundle of sheaves to carry off (carry, when it's grain): two tied sheaves and the glint
+##   32100-32101  a roadblock of felled trunks and sharpened stakes across a road / sawn up and rolled to the verge
+##                (claude 2026-12-19, the events round 2: the gang's toll, the sawyer clears them)
+##   32102-32103  an ant hole: a heap of dug earth round a dark burrow / stopped up and trodden flat
+##   32104-32105  a fence section broken down / mended (a farm's fence the raiders tore through)
 ##   32031        a story quest's search spot (StoryQuestManager's clue): a small golden glint over the ground with a
 ##                faint column of light, so it is found from a distance and never mistaken for the zone's own crates
 ## Models: pipeline/build_camping.py -> content/camping (the zones' fire models with their textures); the bind stones
@@ -40,12 +44,18 @@ const TENT_UP := 32096
 const TENT_BURNED := 32097
 const FAERIE_RING := 32098
 const SHEAVES := 32099
+const ROADBLOCK := 32100
+const ROADBLOCK_CLEARED := 32101
+const ANT_HOLE := 32102
+const ANT_HOLE_FILLED := 32103
+const FENCE_BROKEN := 32104
+const FENCE_MENDED := 32105
 
 
 static func is_custom(model: int) -> bool:
 	return SOULBIND.has(model) or (model >= 32011 and model <= 32017) or (model >= 32021 and model <= 32027) \
 			or model == SEARCH_SPOT or model == POT_OF_GOLD or model == CART_OVERTURNED or model == CART_RIGHTED \
-			or (model >= CAGE_SHUT and model <= SHEAVES)
+			or (model >= CAGE_SHUT and model <= FENCE_MENDED)
 
 
 ## The object's model, or null when its files are missing (the caller then shows the loot bag).
@@ -77,7 +87,167 @@ static func make(model: int) -> Node3D:
 		return _faerie_ring()
 	if model == SHEAVES:
 		return _sheaves()
+	if model == ROADBLOCK or model == ROADBLOCK_CLEARED:
+		return _roadblock(model == ROADBLOCK_CLEARED)
+	if model == ANT_HOLE or model == ANT_HOLE_FILLED:
+		return _ant_hole(model == ANT_HOLE_FILLED)
+	if model == FENCE_BROKEN or model == FENCE_MENDED:
+		return _fence(model == FENCE_MENDED)
 	return null
+
+
+## A roadblock (the gang's toll): two felled trunks laid across the road, one on the other, with sharpened stakes
+## driven in slantwise in front and a rope strung between two posts. Cleared: the trunks sawn into rounds and rolled
+## to the verge, a heap of sawdust and chips where they lay.
+static func _roadblock(cleared: bool) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Roadblock"
+	var bark := _mat(Color(0.3, 0.22, 0.15), 0.97)
+	var wood := _mat(Color(0.62, 0.48, 0.3), 0.9)
+	var rope := _mat(Color(0.55, 0.47, 0.32))
+	var dust := _mat(Color(0.74, 0.62, 0.42), 1.0)
+	if cleared:
+		for i in 5:                                       # the rounds, on their ends and their sides at the verge
+			var mi := MeshInstance3D.new()
+			var c := CylinderMesh.new()
+			c.top_radius = 0.34 - 0.03 * (i % 2)
+			c.bottom_radius = c.top_radius
+			c.height = 0.55
+			c.radial_segments = 10
+			c.material = bark
+			mi.mesh = c
+			root.add_child(mi)
+			var side := i % 2 == 0
+			mi.position = Vector3(3.4 + 0.75 * floorf(i / 2.0), 0.27 if not side else 0.34, -0.6 + 0.7 * (i % 3))
+			if side:
+				mi.rotation = Vector3(PI / 2, 0.4 * i, 0)
+			var face := MeshInstance3D.new()             # the sawn face, pale
+			var fc := CylinderMesh.new()
+			fc.top_radius = c.top_radius * 0.96
+			fc.bottom_radius = fc.top_radius
+			fc.height = 0.02
+			fc.material = wood
+			face.mesh = fc
+			face.position = Vector3(0, 0.28, 0)
+			mi.add_child(face)
+		var heap := MeshInstance3D.new()
+		var hm := SphereMesh.new()
+		hm.radius = 0.9
+		hm.height = 0.22
+		hm.is_hemisphere = true
+		hm.material = dust
+		heap.mesh = hm
+		root.add_child(heap)
+		return root
+	for k in 2:                                           # the trunks across the road
+		var y := 0.38 + 0.62 * k
+		_pole(root, Vector3(-3.6, y, 0.1 * k), Vector3(3.6, y + 0.08 * k, -0.1 * k), 0.36 - 0.06 * k, bark)
+		for e in [-1.0, 1.0]:                             # their sawn ends
+			var face := MeshInstance3D.new()
+			var fc := CylinderMesh.new()
+			fc.top_radius = 0.34 - 0.06 * k
+			fc.bottom_radius = fc.top_radius
+			fc.height = 0.03
+			fc.material = wood
+			face.mesh = fc
+			face.position = Vector3(e * 3.61, y + 0.04 * k * (1 + e), 0.1 * k * (1 - e) * 0.5)
+			face.rotation = Vector3(0, 0, PI / 2)
+			root.add_child(face)
+	for i in 7:                                           # the stakes, points out toward the road's travellers
+		var x := -3.0 + i * 1.0
+		var foot := Vector3(x, 0, -0.45)
+		var tip := Vector3(x + 0.1 * (i % 2), 1.35, -1.25)
+		_pole(root, foot, tip, 0.06, wood)
+		var point := MeshInstance3D.new()
+		var cone := CylinderMesh.new()
+		cone.top_radius = 0.0
+		cone.bottom_radius = 0.065
+		cone.height = 0.22
+		cone.radial_segments = 6
+		cone.material = wood
+		point.mesh = cone
+		root.add_child(point)
+		point.position = tip + (tip - foot).normalized() * 0.1
+		var up := (tip - foot).normalized()
+		point.basis = Basis(Vector3.UP.cross(up).normalized(), Vector3.UP.angle_to(up))
+	for e in [-1.0, 1.0]:                                 # the toll rope between two posts
+		_pole(root, Vector3(e * 4.2, 0, 0.6), Vector3(e * 4.2, 1.5, 0.6), 0.07, bark)
+	_box(root, Vector3(8.4, 0.04, 0.04), Vector3(0, 1.35, 0.6), rope)
+	return root
+
+
+## An ant hole (the ants in a barley field): a ring of dug-out earth round a dark burrow. Stopped up: a low trodden
+## patch of fresh earth.
+static func _ant_hole(filled: bool) -> Node3D:
+	var root := Node3D.new()
+	root.name = "AntHole"
+	var earth := _mat(Color(0.5, 0.36, 0.22), 1.0)
+	var fresh := _mat(Color(0.34, 0.24, 0.15), 1.0)
+	var dark := _mat(Color(0.04, 0.03, 0.02), 1.0)
+	if filled:
+		var patch := MeshInstance3D.new()
+		var pm := CylinderMesh.new()
+		pm.top_radius = 1.3
+		pm.bottom_radius = 1.45
+		pm.height = 0.08
+		pm.radial_segments = 14
+		pm.material = fresh
+		patch.mesh = pm
+		patch.position.y = 0.03
+		root.add_child(patch)
+		return root
+	var ring := MeshInstance3D.new()
+	var t := TorusMesh.new()
+	t.inner_radius = 0.7
+	t.outer_radius = 2.0
+	t.rings = 18
+	t.ring_segments = 8
+	t.material = earth
+	ring.mesh = t
+	ring.scale = Vector3(1, 0.85, 1)
+	ring.position.y = 0.3
+	root.add_child(ring)
+	var hole := MeshInstance3D.new()
+	var hm := CylinderMesh.new()
+	hm.top_radius = 0.75
+	hm.bottom_radius = 0.45
+	hm.height = 0.05
+	hm.material = dark
+	hole.mesh = hm
+	hole.position.y = 0.3
+	root.add_child(hole)
+	for i in 6:                                           # clods thrown out round it
+		var a := TAU * i / 6.0 + 0.4
+		var clod := MeshInstance3D.new()
+		var cm := SphereMesh.new()
+		cm.radius = 0.18 + 0.05 * (i % 3)
+		cm.height = cm.radius * 1.3
+		cm.material = earth
+		clod.mesh = cm
+		clod.position = Vector3(cos(a) * 2.4, 0.1, sin(a) * 2.4)
+		root.add_child(clod)
+	return root
+
+
+## A fence section (a farm's): two posts and three rails. Broken: one post leaning, the rails down in the grass.
+## Mended: upright, the rails up and pale where they're new.
+static func _fence(mended: bool) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Fence"
+	var old := _mat(Color(0.4, 0.31, 0.2), 0.95)
+	var fresh_wood := _mat(Color(0.66, 0.53, 0.34), 0.9)
+	var w := 3.2
+	_pole(root, Vector3(-w * 0.5, 0, 0), Vector3(-w * 0.5, 1.3, 0), 0.08, old)
+	if mended:
+		_pole(root, Vector3(w * 0.5, 0, 0), Vector3(w * 0.5, 1.3, 0), 0.08, fresh_wood)
+		for y: float in [0.35, 0.7, 1.05]:
+			_box(root, Vector3(w, 0.09, 0.05), Vector3(0, y, 0.06), fresh_wood)
+		return root
+	_pole(root, Vector3(w * 0.5, 0, 0), Vector3(w * 0.5 + 0.55, 1.15, 0.2), 0.08, old)   # knocked askew
+	_box(root, Vector3(w, 0.09, 0.05), Vector3(0.1, 0.06, 0.5), old, Vector3(0, 0.2, 0))  # the rails, down
+	_box(root, Vector3(w * 0.8, 0.09, 0.05), Vector3(-0.2, 0.06, -0.4), old, Vector3(0, -0.35, 0))
+	_box(root, Vector3(w * 0.6, 0.09, 0.05), Vector3(-0.9, 0.55, 0.05), old, Vector3(0, 0, -0.45))   # one still hung
+	return root
 
 
 ## A faerie ring (a ward to stand in): a circle of pale toadstools three metres across, a faint green-gold glow in it.

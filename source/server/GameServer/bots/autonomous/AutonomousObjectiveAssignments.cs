@@ -33,7 +33,10 @@ public static class AutonomousObjectiveAssignments
     public static readonly TimeSpan MaximumRvrTenure = TimeSpan.FromMinutes(120);
     public static readonly TimeSpan MinimumPveTenure = TimeSpan.FromMinutes(45);
     public static readonly TimeSpan MaximumPveTenure = TimeSpan.FromMinutes(120);
-    public static readonly TimeSpan GroupMatchmakingTimeout = TimeSpan.FromMinutes(20);
+    public static readonly TimeSpan StandardGroupMatchmakingTimeout = TimeSpan.FromMinutes(20);
+    /// <summary>Hardcore bots wait five minutes for a party (any two will do) before going out alone.</summary>
+    public static readonly TimeSpan HardcoreGroupMatchmakingTimeout = TimeSpan.FromMinutes(5);
+    public static TimeSpan GroupMatchmakingTimeout => Hardcore.On ? HardcoreGroupMatchmakingTimeout : StandardGroupMatchmakingTimeout;
     private const string BetweenTasksPrefix = "between-pve-services-";
     public const string PveCompletionRequired = "awaiting-completed-pve-task";
     public static readonly TimeSpan MaximumBetweenTaskDuration = TimeSpan.FromMinutes(30);
@@ -147,7 +150,7 @@ public static class AutonomousObjectiveAssignments
 
     /// <summary>Selects only PvE work, retaining the current bucket's solo/group balance.</summary>
     public static eAutonomousObjectiveKind ChoosePveObjective(Allocation target, int assignedSolo, int assignedGroup, Random random = null,
-        OfflineDaoc.Population.BotPersona persona = null)
+        OfflineDaoc.Population.BotPersona persona = null, bool wary = false)
     {
         random ??= Random.Shared;
         int soloNeeded = Math.Max(0, target.SoloPve - assignedSolo);
@@ -162,6 +165,8 @@ public static class AutonomousObjectiveAssignments
         // takes the solo slots and a grouper the group ones; the remaining need still sets the realm's totals
         double solo = soloNeeded * (persona?.SoloAffinity() ?? 1.0);
         double group = groupNeeded * (persona?.GroupAffinity() ?? 1.0);
+        if (wary)                                            // (nearly died alone: company, please - AutonomousBotCompetence)
+            group = Math.Max(group, 1) * 6;
         return random.NextDouble() * (solo + group) < solo ? eAutonomousObjectiveKind.SoloPve : eAutonomousObjectiveKind.GroupPve;
     }
 
@@ -183,15 +188,24 @@ public static class AutonomousObjectiveAssignments
     public static Allocation TargetForPopulation(int count, bool levelFifty)
     {
         var weights = AutonomousBotGoalPolicy.Settings.ForLevel(levelFifty ? 50 : 20);
-        return Allocate(count, weights.SoloPve / 100d, weights.GroupPve / 100d, weights.RvR / 100d, weights.Battlegrounds / 100d);
+        (double solo, double group) = MortalShare(weights.SoloPve / 100d, weights.GroupPve / 100d);
+        return Allocate(count, solo, group, weights.RvR / 100d, weights.Battlegrounds / 100d);
     }
 
     /// <summary>Below level 20 only the configured solo/group weights are used.</summary>
     public static Allocation TargetForLowLevelPopulation(int count)
     {
         var weights = AutonomousBotGoalPolicy.Settings.Levels1To19;
-        return Allocate(count, weights.SoloPve / 100d, weights.GroupPve / 100d, 0, weights.Battlegrounds / 100d);
+        (double solo, double group) = MortalShare(weights.SoloPve / 100d, weights.GroupPve / 100d);
+        return Allocate(count, solo, group, 0, weights.Battlegrounds / 100d);
     }
+
+    /// <summary>The Hardcore world: most of the solo share goes to groups - a mortal bot is far safer in company
+    /// (owner 2026-12-21: "realize that going out solo when they could die is not a good idea and look for groups more").</summary>
+    public const double MortalSoloKept = 0.35;
+
+    public static (double Solo, double Group) MortalShare(double solo, double group) =>
+        Hardcore.On ? (solo * MortalSoloKept, group + solo * (1 - MortalSoloKept)) : (solo, group);
 
     /// <summary>
     /// Battleground slots can only go to bots whose level fits a bracket (levels 15-35);
@@ -328,15 +342,15 @@ public static class AutonomousObjectiveAssignments
                     if (useRvr) currentRvr++;
                     DOL.Logging.LoggerManager.Create(typeof(AutonomousObjectiveAssignments)).Warn(
                         $"AUTONOMOUS_GROUP_MATCHMAKING_TIMEOUT bot=\"{bot.Name}\" id={bot.DatabaseID} " +
-                        $"realm={GlobalConstants.RealmToName(bot.Realm)} level={bot.Level} waitedMinutes=20 fallback={fallback}");
+                        $"realm={GlobalConstants.RealmToName(bot.Realm)} level={bot.Level} waitedMinutes={GroupMatchmakingTimeout.TotalMinutes:0} fallback={fallback}");
                     Assign(bot, fallback, bucket.Key, ++_epoch);
                     bot.PersistentRecord.CurrentCampId = string.Empty;
                     bot.PersistentRecord.TargetName = string.Empty;
                     bot.PersistentRecord.TravelDestination = string.Empty;
                     bot.PersistentRecord.ObjectivePhase =
                         fallback == eAutonomousObjectiveKind.GroupPve
-                            ? "Group-only setting: no complete role roster yet; restarting the 20-minute queue"
-                            : $"No complete eight-member role roster formed within 20 minutes; assigned {fallback}";
+                            ? "Group-only setting: no party yet; restarting the queue"
+                            : $"No party formed within {GroupMatchmakingTimeout.TotalMinutes:0} minutes; assigned {fallback}";
                     bot.MarkAutonomousStateDirty();
                     AutonomousBotStatusPersistence.Queue(bot);
                 }
@@ -365,7 +379,8 @@ public static class AutonomousObjectiveAssignments
                     eAutonomousObjectiveKind kind = TakesBattleground(bot,
                         Math.Max(0, target.SoloPve - assignedSolo) + Math.Max(0, target.GroupPve - assignedGroup))
                         ? eAutonomousObjectiveKind.Battleground
-                        : ChoosePveObjective(target, assignedSolo, assignedGroup, null, PersonaOf(bot));
+                        : ChoosePveObjective(target, assignedSolo, assignedGroup, null, PersonaOf(bot),
+                            AutonomousBotCompetence.Wary(bot, GameLoop.GameLoopTime));
                     if (kind == eAutonomousObjectiveKind.Battleground)
                         assignedBattleground++;
                     else if (kind == eAutonomousObjectiveKind.SoloPve)
@@ -390,7 +405,8 @@ public static class AutonomousObjectiveAssignments
                     else if (AutonomousBotGoalPolicy.IsConfigured && rvrNeeded + soloNeeded + groupNeeded == 0)
                         kind = AutonomousBotGoalPolicy.Choose(bot.Level);
                     else
-                        kind = ChoosePveObjective(target, assignedSolo, assignedGroup, null, PersonaOf(bot));
+                        kind = ChoosePveObjective(target, assignedSolo, assignedGroup, null, PersonaOf(bot),
+                            AutonomousBotCompetence.Wary(bot, GameLoop.GameLoopTime));
 
                     switch (kind)
                     {

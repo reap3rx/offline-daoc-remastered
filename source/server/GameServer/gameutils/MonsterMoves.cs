@@ -346,7 +346,11 @@ namespace DOL.GS
             if (bot == null)
                 return 0.5;                                     // a player's pet: its master's training
             int rank = PersonalCompanions.RankOf(bot);
-            double read = rank >= 0 ? 0.35 + 0.04 * rank : Math.Min(0.65, 0.40 + bot.Level * 0.005);
+            // a world bot by its competence - its feel for its class and what it has learnt (AutonomousBotCompetence,
+            // claude 2026-12-21): 0.35 for a green hand to 0.80; a mortal one (the Hardcore world) a little more watchful
+            double read = rank >= 0 ? 0.35 + 0.04 * rank : 0.35 + 0.45 * AutonomousBotCompetence.Of(bot) / 100.0;
+            if (rank < 0 && Hardcore.On)
+                read += 0.07;
             return Math.Min(0.9, read * WorldDifficulty.BotRead);   // (harder worlds: the bots learn to read them better)
         }
 

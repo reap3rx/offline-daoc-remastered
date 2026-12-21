@@ -484,6 +484,8 @@ public static partial class AutonomousPopulationController
 
     private static void DeleteBot(long botId)
     {
+        AutonomousBotStatusPersistence.Forget(botId);       // (its record is going: never queued to save again)
+        AutonomousBotCompetence.Forget(botId);
         AutonomousBotGuilds.Remove(botId, null);
         OfflineWorldBotRecord record = DOLDB<OfflineWorldBotRecord>.SelectObject(DB.Column("BotId").IsEqualTo(botId));
         if (AutonomousBotRegistry.TryGet(botId, out GameBot liveBot))

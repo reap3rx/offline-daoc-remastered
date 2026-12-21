@@ -23,10 +23,6 @@ public static class BotGroupInvite
             return false;
         }
 
-        // its persona answers (plan step 3): a soloer may turn you down, in character
-        if (bot.PlayerGroupLeader != player && !AutonomousPersonaPlay.AnswerInvite(player, bot))
-            return false;
-
         if (bot.Group != null)
         {
             bool autonomousGroup = bot.PlayerGroupLeader == null;
@@ -36,9 +32,15 @@ public static class BotGroupInvite
                 return false;
             }
 
-            bot.Group.RemoveMember(bot);
-            ChatUtil.SendSystemMessage(player, $"{bot.Name} leaves the autonomous group to answer your invitation.");
+            // As in DAoC: a grouped character can't be invited. Ask their party
+            // aloud instead ("can I join?") and their leader invites you.
+            ChatUtil.SendSystemMessage(player, $"{bot.Name} is already in a group.");
+            return false;
         }
+
+        // its persona answers (plan step 3): a soloer may turn you down, in character
+        if (bot.PlayerGroupLeader != player && !AutonomousPersonaPlay.AnswerInvite(player, bot))
+            return false;
 
         if (player.Group == null)
         {
