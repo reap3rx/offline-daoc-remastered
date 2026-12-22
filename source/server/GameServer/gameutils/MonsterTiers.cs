@@ -670,13 +670,13 @@ namespace DOL.GS
                     f = In(c.Level, an.TierFightBase) * InFactor(Tier(an), c.Level) * PurpleCap(an)
                         * ZoneRates.HitsIn(an.CurrentZone)          // (and hit a little harder)
                         * WorldDifficulty.Bite(an);                 // (the world's difficulty)
-                // an off-hand swing is flavour, not extra damage: its blows share the same total
-                if (an.LeftHandSwingChance > 0)
-                    f /= 1.0 + an.LeftHandSwingChance / 100.0;
                 else if (c == null && target is GameNPC tgt && tgt.Realm != eRealm.None && an.Level > tgt.Level)
                     // an event's own people (the pedlar you're keeping alive) against a monster that took a high
                     // fighter's level: as if it fought at theirs
                     f = Math.Max(0.05, Math.Pow(tgt.Level / (double) an.Level, 1.5));
+                // an off-hand swing is flavour, not extra damage: its blows share the same total
+                if (an.LeftHandSwingChance > 0)
+                    f /= 1.0 + an.LeftHandSwingChance / 100.0;
                 return true;
             }
             return false;

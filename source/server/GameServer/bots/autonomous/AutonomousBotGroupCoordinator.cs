@@ -1425,7 +1425,7 @@ public static partial class AutonomousBotGroupCoordinator
                         session.Puller = null;
                 }
                 if (!session.ProcessingAttendanceRemovals && BotMembers(group).Length < 2)
-                    FinishGroupTask(session, "A member left and fewer than two active bots remain");
+                    FinishGroupTask(session, PartyFellApart);
                 else if (!session.ProcessingAttendanceRemovals)
                 {
                     GameBot[] remaining = BotMembers(group);
@@ -1517,7 +1517,10 @@ public static partial class AutonomousBotGroupCoordinator
                 ? releaseReason : "Shared group task expired");
 
         if (objectiveKind == eAutonomousObjectiveKind.GroupPve)
+        {
             TryMergePveGroups();
+            TryRecruitIntoPveGroups();
+        }
 
         GameBot[] activeRoster = AutonomousBotRegistry.Snapshot()
             .Where(bot => !bot.IsTemporaryGroupHelper && AutonomousObjectiveAssignments.Is(bot, objectiveKind))
@@ -2862,13 +2865,18 @@ public static partial class AutonomousBotGroupCoordinator
     }
 
     public const int FlexiblePveMaximum = 4;
+    public const string PartyFellApart = "A member left and fewer than two active bots remain";
+    public const int FlexiblePveRadius = 20_000;
     public const int PveMergeRadius = 2_500;
+    public const int PveRecruitRadius = 5_000;
 
     /// <summary>Any one to three nearby, level-compatible bots join the leader; roles by what each class can do.</summary>
     private static bool TryBuildFlexiblePveParty(GameBot leader, GameBot[] candidates, int maximumSize,
         out GameBot[] selected, out Dictionary<long, BotPveGroupRole> roles)
     {
-        selected = candidates.Where(candidate => candidate?.CharacterClass != null && candidate.IsWithinRadius(leader, 8_000))
+        // (claude 2026-12-21: 8,000 units left half the level-1 bots waiting alone; the nearest ones first)
+        selected = candidates.Where(candidate => candidate?.CharacterClass != null && candidate.IsWithinRadius(leader, FlexiblePveRadius))
+            .OrderBy(candidate => candidate.GetDistanceTo(leader))
             .Take(Math.Max(0, Math.Min(FlexiblePveMaximum, maximumSize) - 1)).ToArray();
         roles = selected.Length == 0 ? null : FlexiblePveRoles(new[] { leader }.Concat(selected), null);
         return selected.Length > 0;
@@ -2961,6 +2969,53 @@ public static partial class AutonomousBotGroupCoordinator
             else
                 AutonomousObjectiveAssignments.BeginSoloAfterGroupTask(mover, "Parties merged without room; choosing independent work");
         }
+        Welcome(big, joined, small.Id);
+    }
+
+    /// <summary>
+    /// A party already out hunting takes in a bot that is waiting for a group nearby, so a pair that lost someone (or was
+    /// only ever a pair) fills up again (claude 2026-12-21: 190 of 218 parties were pairs, most ending when one left).
+    /// </summary>
+    private static void TryRecruitIntoPveGroups()
+    {
+        Session[] open = Sessions.Values.Where(session => session.ObjectiveKind == eAutonomousObjectiveKind.GroupPve &&
+                !session.Ending && session.Group != null && AutonomousRealmRaid.GetView(session.Group) == null &&
+                session.Phase is "Traveling" or "Grinding" or "Choosing group target" or "Regrouping" &&
+                !session.Group.GetMembersInTheGroup().Any(member => member is GamePlayer))
+            .OrderBy(session => BotMembers(session.Group).Length).ToArray();
+        if (open.Length == 0)
+            return;
+        List<GameBot> waiting = AutonomousBotRegistry.Snapshot()
+            .Where(bot => bot.IsAlive && !bot.IsTemporaryGroupHelper && !bot.IsPlayerLedGroup && bot.Group == null &&
+                          bot.CurrentRegion != null && !AutonomousRealmRaid.IsReserved(bot) &&
+                          AutonomousObjectiveAssignments.Is(bot, eAutonomousObjectiveKind.GroupPve) &&
+                          CanRecruitPveMember(bot.IsOnStableMasterRoute, bot.IsReturningAfterRelease,
+                              bot.InCombat, bot.IsAttacking, (bot.Brain as BotBrain)?.HasAggro == true, 0))
+            .ToList();
+        foreach (Session session in open)
+        {
+            if (waiting.Count == 0)
+                return;
+            GameBot[] members = BotMembers(session.Group);
+            GameBot anchor = session.Leader != null && members.Contains(session.Leader) ? session.Leader : members.FirstOrDefault();
+            if (anchor == null || !anchor.IsAlive || members.Length >= 8 || anchor.CurrentRegion?.IsDungeon == true ||
+                anchor.CurrentZone?.IsDungeon == true)
+                continue;
+            int low = members.Min(member => (int)member.Level), high = members.Max(member => (int)member.Level);
+            GameBot recruit = waiting.Where(bot => bot.Realm == anchor.Realm && bot.CurrentRegionID == anchor.CurrentRegionID &&
+                    bot.IsWithinRadius(anchor, PveRecruitRadius) &&
+                    CanMergePveParties(members.Length, 1, Math.Min(low, bot.Level), Math.Max(high, bot.Level)))
+                .OrderBy(bot => bot.GetDistanceTo(anchor)).FirstOrDefault();
+            if (recruit == null || !session.Group.AddMember(recruit))
+                continue;
+            waiting.Remove(recruit);
+            Welcome(session, [recruit], "waiting");
+        }
+    }
+
+    /// <summary>New members of a running party: their roles, its size, its puller, its record.</summary>
+    private static void Welcome(Session big, List<GameBot> joined, string from)
+    {
         GameBot[] members = BotMembers(big.Group);
         foreach ((long key, BotPveGroupRole role) in FlexiblePveRoles(joined,
                      members.Where(member => big.PveRoles.ContainsKey(MemberKey(member))).Select(member => big.PveRoles[MemberKey(member)])))
@@ -2969,7 +3024,7 @@ public static partial class AutonomousBotGroupCoordinator
         if (big.Puller == null || !members.Contains(big.Puller))
             big.Puller = ChooseLockedPvePuller(big, members);
         WriteSessionMetadata(big, members);
-        Log.Info($"AUTONOMOUS_GROUP_MERGED into={big.Id} from={small.Id} size={members.Length} " +
+        Log.Info($"AUTONOMOUS_GROUP_MERGED into={big.Id} from={from} size={members.Length} " +
                  $"joined=\"{string.Join(",", joined.Select(member => member.Name))}\"");
         if (big.Leader != null && joined.Count > 0)
             try { AutonomousWorldTalk.GroupedUp(big.Leader, joined.ToArray()); } catch (Exception) { }

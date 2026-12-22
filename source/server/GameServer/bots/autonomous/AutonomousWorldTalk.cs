@@ -165,7 +165,8 @@ public static class AutonomousWorldTalk
     {
         // (the Hardcore world: a bot's death is for good whether or not anyone is there to see it, so it watches its
         // fights everywhere - claude 2026-12-02)
-        if (bot == null || !bot.IsAutonomousWorldBot || bot.IsTemporaryGroupHelper || !Hardcore.On && !AnyPlayerInRegion(bot))
+        // (every world's bots, since they learn from their fights and break off lost ones - owner 2026-12-22)
+        if (bot == null || !bot.IsAutonomousWorldBot || bot.IsTemporaryGroupHelper)
             return;
         long now = GameLoop.GameLoopTime;
         Watch w = Watches.GetOrAdd(bot.DatabaseID, _ => new Watch());
@@ -184,9 +185,10 @@ public static class AutonomousWorldTalk
             Sample(bot, w);
             // a mortal bot losing a fight breaks off: it yells for help and runs for the nearest guards (or just away),
             // whatever its class (owner 2026-12-02: "Run and call for help")
-            if (Hardcore.On && bot.Group == null && !bot.IsPlayerLedGroup && !IsFleeing(bot) &&
+            if (bot.Group == null && !bot.IsPlayerLedGroup && !IsFleeing(bot) && MayBreakOff(bot) &&
                 (w.RanAt == 0 || now - w.RanAt > HardcoreBotPolicy.RerunAfterMs) &&
-                HardcoreBotPolicy.ShouldRun(bot.HealthPercent, w.Foes, w.HardestCon, AutonomousBotCompetence.Of(bot)))
+                HardcoreBotPolicy.ShouldRun(bot.HealthPercent, w.Foes, w.HardestCon, AutonomousBotCompetence.Of(bot), Hardcore.On) &&
+                !HardcoreBotPolicy.NearlyWon(bot.HealthPercent, w.Foes, (bot.TargetObject as GameLiving)?.HealthPercent ?? 0))
             {
                 w.RanAt = now;
                 w.Called = true;
@@ -222,6 +224,12 @@ public static class AutonomousWorldTalk
         try { FightOver(bot, w, now); }
         catch (Exception) { }
     }
+
+    /// <summary>Outside the Hardcore world a bot stands its ground in RvR, and in a dungeon there is nowhere to run.</summary>
+    private static bool MayBreakOff(GameBot bot) => Hardcore.On ||
+        bot.CurrentRegion?.IsDungeon != true && bot.CurrentZone?.IsDungeon != true &&
+        !AutonomousObjectiveAssignments.Is(bot, eAutonomousObjectiveKind.RvR) &&
+        !AutonomousObjectiveAssignments.Is(bot, eAutonomousObjectiveKind.Battleground);
 
     private static void Sample(GameBot bot, Watch w)
     {

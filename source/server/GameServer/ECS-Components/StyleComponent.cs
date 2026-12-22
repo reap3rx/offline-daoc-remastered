@@ -64,6 +64,12 @@ namespace DOL.GS
 
         public void ExecuteWeaponStyle(Style style)
         {
+            // Action Combat: a style on the hotbar keeps the same clocks as the style buttons (owner, Bugs & Fixes: "I'm able
+            // to spam the aoe styles ... if I put it on my hot bar"). The classic path below only queues it, and with no
+            // auto-attack to wait for it went on the next tick, held back by endurance alone.
+            if (Owner is GamePlayer player && ActionCombat.IsActive(player) && !ActionCombat.MayUseNamed(player, style))
+                return;
+
             StyleProcessor.TryToUseStyle(Owner, style);
         }
 

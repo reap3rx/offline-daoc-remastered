@@ -17,6 +17,7 @@ namespace DOL.GS;
 public static class AutonomousBotCompetence
 {
     public const long WaryMs = 30 * 60_000;                  // a close call makes it look for company this long
+    public const long StandardWaryMs = 10 * 60_000;          // (outside the Hardcore world: a closer one, and not for long)
     private static readonly ConcurrentDictionary<long, long> CloseCallAt = new();
 
     /// <summary>0-100: about 20-30 for a fresh bot of average Skill, 50s after a few hundred fights, high 70s at best.</summary>
@@ -42,13 +43,13 @@ public static class AutonomousBotCompetence
             return;
         p.Fights += minHealthPercent < 50 ? 2 : 1;
         bot.PersistentRecord.PersonaJson = p.ToJson();         // (saved with its record at the next save)
-        if (minHealthPercent < 40)
+        if (minHealthPercent < (Hardcore.On ? 40 : 20))
             CloseCallAt[bot.DatabaseID] = now;
     }
 
     /// <summary>Nearly died not long ago (a mortal bot then looks for a group rather than going out alone again).</summary>
     public static bool Wary(GameBot bot, long now) =>
-        bot != null && Hardcore.On && CloseCallAt.TryGetValue(bot.DatabaseID, out long at) && now - at < WaryMs;
+        bot != null && CloseCallAt.TryGetValue(bot.DatabaseID, out long at) && now - at < (Hardcore.On ? WaryMs : StandardWaryMs);
 
     public static void Forget(long botId) => CloseCallAt.TryRemove(botId, out _);
 }

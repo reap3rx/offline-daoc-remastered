@@ -731,6 +731,22 @@ namespace DOL.GS
         public static double BlockFactor(GameLiving defender) =>
             defender != null && _guardBroken.TryGetValue(defender, out StrongBox<long> until) && until.Value > GameLoop.GameLoopTime ? 0.5 : 1.0;
 
+        /// <summary>Already fighting (or on its way to someone).</summary>
+        public static bool InFight(GameNPC n) => n != null && (n.InCombat || n.Brain is DOL.AI.Brain.StandardMobBrain { HasAggro: true });
+
+        /// <summary>The style sets off a spell over an area (a debuff burst round you or the target): it reaches bystanders
+        /// whether or not the blow does.</summary>
+        public static bool HasAreaBurst(Style st)
+        {
+            if (st == null)
+                return false;
+            if (st.Procs != null && st.Procs.Any(p => Bursts(p.Spell)))
+                return true;
+            return SelfProcs.TryGetValue((st.ClassID, st.ID), out int[] self) && self.Any(id => Bursts(SkillBase.GetSpellByID(id)));
+        }
+
+        static bool Bursts(Spell sp) => sp is { Radius: > 0 } && sp.Target is eSpellTarget.ENEMY or eSpellTarget.AREA or eSpellTarget.CONE;
+
         /// <summary>The cleave: up to CleaveExtra more enemies in the arc in front of you take a share of the blow (and the
         /// style's procs - a Champion's Submission lands on all of them).</summary>
         static void Cleave(GameLiving owner, AttackData ad, Style st, (int Arc, int Extra, double Factor, int Reach) cl)
@@ -746,6 +762,10 @@ namespace DOL.GS
                 if (n == ad.Target || !n.IsAlive || n.ObjectState != GameObject.eObjectState.Active || (cl.Arc < 360 && !owner.IsObjectInFront(n, cl.Arc)))
                     continue;
                 if (!GameServer.ServerRules.IsAllowedToAttack(owner, n, true) || MonsterTiers.Combatant(n) != null)
+                    continue;
+                // (owner 2026-12-21: bots "end up pulling in extra monsters they didn't necessarily mean to") - a bot or
+                // companion's sweep passes over whatever isn't in the fight; a player's hits all it reaches, as before
+                if (owner is GameBot && !InFight(n))
                     continue;
                 hit.Add(n);
             }

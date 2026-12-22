@@ -67,12 +67,13 @@ namespace DOL.GS
             double bestScore = double.MinValue;
             Style anytime = null;
             GameLiving target = bot.TargetObject as GameLiving;
-            bool? cleaveOk = null;
+            bool? cleaveOk = null, bystanders = null;
             foreach (Style style in bot.Styles)
             {
                 if (!Usable(bot, style, lastAttack)) continue;
                 bool cleave = StyleRework.IsCleave(style);
                 if (cleave && !(cleaveOk ??= WantsCleave(bot, target))) continue;
+                if (StyleRework.HasAreaBurst(style) && (bystanders ??= Bystanders(bot, target))) continue;
                 double score = Score(style, target, cleave);
                 if (score > bestScore || score == bestScore && Better(style, best))
                 {
@@ -110,6 +111,12 @@ namespace DOL.GS
                 s += 1.0;
             return s;
         }
+
+        /// <summary>A monster that isn't in the fight stands where an area burst would wake it (owner 2026-12-21).</summary>
+        public static bool Bystanders(GameLiving bot, GameLiving target) =>
+            bot != null && bot.GetNPCsInRadius(500).Cast<GameNPC>().Any(n => n != null && n.IsAlive && n != target && n is not GameBot &&
+                n.Realm == eRealm.None && n.Brain is not IControlledBrain && !StyleRework.InFight(n) &&
+                GameServer.ServerRules.IsAllowedToAttack(bot, n, true));
 
         /// <summary>A cleave only into a crowd: two or more foes in front within reach, and the bot a tank - or the others
         /// held by someone else (a tank or a player), so its sweep doesn't pull them onto itself ("only tanks, or DPS

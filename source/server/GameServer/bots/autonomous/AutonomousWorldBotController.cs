@@ -3275,6 +3275,18 @@ namespace DOL.GS
             return false;
         }
 
+        /// <summary>A lone bot takes the monster standing apart first: each other one that would join in (it attacks
+        /// on sight and is within its own reach of the target) counts as a longer walk.</summary>
+        private static int CrowdPenalty(GameBot bot, GameNPC npc)
+        {
+            int joining = 0;
+            foreach (GameNPC other in npc.GetNPCsInRadius(500))
+                if (other != npc && other.IsAlive && !other.InCombat && other.Brain is StandardMobBrain { AggroRange: > 0 } mob &&
+                    other.IsWithinRadius(npc, mob.AggroRange) && mob.CanAggroTarget(bot))
+                    joining++;
+            return joining * (Hardcore.On ? 700 : 350);        // (bolder where a death only costs time)
+        }
+
         private GameNPC FindCampTarget(GameBot bot)
         {
             bool savage = SavageBotCombatPolicy.MustMeleePull((eCharacterClass)bot.CharacterClass.ID);
@@ -3323,13 +3335,14 @@ namespace DOL.GS
                 // a lone mortal bot pulls greens - a blue from level 10, rested and alone (HardcoreBotPolicy)
                 .Where(npc => !Hardcore.On || _groupDirective?.IsDynamic == true || (bot.Group?.MemberCount ?? 1) >= 2 ||
                     HardcoreBotPolicy.SoloMayPull(bot.Level, npc.Level, ConLevels.GetConColor(bot.GetConLevel(npc)),
-                        bot.HealthPercent, HardcoreOthersNear(npc), MonsterTiers.IsTiered(npc), AutonomousBotCompetence.Of(bot)))
+                        bot.HealthPercent, ConLevels.GetConColor(bot.GetConLevel(npc)) == ConColor.BLUE && HardcoreOthersNear(npc), MonsterTiers.IsTiered(npc), AutonomousBotCompetence.Of(bot)))
                 // Ordinary outdoor Savages use the same live-target search as
                 // other melee classes. Only dungeons and audited risky camps
                 // require the extra reversible approach proof below.
                 .Where(npc => GameServer.ServerRules.IsAllowedToAttack(bot, npc, true))
                 .OrderByDescending(npc => _groupDirective?.IsDynamic == true ? npc.EffectiveLevel : 0)
-                .ThenBy(npc => bot.GetDistanceTo(npc) + Math.Abs((int)ConLevels.GetConColor(bot.GetConLevel(npc))) * 220)
+                .ThenBy(npc => bot.GetDistanceTo(npc) + Math.Abs((int)ConLevels.GetConColor(bot.GetConLevel(npc))) * 220 +
+                               (bot.Group == null ? CrowdPenalty(bot, npc) : 0))
                 // Run native checks only after cheap filters and sorting, and
                 // stop at the first reachable target. Self-defense is handled
                 // separately and must never be suppressed by this pull gate.
@@ -3491,12 +3504,20 @@ namespace DOL.GS
             // a lone mortal bot plans around greens, whatever its taste (owner 2026-12-02, HardcoreBotPolicy)
             if (Hardcore.On && !sharedGroup && groupSize < 2)
                 maximumTargetCon = (ConColor)Math.Min((int)maximumTargetCon, (int)HardcoreBotPolicy.SoloCampCeiling(bot.Level));
+            // a pair or trio plans by tier as a soloer does, up to blue (the standard world: yellow), and by its lowest member's level
+            bool smallParty = MonsterTiers.Enabled && sharedGroup && groupSize <= HardcoreBotPolicy.SmallParty;
+            int fitLevel = bot.EffectiveLevel;
+            if (smallParty)
+            {
+                maximumTargetCon = (ConColor)Math.Min((int)maximumTargetCon, (int)HardcoreBotPolicy.SmallPartyCeiling(Hardcore.On));
+                fitLevel = bot.Group.GetMembersInTheGroup().Min(member => (int)member.EffectiveLevel);
+            }
             // Normal groups start at yellow-or-better, but every death retry is
             // allowed to step down through green. Grey creatures are rejected
             // when candidates are built and can never become a recovery goal.
             ConColor minimumTargetCon = _deathDifficultySteps > 0 || (_groupDirective?.WipePenalty ?? 0) > 0
                 ? ConColor.GREEN
-                : groupSize >= 2 ? ConColor.YELLOW : ConColor.GREEN;
+                : groupSize >= 2 && !smallParty ? ConColor.YELLOW : ConColor.GREEN;
             // A battleground has no zone connections; plan from the home region (the bot leaves by the exit)
             // and add the battleground of the bot's bracket when the whole party fits it (level only).
             HashSet<ushort> reachableRegions = ReachableRegions(bot.Realm,
@@ -3535,7 +3556,7 @@ namespace DOL.GS
                 // A tiered monster type (MonsterTiers) is judged by its tier, not its level: it takes the level that
                 // cons its tier to whoever fights it, so every bot meets a green as a green wherever it is
                 // (claude 2026-12-20 - see TypeTiers). Solo planning only; parties keep their level-band choice.
-                sbyte typeTier = sharedGroup || cell.RegionId == AutonomousDarknessFallsPolicy.RegionId
+                sbyte typeTier = sharedGroup && !smallParty || cell.RegionId == AutonomousDarknessFallsPolicy.RegionId
                     ? MonsterTiers.None : TypeTier(cell);
                 if (typeTier != MonsterTiers.None)
                 {
@@ -3547,7 +3568,7 @@ namespace DOL.GS
                     bool levelFits = false;
                     foreach (int level in cell.Levels)
                     {
-                        ConColor byLevel = ConLevels.GetConColor(ConLevels.GetConLevel(bot.EffectiveLevel, level));
+                        ConColor byLevel = ConLevels.GetConColor(ConLevels.GetConLevel(fitLevel, level));
                         if (byLevel >= ConColor.GREEN && byLevel <= ConColor.YELLOW) { levelFits = true; break; }
                     }
                     if (!levelFits)
@@ -3563,6 +3584,8 @@ namespace DOL.GS
                         cell.IsDungeon ? AutonomousDungeonPopulationPolicy.Capacity(cell.RegionId, cell.LiveMobCount) : 0));
                     continue;
                 }
+                if (smallParty)
+                    continue;
                 // Filled into a reused buffer; only a camp that qualifies gets its own array (this per-cell
                 // filter was the largest single allocation in a 30 s trace, 2026-10-17).
                 int validCount = 0;
@@ -3658,7 +3681,7 @@ namespace DOL.GS
             IEnumerable<AutonomousBotDecisionEngine.Camp> legal = camps.Where(camp =>
                 camp.Reachable && camp.Realm == bot.Realm && camp.LiveMobCount > 0);
             AutonomousBotDecisionEngine.PveEnvironment environment;
-            if (sharedGroup)
+            if (sharedGroup && !smallParty)
             {
                 // A party already inside Darkness Falls chooses its next camp
                 // there when one fits. Walking a whole group back out through
@@ -3703,7 +3726,7 @@ namespace DOL.GS
                     legal = legal.Where(camp => !camp.IsDungeon);
                 // a lone mortal bot keeps to the open air: a dungeon's packs and corridors give nowhere to run
                 // (claude 2026-12-20, the Hardcore world)
-                if (Hardcore.On && groupSize < 2)
+                if (Hardcore.On && (groupSize < 2 || smallParty))
                     legal = legal.Where(camp => !camp.IsDungeon);
                 legal = AutonomousDeathRecoveryPolicy.PreferFreshTargets(
                     legal, _recentFailedSoloTargets, GameLoop.GameLoopTime);

@@ -135,4 +135,40 @@ public class UT_HardcoreBots
         Assert.That(AutonomousJoinRequests.IsJoinRequest("want to join me?"), Is.False);
         Assert.That(AutonomousJoinRequests.IsJoinRequest("nice weather"), Is.False);
     }
+
+    [TestCase(3, ConColor.GREEN, 1, false, true, 0, true, ExpectedResult = RouteThreatAction.Pull, TestName = "Mortal road: a lone green is fought")]
+    [TestCase(3, ConColor.GREEN, 2, false, true, 0, true, ExpectedResult = RouteThreatAction.Detour, TestName = "Mortal road: two greens are gone round")]
+    [TestCase(3, ConColor.BLUE, 1, false, true, 0, true, ExpectedResult = RouteThreatAction.Detour, TestName = "Mortal road: a young bot goes round a blue")]
+    [TestCase(12, ConColor.BLUE, 1, false, true, 0, true, ExpectedResult = RouteThreatAction.Pull, TestName = "Mortal road: a blue from level 10")]
+    [TestCase(12, ConColor.YELLOW, 1, false, false, 0, true, ExpectedResult = RouteThreatAction.Retarget, TestName = "Mortal road: a yellow with no way round ends the camp")]
+    [TestCase(12, ConColor.YELLOW, 1, false, false, 0, false, ExpectedResult = RouteThreatAction.Ignore, TestName = "Mortal road: a yellow is never pulled")]
+    [TestCase(3, ConColor.GREEN, 2, false, true, 3, false, ExpectedResult = RouteThreatAction.Pull, TestName = "Mortal road: out of choices, a pair of greens is fought")]
+    [TestCase(3, ConColor.GREEN, 1, true, false, 0, true, ExpectedResult = RouteThreatAction.Retarget, TestName = "Mortal road: never a boss")]
+    [TestCase(30, ConColor.GREY, 5, false, true, 0, true, ExpectedResult = RouteThreatAction.Ignore, TestName = "Mortal road: greys are no threat")]
+    public RouteThreatAction MortalRoad(int level, ConColor con, int pack, bool boss, bool detour, int detours, bool mayRetarget) =>
+        HardcoreBotPolicy.RoadChoice(level, con, pack, boss, detour, detours, mayRetarget);
+
+    [TestCase(3, ConColor.GREEN, 2, true, ExpectedResult = RouteThreatAction.Pull, TestName = "Standard road: a pair of greens is fought")]
+    [TestCase(3, ConColor.BLUE, 1, true, ExpectedResult = RouteThreatAction.Pull, TestName = "Standard road: a blue at any level")]
+    [TestCase(3, ConColor.YELLOW, 1, true, ExpectedResult = RouteThreatAction.Detour, TestName = "Standard road: a young bot goes round a yellow")]
+    [TestCase(12, ConColor.YELLOW, 1, true, ExpectedResult = RouteThreatAction.Pull, TestName = "Standard road: a yellow from level 5")]
+    [TestCase(12, ConColor.BLUE, 3, true, ExpectedResult = RouteThreatAction.Detour, TestName = "Standard road: a pack of blues is gone round")]
+    [TestCase(12, ConColor.ORANGE, 1, false, ExpectedResult = RouteThreatAction.Pull, TestName = "Standard road: no way round, an orange is fought")]
+    public RouteThreatAction StandardRoad(int level, ConColor con, int pack, bool detour) =>
+        HardcoreBotPolicy.RoadChoice(level, con, pack, false, detour, 0, true, mortal: false);
+
+    [Test]
+    public void Standard_BreaksOffLater_AndNobodyRunsFromANearlyWonFight()
+    {
+        for (int health = 5; health <= 100; health += 5)
+            for (int foes = 1; foes <= 4; foes++)
+                for (int con = (int)ConColor.GREEN; con <= (int)ConColor.PURPLE; con++)
+                    if (HardcoreBotPolicy.ShouldRun(health, foes, con, 50, mortal: false))
+                        Assert.That(HardcoreBotPolicy.ShouldRun(health, foes, con, 50), Is.True, $"{health}% {foes} foes con {con}");
+        Assert.That(HardcoreBotPolicy.ShouldRun(30, 1, (int)ConColor.GREEN, 50, mortal: false), Is.False);
+        Assert.That(HardcoreBotPolicy.ShouldRun(10, 1, (int)ConColor.GREEN, 50, mortal: false), Is.True);
+        Assert.That(HardcoreBotPolicy.NearlyWon(30, 1, 10), Is.True);
+        Assert.That(HardcoreBotPolicy.NearlyWon(30, 2, 10), Is.False);
+        Assert.That(HardcoreBotPolicy.NearlyWon(30, 1, 60), Is.False);
+    }
 }

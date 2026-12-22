@@ -453,7 +453,12 @@ public static class AutonomousObjectiveAssignments
             bot.PersistentRecord.ObjectiveRvrEligibleUtc = AutonomousBotGoalPolicy.IsConfigured ? string.Empty : PveCompletionRequired;
         if (TryBeginBetweenTaskServices(bot))
             return;
+        // a bot left over from a party that fell apart looks for another before going out alone (its matchmaking wait
+        // applies as usual) - a mortal one always, elsewhere every other one
+        bool lookAgain = (Hardcore.On || Random.Shared.Next(2) == 0) && !leavingRvr && bot.Level < 50 &&
+            reason?.StartsWith(AutonomousBotGroupCoordinator.PartyFellApart, StringComparison.Ordinal) == true;
         Assign(bot, AutonomousBotGoalPolicy.IsConfigured ? AutonomousBotGoalPolicy.Choose(bot.Level) :
+            lookAgain ? eAutonomousObjectiveKind.GroupPve :
             bot.Level >= 50 && !leavingRvr ? RollLevelFiftyObjective() : eAutonomousObjectiveKind.SoloPve,
             (bot.Realm, bot.Level >= 50 ? 50 : bot.Level >= 20 ? 20 : 0), GameLoop.GameLoopTime);
         bot.PersistentRecord.CurrentCampId = string.Empty;

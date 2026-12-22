@@ -39,17 +39,67 @@ public static class HardcoreBotPolicy
 
     public const int OthersNearRadius = 900;
 
+    /// <summary>A lone mortal bot's choice about an aggressive monster on its road (claude 2026-12-21: "greens only" held at
+    /// camps but not on the way - 2,100 blue to orange pulls in 13 hours, a third of all deaths). It takes on a single
+    /// green, a single blue from level 10; anything else it goes round, or gives up this camp for another. It never
+    /// walks into one it could fight on its own terms: with neither left, a single blue or a pair of greens is fought.
+    /// (It is rested by now: RestBeforeTravel.)</summary>
+    /// In the standard world (mortal: false; owner 2026-12-22: the better behaviour there too, "a bit more risky") it also
+    /// takes on two greens, a single blue at any level and a single yellow from level 5; what it can't go round it
+    /// judges as before (AutonomousRouteThreatPolicy.Decide: up to an orange, or a small pack).
+    public static RouteThreatAction RoadChoice(int botLevel, ConColor con, int pack, bool bossLike, bool detour, int detours, bool mayRetarget,
+        bool mortal = true)
+    {
+        if (con <= ConColor.GREY && !bossLike)
+            return RouteThreatAction.Ignore;
+        if (!mortal)
+        {
+            if (!bossLike && (con <= ConColor.GREEN && pack <= 2 || con <= ConColor.BLUE && pack <= 1 ||
+                              con <= ConColor.YELLOW && pack <= 1 && botLevel >= 5))
+                return RouteThreatAction.Pull;
+            return detour && detours < AutonomousRouteThreatPolicy.MaxDetoursPerThreat
+                ? RouteThreatAction.Detour
+                : AutonomousRouteThreatPolicy.Decide(con, false, pack, bossLike, false, detours, mayRetarget);
+        }
+        if (!bossLike && pack <= 1 && (con <= ConColor.GREEN || con == ConColor.BLUE && botLevel >= 10))
+            return RouteThreatAction.Pull;
+        if (detour && detours < MaxRoadDetours)
+            return RouteThreatAction.Detour;
+        if (mayRetarget)
+            return RouteThreatAction.Retarget;
+        return !bossLike && (con <= ConColor.GREEN && pack <= 2 || con == ConColor.BLUE && pack <= 1)
+            ? RouteThreatAction.Pull : RouteThreatAction.Ignore;
+    }
+
+    public const int MaxRoadDetours = 3;
+    /// <summary>A mortal bot may give up a camp for a blocked road this often (others: every ten minutes).</summary>
+    public const long RoadRetargetCooldownMs = 2 * 60_000;
+    /// <summary>Resting on the road never holds it longer than this, nor again before the pause is over.</summary>
+    public const long RoadRestLimitMs = 3 * 60_000, RoadRestPauseMs = 60_000;
+
+    /// <summary>A mortal party this small plans its camps as a careful soloer does, one con up (claude 2026-12-21: pairs
+    /// were sent to camps three levels over their heads like a full group, and died as often as soloers).</summary>
+    public const int SmallParty = 3;
+    /// <summary>(the standard world: up to yellow)</summary>
+    public static ConColor SmallPartyCeiling(bool mortal) => mortal ? ConColor.BLUE : ConColor.YELLOW;
+
     /// <summary>A lone mortal bot losing a fight breaks off: very low, low with a second foe or anything yellow or
     /// worse on it, or three on it at all.</summary>
     /// (claude 2026-12-20: a little sooner - at 35% alone with one, 65% with a second or a yellow - since a bot runs
     /// at its own speed with the thing still hitting its back for the first few seconds.)
     /// (claude 2026-12-21: and by its competence - AutonomousBotCompetence: a green hand panics late, a seasoned one
     /// knows a lost fight a little sooner; up to 5% either way.)
-    public static bool ShouldRun(int healthPercent, int foesNow, int hardestCon, int competence = 50)
+    /// (owner 2026-12-22: the standard world's bots too, but bolder - they fight on far longer, since a death there only
+    /// costs time.)
+    public static bool ShouldRun(int healthPercent, int foesNow, int hardestCon, int competence = 50, bool mortal = true)
     {
         if (foesNow <= 0)
             return false;
         int read = Math.Clamp((competence - 50) / 5, -5, 5);
+        if (!mortal)
+            return healthPercent < 15 + read ||
+                healthPercent < 35 + read && (foesNow >= 2 || hardestCon >= (int)ConColor.ORANGE) ||
+                foesNow >= 3 && healthPercent < 50;
         if (healthPercent < 35 + read)
             return true;
         if (healthPercent < 65 + read && (foesNow >= 2 || hardestCon >= (int)ConColor.YELLOW))
@@ -58,6 +108,10 @@ public static class HardcoreBotPolicy
             return true;
         return foesNow >= 3 && healthPercent < 85;
     }
+
+    /// <summary>One foe, nearly beaten - worse off than the bot by half: finishing it is safer than turning its back.</summary>
+    public static bool NearlyWon(int healthPercent, int foesNow, int foeHealthPercent) =>
+        foesNow == 1 && foeHealthPercent > 0 && foeHealthPercent * 2 <= healthPercent;
 
     /// <summary>A mortal bot joins an event only with company: grouped, or with this many others already at it or on
     /// their way (claude 2026-12-20: a quarter of the Hardcore bots' event visits ended in their death - mostly a

@@ -29,6 +29,65 @@ namespace DOL.GS
         private long _routeThreatHoldSince;
         public const long RouteThreatHoldLimitMilliseconds = 75_000;
 
+        private long _roadRestSince, _roadRestNotBefore;
+
+        /// <summary>
+        /// A lone bot heals up before it walks on (claude 2026-12-21; every world 2026-12-22): resting used to happen only at the camp, so
+        /// after a fight on the way it carried on wounded into the next monster's aggro - most Hardcore deaths came from a
+        /// monster the bot wasn't hunting. Same thresholds as at a camp; once down it rests until full.
+        /// </summary>
+        private bool RestBeforeTravel(GameBot bot)
+        {
+            if (_camp == null || bot.Group != null || bot.IsPlayerLedGroup || bot.IsOnStableMasterRoute ||
+                bot.CurrentZone == null || bot.CurrentZone.IsDungeon || bot.CurrentRegion?.IsDungeon == true ||
+                bot.IsAttacking || bot.Brain is not BotBrain { HasAggro: false } ||
+                AutonomousObjectiveAssignments.Is(bot, eAutonomousObjectiveKind.RvR))
+            {
+                _roadRestSince = 0;                     // (a fight or a ride ended the rest: it starts over after)
+                return false;
+            }
+            long now = GameLoop.GameLoopTime;
+            bool usesPower = bot.MaxMana > 0;
+            bool resting = _roadRestSince > 0;
+            bool need = resting
+                ? !AutonomousRestPolicy.IsFullyRecovered(bot.HealthPercent, bot.ManaPercent, bot.EndurancePercent, usesPower)
+                : AutonomousRestPolicy.NeedsRecovery(bot.HealthPercent, bot.ManaPercent, bot.EndurancePercent, usesPower);
+            if (resting && need && now - _roadRestSince > HardcoreBotPolicy.RoadRestLimitMs)
+            {
+                _roadRestNotBefore = now + HardcoreBotPolicy.RoadRestPauseMs;
+                need = false;
+            }
+            if (!need || now < _roadRestNotBefore)
+            {
+                if (resting)
+                {
+                    _roadRestSince = 0;
+                    _restingCamp = null;
+                    _nextMoveOrderTick = 0;
+                    bot.WakeRecoveryRest();
+                }
+                return false;
+            }
+            if (!resting)
+            {
+                _roadRestSince = now;
+                Log.Info($"AUTONOMOUS_ROAD_REST bot={bot.Name} id={bot.DatabaseID} class=\"{bot.ClassName}\" level={bot.Level} " +
+                         $"health={bot.HealthPercent} power={bot.ManaPercent} endurance={bot.EndurancePercent}");
+            }
+            if (bot.IsMoving)
+            {
+                bot.StopMovingOnPath();
+                bot.StopMoving();
+            }
+            _restingCamp = _camp;                       // (keeps the sit across turns, as at a camp)
+            if (!bot.IsRecoveryResting && !BotRestRecovery.BlocksRest(bot))
+                bot.BeginRecoveryRest();
+            SetStatus(bot, "Resting on the road", GoalText(),
+                $"Healing up before walking on: HP {bot.HealthPercent}% • power {bot.ManaPercent}% • endurance {bot.EndurancePercent}%",
+                _camp.MonsterName, _camp.ZoneName);
+            return true;
+        }
+
         /// <summary>
         /// Open-world route threat awareness (see AutonomousRouteThreatPolicy). Called right before
         /// a travelling bot issues its walk order. True consumes this travel turn (a pull started,
@@ -37,6 +96,8 @@ namespace DOL.GS
         /// </summary>
         private bool GuardOpenWorldTravel(GameBot bot, Vector3 destination)
         {
+            if (RestBeforeTravel(bot))
+                return true;
             if (!AutonomousRouteThreatPolicy.Enabled || bot.Brain is not BotBrain brain ||
                 bot.CurrentZone == null || bot.CurrentZone.IsDungeon || bot.CurrentRegion?.IsDungeon == true ||
                 bot.IsOnStableMasterRoute || bot.IsPlayerLedGroup || brain.HasAggro || bot.InCombat || bot.IsAttacking ||
@@ -46,6 +107,7 @@ namespace DOL.GS
             bool grouped = _groupDirective?.IsDynamic == true;
             if (grouped && _groupDirective.Leader != bot)
                 return false;
+            bool alone = !grouped && bot.Group == null;
             long now = GameLoop.GameLoopTime;
             if (now < _nextRouteThreatScanTick)
                 return false;
@@ -120,9 +182,11 @@ namespace DOL.GS
                 blockerBrain.AggroRange, margin, destination, threats);
             int detours = _routeThreatDetours.GetValueOrDefault(blocker);
             bool mayRetarget = _camp != null &&
-                               now - _lastRouteThreatRetargetTick >= AutonomousRouteThreatPolicy.RetargetCooldownMilliseconds;
-            RouteThreatAction action = AutonomousRouteThreatPolicy.Decide(con, grouped, pack, bossLike,
-                detour.HasValue, detours, mayRetarget);
+                               now - _lastRouteThreatRetargetTick >= (alone && Hardcore.On
+                                   ? HardcoreBotPolicy.RoadRetargetCooldownMs : AutonomousRouteThreatPolicy.RetargetCooldownMilliseconds);
+            RouteThreatAction action = alone
+                ? HardcoreBotPolicy.RoadChoice(bot.Level, con, pack, bossLike, detour.HasValue, detours, mayRetarget, Hardcore.On)
+                : AutonomousRouteThreatPolicy.Decide(con, grouped, pack, bossLike, detour.HasValue, detours, mayRetarget);
             if (action == RouteThreatAction.Ignore)
                 return false;
 

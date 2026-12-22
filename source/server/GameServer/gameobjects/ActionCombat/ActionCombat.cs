@@ -556,6 +556,28 @@ namespace DOL.GS
 				state.LastStyleFullMs, FullSwingMs(player));
 		}
 
+		/// <summary>A style picked by name (its hotbar button) could go now: the same conditions and clocks as the style
+		/// buttons (QueueStyle). What the classic path explains to the player (no target, no weapon) is left to it.</summary>
+		public static bool MayUseNamed(GamePlayer player, Style style)
+		{
+			if (style == null || !player.IsAlive || player.IsDisarmed || player.TargetObject == null ||
+				player.ActiveWeaponSlot == eActiveWeaponSlot.Distance)
+				return true;
+
+			// One at a time: nothing queues behind a style already going.
+			if (AttackableTarget(player) == null || player.styleComponent.NextCombatStyle != null)
+				return false;
+
+			DbInventoryItem weapon = (eObjectType) style.WeaponTypeRequirement is eObjectType.Shield ? player.ActiveLeftWeapon : player.ActiveWeapon;
+
+			if (weapon == null)
+				return true;
+
+			return StyleReady(player, KindOf(style)) && !IsOpeningSpent(player, style) &&
+				(ServerProperties.Properties.AUTO_SELECT_OPENING_STYLE ||
+				StyleProcessor.CanUseStyle(player.attackComponent.attackAction?.LastAttackData, player, style, weapon));
+		}
+
 		/// <summary>The style clocks for a reactive, a positional or a chain (see StyleReady); fullMs the weapon's whole
 		/// swing time now, lastStyleFullMs the one when the last style went.</summary>
 		public static bool StyleClockReady(string kind, long now, long lastSwingAt, long lastStyleAt, long lastPositionalAt,
