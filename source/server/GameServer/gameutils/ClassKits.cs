@@ -110,6 +110,55 @@ namespace DOL.GS
             Add("Bard Music Spec", 22, Db(97025, "Lullaby Wave", "Mesmerize", "Cone", range: 600, radius: 60, duration: 12, power: -10,
                 cast: 2.5, recast: 30, effect: 5371, icon: 5371, group: 97025, desc: "A wave of lullaby that mesmerizes what stands in front of you."));
 
+            // ---- Veilblade (Echoes.cs): free of power, paid in echoes
+            Add(Echoes.Spec, 5, Db(97900, "Mist-step", "MistStep", "Self", recast: 8, icon: 4551, group: 97900,
+                desc: "Change places with an echo - the one behind your foe first. With none, a short step through the mist."));
+            Add(Echoes.Spec, 10, Db(97901, "Shatter", "EchoShatter", "Self", recast: 12, icon: 4221, group: 97901,
+                desc: "Every echo rushes your target and bursts on it. It grows with Veilcraft."));
+            Add(Echoes.Spec, 20, Db(97902, "Bewilder", "EchoBewilder", "Self", recast: 25, icon: 4421, group: 97902,
+                desc: "Every echo cries out: the foes around it turn on it for a few seconds."));
+            Add(Echoes.Spec, 25, Db(97903, "Feth Fiada", "FethFiada", "Self", recast: 60, icon: 4161, group: 97903,
+                desc: "The mist takes you: every echo is spent, and nothing can find you for a moment, longer for each."));
+
+            // ---- Geisbound (Geasa.cs): free of power, bound by vows
+            void Vow(int at, int id, Geis g, int icon) => Add(Geasa.Spec, at, Db(id, Geasa.NameOf(g), "SwearGeis", "Self", value: (int) g, recast: 3, icon: icon, group: id,
+                desc: "A vow: strokes of ogham are cut while you keep it in a fight."));
+            Vow(Geasa.FordAt, Geasa.FordId, Geis.Ford, 4301);
+            Vow(Geasa.FoeAt, Geasa.FoeId, Geis.Foe, 4931);
+            Vow(Geasa.FaceAt, Geasa.FaceId, Geis.Face, 5311);
+            Vow(Geasa.HandAt, Geasa.HandId, Geis.Hand, 974);
+            Add(Geasa.Spec, Geasa.BulgAt, Db(Geasa.BulgId, "Gae Bulg", "GaeBulg", "Self", recast: 12, icon: 2132, group: Geasa.BulgId,
+                desc: "Every stroke spent on one barbed thrust."));
+            Add(Geasa.Spec, Geasa.ForswearAt, Db(Geasa.ForswearId, "Forswear", "Forswear", "Self", recast: 30, icon: 4551, group: Geasa.ForswearId,
+                desc: "Break your vow on purpose, upon everyone about you."));
+            Add(Geasa.Spec, Geasa.RiastradAt, Db(Geasa.RiastradId, "Riastrad", "Riastrad", "Self", recast: 90, icon: 5104, group: Geasa.RiastradId,
+                desc: "The warp spasm: ten seconds of fury at five strokes."));
+            SkillBase.AddScriptedAbility(new DbAbility
+            {
+                KeyName = Geasa.WheelKey, Name = Geasa.WheelKey, IconID = 228, InternalID = 3990, AbilityID = 3990,
+                Description = "Put it on your bar. Hold it: a wheel of your vows - point at one and let go to swear it. Tap it: the vow that fits the moment.",
+            }, "GeisboundCareer", 1);
+
+            // ---- Caliburn (Brands.cs): the magics of Albion, laid on the blade
+            Hidden(Db(Brands.FrostSnare, "Chilled", "SpeedDecrease", "Enemy", value: 35, duration: 6, effect: 175, icon: 175, group: Brands.FrostSnare, msg1: "The cold slows your legs!"));
+            Hidden(Db(Brands.FrostRoot, "Frozen", "SpeedDecrease", "Enemy", value: 99, duration: 3, effect: 177, icon: 177, group: Brands.FrostRoot, msg1: "Ice locks your legs!"));
+            foreach (var b in Brands.Book)
+                for (int rank = 0; rank < b.At.Length; rank++)
+                {
+                    DbSpell laid = Db(Brands.IdOf(b.Magic, rank), b.Name, "SpellBrand", "Self", value: (int) b.Magic * 10 + Brands.BlowsOf(rank),
+                        damageType: (int) b.Type, power: -Brands.PowerPercent, cast: 1.2, effect: b.Fx, icon: b.Icon, group: Brands.IdOf(b.Magic, 0),
+                        desc: "Lay this magic on your blade for a few blows.");
+                    laid.Uninterruptible = true;                   // (cast in the thick of it)
+                    Add(Brands.Spec, b.At[rank], laid);
+                }
+            Add(Brands.Spec, Brands.DischargeAt, Db(Brands.DischargeId, "Discharge", "BrandDischarge", "Self", recast: 20, icon: 307, group: Brands.DischargeId,
+                desc: "All the magic left on your blade, at once, on everyone about you."));
+            SkillBase.AddScriptedAbility(new DbAbility
+            {
+                KeyName = Brands.WheelKey, Name = Brands.WheelKey, IconID = 228, InternalID = 3991, AbilityID = 3991,
+                Description = "Put it on your bar. Hold it: a wheel of your brands - point at one and let go to cast it. Tap it: the brand that fits the moment.",
+            }, "CaliburnCareer", 1);
+
             foreach (int id in Interrupts)
                 ManaShield.AllowedIds.Add(id);
             Console.WriteLine($"[ClassKits] {_added} class kit spells added");

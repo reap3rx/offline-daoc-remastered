@@ -45,7 +45,7 @@ namespace DOL.GS.Tests
             Properties.ENABLE_SLUAGHBINDER = false;
             Assert.That(Roll(new Random(4242)), Does.Not.Contain(eCharacterClass.Sluaghbinder));
             Assert.That(AutonomousBotIdentityGenerator.GetEraClasses(eRealm.Hibernia), Does.Not.Contain(eCharacterClass.Sluaghbinder));
-            Assert.That(AutonomousBotIdentityGenerator.GetEraClasses(eRealm.Hibernia), Has.Count.EqualTo(13));
+            Assert.That(AutonomousBotIdentityGenerator.GetEraClasses(eRealm.Hibernia), Has.Count.EqualTo(15));   // (the Veilblade, the Geisbound: 2026-12-24)
             Assert.That(AutonomousBotIdentityGenerator.IsClassAvailable(eCharacterClass.Sluaghbinder), Is.False);
             Assert.That(AutonomousBotIdentityGenerator.IsClassAvailable(eCharacterClass.Druid), Is.True);
             Assert.Throws<ArgumentException>(() =>

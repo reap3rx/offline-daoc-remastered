@@ -477,6 +477,19 @@ namespace DOL.GS
         // A custom brew (Commissions.cs): several of the potions' buffs from one draught
         CommissionBrew,
         // A blended poison (Commissions.cs): up to two debuffs from one coat
-        CommissionVenom
+        CommissionVenom,
+        // The Veilblade's (Echoes.cs / spells/VeilbladeSpells.cs)
+        MistStep,
+        EchoShatter,
+        EchoBewilder,
+        FethFiada,
+        // The Geisbound's (Geasa.cs / spells/GeasaSpells.cs)
+        SwearGeis,
+        GaeBulg,
+        Forswear,
+        Riastrad,
+        // The Caliburn's (Brands.cs / spells/BrandSpells.cs)
+        SpellBrand,
+        BrandDischarge
     }
 }

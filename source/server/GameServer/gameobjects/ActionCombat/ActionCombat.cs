@@ -765,6 +765,9 @@ namespace DOL.GS
 				return;
 
 			state.NextReadyCheck = now + 100;
+			Echoes.Warm(player);
+			Geasa.Warm(player);
+			Brands.Warm(player);
 			StringBuilder sb = new("ready|");
 			List<string> icons = new(4);
 
@@ -919,6 +922,7 @@ namespace DOL.GS
 			state.ParryAnswered = false;
 			state.ParryWindowMs = window;
 			state.ParryReadyAt = now + window + ParryCooldownMs;   // half a second after the window closes
+			Geasa.OnGuard(player);
 
 			if (cost > 0)
 				ChargeIfMissed(player, () => state.ParryPressedAt == now && !state.ParryAnswered, cost, window);
@@ -955,6 +959,7 @@ namespace DOL.GS
 			state.DodgeAnswered = false;
 			state.DodgeReadyAt = now + window + ParryCooldownMs;
 			state.Guarding = false;
+			Geasa.OnGuard(player);
 
 			if (cost > 0)
 				ChargeIfMissed(player, () => state.DodgeAt == now && !state.DodgeAnswered, cost, window);

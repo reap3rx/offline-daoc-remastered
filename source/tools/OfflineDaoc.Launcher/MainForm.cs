@@ -1895,7 +1895,7 @@ internal sealed partial class MainForm : Form
         40 => ("Hibernia", "Eldritch"), 41 => ("Hibernia", "Enchanter"), 42 => ("Hibernia", "Mentalist"), 43 => ("Hibernia", "Blademaster"),
         44 => ("Hibernia", "Hero"), 45 => ("Hibernia", "Champion"), 46 => ("Hibernia", "Warden"), 47 => ("Hibernia", "Druid"),
         48 => ("Hibernia", "Bard"), 49 => ("Hibernia", "Nightshade"), 50 => ("Hibernia", "Ranger"), 55 => ("Hibernia", "Animist"),
-        56 => ("Hibernia", "Valewalker"),
+        56 => ("Hibernia", "Valewalker"), 63 => ("Hibernia", "Sluaghbinder"), 64 => ("Albion", "King"), 65 => ("Hibernia", "Veilblade"), 66 => ("Hibernia", "Geisbound"), 67 => ("Albion", "Caliburn"),
         _ => ("Unknown", $"Class {id}"),
     };
 

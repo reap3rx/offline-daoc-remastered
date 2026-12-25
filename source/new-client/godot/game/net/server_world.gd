@@ -417,8 +417,34 @@ const PARK_MAX := 64
 var _parked := {}                             # object id -> [view, model, size, flags, name, guild, msec parked]
 
 
+## A Veilblade's echoes (the server's "#ECHO|its oid|its maker's oid" before each): your own copies, made and gone every
+## few seconds in a fight. A figure takes tens of ms to build, so a spent echo's view waits here hidden and the next
+## echo takes it back, whatever its object id.
+var echoes := {}                              # object id -> its maker's
+var brand := [[0, 0], [0, 0]]            # a Caliburn's blade, as last told (Brands.cs)
+var blades := {}                         # object id -> the magics on its blade
+var geis := {}                           # a Geisbound's vow, as last told (Geasa.cs)
+var echo_count := 0
+var echo_max := 0
+const EchoMist := preload("res://game/npcs/echo_mist.gd")
+var _echo_views: Array = []
+var _gathering := {}                     # echoes just made: shown gathering as soon as they stand (when told)
+const ECHO_VIEWS := 4
+
+
 func _park(oid: int, st: NpcState) -> void:
 	var v := st.view as Npc
+	if echoes.has(oid):
+		echoes.erase(oid)
+		if v.visible:
+			EchoMist.gone(self, v.global_position)
+		v.visible = false
+		v.process_mode = Node.PROCESS_MODE_DISABLED
+		if _echo_views.size() < ECHO_VIEWS:
+			_echo_views.append(v)
+		else:
+			v.queue_free()
+		return
 	var was: Array = _parked.get(oid, [])
 	if not was.is_empty() and is_instance_valid(was[0]) and was[0] != v:
 		(was[0] as Node).queue_free()
@@ -435,6 +461,20 @@ func _park(oid: int, st: NpcState) -> void:
 
 
 func _unpark(oid: int, st: NpcState) -> void:
+	if echoes.has(oid):
+		st.spawn["echo_of"] = int(echoes[oid])
+		while not _echo_views.is_empty():
+			var ev = _echo_views.pop_back()
+			if not is_instance_valid(ev):
+				continue
+			if ev.info != st.info or String(ev.spawn.get("name", "")) != String(st.spawn.name):
+				ev.queue_free()                                 # (another character's, another shape's)
+				continue
+			(ev as Npc).rebind(st)
+			st.view = ev
+			active[st.index] = ev
+			return
+		return
 	var p: Array = _parked.get(oid, [])
 	if p.is_empty():
 		return
@@ -454,6 +494,8 @@ func _unpark(oid: int, st: NpcState) -> void:
 		v.set_meta("plate", [])
 		v.set_meta("plate_shown", false)
 	st.view = v
+	if blades.has(oid) and v is Npc:
+		(v as Npc).set_brand(blades[oid])
 	active[st.index] = v
 
 
@@ -738,6 +780,8 @@ func _equip(d: Dictionary) -> void:
 		return
 	if st:
 		st.spawn["weapon_slots"] = ws
+	if st and st.view and st.view.has_meta("echo_rows") and st.view.get_meta("echo_rows") == [rows, gear]:
+		return                                                  # (a waiting echo taken back: dressed as it was)
 	if st and st.view:                                          # dressed again with the new gear
 		if st.view == target:
 			target = null
@@ -1049,9 +1093,28 @@ func interact(n: Npc) -> void:
 var _poses := {}                         # oid -> [a story person's pose (#POSE), when]: put on its view whenever one is built
 
 
+## Where a living's head is: its head bone, or near its top.
+func _head_of(v: Node3D, tall: float) -> Vector3:
+	for sk in v.find_children("*", "Skeleton3D", true, false):
+		var s := sk as Skeleton3D
+		for i in s.get_bone_count():
+			if s.get_bone_name(i).to_lower().ends_with("head"):
+				return s.global_transform * s.get_bone_global_pose(i).origin
+	return v.global_position + Vector3(0, tall * 0.88, 0)
+
+
 func update_views(max_build: int) -> void:
 	super.update_views(max_build)
 	_objects_ready()
+	for oid in _gathering.keys():
+		var est: NpcState = by_oid.get(oid)
+		var ev := est.view as Npc if est and is_instance_valid(est.view) else null
+		if ev and ev.visible:
+			EchoMist.gather(self, ev.global_position)
+			SpellFx.sound(player.sounds if int(echoes.get(oid, 0)) == Server.me_oid and player else _sounds_of(ev), EchoMist.GATHER_SOUND, "hit")
+			_gathering.erase(oid)
+		elif Time.get_ticks_msec() - int(_gathering[oid]) > 2000:
+			_gathering.erase(oid)
 	for oid in _poses.keys():
 		var pst: NpcState = by_oid.get(oid)
 		if pst == null:
@@ -1347,6 +1410,58 @@ func _message(d: Dictionary) -> void:
 		return
 	if String(d.text).begins_with("#BOT|"):               # this object is a bot (PacketLib1124.SendNPCCreate; names options)
 		NamePlates.bots[int(String(d.text).substr(5))] = true
+		return
+	if String(d.text).begins_with("#ECHO|"):              # a Veilblade's echo: whose (PacketLib1124; Echoes.cs)
+		var ec := String(d.text).substr(6).split("|")
+		if ec.size() == 2:
+			echoes[int(ec[0])] = int(ec[1])
+			_gathering[int(ec[0])] = Time.get_ticks_msec()
+		return
+	if String(d.text).begins_with("#STING|"):             # what struck an echo: its head wrung (Echoes.Sting)
+		var wst: NpcState = by_oid.get(int(String(d.text).substr(7)))
+		var wv: Node3D = wst.view as Node3D if wst and is_instance_valid(wst.view) else null
+		if wv == null and int(String(d.text).substr(7)) == Server.me_oid:
+			wv = player
+		if wv and wv.is_inside_tree():
+			var tall := float(wv.get("height")) if wv is Npc else 1.8
+			EchoMist.sting(self, _head_of(wv, tall), tall)
+			SpellFx.land(EchoMist.STING_FX, wv, tall, player.sounds if player else null, false, true, true)
+		return
+	if String(d.text).begins_with("#ECHOES|"):            # how many you have (Echoes.Pips)
+		var ep := String(d.text).substr(8).split("|")
+		echo_count = int(ep[0])
+		echo_max = int(ep[1]) if ep.size() > 1 else 0
+		return
+	if String(d.text).begins_with("#BRAND|"):             # a Caliburn's blade: magic|blows|magic|blows (Brands.Tell)
+		var bp := String(d.text).substr(7).split("|")
+		if bp.size() >= 4:
+			brand = [[int(bp[0]), int(bp[1])], [int(bp[2]), int(bp[3])]]
+		return
+	if String(d.text).begins_with("#BRANDHIT|"):          # a branded blow gives its magic: object|magic|the one struck
+		var hp := String(d.text).substr(10).split("|")
+		if hp.size() >= 3 and viewer and viewer.get("action_combat"):
+			viewer.action_combat.brand_hit(int(hp[0]), int(hp[1]), hp[2] == "1")
+		return
+	if String(d.text).begins_with("#BLADE|"):             # whose blade holds which magic: its light, on anyone near
+		var lp := String(d.text).substr(7).split("|")
+		if lp.size() >= 3:
+			var who := int(lp[0])
+			var lit := [int(lp[1]), int(lp[2])]
+			if who == Server.me_oid:
+				if viewer and viewer.player:
+					viewer.player.set_brand(lit)
+			else:
+				blades[who] = lit
+				var bst = by_oid.get(who)
+				if bst and bst.view is Npc and is_instance_valid(bst.view):
+					(bst.view as Npc).set_brand(lit)
+		return
+	if String(d.text).begins_with("#GEIS|"):              # a Geisbound's vow (Geasa.Tell): vows|strokes|state|x|y|z|radius
+		var gp := String(d.text).substr(6).split("|")
+		if gp.size() >= 7:
+			geis = {"vows": int(gp[0]), "strokes": int(gp[1]), "state": int(gp[2]), "r": int(gp[6]) * 0.025}
+			if int(gp[6]) > 0:
+				geis["at"] = scene_pos(float(gp[3]), float(gp[4]), float(gp[5]))
 		return
 	if String(d.text).begins_with("#BOTN|"):              # a realm bot's map dot: its name (AutonomousBotMapMarkers)
 		var bn := String(d.text).substr(6).split("|", true, 1)

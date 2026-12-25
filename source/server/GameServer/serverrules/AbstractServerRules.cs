@@ -461,6 +461,11 @@ namespace DOL.GS.ServerRules
                 if (npcDefender is GameSummonedPet || npcDefender.Brain is ControlledMobBrain || npcDefender.Brain is BotBrain)
                     return true;
 
+                // A copy of you is struck as you would be (an Enchanter's Mirror Image, a Veilblade's echo): it is no
+                // pet, so the last rule below kept every monster off it and it never drew a blow (claude 2026-12-24).
+                if (npcDefender is IDecoy)
+                    return true;
+
                 // Pets and bots can attack everything.
                 if (npcAttacker is GameSummonedPet || npcAttacker.Brain is ControlledMobBrain || npcAttacker.Brain is BotBrain)
                     return true;

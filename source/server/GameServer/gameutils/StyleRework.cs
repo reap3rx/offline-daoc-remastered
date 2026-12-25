@@ -157,6 +157,9 @@ namespace DOL.GS
             Console.WriteLine($"[StyleRework] shields: {ShieldLine()} style changes");
             Console.WriteLine($"[StyleRework] Warden and Bard: {NatureLines()} style changes");
             Console.WriteLine($"[StyleRework] Nightshade, Ranger and Valewalker: {WildLines()} style changes");
+            Console.WriteLine($"[StyleRework] Veilblade: {VeilLine()} style changes");
+            Console.WriteLine($"[StyleRework] Geisbound: {GeisLine()} style changes");
+            Console.WriteLine($"[StyleRework] Caliburn: {CaliburnLine()} style changes");
             Console.WriteLine($"[StyleRework] Albion: {AlbionLines()} style changes");
             Console.WriteLine($"[StyleRework] Midgard: {MidgardLines()} style changes");
             Dump();
@@ -483,6 +486,117 @@ namespace DOL.GS
         static void Self(int cls, int id, params int[] spells) => SelfProcs[(cls, id)] = spells;
         static void Strike(int cls, int id, double share = OffhandShare) => OffhandStrikes[(cls, id)] = share;
         static void CleaveAt(int cls, int id, int arc, int extra, double factor, int reach = 0) => Cleaves[(cls, id)] = (arc, extra, factor, reach);
+
+        // ------------------------------------------------------------------ the Veilblade (agreed 24 Dec 2026)
+        //   Piercing: the side and back styles and the chains leave an echo when they land (Echoes.OnBlow); less damage than
+        //   the Blademaster's or the Nightshade's, the echoes make up for it.
+
+        static int VeilLine()
+        {
+            const int B = (int) eCharacterClass.Veilblade;
+            const string echo = " Leaves an echo.";
+            int[] none = new int[0];
+            int n = 0;
+            n += Reshape(B, 275, "Quicksilver", 0, 0, 0, growth: 0.45, hit: 5, def: 0, end: 8, procs: none);
+            About(B, 275, "A quick clean thrust.");
+            n += Reshape(B, 276, "Whisper at the Back", 2, 0, 0, growth: 0.6, hit: 10, def: 0, end: 8, procs: new[] { SmallBleed });
+            About(B, 276, "From behind: a bleeding sting." + echo);
+            n += Reshape(B, 277, "Mist Flurry", 0, 0, 0, growth: 0.45, hit: 10, def: 0, end: 15, procs: none);
+            CleaveAt(B, 277, CleaveArc, CleaveExtra, CleaveFactor);
+            About(B, 277, "A flurry of thrusts: also hits up to two more enemies in front of you (70% of the blow).");
+            n += Reshape(B, 278, "Second Shadow", 0, 276, 7, growth: 0.8, hit: 10, def: 0, end: 10, procs: none);
+            About(B, 278, "Follows Whisper at the Back: a second blade out of nowhere." + echo);
+            n += Reshape(B, 279, "Glancing Veil", 2, 1, 0, growth: 0.55, hit: 10, def: 10, end: 10, procs: new[] { HamSnare });
+            About(B, 279, "From the side: a thrust that snares it for 8 seconds." + echo);
+            n += Reshape(B, 280, "Silver Needle", 0, 0, 0, growth: 0.55, hit: 5, def: 0, end: 12, procs: none);
+            About(B, 280, "A deep thrust.");
+            n += Reshape(B, 281, "Where I Was", 1, 0, 4, growth: 0.8, hit: 15, def: 5, end: 5, procs: none);
+            About(B, 281, "After you evade: it struck where you were; you strike where it is.");
+            n += Reshape(B, 282, "Needle's Twin", 0, 280, 7, growth: 0.65, hit: 10, def: 0, end: 10, procs: none);
+            About(B, 282, "Follows Silver Needle: the same thrust from two hands." + echo);
+            n += Reshape(B, 283, "Shroud Cut", 2, 1, 0, growth: 0.65, hit: 10, def: 0, end: 10, procs: new[] { Stagger });
+            About(B, 283, "From the side: staggers it for 2 seconds." + echo);
+            n += Reshape(B, 284, "Empty Air", 1, 0, 4, growth: 0.85, hit: 15, def: 10, end: 5, procs: new[] { Dazed });
+            About(B, 284, "After you evade: it is left dazed, striking at nothing.");
+            n += Reshape(B, 285, "Laughter in the Mist", 0, 281, 7, growth: 0.88, hit: 10, def: 10, end: 10, procs: none);
+            About(B, 285, "Follows Where I Was." + echo);
+            n += Reshape(B, 286, "Three of Me", 0, 282, 7, growth: 0.8, hit: 20, def: 10, end: 8, procs: none);
+            About(B, 286, "Follows Needle's Twin." + echo);
+            n += Reshape(B, 287, "Torn Shroud", 0, 283, 7, growth: 0.88, hit: 15, def: 5, end: 8, procs: new[] { TailBleed });
+            About(B, 287, "Follows Shroud Cut: a bleeding wound." + echo);
+            n += Reshape(B, 288, "The Wrong One", 0, 284, 7, growth: 0.85, hit: 10, def: 0, end: 10, procs: none);
+            About(B, 288, "Follows Empty Air." + echo);
+            n += Reshape(B, 289, "All of Us", 0, 288, 7, growth: 0.95, hit: 15, def: 5, end: 12, procs: none);
+            About(B, 289, "Follows The Wrong One: every echo you have strikes with it at twice its strength." + echo);
+            return n;
+        }
+
+        // ------------------------------------------------------------------ the Geisbound (24 Dec 2026)
+        //   Celtic Spear, made for the vows: front and side openings for the Open Face, one sweep that a Single Foe forbids, one
+        //   from behind that the Open Face forbids, answers to a parry that the Bared Hand forbids.
+
+        static int GeisLine()
+        {
+            const int G = (int) eCharacterClass.Geisbound;
+            int[] none = new int[0];
+            int n = 0;
+            void St(int id, string name, int open, int value, int result, double growth, int hit, int def, int end, int[] procs, string about)
+            {
+                n += Reshape(G, id, name, open, value, result, growth: growth, hit: hit, def: def, end: end, procs: procs);
+                About(G, id, about);
+            }
+            St(305, "Oath-Iron", 0, 0, 0, 0.43, 5, 0, 8, none, "A plain hard thrust.");
+            St(306, "Ulster's Answer", 1, 0, 5, 0.73, 15, 0, 5, none, "After you parry: straight down the line it left open.");
+            St(307, "Craven's Wound", 2, 0, 0, 0.65, 10, 0, 10, new[] { SmallBleed }, "From behind: a deep bleeding wound. The Geis of the Open Face forbids it.");
+            St(308, "Laeg's Turn", 2, 1, 0, 0.52, 10, 0, 10, new[] { HamSnare }, "From the side: snares it for 8 seconds.");
+            St(309, "Ford-Sweep", 0, 0, 0, 0.43, 5, 0, 15, none, "A long sweep: also hits up to two more enemies in a wide arc in front of you (80% of the blow). The Geis of the Single Foe forbids it when there are others.");
+            CleaveAt(G, 309, 150, CleaveExtra, 0.8, 75);
+            St(310, "Ulster's Reply", 0, 306, 7, 0.77, 10, 5, 10, none, "Follows Ulster's Answer.");
+            St(311, "Salmon Leap", 2, 2, 0, 0.60, 10, 5, 12, new[] { Stagger }, "From the front: leaping over its guard, you stagger it for 2 seconds.");
+            St(312, "Coward's End", 0, 307, 7, 0.77, 10, 0, 10, new[] { HeavySnare }, "Follows Craven's Wound: pins its leg, a heavy snare that holds through damage.");
+            St(313, "The Ninth Wave", 1, 0, 5, 0.77, 15, 5, 5, new[] { Dazed }, "After you parry: it is left dazed.");
+            St(314, "Laeg's Rein", 0, 308, 7, 0.73, 10, 0, 10, none, "Follows Laeg's Turn.");
+            St(315, "Emer's Grief", 0, 313, 7, 0.82, 10, 5, 10, new[] { TailBleed }, "Follows the Ninth Wave: a bleeding wound.");
+            St(316, "Scathach's Lesson", 0, 0, 0, 0.53, 5, 0, 12, none, "A heavy thrust from the hip.");
+            St(317, "Aoife's Lesson", 0, 316, 7, 0.65, 10, 0, 10, none, "Follows Scathach's Lesson.");
+            St(318, "Ferdia's Wound", 0, 311, 7, 0.82, 15, 0, 10, new[] { TailBleed }, "Follows the Salmon Leap: a bleeding wound.");
+            St(319, "Death at the Pillar", 0, 318, 7, 0.90, 15, 10, 12, new[] { Stun3 }, "Follows Ferdia's Wound: on your feet to the last - stuns for 3 seconds.");
+            return n;
+        }
+
+        // ------------------------------------------------------------------ the Caliburn (24 Dec 2026)
+        //   Two Handed, light in steel and made to carry a brand: from the side the magic goes out in a cone, from a chain or
+        //   an answer to a parry all about you (Brands.Reached). A blade without a brand is only these numbers.
+
+        static int CaliburnLine()
+        {
+            const int C = (int) eCharacterClass.Caliburn;
+            const string cone = " A branded blade gives its magic to all in a cone before you.", ring = " A branded blade gives its magic to all about you.";
+            int[] none = new int[0];
+            int n = 0;
+            void St(int id, string name, int open, int value, int result, double growth, int hit, int def, int end, int[] procs, string about)
+            {
+                n += Reshape(C, id, name, open, value, result, growth: growth, hit: hit, def: def, end: end, procs: procs);
+                About(C, id, about);
+            }
+            St(101, "Drawn from the Stone", 0, 0, 0, 0.42, 5, 0, 8, none, "A plain rising cut.");
+            St(102, "Merlin's Jest", 2, 1, 0, 0.50, 10, 0, 9, none, "From the side." + cone);
+            St(103, "Broad Arc", 0, 0, 0, 0.42, 5, 0, 14, none, "A wide cut: also hits up to two more enemies in front of you (70% of the blow).");
+            CleaveAt(C, 103, CleaveArc, CleaveExtra, CleaveFactor);
+            St(104, "The Lady's Answer", 1, 0, 5, 0.59, 15, 5, 5, none, "After you parry." + ring);
+            St(105, "Merlin's Laughter", 0, 102, 7, 0.59, 10, 0, 10, none, "Follows Merlin's Jest." + ring);
+            St(106, "Weight of the Crown", 0, 0, 0, 0.52, 5, 0, 11, none, "A heavy downward cut.");
+            St(107, "Bedivere's Cast", 2, 1, 0, 0.54, 10, 0, 10, new[] { HamSnare }, "From the side: snares it for 8 seconds." + cone);
+            St(108, "Moonlit Water", 1, 0, 5, 0.64, 15, 10, 5, new[] { Dazed }, "After you parry: it is left dazed." + ring);
+            St(109, "Weight of the Realm", 0, 106, 7, 0.61, 10, 0, 10, none, "Follows Weight of the Crown." + ring);
+            St(110, "The Lake Closes", 0, 108, 7, 0.68, 10, 5, 10, none, "Follows Moonlit Water." + ring);
+            St(111, "Broken Crown", 0, 109, 7, 0.71, 10, 0, 10, new[] { Stagger }, "Follows Weight of the Realm: staggers it for 2 seconds." + ring);
+            St(112, "Nimue's Snare", 0, 104, 7, 0.65, 10, 5, 10, new[] { HeavySnare }, "Follows the Lady's Answer: a heavy snare that holds through damage." + ring);
+            St(113, "Camlann", 2, 0, 0, 0.66, 10, 0, 10, new[] { SmallBleed }, "From behind: a bleeding wound.");
+            St(114, "Thrown to the Lake", 0, 107, 7, 0.71, 10, 0, 10, none, "Follows Bedivere's Cast." + ring);
+            St(115, "The Sword Returned", 0, 113, 7, 0.80, 15, 5, 12, new[] { Stun3 }, "Follows Camlann: stuns for 3 seconds." + ring);
+            return n;
+        }
 
         // ------------------------------------------------------------------ shields (agreed 20 Nov)
         // Owner 2026-11-20: "Shield styles ... more defensive, with stuns only being on the side and back positionals, and the

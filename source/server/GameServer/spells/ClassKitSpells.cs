@@ -63,24 +63,22 @@ namespace DOL.GS.Spells
         }
 
         /// <summary>A short-lived prop (brambles, sprouts, a mirror image): never saved, gone after its time.</summary>
-        public static GameNPC Prop(GameLiving caster, Point3D at, ushort model, byte size, string name, GameNPC.eFlags flags, int lifeMs)
+        public static GameNPC Prop(GameLiving caster, Point3D at, ushort model, byte size, string name, GameNPC.eFlags flags, int lifeMs, GameNPC body = null)
         {
-            var n = new GameNPC
-            {
-                Name = name,
-                Model = model,
-                Size = size,
-                Level = caster.Level,
-                Realm = caster.Realm,
-                X = at.X,
-                Y = at.Y,
-                Z = at.Z,
-                Heading = caster.Heading,
-                CurrentRegion = caster.CurrentRegion,
-                Flags = flags,
-                LoadedFromScript = true,
-                RespawnInterval = -1,
-            };
+            GameNPC n = body ?? new GameNPC();
+            n.Name = name;
+            n.Model = model;
+            n.Size = size;
+            n.Level = caster.Level;
+            n.Realm = caster.Realm;
+            n.X = at.X;
+            n.Y = at.Y;
+            n.Z = at.Z;
+            n.Heading = caster.Heading;
+            n.CurrentRegion = caster.CurrentRegion;
+            n.Flags = flags;
+            n.LoadedFromScript = true;
+            n.RespawnInterval = -1;
             n.SetOwnBrain(new BlankBrain());
             if (!n.AddToWorld())
                 return null;
@@ -195,7 +193,7 @@ namespace DOL.GS.Spells
                 ushort h = (ushort) ((c.Heading + side * 1024 + 4096) % 4096);
                 Point2D p = c.GetPointFromHeading(h, 120);
                 GameNPC img = ClassKitSpellHelp.Prop(c, new Point3D(p.X, p.Y, c.Z), c.Model, (byte) (c is GameNPC cn && cn.Size > 0 ? cn.Size : 50),
-                    c.Name, GameNPC.eFlags.GHOST, Spell.Duration);
+                    c.Name, GameNPC.eFlags.GHOST, Spell.Duration, new MirrorImage());
                 if (img == null)
                     continue;
                 img.MaxSpeedBase = 0;

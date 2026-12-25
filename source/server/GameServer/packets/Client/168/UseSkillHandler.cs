@@ -84,7 +84,7 @@ namespace DOL.GS.PacketHandler.Client.v168
                 player.castingComponent.RequestUseAbility(ability);
             else if (sk is Spell spell)
             {
-                if (sksib is SpellLine spellLine)
+                if (sksib is SpellLine spellLine && !(Brands.IsBrand(spell) && ChannelCasting.TryBegin(player, spell, spellLine)))   // (a brand on a held key)
                     player.CastSpell(spell, spellLine);
             }
             else if (sk is Style style)

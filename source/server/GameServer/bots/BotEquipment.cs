@@ -513,6 +513,7 @@ namespace DOL.GS
                         (player.CharacterClass.ID == (int)eCharacterClass.Infiltrator ||
                         player.CharacterClass.ID == (int)eCharacterClass.Mercenary ||
                         player.CharacterClass.ID == (int)eCharacterClass.Nightshade ||
+                        player.CharacterClass.ID == (int)eCharacterClass.Veilblade || player.CharacterClass.ID is (int)eCharacterClass.Geisbound or (int)eCharacterClass.Caliburn ||
                         player.CharacterClass.ID == (int)eCharacterClass.Ranger ||
                         player.CharacterClass.ID == (int)eCharacterClass.Blademaster ||
                         player.CharacterClass.ID == (int)eCharacterClass.Shadowblade ||

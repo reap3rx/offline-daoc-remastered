@@ -4184,7 +4184,7 @@ namespace DOL.GS
 
                 case eSpecType.OneHandHybrid:
                 case eSpecType.TwoHandHybrid:
-                case eSpecType.TwoHanded when CharacterClass.ID != (int)eCharacterClass.Valewalker:
+                case eSpecType.TwoHanded when CharacterClass.ID is not ((int)eCharacterClass.Valewalker or (int)eCharacterClass.Geisbound or (int)eCharacterClass.Caliburn):
                     BotEquipment.SetMeleeWeapon(this, BotSpec.WeaponOneType, eHand.oneHand);
                     BotEquipment.SetMeleeWeapon(this, BotSpec.WeaponTwoType, eHand.twoHand, BotSpec.DamageType);
                     break;
@@ -4210,7 +4210,7 @@ namespace DOL.GS
                 default:
                     if (CharacterClass.ClassType == eClassType.ListCaster ||
                         CharacterClass.ID == (int)eCharacterClass.Friar ||
-                        CharacterClass.ID == (int)eCharacterClass.Valewalker)
+                        CharacterClass.ID == (int)eCharacterClass.Valewalker || CharacterClass.ID is (int)eCharacterClass.Geisbound or (int)eCharacterClass.Caliburn)
                         BotEquipment.SetMeleeWeapon(this, BotSpec.WeaponOneType, eHand.twoHand);
                     else if (CharacterClass.ID != (int)eCharacterClass.Hunter)
                         BotEquipment.SetMeleeWeapon(this, BotSpec.WeaponOneType, eHand.oneHand);
@@ -4265,7 +4265,7 @@ namespace DOL.GS
                 : ShouldUsePlannedTwoHandedPrimary((eCharacterClass)(CharacterClass?.ID ?? 0),
                     Level, BotSpec?.Is2H == true, BotSpec?.WeaponTwoType ?? 0)) ||
             CharacterClass?.ClassType == eClassType.ListCaster ||
-            CharacterClass?.ID is (int)eCharacterClass.Friar or (int)eCharacterClass.Valewalker;
+            CharacterClass?.ID is (int)eCharacterClass.Friar or (int)eCharacterClass.Valewalker or (int)eCharacterClass.Geisbound or (int)eCharacterClass.Caliburn;
 
         private eObjectType PreferredPrimaryWeaponType
         {

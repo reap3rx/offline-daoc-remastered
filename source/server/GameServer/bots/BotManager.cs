@@ -114,6 +114,9 @@ namespace DOL.GS
                 eCharacterClass.Berserker => "Berserker",
                 eCharacterClass.Savage => "Savage",
                 eCharacterClass.Sluaghbinder => "Sluaghbinder",
+                eCharacterClass.Veilblade => "Veilblade",
+                eCharacterClass.Geisbound => "Geisbound",
+                eCharacterClass.Caliburn => "Caliburn",
 
                 _ => "Fighter"
             };

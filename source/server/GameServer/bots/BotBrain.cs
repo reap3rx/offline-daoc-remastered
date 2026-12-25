@@ -1272,6 +1272,8 @@ namespace DOL.AI.Brain
         public override void Think()
         {
             TauntShouts.BotThink(BotBody);                 // (a fighter shouts a monster off someone softer)
+            Brands.BotThink(BotBody);                      // (a Caliburn brands its blade)
+            Geasa.BotThink(BotBody);                       // (a Geisbound swears)
             HibernianKits.BotThink(BotBody);               // (a Warden's Rallying Cry)
             AlbionKits.BotThink(BotBody);                  // (a Friar's Call to Prayer, Zeal, Hold the Line, Opportunist)
             MidgardKits.BotThink(BotBody);                 // (Iron Stand, Thunderstruck, Blood Rage, Kelgor's Howl)

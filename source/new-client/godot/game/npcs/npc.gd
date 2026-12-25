@@ -158,6 +158,14 @@ func _build_model() -> void:
 							f.apply(face)
 							if (face as Dictionary).has("shape"):
 								f.set_shape(face.shape)
+			# your own echo: your own face, hair and build (the server says whose it is: ServerWorld "#ECHO")
+			if spawn.has("echo_of") and manager and manager.player and int(spawn.echo_of) == Server.me_oid:
+				var me := manager.player.get("_model") as Fig3Figure
+				if me:
+					f.set_hd(me.is_hd())
+					f.look = {}
+					f.apply(me.look)
+					f.set_shape(me.look.get("shape", {}))
 			tb = _pb("figure", tb)
 			_dress(f)
 			tb = _pb("dress", tb)
@@ -233,6 +241,8 @@ func _build_model() -> void:
 	_lod = AnimLod.new(self, model, anim)                # manual stepping by distance / screen, shadow cut-off
 	if int(spawn.flags) & FLAG_GHOST and model:
 		ghost_look(model, model is Fig3Figure)            # a race figure: its own parts, one see-through layer
+	if spawn.has("echo_of") and model:
+		echo_look(model)
 	tb = _pb("sounds+anim", tb)
 	_attach_effects()
 	_pb("effects", tb)
@@ -370,6 +380,15 @@ func set_weapon_slots(ws: int) -> void:
 		_hang_weapons(_weapons_drawn)
 
 
+const BladeLight := preload("res://game/combat/blade_light.gd")
+var brand_lit := [0, 0]
+
+## The magics on a Caliburn's blade (Brands.cs).
+func set_brand(lit: Array) -> void:
+	brand_lit = lit
+	BladeLight.light(_weapon_nodes, lit)
+
+
 func _hang_weapons(drawn: bool) -> void:
 	for n in _weapon_nodes:
 		if is_instance_valid(n):
@@ -407,6 +426,12 @@ func _hang_weapons(drawn: bool) -> void:
 	var sk := skel_root.find_children("*", "Skeleton3D", true, false)
 	var can_sheathe := sk.size() > 0 and (sk[0] as Skeleton3D).find_bone("Bip01 R Belt") >= 0
 	_weapon_nodes = Player.dress(skel_root, item_at, active, drawn or not can_sheathe, false, {"realm": int(spawn.get("realm", 0))})
+	if brand_lit[0] > 0 or brand_lit[1] > 0:
+		BladeLight.light(_weapon_nodes, brand_lit)
+	if spawn.has("echo_of"):
+		for w in _weapon_nodes:
+			if is_instance_valid(w):
+				echo_look(w as Node3D)
 	if int(spawn.get("flags", 0)) & FLAG_GHOST:                # a spirit's weapons are as ghostly as it is
 		for w in _weapon_nodes:
 			if is_instance_valid(w):
@@ -438,6 +463,8 @@ func _dress(f: Fig3Figure) -> void:
 	var rows: Array = manager.data.get("equipment", {}).get(String(spawn.get("equipment", "")), [])
 	if rows.is_empty():
 		return
+	if spawn.has("echo_of"):
+		set_meta("echo_rows", [rows.duplicate(true), (spawn.get("gear", {}) as Dictionary).duplicate()])
 	var female := String(info.get("race", "")).ends_with("_f")
 	var parts := {}
 	var tints := {}
@@ -486,6 +513,18 @@ func _dress(f: Fig3Figure) -> void:
 ## The GHOST flag's look (a spiritmaster's spirit pets, ghostly NPCs): see-through, with a subtle white glow over it
 ## (ghost_glow.gdshader) - not a plain grey half-transparency (owner 2026-10-14).
 static var _ghost_glow: ShaderMaterial
+
+
+## A Veilblade's echo: the figure as it is, mist over it (echo_glow.gdshader).
+static var _echo_mist: ShaderMaterial
+
+static func echo_look(m: Node3D) -> void:
+	if _echo_mist == null:
+		_echo_mist = ShaderMaterial.new()
+		_echo_mist.shader = load("res://game/npcs/echo_glow.gdshader")
+	for mi in m.find_children("*", "MeshInstance3D", true, false):
+		if not String(mi.name).to_lower().contains("hair"):      # (strands: the mist drew their whole cards)
+			(mi as MeshInstance3D).material_overlay = _echo_mist
 
 
 static var _ghost_shaders := {}                 # a Catacombs figure shader -> [its depth pass, its see-through pass]

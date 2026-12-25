@@ -34,6 +34,7 @@ namespace DOL.GS
                     new(eCharacterClass.Necromancer, eRace.Briton, eRace.Inconnu, eRace.Saracen),
                     new(eCharacterClass.Cabalist, eRace.Avalonian, eRace.Briton, eRace.Inconnu, eRace.Saracen),
                     new(eCharacterClass.Reaver, eRace.Briton, eRace.Inconnu, eRace.Saracen),
+                    new(eCharacterClass.Caliburn, eRace.Briton, eRace.Avalonian, eRace.Saracen),
                 ],
                 [eRealm.Midgard] =
                 [
@@ -62,6 +63,8 @@ namespace DOL.GS
                     new(eCharacterClass.Druid, eRace.Celt, eRace.Firbolg, eRace.Sylvan),
                     new(eCharacterClass.Bard, eRace.Celt, eRace.Firbolg),
                     new(eCharacterClass.Nightshade, eRace.Elf, eRace.Lurikeen),
+                    new(eCharacterClass.Veilblade, eRace.Celt, eRace.Elf, eRace.Lurikeen),
+                    new(eCharacterClass.Geisbound, eRace.Celt, eRace.Firbolg, eRace.Sylvan),
                     new(eCharacterClass.Ranger, eRace.Celt, eRace.Elf, eRace.Lurikeen),
                     new(eCharacterClass.Animist, eRace.Celt, eRace.Firbolg, eRace.Sylvan),
                     new(eCharacterClass.Valewalker, eRace.Celt, eRace.Firbolg, eRace.Sylvan),

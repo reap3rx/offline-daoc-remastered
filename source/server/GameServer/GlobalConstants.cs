@@ -961,6 +961,7 @@ namespace DOL.GS
 				eCharacterClass.Reaver, 		// Reaver = 19,
 				// eCharacterClass.Disciple,		// Disciple = 20,   (base class: gone)
 				eCharacterClass.King,			// King / Queen = 64 (custom, player-only)
+				eCharacterClass.Caliburn,		// Caliburn = 67 (2026-12-24)
 				// eCharacterClass.Heretic, 		// Heretic = 33,
 				// eCharacterClass.MaulerAlb		// Mauler_Alb = 60,
 			}},
@@ -1009,6 +1010,8 @@ namespace DOL.GS
 				// eCharacterClass.Forester, 		// Forester = 57,   (base class: gone)
 				// eCharacterClass.Acolyte,       // Experimental Sluaghbinder novice (levels 1-4)   (base class: gone)
 				eCharacterClass.Sluaghbinder, 	// Sluaghbinder = 63 (experimental player-only class)
+				eCharacterClass.Veilblade, 	// Veilblade = 65 (2026-12-24)
+				eCharacterClass.Geisbound, 	// Geisbound = 66 (2026-12-24)
 				// eCharacterClass.Vampiir, 		// Vampiir = 58,
 				// eCharacterClass.MaulerHib	 	// Mauler_Hib = 62,
 			}},

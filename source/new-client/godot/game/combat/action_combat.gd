@@ -860,6 +860,7 @@ static func _area_image(key: String, arc: int) -> Image:
 	var fill := key.ends_with("_fill")
 	var disc := key.begins_with("disc")
 	var shock := key == "shock"
+	var ring := key == "ring"
 	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
 	for y in size:
 		for x in size:
@@ -867,11 +868,13 @@ static func _area_image(key: String, arc: int) -> Image:
 			var v := (y + 0.5) / size * 2.0 - 1.0
 			var d := sqrt(u * u + v * v) / 0.96            # 1: the reach
 			var edge := 1.0 - d                            # how far in from the edge (in reaches)
-			if not disc and not shock:
+			if not disc and not shock and not ring:
 				var ang := absf(atan2(u, v))                 # from the way it faces
 				edge = minf(edge, d * sin(half - ang)) if ang < half else -1.0
 			var a := 0.0
-			if shock:
+			if ring:                                      # (a Geisbound's ford: a thin edge, faint within)
+				a = exp(-pow((d - 0.965) / 0.018, 2.0)) + 0.07 * smoothstep(0.75, 0.97, d) * (1.0 if d < 0.97 else 0.0)
+			elif shock:
 				a = exp(-pow((d - 0.9) / 0.07, 2.0))
 			elif fill:
 				a = 0.5 * smoothstep(-0.01, 0.03, edge) + 0.5 * exp(-pow((edge - 0.02) / 0.03, 2.0))
@@ -2051,6 +2054,7 @@ func _aim_score(n: Npc, p: Player, max_angle: float, max_range: float) -> float:
 func _process(_delta: float) -> void:
 	var t_live := Time.get_ticks_usec()
 	_step_grounds()
+	_step_ford()
 	_step_guards()
 	_step_alert()
 	_process_timed(_delta)
@@ -2817,6 +2821,166 @@ func _draw_attacker_ring(w: Dictionary, now: int, font: Font) -> void:
 			tip - dir * grow * 0.4 - side * grow * 0.7]), col)
 
 
+## A Veilblade's echoes: a small diamond for each it can have, under the crosshair - lit when there (ServerWorld "#ECHOES").
+var _modern: Node = null
+var _modern_at := 0
+
+## Where a class's own marks (echoes, ogham) go: under the crosshair, or over it when the target window lies there.
+func _mark_y(c: Vector2, below: float, tall: float) -> float:
+	if (_modern == null or not is_instance_valid(_modern)) and Time.get_ticks_msec() > _modern_at:
+		_modern_at = Time.get_ticks_msec() + 2000
+		_modern = null
+		var v = get_tree().current_scene
+		var ui = v.get("ui") if v else null
+		if ui is Node:
+			for x in (ui as Node).find_children("*", "Control", true, false):
+				if x.get("target_win") is Control:
+					_modern = x
+					break
+	if _modern and is_instance_valid(_modern):
+		var w := _modern.get("target_win") as Control
+		if w and w.is_visible_in_tree():
+			var box: Rect2 = w.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, w.size)
+			if box.intersects(Rect2(c.x - 50, c.y + below - tall * 0.5, 100, tall)):
+				return c.y - below
+	return c.y + below
+
+
+## A Geisbound's vow (Geasa.cs): a stem of ogham under the crosshair, a stroke cut on it for each it has kept.
+func _draw_geis(c: Vector2) -> void:
+	var v = get_tree().current_scene
+	var w = v.get("npcs") if v else null
+	var g: Dictionary = w.get("geis") if w and w.get("geis") is Dictionary else {}
+	var state := int(g.get("state", 0))
+	if g.is_empty() or (int(g.vows) == 0 and state != 3):
+		return
+	var now := Time.get_ticks_msec()
+	var beat := 0.5 + 0.5 * sin(now * 0.012)
+	var col := Color(0.98, 0.86, 0.5)
+	if state == 2:
+		col = Color(1.0, 0.35, 0.2).lerp(Color(1.0, 0.8, 0.5), beat)
+	elif state == 3:
+		col = Color(0.62, 0.3, 0.28)
+	elif state == 4:
+		col = Color(1.0, 0.42, 0.16).lerp(Color(1.0, 0.85, 0.4), beat)
+	elif state == 0:
+		col.a = 0.55
+	var half := 44.0
+	var y := _mark_y(c, 46.0, 44.0)
+	var l := Vector2(c.x - half, y)
+	var r := Vector2(c.x + half, y)
+	for pass_i in 2:                                     # (a dark edge under it: it reads on snow and on night)
+		var k := Color(0, 0, 0, 0.55 * col.a) if pass_i == 0 else col
+		var th := 4.0 if pass_i == 0 else 2.0
+		if state == 3:                                   # broken in two
+			hud.draw_line(l + Vector2(0, 3), Vector2(c.x - 5, y - 3), k, th, true)
+			hud.draw_line(Vector2(c.x + 5, y + 3), r + Vector2(0, -3), k, th, true)
+			continue
+		hud.draw_line(l, r, k, th, true)
+		for i in 5:
+			var x := c.x + (i - 2) * 16.0
+			if i < int(g.strokes):
+				hud.draw_line(Vector2(x + 3, y - 10), Vector2(x - 3, y + 10), k, th + 1.0, true)
+			elif pass_i == 1:
+				hud.draw_circle(Vector2(x, y), 1.6, Color(col, 0.6 * col.a))
+	var names := []
+	var ty := y + 24.0 if y > c.y else y - 15.0
+	for q in [[1, "FORD"], [2, "FOE"], [4, "FACE"], [8, "HAND"]]:
+		if int(g.vows) & int(q[0]):
+			names.append(q[1])
+	var text: String = "RUIN" if state == 3 else "RIASTRAD" if state == 4 else " \u00b7 ".join(names)
+	var font := UiArt.font()
+	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+	hud.draw_string_outline(font, Vector2(c.x - tw * 0.5, ty), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(0, 0, 0, 0.6 * col.a))
+	hud.draw_string(font, Vector2(c.x - tw * 0.5, ty), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, col)
+
+
+const BladeLight := preload("res://game/combat/blade_light.gd")
+
+## A Caliburn's blade (Brands.cs): a small sword by the crosshair, a length of it alight for each blow the magic will last;
+## two magics, one along each edge.
+func _draw_brand(c: Vector2) -> void:
+	var v = get_tree().current_scene
+	var w = v.get("npcs") if v else null
+	var held = w.get("brand") if w else null
+	if not (held is Array) or int(held[0][1]) <= 0:
+		return
+	var y := _mark_y(c, 44.0, 40.0)
+	var two: bool = int(held[1][1]) > 0
+	var x0 := c.x - 34.0
+	# the hilt
+	for pass_i in 2:
+		var k := Color(0, 0, 0, 0.55) if pass_i == 0 else Color(0.93, 0.88, 0.74)
+		var th := 4.5 if pass_i == 0 else 2.2
+		hud.draw_line(Vector2(x0 - 14, y), Vector2(x0, y), k, th, true)
+		hud.draw_line(Vector2(x0, y - 8), Vector2(x0, y + 8), k, th, true)
+	hud.draw_circle(Vector2(x0 - 15, y), 2.6, Color(0.93, 0.88, 0.74))
+	for i in 5:
+		var a := x0 + 3.0 + i * 14.0
+		var tip := 6.0 if i == 4 else 0.0
+		for row in (2 if two else 1):
+			var h0 := y - 4.5 if row == 0 else y + 0.5
+			var h1 := (y - 0.5 if two else y + 4.5) if row == 0 else y + 4.5
+			var mid := y
+			var q := PackedVector2Array([Vector2(a, h0), Vector2(a + 12.5, h0 if tip == 0.0 else lerpf(h0, mid, 0.55)),
+					Vector2(a + 12.5 + tip, mid if tip > 0.0 else (h0 + h1) * 0.5), Vector2(a + 12.5, h1 if tip == 0.0 else lerpf(h1, mid, 0.55)), Vector2(a, h1)])
+			var lit: bool = i < int(held[row][1])
+			var col: Color = BladeLight.COLORS[int(held[row][0])]
+			hud.draw_colored_polygon(q, Color(col, 0.95) if lit else Color(0, 0, 0, 0.38))
+			q.append(q[0])
+			hud.draw_polyline(q, Color(1, 1, 1, 0.75) if lit else Color(0.9, 0.88, 0.8, 0.4), 1.0, true)
+	var font := UiArt.font()
+	var text: String = String(BladeLight.NAMES[int(held[0][0])]) + (" \u00b7 " + String(BladeLight.NAMES[int(held[1][0])]) if two else "")
+	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+	var ty := y + 21.0 if y > c.y else y - 13.0
+	hud.draw_string_outline(font, Vector2(c.x - tw * 0.5, ty), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(0, 0, 0, 0.6))
+	hud.draw_string(font, Vector2(c.x - tw * 0.5, ty), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, (BladeLight.COLORS[int(held[0][0])] as Color).lerp(Color.WHITE, 0.45))
+
+
+func brand_hit(oid: int, magic: int, first: bool) -> void:
+	var n := _view(oid)
+	if n == null or magic < 1 or magic >= BladeLight.COLORS.size():
+		return
+	_burst(n.global_position + Vector3(0, 1.0, 0), BladeLight.COLORS[magic], 0.75 if first else 0.5)
+
+
+var _ford: Decal = null
+
+## The ford a Geisbound swore not to leave: its edge on the ground.
+func _step_ford() -> void:
+	var v = get_tree().current_scene
+	var w = v.get("npcs") if v else null
+	var g: Dictionary = w.get("geis") if w and w.get("geis") is Dictionary else {}
+	if g.is_empty() or float(g.get("r", 0.0)) <= 0.0 or not g.has("at"):
+		if _ford and is_instance_valid(_ford):
+			_ford.queue_free()
+		_ford = null
+		return
+	if _ford == null or not is_instance_valid(_ford):
+		_ford = _area_decal(_area_texture("ring", 360), float(g.r), Color(0.98, 0.86, 0.5), 0.6, 1.2)
+		v.add_child(_ford)
+	_ford.global_position = g.at
+	var out := int(g.state) == 2
+	_ford.modulate = Color(1.0, 0.3, 0.15) if out else Color(0.98, 0.86, 0.5)
+	_ford.emission_energy = 2.4 + 1.6 * sin(Time.get_ticks_msec() * 0.014) if out else 0.7 + 0.12 * int(g.strokes)
+
+
+func _draw_echoes(c: Vector2) -> void:
+	var v = get_tree().current_scene
+	var w = v.get("npcs") if v else null
+	var most: int = int(w.get("echo_max")) if w and w.get("echo_max") != null else 0
+	if most <= 0:
+		return
+	var mark := _mark_y(c, 40.0, 16.0)
+	for i in most:
+		var at := Vector2(c.x + (i - (most - 1) * 0.5) * 17.0, mark)
+		var lit: bool = i < int(w.echo_count)
+		var d := PackedVector2Array([at + Vector2(0, -7), at + Vector2(5, 0), at + Vector2(0, 7), at + Vector2(-5, 0)])
+		hud.draw_colored_polygon(d, Color(0.72, 0.95, 0.88, 0.95) if lit else Color(0, 0, 0, 0.35))
+		d.append(d[0])
+		hud.draw_polyline(d, Color(1, 1, 1, 0.9) if lit else Color(0.75, 0.9, 0.86, 0.5), 1.2, true)
+
+
 func _draw_hud() -> void:
 	var p := _player()
 	if p == null or not on:
@@ -2833,6 +2997,9 @@ func _draw_hud() -> void:
 		hud.draw_circle(c, 1.6, cross)
 		for d in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
 			hud.draw_line(c + d * 6.0, c + d * 12.0, cross, 1.5)
+	_draw_echoes(c)
+	_draw_geis(c)
+	_draw_brand(c)
 	# the controller's style button held for the sweep: the same ring as a power attack
 	var sweep: float = Pad.charge_of("style_aoe") if _drawn() else -1.0
 	if _show.get("charge", true) and sweep >= 0.0:

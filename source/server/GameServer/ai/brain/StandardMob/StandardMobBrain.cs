@@ -528,6 +528,8 @@ namespace DOL.AI.Brain
             if (newTarget == null)
                 return;
 
+            newTarget = Echoes.Seen(Body, newTarget);          // (taken in by a Veilblade's echo)
+
             if (Body.TargetObject == null)
             {
                 BringFriends(newTarget);

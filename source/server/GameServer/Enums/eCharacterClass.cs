@@ -100,5 +100,11 @@ namespace DOL.GS
 		Sluaghbinder = 63,
 		// Ryan's custom Albion class (King / Queen); player-only, never rolled by bots.
 		King = 64,
+		// Ryan's Hibernian illusion duelist (2026-12-24); players and bots (Echoes.cs).
+		Veilblade = 65,
+		// Ryan's Hibernian vow-sworn spear fighter (2026-12-24); players and bots (Geasa.cs).
+		Geisbound = 66,
+		// Ryan's Albion battlemage (2026-12-24); players and bots (Brands.cs).
+		Caliburn = 67,
 	}
 }

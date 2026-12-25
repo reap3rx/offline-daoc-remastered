@@ -34,6 +34,10 @@ const BASE_BUTTON := {"FIGH": "FIGHTER", "ACOL": "ACOLYTE", "MAGE": "MAGE", "ELE
 		"NATU": "WAY OF NATURE", "MAGI": "WAY OF MAGIC", "STEA": "WAY OF STEALTH", "GROV": "WAY OF THE GROVE"}
 const BASE_CLASS := CharacterFactory.BASE_CLASS
 # the server's classes -> the base class they come from (charman/summary.txt's race-base codes)
+## The classes this game adds: their words on the creation screen (the client's own have theirs in its files).
+const OWN_CLASS_TEXT := {"Veilblade": "When the Tuatha De Danann went under the hills they drew the feth fiada about them, the mist that hides what it pleases. A few mortals have learned to wear it.\n\nVeilblades are light, quick duelists with a single piercing blade. Evading a blow, striking from the side or behind, or landing a chain leaves an echo of the Veilblade standing in the mist. Echoes strike alongside their maker, and enemies take them for the real thing. A Veilblade spends them to change places, to burst upon a foe, to bewilder a crowd, or to vanish.\n\nThey wear leather and carry no shield. What cannot be found cannot be hit.",
+		"Geisbound": "A geis is a vow laid on a hero, and a hero is only as strong as the vow he keeps. Cu Chulainn held a ford alone against an army while his held, and died standing when it was broken.\n\nThe Geisbound are fighters of the Celtic spear who swear before they strike: never to leave the ford, to harm one foe alone, never to strike from behind, never to raise a hand against a blow. While the vow is kept, strokes of ogham are cut one by one, and each is strength. They spend them on the barbed Gae Bulg or the fury of the riastrad, or throw them away with their honor.\n\nThey wear reinforced armor. A broken vow is ruin.",
+		"Caliburn": "Before it was Excalibur it was Caliburn, and Merlin knew it for what it was: not a sword with a little magic in it, but magic that had agreed to be a sword.\n\nThe order that bears its name studies every art of Albion and trusts none of them to stay in the air. With a short spell they brand a two-handed blade, and for a few blows it gives what it holds to whatever it strikes: stone that rises and fights, flame, frost, gale, stolen life, or dreams. The right stroke gives it to a whole crowd.\n\nTheir steel alone is lighter than a knight's. They wear studded leather, and they are at their best with too many enemies."}
 const SERVER_BASE := {"Armsman": "FIGH", "Mercenary": "FIGH", "Paladin": "FIGH", "Reaver": "FIGH", "Cleric": "ACOL",
 		"Friar": "ACOL", "Cabalist": "MAGE", "Sorcerer": "MAGE", "Theurgist": "ELEM", "Wizard": "ELEM",
 		"Infiltrator": "ROGU", "Minstrel": "ROGU", "Scout": "ROGU", "Necromancer": "ARAW",
@@ -187,9 +191,18 @@ func _auto_create(spec: String) -> void:
 	await get_tree().create_timer(2.0).timeout
 	_start_create()
 	draft.name = who
+	for a in OS.get_cmdline_user_args():                 # (--create-class=65 --create-race=2: this class, the race by its place)
+		if a.begins_with("--create-race="):
+			draft.race = int(a.get_slice("=", 1))
 	_check_server_class()
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--create-class="):
+			draft.class_id = int(a.get_slice("=", 1))
 	_show("create")
 	await get_tree().create_timer(0.5).timeout
+	if folder != "":
+		DirAccess.make_dir_recursive_absolute(folder)
+		get_viewport().get_texture().get_image().save_png("%s/create_screen.png" % folder)
 	_name_edit.text = who
 	_create_continue()                                   # the name check, then customize
 	for i in 40:
@@ -354,6 +367,8 @@ func _build_create() -> void:
 		info = meta.classes.get("%s-%s" % [race[1], SERVER_BASE.get(_server_class_name(), "")], {})
 		if info.is_empty() and (meta.get("class_lore", {}) as Dictionary).has(_server_class_name()):
 			info = {"text": String(meta.class_lore[_server_class_name()])}
+		if OWN_CLASS_TEXT.has(_server_class_name()):
+			info = {"text": String(OWN_CLASS_TEXT[_server_class_name()])}
 		_label(_server_class_name().to_upper(), 24, 124, 210, 22, 16, GOLD, HORIZONTAL_ALIGNMENT_LEFT, "L")
 	else:
 		_label(BASE_BUTTON[draft.base], 24, 124, 210, 22, 16, GOLD, HORIZONTAL_ALIGNMENT_LEFT, "L")

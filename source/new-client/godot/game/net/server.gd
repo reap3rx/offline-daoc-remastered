@@ -66,6 +66,10 @@ const RACE_STATS := {1: [60, 60, 60, 60, 60, 60, 60, 60], 2: [45, 60, 45, 70, 80
 		9: [60, 60, 60, 60, 60, 60, 60, 60], 10: [90, 40, 60, 40, 60, 60, 70, 60], 11: [40, 75, 40, 75, 70, 60, 60, 60],
 		12: [40, 80, 40, 80, 60, 60, 60, 60], 13: [50, 70, 60, 50, 70, 60, 60, 60], 14: [55, 65, 45, 75, 60, 60, 60, 60],
 		15: [70, 55, 60, 45, 70, 60, 60, 60]}
+## The classes of this game's own making, for the create screen (server_classes.json is read from the classic set).
+const OWN_CLASSES := {"65": {"name": "Veilblade", "female": "Veilblade", "realm": "hib", "races": [9, 11, 12], "stats": ["DEX", "QUI", "CON"]},
+		"66": {"name": "Geisbound", "female": "Geisbound", "realm": "hib", "races": [9, 10, 15], "stats": ["STR", "CON", "DEX"]},
+		"67": {"name": "Caliburn", "female": "Caliburn", "realm": "alb", "races": [1, 2, 4], "stats": ["STR", "INT", "CON"]}}
 const CUSTOM_CLASS_ID := 63               # the Sluaghbinder (the server's eCharacterClass.Sluaghbinder)
 const STAT_INDEX := {"STR": 0, "DEX": 1, "CON": 2, "QUI": 3, "INT": 4, "PIE": 5, "EMP": 6, "CHR": 7, "CHA": 7}
 # eLoginError (packets\Server\IPacketLib.cs) -> what the player reads
@@ -107,6 +111,10 @@ func _ready() -> void:
 		return
 	var c = JSON.parse_string(FileAccess.get_file_as_string("res://content/rules/server_classes.json"))
 	classes = c if c is Dictionary else {}
+	for id in OWN_CLASSES:
+		if classes.has("classes") and not (classes.classes as Dictionary).has(id):
+			classes.classes[id] = OWN_CLASSES[id]
+			(classes.realms[OWN_CLASSES[id].realm] as Array).append(int(id))
 	var ix = JSON.parse_string(FileAccess.get_file_as_string("res://content/zones/zones_index.json"))
 	_index = ix if ix is Dictionary else {}
 	var lk = JSON.parse_string(FileAccess.get_file_as_string(LOOKS_FILE)) if FileAccess.file_exists(LOOKS_FILE) else null
@@ -1400,7 +1408,8 @@ var channel_fired_at := -100000
 
 
 func channel_press(e: Dictionary, input: Variant) -> void:
-	if client == null or not String(e.get("id", "")).begins_with("srv:spell:"):
+	# (a Caliburn's brands are in a hybrid's skill list, and are held like a caster's spells: Brands.cs)
+	if client == null or not (String(e.get("id", "")).begins_with("srv:spell:") or String(e.get("name", "")).begins_with("Brand of")):
 		return
 	channel_input = input
 	command("/channel hold")

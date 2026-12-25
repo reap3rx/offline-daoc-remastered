@@ -1360,7 +1360,7 @@ namespace DOL.GS
 		{
 			if (AlbionKits.Shelled(this))
 				return;                              // (a Wizard's Ice Shell: nothing hurts it)
-			double taken = MidgardKits.TakenFactor(this, source);   // (a Midgard grip's risk or cover, a Hunter's marked prey)
+			double taken = Geasa.Factor(this, source) * MidgardKits.TakenFactor(this, source);   // (a Midgard grip's risk or cover, a Hunter's marked prey)
 			if (taken != 1.0)
 			{
 				damageAmount = (int) Math.Round(damageAmount * taken);
@@ -1374,6 +1374,7 @@ namespace DOL.GS
 			}
 			base.TakeDamage(source, damageType, damageAmount, criticalAmount);
 			ActionCombat.ReportDamage(this, source, damageAmount, criticalAmount);   // floating combat text
+			Geasa.AfterDamage(this, source, damageAmount + criticalAmount);          // (a Geisbound's vow: what it gives, what breaks it)
 
 			double damageDealt = damageAmount + criticalAmount;
 

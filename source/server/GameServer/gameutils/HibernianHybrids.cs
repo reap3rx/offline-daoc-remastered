@@ -286,13 +286,19 @@ namespace DOL.GS
             if (ad?.Target is not GameLiving d || ad.Attacker is not GameLiving a || !d.IsAlive)
                 return;
             int cls = ClassOf(d);
-            if (cls != Nightshade && cls != Valewalker)
+            if (cls != Nightshade && cls != Valewalker && cls != (int) eCharacterClass.Veilblade)
                 return;
             try
             {
                 bool action = d is GamePlayer p && ActionCombat.IsActive(p) && ad.ActionDefense is not eActionDefense.None;
                 bool evaded = action ? ad.ActionDefense is eActionDefense.Dodge : ad.AttackResult is eAttackResult.Evaded;
                 bool parried = action ? ad.ActionDefense is eActionDefense.Parry : ad.AttackResult is eAttackResult.Parried;
+                if (cls == (int) eCharacterClass.Veilblade)
+                {
+                    if (evaded)
+                        Echoes.OnEvade(d, a);
+                    return;
+                }
                 if (cls == Nightshade && evaded && !d.IsStealthed && Util.Chance((int) Math.Round(VoidstepPercent(d.GetModifiedSpecLevel(Specs.Stealth)))))
                     new ECSGameTimer(d, _ =>
                     {
@@ -318,12 +324,12 @@ namespace DOL.GS
         public static double VoidstepPercent(int stealthSpec) => Math.Clamp(stealthSpec, 0, 100);
 
         /// <summary>A Nightshade steps into the void: hidden, every monster near loses it, nothing finds it for a while.</summary>
-        public static void Voidstep(GameLiving ns, string said = null)
+        public static void Voidstep(GameLiving ns, string said = null, int hiddenMs = VoidstepHiddenMs)
         {
             if (ns == null || !ns.IsAlive || ns.IsStealthed || ns.ObjectState != GameObject.eObjectState.Active)
                 return;
             State s = Of(ns);
-            s.HiddenUntil = Now + VoidstepHiddenMs;
+            s.HiddenUntil = Now + hiddenMs;
             ns.Stealth(true);
             if (!ns.IsStealthed)
             {
@@ -332,7 +338,8 @@ namespace DOL.GS
             }
             LoseTrack(ns);
             ushort fx = (ushort) (SkillBase.GetSpellByID(5511)?.ClientEffect ?? 5511);
-            Fx(ns, ns, fx);
+            if (said == null)
+                Fx(ns, ns, fx);                            // (a Veilblade goes in its own mist)
             Say(ns, said ?? "Voidstep! You slip into the void - nothing can find you for a few seconds.", eChatType.CT_Important);
         }
 

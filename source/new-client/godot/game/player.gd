@@ -897,6 +897,17 @@ func refresh_gear() -> void:
 	_gear = dress(_model, item_at, active, in_combat or song_instrument > 0, true, gear_opts)
 	if hidden_look:
 		_apply_hidden_look.call_deferred()
+	if brand_lit[0] > 0 or brand_lit[1] > 0:
+		BladeLight.light(_gear, brand_lit)
+
+
+const BladeLight := preload("res://game/combat/blade_light.gd")
+var brand_lit := [0, 0]
+
+## The magics on a Caliburn's blade (Brands.cs): its light, on the weapon in hand.
+func set_brand(lit: Array) -> void:
+	brand_lit = lit
+	BladeLight.light(_gear, lit)
 
 
 const STAFF_TILT := {"lur_m": 20.0}           # degrees out from the body (dress)

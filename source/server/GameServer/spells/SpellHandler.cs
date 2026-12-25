@@ -590,7 +590,7 @@ namespace DOL.GS.Spells
 			}
 
 			// Stop our melee attack. NPC brains will resume it automatically.
-			if (!Spell.IsInstantCast && m_caster.attackComponent.AttackState && !m_caster.CanCastWhileAttacking())
+			if (!Spell.IsInstantCast && m_caster.attackComponent.AttackState && !m_caster.CanCastWhileAttacking() && !Brands.IsBrand(Spell))   // (a Caliburn brands the sword in its hands)
 				m_caster.attackComponent.StopAttack();
 
 			// Check interrupt timer.

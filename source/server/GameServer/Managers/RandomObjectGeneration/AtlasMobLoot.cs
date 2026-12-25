@@ -270,6 +270,7 @@ namespace DOL.GS {
                     classesForRealm.Add(eCharacterClass.Mercenary);
                     classesForRealm.Add(eCharacterClass.Necromancer);
                     classesForRealm.Add(eCharacterClass.Paladin);
+                    classesForRealm.Add(eCharacterClass.Caliburn);
                     classesForRealm.Add(eCharacterClass.Reaver);
                     classesForRealm.Add(eCharacterClass.Scout);
                     classesForRealm.Add(eCharacterClass.Sorcerer);
@@ -300,6 +301,8 @@ namespace DOL.GS {
                     classesForRealm.Add(eCharacterClass.Hero);
                     classesForRealm.Add(eCharacterClass.Mentalist);
                     classesForRealm.Add(eCharacterClass.Nightshade);
+                    classesForRealm.Add(eCharacterClass.Veilblade);
+                    classesForRealm.Add(eCharacterClass.Geisbound);
                     classesForRealm.Add(eCharacterClass.Ranger);
                     classesForRealm.Add(eCharacterClass.Valewalker);
                     classesForRealm.Add(eCharacterClass.Warden);

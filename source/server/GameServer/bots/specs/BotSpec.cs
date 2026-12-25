@@ -53,6 +53,9 @@ namespace DOL.GS
                 case eCharacterClass.Hero: return new HeroBotSpec(spec);
                 case eCharacterClass.Mentalist: return new MentalistBotSpec(spec);
                 case eCharacterClass.Nightshade: return new NightshadeBotSpec();
+                case eCharacterClass.Veilblade: return new VeilbladeBotSpec();
+                case eCharacterClass.Caliburn: return new CaliburnBotSpec();
+                case eCharacterClass.Geisbound: return new GeisboundBotSpec();
                 case eCharacterClass.Animist: return new AnimistBotSpec(spec);
                 case eCharacterClass.Ranger: return new RangerBotSpec();
                 case eCharacterClass.Valewalker: return new ValewalkerBotSpec();

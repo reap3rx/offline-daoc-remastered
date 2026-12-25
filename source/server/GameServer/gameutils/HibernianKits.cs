@@ -648,7 +648,7 @@ namespace DOL.GS
 
         /// <summary>/songwheel list: "#SNG|name;name;..." for the client's wheel.</summary>
         public static void SendSongs(GamePlayer p) =>
-            NewClient.Send(p, "#SNG|" + string.Join(";", Songs(p).Select(s => s.Spell.Name.Replace(";", ","))));
+            NewClient.Send(p, "#SNG|" + string.Join(";", Geasa.IsOn(p) ? Geasa.Wheel(p) : Brands.IsOn(p) ? Brands.Wheel(p) : Songs(p).Select(s => s.Spell.Name.Replace(";", ","))));   // (a Geisbound's vows, a Caliburn's brands)
 
         /// <summary>The tap: the song that fits now. Null when none is known.</summary>
         public static (Spell Spell, SpellLine Line)? SmartSong(GamePlayer p)

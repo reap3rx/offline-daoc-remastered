@@ -134,6 +134,9 @@ namespace DOL.GS.PacketHandler
 			// (owner 2026-12-18) the new client's names options tell the bots apart: told before the object itself
 			if (npc is GameBot && NewClient.Is(m_gameClient.Player))
 				NewClient.Send(m_gameClient.Player, "#BOT|" + npc.ObjectID);
+			// a Veilblade's echo: whose it is, so the client puts its maker's own face on it (Echoes.cs)
+			if (npc is EchoNpc { Of: not null } echo && NewClient.Is(m_gameClient.Player))
+				NewClient.Send(m_gameClient.Player, $"#ECHO|{npc.ObjectID}|{echo.Of.ObjectID}");
 
 			if (npc is GameMovingObject)
 				SendMovingObjectCreate(npc as GameMovingObject);

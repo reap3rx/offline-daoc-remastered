@@ -1130,6 +1130,8 @@ namespace DOL.GS
                 case eCharacterClass.Viking:
                 case eCharacterClass.MidgardRogue:
                 case eCharacterClass.Nightshade:
+                case eCharacterClass.Veilblade:
+                case eCharacterClass.Geisbound:
                 case eCharacterClass.Ranger:
                     //25% chance of getting any useful stat
                     //for classes who do not need mana/acuity/casting stats
@@ -1186,6 +1188,12 @@ namespace DOL.GS
                     else if (rand <= 80)
                         return eProperty.Quickness;
                     else return eProperty.Constitution;
+
+                case eCharacterClass.Caliburn:
+                    if (Util.Chance(15))
+                        return eProperty.MaxMana;
+                    return rand <= 30 ? eProperty.Strength : rand <= 50 ? eProperty.Intelligence : rand <= 65 ? eProperty.Quickness :
+                        rand <= 75 ? eProperty.Dexterity : eProperty.Constitution;
 
                 case eCharacterClass.Paladin:
                     if (rand <= 25)
@@ -1402,6 +1410,8 @@ namespace DOL.GS
                     return property == eProperty.AllFocusLevels ||
                            property == eProperty.AllMagicSkills ||
                            property == eProperty.AllSkills;
+                case eCharacterClass.Caliburn:
+                    return property is eProperty.Skill_Two_Handed or eProperty.Skill_Parry or eProperty.AllMeleeWeaponSkills or eProperty.AllSkills;
                 case eCharacterClass.Paladin:
                     if (property == eProperty.Skill_Parry ||
                         property == eProperty.Skill_Slashing ||
@@ -1695,6 +1705,10 @@ namespace DOL.GS
                         )
                         return true;
                     return false;
+                case eCharacterClass.Geisbound:
+                    return property is eProperty.Skill_Celtic_Spear or eProperty.Skill_Parry or eProperty.AllMeleeWeaponSkills or eProperty.AllSkills;
+                case eCharacterClass.Veilblade:
+                    return property is eProperty.Skill_Piercing or eProperty.Skill_Parry or eProperty.AllMeleeWeaponSkills or eProperty.AllSkills;
                 case eCharacterClass.Nightshade:
                     if (property == eProperty.Skill_Envenom ||
                         property == eProperty.Skill_Blades ||
@@ -1949,7 +1963,7 @@ namespace DOL.GS
                         charClass == eCharacterClass.Paladin ||
                         charClass == eCharacterClass.Blademaster ||
                         charClass == eCharacterClass.Hero ||
-                        charClass == eCharacterClass.Nightshade ||
+                        charClass == eCharacterClass.Nightshade || charClass == eCharacterClass.Veilblade || charClass == eCharacterClass.Geisbound ||
                         charClass == eCharacterClass.Ranger ||
                         charClass == eCharacterClass.Berserker ||
                         charClass == eCharacterClass.Warrior ||
@@ -1969,7 +1983,7 @@ namespace DOL.GS
                         charClass == eCharacterClass.Scout ||
                         charClass == eCharacterClass.Warden ||
                         charClass == eCharacterClass.Champion ||
-                        charClass == eCharacterClass.Nightshade ||
+                        charClass == eCharacterClass.Nightshade || charClass == eCharacterClass.Veilblade || charClass == eCharacterClass.Geisbound ||
                         charClass == eCharacterClass.Ranger ||
                         charClass == eCharacterClass.Blademaster ||
                         charClass == eCharacterClass.Hero ||
@@ -2237,7 +2251,7 @@ namespace DOL.GS
                     }
                 case eProperty.Skill_Celtic_Spear:
                     {
-                        if (charClass != eCharacterClass.Hero)
+                        if (charClass != eCharacterClass.Hero && charClass != eCharacterClass.Geisbound)
                         {
                             return false;
                         }
@@ -2404,13 +2418,13 @@ namespace DOL.GS
                             charClass != eCharacterClass.Thane &&
                             charClass != eCharacterClass.Warrior &&
                             charClass != eCharacterClass.Champion && //hibernia
-                            charClass != eCharacterClass.Hero &&
+                            charClass != eCharacterClass.Hero && charClass != eCharacterClass.Geisbound &&
                             charClass != eCharacterClass.Valewalker &&
                             charClass != eCharacterClass.Blademaster &&
                             charClass != eCharacterClass.Warden &&
                             charClass != eCharacterClass.Sluaghbinder &&
                             charClass != eCharacterClass.King &&
-                            charClass != eCharacterClass.Armsman && //albion
+                            charClass != eCharacterClass.Armsman && charClass != eCharacterClass.Caliburn && //albion
                             charClass != eCharacterClass.Friar &&
                             charClass != eCharacterClass.Mercenary &&
                             charClass != eCharacterClass.Paladin &&
@@ -2573,7 +2587,7 @@ namespace DOL.GS
                     }
                 case eProperty.Skill_Two_Handed:
                     {
-                        if (charClass != eCharacterClass.Armsman &&
+                        if (charClass != eCharacterClass.Armsman && charClass != eCharacterClass.Caliburn &&
                             charClass != eCharacterClass.Paladin)
                         {
                             return false;
@@ -2642,13 +2656,13 @@ namespace DOL.GS
                             charClass != eCharacterClass.Warrior &&
                             charClass != eCharacterClass.Blademaster && //hibernia
                             charClass != eCharacterClass.Champion &&
-                            charClass != eCharacterClass.Hero &&
+                            charClass != eCharacterClass.Hero && charClass != eCharacterClass.Geisbound &&
                             charClass != eCharacterClass.Nightshade &&
                             charClass != eCharacterClass.Ranger &&
                             charClass != eCharacterClass.Valewalker &&
                             charClass != eCharacterClass.Warden &&
                             charClass != eCharacterClass.Sluaghbinder &&
-                            charClass != eCharacterClass.Armsman && //albion
+                            charClass != eCharacterClass.Armsman && charClass != eCharacterClass.Caliburn && //albion
                             charClass != eCharacterClass.Friar &&
                             charClass != eCharacterClass.Infiltrator &&
                             charClass != eCharacterClass.Mercenary &&
@@ -2945,7 +2959,7 @@ namespace DOL.GS
                     }
                 case eProperty.Skill_Celtic_Spear:
                     {
-                        if (charClass != eCharacterClass.Hero)
+                        if (charClass != eCharacterClass.Hero && charClass != eCharacterClass.Geisbound)
                         {
                             return false;
                         }
@@ -3317,13 +3331,13 @@ namespace DOL.GS
                             charClass != eCharacterClass.Thane &&
                             charClass != eCharacterClass.Warrior &&
                             charClass != eCharacterClass.Champion && //hibernia
-                            charClass != eCharacterClass.Hero &&
+                            charClass != eCharacterClass.Hero && charClass != eCharacterClass.Geisbound &&
                             charClass != eCharacterClass.Valewalker &&
                             charClass != eCharacterClass.Warden &&
                             charClass != eCharacterClass.Sluaghbinder &&
                             charClass != eCharacterClass.Blademaster &&
                             charClass != eCharacterClass.King &&
-                            charClass != eCharacterClass.Armsman && //albion
+                            charClass != eCharacterClass.Armsman && charClass != eCharacterClass.Caliburn && //albion
                             charClass != eCharacterClass.Friar &&
                             charClass != eCharacterClass.Mercenary &&
                             charClass != eCharacterClass.Paladin &&
@@ -3578,7 +3592,7 @@ namespace DOL.GS
                     }
                 case eProperty.Skill_Two_Handed:
                     {
-                        if (charClass != eCharacterClass.Armsman &&
+                        if (charClass != eCharacterClass.Armsman && charClass != eCharacterClass.Caliburn &&
                             charClass != eCharacterClass.Paladin)
                         {
                             return false;
@@ -3680,12 +3694,12 @@ namespace DOL.GS
                             charClass != eCharacterClass.Warrior &&
                             charClass != eCharacterClass.Blademaster && //hibernia
                             charClass != eCharacterClass.Champion &&
-                            charClass != eCharacterClass.Hero &&
+                            charClass != eCharacterClass.Hero && charClass != eCharacterClass.Geisbound &&
                             charClass != eCharacterClass.Nightshade &&
                             charClass != eCharacterClass.Ranger &&
                             charClass != eCharacterClass.Valewalker &&
                             charClass != eCharacterClass.Warden &&
-                            charClass != eCharacterClass.Armsman && //albion
+                            charClass != eCharacterClass.Armsman && charClass != eCharacterClass.Caliburn && //albion
                             charClass != eCharacterClass.Friar &&
                             charClass != eCharacterClass.Infiltrator &&
                             charClass != eCharacterClass.Mercenary &&
@@ -3992,7 +4006,7 @@ namespace DOL.GS
                     }
                 case eProperty.Skill_Celtic_Spear:
                     {
-                        if (charClass != eCharacterClass.Hero) { return false; }
+                        if (charClass != eCharacterClass.Hero && charClass != eCharacterClass.Geisbound) { return false; }
                         if (type == eObjectType.CelticSpear)
                             return true;
                         break;
@@ -4150,12 +4164,12 @@ namespace DOL.GS
                             charClass != eCharacterClass.Warrior &&
                             charClass != eCharacterClass.Blademaster && //hibernia
                             charClass != eCharacterClass.Champion &&
-                            charClass != eCharacterClass.Hero &&
+                            charClass != eCharacterClass.Hero && charClass != eCharacterClass.Geisbound &&
                             charClass != eCharacterClass.Valewalker &&
                             charClass != eCharacterClass.Warden &&
                             charClass != eCharacterClass.Sluaghbinder &&
                             charClass != eCharacterClass.King &&
-                            charClass != eCharacterClass.Armsman && //albion
+                            charClass != eCharacterClass.Armsman && charClass != eCharacterClass.Caliburn && //albion
                             charClass != eCharacterClass.Friar &&
                             charClass != eCharacterClass.Mercenary &&
                             charClass != eCharacterClass.Paladin &&
@@ -4339,7 +4353,7 @@ namespace DOL.GS
                     }
                 case eProperty.Skill_Two_Handed:
                     {
-                        if (charClass != eCharacterClass.Armsman &&
+                        if (charClass != eCharacterClass.Armsman && charClass != eCharacterClass.Caliburn &&
                             charClass != eCharacterClass.Paladin)
                         {
                             return false;
@@ -4437,12 +4451,12 @@ namespace DOL.GS
                             charClass != eCharacterClass.Warrior &&
                             charClass != eCharacterClass.Blademaster && //hibernia
                             charClass != eCharacterClass.Champion &&
-                            charClass != eCharacterClass.Hero &&
+                            charClass != eCharacterClass.Hero && charClass != eCharacterClass.Geisbound &&
                             charClass != eCharacterClass.Nightshade &&
                             charClass != eCharacterClass.Ranger &&
                             charClass != eCharacterClass.Valewalker &&
                             charClass != eCharacterClass.Warden &&
-                            charClass != eCharacterClass.Armsman && //albion
+                            charClass != eCharacterClass.Armsman && charClass != eCharacterClass.Caliburn && //albion
                             charClass != eCharacterClass.Friar &&
                             charClass != eCharacterClass.Infiltrator &&
                             charClass != eCharacterClass.Mercenary &&
@@ -5477,6 +5491,9 @@ namespace DOL.GS
                     weaponTypes.Add(eObjectType.Shield);
                     weaponTypes.Add(eObjectType.Shield);
                     break;
+                case eCharacterClass.Caliburn:
+                    weaponTypes.Add(eObjectType.TwoHandedWeapon);
+                    break;
                 case eCharacterClass.Paladin:
                     weaponTypes.Add(eObjectType.SlashingWeapon);
                     weaponTypes.Add(eObjectType.ThrustWeapon);
@@ -5599,6 +5616,9 @@ namespace DOL.GS
                     {
                         return eObjectType.Plate;
                     }
+
+                case eCharacterClass.Caliburn:
+                    return eObjectType.Studded;
 
                 case eCharacterClass.Paladin:
                     if (level < 10)
@@ -5931,6 +5951,12 @@ namespace DOL.GS
                 case eCharacterClass.Valewalker:
                     weaponTypes.Add(eObjectType.Scythe);
                     break;
+                case eCharacterClass.Geisbound:
+                    weaponTypes.Add(eObjectType.CelticSpear);
+                    break;
+                case eCharacterClass.Veilblade:
+                    weaponTypes.Add(eObjectType.Piercing);
+                    break;
                 case eCharacterClass.Nightshade:
                     weaponTypes.Add(eObjectType.Blades);
                     weaponTypes.Add(eObjectType.Piercing);
@@ -6072,9 +6098,12 @@ namespace DOL.GS
                     return eObjectType.Cloth;
 
                 case eCharacterClass.Nightshade:
+
+                case eCharacterClass.Veilblade:
                     return eObjectType.Leather;
 
                 case eCharacterClass.Blademaster:
+                case eCharacterClass.Geisbound:
                     return eObjectType.Reinforced;
 
                 case eCharacterClass.Ranger:
@@ -6267,6 +6296,8 @@ namespace DOL.GS
                 case eCharacterClass.Bard:
                 case eCharacterClass.Druid:
                 case eCharacterClass.Nightshade:
+                case eCharacterClass.Veilblade:
+                case eCharacterClass.Geisbound:
                 case eCharacterClass.Ranger:
                 case eCharacterClass.Infiltrator:
                 case eCharacterClass.Minstrel:

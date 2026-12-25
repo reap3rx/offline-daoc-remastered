@@ -23,6 +23,7 @@ internal static class BotCharacterGenerator
             new(12, "Necromancer", (1, "Briton"), (13, "Inconnu"), (4, "Saracen")),
             new(13, "Cabalist", (2, "Avalonian"), (1, "Briton"), (13, "Inconnu"), (4, "Saracen")),
             new(19, "Reaver", (1, "Briton"), (13, "Inconnu"), (4, "Saracen")),
+            new(67, "Caliburn", (1, "Briton"), (2, "Avalonian"), (4, "Saracen")),
         ],
         [2] =
         [
@@ -54,6 +55,8 @@ internal static class BotCharacterGenerator
             new(50, "Ranger", (9, "Celt"), (11, "Elf"), (12, "Lurikeen")),
             new(55, "Animist", (9, "Celt"), (10, "Firbolg"), (15, "Sylvan")),
             new(56, "Valewalker", (9, "Celt"), (10, "Firbolg"), (15, "Sylvan")),
+            new(65, "Veilblade", (9, "Celt"), (11, "Elf"), (12, "Lurikeen")),
+            new(66, "Geisbound", (9, "Celt"), (10, "Firbolg"), (15, "Sylvan")),
             // Isolated Sluaghbinder test class. Keep this as one peer choice
             // in the Hibernian pool so launcher batches roll it at the same
             // rate as every other Hibernian class; only its legal player
