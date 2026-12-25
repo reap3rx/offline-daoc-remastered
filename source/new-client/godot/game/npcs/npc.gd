@@ -381,10 +381,10 @@ func set_weapon_slots(ws: int) -> void:
 
 
 const BladeLight := preload("res://game/combat/blade_light.gd")
-var brand_lit := [0, 0]
+var brand_lit := 0
 
-## The magics on a Caliburn's blade (Brands.cs).
-func set_brand(lit: Array) -> void:
+## The magic on its weapon (blade_light.gd).
+func set_brand(lit: int) -> void:
 	brand_lit = lit
 	BladeLight.light(_weapon_nodes, lit)
 
@@ -426,7 +426,7 @@ func _hang_weapons(drawn: bool) -> void:
 	var sk := skel_root.find_children("*", "Skeleton3D", true, false)
 	var can_sheathe := sk.size() > 0 and (sk[0] as Skeleton3D).find_bone("Bip01 R Belt") >= 0
 	_weapon_nodes = Player.dress(skel_root, item_at, active, drawn or not can_sheathe, false, {"realm": int(spawn.get("realm", 0))})
-	if brand_lit[0] > 0 or brand_lit[1] > 0:
+	if brand_lit > 0:
 		BladeLight.light(_weapon_nodes, brand_lit)
 	if spawn.has("echo_of"):
 		for w in _weapon_nodes:
@@ -1438,6 +1438,8 @@ func _one_shot(clip: String) -> float:
 	clip = clip_for(clip)                                  # (a casting style: this model's own clip for it)
 	if anim == null or not anim.has_animation(clip):
 		return 0.6
+	if model is Fig3Figure and (model as Fig3Figure).raise_t > 0.0:
+		(model as Fig3Figure).raise_drop()
 	anim.play(clip, Fig3Figure.xfade(model, 0.1))
 	anim.seek(0.0, true)
 	_action_left = anim.get_animation(clip).length

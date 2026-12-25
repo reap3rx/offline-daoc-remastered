@@ -144,14 +144,19 @@ namespace DOL.GS
             Hidden(Db(Brands.FrostRoot, "Frozen", "SpeedDecrease", "Enemy", value: 99, duration: 3, effect: 177, icon: 177, group: Brands.FrostRoot, msg1: "Ice locks your legs!"));
             foreach (var b in Brands.Book)
                 for (int rank = 0; rank < b.At.Length; rank++)
-                {
-                    DbSpell laid = Db(Brands.IdOf(b.Magic, rank), b.Name, "SpellBrand", "Self", value: (int) b.Magic * 10 + Brands.BlowsOf(rank),
-                        damageType: (int) b.Type, power: -Brands.PowerPercent, cast: 1.2, effect: b.Fx, icon: b.Icon, group: Brands.IdOf(b.Magic, 0),
-                        desc: "Lay this magic on your blade for a few blows.");
-                    laid.Uninterruptible = true;                   // (cast in the thick of it)
-                    Add(Brands.Spec, b.At[rank], laid);
-                }
-            Add(Brands.Spec, Brands.DischargeAt, Db(Brands.DischargeId, "Discharge", "BrandDischarge", "Self", recast: 20, icon: 307, group: Brands.DischargeId,
+                    Add(Brands.Spec, b.At[rank], Db(Brands.IdOf(b.Magic, rank), b.Name, "SpellBrand", "Self", value: (int) b.Magic * 10 + rank,
+                        damageType: (int) b.Type, power: -Brands.PowerPercent, recast: Brands.RecastS, icon: b.Icon, group: Brands.IdOf(b.Magic, 0),
+                        desc: "Lay this magic on a slot of your blade for two blows."));
+            for (int rank = 0; rank < Brands.MantleAt.Length; rank++)
+            {
+                DbSpell mantle = Db(Brands.MantleId + rank, "Merlin's Mantle", "BrandMantle", "Self", value: Brands.MantleArmor[rank], duration: 1200,
+                    power: -Brands.MantlePower, cast: 3, effect: 113 + Math.Min(rank, 2), icon: 113 + Math.Min(rank, 2), group: Brands.MantleId,
+                    msg1: "A mantle of Merlin's making settles on you.", msg2: "A mantle of light settles on {0}.",
+                    msg3: "Merlin's Mantle lifts from you.", desc: "A little armor, and the magic next up on your blade guards you.");
+                mantle.EffectGroup = Brands.MantleId;            // (it stands beside anyone else's armor buff)
+                Add(Brands.Spec, Brands.MantleAt[rank], mantle);
+            }
+            Add(Brands.Spec, Brands.DischargeAt, Db(Brands.DischargeId, "Discharge", "BrandDischarge", "Self", recast: 30, icon: 307, group: Brands.DischargeId,
                 desc: "All the magic left on your blade, at once, on everyone about you."));
             SkillBase.AddScriptedAbility(new DbAbility
             {
@@ -186,13 +191,13 @@ namespace DOL.GS
 
         static DbSpell Db(int id, string name, string type, string target, double value = 0, double damage = 0, int damageType = 0,
             int range = 0, int radius = 0, int duration = 0, int frequency = 0, int sub = 0, int power = 0, double cast = 0,
-            int recast = 0, int effect = 0, int icon = 0, int group = 0, string msg1 = "", string msg2 = "", string desc = "") =>
+            int recast = 0, int effect = 0, int icon = 0, int group = 0, string msg1 = "", string msg2 = "", string desc = "", string msg3 = "") =>
             new DbSpell
             {
                 SpellID = id, Name = name, Type = type, Target = target, Value = value, Damage = damage, DamageType = damageType,
                 Range = range, Radius = radius, Duration = duration, Frequency = frequency, SubSpellID = sub, Power = power,
                 CastTime = cast, RecastDelay = recast, ClientEffect = effect, Icon = icon, SpellGroup = group,
-                Message1 = msg1, Message2 = msg2, Description = desc,
+                Message1 = msg1, Message2 = msg2, Message3 = msg3, Description = desc,
             };
     }
 }

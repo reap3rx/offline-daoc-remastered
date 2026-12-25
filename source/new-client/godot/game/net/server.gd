@@ -1408,8 +1408,7 @@ var channel_fired_at := -100000
 
 
 func channel_press(e: Dictionary, input: Variant) -> void:
-	# (a Caliburn's brands are in a hybrid's skill list, and are held like a caster's spells: Brands.cs)
-	if client == null or not (String(e.get("id", "")).begins_with("srv:spell:") or String(e.get("name", "")).begins_with("Brand of")):
+	if client == null or not String(e.get("id", "")).begins_with("srv:spell:"):
 		return
 	channel_input = input
 	command("/channel hold")

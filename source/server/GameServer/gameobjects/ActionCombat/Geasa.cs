@@ -81,6 +81,7 @@ namespace DOL.GS
             public bool Watching, Inside;                          // (Inside: a blow of its own making is landing)
             public string Sent;
             public ushort SentIn;
+            public string Lit;
             public long NextBulg, NextRage;                        // (a bot's waits: a player's are its spells')
             public int Cut, Broken, Fulfilled, Bulg, Healed, Back;   // (/veil geis)
         }
@@ -118,7 +119,7 @@ namespace DOL.GS
             if (o.Fight)
                 Begin(l, o, l.TargetObject as GameLiving);
             Say(l, $"You swear the {NameOf(g)}.");
-            Fx(l, l, 4301);
+            Near(l, $"#OATH|swear|{l.ObjectID}|{(int) g}");
             Watch(l, o);
             Tell(l, o);
         }
@@ -191,7 +192,10 @@ namespace DOL.GS
             if ((o.Vows & Geis.Hand) == 0 || !l.IsAlive || Now < o.RuinUntil)
                 return;
             if (o.Strokes > 0 && by.IsAlive && l.IsWithinRadius(by, 500))
+            {
+                Near(by, $"#OATH|back|{by.ObjectID}|{l.ObjectID}");
                 o.Back += Hurt(l, o, by, (int) (damage * HandPer * o.Strokes), eDamageType.Spirit);
+            }
             if (Now >= o.NextHand)
             {
                 o.NextHand = Now + HandGapMs;
@@ -207,6 +211,8 @@ namespace DOL.GS
             Oath o = _oaths.GetOrCreateValue(l);
             int blow = ad.Damage + ad.CriticalDamage;
             o.Blow = o.Blow <= 0 ? blow : o.Blow * 0.7 + blow * 0.3;
+            if (o.Strokes > 0 || Now < o.RiastradUntil)            // (the vow's mark on what it strikes: brighter by its strokes)
+                Near(ad.Target, $"#OATH|blow|{ad.Target.ObjectID}|{(Now < o.RiastradUntil ? 6 : o.Strokes)}|{(int) o.Vows}");
             if ((o.Vows & Geis.Face) != 0 && IsBehind(l, ad.Target))
                 Break(l, "You struck from behind");
             if (l is GameBot b)
@@ -230,8 +236,7 @@ namespace DOL.GS
             o.Strokes++;
             o.Cut++;
             o.NextStroke = Now + StrokeMs(SpecOf(l));
-            if (o.Strokes == MaxStrokes)
-                Fx(l, l, 4301);
+            Near(l, $"#OATH|stroke|{l.ObjectID}|{o.Strokes}");
             Log($"{l.Name}: stroke {o.Strokes} ({o.Vows})");
             Tell(l, o);
         }
@@ -310,7 +315,7 @@ namespace DOL.GS
             l.ChangeHealth(l, eHealthChangeType.Spell, (int) (l.MaxHealth * FulfilledPer * kept));
             l.ChangeEndurance(l, eEnduranceChangeType.Spell, (int) (l.MaxEndurance * FulfilledPer * 2 * kept));
             Say(l, "Your vow is fulfilled, and it gives back what it took.");
-            Fx(l, l, 4301);
+            Near(l, $"#OATH|kept|{l.ObjectID}");
         }
 
         /// <summary>A vow broken: the strokes go, and the ruin comes. In the Riastrad nothing holds you, not even a vow.</summary>
@@ -324,10 +329,21 @@ namespace DOL.GS
             o.Broken++;
             o.RuinUntil = Now + RuinMs;
             Say(l, $"{why} - your geis is broken, and its ruin is on you!", eChatType.CT_Important);
-            Fx(l, l, 4551);
+            Near(l, $"#OATH|ruin|{l.ObjectID}");
             Log($"{l.Name}: broken ({why})");
             Watch(l, o);
             Tell(l, o);
+        }
+
+        /// <summary>(/veil strokes: tests)</summary>
+        public static void Test(GameLiving l, int strokes)
+        {
+            Oath o = _oaths.GetOrCreateValue(l);
+            Begin(l, o, l.TargetObject as GameLiving);
+            o.LastBlow = Now;
+            o.Strokes = Math.Clamp(strokes, 1, MaxStrokes) - 1;
+            Watch(l, o);
+            Cut(l, o);
         }
 
         // ------------------------------------------------------------------ strokes spent
@@ -347,6 +363,7 @@ namespace DOL.GS
             o.NextStroke = Now + StrokeMs(SpecOf(l));
             foreach (GamePlayer p in l.GetPlayersInRadius(WorldMgr.VISIBILITY_DISTANCE))
                 p.Out.SendCombatAnimation(l, foe, (ushort) (l.ActiveWeapon?.Model ?? 0), 0, 0x0D, 0, 0x0B, foe.HealthPercent);
+            Near(foe, $"#OATH|bulg|{foe.ObjectID}|{n}|{l.ObjectID}");
             int now = whole * 6 / 10, barb = (whole - now) / 4;
             o.Bulg += Hurt(l, o, foe, now, eDamageType.Thrust);
             int ticks = 4;
@@ -355,6 +372,7 @@ namespace DOL.GS
                 {
                     if (!foe.IsAlive || !l.IsAlive || foe.ObjectState != GameObject.eObjectState.Active)
                         return 0;
+                    Near(foe, $"#OATH|barb|{foe.ObjectID}");
                     o.Bulg += Hurt(l, o, foe, barb, eDamageType.Body);
                     return --ticks > 0 ? 1500 : 0;
                 }, 1500);
@@ -371,13 +389,14 @@ namespace DOL.GS
             if (o.Vows == Geis.None || o.Strokes <= 0)
                 return 0;
             int each = (int) (Usual(l, o) * ForswearPer * o.Strokes);
+            Near(l, $"#OATH|forswear|{l.ObjectID}|{o.Strokes}");
             o.RiastradUntil = 0;
             Break(l, "You forswear yourself");
             int n = 0;
             foreach (GameNPC foe in l.GetNPCsInRadius(ForswearRadius).Where(x => x.IsAlive && x.InCombat && GameServer.ServerRules.IsAllowedToAttack(l, x, true))
                          .OrderBy(x => x.GetDistanceTo(l)).Take(ForswearMost))
             {
-                Fx(l, foe, 4551);
+                Near(foe, $"#OATH|struck|{foe.ObjectID}");
                 Hurt(l, o, foe, each, eDamageType.Spirit);
                 n++;
             }
@@ -392,7 +411,7 @@ namespace DOL.GS
                 return false;
             o.RiastradUntil = Now + RiastradMs;
             Say(l, "The riastrad takes you: your body twists in its skin, and the hero's light stands over your brow!", eChatType.CT_Important);
-            Fx(l, l, 5104);
+            Near(l, $"#OATH|riastrad|{l.ObjectID}|{RiastradMs}");
             new ECSGameTimer(l, _ =>
             {
                 if (o.RiastradUntil == 0)
@@ -479,6 +498,13 @@ namespace DOL.GS
         /// <summary>"#GEIS|vows|strokes|state|x|y|z|radius" - state: 0 at peace, 1 in a fight, 2 out of the ford, 3 ruined, 4 the Riastrad.</summary>
         private static void Tell(GameLiving l, Oath o)
         {
+            // the spear's own light, for everyone near: gold from three strokes, the riastrad's red
+            string lit = $"#BLADE|{l.ObjectID}|{(Now < o.RiastradUntil ? 9 : o.Strokes >= 3 ? 8 : 0)}";
+            if (lit != o.Lit)
+            {
+                o.Lit = lit;
+                Near(l, lit);
+            }
             if (l is not GamePlayer p)
                 return;
             int state = Now < o.RiastradUntil ? 4 : Now < o.RuinUntil ? 3 : !o.Fight ? 0 : o.OutSince > 0 ? 2 : 1;
@@ -528,10 +554,11 @@ namespace DOL.GS
                 p.Out.SendMessage(text, type, eChatLoc.CL_SystemWindow);
         }
 
-        private static void Fx(GameLiving from, GameLiving to, ushort fx)
+        /// <summary>"#OATH|what|whose|...": its show, on every client near (combat/class_fx.gd).</summary>
+        private static void Near(GameLiving at, string s)
         {
-            foreach (GamePlayer v in to.GetPlayersInRadius(WorldMgr.VISIBILITY_DISTANCE))
-                v.Out.SendSpellEffectAnimation(from, to, fx, 0, false, 1);
+            foreach (GamePlayer p in at.GetPlayersInRadius(WorldMgr.VISIBILITY_DISTANCE))
+                NewClient.Send(p, s);
         }
     }
 

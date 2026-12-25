@@ -48,7 +48,7 @@ namespace DOL.GS.Commands
                     bool geis = Geasa.IsOn(p), cal = Brands.IsOn(p), two = geis || cal;
                     foreach (string line in cal ? new[] { Specs.Two_Handed, Brands.Spec, Specs.Parry } : geis ? new[] { Specs.Celtic_Spear, Geasa.Spec, Specs.Parry } : new[] { Specs.Piercing, Echoes.Spec })
                         if (p.GetSpecializationByName(line) is Specialization known)
-                            known.Level = spec;
+                            known.Level = line == Specs.Parry ? 5 : line == Specs.Two_Handed ? spec * 6 / 7 : spec;   // (more than its points allow is untrained again)
                         else
                             Say(p, "No line " + line);
                     p.RefreshSpecDependantSkills(false);
@@ -129,6 +129,16 @@ namespace DOL.GS.Commands
                     return;
                 case "image":                          // an Enchanter's Mirror Image, to see monsters strike it
                     Spells.ClassKitSpellHelp.Sub(p, 97003, p);
+                    return;
+                case "bare":                           // a blade with nothing on it, and nothing to wait for
+                    Brands.Bare(p);
+                    p.Mana = p.MaxMana;
+                    foreach (Spell x in SkillBase.GetSpellList(Brands.Spec).Concat(SkillBase.GetSpellList(Geasa.Spec)).Concat(SkillBase.GetSpellList(Echoes.Spec)))
+                        if (p.GetSkillDisabledDuration(x) > 0)
+                            p.DisableSkill(x, 0);
+                    return;
+                case "strokes":
+                    Geasa.Test(p, args.Length > 2 && int.TryParse(args[2], out int st) ? st : 5);
                     return;
                 case "heal":
                     p.Health = p.MaxHealth;

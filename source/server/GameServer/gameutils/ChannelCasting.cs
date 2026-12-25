@@ -84,7 +84,7 @@ namespace DOL.GS
         // buffs. I don't think it should work for those, only for offensive and crowd control spells")
         static bool Channelable(Spell s) =>
             s != null && CastTimeOf(s) > 0 && !s.NeedInstrument && s is not Song && !s.IsPulsing &&
-            (IsPlaced(s) || IsChannelledHeal(s) || Brands.IsBrand(s) || s.IsHarmful && !SpellFamilies.IsPet(s));
+            (IsPlaced(s) || IsChannelledHeal(s) || s.IsHarmful && !SpellFamilies.IsPet(s));
 
         /// <summary>A heal with a cast time (single, group, spread): channelled like a bolt (owner 2026-12-08). Not heals over
         /// time, regeneration, cures or resurrection.</summary>
@@ -190,8 +190,7 @@ namespace DOL.GS
             return true;
         }
 
-        /// <summary>(A Caliburn's brand: its ranks share a name, and differ in how many blows the blade will hold it.)</summary>
-        static string Label(Spell s) => Brands.IsBrand(s) ? $"{Clean(s.Name)}: {Brands.Read(s).Blows} blows" : Clean(s?.Name);
+        static string Label(Spell s) => Clean(s?.Name);
 
         static string Clean(string s) => (s ?? "").Replace("|", "/");
 

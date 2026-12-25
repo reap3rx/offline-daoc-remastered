@@ -421,8 +421,11 @@ var _parked := {}                             # object id -> [view, model, size,
 ## few seconds in a fight. A figure takes tens of ms to build, so a spent echo's view waits here hidden and the next
 ## echo takes it back, whatever its object id.
 var echoes := {}                              # object id -> its maker's
-var brand := [[0, 0], [0, 0]]            # a Caliburn's blade, as last told (Brands.cs)
-var blades := {}                         # object id -> the magics on its blade
+var brand := {}                          # a Caliburn's slots, as last told (Brands.cs): next, mantle, slots [[magic, blows] ...]
+var blades := {}                         # object id -> the magic on its weapon (you too)
+const ClassFx := preload("res://game/combat/class_fx.gd")
+var _rising := {}                        # rocks on their way up out of the ground: oid -> when told
+var _rocks := {}                         # ... and those that stand
 var geis := {}                           # a Geisbound's vow, as last told (Geasa.cs)
 var echo_count := 0
 var echo_max := 0
@@ -444,6 +447,13 @@ func _park(oid: int, st: NpcState) -> void:
 			_echo_views.append(v)
 		else:
 			v.queue_free()
+		return
+	if _rocks.has(oid) or _rising.has(oid):                 # a rock elemental: it falls to pieces, nothing is kept
+		_rocks.erase(oid)
+		_rising.erase(oid)
+		if v.visible and ClassFx.near(v):
+			ClassFx.crumble(self, v.global_position)
+		v.queue_free()
 		return
 	var was: Array = _parked.get(oid, [])
 	if not was.is_empty() and is_instance_valid(was[0]) and was[0] != v:
@@ -1103,6 +1113,19 @@ func _head_of(v: Node3D, tall: float) -> Vector3:
 	return v.global_position + Vector3(0, tall * 0.88, 0)
 
 
+## A weapon's light: at once - or, its bearer calling a brand down on it, as the magic reaches the blade (ClassFx._lay).
+func _blade(oid: int, magic: int) -> void:
+	blades[oid] = magic
+	var wait := int(ClassFx.holding.get(oid, 0)) - Time.get_ticks_msec()
+	if wait > 0:
+		await get_tree().create_timer(wait / 1000.0).timeout
+		if int(blades.get(oid, 0)) != magic:
+			return
+	var v := _view_of(oid)
+	if v and is_instance_valid(v) and v.has_method("set_brand"):
+		v.call("set_brand", magic)
+
+
 func update_views(max_build: int) -> void:
 	super.update_views(max_build)
 	_objects_ready()
@@ -1115,6 +1138,14 @@ func update_views(max_build: int) -> void:
 			_gathering.erase(oid)
 		elif Time.get_ticks_msec() - int(_gathering[oid]) > 2000:
 			_gathering.erase(oid)
+	for oid in _rising.keys():
+		var rst: NpcState = by_oid.get(oid)
+		var rv := rst.view as Npc if rst and is_instance_valid(rst.view) else null
+		if rv and ClassFx.rise(self, rv):
+			_rising.erase(oid)
+			_rocks[oid] = true
+		elif Time.get_ticks_msec() - int(_rising[oid]) > 2000:
+			_rising.erase(oid)
 	for oid in _poses.keys():
 		var pst: NpcState = by_oid.get(oid)
 		if pst == null:
@@ -1432,29 +1463,27 @@ func _message(d: Dictionary) -> void:
 		echo_count = int(ep[0])
 		echo_max = int(ep[1]) if ep.size() > 1 else 0
 		return
-	if String(d.text).begins_with("#BRAND|"):             # a Caliburn's blade: magic|blows|magic|blows (Brands.Tell)
+	if String(d.text).begins_with("#BRAND|"):             # a Caliburn's slots: next up|mantle|magic|blows|magic|blows ... (Brands.Tell)
 		var bp := String(d.text).substr(7).split("|")
 		if bp.size() >= 4:
-			brand = [[int(bp[0]), int(bp[1])], [int(bp[2]), int(bp[3])]]
+			var slots := []
+			for i in range(2, bp.size() - 1, 2):
+				slots.append([int(bp[i]), int(bp[i + 1])])
+			if int(brand.get("next", -1)) != int(bp[0]):
+				brand["turned"] = Time.get_ticks_msec()
+			brand["next"] = int(bp[0])
+			brand["mantle"] = int(bp[1]) > 0
+			brand["slots"] = slots
 		return
-	if String(d.text).begins_with("#BRANDHIT|"):          # a branded blow gives its magic: object|magic|the one struck
-		var hp := String(d.text).substr(10).split("|")
-		if hp.size() >= 3 and viewer and viewer.get("action_combat"):
-			viewer.action_combat.brand_hit(int(hp[0]), int(hp[1]), hp[2] == "1")
-		return
-	if String(d.text).begins_with("#BLADE|"):             # whose blade holds which magic: its light, on anyone near
+	if String(d.text).begins_with("#BLADE|"):             # whose weapon holds which magic: its light, on anyone near
 		var lp := String(d.text).substr(7).split("|")
-		if lp.size() >= 3:
-			var who := int(lp[0])
-			var lit := [int(lp[1]), int(lp[2])]
-			if who == Server.me_oid:
-				if viewer and viewer.player:
-					viewer.player.set_brand(lit)
-			else:
-				blades[who] = lit
-				var bst = by_oid.get(who)
-				if bst and bst.view is Npc and is_instance_valid(bst.view):
-					(bst.view as Npc).set_brand(lit)
+		if lp.size() >= 2:
+			_blade(int(lp[0]), int(lp[1]))
+		return
+	if String(d.text).begins_with("#RISE|"):              # a rock elemental climbs out of the ground (Brands.Stand)
+		_rising[int(String(d.text).substr(6))] = Time.get_ticks_msec()
+		return
+	if String(d.text).begins_with("#") and ClassFx.receive(self, String(d.text)):
 		return
 	if String(d.text).begins_with("#GEIS|"):              # a Geisbound's vow (Geasa.Tell): vows|strokes|state|x|y|z|radius
 		var gp := String(d.text).substr(6).split("|")

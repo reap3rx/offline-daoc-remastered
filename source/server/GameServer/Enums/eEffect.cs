@@ -168,6 +168,8 @@ namespace DOL.GS
         WeatherGale,
         WeatherFine,
         WeatherStill,
-        WeatherGentleRain
+        WeatherGentleRain,
+        // The Caliburn's (Brands.cs)
+        BrandMantle
     }
 }

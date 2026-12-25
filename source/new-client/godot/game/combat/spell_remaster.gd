@@ -22,6 +22,8 @@ const RANGE_M := 60.0
 static var on := true
 ## The spell being gathered: its own hit folder (SpellFx.begin sets it) - its hand glows take that spell's nature.
 static var hint := ""
+## How big an effect played now is drawn (1: its own size) - a blow of a branded blade gives a smaller one (class_fx.gd).
+static var shrink := 1.0
 const DARK_HITS := ["mid_dkexplo1_hit", "mid_dkexplo2_hit", "mid_dkexplo3_hit", "mid_dkexplo4_hit", "mid_dkexplo5_hit",
 		"mid_darkshield1_hit", "deathblast1_hit"]
 static var _tex := {}
@@ -73,7 +75,7 @@ static func play(fx_id: int, nif: String, on_node: Node3D, height: float, keep: 
 	var rec := String(RECIPES.get(f, MORE_RECIPES.get(f, MORE_RECIPES_2.get(f, MORE_RECIPES_3.get(f, MORE_RECIPES_4.get(f, MORE_RECIPES_5.get(f, MORE_RECIPES_6.get(f, MORE_RECIPES_7.get(f, MORE_RECIPES_8.get(f, MORE_RECIPES_9.get(f, "")))))))))))
 	if rec == "":
 		return null
-	var k := clampf(SpellFx.fx_size(on_node), 0.4, 2.5)
+	var k := clampf(SpellFx.fx_size(on_node), 0.4, 2.5) * shrink
 	var root := on_node.get_tree().current_scene
 	if not RECIPES.has(f):
 		return _run(rec, {"fx_id": fx_id, "nif": nif, "folder": f, "tier": _tier(nif), "on": on_node, "height": height,

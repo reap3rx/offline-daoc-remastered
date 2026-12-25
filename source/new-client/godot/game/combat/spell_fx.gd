@@ -361,6 +361,14 @@ static var focus: Node3D = null
 static var _mine := {}
 const MINE_MS := 4000
 
+
+## An effect of yours is about to be played on it: never culled for the next moments.
+static func note_mine(t: Node3D) -> void:
+	if _mine.size() > 256:
+		_mine.clear()
+	_mine[t.get_instance_id()] = Time.get_ticks_msec()
+
+
 ## Effects on a character smaller than a standard figure are drawn at the standard size (owner 2026-11-10: "if you're
 ## blasting a smaller enemy it'll still be visible"); a bigger one's still grow with it, so they show outside its body.
 const MIN_FX_SIZE := 1.0

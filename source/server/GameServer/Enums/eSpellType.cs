@@ -490,6 +490,7 @@ namespace DOL.GS
         Riastrad,
         // The Caliburn's (Brands.cs / spells/BrandSpells.cs)
         SpellBrand,
-        BrandDischarge
+        BrandDischarge,
+        BrandMantle
     }
 }

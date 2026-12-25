@@ -1360,7 +1360,7 @@ namespace DOL.GS
 		{
 			if (AlbionKits.Shelled(this))
 				return;                              // (a Wizard's Ice Shell: nothing hurts it)
-			double taken = Geasa.Factor(this, source) * MidgardKits.TakenFactor(this, source);   // (a Midgard grip's risk or cover, a Hunter's marked prey)
+			double taken = Geasa.Factor(this, source) * MidgardKits.TakenFactor(this, source) * Brands.Warded(this, source, damageAmount + criticalAmount);   // (a Midgard grip's risk or cover, a Hunter's marked prey)
 			if (taken != 1.0)
 			{
 				damageAmount = (int) Math.Round(damageAmount * taken);

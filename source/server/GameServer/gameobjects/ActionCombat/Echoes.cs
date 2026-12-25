@@ -109,6 +109,7 @@ namespace DOL.GS
             public bool Ready;                                    // the client's figures made once (Warm)
             public long NextStep, NextShatter, NextBewilder, NextVanish;   // (a bot's waits: a player's are its spells')
             public int Side;
+            public string Lit;
             public int Made, Wasted, Mirrored, Burst, Own, Stung;        // (the prototype's tally: /veil tally)
         }
 
@@ -275,6 +276,7 @@ namespace DOL.GS
             e.TurnTo(own.Target);
             foreach (GamePlayer p in e.GetPlayersInRadius(WorldMgr.VISIBILITY_DISTANCE))
                 p.Out.SendCombatAnimation(e, own.Target, (ushort) (l.ActiveWeapon?.Model ?? 0), 0, own.AnimationId, 0, 0x0A, own.Target.HealthPercent);
+            Near(own.Target, $"#VEIL|cut|{own.Target.ObjectID}|{e.ObjectID}");
             v.Mirrored += Hurt(l, own.Target, Math.Max(1, (int) Math.Round(blow * share)), own.DamageType);
         }
 
@@ -366,6 +368,8 @@ namespace DOL.GS
             if (have.Count == 0)
             {
                 Point3D to = Spells.VoidStepSpellHandler.BlinkSpot(l, 350);
+                if (to != null)
+                    Near(l, $"#VEIL|step|{l.ObjectID}|{l.X}|{l.Y}|{l.Z}|{to.X}|{to.Y}|{to.Z}");
                 return to != null && l.MoveTo(l.CurrentRegionID, to.X, to.Y, to.Z, l.Heading);
             }
             EchoNpc e = foe == null ? have[0] : have.OrderBy(x => foe.IsObjectInFront(x, 180) ? 1 : 0).ThenByDescending(x => x.GetDistanceTo(l)).First();
@@ -373,6 +377,7 @@ namespace DOL.GS
             var its = new Point3D(e.X, e.Y, e.Z);
             long until = e.Until;
             Fade(e);
+            Near(l, $"#VEIL|step|{l.ObjectID}|{mine.X}|{mine.Y}|{mine.Z}|{its.X}|{its.Y}|{its.Z}");
             if (!l.MoveTo(l.CurrentRegionID, its.X, its.Y, its.Z, foe != null ? its.GetHeading(foe) : l.Heading))
                 return false;
             EchoNpc left = Make(l, mine, foe, until);
@@ -416,6 +421,7 @@ namespace DOL.GS
                         return 50;
                     if (foe.IsAlive && echo.IsWithinRadius(foe, RushReach * 3))
                     {
+                        Near(foe, $"#VEIL|burst|{foe.ObjectID}|{echo.ObjectID}");
                         v.Burst += Hurt(l, foe, burst, eDamageType.Spirit);
                     }
                     Fade(echo);
@@ -434,10 +440,14 @@ namespace DOL.GS
             var done = new HashSet<GameNPC>();
             foreach (EchoNpc e in Living(l))
             {
+                Near(e, $"#VEIL|cry|{e.ObjectID}");
                 e.Until = Math.Max(e.Until, Now + ms);
                 foreach (GameNPC n in e.GetNPCsInRadius(400))
                     if (done.Add(n) && !Mindless(n) && n.InCombat && GameServer.ServerRules.IsAllowedToAttack(l, n, true) && TryFool(n, l, e, true, ms))
+                    {
+                        Near(n, $"#VEIL|dazzle|{n.ObjectID}");
                         fooled++;
+                    }
             }
             return fooled;
         }
@@ -448,6 +458,7 @@ namespace DOL.GS
             List<EchoNpc> have = Living(l);
             if (have.Count == 0)
                 return false;
+            Near(l, $"#VEIL|mist|{l.ObjectID}|{have.Count}");
             foreach (EchoNpc e in have)
                 Fade(e);
             HibernianHybrids.Voidstep(l, "Feth Fiada: the mist takes you.", have.Count * VanishPerEchoMs);
@@ -487,9 +498,24 @@ namespace DOL.GS
         public static string Tally(GameLiving l) => !_veils.TryGetValue(l, out Veil v) ? "no veil"
             : $"echoes {v.Made}, blows wasted on them {v.Wasted}, your damage {v.Own}, theirs {v.Mirrored}, bursts {v.Burst}, stung {v.Stung}";
 
-        /// <summary>The pips: how many, for the client.</summary>
+        private static void Near(GameLiving at, string s)
+        {
+            foreach (GamePlayer p in at.GetPlayersInRadius(WorldMgr.VISIBILITY_DISTANCE))
+                NewClient.Send(p, s);
+        }
+
+        /// <summary>The pips: how many, for the client - and with as many as it can have, the mist is on its maker's blade.</summary>
         private static void Pips(GameLiving l)
         {
+            if (l == null)
+                return;
+            Veil v = _veils.GetOrCreateValue(l);
+            string lit = $"#BLADE|{l.ObjectID}|{(l.InCombat && Living(l).Count >= EchoesFor(SpecOf(l)) ? 7 : 0)}";
+            if (lit != v.Lit && l.ObjectState == GameObject.eObjectState.Active)
+            {
+                v.Lit = lit;
+                Near(l, lit);
+            }
             if (l is GamePlayer p)
                 NewClient.Send(p, $"#ECHOES|{Living(p).Count}|{EchoesFor(SpecOf(p))}");
         }

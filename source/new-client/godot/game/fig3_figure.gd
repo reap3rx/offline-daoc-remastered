@@ -267,6 +267,10 @@ func load_figure(prefix: String, texture_set := "x4plus") -> bool:
 		sway.model = model
 		sway.fig = self
 		(skels[0] as Skeleton3D).add_child(sway)
+		var up := Raise.new()                       # (over whatever the body does: the weapon thrust at the sky)
+		up.name = "Raise"
+		up.fig = self
+		(skels[0] as Skeleton3D).add_child(up)
 		var cloth = FigureCloth.new()                # (after the sway: the cloak hangs off the leaning back)
 		cloth.name = "Cloth"
 		cloth.fig = self
@@ -4288,6 +4292,106 @@ class HairCollide extends SkeletonModifier3D:
 		hm.set_shader_parameter("box_n", k)
 		if Fig3Figure.prof_on:
 			Fig3Figure.mark("hair over cloak", tp)
+
+
+class Raise extends SkeletonModifier3D:
+	var fig: Fig3Figure
+	var _ready_bones := false
+	var _b := {}
+
+	## Straight at `want` from `now`, the long way round through `by` (an arm goes up past the front, not through the back).
+	static func _toward(now: Vector3, by: Vector3, want: Vector3, w: float) -> Vector3:
+		var d := now.lerp(by, w).lerp(by.lerp(want, w), w)
+		return d.normalized() if d.length() > 0.01 else want
+
+	## The bone turned (about its own joint) so that what pointed `now` points `to` (skeleton space).
+	func _turn(sk: Skeleton3D, b: int, now: Vector3, to: Vector3) -> void:
+		if now.length() < 0.0001 or now.normalized().dot(to) > 0.99999:
+			return
+		var g := sk.get_bone_global_pose(b)
+		var q := Quaternion(now.normalized(), to) if now.normalized().dot(to) > -0.9999 else Quaternion(Vector3.RIGHT, PI)
+		var p := sk.get_bone_parent(b)
+		var pg := sk.get_bone_global_pose(p) if p >= 0 else Transform3D.IDENTITY
+		sk.set_bone_pose_rotation(b, (pg.basis.orthonormalized().inverse() * (Basis(q) * g.basis.orthonormalized())).get_rotation_quaternion())
+
+	func _at(sk: Skeleton3D, k: String) -> Vector3:
+		return sk.get_bone_global_pose(int(_b[k])).origin
+
+	func _process_modification_with_delta(delta: float) -> void:
+		if fig == null or fig.raise_t < 0.0:
+			return
+		var sk := get_skeleton()
+		if sk == null or fig.model == null:
+			return
+		if fig.raise_wait > 0.0:
+			fig.raise_wait -= delta
+			return
+		var t := fig.raise_t + delta
+		fig.raise_t = t if t < RAISE_S else -1.0
+		if t >= RAISE_S:
+			return
+		if not _ready_bones:
+			_ready_bones = true
+			for n in ["R UpperArm", "R Forearm", "R Hand", "R Held", "L UpperArm", "L Forearm", "L Hand", "Spine1", "Spine2", "Head"]:
+				_b[n] = sk.find_bone("Bip01 " + n)
+		for n in ["R UpperArm", "R Forearm", "R Hand", "R Held"]:
+			if int(_b[n]) < 0:
+				return
+		# up fast and a little past, held, and down again
+		var w := 0.0
+		if t < RAISE_UP:
+			var x := t / RAISE_UP
+			w = 1.0 + 2.0 * pow(x - 1.0, 3.0) + 1.0 * pow(x - 1.0, 2.0)          # (ease out, a touch over)
+		else:
+			w = 1.0 - smoothstep(RAISE_HOLD, RAISE_S, t)
+		var inv := sk.global_basis.orthonormalized().inverse()
+		var mb := fig.model.global_basis.orthonormalized()
+		var up := (inv * mb * Vector3.UP).normalized()
+		var fwd := (inv * mb * Vector3(0, 0, 1)).normalized()
+		var right := (inv * mb * Vector3(-1, 0, 0)).normalized()
+		var wc := clampf(w, 0.0, 1.0)
+		# the back straightens and leans a little, the eyes follow the blade
+		for s in [["Spine1", 0.05], ["Spine2", 0.07], ["Head", 0.3]]:
+			var b := int(_b[s[0]])
+			if b >= 0:
+				_turn(sk, b, up, up.rotated(right, float(s[1]) * wc))
+		# the sword arm: the shoulder, the elbow, and the blade itself
+		_turn(sk, int(_b["R UpperArm"]), _at(sk, "R Forearm") - _at(sk, "R UpperArm"),
+				_toward((_at(sk, "R Forearm") - _at(sk, "R UpperArm")).normalized(), (fwd + right * 0.5).normalized(), (up + right * 0.16 + fwd * 0.1).normalized(), w))
+		_turn(sk, int(_b["R Forearm"]), _at(sk, "R Hand") - _at(sk, "R Forearm"),
+				_toward((_at(sk, "R Hand") - _at(sk, "R Forearm")).normalized(), (up + fwd * 0.8).normalized(), (up - right * 0.05 + fwd * 0.03).normalized(), w))
+		var blade := (sk.get_bone_global_pose(int(_b["R Held"])).basis.orthonormalized() * fig.raise_axis).normalized()
+		_turn(sk, int(_b["R Hand"]), blade, _toward(blade, (up + fwd * 0.6).normalized(), (up + fwd * 0.03).normalized(), w))
+		# the other arm lets go of the hilt and falls to the side
+		if int(_b["L UpperArm"]) >= 0 and int(_b["L Forearm"]) >= 0 and int(_b["L Hand"]) >= 0:
+			var lw := wc * 0.9
+			var ua := (_at(sk, "L Forearm") - _at(sk, "L UpperArm")).normalized()
+			_turn(sk, int(_b["L UpperArm"]), ua, ua.lerp((-up - right * 0.38 - fwd * 0.12).normalized(), lw).normalized())
+			var fa := (_at(sk, "L Hand") - _at(sk, "L Forearm")).normalized()
+			_turn(sk, int(_b["L Forearm"]), fa, fa.lerp((-up - right * 0.22 + fwd * 0.28).normalized(), lw).normalized())
+
+
+## The weapon thrust at the sky (Ryan, 25 Dec 2026, a picture of a hero with his sword held up: "a quick thrust of the blade up
+## into the air, and then the spell being cast onto the blade"). None of the client's clips does it, so Raise lays it over the
+## arm whatever the body is doing - standing, running - and a blow that starts meanwhile takes the arm back (raise_drop).
+const RAISE_UP := 0.17
+const RAISE_HOLD := 0.5
+const RAISE_S := 0.85
+var raise_t := -1.0
+var raise_wait := 0.0
+var raise_axis := Vector3.UP                 # the way the blade points, in the frame of the bone that holds it
+
+
+func raise_blade(axis: Vector3, wait := 0.0) -> void:
+	raise_axis = axis
+	raise_wait = wait
+	raise_t = 0.0
+
+
+func raise_drop() -> void:
+	if raise_t >= 0.0:
+		raise_wait = 0.0
+		raise_t = maxf(raise_t, RAISE_HOLD + 0.08)
 
 
 class Sway extends SkeletonModifier3D:

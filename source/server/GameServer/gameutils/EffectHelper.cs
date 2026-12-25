@@ -88,6 +88,8 @@ namespace DOL.GS
                     return eEffect.SpecAFBuff;
                 case eSpellType.PaladinArmorFactorBuff:
                     return eEffect.PaladinAf;
+                case eSpellType.BrandMantle:
+                    return eEffect.BrandMantle;
 
                 // Resists.
                 case eSpellType.BodyResistBuff:
@@ -351,6 +353,7 @@ namespace DOL.GS
                 case eEffect.BaseAFBuff:
                 case eEffect.SpecAFBuff:
                 case eEffect.PaladinAf:
+                case eEffect.BrandMantle:
                 case eEffect.ArmorFactorDebuff:
                     list.Add(eProperty.ArmorFactor);
                     return list;
@@ -529,6 +532,7 @@ namespace DOL.GS
                 case eEffect.BaseAFBuff:
                 case eEffect.SpecAFBuff:
                 case eEffect.PaladinAf:
+                case eEffect.BrandMantle:
                 case eEffect.ArmorFactorDebuff:
                 {
                     playerUpdate |= PlayerUpdate.WeaponArmor;

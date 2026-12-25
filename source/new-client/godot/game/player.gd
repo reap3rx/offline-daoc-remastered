@@ -713,6 +713,8 @@ func _one_shot(clip: String) -> void:
 	clip = String(_morph_casts.get(clip, clip))             # (morphed: the form's own clip for a casting style)
 	if _anim == null or not _anim.has_animation(clip):
 		return
+	if _model is Fig3Figure and (_model as Fig3Figure).raise_t > 0.0:
+		(_model as Fig3Figure).raise_drop()                 # (a blow, a parry: the arm is wanted)
 	_action = clip
 	_action_left = clip_seconds(clip)
 	_anim.clear_queue()
@@ -897,15 +899,15 @@ func refresh_gear() -> void:
 	_gear = dress(_model, item_at, active, in_combat or song_instrument > 0, true, gear_opts)
 	if hidden_look:
 		_apply_hidden_look.call_deferred()
-	if brand_lit[0] > 0 or brand_lit[1] > 0:
+	if brand_lit > 0:
 		BladeLight.light(_gear, brand_lit)
 
 
 const BladeLight := preload("res://game/combat/blade_light.gd")
-var brand_lit := [0, 0]
+var brand_lit := 0
 
-## The magics on a Caliburn's blade (Brands.cs): its light, on the weapon in hand.
-func set_brand(lit: Array) -> void:
+## The magic on the weapon in hand (blade_light.gd): a Caliburn's brand, a Veilblade's mist, a Geisbound's oath.
+func set_brand(lit: int) -> void:
 	brand_lit = lit
 	BladeLight.light(_gear, lit)
 

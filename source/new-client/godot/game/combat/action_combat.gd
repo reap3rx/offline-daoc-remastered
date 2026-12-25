@@ -2897,51 +2897,54 @@ func _draw_geis(c: Vector2) -> void:
 
 const BladeLight := preload("res://game/combat/blade_light.gd")
 
-## A Caliburn's blade (Brands.cs): a small sword by the crosshair, a length of it alight for each blow the magic will last;
-## two magics, one along each edge.
+## A Caliburn's blade (Brands.cs): a stone for each slot it has, in the order they come round - its magic's colour, a point under
+## it for each blow left - and the one next up bigger, with its name and, under the mantle, how it guards you.
 func _draw_brand(c: Vector2) -> void:
 	var v = get_tree().current_scene
 	var w = v.get("npcs") if v else null
-	var held = w.get("brand") if w else null
-	if not (held is Array) or int(held[0][1]) <= 0:
+	var br = w.get("brand") if w else null
+	if not (br is Dictionary) or not br.has("slots"):
 		return
-	var y := _mark_y(c, 44.0, 40.0)
-	var two: bool = int(held[1][1]) > 0
-	var x0 := c.x - 34.0
-	# the hilt
-	for pass_i in 2:
-		var k := Color(0, 0, 0, 0.55) if pass_i == 0 else Color(0.93, 0.88, 0.74)
-		var th := 4.5 if pass_i == 0 else 2.2
-		hud.draw_line(Vector2(x0 - 14, y), Vector2(x0, y), k, th, true)
-		hud.draw_line(Vector2(x0, y - 8), Vector2(x0, y + 8), k, th, true)
-	hud.draw_circle(Vector2(x0 - 15, y), 2.6, Color(0.93, 0.88, 0.74))
-	for i in 5:
-		var a := x0 + 3.0 + i * 14.0
-		var tip := 6.0 if i == 4 else 0.0
-		for row in (2 if two else 1):
-			var h0 := y - 4.5 if row == 0 else y + 0.5
-			var h1 := (y - 0.5 if two else y + 4.5) if row == 0 else y + 4.5
-			var mid := y
-			var q := PackedVector2Array([Vector2(a, h0), Vector2(a + 12.5, h0 if tip == 0.0 else lerpf(h0, mid, 0.55)),
-					Vector2(a + 12.5 + tip, mid if tip > 0.0 else (h0 + h1) * 0.5), Vector2(a + 12.5, h1 if tip == 0.0 else lerpf(h1, mid, 0.55)), Vector2(a, h1)])
-			var lit: bool = i < int(held[row][1])
-			var col: Color = BladeLight.COLORS[int(held[row][0])]
-			hud.draw_colored_polygon(q, Color(col, 0.95) if lit else Color(0, 0, 0, 0.38))
-			q.append(q[0])
-			hud.draw_polyline(q, Color(1, 1, 1, 0.75) if lit else Color(0.9, 0.88, 0.8, 0.4), 1.0, true)
+	var slots: Array = br.slots
+	var next := int(br.next)
+	var p := _player()
+	if next < 0 and not bool(br.mantle) and (p == null or not p.in_combat):
+		return                                               # (a bare blade at peace says nothing)
+	var y := _mark_y(c, 46.0, 48.0)
+	var step := 30.0
+	var x0 := c.x - step * (slots.size() - 1) * 0.5
+	var pop := clampf(1.0 - (Time.get_ticks_msec() - int(br.get("turned", 0))) / 180.0, 0.0, 1.0)
+	hud.draw_line(Vector2(x0 - 16, y), Vector2(x0 + step * (slots.size() - 1) + 16, y), Color(0, 0, 0, 0.45), 4.0, true)
+	hud.draw_line(Vector2(x0 - 15, y), Vector2(x0 + step * (slots.size() - 1) + 15, y), Color(0.9, 0.84, 0.66, 0.7), 1.6, true)
+	for i in slots.size():
+		var left := int(slots[i][1])
+		var up: bool = i == next
+		var at := Vector2(x0 + step * i, y)
+		var r := (11.0 + 5.0 * pop) if up else 7.5
+		var col: Color = BladeLight.COLORS[clampi(int(slots[i][0]), 0, 6)] if left > 0 else Color(0.05, 0.05, 0.06)
+		var gem := PackedVector2Array([at + Vector2(0, -r * 1.2), at + Vector2(r, 0), at + Vector2(0, r * 1.2), at + Vector2(-r, 0)])
+		if up:
+			hud.draw_circle(at, r * 1.7, Color(col, 0.16 + 0.2 * pop))
+			hud.draw_circle(at, r * 1.3, Color(col, 0.2))
+		hud.draw_colored_polygon(gem, Color(col, 0.95 if left > 0 else 0.5))
+		if left > 0:                                           # (a cut face catches the light)
+			hud.draw_colored_polygon(PackedVector2Array([gem[0], gem[3], at]), Color(1, 1, 1, 0.28))
+		gem.append(gem[0])
+		hud.draw_polyline(gem, Color(1, 0.97, 0.88, 0.95) if up else Color(0.9, 0.84, 0.66, 0.75 if left > 0 else 0.45), 1.8 if up else 1.2, true)
+		for k in 2:
+			var dot := at + Vector2(-3.5 + 7.0 * k, r * 1.2 + 6.0)
+			hud.draw_circle(dot, 2.6, Color(0, 0, 0, 0.6))
+			if k < left:
+				hud.draw_circle(dot, 1.9, col.lerp(Color.WHITE, 0.35))
+	if next < 0:
+		return
+	var m := clampi(int(slots[next][0]), 1, 6)
 	var font := UiArt.font()
-	var text: String = String(BladeLight.NAMES[int(held[0][0])]) + (" \u00b7 " + String(BladeLight.NAMES[int(held[1][0])]) if two else "")
+	var text: String = BladeLight.NAMES[m] + (" \u00b7 " + String(BladeLight.WARDS[m]) if bool(br.mantle) else "")
 	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
-	var ty := y + 21.0 if y > c.y else y - 13.0
+	var ty := y + 34.0 if y > c.y else y - 20.0
 	hud.draw_string_outline(font, Vector2(c.x - tw * 0.5, ty), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(0, 0, 0, 0.6))
-	hud.draw_string(font, Vector2(c.x - tw * 0.5, ty), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, (BladeLight.COLORS[int(held[0][0])] as Color).lerp(Color.WHITE, 0.45))
-
-
-func brand_hit(oid: int, magic: int, first: bool) -> void:
-	var n := _view(oid)
-	if n == null or magic < 1 or magic >= BladeLight.COLORS.size():
-		return
-	_burst(n.global_position + Vector3(0, 1.0, 0), BladeLight.COLORS[magic], 0.75 if first else 0.5)
+	hud.draw_string(font, Vector2(c.x - tw * 0.5, ty), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, (BladeLight.COLORS[m] as Color).lerp(Color.WHITE, 0.45))
 
 
 var _ford: Decal = null
