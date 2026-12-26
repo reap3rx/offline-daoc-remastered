@@ -39,7 +39,8 @@ namespace DOL.GS.PacketHandler.Client.v168
             client.Player.IsStrafing = (flagSpeedData & 0x4000) != 0;
             client.Player.TargetInView = (flagSpeedData & 0xa000) != 0; // why 2 bits? that has to be figured out
             client.Player.GroundTargetInView = (flagSpeedData & 0x1000) != 0;
-            client.Player.UseSlot(slot, type);
+            if (!Hardcore.GhostStops(client.Player))
+                client.Player.UseSlot(slot, type);
         }
     }
 }

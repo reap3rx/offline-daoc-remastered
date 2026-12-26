@@ -1,11 +1,11 @@
 /*
- * Herald of the Crown - trainer for Ryan's custom King / Queen class.
+ * The Bannerets' trainers (the class was the King / Queen at first: their mobs keep this ClassType).
  */
 using DOL.GS.PacketHandler;
 
 namespace DOL.GS.Trainer
 {
-	[NPCGuildScript("King Trainer", eRealm.Albion)]
+	[NPCGuildScript("Banneret Trainer", eRealm.Albion)]
 	public class KingTrainer : GameTrainer
 	{
 		public override eCharacterClass TrainedClass => eCharacterClass.King;
@@ -17,14 +17,14 @@ namespace DOL.GS.Trainer
 
 			if (player.CharacterClass.ID == (int)TrainedClass)
 			{
-				player.Out.SendMessage(Name + " bows deeply. \"Your Majesty. The Crown's arms are Slash and Parry; " +
-					"Fealty binds your sworn retinue, and Majesty carries your royal decrees to all who ride beside you.\"",
+				player.Out.SendMessage(Name + " raises a hand. \"Captain. Slash and Parry keep you alive; Fealty brings you your knight, " +
+					"and the court when your horn calls it; Command is for everyone who follows your banner.\"",
 					eChatType.CT_Say, eChatLoc.CL_ChatWindow);
 				OfferTraining(player);
 			}
 			else
 			{
-				player.Out.SendMessage(Name + " says, \"I serve the Crown alone, traveler.\"", eChatType.CT_Say, eChatLoc.CL_ChatWindow);
+				player.Out.SendMessage(Name + " says, \"I teach those who would lead, traveler. You have your own road.\"", eChatType.CT_Say, eChatLoc.CL_ChatWindow);
 				CheckChampionTraining(player);
 			}
 

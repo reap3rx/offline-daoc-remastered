@@ -395,7 +395,7 @@ namespace DOL.GS
                 IGamePlayer playerBot => CalculatePlayerDamage(playerBot, weapon, action),
                 _ => CalculateNpcDamage(weapon),
             };
-            damage *= effectiveness;
+            damage *= effectiveness * Hammers.HandFactor(owner);   // (a Hammer-Heir whose hammer lies elsewhere strikes with his fists)
             damageCap = CalculateDamageCap(damage);
             damage *= GetWeaponQualityConditionModifier(weapon); // Quality and condition don't affect damage cap.
             return damage;
@@ -490,6 +490,9 @@ namespace DOL.GS
 
         public void RequestStartAttack(GameObject attackTarget = null)
         {
+            if (Hardcore.GhostStops(owner))
+                return;
+
             _startAttackTarget = attackTarget ?? owner.TargetObject;
             _startAttackRequested = true;
             ServiceObjectStore.Add(this);

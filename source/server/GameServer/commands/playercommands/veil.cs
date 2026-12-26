@@ -45,15 +45,15 @@ namespace DOL.GS.Commands
                 case "kit":                            // a blade the loot tables make for the class, and trained lines
                 {
                     int spec = args.Length > 2 && int.TryParse(args[2], out int sp) ? sp : p.Level;
-                    bool geis = Geasa.IsOn(p), cal = Brands.IsOn(p), two = geis || cal;
-                    foreach (string line in cal ? new[] { Specs.Two_Handed, Brands.Spec, Specs.Parry } : geis ? new[] { Specs.Celtic_Spear, Geasa.Spec, Specs.Parry } : new[] { Specs.Piercing, Echoes.Spec })
+                    bool geis = Geasa.IsOn(p), cal = Brands.IsOn(p), ban = Banneret.IsOn(p), ham = Hammers.IsOn(p), hex = Chambers.IsOn(p), two = geis || cal || ham || hex;
+                    foreach (string line in ham ? new[] { Specs.Hammer, Hammers.Craft, Specs.Parry } : hex ? new[] { Specs.Cursing, Specs.Witchcraft, Specs.Hexing } : ban ? new[] { Specs.Slash, Banneret.Court, Banneret.Command, Specs.Parry } : cal ? new[] { Specs.Two_Handed, Brands.Spec, Specs.Parry } : geis ? new[] { Specs.Celtic_Spear, Geasa.Spec, Specs.Parry } : new[] { Specs.Piercing, Echoes.Spec })
                         if (p.GetSpecializationByName(line) is Specialization known)
-                            known.Level = line == Specs.Parry ? 5 : line == Specs.Two_Handed ? spec * 6 / 7 : spec;   // (more than its points allow is untrained again)
+                            known.Level = line == Specs.Parry ? 5 : line == Specs.Two_Handed || line == Specs.Hammer ? spec * 6 / 7 : line == Specs.Slash || line == Banneret.Command || line == Specs.Hexing ? spec / (hex ? 4 : 1) * (hex ? 1 : 5) / (hex ? 1 : 7) : hex ? (line == Specs.Cursing ? spec * 4 / 5 : spec / 2) : spec;   // (more than its points allow is untrained again)
                         else
                             Say(p, "No line " + line);
                     p.RefreshSpecDependantSkills(false);
-                    var u = new GeneratedUniqueItem(false, cal ? eRealm.Albion : eRealm.Hibernia, cal ? eCharacterClass.Caliburn : geis ? eCharacterClass.Geisbound : eCharacterClass.Veilblade, p.Level, cal ? eObjectType.TwoHandedWeapon : geis ? eObjectType.CelticSpear : eObjectType.Piercing,
-                        two ? eInventorySlot.TwoHandWeapon : eInventorySlot.RightHandWeapon, cal ? eDamageType.Slash : eDamageType.Thrust);
+                    var u = new GeneratedUniqueItem(false, ham || hex ? eRealm.Midgard : cal || ban ? eRealm.Albion : eRealm.Hibernia, ham ? eCharacterClass.HammerHeir : hex ? eCharacterClass.Warlock : ban ? eCharacterClass.King : cal ? eCharacterClass.Caliburn : geis ? eCharacterClass.Geisbound : eCharacterClass.Veilblade, p.Level, ham ? eObjectType.Hammer : hex ? eObjectType.Staff : ban ? eObjectType.SlashingWeapon : cal ? eObjectType.TwoHandedWeapon : geis ? eObjectType.CelticSpear : eObjectType.Piercing,
+                        two ? eInventorySlot.TwoHandWeapon : eInventorySlot.RightHandWeapon, ham || hex ? eDamageType.Crush : cal || ban ? eDamageType.Slash : eDamageType.Thrust);
                     u.AllowAdd = true;
                     GameServer.Database.AddObject(u);
                     foreach (eInventorySlot slot in new[] { eInventorySlot.RightHandWeapon, eInventorySlot.LeftHandWeapon, eInventorySlot.TwoHandWeapon })
@@ -67,18 +67,18 @@ namespace DOL.GS.Commands
                 case "cast":                           // as its button does
                 {
                     var spell = SkillBase.GetSpellByID(args.Length > 2 && int.TryParse(args[2], out int id) ? id : 0);
-                    Say(p, $"Veil cast {spell?.Name}: {spell != null && p.CastSpell(spell, SkillBase.GetSpellLine(Brands.IsOn(p) ? Brands.Spec : Geasa.IsOn(p) ? Geasa.Spec : Echoes.Spec))}, left {(spell == null ? 0 : p.GetSkillDisabledDuration(spell))}");
+                    Say(p, $"Veil cast {spell?.Name}: {spell != null && p.CastSpell(spell, SkillBase.GetSpellLine(Hammers.IsOn(p) ? Hammers.Craft : Chambers.IsOn(p) ? spell.ID >= Chambers.LooseId ? Chambers.Songs : Chambers.Hexes[(int) Chambers.Read(spell.ID).What].Line : Banneret.IsOn(p) ? spell.ID < Banneret.CallId ? Banneret.CommandLine : Banneret.CourtLine : Brands.IsOn(p) ? Brands.Spec : Geasa.IsOn(p) ? Geasa.Spec : Echoes.Spec))}, left {(spell == null ? 0 : p.GetSkillDisabledDuration(spell))}");
                     return;
                 }
                 case "about":
                     Say(p, $"Veil about: {p.CharacterClass.Name}, title {p.CharacterClass.GetTitle(p, p.Level)}, health {p.MaxHealth}, evade {p.GetAbilityLevel(Abilities.Evade)}, "
                         + $"lines {string.Join("/", p.GetSpecList().Select(x => $"{x.KeyName} {x.Level}"))}, points {p.SkillSpecialtyPoints}, "
-                        + $"spells {string.Join("/", SkillBase.GetSpellList(Brands.IsOn(p) ? Brands.Spec : Geasa.IsOn(p) ? Geasa.Spec : Echoes.Spec).Select(x => $"{x.Name} {x.Level}"))}, "
-                        + $"styles {string.Join("/", SkillBase.GetStyleList(Brands.IsOn(p) ? Specs.Two_Handed : Geasa.IsOn(p) ? Specs.Celtic_Spear : Specs.Piercing, p.CharacterClass.ID).Select(x => x.Name))}");
+                        + $"spells {string.Join("/", SkillBase.GetSpellList(Hammers.IsOn(p) ? Hammers.Craft : Chambers.IsOn(p) ? Chambers.Songs : Banneret.IsOn(p) ? Banneret.CourtLine : Brands.IsOn(p) ? Brands.Spec : Geasa.IsOn(p) ? Geasa.Spec : Echoes.Spec).Select(x => $"{x.Name} {x.Level}"))}, "
+                        + $"styles {string.Join("/", SkillBase.GetStyleList(Hammers.IsOn(p) ? Specs.Hammer : Banneret.IsOn(p) ? Specs.Slash : Brands.IsOn(p) ? Specs.Two_Handed : Geasa.IsOn(p) ? Specs.Celtic_Spear : Specs.Piercing, p.CharacterClass.ID).Select(x => x.Name))}");
                     return;
                 case "at":
                 {
-                    GameNPC to = WorldMgr.GetNPCsByName(args.Length > 2 ? args[2] : "", p.Realm).FirstOrDefault(x => x is Trainer.CaliburnTrainer or Trainer.VeilbladeTrainer or Trainer.GeisboundTrainer);
+                    GameNPC to = WorldMgr.GetNPCsByName(args.Length > 2 ? args[2] : "", p.Realm).FirstOrDefault(x => x is Trainer.CaliburnTrainer or Trainer.KingTrainer or Trainer.HammerHeirTrainer or Trainer.WarlockTrainer or Trainer.VeilbladeTrainer or Trainer.GeisboundTrainer);
                     if (to != null)
                     {
                         Point2D by = to.GetPointFromHeading(to.Heading, 180);
@@ -92,7 +92,7 @@ namespace DOL.GS.Commands
                     _bot?.Group?.RemoveMember(_bot);
                     _bot?.Delete();
                     byte cls = args.Length > 2 && byte.TryParse(args[2], out byte c) ? c : (byte) eCharacterClass.Veilblade;   // (or another, to compare)
-                    var b = new GameBot(p, cls, "Veilbot", (byte) (p.Realm == eRealm.Albion ? eRace.Briton : eRace.Elf), (byte) eGender.Female, temporaryGroupHelper: true, equipmentLevel: p.Level, botLevel: p.Level);
+                    var b = new GameBot(p, cls, "Veilbot", (byte) (p.Realm == eRealm.Midgard ? eRace.Norseman : p.Realm == eRealm.Albion ? eRace.Briton : eRace.Elf), (byte) eGender.Female, temporaryGroupHelper: true, equipmentLevel: p.Level, botLevel: p.Level);
                     Point2D by = p.GetPointFromHeading((ushort) ((p.Heading + 1024) % 4096), 120);
                     b.X = by.X; b.Y = by.Y; b.Z = p.Z; b.Heading = p.Heading; b.CurrentRegion = p.CurrentRegion;
                     bool ok = b.AddToWorld();
@@ -104,13 +104,31 @@ namespace DOL.GS.Commands
                     _bot = b;
                     return;
                 }
+                case "tank":                           // a Warrior bot for the foe to beat on, beside the one tested
+                {
+                    _tank?.Group?.RemoveMember(_tank);
+                    _tank?.Delete();
+                    _tank = null;
+                    if (args.Length > 2 && args[2] == "off")
+                        return;
+                    var b = new GameBot(p, (byte) eCharacterClass.Warrior, "Veiltank", (byte) eRace.Norseman, (byte) eGender.Male, temporaryGroupHelper: true, equipmentLevel: p.Level, botLevel: p.Level);
+                    Point2D by = p.GetPointFromHeading(p.Heading, 60);
+                    b.X = by.X; b.Y = by.Y; b.Z = p.Z; b.Heading = p.Heading; b.CurrentRegion = p.CurrentRegion;
+                    b.AddToWorld();
+                    if (p.Group == null)
+                        new Group(p).AddMember(p);
+                    p.Group.AddMember(b);
+                    _tank = b;
+                    return;
+                }
                 case "mark":                           // what the wolf loses from here on is the bot's doing
                     _wolf = p.TargetObject as TrainingWolf ?? _wolf;
                     _from = _wolf?.Health ?? 0;
+                    _wolf?.By.Clear();
                     _at = GameLoop.GameLoopTime;
                     return;
                 case "dps":
-                    Say(p, $"Veil dps: {_bot?.CharacterClass.Name} {(_wolf == null ? 0 : (_from - _wolf.Health) * 1000.0 / System.Math.Max(1, GameLoop.GameLoopTime - _at)):0} a second, bot health {_bot?.HealthPercent}%, wolf {_wolf?.HealthPercent}%, on {_wolf?.TargetObject?.Name}");
+                    Say(p, $"Veil dps: {_bot?.CharacterClass.Name} {(_wolf == null ? 0 : (_from - _wolf.Health) * 1000.0 / System.Math.Max(1, GameLoop.GameLoopTime - _at)):0} a second, of it by the bot {(_wolf == null ? 0 : _wolf.By.Where(x => x.Key == _bot || x.Key is GameNPC { Brain: DOL.AI.Brain.IControlledBrain cb } && cb.GetLivingOwner() == _bot).Sum(x => x.Value) * 1000.0 / System.Math.Max(1, GameLoop.GameLoopTime - _at)):0}, bot health {_bot?.HealthPercent}%, wolf {_wolf?.HealthPercent}%, on {_wolf?.TargetObject?.Name}");
                     return;
                 case "hop":                            // so far that way (to leave a ford)
                 {
@@ -121,11 +139,23 @@ namespace DOL.GS.Commands
                 case "brand":
                     Say(p, "Brand: " + Brands.Tally(p));
                     return;
+                case "hammer":
+                    Say(p, "Hammer: " + Hammers.Tally(p));
+                    return;
+                case "hex":
+                    Say(p, "Hex: " + Chambers.Tally(p));
+                    return;
+                case "calling":                        // a hex foretold right
+                    Chambers.TestTrue(p);
+                    return;
+                case "court":
+                    Say(p, "Court: " + Banneret.Tally(p));
+                    return;
                 case "geis":
                     Say(p, "Geis: " + Geasa.Tally(p));
                     return;
                 case "bottally":
-                    Say(p, "Veil bot tally: " + (Brands.IsOn(_bot) ? Brands.Tally(_bot) : Geasa.IsOn(_bot) ? Geasa.Tally(_bot) : Echoes.Tally(_bot)) + $", health {_bot?.HealthPercent}");
+                    Say(p, "Veil bot tally: " + (Hammers.IsOn(_bot) ? Hammers.Tally(_bot) : Chambers.IsOn(_bot) ? Chambers.Tally(_bot) : Banneret.IsOn(_bot) ? Banneret.Tally(_bot) : Brands.IsOn(_bot) ? Brands.Tally(_bot) : Geasa.IsOn(_bot) ? Geasa.Tally(_bot) : Echoes.Tally(_bot)) + $", health {_bot?.HealthPercent}");
                     return;
                 case "image":                          // an Enchanter's Mirror Image, to see monsters strike it
                     Spells.ClassKitSpellHelp.Sub(p, 97003, p);
@@ -133,12 +163,16 @@ namespace DOL.GS.Commands
                 case "bare":                           // a blade with nothing on it, and nothing to wait for
                     Brands.Bare(p);
                     p.Mana = p.MaxMana;
-                    foreach (Spell x in SkillBase.GetSpellList(Brands.Spec).Concat(SkillBase.GetSpellList(Geasa.Spec)).Concat(SkillBase.GetSpellList(Echoes.Spec)))
+                    foreach (Spell x in SkillBase.GetSpellList(Brands.Spec).Concat(SkillBase.GetSpellList(Geasa.Spec)).Concat(SkillBase.GetSpellList(Echoes.Spec)).Concat(SkillBase.GetSpellList(Banneret.CourtLine)).Concat(SkillBase.GetSpellList(Banneret.CommandLine)).Concat(SkillBase.GetSpellList(Hammers.Craft)).Concat(SkillBase.GetSpellList(Chambers.Songs)).Concat(SkillBase.GetSpellList(Chambers.Witchcraft)))
                         if (p.GetSkillDisabledDuration(x) > 0)
                             p.DisableSkill(x, 0);
                     return;
                 case "strokes":
                     Geasa.Test(p, args.Length > 2 && int.TryParse(args[2], out int st) ? st : 5);
+                    return;
+                case "die":                            // (its end in the Hardcore world, for a test)
+                    p.Health = 0;
+                    p.Die(null);
                     return;
                 case "heal":
                     p.Health = p.MaxHealth;
@@ -177,7 +211,21 @@ namespace DOL.GS.Commands
             DisplaySyntax(client);
         }
 
-        private sealed class TrainingWolf : GameNPC { public int Times = 6; public override int MaxHealth => base.MaxHealth * Times; }     // (it lasts the test)
+        private static GameBot _tank;
+        private sealed class TrainingWolf : GameNPC
+        {
+            public int Times = 6;
+            public readonly System.Collections.Generic.Dictionary<GameObject, long> By = new();
+            public override int MaxHealth => base.MaxHealth * Times;
+            public override void TakeDamage(GameObject source, eDamageType type, int damage, int critical)
+            {
+                int was = Health;
+                base.TakeDamage(source, type, damage, critical);
+                if (source != null)
+                    lock (By)
+                        By[source] = (By.TryGetValue(source, out long so) ? so : 0) + was - Health;
+            }
+        }     // (it lasts the test)
         private static TrainingWolf _wolf;
         private static int _from;
         private static long _at;

@@ -110,6 +110,8 @@ namespace DOL.GS
                 eCharacterClass.Spiritmaster => "Spiritmaster",
                 eCharacterClass.Shaman => "Shaman",
                 eCharacterClass.Runemaster => "Runemaster",
+                eCharacterClass.HammerHeir => "Hammer-Heir",
+                eCharacterClass.Warlock => "Warlock",
                 eCharacterClass.Bonedancer => "Bonedancer",
                 eCharacterClass.Berserker => "Berserker",
                 eCharacterClass.Savage => "Savage",
@@ -117,6 +119,7 @@ namespace DOL.GS
                 eCharacterClass.Veilblade => "Veilblade",
                 eCharacterClass.Geisbound => "Geisbound",
                 eCharacterClass.Caliburn => "Caliburn",
+                eCharacterClass.King => "Banneret",
 
                 _ => "Fighter"
             };

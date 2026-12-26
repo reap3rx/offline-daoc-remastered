@@ -27,6 +27,16 @@ namespace DOL.GS
 			"Owain", "Pelleas", "Dagonet", "Lionel", "Geraint", "Caradoc", "Lucan", "Agravaine"
 		};
 
+		/// <summary>A bot's knight: the same name every time, from the bot's own.</summary>
+		public static string NameFor(string master, eGender gender)
+		{
+			string[] pool = gender == eGender.Female ? FemaleNames : MaleNames;
+			int h = 0;
+			foreach (char c in master ?? "")
+				h = (h * 31 + c) & 0xFFFF;
+			return pool[h % pool.Length];
+		}
+
 		public static string GuildNameFor(GamePlayer player) => player.Name + GuildSuffix;
 
 		/// <summary>The commander's personal name, chosen once (by its gender) and kept on the character.</summary>

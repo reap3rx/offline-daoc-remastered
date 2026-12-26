@@ -647,8 +647,8 @@ namespace DOL.GS
         static bool IsSong(Spell sp, SpellLine line) => sp.IsPulsing && (sp.NeedInstrument || line?.KeyName == Specs.Battlesongs);
 
         /// <summary>/songwheel list: "#SNG|name;name;..." for the client's wheel.</summary>
-        public static void SendSongs(GamePlayer p) =>
-            NewClient.Send(p, "#SNG|" + string.Join(";", Geasa.IsOn(p) ? Geasa.Wheel(p) : Brands.IsOn(p) ? Brands.Wheel(p) : Songs(p).Select(s => s.Spell.Name.Replace(";", ","))));   // (a Geisbound's vows, a Caliburn's brands)
+        public static void SendSongs(GamePlayer p, string which = "") =>
+            NewClient.Send(p, "#SNG|" + string.Join(";", Banneret.IsOn(p) ? Banneret.Wheel(p, which) : Chambers.IsOn(p) ? Chambers.Wheel(p) : Geasa.IsOn(p) ? Geasa.Wheel(p) : Brands.IsOn(p) ? Brands.Wheel(p) : Songs(p).Select(s => s.Spell.Name.Replace(";", ","))));   // (a Geisbound's vows, a Caliburn's brands)
 
         /// <summary>The tap: the song that fits now. Null when none is known.</summary>
         public static (Spell Spell, SpellLine Line)? SmartSong(GamePlayer p)

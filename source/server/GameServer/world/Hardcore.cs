@@ -638,6 +638,46 @@ public static class Hardcore
 
     public static bool IsGhost(GamePlayer p) => p != null && Ghosts.ContainsKey(p);
 
+    private static readonly ConcurrentDictionary<GamePlayer, long> Told = new();
+
+    /// <summary>A ghost does nothing but walk and read (Ryan, 25 Dec 2026: "I awoke in the graveyard but it seemed that I could
+    /// still act"): no spell, skill, style, swing, bow, ward, item or thing picked up. Asked wherever one of those begins; true:
+    /// it doesn't. A game master's ghost is no different here.</summary>
+    public static bool GhostStops(GameLiving l, bool tell = true)
+    {
+        if (!On || l is not GamePlayer p || !Ghosts.ContainsKey(p))
+            return false;
+        long now = GameLoop.GameLoopTime;
+        if (tell && (!Told.TryGetValue(p, out long at) || now - at > 3000))
+        {
+            Told[p] = now;
+            p.Out.SendMessage("The dead can only read the graves.", eChatType.CT_System, eChatLoc.CL_SystemWindow);
+        }
+        return true;
+    }
+
+    /// <summary>What a class was in the middle of when it died doesn't go into the grave with it.</summary>
+    private static void LetGo(GamePlayer p)
+    {
+        try
+        {
+            p.StopCurrentSpellcast();
+            p.attackComponent.StopAttack();
+            ActionCombat.SetGuard(p, false);
+            ManaShield.Set(p, false);
+            Brands.Rest(p);
+            Echoes.Rest(p);
+            Geasa.Rest(p);
+            Banneret.Rest(p);
+            Hammers.Rest(p);
+            Chambers.Rest(p);
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("hardcore, letting go: " + ex.Message);
+        }
+    }
+
     /// <summary>Fallen for good (a ghost now, or will be at its next log-in) - not just lingering.</summary>
     public static bool HasFallen(GamePlayer p) => On && p != null && (Ghosts.ContainsKey(p) || LifeOf(p).Fallen);
 
@@ -673,6 +713,7 @@ public static class Hardcore
     public static void Ghost(GamePlayer p, DbHardcoreFallen rec)
     {
         Ghosts[p] = rec;
+        LetGo(p);
         PersonalCompanions.SendAway(p, true);          // (owner 2026-12-02: the dead walk alone)
         (ushort region, int x, int y, int z, ushort h) = Graveyard.GhostSpot(rec);
         Passing[p] = 0;
@@ -736,12 +777,14 @@ public static class Hardcore
             p.Out.SendMessage("Something holds you here. You cannot leave the resting place of the dead.", eChatType.CT_YouDied, eChatLoc.CL_SystemWindow);
             return;
         }
+        if (p.attackComponent.AttackState)
+            p.attackComponent.StopAttack();
+        if (p.IsCasting)
+            p.StopCurrentSpellcast();
         if (!p.IsStealthed && p.IsAlive)
             p.Stealth(true);
         if (p.TargetObject is GameLiving)
             p.TargetObject = null;
-        if (p.InCombat)
-            p.attackComponent.StopAttack();
     }
 
     /// <summary>ScriptMgr.HandleCommand: a lingering spirit or a ghost can do very little.</summary>
@@ -828,6 +871,7 @@ public static class Hardcore
             Save(life);
         }
         Ghosts.TryRemove(p, out _);
+        Told.TryRemove(p, out _);
         Resuming.TryRemove(p, out _);
         Lives.TryRemove(KeyOf(p), out _);
     }

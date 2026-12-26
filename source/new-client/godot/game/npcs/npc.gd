@@ -382,6 +382,42 @@ func set_weapon_slots(ws: int) -> void:
 
 const BladeLight := preload("res://game/combat/blade_light.gd")
 var brand_lit := 0
+var hammer_out := false
+
+## A Hammer-Heir's hammer thrown (hammer_fx.gd), or back in his hand.
+func set_hammer_out(is_out: bool) -> void:
+	if hammer_out and not is_out:
+		hammer_out = false
+		_hang_weapons(_weapons_drawn)                      # (the weapon, and its own stance)
+		return
+	hammer_out = is_out
+	if not is_out:
+		return
+	combat_stance = "h2h"
+	for a in _weapon_nodes:
+		if is_instance_valid(a) and a is BoneAttachment3D and String((a as BoneAttachment3D).bone_name).ends_with("Held"):
+			for h in (a as Node).get_children():
+				if h is Node3D and String(h.name).begins_with("Weapon_"):
+					(h as Node3D).visible = false
+
+
+## A leap: the figure goes up and over to the spot; the server's word of where he stands comes as he lands.
+func hop(to: Vector3, secs: float) -> void:
+	if not (model is Node3D):
+		return
+	var m := model as Node3D
+	var base := m.position
+	var here := global_position
+	if anim and anim.has_animation("jump"):
+		_one_shot("jump")
+	var tw := create_tween()
+	tw.tween_method(func(x: float):
+		if is_instance_valid(m):
+			var at := here.lerp(to, x) + Vector3(0, (1.6 + 0.12 * here.distance_to(to)) * 4.0 * x * (1.0 - x), 0)
+			m.position = base + global_transform.affine_inverse() * at, 0.0, 1.0, secs)
+	tw.tween_callback(func():
+		if is_instance_valid(m):
+			m.position = base)
 
 ## The magic on its weapon (blade_light.gd).
 func set_brand(lit: int) -> void:
@@ -428,6 +464,8 @@ func _hang_weapons(drawn: bool) -> void:
 	_weapon_nodes = Player.dress(skel_root, item_at, active, drawn or not can_sheathe, false, {"realm": int(spawn.get("realm", 0))})
 	if brand_lit > 0:
 		BladeLight.light(_weapon_nodes, brand_lit)
+	if hammer_out:
+		set_hammer_out(true)
 	if spawn.has("echo_of"):
 		for w in _weapon_nodes:
 			if is_instance_valid(w):

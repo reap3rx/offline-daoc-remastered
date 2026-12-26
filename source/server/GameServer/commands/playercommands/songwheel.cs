@@ -17,7 +17,7 @@ namespace DOL.GS.Commands
 			if (player == null)
 				return;
 			if (args.Length > 1 && args[1].ToLowerInvariant() == "list")
-				HibernianKits.SendSongs(player);
+				HibernianKits.SendSongs(player, args.Length > 2 ? args[2].ToLowerInvariant() : "");   // (a Banneret has two wheels: "court", "decree")
 			else if (player.IsAlive)
 				HibernianKits.UseWheel(player);
 		}

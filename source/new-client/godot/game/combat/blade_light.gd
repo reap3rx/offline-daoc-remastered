@@ -5,9 +5,11 @@ extends RefCounted
 ## the remastered weapon effects (SpellRemaster) on the business end alone - flame, frost, blood - and new ones made the same
 ## way for stone, gale and dreams. Each is made once for a weapon and then lit and put out: the turn passes at every blow.
 const Remaster := preload("res://game/combat/spell_remaster.gd")
-## stone, flame, frost, gale, blood, dreams (1 .. 6), a Veilblade's mist (7), a Geisbound's oath (8), the riastrad (9)
+## stone, flame, frost, gale, blood, dreams (1 .. 6), a Veilblade's mist (7), a Geisbound's oath (8), the riastrad (9), a
+## Banneret's decree: war, mercy, the wall (10 .. 12); a Hammer-Heir's iron hot and white-hot (13, 14)
 const COLORS := [Color(0, 0, 0), Color(0.95, 0.66, 0.3), Color(1.0, 0.42, 0.1), Color(0.5, 0.82, 1.0), Color(0.78, 1.0, 0.86), Color(1.0, 0.12, 0.18),
-		Color(0.85, 0.45, 1.0), Color(0.62, 0.95, 0.9), Color(1.0, 0.8, 0.36), Color(1.0, 0.16, 0.06)]
+		Color(0.85, 0.45, 1.0), Color(0.62, 0.95, 0.9), Color(1.0, 0.8, 0.36), Color(1.0, 0.16, 0.06),
+		Color(1.0, 0.55, 0.2), Color(0.7, 1.0, 0.5), Color(0.55, 0.78, 1.0), Color(1.0, 0.45, 0.12), Color(1.0, 0.82, 0.5)]
 const NAMES := ["", "STONE", "FLAME", "FROST", "GALE", "BLOOD", "DREAMS"]
 const WARDS := ["", "ABSORBS", "BURNS BACK", "SLOWS", "TURNS BLOWS", "HEALS", "DAZES"]
 
@@ -62,7 +64,7 @@ static func _build(h: Node3D, fx: Node3D, magic: int, pts: PackedVector3Array) -
 	if not is_instance_valid(h) or not is_instance_valid(fx) or not fx.is_inside_tree():
 		return
 	var col: Color = COLORS[magic]
-	var kind: String = ["", "", "flame", "frost", "", "blood", "", "", "glow", "flame"][magic]
+	var kind: String = ["", "", "flame", "frost", "", "blood", "", "", "glow", "flame", "", "", "", "", ""][magic]
 	Remaster._weapon_build(h, fx, kind if kind != "" else "none", col, pts, "firesprk" if magic == 2 else "")
 	var m := fx.global_basis.get_scale().x
 	if m <= 0.0:
@@ -120,6 +122,17 @@ static func _build(h: Node3D, fx: Node3D, magic: int, pts: PackedVector3Array) -
 			var mist := Remaster._weapon_particles(fx, tex, n, 22, 1.0, Remaster._glow_mat("smoke", Color(0.75, 0.95, 0.92), 0.6), 0.13)
 			(mist.process_material as ParticleProcessMaterial).gravity = Vector3(0, 0.35, 0)
 			(mist.process_material as ParticleProcessMaterial).scale_curve = Remaster._curve([0.4, 1.0, 1.5])
+	if magic >= 13:                                           # iron out of the forge: it glows through, and spits
+		var white := magic == 14
+		Remaster._weapon_shell(h, fx, Color(1.0, 0.30, 0.05) if not white else Color(1.0, 0.52, 0.16), 0.9 if not white else 1.25, 0.008 * u, reach)
+		var spit := Remaster._weapon_particles(fx, tex, n, 14 if not white else 34, 0.7, Remaster._glow_mat("spark", col, 3.2), 0.03)
+		(spit.process_material as ParticleProcessMaterial).gravity = Vector3(0, -2.5, 0)
+		var heat := Remaster._weapon_particles(fx, tex, n, 10 if not white else 24, 0.45, Remaster._wflame_mat(col), 0.12)
+		(heat.process_material as ParticleProcessMaterial).gravity = Vector3(0, 2.4, 0)
+	elif magic >= 10:                                           # a decree: the steel shines, and motes of it go up off the blade
+		Remaster._weapon_shell(h, fx, col, 0.6, 0.008 * u, reach)
+		var motes := Remaster._weapon_particles(fx, tex, n, 12, 1.1, Remaster._star_mat(col.lightened(0.2), 4.0), 0.045)
+		(motes.process_material as ParticleProcessMaterial).gravity = Vector3(0, 0.8, 0)
 	if not bool(fx.get_meta("on", true)):                    # (put out again before it was made)
 		fx.set_meta("on", true)
 		_set_on(fx, false)

@@ -69,7 +69,10 @@ const RACE_STATS := {1: [60, 60, 60, 60, 60, 60, 60, 60], 2: [45, 60, 45, 70, 80
 ## The classes of this game's own making, for the create screen (server_classes.json is read from the classic set).
 const OWN_CLASSES := {"65": {"name": "Veilblade", "female": "Veilblade", "realm": "hib", "races": [9, 11, 12], "stats": ["DEX", "QUI", "CON"]},
 		"66": {"name": "Geisbound", "female": "Geisbound", "realm": "hib", "races": [9, 10, 15], "stats": ["STR", "CON", "DEX"]},
-		"67": {"name": "Caliburn", "female": "Caliburn", "realm": "alb", "races": [1, 2, 4], "stats": ["STR", "INT", "CON"]}}
+		"67": {"name": "Caliburn", "female": "Caliburn", "realm": "alb", "races": [1, 2, 4], "stats": ["STR", "INT", "CON"]},
+		"64": {"name": "Banneret", "female": "Banneret", "realm": "alb", "races": [1, 2, 3], "stats": ["STR", "DEX", "QUI"]},   # (the King, made over)
+		"68": {"name": "Hammer-Heir", "female": "Hammer-Heir", "realm": "mid", "races": [5, 6, 7], "stats": ["STR", "CON", "DEX"]},
+		"59": {"name": "Warlock", "female": "Warlock", "realm": "mid", "races": [5, 7, 8], "stats": ["PIE", "DEX", "QUI"]}}
 const CUSTOM_CLASS_ID := 63               # the Sluaghbinder (the server's eCharacterClass.Sluaghbinder)
 const STAT_INDEX := {"STR": 0, "DEX": 1, "CON": 2, "QUI": 3, "INT": 4, "PIE": 5, "EMP": 6, "CHR": 7, "CHA": 7}
 # eLoginError (packets\Server\IPacketLib.cs) -> what the player reads
@@ -112,9 +115,11 @@ func _ready() -> void:
 	var c = JSON.parse_string(FileAccess.get_file_as_string("res://content/rules/server_classes.json"))
 	classes = c if c is Dictionary else {}
 	for id in OWN_CLASSES:
-		if classes.has("classes") and not (classes.classes as Dictionary).has(id):
+		if classes.has("classes"):
 			classes.classes[id] = OWN_CLASSES[id]
-			(classes.realms[OWN_CLASSES[id].realm] as Array).append(int(id))
+			var there: Array = classes.realms[OWN_CLASSES[id].realm]
+			if not (there.has(int(id)) or there.has(float(id))):
+				there.append(int(id))
 	var ix = JSON.parse_string(FileAccess.get_file_as_string("res://content/zones/zones_index.json"))
 	_index = ix if ix is Dictionary else {}
 	var lk = JSON.parse_string(FileAccess.get_file_as_string(LOOKS_FILE)) if FileAccess.file_exists(LOOKS_FILE) else null

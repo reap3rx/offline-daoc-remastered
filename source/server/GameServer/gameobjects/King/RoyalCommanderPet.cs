@@ -21,7 +21,8 @@ namespace DOL.GS
 			: base(npcTemplate)
 		{
 			Rank = Math.Clamp(npcTemplate.TemplateId - TemplateBase, 1, 5);
-			InitControlledBrainArray(Rank);
+			InitControlledBrainArray(0);                      // (a Banneret's court comes when called: nobody follows the knight)
+			DamageFactor = 0.18;                               // (one of two swords: with the whole of its own it struck harder than he did)
 
 			// CommanderPet's constructor hands an unknown commander a random 1.65 Norse weapon and drops
 			// its shield. Reload the template's own equipment (Albion sword, shield from Shieldbearer up).

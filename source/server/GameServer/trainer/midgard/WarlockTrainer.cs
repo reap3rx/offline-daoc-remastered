@@ -44,26 +44,16 @@ namespace DOL.GS.Trainer
 		{
 			if (!base.Interact(player)) return false;
 
-			// check if class matches.
 			if (player.CharacterClass.ID == (int)TrainedClass)
 			{
+				player.Out.SendMessage(Name + " says, \"Sit, " + player.Name + ". Hear them? They will tell you what your foe is about to do. All you need do is agree.\"",
+					eChatType.CT_Say, eChatLoc.CL_ChatWindow);
 				OfferTraining(player);
 			}
 			else
 			{
-				// perhaps player can be promoted
-				if (CanPromotePlayer(player))
-				{
-					player.Out.SendMessage(this.Name + " says, \"Do you desire to [join the House of Hel] and defend our realm as a Warlock?\"", eChatType.CT_Say, eChatLoc.CL_PopupWindow);
-					if (!player.IsLevelRespecUsed)
-					{
-						OfferRespecialize(player);
-					}
-				}
-				else
-				{
-					CheckChampionTraining(player);
-				}
+				player.Out.SendMessage(Name + " says, \"They have nothing to say about you. Be glad of it, and find your own teacher.\"", eChatType.CT_Say, eChatLoc.CL_ChatWindow);
+				CheckChampionTraining(player);
 			}
 			return true;
 		}

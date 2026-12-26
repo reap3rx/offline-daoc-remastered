@@ -1123,6 +1123,7 @@ namespace DOL.GS
                 case eCharacterClass.Guardian:
                 case eCharacterClass.Stalker:
                 case eCharacterClass.Berserker:
+                case eCharacterClass.HammerHeir:
                 case eCharacterClass.Warrior:
                 case eCharacterClass.Savage:
                 case eCharacterClass.Hunter:
@@ -1172,6 +1173,7 @@ namespace DOL.GS
                     else return eProperty.Constitution;
 
                 case eCharacterClass.Runemaster:
+                case eCharacterClass.Warlock:
                 case eCharacterClass.Spiritmaster:
                 case eCharacterClass.Bonedancer:
                 case eCharacterClass.Mystic:
@@ -1859,6 +1861,11 @@ namespace DOL.GS
                         )
                         return true;
                     return false;
+                case eCharacterClass.Warlock:
+                    return property is eProperty.Skill_Cursing or eProperty.Skill_Hexing or eProperty.Skill_Witchcraft or eProperty.Focus_Cursing or eProperty.Focus_Hexing or
+                        eProperty.Focus_Witchcraft or eProperty.AllFocusLevels or eProperty.AllMagicSkills or eProperty.AllSkills;
+                case eCharacterClass.HammerHeir:
+                    return property is eProperty.Skill_Hammer or eProperty.Skill_Parry or eProperty.AllMeleeWeaponSkills or eProperty.AllSkills;
                 case eCharacterClass.Runemaster:
                     if (property == eProperty.Skill_Darkness ||
                         property == eProperty.Skill_Suppression ||
@@ -2345,6 +2352,7 @@ namespace DOL.GS
                             charClass != eCharacterClass.Savage &&
                             charClass != eCharacterClass.Skald &&
                             charClass != eCharacterClass.Thane &&
+                            charClass != eCharacterClass.HammerHeir &&
                             charClass != eCharacterClass.Warrior)
                         {
                             return false;
@@ -2416,6 +2424,7 @@ namespace DOL.GS
                             charClass != eCharacterClass.Savage &&
                             charClass != eCharacterClass.Skald &&
                             charClass != eCharacterClass.Thane &&
+                            charClass != eCharacterClass.HammerHeir &&
                             charClass != eCharacterClass.Warrior &&
                             charClass != eCharacterClass.Champion && //hibernia
                             charClass != eCharacterClass.Hero && charClass != eCharacterClass.Geisbound &&
@@ -2637,6 +2646,7 @@ namespace DOL.GS
                             charClass != eCharacterClass.Mentalist &&
                             charClass != eCharacterClass.Valewalker &&
                             charClass != eCharacterClass.Bonedancer && //midgard
+                            charClass != eCharacterClass.Warlock &&
                             charClass != eCharacterClass.Runemaster &&
                             charClass != eCharacterClass.Spiritmaster)
                         {
@@ -2653,6 +2663,7 @@ namespace DOL.GS
                             charClass != eCharacterClass.Shadowblade &&
                             charClass != eCharacterClass.Skald &&
                             charClass != eCharacterClass.Thane &&
+                            charClass != eCharacterClass.HammerHeir &&
                             charClass != eCharacterClass.Warrior &&
                             charClass != eCharacterClass.Blademaster && //hibernia
                             charClass != eCharacterClass.Champion &&
@@ -3139,6 +3150,7 @@ namespace DOL.GS
                             charClass != eCharacterClass.Savage &&
                             charClass != eCharacterClass.Skald &&
                             charClass != eCharacterClass.Thane &&
+                            charClass != eCharacterClass.HammerHeir &&
                             charClass != eCharacterClass.Warrior)
                         {
                             return false;
@@ -3329,6 +3341,7 @@ namespace DOL.GS
                             charClass != eCharacterClass.Savage &&
                             charClass != eCharacterClass.Skald &&
                             charClass != eCharacterClass.Thane &&
+                            charClass != eCharacterClass.HammerHeir &&
                             charClass != eCharacterClass.Warrior &&
                             charClass != eCharacterClass.Champion && //hibernia
                             charClass != eCharacterClass.Hero && charClass != eCharacterClass.Geisbound &&
@@ -3668,6 +3681,7 @@ namespace DOL.GS
                             charClass != eCharacterClass.Mentalist &&
                             charClass != eCharacterClass.Valewalker &&
                             charClass != eCharacterClass.Bonedancer && //midgard
+                            charClass != eCharacterClass.Warlock &&
                             charClass != eCharacterClass.Runemaster &&
                             charClass != eCharacterClass.Spiritmaster)
                         {
@@ -3691,6 +3705,7 @@ namespace DOL.GS
                             charClass != eCharacterClass.Shadowblade &&
                             charClass != eCharacterClass.Skald &&
                             charClass != eCharacterClass.Thane &&
+                            charClass != eCharacterClass.HammerHeir &&
                             charClass != eCharacterClass.Warrior &&
                             charClass != eCharacterClass.Blademaster && //hibernia
                             charClass != eCharacterClass.Champion &&
@@ -4083,6 +4098,7 @@ namespace DOL.GS
                             charClass != eCharacterClass.Savage &&
                             charClass != eCharacterClass.Skald &&
                             charClass != eCharacterClass.Thane &&
+                            charClass != eCharacterClass.HammerHeir &&
                             charClass != eCharacterClass.Warrior)
                         {
                             return false;
@@ -4161,6 +4177,7 @@ namespace DOL.GS
                             charClass != eCharacterClass.Savage &&
                             charClass != eCharacterClass.Skald &&
                             charClass != eCharacterClass.Thane &&
+                            charClass != eCharacterClass.HammerHeir &&
                             charClass != eCharacterClass.Warrior &&
                             charClass != eCharacterClass.Blademaster && //hibernia
                             charClass != eCharacterClass.Champion &&
@@ -4429,6 +4446,7 @@ namespace DOL.GS
                             charClass != eCharacterClass.Mentalist &&
                             charClass != eCharacterClass.Valewalker &&
                             charClass != eCharacterClass.Bonedancer && //midgard
+                            charClass != eCharacterClass.Warlock &&
                             charClass != eCharacterClass.Runemaster &&
                             charClass != eCharacterClass.Spiritmaster)
                         {
@@ -4448,6 +4466,7 @@ namespace DOL.GS
                             charClass != eCharacterClass.Shadowblade &&
                             charClass != eCharacterClass.Skald &&
                             charClass != eCharacterClass.Thane &&
+                            charClass != eCharacterClass.HammerHeir &&
                             charClass != eCharacterClass.Warrior &&
                             charClass != eCharacterClass.Blademaster && //hibernia
                             charClass != eCharacterClass.Champion &&
@@ -5725,6 +5744,7 @@ namespace DOL.GS
                 //staff classes
                 case eCharacterClass.Bonedancer:
                 case eCharacterClass.Runemaster:
+                case eCharacterClass.Warlock:
                 case eCharacterClass.Spiritmaster:
                     weaponTypes.Add(eObjectType.Staff);
                     break;
@@ -5777,6 +5797,9 @@ namespace DOL.GS
                     weaponTypes.Add(eObjectType.Axe);
                     weaponTypes.Add(eObjectType.Hammer);
                     weaponTypes.Add(eObjectType.Shield);
+                    break;
+                case eCharacterClass.HammerHeir:
+                    weaponTypes.Add(eObjectType.Hammer);
                     break;
                 case eCharacterClass.Thane:
                 case eCharacterClass.Warrior:
@@ -5839,6 +5862,7 @@ namespace DOL.GS
                 //staff classes
                 case eCharacterClass.Bonedancer:
                 case eCharacterClass.Runemaster:
+                case eCharacterClass.Warlock:
                 case eCharacterClass.Spiritmaster:
                     return eObjectType.Cloth;
 
@@ -5881,6 +5905,7 @@ namespace DOL.GS
                     }
                     else { return eObjectType.Chain; }
 
+                case eCharacterClass.HammerHeir:
                 case eCharacterClass.Warrior:
                     if (level < 10)
                     {

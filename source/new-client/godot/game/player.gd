@@ -419,6 +419,8 @@ func _combat_clip(base: String) -> String:
 ## The active weapon's stance (WeaponModels.STANCES; the ranged set: bow / xbow / throw): the clips its swings and
 ## combat idle use.
 func weapon_stance() -> String:
+	if hammer_out:
+		return "h2h"                                       # (the hammer lies elsewhere: fists)
 	if PlayerData.active_weapon == "ranged":
 		return WeaponModels.ranged_kind(int(PlayerData.item_at(13).get("model", 0)))
 	return WeaponModels.stance(int(MeleeMath.weapon(PlayerData).get("model", 0)))
@@ -896,15 +898,74 @@ func refresh_gear() -> void:
 			var it: Dictionary = PlayerData.item_at.call(slot)
 			return {} if slot == 12 and WeaponModels.is_instrument(int(it.get("model", 0))) else it
 		active = "ranged"
-	_gear = dress(_model, item_at, active, in_combat or song_instrument > 0, true, gear_opts)
+	_gear = dress(_model, item_at, active, in_combat or song_instrument > 0 or Time.get_ticks_msec() < _brandish_until, true, gear_opts)
 	if hidden_look:
 		_apply_hidden_look.call_deferred()
 	if brand_lit > 0:
 		BladeLight.light(_gear, brand_lit)
+	if hammer_out:
+		_hide_hammer(true)
 
 
 const BladeLight := preload("res://game/combat/blade_light.gd")
 var brand_lit := 0
+var _brandish_until := 0
+var hammer_out := false
+
+## A Hammer-Heir's hammer thrown (hammer_fx.gd): out of the hand, and the fists up; or back in it.
+func set_hammer_out(is_out: bool) -> void:
+	if hammer_out == is_out:
+		return
+	hammer_out = is_out
+	combat_stance = weapon_stance()
+	_hide_hammer(is_out)
+
+
+func _hide_hammer(hidden: bool) -> void:
+	for a in _gear:
+		if is_instance_valid(a) and a is BoneAttachment3D:
+			for h in (a as Node).get_children():
+				if h is Node3D and String(h.name).begins_with("Weapon_") and (not hidden or String((a as BoneAttachment3D).bone_name).ends_with("Held")):
+					(h as Node3D).visible = not hidden
+
+
+## A leap over the heads of everyone to a spot (a Hammer-Heir to his hammer): up and over, whatever the ground does.
+var _leap := {}
+
+func leap_to(to: Vector3, secs: float) -> void:
+	if dead:
+		return
+	leave_mount()
+	_leap = {"from": global_position, "to": to + Vector3(0, 0.05, 0), "secs": maxf(secs, 0.1), "t": 0.0}
+	char_yaw = atan2(to.x - global_position.x, to.z - global_position.z) if to.distance_to(global_position) > 0.6 else char_yaw
+	if _anim and _anim.has_animation("jump"):
+		_one_shot("jump")
+
+
+func _leap_step(delta: float) -> void:
+	_leap.t = minf(float(_leap.t) + delta / float(_leap.secs), 1.0)
+	var x := float(_leap.t)
+	var a: Vector3 = _leap.from
+	var b: Vector3 = _leap.to
+	global_position = a.lerp(b, x) + Vector3(0, (1.6 + 0.12 * a.distance_to(b)) * 4.0 * x * (1.0 - x), 0)
+	velocity = Vector3.ZERO
+	_pivot.rotation = Vector3(cam_pitch, cam_yaw, 0.0)
+	_set_arm_length(delta)
+	if x >= 1.0:
+		_leap = {}
+		swing("" if not hammer_out else "2h")              # (down with it)
+
+## The weapon in hand for a moment, out of a fight too (a Banneret's order: court_fx.gd).
+func brandish(secs: float) -> void:
+	var out := in_combat or Time.get_ticks_msec() < _brandish_until
+	_brandish_until = Time.get_ticks_msec() + int(secs * 1000.0)
+	if out:
+		return
+	refresh_gear()
+	while Time.get_ticks_msec() < _brandish_until:
+		await get_tree().create_timer(0.1).timeout
+	if not in_combat:
+		refresh_gear()
 
 ## The magic on the weapon in hand (blade_light.gd): a Caliburn's brand, a Veilblade's mist, a Geisbound's oath.
 func set_brand(lit: int) -> void:
@@ -1782,6 +1843,9 @@ func _physics_step(delta: float) -> void:
 	if hold_frames > 0:
 		hold_frames -= 1
 		velocity = Vector3.ZERO
+		return
+	if not _leap.is_empty():
+		_leap_step(delta)
 		return
 	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		_lmb_world = false

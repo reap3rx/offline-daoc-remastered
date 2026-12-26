@@ -24,6 +24,7 @@ internal static class BotCharacterGenerator
             new(13, "Cabalist", (2, "Avalonian"), (1, "Briton"), (13, "Inconnu"), (4, "Saracen")),
             new(19, "Reaver", (1, "Briton"), (13, "Inconnu"), (4, "Saracen")),
             new(67, "Caliburn", (1, "Briton"), (2, "Avalonian"), (4, "Saracen")),
+            new(64, "Banneret", (1, "Briton"), (2, "Avalonian"), (3, "Highlander")),
         ],
         [2] =
         [
@@ -35,6 +36,8 @@ internal static class BotCharacterGenerator
             new(26, "Healer", (7, "Dwarf"), (5, "Norseman")),
             new(27, "Spiritmaster", (8, "Kobold"), (5, "Norseman")),
             new(28, "Shaman", (8, "Kobold"), (6, "Troll")),
+            new(59, "Warlock", (7, "Dwarf"), (8, "Kobold"), (5, "Norseman")),
+            new(68, "Hammer-Heir", (7, "Dwarf"), (5, "Norseman"), (6, "Troll")),
             new(29, "Runemaster", (7, "Dwarf"), (8, "Kobold"), (5, "Norseman")),
             new(30, "Bonedancer", (8, "Kobold"), (6, "Troll"), (14, "Valkyn")),
             new(31, "Berserker", (7, "Dwarf"), (5, "Norseman"), (6, "Troll"), (14, "Valkyn")),

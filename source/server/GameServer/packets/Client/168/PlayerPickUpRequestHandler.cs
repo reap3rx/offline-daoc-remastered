@@ -7,7 +7,7 @@ namespace DOL.GS.PacketHandler.Client.v168
 	{
 		protected override void HandlePacketInternal(GameClient client, GSPacketIn packet)
 		{
-			if (client.Player == null)
+			if (client.Player == null || Hardcore.GhostStops(client.Player))
 				return;
 			uint X = packet.ReadInt();
 			uint Y = packet.ReadInt();

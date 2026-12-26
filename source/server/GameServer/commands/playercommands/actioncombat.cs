@@ -60,6 +60,9 @@ namespace DOL.GS.Commands
 					return;
 			}
 
+			if (Hardcore.GhostStops(player))
+				return;                  // (the Hardcore world: the dead fight no one)
+
 			if (!state.Enabled)
 				return;                  // the client's buttons do nothing in classic mode
 

@@ -491,6 +491,13 @@ namespace DOL.GS
         // The Caliburn's (Brands.cs / spells/BrandSpells.cs)
         SpellBrand,
         BrandDischarge,
-        BrandMantle
+        BrandMantle,
+        // The Banneret's (Banneret.cs / spells/BanneretSpells.cs)
+        CourtCall,
+        CourtDecree,
+        // The Hammer-Heir's (Hammers.cs) and the Warlock's (Chambers.cs): spells/MidgardNewSpells.cs
+        HammerDeed,
+        HexChamber,
+        HexSong
     }
 }

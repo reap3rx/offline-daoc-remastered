@@ -164,10 +164,69 @@ namespace DOL.GS
                 Description = "Put it on your bar. Hold it: a wheel of your brands - point at one and let go to cast it. Tap it: the brand that fits the moment.",
             }, "CaliburnCareer", 1);
 
+            // ---- Banneret (Banneret.cs): the knight, the court, the decrees
+            for (int rank = 0; rank < Banneret.Knight.Length; rank++)
+                Add(Banneret.CourtLine, Banneret.Knight[rank].At, new DbSpell
+                {
+                    SpellID = Banneret.KnightId + rank, Name = "Summon " + Banneret.Knight[rank].Name, Type = "SummonRoyalCommander", Target = "Self", Value = 50, Damage = -95,
+                    Duration = 65535, CastTime = 5, Power = -20, ClientEffect = 107, Icon = 801 + rank, LifeDrainReturn = 64001 + rank, SpellGroup = Banneret.KnightId,
+                    Message1 = "", Message2 = "", Description = "The knight sworn to you: one name and one face from Squire to Knight.",
+                });
+            foreach (var c in Banneret.Calls)
+                Add(Banneret.CourtLine, c.At, Db(Banneret.CallId + (int) c.Who, c.Name, "CourtCall", "Self", value: (int) c.Who, power: -c.Power, recast: c.RecastS, icon: c.Icon,
+                    group: Banneret.CallId + (int) c.Who, desc: "An order to the court: they come, they do it, and they are gone."));
+            foreach (var d in Banneret.Decrees)
+                Add(Banneret.CommandLine, d.At, Db(Banneret.DecreeId + (int) d.What, d.Name, "CourtDecree", "Self", value: (int) d.What, recast: 3, icon: d.Icon,
+                    group: Banneret.DecreeId + (int) d.What, desc: "A decree: the full of it for everyone who fights beside you, half for yourself."));
+            foreach (var (id, at, name) in new[] { (64058, 4, "Marching Order"), (64059, 16, "March of the Company"), (64060, 24, "Forced March"), (64061, 34, "March of the Host"), (64062, 44, "March on Camelot") })
+                if (DOLDB<DbSpell>.SelectObject(DB.Column("SpellID").IsEqualTo(id)) is DbSpell march)
+                {
+                    march.Name = name;                             // (the King's own speed chant, by its new name; the row itself isn't saved)
+                    Add(Banneret.CommandLine, at, march);
+                }
+            foreach (var (key, id, about) in new[]
+            {
+                (Banneret.CourtWheel, 3992, "Put it on your bar. Hold it: a wheel of your calls - point at one and let go to sound it. Tap it: whoever the moment needs."),
+                (Banneret.DecreeWheel, 3993, "Put it on your bar. Hold it: a wheel of your decrees - point at one and let go to give it. Tap it: the one that fits."),
+            })
+                SkillBase.AddScriptedAbility(new DbAbility { KeyName = key, Name = key, IconID = 228, InternalID = id, AbilityID = id, Description = about }, "KingCareer", 1);
+
+            // ---- Hammer-Heir (Hammers.cs)
+            Hidden(Db(Hammers.RingSnare, "Ringing Iron", "SpeedDecrease", "Enemy", value: 40, duration: 5, effect: 0, icon: 2061, msg1: "The iron rings in your bones!"));
+            foreach (var d in Hammers.Deeds)
+                Add(Hammers.Craft, d.At, Db(Hammers.FirstId + (int) d.What, d.Name, "HammerDeed", "Self", value: (int) d.What, recast: d.RecastS, icon: d.Icon,
+                    group: Hammers.FirstId + (int) d.What, desc: d.About));
+            // ---- Warlock (Chambers.cs): the hexes, the omens, the ward-songs. (A bot's twin of each is a spell at its foe: Chambers.BotBook)
+            for (int x = 0; x < Chambers.Hexes.Length; x++)
+            {
+                var hex = Chambers.Hexes[x];
+                for (int r = 0; r < hex.At.Length; r++)
+                {
+                    int id = Chambers.IdOf((Hex) x, r), at = hex.At[r], cost = Math.Max(2, (int) Math.Round(at * 0.43 + 1.5));
+                    string name = r == 0 ? hex.Name : $"{hex.Name} {Roman[r]}";
+                    Add(hex.Line, at, Db(id, name, "HexChamber", "Self", power: cost, cast: 2, icon: hex.Icon, effect: 5061, group: Chambers.IdOf((Hex) x, 0), desc: hex.About));
+                    Hidden(Db(id + Chambers.BotTwin, name, "HexChamber", "Enemy", damage: Chambers.DamageAt((Hex) x, at) * 1.3, range: Chambers.Range, power: cost, cast: 2,
+                        icon: hex.Icon, effect: 5061, group: Chambers.IdOf((Hex) x, 0) + Chambers.BotTwin, desc: hex.About));
+                }
+            }
+            Add(Chambers.Songs, 1, Db(Chambers.LooseId, "Loose a Chamber", "HexSong", "Self", value: 0, icon: 3426, group: Chambers.LooseId, desc: "Loose a spirit you hold at your foe."));
+            foreach (var o in Chambers.Omens)
+                Add(Chambers.Songs, o.At, Db(Chambers.OmenId + (int) o.What, o.Name, "HexSong", "Self", value: (int) o.What, icon: o.Icon, group: Chambers.OmenId + (int) o.What, desc: o.About));
+            int[] wardAt = { 4, 12, 21, 30, 41 }, wardAf = { 14, 26, 38, 50, 64 };
+            for (int r = 0; r < wardAt.Length; r++)
+                Add(Chambers.Songs, wardAt[r], Db(Chambers.WardId + r, r == 0 ? "Wyrd Ward" : "Wyrd Ward " + Roman[r], "BaseArmorFactorBuff", "Self", value: wardAf[r], duration: 1200, power: 3 + wardAt[r] / 3, cast: 3,
+                    effect: 5011, icon: 5011, group: Chambers.WardId, msg1: "Something stands between you and harm.", desc: "What you called stands about you: your armor is better for 20 minutes."));
+            Add(Chambers.Witchcraft, 25, Db(Chambers.CallingId, "The Calling of the Dead", "HexSong", "Self", value: 9, recast: 90, icon: 4200, group: Chambers.CallingId,
+                desc: "Every spirit you hold is loosed at once, each as if its omen had come true."));
+            SkillBase.AddScriptedAbility(new DbAbility { KeyName = Chambers.OmenWheel, Name = Chambers.OmenWheel, IconID = 228, InternalID = 3994, AbilityID = 3994,
+                Description = "Put it on your bar. Hold it: a wheel of the omens - point at one and let go to name it. Tap it: the likeliest of your foe." }, "WarlockCareer", 1);
+
             foreach (int id in Interrupts)
                 ManaShield.AllowedIds.Add(id);
             Console.WriteLine($"[ClassKits] {_added} class kit spells added");
         }
+
+        static readonly string[] Roman = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X" };
 
         static void Rank(string line, int[] levels, string[] names, Func<int, string, DbSpell> make, bool interrupt)
         {

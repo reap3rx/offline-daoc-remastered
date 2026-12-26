@@ -40,9 +40,20 @@ static func receive(w: Node, text: String) -> bool:
 			_veil(w, p)
 		"#OATH":
 			_oath(w, p)
+		"#COURT":                                            # (a Banneret's: court_fx.gd)
+			load("res://game/combat/court_fx.gd").receive(w, p)
+		"#HAMMER":                                           # (a Hammer-Heir's)
+			load("res://game/combat/hammer_fx.gd").receive(w, p)
+		"#HEX":                                              # (a Warlock's)
+			load("res://game/combat/hex_fx.gd").receive(w, p)
 		_:
 			return false
 	return true
+
+
+static func spirits(oid: int):
+	var s = load("res://game/combat/hex_fx.gd").held.get(oid)
+	return s if is_instance_valid(s) else null
 
 
 static func near(on: Node3D) -> bool:
@@ -63,6 +74,30 @@ static func _tall(on: Node3D) -> float:
 
 static func _chest(on: Node3D) -> Vector3:
 	return SpellFx.aim_point(on)
+
+
+## One of our own sounds (combat/sounds, made by pipeline/make_horns.py and make_midgard_sounds.py) from where `on` stands.
+static var _wavs := {}
+
+static func wav(on: Node3D, name: String, db := 0.0, pitch := 1.0) -> void:
+	if on == null or not is_instance_valid(on) or not on.is_inside_tree():
+		return
+	var f := "res://game/combat/sounds/%s.wav" % name
+	if not _wavs.has(f):
+		_wavs[f] = AudioStreamWAV.load_from_file(ProjectSettings.globalize_path(f)) if FileAccess.file_exists(f) else null
+	if _wavs[f] == null:
+		return
+	var a := AudioStreamPlayer3D.new()
+	a.stream = _wavs[f]
+	a.bus = "Effects" if AudioServer.get_bus_index("Effects") >= 0 else "Master"
+	a.unit_size = 12.0
+	a.max_distance = 70.0
+	a.volume_db = db
+	a.pitch_scale = pitch * randf_range(0.97, 1.03)
+	on.get_parent().add_child(a)                     # (it rings on where it was, whatever becomes of `on`)
+	a.global_position = on.global_position + Vector3(0, 1.2, 0)
+	a.play()
+	a.finished.connect(a.queue_free)
 
 
 # ================================================================ small pieces
@@ -352,6 +387,9 @@ static func weapon_of(v: Node3D) -> Array:
 ## The weapon thrust at the sky, once a swing under way has landed. Returns the seconds until it is up.
 static func raise(v: Node3D) -> float:
 	var held := weapon_of(v)
+	if held.is_empty():                                  # (put away: drawn for it - the thrust and its light need the blade)
+		load("res://game/combat/court_fx.gd").brandish(v)
+		held = weapon_of(v)
 	var fig = v.get("_model") if v is Player else v.get("model")
 	if held.is_empty() or not (fig is Fig3Figure):
 		return 0.05

@@ -120,6 +120,9 @@ namespace DOL.GS
             GameLiving target,
             GamePlayer losChecker)
         {
+            if (Hardcore.GhostStops(Owner))                  // (the Hardcore world: the dead cast nothing)
+                return false;
+
             if (Owner.IsIncapacitated)
                 Owner.Notify(GameLivingEvent.CastFailed, this, new CastFailedEventArgs(null, CastFailedEventArgs.Reasons.CrowdControlled));
 

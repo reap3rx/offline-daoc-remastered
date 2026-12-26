@@ -2055,6 +2055,7 @@ func _process(_delta: float) -> void:
 	var t_live := Time.get_ticks_usec()
 	_step_grounds()
 	_step_ford()
+	_step_marks()
 	_step_guards()
 	_step_alert()
 	_process_timed(_delta)
@@ -2821,12 +2822,21 @@ func _draw_attacker_ring(w: Dictionary, now: int, font: Font) -> void:
 			tip - dir * grow * 0.4 - side * grow * 0.7]), col)
 
 
-## A Veilblade's echoes: a small diamond for each it can have, under the crosshair - lit when there (ServerWorld "#ECHOES").
 var _modern: Node = null
 var _modern_at := 0
 
-## Where a class's own marks (echoes, ogham) go: under the crosshair, or over it when the target window lies there.
-func _mark_y(c: Vector2, below: float, tall: float) -> float:
+## A class's own marks (echoes, ogham, brands, embers, chambers, a decree) stand as a crown over the health orb (Ryan, 25 Dec 2026:
+## "I'd like all of the new UI elements for the classes to be put on top (above) of the health orb rather than the reticle"),
+## as big as the HUD is and wherever EDIT UI has the orb. All of them are drawn from the orb's centre, in its own units;
+## without the modern HUD they are where they were, in a row under the crosshair.
+const CROWN_R := 72.0                        # (the orb's setting ends at 60)
+var _crown := false
+var _marks_ui: Control = null
+var _mc: CanvasItem = null                   # the canvas they are being drawn on
+var _crown_words := false                    # there is room over the crown for a word (else it goes to its right)
+
+
+func _find_modern() -> void:
 	if (_modern == null or not is_instance_valid(_modern)) and Time.get_ticks_msec() > _modern_at:
 		_modern_at = Time.get_ticks_msec() + 2000
 		_modern = null
@@ -2834,20 +2844,92 @@ func _mark_y(c: Vector2, below: float, tall: float) -> float:
 		var ui = v.get("ui") if v else null
 		if ui is Node:
 			for x in (ui as Node).find_children("*", "Control", true, false):
-				if x.get("target_win") is Control:
+				if x.get("target_win") is Control and x.get("orb") is Control:
 					_modern = x
 					break
-	if _modern and is_instance_valid(_modern):
-		var w := _modern.get("target_win") as Control
-		if w and w.is_visible_in_tree():
-			var box: Rect2 = w.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, w.size)
-			if box.intersects(Rect2(c.x - 50, c.y + below - tall * 0.5, 100, tall)):
-				return c.y - below
-	return c.y + below
 
 
-## A Geisbound's vow (Geasa.cs): a stem of ogham under the crosshair, a stroke cut on it for each it has kept.
-func _draw_geis(c: Vector2) -> void:
+## Each frame: the marks have a canvas of their own among the HUD's pieces (over the orb and your target's window, under the
+## windows you open), drawn whichever way you fight.
+func _step_marks() -> void:
+	_find_modern()
+	if _modern == null or not is_instance_valid(_modern):
+		return
+	if _marks_ui == null or not is_instance_valid(_marks_ui):
+		_marks_ui = Control.new()
+		_marks_ui.name = "ClassMarks"
+		_marks_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_marks_ui.draw.connect(_draw_marks)
+		_modern.add_child(_marks_ui)
+	_marks_ui.queue_redraw()
+
+
+func _draw_marks() -> void:
+	_mc = _marks_ui
+	_crown = true
+	_crown_words = true
+	var orb = _modern.get("orb") if _modern and is_instance_valid(_modern) else null
+	var stand = orb.get("stand") if orb is Control else null
+	if _player() == null or not (stand is Control) or not (stand as Control).is_visible_in_tree():
+		return
+	var inv := _marks_ui.get_global_transform_with_canvas().affine_inverse()
+	var xf: Transform2D = inv * (stand as Control).get_global_transform_with_canvas()
+	var at: Vector2 = xf * (stand.orb_centre() as Vector2)
+	var k := xf.get_scale().x
+	var w = _modern.get("target_win")
+	if w is Control and (not w.has_method("shown") or w.shown()):       # (whether it shows now or not: a word that jumps about is worse)
+		var box: Rect2 = (inv * (w as Control).get_global_transform_with_canvas()) * Rect2(Vector2.ZERO, Vector2(w.size.x, 40.0))
+		_crown_words = not box.intersects(Rect2(at + Vector2(-60, -CROWN_R - 32) * k, Vector2(120, 22) * k))
+	_mc.draw_set_transform(at, 0.0, Vector2(k, k))
+	_draw_each()
+
+
+## (no modern HUD: a row under the crosshair, on the action HUD's own canvas)
+func _draw_marks_row(c: Vector2) -> void:
+	if _modern and is_instance_valid(_modern) and (_modern as CanvasItem).visible:
+		return
+	_mc = hud
+	_crown = false
+	hud.draw_set_transform(c + Vector2(0, 46.0))
+	_draw_each()
+	hud.draw_set_transform(Vector2.ZERO)
+
+
+func _draw_each() -> void:
+	_draw_echoes()
+	_draw_geis()
+	_draw_brand()
+	_draw_decree()
+	_draw_hammer()
+	_draw_chambers()
+
+
+## A mark's place, `x` along the row from its middle: round the crown, or straight.
+func _mark(x: float, out := 0.0) -> Vector2:
+	return Vector2.from_angle(-PI * 0.5 + x / CROWN_R) * (CROWN_R + out) if _crown else Vector2(x, -out)
+
+
+## The row's own line from `x0` to `x1`.
+func _mark_line(x0: float, x1: float, col: Color, th: float, out := 0.0, tip := 0.0) -> void:
+	var pts := PackedVector2Array()
+	for i in 13:
+		pts.append(_mark(lerpf(x0, x1, i / 12.0), out + tip * i / 12.0))
+	_mc.draw_polyline(pts, col, th, true)
+
+
+## A word for the row (`half` its half width): over the crown, or to the right of it where your target's window is over it.
+func _mark_word(text: String, col: Color, half: float, size := 10, lift := 0.0) -> void:
+	var font := UiArt.font()
+	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var at := Vector2(-tw * 0.5, -CROWN_R - 19.0 - lift) if _crown else Vector2(-tw * 0.5, 34.0)
+	if _crown and not _crown_words:
+		at = _mark(half) + Vector2(17.0, 3.0)
+	_mc.draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 4, Color(0, 0, 0, 0.75))
+	_mc.draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
+
+
+## A Geisbound's vow (Geasa.cs): a stem of ogham over the orb, a stroke cut on it for each it has kept.
+func _draw_geis() -> void:
 	var v = get_tree().current_scene
 	var w = v.get("npcs") if v else null
 	var g: Dictionary = w.get("geis") if w and w.get("geis") is Dictionary else {}
@@ -2866,40 +2948,33 @@ func _draw_geis(c: Vector2) -> void:
 	elif state == 0:
 		col.a = 0.55
 	var half := 44.0
-	var y := _mark_y(c, 46.0, 44.0)
-	var l := Vector2(c.x - half, y)
-	var r := Vector2(c.x + half, y)
 	for pass_i in 2:                                     # (a dark edge under it: it reads on snow and on night)
 		var k := Color(0, 0, 0, 0.55 * col.a) if pass_i == 0 else col
 		var th := 4.0 if pass_i == 0 else 2.0
 		if state == 3:                                   # broken in two
-			hud.draw_line(l + Vector2(0, 3), Vector2(c.x - 5, y - 3), k, th, true)
-			hud.draw_line(Vector2(c.x + 5, y + 3), r + Vector2(0, -3), k, th, true)
+			_mark_line(-half, -5.0, k, th, -3.0, 6.0)
+			_mark_line(5.0, half, k, th, -3.0, 6.0)
 			continue
-		hud.draw_line(l, r, k, th, true)
+		_mark_line(-half, half, k, th)
 		for i in 5:
-			var x := c.x + (i - 2) * 16.0
+			var x := (i - 2) * 16.0
 			if i < int(g.strokes):
-				hud.draw_line(Vector2(x + 3, y - 10), Vector2(x - 3, y + 10), k, th + 1.0, true)
+				_mc.draw_line(_mark(x + 3, 10), _mark(x - 3, -10), k, th + 1.0, true)
 			elif pass_i == 1:
-				hud.draw_circle(Vector2(x, y), 1.6, Color(col, 0.6 * col.a))
+				_mc.draw_circle(_mark(x), 1.6, Color(col, 0.6 * col.a))
 	var names := []
-	var ty := y + 24.0 if y > c.y else y - 15.0
 	for q in [[1, "FORD"], [2, "FOE"], [4, "FACE"], [8, "HAND"]]:
 		if int(g.vows) & int(q[0]):
 			names.append(q[1])
 	var text: String = "RUIN" if state == 3 else "RIASTRAD" if state == 4 else " \u00b7 ".join(names)
-	var font := UiArt.font()
-	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
-	hud.draw_string_outline(font, Vector2(c.x - tw * 0.5, ty), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(0, 0, 0, 0.6 * col.a))
-	hud.draw_string(font, Vector2(c.x - tw * 0.5, ty), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, col)
+	_mark_word(text, col, half)
 
 
 const BladeLight := preload("res://game/combat/blade_light.gd")
 
 ## A Caliburn's blade (Brands.cs): a stone for each slot it has, in the order they come round - its magic's colour, a point under
 ## it for each blow left - and the one next up bigger, with its name and, under the mantle, how it guards you.
-func _draw_brand(c: Vector2) -> void:
+func _draw_brand() -> void:
 	var v = get_tree().current_scene
 	var w = v.get("npcs") if v else null
 	var br = w.get("brand") if w else null
@@ -2910,41 +2985,157 @@ func _draw_brand(c: Vector2) -> void:
 	var p := _player()
 	if next < 0 and not bool(br.mantle) and (p == null or not p.in_combat):
 		return                                               # (a bare blade at peace says nothing)
-	var y := _mark_y(c, 46.0, 48.0)
-	var step := 30.0
-	var x0 := c.x - step * (slots.size() - 1) * 0.5
+	var step := 27.0
+	var x0 := -step * (slots.size() - 1) * 0.5
 	var pop := clampf(1.0 - (Time.get_ticks_msec() - int(br.get("turned", 0))) / 180.0, 0.0, 1.0)
-	hud.draw_line(Vector2(x0 - 16, y), Vector2(x0 + step * (slots.size() - 1) + 16, y), Color(0, 0, 0, 0.45), 4.0, true)
-	hud.draw_line(Vector2(x0 - 15, y), Vector2(x0 + step * (slots.size() - 1) + 15, y), Color(0.9, 0.84, 0.66, 0.7), 1.6, true)
+	var out := 7.0 if _crown else 0.0                       # (room under the stones for the points of light)
+	_mark_line(x0 - 16, -x0 + 16, Color(0, 0, 0, 0.45), 4.0, out)
+	_mark_line(x0 - 15, -x0 + 15, Color(0.9, 0.84, 0.66, 0.7), 1.6, out)
 	for i in slots.size():
 		var left := int(slots[i][1])
 		var up: bool = i == next
-		var at := Vector2(x0 + step * i, y)
-		var r := (11.0 + 5.0 * pop) if up else 7.5
+		var at := _mark(x0 + step * i, out)
+		var r := (10.0 + 5.0 * pop) if up else 7.5
 		var col: Color = BladeLight.COLORS[clampi(int(slots[i][0]), 0, 6)] if left > 0 else Color(0.05, 0.05, 0.06)
 		var gem := PackedVector2Array([at + Vector2(0, -r * 1.2), at + Vector2(r, 0), at + Vector2(0, r * 1.2), at + Vector2(-r, 0)])
 		if up:
-			hud.draw_circle(at, r * 1.7, Color(col, 0.16 + 0.2 * pop))
-			hud.draw_circle(at, r * 1.3, Color(col, 0.2))
-		hud.draw_colored_polygon(gem, Color(col, 0.95 if left > 0 else 0.5))
+			_mc.draw_circle(at, r * 1.7, Color(col, 0.16 + 0.2 * pop))
+			_mc.draw_circle(at, r * 1.3, Color(col, 0.2))
+		_mc.draw_colored_polygon(gem, Color(col, 0.95 if left > 0 else 0.5))
 		if left > 0:                                           # (a cut face catches the light)
-			hud.draw_colored_polygon(PackedVector2Array([gem[0], gem[3], at]), Color(1, 1, 1, 0.28))
+			_mc.draw_colored_polygon(PackedVector2Array([gem[0], gem[3], at]), Color(1, 1, 1, 0.28))
 		gem.append(gem[0])
-		hud.draw_polyline(gem, Color(1, 0.97, 0.88, 0.95) if up else Color(0.9, 0.84, 0.66, 0.75 if left > 0 else 0.45), 1.8 if up else 1.2, true)
+		_mc.draw_polyline(gem, Color(1, 0.97, 0.88, 0.95) if up else Color(0.9, 0.84, 0.66, 0.75 if left > 0 else 0.45), 1.8 if up else 1.2, true)
 		for k in 2:
-			var dot := at + Vector2(-3.5 + 7.0 * k, r * 1.2 + 6.0)
-			hud.draw_circle(dot, 2.6, Color(0, 0, 0, 0.6))
+			var dot := _mark(x0 + step * i - 3.5 + 7.0 * k, out - r * 1.2 - 4.5)
+			_mc.draw_circle(dot, 2.6, Color(0, 0, 0, 0.6))
 			if k < left:
-				hud.draw_circle(dot, 1.9, col.lerp(Color.WHITE, 0.35))
+				_mc.draw_circle(dot, 1.9, col.lerp(Color.WHITE, 0.35))
 	if next < 0:
 		return
 	var m := clampi(int(slots[next][0]), 1, 6)
-	var font := UiArt.font()
 	var text: String = BladeLight.NAMES[m] + (" \u00b7 " + String(BladeLight.WARDS[m]) if bool(br.mantle) else "")
+	_mark_word(text, (BladeLight.COLORS[m] as Color).lerp(Color.WHITE, 0.45), -x0 + 10.0, 10, out)
+
+
+## A Hammer-Heir's iron (Hammers.cs): five embers, one for each fist that landed; the hammer itself over them while it is thrown.
+func _draw_hammer() -> void:
+	var v = get_tree().current_scene
+	var w = v.get("npcs") if v else null
+	var hm = w.get("hammer") if w else null
+	if not (hm is Dictionary) or hm.is_empty() or not (bool(hm.out) or int(hm.heat) > 0 or bool(hm.white)):
+		return
+	var heat := int(hm.heat)
+	var step := 17.0
+	var pop := clampf(1.0 - (Time.get_ticks_msec() - int(hm.get("at", 0))) / 200.0, 0.0, 1.0)
+	var hot: Array = [Color(1.0, 0.36, 0.08), Color(1.0, 0.42, 0.1), Color(1.0, 0.5, 0.14), Color(1.0, 0.62, 0.24), Color(1.0, 0.88, 0.62)]
+	for i in 5:
+		var at := _mark((i - 2) * step)
+		var on := i < heat
+		var r := (6.4 + (3.0 * pop if i == heat - 1 else 0.0)) if on else 4.6
+		if on:
+			_mc.draw_circle(at, r * 2.0, Color(hot[i], 0.16 + 0.25 * pop))
+		var gem := PackedVector2Array([at + Vector2(0, -r * 1.35), at + Vector2(r, 0), at + Vector2(0, r * 1.1), at + Vector2(-r, 0)])
+		_mc.draw_colored_polygon(gem, hot[heat - 1] if on else Color(0.05, 0.05, 0.06, 0.55))
+		gem.append(gem[0])
+		_mc.draw_polyline(gem, Color(1, 0.95, 0.85, 0.9) if on else Color(0.9, 0.84, 0.66, 0.45), 1.2, true)
+	var text := "WHITE HEAT" if bool(hm.white) else "THROW: CALL IT HOME" if bool(hm.out) and heat >= 5 else ""
+	if text != "":
+		_mark_word(text, Color(1.0, 0.85, 0.6), step * 2.0 + 4.0)
+
+
+## An omen's sign: a blade falling (it strikes), a star (it casts), an arrow away (it flees).
+func _omen_sign(at: Vector2, omen: int, r: float, col: Color) -> void:
+	match omen:
+		1:
+			_mc.draw_line(at + Vector2(r, -r), at + Vector2(-r * 0.8, r * 0.8), col, 2.0, true)
+			_mc.draw_line(at + Vector2(r * 0.75, -r * 0.05), at + Vector2(r * 0.05, -r * 0.75), col, 1.6, true)
+		2:
+			for i in 4:
+				var d := Vector2.from_angle(PI * 0.25 * i) * r * (1.0 if i % 2 == 0 else 0.6)
+				_mc.draw_line(at - d, at + d, col, 1.6, true)
+		3:
+			_mc.draw_line(at + Vector2(-r, 0), at + Vector2(r, 0), col, 1.8, true)
+			_mc.draw_line(at + Vector2(r, 0), at + Vector2(r * 0.25, -r * 0.65), col, 1.8, true)
+			_mc.draw_line(at + Vector2(r, 0), at + Vector2(r * 0.25, r * 0.65), col, 1.8, true)
+
+
+## A Warlock's chambers (Chambers.cs): one place each, the hex by its colour and its omen drawn in it; it blazes while its omen is
+## true of your foe - that is when to loose it. To the left, the omen the next one will wait for.
+func _draw_chambers() -> void:
+	var v = get_tree().current_scene
+	var w = v.get("npcs") if v else null
+	var k = w.get("chambers") if w else null
+	if not (k is Dictionary) or not k.has("held"):
+		return
+	var held: Array = k.held
+	var p := _player()
+	if held.is_empty() and (p == null or not p.in_combat):
+		return
+	var Hex = preload("res://game/combat/hex_fx.gd")
+	var most := maxi(int(k.most), held.size())
+	var mask := int(k.mask)
+	var step := 32.0
+	var x0 := -step * (most - 1) * 0.5
+	var t := Time.get_ticks_msec()
+	var lit := clampf(1.0 - (t - int(k.get("lit", 0))) / 260.0, 0.0, 1.0)
+	var told := ""
+	for i in most:
+		var at := _mark(x0 + step * i)
+		var full := i < held.size()
+		var is_true := full and (mask & (1 << i)) != 0
+		var col: Color = Hex.COLORS[clampi(int(held[i][0]), 0, 5)] if full else Color(0.05, 0.05, 0.07)
+		var r := 11.0 + (3.0 + 5.0 * lit if is_true else 0.0)
+		if is_true:
+			told = "IT " + String(Hex.OMENS[clampi(int(held[i][1]), 0, 3)])
+			_mc.draw_circle(at, r * 1.9, Color(1.0, 0.86, 0.45, 0.16 + 0.3 * lit + 0.06 * sin(t * 0.02)))
+		_mc.draw_circle(at, r + 2.5, Color(0, 0, 0, 0.5))
+		_mc.draw_circle(at, r, Color(col.darkened(0.45), 0.92 if full else 0.45))
+		if full:
+			_mc.draw_circle(at + Vector2(-r * 0.25, -r * 0.3), r * 0.5, Color(col.lightened(0.2), 0.35))
+			_omen_sign(at, int(held[i][1]), r * 0.55, Color.WHITE if is_true else col.lerp(Color.WHITE, 0.55))
+		_mc.draw_arc(at, r + 1.0, 0.0, TAU, 28, Color(1.0, 0.86, 0.45) if is_true else Color(0.9, 0.84, 0.66, 0.75 if full else 0.4), 2.4 if is_true else 1.3, true)
+	var nx := _mark(x0 - step * 0.86)
+	_omen_sign(nx, int(k.next), 5.5, Color(0.74, 0.62, 1.0, 0.95))
+	_mc.draw_arc(nx, 9.0, 0.0, TAU, 22, Color(0.62, 0.45, 1.0, 0.6), 1.0, true)
+	if told != "":
+		_mark_word(told, Color(1.0, 0.88, 0.5), -x0 + 12.0, 11)
+
+
+## A Banneret's decree that stands (Banneret.cs): a small pennon in its colour with its name.
+func _draw_decree() -> void:
+	var v = get_tree().current_scene
+	var w = v.get("npcs") if v else null
+	var which := int(w.get("decree")) if w and w.get("decree") != null else 0
+	if which <= 0:
+		return
+	var Court = w.CourtFx
+	var col: Color = Court.DECREE_COLORS[clampi(which, 0, 3)]
+	var font := UiArt.font()
+	var text: String = Court.DECREES[clampi(which, 0, 3)]
 	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
-	var ty := y + 34.0 if y > c.y else y - 20.0
-	hud.draw_string_outline(font, Vector2(c.x - tw * 0.5, ty), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(0, 0, 0, 0.6))
-	hud.draw_string(font, Vector2(c.x - tw * 0.5, ty), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, (BladeLight.COLORS[m] as Color).lerp(Color.WHITE, 0.45))
+	var y := -CROWN_R if _crown else 0.0
+	var x := -(tw + 26.0) * 0.5
+	var t := Time.get_ticks_msec() / 1000.0
+	var top := PackedVector2Array()
+	var low := PackedVector2Array()
+	for i in 6:                                              # (it stirs)
+		var k := i / 5.0
+		var s := sin(t * 4.0 - k * 4.0) * 1.6 * k
+		top.append(Vector2(x + 2.0 + 17.0 * k, y - 9.0 + s))
+		low.append(Vector2(x + 2.0 + 17.0 * k - (4.0 if i == 5 else 0.0), y + 1.0 + s * 0.8))
+	var flag := top.duplicate()
+	flag.append(Vector2(x + 14.0, y - 4.0))                  # (the swallow's tail)
+	for i in range(5, -1, -1):
+		flag.append(low[i])
+	_mc.draw_line(Vector2(x, y - 13.0), Vector2(x, y + 10.0), Color(0, 0, 0, 0.6), 4.0, true)
+	_mc.draw_line(Vector2(x, y - 12.0), Vector2(x, y + 9.0), Color(0.9, 0.84, 0.66), 1.8, true)
+	_mc.draw_circle(Vector2(x, y - 13.0), 2.4, Color(1.0, 0.8, 0.36))
+	for i in 5:
+		_mc.draw_colored_polygon(PackedVector2Array([top[i], top[i + 1], low[i + 1], low[i]]), Color(col.darkened(0.15 if i % 2 else 0.0), 0.95))
+	var at := Vector2(x + 26.0, y + 1.0)
+	_mc.draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(0, 0, 0, 0.6))
+	_mc.draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, col.lerp(Color.WHITE, 0.45))
 
 
 var _ford: Decal = null
@@ -2968,20 +3159,20 @@ func _step_ford() -> void:
 	_ford.emission_energy = 2.4 + 1.6 * sin(Time.get_ticks_msec() * 0.014) if out else 0.7 + 0.12 * int(g.strokes)
 
 
-func _draw_echoes(c: Vector2) -> void:
+## A Veilblade's echoes: a small diamond for each it can have, over the orb - lit when there (ServerWorld "#ECHOES").
+func _draw_echoes() -> void:
 	var v = get_tree().current_scene
 	var w = v.get("npcs") if v else null
 	var most: int = int(w.get("echo_max")) if w and w.get("echo_max") != null else 0
 	if most <= 0:
 		return
-	var mark := _mark_y(c, 40.0, 16.0)
 	for i in most:
-		var at := Vector2(c.x + (i - (most - 1) * 0.5) * 17.0, mark)
+		var at := _mark((i - (most - 1) * 0.5) * 17.0)
 		var lit: bool = i < int(w.echo_count)
 		var d := PackedVector2Array([at + Vector2(0, -7), at + Vector2(5, 0), at + Vector2(0, 7), at + Vector2(-5, 0)])
-		hud.draw_colored_polygon(d, Color(0.72, 0.95, 0.88, 0.95) if lit else Color(0, 0, 0, 0.35))
+		_mc.draw_colored_polygon(d, Color(0.72, 0.95, 0.88, 0.95) if lit else Color(0, 0, 0, 0.35))
 		d.append(d[0])
-		hud.draw_polyline(d, Color(1, 1, 1, 0.9) if lit else Color(0.75, 0.9, 0.86, 0.5), 1.2, true)
+		_mc.draw_polyline(d, Color(1, 1, 1, 0.9) if lit else Color(0.75, 0.9, 0.86, 0.5), 1.2, true)
 
 
 func _draw_hud() -> void:
@@ -3000,9 +3191,7 @@ func _draw_hud() -> void:
 		hud.draw_circle(c, 1.6, cross)
 		for d in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
 			hud.draw_line(c + d * 6.0, c + d * 12.0, cross, 1.5)
-	_draw_echoes(c)
-	_draw_geis(c)
-	_draw_brand(c)
+	_draw_marks_row(c)
 	# the controller's style button held for the sweep: the same ring as a power attack
 	var sweep: float = Pad.charge_of("style_aoe") if _drawn() else -1.0
 	if _show.get("charge", true) and sweep >= 0.0:

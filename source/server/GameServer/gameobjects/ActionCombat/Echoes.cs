@@ -257,6 +257,12 @@ namespace DOL.GS
             return e;
         }
 
+        public static void Rest(GameLiving l)
+        {
+            foreach (EchoNpc e in Living(l))
+                Fade(e);
+        }
+
         public static void Fade(EchoNpc e)
         {
             if (e == null)

@@ -39,7 +39,7 @@ namespace DOL.GS.Tests
             eCharacterClass[] postSiClasses =
             [
                 eCharacterClass.Heretic, eCharacterClass.Valkyrie, eCharacterClass.Bainshee,
-                eCharacterClass.Vampiir, eCharacterClass.Warlock,
+                eCharacterClass.Vampiir,
                 eCharacterClass.MaulerAlb, eCharacterClass.MaulerMid, eCharacterClass.MaulerHib,
             ];
             eRace[] postSiRaces =

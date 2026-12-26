@@ -13,7 +13,7 @@ namespace DOL.GS
             eCharacterClass.Healer => BotPartyRole.Support,
             eCharacterClass.Paladin or
             eCharacterClass.Armsman or eCharacterClass.Reaver or
-            eCharacterClass.Warrior or eCharacterClass.Thane or
+            eCharacterClass.Warrior or eCharacterClass.HammerHeir or eCharacterClass.Thane or
             eCharacterClass.Hero or eCharacterClass.Champion or
             eCharacterClass.Sluaghbinder => BotPartyRole.Tank,
             _ => BotPartyRole.Damage

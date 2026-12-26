@@ -40,6 +40,9 @@ namespace DOL.GS.PacketHandler.Client.v168
             player.TargetInView = (flagSpeedData & 0xa000) != 0; // why 2 bits? that has to be figured out
             player.GroundTargetInView = ((flagSpeedData & 0x1000) != 0);
 
+            if (Hardcore.GhostStops(player))
+                return;
+
             var snap = player.GetAllUsableSkills();
             Skill sk = null;
             Skill sksib = null;

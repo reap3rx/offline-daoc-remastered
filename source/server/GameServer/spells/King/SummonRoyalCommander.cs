@@ -18,15 +18,18 @@ namespace DOL.GS.Spells
 			RoyalCommanderPet pet = new(template);
 
 			// The commander is of the caster's own race and the opposite gender.
-			if (Caster is GamePlayer player)
+			if (Caster is GamePlayer or GameBot)
 			{
-				PlayerRace race = PlayerRace.AllRaces.FirstOrDefault(r => (int)r.ID == player.Race);
-				eGender gender = player.Gender == eGender.Male ? eGender.Female : eGender.Male;
+				GamePlayer player = Caster as GamePlayer;
+				int raceId = player?.Race ?? ((GameBot) Caster).RaceId;
+				eGender own = player?.Gender ?? (((GameBot) Caster).GenderId == (byte) eGender.Female ? eGender.Female : eGender.Male);
+				PlayerRace race = PlayerRace.AllRaces.FirstOrDefault(r => (int)r.ID == raceId);
+				eGender gender = own == eGender.Male ? eGender.Female : eGender.Male;
 				eLivingModel model = race?.GetModel(gender) ?? eLivingModel.None;
 
 				if (model == eLivingModel.None)
 				{
-					gender = player.Gender;
+					gender = own;
 					model = race?.GetModel(gender) ?? eLivingModel.None;
 				}
 
@@ -37,8 +40,9 @@ namespace DOL.GS.Spells
 				}
 
 				// One commander for the whole career: "Squire Anne" grows into "Knight Anne".
-				pet.Name = $"{pet.Name} {RoyalRetinue.GetOrCreateCommanderName(player, gender)}";
-				pet.GuildName = RoyalRetinue.GuildNameFor(player);
+				pet.Name = $"{pet.Name} {(player != null ? RoyalRetinue.GetOrCreateCommanderName(player, gender) : RoyalRetinue.NameFor(Caster.Name, gender))}";
+				pet.GuildName = Caster.Name + RoyalRetinue.GuildSuffix;
+				Banneret.KnightCame(Caster, pet);
 			}
 
 			return pet;

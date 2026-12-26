@@ -16,7 +16,7 @@ namespace DOL.GS
         public static int Slots(int present) => present < 4 ? 0 : present < 8 ? 1 : present < 24 ? 3 : present < 64 ? 5 : 6;
         public static bool CanOperate(eCharacterClass characterClass) => characterClass is
             eCharacterClass.Armsman or eCharacterClass.Mercenary or eCharacterClass.Paladin or eCharacterClass.Reaver or eCharacterClass.Scout or
-            eCharacterClass.Warrior or eCharacterClass.Berserker or eCharacterClass.Savage or eCharacterClass.Thane or
+            eCharacterClass.Warrior or eCharacterClass.HammerHeir or eCharacterClass.Berserker or eCharacterClass.Savage or eCharacterClass.Thane or
             eCharacterClass.Hero or eCharacterClass.Champion or eCharacterClass.Blademaster or eCharacterClass.Ranger or eCharacterClass.Valewalker;
         public static bool Eligible(GameBot bot) => bot is { IsAutonomousWorldBot: true, IsPlayerLedGroup: false, IsAlive: true } &&
             bot.CharacterClass != null && CanOperate((eCharacterClass)bot.CharacterClass.ID);

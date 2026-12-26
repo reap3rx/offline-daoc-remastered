@@ -370,6 +370,8 @@ namespace DOL.GS
                 HandleDamageAdd(_owner, attackData);
                 target.OnArmorHit(attackData, target.Inventory?.GetItem((eInventorySlot) attackData.ArmorHitLocation));
                 HandleDamageShields(attackData);
+                Hammers.OnBlow(_owner, attackData);            // (iron or fist: a Hammer-Heir's heat)
+                Banneret.OnBlow(_owner, attackData);           // (a Banneret's chains bring the court nearer)
                 Brands.OnBlow(_owner, attackData);             // (a Caliburn's blade gives its magic)
                 Geasa.OnBlow(_owner, attackData);              // (a Geisbound's vow)
                 Echoes.OnBlow(_owner, attackData);             // (a Veilblade's echoes strike with it)

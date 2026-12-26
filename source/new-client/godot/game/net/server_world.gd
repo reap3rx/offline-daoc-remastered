@@ -427,6 +427,15 @@ const ClassFx := preload("res://game/combat/class_fx.gd")
 var _rising := {}                        # rocks on their way up out of the ground: oid -> when told
 var _rocks := {}                         # ... and those that stand
 var geis := {}                           # a Geisbound's vow, as last told (Geasa.cs)
+const CourtFx := preload("res://game/combat/court_fx.gd")
+var _court := {}                         # a Banneret's court (Banneret.cs): oid -> when told; 0 once it has been seen to arrive
+var _court_views := {}                   # ... their figures, kept for the next call: "name|guild|model" -> view
+const COURT_KEPT := 24
+const COURT_MS := 620                     # (Banneret.ArriveMs)
+var court_due := []                      # the last call seen: [when, whom]
+var decree := 0                          # yours, as last told
+var hammer := {}                         # a Hammer-Heir's, as last told: out, heat, white
+var chambers := {}                       # a Warlock's (Chambers.cs): most, next, mask, held [[hex, omen] ...]
 var echo_count := 0
 var echo_max := 0
 const EchoMist := preload("res://game/npcs/echo_mist.gd")
@@ -447,6 +456,18 @@ func _park(oid: int, st: NpcState) -> void:
 			_echo_views.append(v)
 		else:
 			v.queue_free()
+		return
+	if _court.has(oid):                                      # one of a Banneret's court: gone in gold, the figure kept
+		_court.erase(oid)
+		if v.visible and ClassFx.near(v):
+			CourtFx.depart(self, v.global_position)
+		v.visible = false
+		v.process_mode = Node.PROCESS_MODE_DISABLED
+		var ck := _court_key(st)
+		if _court_views.has(ck) or _court_views.size() >= COURT_KEPT:
+			v.queue_free()
+		else:
+			_court_views[ck] = v
 		return
 	if _rocks.has(oid) or _rising.has(oid):                 # a rock elemental: it falls to pieces, nothing is kept
 		_rocks.erase(oid)
@@ -470,7 +491,24 @@ func _park(oid: int, st: NpcState) -> void:
 		_drop_parked(oldest)
 
 
+func _court_key(st: NpcState) -> String:
+	return "%s|%s|%s" % [st.spawn.get("name", ""), st.spawn.get("guild", ""), st.spawn.get("model", "")]
+
+
 func _unpark(oid: int, st: NpcState) -> void:
+	if _court.has(oid):
+		var cv = _court_views.get(_court_key(st))
+		_court_views.erase(_court_key(st))
+		if cv is Npc and is_instance_valid(cv):
+			if cv.info != st.info:
+				cv.queue_free()
+				return
+			(cv as Npc).rebind(st)
+			if cv.get("model") is Node3D:
+				(cv.model as Node3D).visible = false
+			st.view = cv
+			active[st.index] = cv
+		return
 	if echoes.has(oid):
 		st.spawn["echo_of"] = int(echoes[oid])
 		while not _echo_views.is_empty():
@@ -1138,6 +1176,26 @@ func update_views(max_build: int) -> void:
 			_gathering.erase(oid)
 		elif Time.get_ticks_msec() - int(_gathering[oid]) > 2000:
 			_gathering.erase(oid)
+	for oid in _court.keys():
+		if int(_court[oid]) == 0:
+			continue
+		var cst: NpcState = by_oid.get(oid)
+		var cv := cst.view as Npc if cst and is_instance_valid(cst.view) else null
+		if cv and cv.visible and cv.get("model") is Node3D:
+			# (made at the horn's first note, seen when the sword has come down)
+			var there := Time.get_ticks_msec() - int(_court[oid]) >= COURT_MS
+			(cv.model as Node3D).visible = there
+			if not there:
+				continue
+			_court[oid] = 0
+			if not String(cst.spawn.get("name", "")).begins_with("chaplain"):
+				cst.combat_until = Time.get_ticks_msec() + 12000      # (weapons in hand)
+				cst.fighting = true
+			if String(cst.spawn.get("name", "")).begins_with("archer"):
+				cv.bow_draw()
+			CourtFx.arrive(self, cv)
+		elif Time.get_ticks_msec() - int(_court[oid]) > 12000:
+			_court.erase(oid)
 	for oid in _rising.keys():
 		var rst: NpcState = by_oid.get(oid)
 		var rv := rst.view as Npc if rst and is_instance_valid(rst.view) else null
@@ -1480,6 +1538,32 @@ func _message(d: Dictionary) -> void:
 		if lp.size() >= 2:
 			_blade(int(lp[0]), int(lp[1]))
 		return
+	if String(d.text).begins_with("#ARRIVE|"):            # one of a Banneret's court (PacketLib1124, before it is made)
+		_court[int(String(d.text).substr(8))] = Time.get_ticks_msec()
+		return
+	if String(d.text).begins_with("#CHAMBERS|"):          # yours: how many|next omen|which are true now|hex|omen ...
+		var kp := String(d.text).substr(10).split("|")
+		if kp.size() >= 3:
+			var kept := []
+			for i in range(3, kp.size() - 1, 2):
+				kept.append([int(kp[i]), int(kp[i + 1])])
+			var mask := int(kp[2])
+			if mask & ~int(chambers.get("mask", 0)):
+				chambers["lit"] = Time.get_ticks_msec()
+			chambers["most"] = int(kp[0])
+			chambers["next"] = int(kp[1])
+			chambers["mask"] = mask
+			chambers["held"] = kept
+			var sp = ClassFx.spirits(Server.me_oid)
+			if sp:                                        # (the ones that see it coming cry out)
+				sp.glow = {}
+				for i in kept.size():
+					if mask & (1 << i):
+						sp.glow[i] = 0.6
+		return
+	if String(d.text).begins_with("#DECREE|"):            # the decree of yours that stands (Banneret.Tell)
+		decree = int(String(d.text).substr(8))
+		return
 	if String(d.text).begins_with("#RISE|"):              # a rock elemental climbs out of the ground (Brands.Stand)
 		_rising[int(String(d.text).substr(6))] = Time.get_ticks_msec()
 		return
@@ -1810,6 +1894,8 @@ func _combat(d: Dictionary) -> void:
 	# Att Dual (owner 2026-10-15: "all clips need to be proper ... so nothing is incorrect or using the wrong clip")
 	var hand: String = {ONE_DUAL: "left", BOTH_DUAL: "dual"}.get(int(d.style), "")
 	var styled := not bow_anim and hand == "" and int(d.style) > 0 and int(d.result) == 11      # a styled hit: its style animation (and chain swing)
+	if styled and a is Node3D and a.get("hammer_out"):
+		styled = false                                 # (a style of the hammer's, struck with the fist)
 	var style_anim := _style_anim(int(d.style)) if styled else 0
 	# spell damage - a damage over time's tick, a bolt landing - only hurts the target: the caster doesn't swing
 	# (owner 2026-10-14: "when a damage over time spell does damage ... the caster swings his hand like a melee

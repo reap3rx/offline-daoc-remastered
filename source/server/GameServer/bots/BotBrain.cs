@@ -1272,6 +1272,9 @@ namespace DOL.AI.Brain
         public override void Think()
         {
             TauntShouts.BotThink(BotBody);                 // (a fighter shouts a monster off someone softer)
+            Hammers.BotThink(BotBody);                     // (a Hammer-Heir throws)
+            Chambers.BotThink(BotBody);                    // (a Warlock looses what it holds)
+            Banneret.BotThink(BotBody);                    // (a Banneret leads)
             Brands.BotThink(BotBody);                      // (a Caliburn brands its blade)
             Geasa.BotThink(BotBody);                       // (a Geisbound swears)
             HibernianKits.BotThink(BotBody);               // (a Warden's Rallying Cry)

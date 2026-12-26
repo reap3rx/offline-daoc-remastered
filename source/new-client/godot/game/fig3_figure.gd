@@ -4299,23 +4299,98 @@ class Raise extends SkeletonModifier3D:
 	var _ready_bones := false
 	var _b := {}
 
-	## Straight at `want` from `now`, the long way round through `by` (an arm goes up past the front, not through the back).
-	static func _toward(now: Vector3, by: Vector3, want: Vector3, w: float) -> Vector3:
-		var d := now.lerp(by, w).lerp(by.lerp(want, w), w)
-		return d.normalized() if d.length() > 0.01 else want
-
 	## The bone turned (about its own joint) so that what pointed `now` points `to` (skeleton space).
 	func _turn(sk: Skeleton3D, b: int, now: Vector3, to: Vector3) -> void:
 		if now.length() < 0.0001 or now.normalized().dot(to) > 0.99999:
 			return
-		var g := sk.get_bone_global_pose(b)
-		var q := Quaternion(now.normalized(), to) if now.normalized().dot(to) > -0.9999 else Quaternion(Vector3.RIGHT, PI)
-		var p := sk.get_bone_parent(b)
-		var pg := sk.get_bone_global_pose(p) if p >= 0 else Transform3D.IDENTITY
-		sk.set_bone_pose_rotation(b, (pg.basis.orthonormalized().inverse() * (Basis(q) * g.basis.orthonormalized())).get_rotation_quaternion())
+		_spin(sk, b, Quaternion(now.normalized(), to) if now.normalized().dot(to) > -0.9999 else Quaternion(Vector3.RIGHT, PI))
+
+	## The bone turned by `q` in the skeleton's space.
+	func _spin(sk: Skeleton3D, b: int, q: Quaternion) -> void:
+		if b >= 0:
+			_stand(sk, b, Basis(q) * _basis(sk, b), 1.0)
+
+	static func _basis(sk: Skeleton3D, b: int) -> Basis:
+		return sk.get_bone_global_pose(b).basis.orthonormalized() if b >= 0 else Basis.IDENTITY
+
+	## The bone brought to stand as `g` does (skeleton space), `w` of the way from where the body's own clip has it.
+	func _stand(sk: Skeleton3D, b: int, g: Basis, w: float) -> void:
+		var want := (_basis(sk, sk.get_bone_parent(b)).inverse() * g).get_rotation_quaternion()
+		sk.set_bone_pose_rotation(b, sk.get_bone_pose_rotation(b).slerp(want, w) if w < 1.0 else want)
+
+	static func _rest(sk: Skeleton3D, b: int) -> Basis:
+		return Basis(sk.get_bone_rest(b).basis.get_rotation_quaternion())
+
+	## From `x` to `y` by the short way round, both unit.
+	static func _arc(x: Vector3, y: Vector3, k: float) -> Vector3:
+		return x.slerp(y, clampf(k, 0.0, 1.0)) if x.dot(y) > -0.999 else x.lerp(y, k).normalized()
+
+	## A whole arm: the upper arm along `ua`, the forearm along `fa`, the hand in line with it with the thumb's side to
+	## `thumb`. The turn of the hand is shared between the shoulder and the forearm, as an arm does it (all of it at the wrist
+	## wrings the skin there like a cloth). Returns how the hand stands (its x along the fingers, z by the thumb's side).
+	func _arm(sk: Skeleton3D, side: String, ua: Vector3, fa: Vector3, thumb: Vector3, w: float) -> Basis:
+		var bu := int(_b[side + " UpperArm"])
+		var bf := int(_b[side + " Forearm"])
+		var bh := int(_b[side + " Hand"])
+		var z := (thumb - fa * thumb.dot(fa)).normalized() * (1.0 if side == "R" else -1.0)
+		var hand := Basis(fa, z.cross(fa), z)
+		var f := hand * _rest(sk, bh).inverse()
+		f = Basis(Quaternion(f.x.normalized(), fa)) * f                  # (the rest's own few degrees at the wrist: the hand's)
+		var u := _basis(sk, sk.get_bone_parent(bu)) * _rest(sk, bu)      # (the shoulder at ease, swung to where the arm points)
+		u = Basis(Quaternion(u.x.normalized(), ua)) * u if u.x.dot(ua) > -0.999 else u
+		var plain := Basis(Quaternion(ua, fa)) * u if ua.dot(fa) > -0.999 else u
+		var roll := plain.y.signed_angle_to(f.y, fa)
+		u = Basis(ua, clampf(roll * 0.5, -1.2, 1.2)) * u
+		_stand(sk, bu, u.orthonormalized(), w)
+		_stand(sk, bf, f.orthonormalized(), w)
+		# the forearm's skin hangs on two bones of its own, the upper arm's children (Max's "ForeTwist"): they go where the forearm
+		# goes and take its turn a part at a time, elbow to wrist. (Left out, the skin stayed behind and was drawn out to the hand)
+		plain = Basis(Quaternion(ua, fa)) * u if ua.dot(fa) > -0.999 else u
+		roll = plain.y.signed_angle_to(f.y, fa)
+		for tw in [["ForeTwist", 0.3], ["ForeTwist1", 0.75]]:
+			var b := int(_b[side + " " + tw[0]])
+			if b >= 0:
+				_stand(sk, b, (Basis(fa, roll * float(tw[1])) * plain * _like(sk, bf, b)).orthonormalized(), w)
+		return hand
+
+	## How bone `b` stands beside bone `a` in the skeleton's rest.
+	static func _like(sk: Skeleton3D, a: int, b: int) -> Basis:
+		return (sk.get_bone_global_rest(a).basis.orthonormalized().inverse() * sk.get_bone_global_rest(b).basis.orthonormalized()).orthonormalized()
 
 	func _at(sk: Skeleton3D, k: String) -> Vector3:
 		return sk.get_bone_global_pose(int(_b[k])).origin
+
+	## From up there down to `to`, by way of straight ahead.
+	static func _down(a: Vector3, to: Vector3, fwd: Vector3, x: float) -> Vector3:
+		if x <= 0.0:
+			return a
+		var by := (a + fwd * 0.9 + to * 0.4).normalized()
+		return a.lerp(by, minf(x, 1.0)).lerp(by.lerp(to, minf(x, 1.0)), minf(x, 1.0)).normalized() if x <= 1.0 else to
+
+	## The left hand brings the horn to the lips, and takes it away again: the hand to the horn's belly, the elbow out and low.
+	func _blow(sk: Skeleton3D, t: float, up: Vector3, fwd: Vector3, right: Vector3) -> void:
+		var h := fig.raise_horn.get_meta("horn") as Node3D
+		var hw := smoothstep(0.0, 0.14, t) * (1.0 - smoothstep(0.92, 1.12, t))
+		h.scale = (h.get_meta("size") as Vector3) * maxf(0.01, smoothstep(0.02, 0.12, t) * (1.0 - smoothstep(1.0, 1.1, t)))
+		if hw <= 0.0:
+			return
+		var grip := sk.global_transform.affine_inverse() * (h.global_transform * Vector3(0.0, -0.075, 0.19))
+		var s := _at(sk, "L UpperArm")
+		var a := (_at(sk, "L Forearm") - s).length()
+		var b := (_at(sk, "L Hand") - _at(sk, "L Forearm")).length()
+		var d := grip - s
+		var l := clampf(d.length(), absf(a - b) + 0.01, a + b - 0.005)
+		var n := d.normalized()
+		var x := (a * a - b * b + l * l) / (2.0 * l)
+		var pole := (-right * 0.75 - up * 0.6 + fwd * 0.15)
+		pole = (pole - n * pole.dot(n)).normalized()
+		var elbow := s + n * x + pole * sqrt(maxf(0.0, a * a - x * x))
+		var ua := (_at(sk, "L Forearm") - s).normalized()
+		_turn(sk, int(_b["L UpperArm"]), ua, ua.lerp((elbow - s).normalized(), hw).normalized())
+		var fa := (_at(sk, "L Hand") - _at(sk, "L Forearm")).normalized()
+		var fb := fa.lerp((s + n * l - _at(sk, "L Forearm")).normalized(), hw).normalized()
+		_turn(sk, int(_b["L Forearm"]), fa, fb)
+		_turn(sk, int(_b["L ForeTwist"]), fa, fb)                        # (its skin with it: see _arm)
 
 	func _process_modification_with_delta(delta: float) -> void:
 		if fig == null or fig.raise_t < 0.0:
@@ -4326,72 +4401,226 @@ class Raise extends SkeletonModifier3D:
 		if fig.raise_wait > 0.0:
 			fig.raise_wait -= delta
 			return
-		var t := fig.raise_t + delta
-		fig.raise_t = t if t < RAISE_S else -1.0
-		if t >= RAISE_S:
+		var t := fig.raise_t + (delta if fig.raise_let <= 0.0 else 0.0)
+		var pointing := fig.raise_to != Vector3.ZERO
+		var whole := POINT_S if pointing else RAISE_S
+		fig.raise_t = t if t < whole else -1.0
+		if t >= whole:
+			fig.raise_to = Vector3.ZERO
+			fig.raise_horn_off()
 			return
 		if not _ready_bones:
 			_ready_bones = true
-			for n in ["R UpperArm", "R Forearm", "R Hand", "R Held", "L UpperArm", "L Forearm", "L Hand", "Spine1", "Spine2", "Head"]:
+			for n in ["R Clavicle", "R UpperArm", "R Forearm", "R Hand", "R Held", "R ForeTwist", "R ForeTwist1", "L ForeTwist", "L ForeTwist1", "L Clavicle", "L UpperArm", "L Forearm", "L Hand",
+					"Spine", "Spine1", "Spine2", "Head"]:
 				_b[n] = sk.find_bone("Bip01 " + n)
 		for n in ["R UpperArm", "R Forearm", "R Hand", "R Held"]:
 			if int(_b[n]) < 0:
 				return
-		# up fast and a little past, held, and down again
-		var w := 0.0
-		if t < RAISE_UP:
-			var x := t / RAISE_UP
-			w = 1.0 + 2.0 * pow(x - 1.0, 3.0) + 1.0 * pow(x - 1.0, 2.0)          # (ease out, a touch over)
-		else:
-			w = 1.0 - smoothstep(RAISE_HOLD, RAISE_S, t)
+		var ends := POINT_HOLD if pointing else RAISE_HOLD
+		# w: how much of this the body does, against its own clip; k: from the fist drawn in by the shoulder (0) to the blade
+		# straight up (1), quick, a touch past it and back; let go early (raise_drop), it just fades
+		var w := smoothstep(0.0, RAISE_COIL, t) * (1.0 - smoothstep(ends, whole, t))
+		if fig.raise_let > 0.0:
+			fig.raise_let -= delta
+			w *= clampf(fig.raise_let / RAISE_LET, 0.0, 1.0)
+			if fig.raise_let <= 0.0:
+				fig.raise_t = -1.0
+				fig.raise_to = Vector3.ZERO
+				fig.raise_horn_off()
+				return
+		var x := clampf((t - RAISE_COIL * 0.75) / (RAISE_UP - RAISE_COIL * 0.75), 0.0, 1.0)
+		var k := 1.0 - pow(1.0 - x, 3.0)
+		k += 0.14 * sin(clampf((t - RAISE_UP * 0.8) / 0.2, 0.0, 1.0) * PI)
+		k *= 1.0 - 0.75 * smoothstep(ends, whole, t)
 		var inv := sk.global_basis.orthonormalized().inverse()
 		var mb := fig.model.global_basis.orthonormalized()
 		var up := (inv * mb * Vector3.UP).normalized()
 		var fwd := (inv * mb * Vector3(0, 0, 1)).normalized()
 		var right := (inv * mb * Vector3(-1, 0, 0)).normalized()
-		var wc := clampf(w, 0.0, 1.0)
-		# the back straightens and leans a little, the eyes follow the blade
-		for s in [["Spine1", 0.05], ["Spine2", 0.07], ["Head", 0.3]]:
-			var b := int(_b[s[0]])
-			if b >= 0:
-				_turn(sk, b, up, up.rotated(right, float(s[1]) * wc))
-		# the sword arm: the shoulder, the elbow, and the blade itself
-		_turn(sk, int(_b["R UpperArm"]), _at(sk, "R Forearm") - _at(sk, "R UpperArm"),
-				_toward((_at(sk, "R Forearm") - _at(sk, "R UpperArm")).normalized(), (fwd + right * 0.5).normalized(), (up + right * 0.16 + fwd * 0.1).normalized(), w))
-		_turn(sk, int(_b["R Forearm"]), _at(sk, "R Hand") - _at(sk, "R Forearm"),
-				_toward((_at(sk, "R Hand") - _at(sk, "R Forearm")).normalized(), (up + fwd * 0.8).normalized(), (up - right * 0.05 + fwd * 0.03).normalized(), w))
-		var blade := (sk.get_bone_global_pose(int(_b["R Held"])).basis.orthonormalized() * fig.raise_axis).normalized()
-		_turn(sk, int(_b["R Hand"]), blade, _toward(blade, (up + fwd * 0.6).normalized(), (up + fwd * 0.03).normalized(), w))
-		# the other arm lets go of the hilt and falls to the side
-		if int(_b["L UpperArm"]) >= 0 and int(_b["L Forearm"]) >= 0 and int(_b["L Hand"]) >= 0:
-			var lw := wc * 0.9
-			var ua := (_at(sk, "L Forearm") - _at(sk, "L UpperArm")).normalized()
-			_turn(sk, int(_b["L UpperArm"]), ua, ua.lerp((-up - right * 0.38 - fwd * 0.12).normalized(), lw).normalized())
-			var fa := (_at(sk, "L Hand") - _at(sk, "L Forearm")).normalized()
-			_turn(sk, int(_b["L Forearm"]), fa, fa.lerp((-up - right * 0.22 + fwd * 0.28).normalized(), lw).normalized())
+		# pointing: from the sky down to the spot, a little past it and back
+		var down := 0.0
+		var to := up
+		if pointing:
+			var q := clampf((t - POINT_DOWN) / (POINT_THERE - POINT_DOWN), 0.0, 1.0)
+			down = q * q * (3.0 - 2.0 * q) + 0.10 * sin(clampf((t - POINT_THERE) / 0.22, 0.0, 1.0) * PI)
+			to = (inv * fig.raise_to).normalized()
+			var ahead := to.dot(fwd)
+			if ahead < 0.35:                                       # (never through his own body: at most square to the side)
+				to = (to - fwd * ahead + fwd * 0.35).normalized()
+		# the body goes with the arm: drawn back on that side, then thrown up behind the thrust - the chest turned and leaning
+		# away from it, that shoulder high, the other ducked under it. The hips and the legs keep to what they were doing
+		var tilt := lerpf(0.07, -0.24, k) * (1.0 - 0.75 * down)
+		var turn := lerpf(-0.24, 0.26, k) + 0.12 * down
+		var arch := lerpf(-0.03, 0.10, k) * (1.0 - down)
+		for b in [["Spine", 0.2], ["Spine1", 0.4], ["Spine2", 0.4]]:
+			var f := float(b[1]) * w
+			_spin(sk, int(_b[b[0]]), Quaternion(up, turn * f) * Quaternion(fwd, tilt * f) * Quaternion(right, arch * f))
+		_spin(sk, int(_b["Head"]), Quaternion(up, -turn * 0.75 * w) * Quaternion(fwd, -tilt * 0.6 * w) * Quaternion(right, 0.24 * k * w * (1.0 - down)))
+		_spin(sk, int(_b["R Clavicle"]), Quaternion(fwd, lerpf(lerpf(0.10, -0.50, k), -0.12, down) * w) * Quaternion(up, lerpf(0.0, 0.22, down) * w))
+		if fig.raise_horn == null or not is_instance_valid(fig.raise_horn):
+			_spin(sk, int(_b["L Clavicle"]), Quaternion(fwd, lerpf(0.05, -0.20, k) * (1.0 - 0.6 * down) * w))
+		# the sword arm: the fist in by the shoulder, then straight up
+		var ua := _arc((right * 0.72 - up * 0.62 - fwd * 0.1).normalized(), (up + right * 0.17 + fwd * 0.05).normalized(), k)
+		var fa := _arc((up * 0.86 + fwd * 0.42 + right * 0.12).normalized(), (up + right * 0.13 + fwd * 0.03).normalized(), k)
+		var thumb := _arc((-fwd * 0.9 - right * 0.4).normalized(), (-right * 0.95 - fwd * 0.3).normalized(), k)
+		var blade := _arc((up * 0.86 - fwd * 0.42 - right * 0.1).normalized(), (up - right * 0.06).normalized(), k)
+		if down > 0.0:
+			ua = _down(ua, (to + right * 0.10 - up * 0.10).normalized(), fwd, down)
+			fa = _down(fa, (to + right * 0.04 - up * 0.05).normalized(), fwd, down)
+			thumb = _arc(thumb, (up - right * 0.45).normalized(), down)
+			blade = _down(blade, to, fwd, down)
+		var hand := _arm(sk, "R", ua, fa, thumb, w)
+		# the wrist bends as far as a wrist does; the hilt lies slantwise through the fist for the rest of the way
+		var bend := hand.z.angle_to(blade)
+		var axis := hand.z.cross(blade)
+		if axis.length() > 0.001:
+			hand = Basis(axis.normalized(), minf(bend, WRIST)) * hand
+		var bh := int(_b["R Hand"])
+		_stand(sk, bh, hand.orthonormalized(), w)
+		var held := _basis(sk, bh) * _rest(sk, int(_b["R Held"]))
+		var points := (held * fig.raise_axis).normalized()
+		_stand(sk, int(_b["R Held"]), Basis(Quaternion(points, _arc(points, blade, w))) * held, 1.0)
+		# the other arm: at the horn, or out before him and then pulled in hard, the elbow back and bent, the fist shut
+		if fig.raise_horn and is_instance_valid(fig.raise_horn) and int(_b["L UpperArm"]) >= 0 and int(_b["L Hand"]) >= 0:
+			_blow(sk, t, up, fwd, right)
+		elif int(_b["L UpperArm"]) >= 0 and int(_b["L Forearm"]) >= 0 and int(_b["L Hand"]) >= 0:
+			var lu := _arc((-up * 0.8 + fwd * 0.3 - right * 0.4).normalized(), (-up * 0.80 - fwd * 0.46 - right * 0.42).normalized(), k)
+			var lf := _arc((fwd * 0.8 + up * 0.5 + right * 0.3).normalized(), (fwd * 0.80 + up * 0.48 - right * 0.04).normalized(), k)
+			var lh := _arm(sk, "L", lu, lf, (up * 0.8 + right * 0.45 - fwd * 0.2).normalized(), w)
+			_stand(sk, int(_b["L Hand"]), lh, w)
+			_fist(sk, "L", 1.0, w)
+		_fist(sk, "R", 1.05, w)
+
+	const WRIST := 0.72                      # (41 degrees: about what a wrist gives toward the little finger)
+
+	## A hand shut: each finger's joints curled about their own hinge, the thumb laid across.
+	func _fist(sk: Skeleton3D, side: String, tight: float, w: float) -> void:
+		for f in 5:
+			for j in 3:
+				var b := sk.find_bone("Bip01 %s Finger%d%s" % [side, f, ["", "1", "2"][j]])
+				if b < 0:
+					continue
+				var curl: float = [0.15, 0.55, 0.75][j] if f == 0 else [1.0, 1.35, 0.9][j]
+				var q := sk.get_bone_rest(b).basis.get_rotation_quaternion() * Quaternion(Vector3(0, 0, 1), curl * tight)
+				sk.set_bone_pose_rotation(b, sk.get_bone_pose_rotation(b).slerp(q, w))
 
 
 ## The weapon thrust at the sky (Ryan, 25 Dec 2026, a picture of a hero with his sword held up: "a quick thrust of the blade up
 ## into the air, and then the spell being cast onto the blade"). None of the client's clips does it, so Raise lays it over the
 ## arm whatever the body is doing - standing, running - and a blow that starts meanwhile takes the arm back (raise_drop).
-const RAISE_UP := 0.17
+##
+## (Again, the same day: "the wrist gets distorted, and there's no real proper shoulder movement with either shoulder or slight
+## turn of the torso ... The offhand should kind of bend at the elbow and fists clench, ducking that shoulder a bit while raising
+## the other and the main arm straight up in a quick thrust".) The whole of the body over the hips is in it now.
+const RAISE_COIL := 0.09                     # drawn in ...
+const RAISE_UP := 0.21                       # ... and up
+const RAISE_LET := 0.14                      # (let go of early: this long to fade)
 const RAISE_HOLD := 0.5
 const RAISE_S := 0.85
 var raise_t := -1.0
 var raise_wait := 0.0
+var raise_let := 0.0
 var raise_axis := Vector3.UP                 # the way the blade points, in the frame of the bone that holds it
+## A Banneret's order (court_fx.gd): the sword up while the horn sounds, then brought down to point (raise_to, in the world).
+const POINT_DOWN := 0.4
+const POINT_THERE := 0.55
+const POINT_HOLD := 1.15
+const POINT_S := 1.5
+var raise_to := Vector3.ZERO
+var raise_horn: Node3D = null
+
+
+func raise_point(to: Vector3, with_horn: bool) -> void:
+	if raise_t < 0.0:
+		return
+	raise_to = to
+	raise_horn_off()
+	if with_horn:
+		var sk: Skeleton3D = null
+		for s in find_children("*", "Skeleton3D", true, false):
+			if (s as Skeleton3D).find_bone("Bip01 Head") >= 0:
+				sk = s
+		if sk:
+			raise_horn = _horn_of(sk)
+
+
+func raise_horn_off() -> void:
+	if raise_horn and is_instance_valid(raise_horn):
+		raise_horn.queue_free()
+	raise_horn = null
+
+
+## A war horn hung at the lips: an ox's, dark at the tip and pale at the mouth, bound in gold.
+func _horn_of(sk: Skeleton3D) -> Node3D:
+	var at := BoneAttachment3D.new()
+	at.bone_name = "Bip01 Head"
+	sk.add_child(at)
+	var h := Node3D.new()
+	at.add_child(h)
+	var spine := func(s: float) -> Vector3: return Vector3(0.0, -0.10 * sin(s * PI * 0.85) + 0.17 * s * s, 0.44 * s)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var ring := func(s: float, r: float, c: Color) -> Array:
+		var p: Vector3 = spine.call(s)
+		var d: Vector3 = ((spine.call(minf(s + 0.02, 1.02)) as Vector3) - (spine.call(maxf(s - 0.02, 0.0)) as Vector3)).normalized()
+		var x := Vector3.RIGHT
+		var y := d.cross(x).normalized()
+		var out := []
+		for i in 11:
+			var a := TAU * i / 10.0
+			out.append([p + (x * cos(a) + y * sin(a)) * r, c])
+		return out
+	var put := func(a: Array, b: Array):
+		for i in 10:
+			for q in [a[i], b[i], b[i + 1], a[i], b[i + 1], a[i + 1]]:
+				st.set_color(q[1])
+				st.add_vertex(q[0])
+	var gold := Color(0.95, 0.68, 0.22)
+	var last: Array = ring.call(0.0, 0.006, gold)
+	for i in 25:
+		var s := i / 24.0
+		var r := 0.011 + 0.047 * pow(s, 1.35)
+		var band := s < 0.06 or absf(s - 0.42) < 0.03 or s > 0.93
+		var c := gold if band else Color(0.13, 0.08, 0.05).lerp(Color(0.78, 0.66, 0.46), smoothstep(0.12, 0.95, s))
+		var now: Array = ring.call(s, r + (0.005 if band else 0.0), c)
+		put.call(last, now)
+		last = now
+	put.call(last, ring.call(0.9, 0.03, Color(0.05, 0.03, 0.02)))     # (into its mouth)
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
+	m.roughness = 0.42
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mi.material_override = m
+	h.add_child(mi)
+	var b := model.global_basis.orthonormalized() if model else global_basis.orthonormalized()
+	var k := clampf((sk.global_transform * sk.get_bone_global_pose(sk.find_bone("Bip01 Head"))).origin.y - global_position.y, 0.6, 2.6) / 1.6
+	var head := sk.global_transform * sk.get_bone_global_pose(sk.find_bone("Bip01 Head"))
+	var want := Transform3D(b * Basis(Vector3.UP, 0.32), head.origin + b * Vector3(0.0, 0.045, 0.125) * k)
+	h.transform = head.affine_inverse() * want
+	h.set_meta("size", h.scale * k)
+	h.scale = Vector3.ONE * 0.01
+	at.set_meta("horn", h)
+	return at
 
 
 func raise_blade(axis: Vector3, wait := 0.0) -> void:
+	raise_to = Vector3.ZERO
+	raise_horn_off()
 	raise_axis = axis
 	raise_wait = wait
+	raise_let = 0.0
 	raise_t = 0.0
 
 
 func raise_drop() -> void:
-	if raise_t >= 0.0:
+	if raise_t >= 0.0 and raise_let <= 0.0:
 		raise_wait = 0.0
-		raise_t = maxf(raise_t, RAISE_HOLD + 0.08)
+		raise_let = RAISE_LET
 
 
 class Sway extends SkeletonModifier3D:

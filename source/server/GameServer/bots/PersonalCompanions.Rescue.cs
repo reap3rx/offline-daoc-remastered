@@ -68,7 +68,7 @@ namespace DOL.GS
                 eCharacterClass.Druid or eCharacterClass.Warden or eCharacterClass.Bard or eCharacterClass.Minstrel or
                 eCharacterClass.Skald => "how to keep people breathing when everything says they shouldn't",
             eCharacterClass.Wizard or eCharacterClass.Theurgist or eCharacterClass.Sorcerer or eCharacterClass.Cabalist or
-                eCharacterClass.Necromancer or eCharacterClass.Runemaster or eCharacterClass.Spiritmaster or
+                eCharacterClass.Necromancer or eCharacterClass.Runemaster or eCharacterClass.Warlock or eCharacterClass.Spiritmaster or
                 eCharacterClass.Bonedancer or eCharacterClass.Eldritch or eCharacterClass.Enchanter or
                 eCharacterClass.Mentalist or eCharacterClass.Animist => "how to bend the world without breaking it",
             eCharacterClass.Scout or eCharacterClass.Infiltrator or eCharacterClass.Hunter or eCharacterClass.Shadowblade or

@@ -98,7 +98,7 @@ namespace DOL.GS
 		// Experimental Hibernian class; only enabled by the isolated Sluaghbinder
 		// test-copy bot catalog (never by the main Offline DAoC installation).
 		Sluaghbinder = 63,
-		// Ryan's custom Albion class (King / Queen); player-only, never rolled by bots.
+		// Ryan's Banneret (first the King / Queen; made over 2026-12-25); players and bots (Banneret.cs).
 		King = 64,
 		// Ryan's Hibernian illusion duelist (2026-12-24); players and bots (Echoes.cs).
 		Veilblade = 65,
@@ -106,5 +106,7 @@ namespace DOL.GS
 		Geisbound = 66,
 		// Ryan's Albion battlemage (2026-12-24); players and bots (Brands.cs).
 		Caliburn = 67,
+		// Ryan's Midgard hammer-thrower (2026-12-25); players and bots (Hammers.cs).
+		HammerHeir = 68,
 	}
 }

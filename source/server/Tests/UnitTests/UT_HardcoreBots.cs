@@ -89,6 +89,29 @@ public class UT_HardcoreBots
     }
 
     [Test]
+    public void Ghost_DoesNothingButWalk()
+    {
+        bool was = Hardcore.On;
+        var p = (GamePlayer) System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(GamePlayer));
+        var ghosts = (System.Collections.IDictionary) typeof(Hardcore).GetField("Ghosts", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).GetValue(null);
+        try
+        {
+            Hardcore.On = true;
+            Assert.That(Hardcore.GhostStops(p, tell: false), Is.False, "the living do as they like");
+            ghosts[p] = null;
+            Assert.That(Hardcore.GhostStops(p, tell: false), Is.True);
+            Assert.That(Hardcore.GhostStops(null), Is.False);
+            Hardcore.On = false;
+            Assert.That(Hardcore.GhostStops(p, tell: false), Is.False, "the Standard world has no ghosts");
+        }
+        finally
+        {
+            ghosts.Remove(p);
+            Hardcore.On = was;
+        }
+    }
+
+    [Test]
     public void Events_HardcoreNeedsCompany()
     {
         Assert.That(HardcoreBotPolicy.EventCompanyOk(false, 1, 0), Is.True, "the Standard world: as before");

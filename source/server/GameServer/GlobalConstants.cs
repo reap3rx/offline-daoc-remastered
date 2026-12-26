@@ -960,7 +960,7 @@ namespace DOL.GS
 				// eCharacterClass.Mage, 			// Mage = 18,   (base class: gone)
 				eCharacterClass.Reaver, 		// Reaver = 19,
 				// eCharacterClass.Disciple,		// Disciple = 20,   (base class: gone)
-				eCharacterClass.King,			// King / Queen = 64 (custom, player-only)
+				eCharacterClass.King,			// the Banneret = 64 (the King, made over 2026-12-25)
 				eCharacterClass.Caliburn,		// Caliburn = 67 (2026-12-24)
 				// eCharacterClass.Heretic, 		// Heretic = 33,
 				// eCharacterClass.MaulerAlb		// Mauler_Alb = 60,
@@ -984,7 +984,8 @@ namespace DOL.GS
 				// eCharacterClass.Mystic, 		// Mystic = 36,   (base class: gone)
 				// eCharacterClass.Seer, 			// Seer = 37,   (base class: gone)
 				// eCharacterClass.MidgardRogue,	// MidgardRogue = 38,   (base class: gone)
-				// eCharacterClass.Warlock, 		// Warlock = 59,
+				eCharacterClass.Warlock, 		// Warlock = 59 (reimagined 2026-12-25)
+				eCharacterClass.HammerHeir, 	// Hammer-Heir = 68 (2026-12-25)
 				// eCharacterClass.MaulerMid		// Mauler_Mid = 61,
 			}},
 			{eRealm.Hibernia, new List<eCharacterClass>() {

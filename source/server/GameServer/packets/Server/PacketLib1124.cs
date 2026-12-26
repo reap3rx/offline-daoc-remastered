@@ -137,6 +137,8 @@ namespace DOL.GS.PacketHandler
 			// a Veilblade's echo: whose it is, so the client puts its maker's own face on it (Echoes.cs)
 			if (npc is EchoNpc { Of: not null } echo && NewClient.Is(m_gameClient.Player))
 				NewClient.Send(m_gameClient.Player, $"#ECHO|{npc.ObjectID}|{echo.Of.ObjectID}");
+			if (npc is Banneret.CourtNpc)
+				NewClient.Send(m_gameClient.Player, $"#ARRIVE|{npc.ObjectID}");
 			if (npc is Brands.RockNpc)
 				NewClient.Send(m_gameClient.Player, $"#RISE|{npc.ObjectID}");
 

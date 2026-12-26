@@ -63,7 +63,7 @@ namespace DOL.GS
 
         public sealed class State
         {
-            public Blow Pending;
+            public Blow Pending; public long WindingSince, StruckAt;
             public Blow Last;
             public bool Positional;
             public bool ChainNext;
@@ -274,6 +274,8 @@ namespace DOL.GS
         {
             State s = Of(npc);
             s.Pending = kind;
+            s.WindingSince = GameLoop.GameLoopTime;
+            s.StruckAt = 0;
             s.TargetReacts = false;
             s.Positional = kind is Blow.Style or Blow.Chain or Blow.Counter && target != null && !target.IsObjectInFront(npc, 120);
             if (kind == Blow.Cone)
@@ -328,9 +330,21 @@ namespace DOL.GS
             if (!_states.TryGetValue(npc, out State s))
                 return;
             UnlockFacing(npc, s);
+            if (s.WindingSince > 0)
+                s.StruckAt = GameLoop.GameLoopTime;
+            s.WindingSince = 0;
             s.Last = s.Pending;
             s.Pending = Blow.Normal;
             s.Positional = false;
+        }
+
+        /// <summary>Whether it is winding up a blow, or landed one within so long (a Warlock's omen: Chambers.IsTrue).</summary>
+        public static bool StrikingNow(GameNPC npc, int graceMs)
+        {
+            if (npc == null || !_states.TryGetValue(npc, out State s))
+                return false;
+            long now = GameLoop.GameLoopTime;
+            return s.WindingSince > 0 && now - s.WindingSince < 2500 || s.StruckAt > 0 && now - s.StruckAt < graceMs;
         }
 
         public static Blow PendingOf(GameLiving attacker) =>

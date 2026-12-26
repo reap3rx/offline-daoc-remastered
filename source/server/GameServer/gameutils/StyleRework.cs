@@ -160,6 +160,8 @@ namespace DOL.GS
             Console.WriteLine($"[StyleRework] Veilblade: {VeilLine()} style changes");
             Console.WriteLine($"[StyleRework] Geisbound: {GeisLine()} style changes");
             Console.WriteLine($"[StyleRework] Caliburn: {CaliburnLine()} style changes");
+            Console.WriteLine($"[StyleRework] Banneret: {BanneretLine()} style changes");
+            Console.WriteLine($"[StyleRework] Hammer-Heir: {HammerHeirLine()} style changes");
             Console.WriteLine($"[StyleRework] Albion: {AlbionLines()} style changes");
             Console.WriteLine($"[StyleRework] Midgard: {MidgardLines()} style changes");
             Dump();
@@ -595,6 +597,72 @@ namespace DOL.GS
             St(113, "Camlann", 2, 0, 0, 0.66, 10, 0, 10, new[] { SmallBleed }, "From behind: a bleeding wound.");
             St(114, "Thrown to the Lake", 0, 107, 7, 0.71, 10, 0, 10, none, "Follows Bedivere's Cast." + ring);
             St(115, "The Sword Returned", 0, 113, 7, 0.80, 15, 5, 12, new[] { Stun3 }, "Follows Camlann: stuns for 3 seconds." + ring);
+            return n;
+        }
+
+        // ------------------------------------------------------------------ the Banneret (25 Dec 2026)
+        //   Slash, an average hand with it: his chains and his answers to a parry bring the court sooner (Banneret.OnBlow).
+
+        static int BanneretLine()
+        {
+            const int B = (int) eCharacterClass.King;
+            const string sooner = " Brings every call 2 seconds nearer.";
+            int[] none = new int[0];
+            int n = 0;
+            void St(int id, string name, int open, int value, int result, double growth, int hit, int def, int end, int[] procs, string about)
+            {
+                n += Reshape(B, id, name, open, value, result, growth: growth, hit: hit, def: def, end: end, procs: procs);
+                About(B, id, about);
+            }
+            St(56, "Levy's Cut", 0, 0, 0, 0.32, 5, 0, 7, none, "A plain cut.");
+            St(63, "Hold the Line", 1, 0, 5, 0.46, 15, 10, 5, none, "After you parry." + sooner);
+            St(64, "Flanking Cut", 2, 1, 0, 0.40, 10, 0, 8, new[] { HamSnare }, "From the side: snares it for 8 seconds.");
+            St(68, "Rear Guard's Bane", 2, 0, 0, 0.45, 10, 0, 9, new[] { SmallBleed }, "From behind: a bleeding wound.");
+            St(62, "Close Ranks", 0, 64, 7, 0.48, 10, 0, 9, none, "Follows Flanking Cut." + sooner);
+            St(61, "Captain's Answer", 1, 0, 5, 0.51, 15, 10, 5, new[] { Dazed }, "After you parry: it is left dazed." + sooner);
+            St(65, "Break the Rout", 0, 68, 7, 0.51, 10, 0, 9, none, "Follows Rear Guard's Bane." + sooner);
+            St(57, "Pennon's Feint", 0, 0, 0, 0.37, 5, 5, 9, none, "A cut from behind a feint: a little harder to hit you back.");
+            St(66, "Order of Battle", 0, 0, 0, 0.34, 5, 0, 13, none, "A wide cut: also hits up to two more enemies in front of you (70% of the blow).");
+            CleaveAt(B, 66, CleaveArc, CleaveExtra, CleaveFactor);
+            St(60, "Second Rank", 0, 63, 7, 0.53, 10, 5, 8, new[] { HeavySnare }, "Follows Hold the Line: a heavy snare that holds through damage." + sooner);
+            St(67, "Press the Advantage", 0, 57, 7, 0.50, 10, 0, 9, none, "Follows Pennon's Feint." + sooner);
+            St(58, "Turn Their Flank", 2, 1, 0, 0.50, 10, 0, 10, none, "From the side.");
+            St(69, "Dead Man's Ground", 0, 61, 7, 0.58, 10, 5, 9, new[] { Stagger }, "Follows Captain's Answer: staggers it for 2 seconds." + sooner);
+            St(59, "Cut the Standard", 2, 0, 0, 0.54, 10, 0, 10, new[] { SmallBleed }, "From behind: a bleeding wound.");
+            St(70, "The Day Is Ours", 0, 58, 7, 0.64, 15, 5, 12, new[] { Stun3 }, "Follows Turn Their Flank: stuns for 3 seconds." + sooner);
+            return n;
+        }
+
+        // ------------------------------------------------------------------ the Hammer-Heir (25 Dec 2026)
+        //   Hammer, two-handed or one. Any of them lands with a fist too while the hammer lies elsewhere, and heats it twice.
+
+        static int HammerHeirLine()
+        {
+            const int H = (int) eCharacterClass.HammerHeir;
+            const string hot = " Thrown, your hammer is heated twice by it.";
+            int[] none = new int[0];
+            int n = 0;
+            void St(int id, string name, int open, int value, int result, double growth, int hit, int def, int end, int[] procs, string about)
+            {
+                n += Reshape(H, id, name, open, value, result, growth: growth, hit: hit, def: def, end: end, procs: procs);
+                About(H, id, about);
+            }
+            St(161, "Work the Bellows", 0, 0, 0, 0.42, 5, 0, 8, none, "A plain swing." + hot);
+            St(162, "Quench", 1, 0, 5, 0.60, 15, 5, 5, none, "After you parry." + hot);
+            St(163, "Wide Stroke", 0, 0, 0, 0.42, 5, 0, 14, none, "A wide swing: also hits up to two more enemies in front of you (70% of the blow)." + hot);
+            CleaveAt(H, 163, CleaveArc, CleaveExtra, CleaveFactor);
+            St(164, "Tempered", 0, 162, 7, 0.62, 10, 0, 9, none, "Follows Quench." + hot);
+            St(165, "Brokk's Patience", 0, 0, 0, 0.50, 5, 0, 10, none, "A slow, heavy swing." + hot);
+            St(166, "Off the Horn", 2, 1, 0, 0.54, 10, 0, 9, new[] { HamSnare }, "From the side: snares it for 8 seconds." + hot);
+            St(167, "The Fly's Bite", 0, 0, 0, 0.48, 10, 5, 9, none, "A quick jab with the short handle." + hot);
+            St(168, "Drawn Out", 0, 166, 7, 0.64, 10, 0, 10, none, "Follows Off the Horn." + hot);
+            St(169, "Loki's Wager", 1, 0, 5, 0.66, 15, 10, 5, new[] { Dazed }, "After you parry: it is left dazed." + hot);
+            St(170, "Eitri's Craft", 0, 165, 7, 0.66, 10, 0, 10, none, "Follows Brokk's Patience." + hot);
+            St(171, "Split the Anvil", 2, 0, 0, 0.66, 10, 0, 10, new[] { SmallBleed }, "From behind: a bleeding wound." + hot);
+            St(172, "Lips Sewn Shut", 0, 169, 7, 0.70, 10, 5, 10, new[] { HeavySnare }, "Follows Loki's Wager: a heavy snare that holds through damage." + hot);
+            St(173, "Giant's Skull", 0, 167, 7, 0.68, 10, 0, 10, new[] { Stagger }, "Follows the Fly's Bite: staggers it for 2 seconds." + hot);
+            St(174, "Hrungnir's Whetstone", 0, 171, 7, 0.76, 10, 0, 11, none, "Follows Split the Anvil." + hot);
+            St(175, "Bane of the World Serpent", 0, 173, 7, 0.86, 15, 5, 12, new[] { Stun3 }, "Follows Giant's Skull: stuns for 3 seconds." + hot);
             return n;
         }
 

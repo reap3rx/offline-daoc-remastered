@@ -152,6 +152,13 @@ namespace DOL.GS
             Tell(l, v);
         }
 
+        /// <summary>Its bearer is a ghost: a bare blade.</summary>
+        public static void Rest(GameLiving l)
+        {
+            if (IsOn(l))
+                Bare(l);
+        }
+
         /// <summary>(/veil bare: tests)</summary>
         public static void Bare(GameLiving l)
         {

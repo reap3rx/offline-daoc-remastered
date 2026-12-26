@@ -672,8 +672,9 @@ static func charge(caster: Node3D, c: float, full: bool) -> void:
 
 static func drop(handles: Array) -> void:
 	for n in handles:
-		if n is Node and is_instance_valid(n):
-			Remaster.charge_fade(n)                      # (an overcharge's glow dies with the orb)
+		if not is_instance_valid(n) or not (n is Node):  # (gone already, with whoever held it)
+			continue
+		Remaster.charge_fade(n)                          # (an overcharge's glow dies with the orb)
 		_wind_down(n)
 	handles.clear()
 

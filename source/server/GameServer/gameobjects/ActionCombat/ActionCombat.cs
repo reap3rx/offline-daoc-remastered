@@ -768,6 +768,9 @@ namespace DOL.GS
 			Echoes.Warm(player);
 			Geasa.Warm(player);
 			Brands.Warm(player);
+			Banneret.Warm(player);
+			Hammers.Warm(player);
+			Chambers.Warm(player);
 			StringBuilder sb = new("ready|");
 			List<string> icons = new(4);
 

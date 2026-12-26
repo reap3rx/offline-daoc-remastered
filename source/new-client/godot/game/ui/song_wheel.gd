@@ -24,8 +24,8 @@ var _aim := Vector2.ZERO
 
 
 static func is_wheel(e: Dictionary) -> bool:
-	# (the Geisbound's Oath Wheel and the Caliburn's Brand Wheel are the same wheel: Geasa.cs, Brands.cs)
-	return String(e.get("kind", "")) == "ability" and String(e.get("name", "")).strip_edges().to_lower() in ["song wheel", "oath wheel", "brand wheel"]
+	# (the Geisbound's Oath Wheel, the Caliburn's Brand Wheel, the Banneret's Court and Decree Wheels: the same wheel)
+	return String(e.get("kind", "")) == "ability" and String(e.get("name", "")).strip_edges().to_lower() in ["song wheel", "oath wheel", "brand wheel", "court wheel", "decree wheel", "omen wheel"]
 
 
 ## "#SNG|name;name;..." - the songs you know (the best rank of each).
@@ -50,7 +50,8 @@ func press(e: Dictionary, input: Variant) -> void:
 	_shown = false
 	_pick = -1
 	_aim = Vector2.ZERO
-	Server.command("/songwheel list")
+	songs = []
+	Server.command("/songwheel list " + String(e.get("name", "")).strip_edges().get_slice(" ", 0).to_lower())   # (a Banneret has two)
 
 
 ## A button came up: true when it was the wheel's (a tap plays the smart song, a hold plays the one pointed at).
@@ -145,11 +146,10 @@ func _draw() -> void:
 	draw_arc(c, R_OUT, 0.0, TAU, 64, Color(ink, 0.7), 2.0)
 	draw_circle(c, R_IN, Color(0.97, 0.90, 0.72, 0.97))
 	draw_arc(c, R_IN, 0.0, TAU, 48, Color(ink, 0.5), 1.5)
-	var oaths := String(_entry.get("name", "")).to_lower().contains("oath")
-	var brands := String(_entry.get("name", "")).to_lower().contains("brand")
-	var hint := ("VOWS" if oaths else "BRANDS" if brands else "SONGS") if _pick < 0 or _pick >= songs.size() else String(songs[_pick]).to_upper()
+	var kind := String({"oath": "VOWS", "brand": "BRANDS", "court": "THE COURT", "decree": "DECREES", "omen": "OMENS"}.get(String(_entry.get("name", "")).strip_edges().get_slice(" ", 0).to_lower(), "SONGS"))
+	var hint := kind if _pick < 0 or _pick >= songs.size() else String(songs[_pick]).to_upper()
 	if songs.is_empty():
-		hint = "NO VOWS" if oaths else "NO BRANDS" if brands else "NO SONGS"
+		hint = "NO ONE YET" if kind == "THE COURT" else "NO " + kind
 	var hw := font.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 	draw_string(font, c + Vector2(-hw * 0.5, 4), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, red)
 	for i in songs.size():

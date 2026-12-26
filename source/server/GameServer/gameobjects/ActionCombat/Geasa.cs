@@ -496,6 +496,18 @@ namespace DOL.GS
             : $"{o.Vows}, strokes {o.Strokes} (cut {o.Cut}), broken {o.Broken}, fulfilled {o.Fulfilled}, Gae Bulg {o.Bulg}, healed {o.Healed}, struck back {o.Back}, usual blow {o.Blow:0}";
 
         /// <summary>"#GEIS|vows|strokes|state|x|y|z|radius" - state: 0 at peace, 1 in a fight, 2 out of the ford, 3 ruined, 4 the Riastrad.</summary>
+        public static void Rest(GameLiving l)
+        {
+            if (!IsOn(l) || !_oaths.TryGetValue(l, out Oath o))
+                return;
+            o.Vows = 0;
+            o.Strokes = 0;
+            o.Fight = false;
+            o.RuinUntil = o.RiastradUntil = 0;
+            o.Foe = null;
+            Tell(l, o);
+        }
+
         private static void Tell(GameLiving l, Oath o)
         {
             // the spear's own light, for everyone near: gold from three strokes, the riastrad's red

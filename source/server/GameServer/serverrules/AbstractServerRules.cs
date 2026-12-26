@@ -345,6 +345,10 @@ namespace DOL.GS.ServerRules
             if (!defender.IsAlive || !attacker.IsAlive)
                 return false;
 
+            // the Hardcore world's ghosts: they strike no one, and no one strikes them
+            if (Hardcore.On && (attacker is GamePlayer ag && Hardcore.IsGhost(ag) || defender is GamePlayer dg && Hardcore.IsGhost(dg)))
+                return false;
+
             GamePlayer playerAttacker = attacker as GamePlayer;
             GamePlayer playerDefender = defender as GamePlayer;
 

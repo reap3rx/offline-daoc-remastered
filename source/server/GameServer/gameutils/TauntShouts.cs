@@ -34,7 +34,7 @@ namespace DOL.GS
         public static readonly HashSet<eCharacterClass> Fighters = new()
         {
             eCharacterClass.Hero, eCharacterClass.Champion, eCharacterClass.Blademaster,
-            eCharacterClass.Armsman, eCharacterClass.Paladin, eCharacterClass.Mercenary,
+            eCharacterClass.Armsman, eCharacterClass.Paladin, eCharacterClass.Mercenary, eCharacterClass.King, eCharacterClass.HammerHeir,   // (King: the Banneret)
             eCharacterClass.Warrior, eCharacterClass.Thane, eCharacterClass.Berserker, eCharacterClass.Savage, eCharacterClass.Valkyrie,
         };
 

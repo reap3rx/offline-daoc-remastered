@@ -35,6 +35,7 @@ namespace DOL.GS
                     new(eCharacterClass.Cabalist, eRace.Avalonian, eRace.Briton, eRace.Inconnu, eRace.Saracen),
                     new(eCharacterClass.Reaver, eRace.Briton, eRace.Inconnu, eRace.Saracen),
                     new(eCharacterClass.Caliburn, eRace.Briton, eRace.Avalonian, eRace.Saracen),
+                    new(eCharacterClass.King, eRace.Briton, eRace.Avalonian, eRace.Highlander),   // (the Banneret)
                 ],
                 [eRealm.Midgard] =
                 [
@@ -47,6 +48,8 @@ namespace DOL.GS
                     new(eCharacterClass.Spiritmaster, eRace.Kobold, eRace.Norseman),
                     new(eCharacterClass.Shaman, eRace.Kobold, eRace.Troll),
                     new(eCharacterClass.Runemaster, eRace.Dwarf, eRace.Kobold, eRace.Norseman),
+                    new(eCharacterClass.HammerHeir, eRace.Dwarf, eRace.Norseman, eRace.Troll),
+                    new(eCharacterClass.Warlock, eRace.Dwarf, eRace.Kobold, eRace.Norseman),
                     new(eCharacterClass.Bonedancer, eRace.Kobold, eRace.Troll, eRace.Valkyn),
                     new(eCharacterClass.Berserker, eRace.Dwarf, eRace.Norseman, eRace.Troll, eRace.Valkyn),
                     new(eCharacterClass.Savage, eRace.Dwarf, eRace.Kobold, eRace.Norseman, eRace.Troll, eRace.Valkyn),
