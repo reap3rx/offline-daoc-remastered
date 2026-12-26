@@ -77,6 +77,7 @@ namespace DOL.GS
         public const double StingShare = 1.2;           // what an echo struck does to the one who struck it, of the same
         public const double CraftFloor = 0.65;          // (how much of all three is there at Veilcraft 1)
         public const int RushSpeed = 700, RushMaxMs = 900, RushReach = 110, StandOff = 95;
+        public const int SwapChance = 50, SwapAgainMs = 2500, SwapAfterMs = 250, SwapReach = 450, SwapFall = 120;   // (% a time, with every echo out)
         public const int DrawMs = 5000, DrawAgainMs = 1200, DrawReach = 900;
         public const int RageMost = 3, RageMs = 10000;
         public const double RageStep = 0.25, SelfRageStep = 0.35, RageOfHealth = 0.2;   // (never more than a fifth of your health on top)
@@ -109,9 +110,10 @@ namespace DOL.GS
             public double Blow;                                   // your usual blow (a running mean)
             public bool Ready;                                    // the client's figures made once (Warm)
             public long NextStep, NextShatter, NextBewilder, NextVanish;   // (a bot's waits: a player's are its spells')
+            public long NextSwap;
             public int Side, Gen;                                 // (Gen: one more with each new echo, and everyone draws again)
             public string Lit;
-            public int Made, Wasted, Mirrored, Burst, Own, Stung, Drawn, Away, Raged;        // (the prototype's tally: /veil tally)
+            public int Made, Wasted, Mirrored, Burst, Own, Stung, Drawn, Away, Raged, Swapped;        // (the prototype's tally: /veil tally)
         }
 
         /// <summary>What one foe is taken in by: whom of the Veilblade it holds to be the one, its rage, its bewilderment.</summary>
@@ -227,6 +229,17 @@ namespace DOL.GS
             }
         }
 
+        /// <summary>The floor at that spot by them (a slope, a step): their own height where there is no telling.</summary>
+        private static Point3D Floor(GameLiving about, Point2D p)
+        {
+            Zone zone = about.CurrentRegion?.GetZone(p.X, p.Y);
+            var nav = PathfindingProvider.Instance;
+            if (zone != null && nav.IsAvailable && nav.HasNavmesh(zone)
+                && nav.GetClosestPoint(zone, new System.Numerics.Vector3(p.X, p.Y, about.Z), 48, 48, 200, nav.DefaultFilters) is { } g)
+                return new Point3D((int) g.X, (int) g.Y, (int) g.Z);
+            return new Point3D(p.X, p.Y, about.Z);
+        }
+
         /// <summary>An echo of you by your foe (at: there; else round the foe, on the side you aren't).</summary>
         public static EchoNpc Leave(GameLiving l, GameLiving foe, Point3D at, string why)
         {
@@ -235,7 +248,18 @@ namespace DOL.GS
             Veil v = _veils.GetOrCreateValue(l);
             List<EchoNpc> have = Living(l);
             if (have.Count >= EchoesFor(SpecOf(l)))
-                Fade(have.OrderBy(e => e.Until).First());        // (the oldest makes room)
+            {
+                // all there are: none more, the oldest stays on as long as a new one would - and now and then you and one of
+                // them have changed places when it is over (Ryan, 26 Dec 2026: "instead it having a chance to swap places")
+                EchoNpc old = have.OrderBy(e => e.Until).First();
+                old.Until = Math.Max(old.Until, Now + EchoLifeMs);
+                if (Now >= v.NextSwap && Util.Chance(SwapChance))
+                {
+                    v.NextSwap = Now + SwapAgainMs;
+                    new ECSGameTimer(l, _ => { Swap(l, foe); return 0; }, SwapAfterMs);     // (your blow, or your dodge, seen first)
+                }
+                return null;
+            }
             if (at == null)
             {
                 GameLiving about = foe ?? l;
@@ -243,7 +267,7 @@ namespace DOL.GS
                 int turn = (v.Side++ % 3) switch { 0 => 1365, 1 => 2731, _ => 2048 };
                 ushort h = (ushort) (((foe != null ? foe.GetHeading(l) : l.Heading) + turn) % 4096);
                 Point2D p = about.GetPointFromHeading(h, StandOff);
-                at = new Point3D(p.X, p.Y, about.Z);
+                at = Floor(about, p);
             }
             EchoNpc e = Make(l, at, foe, Now + EchoLifeMs);
             if (e == null)
@@ -254,6 +278,31 @@ namespace DOL.GS
             if (foe is GameNPC { Brain: not null } n)
                 n.Brain.NextThinkTick = Now;
             return e;
+        }
+
+        /// <summary>You and one of your echoes have changed places: any of them within reach and on your level, facing your foe.
+        /// Unlike Mist-step it hands nobody over - whoever is after you draws again.</summary>
+        public static bool Swap(GameLiving l, GameLiving foe)
+        {
+            if (!IsOn(l) || !l.IsAlive || l.ObjectState != GameObject.eObjectState.Active || l.IsMezzed || l.IsStunned || l.IsCasting)
+                return false;
+            List<EchoNpc> have = Living(l).Where(e => e.IsWithinRadius(l, SwapReach) && !e.IsWithinRadius(l, 40) && Math.Abs(e.Z - l.Z) <= SwapFall).ToList();
+            if (have.Count == 0)
+                return false;
+            EchoNpc e = have[Util.Random(0, have.Count - 1)];
+            foe = There(foe) ? foe : null;
+            var mine = new Point3D(l.X, l.Y, l.Z);
+            var its = new Point3D(e.X, e.Y, e.Z);
+            long until = e.Until;
+            Fade(e);
+            if (!l.MoveTo(l.CurrentRegionID, its.X, its.Y, its.Z, foe != null ? its.GetHeading(foe) : l.Heading))
+                return false;
+            Make(l, mine, foe, until);
+            Veil v = _veils.GetOrCreateValue(l);
+            v.Swapped++;
+            v.Gen++;
+            Log($"{l.Name} and an echo have changed places");
+            return true;
         }
 
         private static EchoNpc Make(GameLiving l, Point3D at, GameLiving foe, long until)
@@ -616,7 +665,7 @@ namespace DOL.GS
         }
 
         public static string Tally(GameLiving l) => !_veils.TryGetValue(l, out Veil v) ? "no veil"
-            : $"echoes {v.Made}, blows wasted on them {v.Wasted}, your damage {v.Own}, theirs {v.Mirrored}, bursts {v.Burst}, stung {v.Stung}, lots drawn {v.Drawn} of them away from you {v.Away}, rage taken {v.Raged}";
+            : $"echoes {v.Made}, blows wasted on them {v.Wasted}, your damage {v.Own}, theirs {v.Mirrored}, bursts {v.Burst}, stung {v.Stung}, lots drawn {v.Drawn} of them away from you {v.Away}, rage taken {v.Raged}, places changed {v.Swapped}";
 
         private static void Near(GameLiving at, string s)
         {

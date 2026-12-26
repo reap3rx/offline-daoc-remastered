@@ -75,6 +75,13 @@ func rebind(st: NpcState) -> void:
 	_shown_mode = -1
 	pending = 0.0
 	set_rage(0, 0)
+	sitting = false                                        # (the last one's: its seat, its pose)
+	pose = ""
+	if anim:                                               # (whatever it was in the middle of: from the start, no blend)
+		anim.clear_queue()
+		anim.stop()
+	if model is Fig3Figure:
+		(model as Fig3Figure).jumped()
 	process_mode = Node.PROCESS_MODE_INHERIT
 	visible = true
 
@@ -1114,7 +1121,7 @@ func _process_view(delta: float, cam: Camera3D) -> void:
 				return                                     # play_death() holds the last frame
 		if swim:
 			clip = "swim"                                  # swimming, still or moving (as you: Player)
-		elif sitting and clip == "idle" and anim.has_animation("sit_idle"):
+		elif sitting and not spawn.has("echo_of") and clip == "idle" and anim.has_animation("sit_idle"):
 			clip = "sit_idle"                              # at a campfire
 		var fig: Fig3Figure = model as Fig3Figure if model is Fig3Figure else null
 		var was := String(anim.current_animation)

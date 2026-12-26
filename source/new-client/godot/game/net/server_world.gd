@@ -442,6 +442,7 @@ const EchoMist := preload("res://game/npcs/echo_mist.gd")
 var _echo_views: Array = []
 var _gathering := {}                     # echoes just made: shown gathering as soon as they stand (when told)
 const ECHO_VIEWS := 4
+var _gathered_by := {}                   # a maker's own mist, once for several echoes at a time
 
 
 func _park(oid: int, st: NpcState) -> void:
@@ -1169,11 +1170,28 @@ func _blade(oid: int, magic: int) -> void:
 func update_views(max_build: int) -> void:
 	super.update_views(max_build)
 	_objects_ready()
+	# an echo fights from the moment it is there: in its maker's own stance, never at ease, never in a seat or a saddle that
+	# someone before it with its object id had
+	for oid in echoes:
+		var hst: NpcState = by_oid.get(oid)
+		if hst:
+			hst.combat_until = Time.get_ticks_msec() + 2000
+			hst.ride_clip = ""
+			_mounts.erase(oid)
+			_riders.erase(oid)
+			_poses.erase(oid)
 	for oid in _gathering.keys():
 		var est: NpcState = by_oid.get(oid)
 		var ev := est.view as Npc if est and is_instance_valid(est.view) else null
 		if ev and ev.visible:
 			EchoMist.gather(self, ev.global_position)
+			# (and over its maker, the same: which of them is new nobody can say - Ryan, 26 Dec 2026)
+			var maker: Node = player if int(echoes.get(oid, 0)) == Server.me_oid else _view_of(int(echoes.get(oid, 0)))
+			if maker is Node3D and is_instance_valid(maker) and (maker as Node3D).visible \
+					and (maker as Node3D).global_position.distance_to(ev.global_position) > 0.6 \
+					and Time.get_ticks_msec() - int(_gathered_by.get(maker.get_instance_id(), -9999)) > 300:
+				_gathered_by[maker.get_instance_id()] = Time.get_ticks_msec()
+				EchoMist.gather(self, (maker as Node3D).global_position)
 			SpellFx.sound(player.sounds if int(echoes.get(oid, 0)) == Server.me_oid and player else _sounds_of(ev), EchoMist.GATHER_SOUND, "hit")
 			_gathering.erase(oid)
 		elif Time.get_ticks_msec() - int(_gathering[oid]) > 2000:

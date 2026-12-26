@@ -468,6 +468,12 @@ func stop_clip_for(move: String, at: float, into := "idle") -> String:
 	return _stop_clip(race, move, foot, into)
 
 
+## It is somewhere else all at once (Sway.jumped).
+func jumped() -> void:
+	for x in find_children("Sway", "SkeletonModifier3D", true, false):
+		(x as Node).call("jumped")
+
+
 ## Where a start begins `move` (its passing pose); -1: from the start as before.
 func start_phase(move: String) -> float:
 	if not sway_on:
@@ -4686,6 +4692,34 @@ class Sway extends SkeletonModifier3D:
 	var _g_val: Array[float] = [-INF, -INF]                      # what it was, and how long ago
 	var _g_age: Array[float] = [1.0, 1.0]
 
+	## The figure is somewhere else all at once, or worn by someone else (a Veilblade's echo made of the last one's figure):
+	## nothing of where it was is left in it - the feet least of all, planted there still, the legs dragged out from under
+	## the body so that it sat (Ryan, 26 Dec 2026: "they currently spawn sitting down, and only stand up when you attack").
+	func jumped() -> void:
+		_last = Vector3.INF
+		_vel = Vector3.ZERO
+		_vel_s = Vector3.ZERO
+		_vel_dt = 0.0
+		_fwd_v = 0.0
+		_lean = 0.0
+		_lean_v = 0.0
+		_yaw = INF
+		_om = 0.0
+		_bank = 0.0
+		_bank_v = 0.0
+		_lag_v = PackedFloat32Array([0.0, 0.0, 0.0])
+		_planted = false
+		_ik_w = 0.0
+		_brake_clip = ""
+		for k in 2:
+			_st[k] = -1.0
+			_ik_d[k] = 0.0
+			_g_at[k] = Vector3.INF
+			_g_val[k] = -INF
+			_g_age[k] = 1.0
+		if fig and fig._cloth:
+			fig._cloth.jumped()
+
 	## How far the hair (this material's meshes) hangs below the head bone, in metres (its wispy ends: the last few cm).
 	func _measure_len(sk: Skeleton3D, hm: ShaderMaterial) -> float:
 		var hb := sk.find_bone("Bip01 Head")
@@ -4772,6 +4806,8 @@ class Sway extends SkeletonModifier3D:
 				_last = pos
 				if _vel.length() > 25.0:
 					_vel = Vector3.ZERO                        # (a teleport, a zone change)
+					_planted = false                           # (its feet with it: left planted they dragged the legs after it)
+					_ik_w = 0.0
 					if fig._cloth:
 						fig._cloth.jumped()
 		# (and smoothed: a move lands 2 or 3 frames after the last, so even between moves it reads +-25 %)

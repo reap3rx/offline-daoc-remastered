@@ -27,6 +27,9 @@ namespace DOL.GS.Commands
                 case "add":
                     Echoes.Leave(p, p.TargetObject as GameLiving, null, "command");
                     return;
+                case "swap":
+                    Echoes.Swap(p, p.TargetObject as GameLiving);
+                    return;
                 case "step":
                     Say(p, Echoes.Step(p) ? "Mist-step." : "There's no room to step.");
                     return;
