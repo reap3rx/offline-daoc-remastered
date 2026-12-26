@@ -469,6 +469,8 @@ namespace DOL.GS.ServerRules
                 // pet, so the last rule below kept every monster off it and it never drew a blow (claude 2026-12-24).
                 if (npcDefender is IDecoy)
                     return true;
+                if (Echoes.Bewildered(npcAttacker, npcDefender))   // (a Veilblade's Bewilder: they strike at each other)
+                    return true;
 
                 // Pets and bots can attack everything.
                 if (npcAttacker is GameSummonedPet || npcAttacker.Brain is ControlledMobBrain || npcAttacker.Brain is BotBrain)

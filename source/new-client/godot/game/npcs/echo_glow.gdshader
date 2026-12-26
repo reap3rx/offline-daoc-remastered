@@ -1,5 +1,5 @@
-// A Veilblade's echo: your own figure, whole, with mist drawn over it - thin and drifting upward, gathering toward the
-// silhouette and thickest at the feet - so you can tell it from yourself and it still reads as you.
+// What an echo enraged (Npc.set_rage): heat drawn over the whole figure, thin and drifting upward, gathering toward the
+// silhouette. (Made as the mist over a Veilblade's echoes, until they became solid.)
 shader_type spatial;
 render_mode blend_mix, unshaded, depth_draw_never, cull_back, shadows_disabled;
 

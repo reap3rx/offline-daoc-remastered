@@ -34,7 +34,7 @@ namespace DOL.GS.Commands
                     Say(p, $"Shatter: {Echoes.Shatter(p)}.");
                     return;
                 case "bewilder":
-                    Say(p, $"Bewilder: {Echoes.Bewilder(p)} fooled.");
+                    Say(p, $"Bewilder: {Echoes.Bewilder(p)} bewildered.");
                     return;
                 case "vanish":
                     Say(p, Echoes.Vanish(p) ? "Feth Fiada." : "You have no echoes to spend.");

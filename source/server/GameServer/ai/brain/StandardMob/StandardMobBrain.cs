@@ -528,7 +528,7 @@ namespace DOL.AI.Brain
             if (newTarget == null)
                 return;
 
-            newTarget = Echoes.Seen(Body, newTarget);          // (taken in by a Veilblade's echo)
+            newTarget = Echoes.Seen(Body, newTarget);          // (a Veilblade: which of its bodies)
 
             if (Body.TargetObject == null)
             {

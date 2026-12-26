@@ -7,7 +7,7 @@ const Fx := preload("res://game/combat/spell_remaster.gd")
 const LIFE := 0.9
 const MIST := Color(0.8, 0.93, 0.9)
 const WRUNG := Color(0.72, 0.5, 1.0)
-const GATHER_SOUND := 15                     # (the client's air spell: its hit, a soft rush)
+const GATHER_SOUND := 27                     # (Ryan, 26 Dec 2026: "one of the more mind coded sounds, like the mez sound": the mesmerize spells' own)
 const STING_FX := 901                        # Confuse Mind: the client's swirl about the head, and its sound
 
 

@@ -374,7 +374,7 @@ namespace DOL.GS
                 Banneret.OnBlow(_owner, attackData);           // (a Banneret's chains bring the court nearer)
                 Brands.OnBlow(_owner, attackData);             // (a Caliburn's blade gives its magic)
                 Geasa.OnBlow(_owner, attackData);              // (a Geisbound's vow)
-                Echoes.OnBlow(_owner, attackData);             // (a Veilblade's echoes strike with it)
+                Echoes.OnBlow(_owner, attackData);             // (a Veilblade's echoes: their share of it)
             }
             else
             {
@@ -385,6 +385,8 @@ namespace DOL.GS
                 if (attackData.AttackResult is eAttackResult.Blocked)
                     target.OnArmorHit(attackData, target.ActiveLeftWeapon);
             }
+
+            Echoes.OnSwing(_owner, attackData);                    // (hit or miss, a Veilblade's echoes swing as it does)
 
             if (_target is GameLiving livingTarget && livingTarget.effectListComponent.ContainsEffectForEffectType(eEffect.ReflexAttack))
                 HandleReflexAttack(_owner, attackData.Target, attackData.AttackResult, _interval);

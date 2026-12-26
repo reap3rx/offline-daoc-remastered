@@ -64,7 +64,7 @@ namespace DOL.GS.ServerRules
 				{
 					// Allow confused NPCs to attack realm mates.
 					// Pets can't attack their owner however, since attacker == defender.
-					if (npcAttacker.IsConfused)
+					if (npcAttacker.IsConfused || Echoes.Bewildered(npcAttacker, defender))
 						return true;
 
 					// If the NPC is neutral, delegate to `FactionMgr`.

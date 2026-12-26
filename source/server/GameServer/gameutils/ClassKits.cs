@@ -111,13 +111,13 @@ namespace DOL.GS
                 cast: 2.5, recast: 30, effect: 5371, icon: 5371, group: 97025, desc: "A wave of lullaby that mesmerizes what stands in front of you."));
 
             // ---- Veilblade (Echoes.cs): free of power, paid in echoes
-            Add(Echoes.Spec, 5, Db(97900, "Mist-step", "MistStep", "Self", recast: 8, icon: 4551, group: 97900,
-                desc: "Change places with an echo - the one behind your foe first. With none, a short step through the mist."));
-            Add(Echoes.Spec, 10, Db(97901, "Shatter", "EchoShatter", "Self", recast: 12, icon: 4221, group: 97901,
+            Add(Echoes.Spec, Echoes.StepAt, Db(97900, "Mist-step", "MistStep", "Self", recast: 8, icon: 4551, group: 97900,
+                desc: "Change places with an echo - the one behind your foe first. It takes on whoever was after you. With none, a short step through the mist."));
+            Add(Echoes.Spec, Echoes.ShatterAt, Db(97901, "Shatter", "EchoShatter", "Self", recast: 10, icon: 4221, group: 97901,
                 desc: "Every echo rushes your target and bursts on it. It grows with Veilcraft."));
-            Add(Echoes.Spec, 20, Db(97902, "Bewilder", "EchoBewilder", "Self", recast: 25, icon: 4421, group: 97902,
-                desc: "Every echo cries out: the foes around it turn on it for a few seconds."));
-            Add(Echoes.Spec, 25, Db(97903, "Feth Fiada", "FethFiada", "Self", recast: 60, icon: 4161, group: 97903,
+            Add(Echoes.Spec, Echoes.BewilderAt, Db(97902, "Bewilder", "EchoBewilder", "Self", recast: 25, icon: 4421, group: 97902,
+                desc: "Every echo cries out: the foes around them strike at each other for a few seconds, whoever they were after. Bosses turn on the echoes instead."));
+            Add(Echoes.Spec, Echoes.VanishAt, Db(97903, "Feth Fiada", "FethFiada", "Self", recast: 60, icon: 4161, group: 97903,
                 desc: "The mist takes you: every echo is spent, and nothing can find you for a moment, longer for each."));
 
             // ---- Geisbound (Geasa.cs): free of power, bound by vows

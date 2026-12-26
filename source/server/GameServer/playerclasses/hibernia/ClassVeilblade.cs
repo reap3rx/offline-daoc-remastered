@@ -6,7 +6,7 @@
  * they strike with it, monsters take them for it, and it spends them - to change places, to burst, to bewilder, to vanish.
  * Low health and no shield: hard to pin down, weak in a long fight against one great foe.
  *
- * Skill lines: Piercing, Veilcraft (how many echoes, how well they fool, the four abilities), Parry.
+ * Skill lines: Piercing, Veilcraft (how many echoes, how hard they strike and burst, the four abilities), Parry.
  */
 using System.Collections.Generic;
 using DOL.GS.Realm;
@@ -31,8 +31,8 @@ namespace DOL.GS.PlayerClass
 			m_secondaryStat = eStat.QUI;
 			m_tertiaryStat = eStat.CON;
 			m_manaStat = eStat.UNDEFINED;
-			m_wsbase = 400;
-			m_baseHP = 760;
+			m_wsbase = 285;                          // (the weakest arm of all who fight hand to hand: the echoes are its damage)
+			m_baseHP = 720;
 		}
 
 		public override eClassType ClassType => eClassType.Hybrid;

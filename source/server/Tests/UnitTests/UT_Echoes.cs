@@ -4,33 +4,44 @@ using NUnit.Framework;
 
 namespace DOL.GS.Tests;
 
-/// <summary>The Veilblade's echoes (prototype, 2026-12-24): the tougher the monster, the less it is taken in.</summary>
+/// <summary>The Veilblade's echoes (2026-12-24; made over 2026-12-26): one of its bodies holds each foe, and striking the wrong one costs.</summary>
 [TestFixture]
 public class UT_Echoes
 {
     [Test]
-    public void TougherMonstersAreFooledLessAndForLess()
-    {
-        for (sbyte t = MonsterTiers.Green; t < MonsterTiers.Purple; t++)
-        {
-            Assert.That(Echoes.FooledMs((sbyte) (t + 1)), Is.LessThan(Echoes.FooledMs(t)), $"time, con {t + 1}");
-            Assert.That(Echoes.FooledChance((sbyte) (t + 1), 1), Is.LessThan(Echoes.FooledChance(t, 1)), $"chance, con {t + 1}");
-        }
-        Assert.That(Echoes.FooledMs(MonsterTiers.Purple), Is.Zero, "bosses never");
-        Assert.That(Echoes.FooledMs(MonsterTiers.Grey), Is.EqualTo(Echoes.FooledMs(MonsterTiers.Green)));
-    }
-
-    [Test]
-    public void ThreeEchoesAddUnderAQuarterOfYourDamage() =>
-        Assert.That(Echoes.MaxEchoes * Echoes.MirrorShare, Is.LessThan(0.25));
-
-    [Test]
     public void VeilcraftGrowsIt()
     {
         Assert.That(new[] { 1, 14, 15, 29, 30, 50 }.Select(Echoes.EchoesFor), Is.EqualTo(new[] { 1, 1, 2, 2, 3, 3 }));
-        Assert.That(Echoes.ShatterFor(50), Is.EqualTo(2 * Echoes.ShatterFor(0)).Within(1e-9));
-        Assert.That(Echoes.FooledAgainMs(50), Is.LessThan(Echoes.FooledAgainMs(1)));
-        Assert.That(Echoes.FooledChance(MonsterTiers.Purple, 50), Is.Zero, "bosses never");
+        Assert.That(Echoes.ShatterFor(50), Is.GreaterThan(Echoes.ShatterFor(1)));
+        Assert.That(Echoes.MirrorFor(50), Is.EqualTo(Echoes.MirrorShare).Within(1e-9));
+        Assert.That(Echoes.ShatterAt, Is.LessThanOrEqualTo(5), "it carries the class from the start");
+    }
+
+    [Test]
+    public void RageIsBounded()
+    {
+        Assert.That(Echoes.RageFactor(0, 100, 1000), Is.EqualTo(1));
+        Assert.That(Echoes.RageFactor(1, 100, 1000), Is.EqualTo(1 + Echoes.RageStep).Within(1e-9));
+        Assert.That(Echoes.RageFactor(9, 100, 1000), Is.EqualTo(Echoes.RageFactor(Echoes.RageMost, 100, 1000)));
+        Assert.That(1000 * (Echoes.RageFactor(3, 1000, 500) - 1), Is.EqualTo(500 * Echoes.RageOfHealth).Within(1e-6), "never more than a fifth of your health on top");
+        Assert.That(Echoes.RageFactor(3, 0, 500), Is.EqualTo(1));
+    }
+
+    [Test]
+    public void GreatOnesAreBewilderedForLess()
+    {
+        Assert.That(Echoes.BewilderFor(MonsterTiers.Yellow, true, 50), Is.EqualTo(Echoes.GreatMs));
+        Assert.That(Echoes.BewilderFor(MonsterTiers.Purple, false, 50), Is.EqualTo(Echoes.GreatMs));
+        Assert.That(Echoes.BewilderFor(MonsterTiers.Yellow, false, 50), Is.GreaterThan(Echoes.BewilderFor(MonsterTiers.Red, false, 50)));
+    }
+
+    [Test]
+    public void ItsOwnArmIsTheWeakest()
+    {
+        static int Ws(CharacterClassBase c) => c.WeaponSkillBase;
+        int mine = Ws(new DOL.GS.PlayerClass.ClassVeilblade());
+        foreach (CharacterClassBase c in new CharacterClassBase[] { new DOL.GS.PlayerClass.ClassBlademaster(), new DOL.GS.PlayerClass.ClassChampion(), new DOL.GS.PlayerClass.ClassHammerHeir(), new DOL.GS.PlayerClass.ClassBanneret() })
+            Assert.That(mine, Is.LessThan(Ws(c)), c.GetType().Name);
     }
 
     [Test]
@@ -56,6 +67,8 @@ public class UT_Echoes
     {
         Assert.That(Echoes.StingFor(5, 1), Is.GreaterThanOrEqualTo(2), "felt from the first level");
         Assert.That(Echoes.StingFor(200, 50), Is.GreaterThan(Echoes.StingFor(200, 1)), "Veilcraft sharpens it");
-        Assert.That(Echoes.StingFor(200, 50), Is.LessThan(200), "never a whole blow");
+        Assert.That(Echoes.StingFor(200, 50), Is.LessThan(300), "its maker's blow is a light one: never much more than that");
+        Assert.That(Echoes.StingFor(200, 50, 3), Is.GreaterThan(Echoes.StingFor(200, 50)), "in a rage, the harder");
+        Assert.That(Echoes.StingFor(200, 50, 9), Is.EqualTo(Echoes.StingFor(200, 50, 3)));
     }
 }

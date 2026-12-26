@@ -135,6 +135,8 @@ namespace DOL.GS.PacketHandler
 			if (npc is GameBot && NewClient.Is(m_gameClient.Player))
 				NewClient.Send(m_gameClient.Player, "#BOT|" + npc.ObjectID);
 			// a Veilblade's echo: whose it is, so the client puts its maker's own face on it (Echoes.cs)
+			if (npc is EchoNpc { Of: GameBot } && NewClient.Is(m_gameClient.Player))
+				NewClient.Send(m_gameClient.Player, "#BOT|" + npc.ObjectID);
 			if (npc is EchoNpc { Of: not null } echo && NewClient.Is(m_gameClient.Player))
 				NewClient.Send(m_gameClient.Player, $"#ECHO|{npc.ObjectID}|{echo.Of.ObjectID}");
 			if (npc is Banneret.CourtNpc)
@@ -260,10 +262,11 @@ namespace DOL.GS.PacketHandler
 					}
 
 					// Enemy-realm gamebots: race and realm rank title, never the real name (goal 12).
-					if (AutonomousNameMask.Hides(m_gameClient.Player, npc))
+					GameNPC known = npc is EchoNpc { Of: GameBot maker } ? maker : npc;   // (its echoes go by the same)
+					if (AutonomousNameMask.Hides(m_gameClient.Player, known))
 					{
-						name = AutonomousNameMask.RaceName(m_gameClient.Player, (GameBot)npc);
-						guildName = AutonomousNameMask.RankTitle(m_gameClient.Player, (GameBot)npc);
+						name = AutonomousNameMask.RaceName(m_gameClient.Player, (GameBot)known);
+						guildName = AutonomousNameMask.RankTitle(m_gameClient.Player, (GameBot)known);
 					}
 
 					ReadOnlySpan<char> nameSpan = name;

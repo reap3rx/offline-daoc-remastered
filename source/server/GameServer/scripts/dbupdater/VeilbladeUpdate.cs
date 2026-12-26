@@ -61,6 +61,15 @@ namespace DOL.GS.DatabaseUpdate
                         BonusToDefense = s.BonusToDefense, TwoHandAnimation = s.TwoHandAnimation, RandomProc = s.RandomProc, ArmorHitLocation = s.ArmorHitLocation,
                     });
             }
+            // (Ryan, 26 Dec 2026: a positional style earlier in Piercing - Glancing Veil, from the side, at 3; Silver Needle at 10 for it)
+            foreach (var (style, from, to) in new[] { (279, 10, 3), (280, 12, 10) })
+                foreach (DbStyle s in DOLDB<DbStyle>.SelectObjects(DB.Column("ClassId").IsEqualTo(Id).And(DB.Column("ID").IsEqualTo(style))))
+                    if (s.SpecLevelRequirement == from)
+                    {
+                        s.SpecLevelRequirement = to;
+                        GameServer.Database.SaveObject(s);
+                        n++;
+                    }
             if (DOLDB<DbClassXRealmAbility>.SelectObject(DB.Column("CharClass").IsEqualTo(Id)) == null)
                 foreach (string key in DOLDB<DbClassXRealmAbility>.SelectObjects(DB.Column("CharClass").IsEqualTo((int) eCharacterClass.Blademaster)).Select(r => r.AbilityKey).Distinct().ToList())
                     n += Add(new DbClassXRealmAbility { CharClass = Id, AbilityKey = key });

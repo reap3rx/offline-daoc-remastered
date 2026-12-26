@@ -496,39 +496,40 @@ namespace DOL.GS
         static int VeilLine()
         {
             const int B = (int) eCharacterClass.Veilblade;
+            const double Own = 0.75;                    // (Ryan, 26 Dec 2026: its damage is to come from the echoes)
             const string echo = " Leaves an echo.";
             int[] none = new int[0];
             int n = 0;
-            n += Reshape(B, 275, "Quicksilver", 0, 0, 0, growth: 0.45, hit: 5, def: 0, end: 8, procs: none);
+            n += Reshape(B, 275, "Quicksilver", 0, 0, 0, growth: 0.45 * Own, hit: 5, def: 0, end: 8, procs: none);
             About(B, 275, "A quick clean thrust.");
-            n += Reshape(B, 276, "Whisper at the Back", 2, 0, 0, growth: 0.6, hit: 10, def: 0, end: 8, procs: new[] { SmallBleed });
+            n += Reshape(B, 276, "Whisper at the Back", 2, 0, 0, growth: 0.6 * Own, hit: 10, def: 0, end: 8, procs: new[] { SmallBleed });
             About(B, 276, "From behind: a bleeding sting." + echo);
-            n += Reshape(B, 277, "Mist Flurry", 0, 0, 0, growth: 0.45, hit: 10, def: 0, end: 15, procs: none);
+            n += Reshape(B, 277, "Mist Flurry", 0, 0, 0, growth: 0.45 * Own, hit: 10, def: 0, end: 15, procs: none);
             CleaveAt(B, 277, CleaveArc, CleaveExtra, CleaveFactor);
             About(B, 277, "A flurry of thrusts: also hits up to two more enemies in front of you (70% of the blow).");
-            n += Reshape(B, 278, "Second Shadow", 0, 276, 7, growth: 0.8, hit: 10, def: 0, end: 10, procs: none);
+            n += Reshape(B, 278, "Second Shadow", 0, 276, 7, growth: 0.8 * Own, hit: 10, def: 0, end: 10, procs: none);
             About(B, 278, "Follows Whisper at the Back: a second blade out of nowhere." + echo);
-            n += Reshape(B, 279, "Glancing Veil", 2, 1, 0, growth: 0.55, hit: 10, def: 10, end: 10, procs: new[] { HamSnare });
+            n += Reshape(B, 279, "Glancing Veil", 2, 1, 0, growth: 0.55 * Own, hit: 10, def: 10, end: 10, procs: new[] { HamSnare });
             About(B, 279, "From the side: a thrust that snares it for 8 seconds." + echo);
-            n += Reshape(B, 280, "Silver Needle", 0, 0, 0, growth: 0.55, hit: 5, def: 0, end: 12, procs: none);
+            n += Reshape(B, 280, "Silver Needle", 0, 0, 0, growth: 0.55 * Own, hit: 5, def: 0, end: 12, procs: none);
             About(B, 280, "A deep thrust.");
-            n += Reshape(B, 281, "Where I Was", 1, 0, 4, growth: 0.8, hit: 15, def: 5, end: 5, procs: none);
+            n += Reshape(B, 281, "Where I Was", 1, 0, 4, growth: 0.8 * Own, hit: 15, def: 5, end: 5, procs: none);
             About(B, 281, "After you evade: it struck where you were; you strike where it is.");
-            n += Reshape(B, 282, "Needle's Twin", 0, 280, 7, growth: 0.65, hit: 10, def: 0, end: 10, procs: none);
+            n += Reshape(B, 282, "Needle's Twin", 0, 280, 7, growth: 0.65 * Own, hit: 10, def: 0, end: 10, procs: none);
             About(B, 282, "Follows Silver Needle: the same thrust from two hands." + echo);
-            n += Reshape(B, 283, "Shroud Cut", 2, 1, 0, growth: 0.65, hit: 10, def: 0, end: 10, procs: new[] { Stagger });
+            n += Reshape(B, 283, "Shroud Cut", 2, 1, 0, growth: 0.65 * Own, hit: 10, def: 0, end: 10, procs: new[] { Stagger });
             About(B, 283, "From the side: staggers it for 2 seconds." + echo);
-            n += Reshape(B, 284, "Empty Air", 1, 0, 4, growth: 0.85, hit: 15, def: 10, end: 5, procs: new[] { Dazed });
+            n += Reshape(B, 284, "Empty Air", 1, 0, 4, growth: 0.85 * Own, hit: 15, def: 10, end: 5, procs: new[] { Dazed });
             About(B, 284, "After you evade: it is left dazed, striking at nothing.");
-            n += Reshape(B, 285, "Laughter in the Mist", 0, 281, 7, growth: 0.88, hit: 10, def: 10, end: 10, procs: none);
+            n += Reshape(B, 285, "Laughter in the Mist", 0, 281, 7, growth: 0.88 * Own, hit: 10, def: 10, end: 10, procs: none);
             About(B, 285, "Follows Where I Was." + echo);
-            n += Reshape(B, 286, "Three of Me", 0, 282, 7, growth: 0.8, hit: 20, def: 10, end: 8, procs: none);
+            n += Reshape(B, 286, "Three of Me", 0, 282, 7, growth: 0.8 * Own, hit: 20, def: 10, end: 8, procs: none);
             About(B, 286, "Follows Needle's Twin." + echo);
-            n += Reshape(B, 287, "Torn Shroud", 0, 283, 7, growth: 0.88, hit: 15, def: 5, end: 8, procs: new[] { TailBleed });
+            n += Reshape(B, 287, "Torn Shroud", 0, 283, 7, growth: 0.88 * Own, hit: 15, def: 5, end: 8, procs: new[] { TailBleed });
             About(B, 287, "Follows Shroud Cut: a bleeding wound." + echo);
-            n += Reshape(B, 288, "The Wrong One", 0, 284, 7, growth: 0.85, hit: 10, def: 0, end: 10, procs: none);
+            n += Reshape(B, 288, "The Wrong One", 0, 284, 7, growth: 0.85 * Own, hit: 10, def: 0, end: 10, procs: none);
             About(B, 288, "Follows Empty Air." + echo);
-            n += Reshape(B, 289, "All of Us", 0, 288, 7, growth: 0.95, hit: 15, def: 5, end: 12, procs: none);
+            n += Reshape(B, 289, "All of Us", 0, 288, 7, growth: 0.95 * Own, hit: 15, def: 5, end: 12, procs: none);
             About(B, 289, "Follows The Wrong One: every echo you have strikes with it at twice its strength." + echo);
             return n;
         }

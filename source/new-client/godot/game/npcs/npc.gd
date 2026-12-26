@@ -74,6 +74,7 @@ func rebind(st: NpcState) -> void:
 	_action_left = 0.0
 	_shown_mode = -1
 	pending = 0.0
+	set_rage(0, 0)
 	process_mode = Node.PROCESS_MODE_INHERIT
 	visible = true
 
@@ -241,8 +242,8 @@ func _build_model() -> void:
 	_lod = AnimLod.new(self, model, anim)                # manual stepping by distance / screen, shadow cut-off
 	if int(spawn.flags) & FLAG_GHOST and model:
 		ghost_look(model, model is Fig3Figure)            # a race figure: its own parts, one see-through layer
-	if spawn.has("echo_of") and model:
-		echo_look(model)
+	if spawn.has("echo_of") and int(spawn.echo_of) == Server.me_oid:
+		echo_mark()
 	tb = _pb("sounds+anim", tb)
 	_attach_effects()
 	_pb("effects", tb)
@@ -466,10 +467,6 @@ func _hang_weapons(drawn: bool) -> void:
 		BladeLight.light(_weapon_nodes, brand_lit)
 	if hammer_out:
 		set_hammer_out(true)
-	if spawn.has("echo_of"):
-		for w in _weapon_nodes:
-			if is_instance_valid(w):
-				echo_look(w as Node3D)
 	if int(spawn.get("flags", 0)) & FLAG_GHOST:                # a spirit's weapons are as ghostly as it is
 		for w in _weapon_nodes:
 			if is_instance_valid(w):
@@ -553,16 +550,60 @@ func _dress(f: Fig3Figure) -> void:
 static var _ghost_glow: ShaderMaterial
 
 
-## A Veilblade's echo: the figure as it is, mist over it (echo_glow.gdshader).
-static var _echo_mist: ShaderMaterial
+## A Veilblade's echo is as solid as its maker, and nothing about it tells which is which (Ryan, 26 Dec 2026: "each Veilblade
+## clone loses its transparency ... if I'm of another faction it'll be easy for me to pick out the Veilblade"). Only the
+## maker's own screen has a small mark over each: the HUD's own echo stone.
+func echo_mark() -> void:
+	if has_node("EchoMark"):
+		return
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for p in [Vector3(0, 0.075, 0), Vector3(0.05, 0, 0), Vector3(-0.05, 0, 0), Vector3(-0.05, 0, 0), Vector3(0.05, 0, 0), Vector3(0, -0.075, 0)]:
+		st.add_vertex(p)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	m.albedo_color = Color(0.72, 0.95, 0.88, 0.6)
+	var mi := MeshInstance3D.new()
+	mi.name = "EchoMark"
+	mi.mesh = st.commit()
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	mi.position = Vector3(0, height + 0.22, 0)
 
-static func echo_look(m: Node3D) -> void:
-	if _echo_mist == null:
-		_echo_mist = ShaderMaterial.new()
-		_echo_mist.shader = load("res://game/npcs/echo_glow.gdshader")
-	for mi in m.find_children("*", "MeshInstance3D", true, false):
-		if not String(mi.name).to_lower().contains("hair"):      # (strands: the mist drew their whole cards)
-			(mi as MeshInstance3D).material_overlay = _echo_mist
+
+## Enraged by an echo it struck (ServerWorld "#RAGE"): red heat over it, more with each, until its next blow at the
+## Veilblade or its time is up.
+static var _rage_mats: Array = []
+var _rage := 0
+var _rage_no := 0
+
+func set_rage(much: int, ms: int) -> void:
+	_rage_no += 1
+	much = clampi(much, 0, 3)
+	if much != _rage and model:
+		while _rage_mats.size() < 4:
+			var mat := ShaderMaterial.new()
+			mat.shader = load("res://game/npcs/echo_glow.gdshader")
+			mat.set_shader_parameter("mist", Color(0.85, 0.05, 0.0))
+			mat.set_shader_parameter("body", 0.015 + 0.03 * _rage_mats.size())
+			mat.set_shader_parameter("rim", 0.5 + 0.3 * _rage_mats.size())
+			_rage_mats.append(mat)
+		for mi in model.find_children("*", "MeshInstance3D", true, false):
+			var g := mi as MeshInstance3D
+			if String(g.name).to_lower().contains("hair"):
+				continue
+			if g.material_overlay == null or _rage_mats.has(g.material_overlay):
+				g.material_overlay = _rage_mats[much] if much > 0 else null
+		_rage = much
+	if much > 0:
+		var no := _rage_no
+		await get_tree().create_timer(ms / 1000.0).timeout
+		if is_instance_valid(self) and _rage_no == no:
+			set_rage(0, 0)
 
 
 static var _ghost_shaders := {}                 # a Catacombs figure shader -> [its depth pass, its see-through pass]

@@ -3079,6 +3079,7 @@ namespace DOL.GS
 			// controlled-brain contract for companion commands; treating every such
 			// NPC as a pet turned autonomous kills into killer=null and skipped the
 			// complete XP/loot reward path.
+			killer = Echoes.Doer(killer, this);
 			if (killer is GameNPC pet && pet.Brain is IControlledBrain petBrain &&
 				petBrain.GetLivingOwner() is GameLiving livingOwner)
 			{

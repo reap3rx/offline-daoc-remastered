@@ -511,6 +511,8 @@ func _unpark(oid: int, st: NpcState) -> void:
 		return
 	if echoes.has(oid):
 		st.spawn["echo_of"] = int(echoes[oid])
+		if int(echoes[oid]) == Server.me_oid:                # (your own: no name over it - a small mark, only for you)
+			st.spawn["flags"] = int(st.spawn.get("flags", 0)) | Npc.FLAG_DONTSHOWNAME
 		while not _echo_views.is_empty():
 			var ev = _echo_views.pop_back()
 			if not is_instance_valid(ev):
@@ -1515,6 +1517,12 @@ func _message(d: Dictionary) -> void:
 			var tall := float(wv.get("height")) if wv is Npc else 1.8
 			EchoMist.sting(self, _head_of(wv, tall), tall)
 			SpellFx.land(EchoMist.STING_FX, wv, tall, player.sounds if player else null, false, true, true)
+		return
+	if String(d.text).begins_with("#RAGE|"):              # enraged by an echo it struck: oid|how much (0: over)|ms (Echoes.SetRage)
+		var rg := String(d.text).substr(6).split("|")
+		var rv: Node = _view_of(int(rg[0])) if rg.size() >= 3 else null
+		if rv is Npc and is_instance_valid(rv):
+			(rv as Npc).set_rage(int(rg[1]), int(rg[2]))
 		return
 	if String(d.text).begins_with("#ECHOES|"):            # how many you have (Echoes.Pips)
 		var ep := String(d.text).substr(8).split("|")

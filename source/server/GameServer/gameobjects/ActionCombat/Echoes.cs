@@ -2,14 +2,21 @@
  * ECHOES - the Veilblade's mist copies (designed with the owner 2026-12-24; playerclasses/hibernia/ClassVeilblade.cs).
  *
  * An echo is left by an evade, and by a side, back or chain style that lands: one at a time, two from Veilcraft 15, three
- * from 30, EchoLifeMs each. It stands round your foe, copies your swings for a small share of your blow, and is gone the
- * moment anything strikes it. A monster can take an echo for you: it turns on it until it has struck it (one swing wasted)
- * or for a few seconds, by its con and your Veilcraft - and then isn't fooled again for a while, so echoes buy blows, not
- * a whole fight. Bosses never are.
- *   Mist-step   you and an echo change places (the one behind your foe first)
+ * from 30, EchoLifeMs each. It is solid, dressed and named as you are; it swings when you swing, the same swing, hit or miss.
+ *
+ * Which of you is it? (Ryan, 26 Dec 2026: "each of the Veilblade's clones and the Veilblade themselves will detaunt the mob,
+ * except for one at random, who will taunt".) What a monster holds against you is one pool; one body of you - an echo, or
+ * you - holds all of it, drawn by lot. It is drawn again every DrawMs, when an echo appears and when the one who held it
+ * goes. The pool itself is your threat on the monster's own list, so a tank who holds more keeps it, and nobody else in the
+ * group is ever given a monster by it. Enemy players' bots draw the same lot, each for itself.
+ * Striking an echo hurts, wrings the head and enrages: its next blow at you is harder (RageStep a time, three times at
+ * most) - or, if that lands on another echo, or on nothing because you evaded, it is the harder for the one who struck it.
+ * Nobody but you and your echoes ever feels the rage.
  *   Shatter     every echo rushes your target and bursts on it
- *   Bewilder    every echo cries out: the foes about it turn on it
+ *   Mist-step   you and an echo change places (the one behind your foe first), and it takes what you held
+ *   Bewilder    every echo cries out: the foes about them strike at each other; the great ones only turn on the echoes
  *   Feth Fiada  every echo spent: unseen for a moment, longer with more
+ * Its own arm is among the weakest of all who fight hand to hand: the echoes are its damage.
  * Bots play it too (BotTurn): from their own blows and evades, with the same echoes and the same waits.
  */
 using System;
@@ -34,6 +41,9 @@ namespace DOL.GS
         public long Until;
         public bool Rushing;
         private bool _going;
+
+        /// <summary>As hurt as the one it copies: nothing about it tells which is which.</summary>
+        public override byte HealthPercent => Of != null && Of.IsAlive ? Of.HealthPercent : base.HealthPercent;
 
         // nothing hurts it: whatever strikes it, it is gone
         public override void TakeDamage(GameObject source, eDamageType damageType, int damageAmount, int criticalAmount) => Struck(source as GameLiving);
@@ -60,47 +70,38 @@ namespace DOL.GS
     {
         public const string Spec = "Veilcraft";
         public const int MaxEchoes = 3;
-        public const int EchoLifeMs = 8000;
-        public const int BewilderMs = 3000;
+        public const int EchoLifeMs = 12000;
         public const int VanishPerEchoMs = 1500;
-        public const double MirrorShare = 0.08;         // each echo's copy of your blow, at Veilcraft 50 (half of it at 1)
-        public const double ShatterShare = 0.6;         // each echo's burst, of your usual blow, at Veilcraft 50 (half at 1)
+        public const double MirrorShare = 0.28;         // each echo's copy of your blow, at Veilcraft 50 (CraftFloor of it at 1)
+        public const double ShatterShare = 1.65;        // each echo's burst, of your usual blow, at Veilcraft 50
+        public const double StingShare = 1.2;           // what an echo struck does to the one who struck it, of the same
+        public const double CraftFloor = 0.65;          // (how much of all three is there at Veilcraft 1)
         public const int RushSpeed = 700, RushMaxMs = 900, RushReach = 110, StandOff = 95;
+        public const int DrawMs = 5000, DrawAgainMs = 1200, DrawReach = 900;
+        public const int RageMost = 3, RageMs = 10000;
+        public const double RageStep = 0.25, SelfRageStep = 0.35, RageOfHealth = 0.2;   // (never more than a fifth of your health on top)
+        public const int BewilderMs = 3000, GreatMs = 2000, BewilderReach = 400, VictimReach = 700;
+        public const int ShatterAt = 3, StepAt = 8, BewilderAt = 20, VanishAt = 25;     // Veilcraft
 
         /// <summary>Veilcraft, 0 .. 1 (50 and more).</summary>
         public static double Craft(int spec) => Math.Clamp(spec, 0, 50) / 50.0;
+        private static double Grown(int spec) => CraftFloor + (1 - CraftFloor) * Craft(spec);
         public static int EchoesFor(int spec) => spec >= 30 ? 3 : spec >= 15 ? 2 : 1;
-        public static double MirrorFor(int spec) => MirrorShare * (0.5 + 0.5 * Craft(spec));
-        public static double ShatterFor(int spec) => ShatterShare * (0.5 + 0.5 * Craft(spec));
-        /// <summary>A monster fooled once isn't again before this, from when it was.</summary>
-        public static int FooledAgainMs(int spec) => (int) (7000 - 2500 * Craft(spec));
+        public static double MirrorFor(int spec) => MirrorShare * Grown(spec);
+        public static double ShatterFor(int spec) => ShatterShare * Grown(spec);
+        public static int StingFor(double blow, int spec, int rage = 0) => Math.Max(2, (int) Math.Round(blow * StingShare * Grown(spec) * (1 + SelfRageStep * Math.Clamp(rage, 0, RageMost))));
+        /// <summary>How much harder an enraged blow falls on a Veilblade.</summary>
+        public static double RageFactor(int rage, int amount, int maxHealth) => amount <= 0 || rage <= 0 ? 1
+            : 1 + Math.Min(amount * RageStep * Math.Min(rage, RageMost), maxHealth * RageOfHealth) / amount;
 
         private static int SpecOf(GameLiving l) => Math.Max(1, l?.GetModifiedSpecLevel(Spec) ?? 1);
 
-        /// <summary>How long a monster of this con is taken in (grey .. purple), ms; 0: never.</summary>
-        public static int FooledMs(sbyte tier) => tier switch
+        /// <summary>How long Bewilder holds a monster of this con (grey .. purple), ms.</summary>
+        public static int BewilderFor(sbyte tier, bool great, int spec)
         {
-            <= MonsterTiers.Green => 4500,
-            MonsterTiers.Blue => 4000,
-            MonsterTiers.Yellow => 3000,
-            MonsterTiers.Orange => 1500,
-            MonsterTiers.Red => 800,
-            _ => 0
-        };
-
-        /// <summary>... and how likely, in % (Veilcraft adds up to 25).</summary>
-        public static int FooledChance(sbyte tier, int spec) => tier >= MonsterTiers.Purple ? 0
-            : Math.Min(100, BaseChance(tier) + (int) Math.Round(25 * Craft(spec)));
-
-        private static int BaseChance(sbyte tier) => tier switch
-        {
-            <= MonsterTiers.Green => 100,
-            MonsterTiers.Blue => 80,
-            MonsterTiers.Yellow => 60,
-            MonsterTiers.Orange => 45,
-            MonsterTiers.Red => 30,
-            _ => 0
-        };
+            int ms = BewilderMs + (int) (1500 * Craft(spec));
+            return great || tier >= MonsterTiers.Purple ? GreatMs : tier >= MonsterTiers.Red ? Math.Min(ms, 2500) : ms;
+        }
 
         private sealed class Veil
         {
@@ -108,15 +109,27 @@ namespace DOL.GS
             public double Blow;                                   // your usual blow (a running mean)
             public bool Ready;                                    // the client's figures made once (Warm)
             public long NextStep, NextShatter, NextBewilder, NextVanish;   // (a bot's waits: a player's are its spells')
-            public int Side;
+            public int Side, Gen;                                 // (Gen: one more with each new echo, and everyone draws again)
             public string Lit;
-            public int Made, Wasted, Mirrored, Burst, Own, Stung;        // (the prototype's tally: /veil tally)
+            public int Made, Wasted, Mirrored, Burst, Own, Stung, Drawn, Away, Raged;        // (the prototype's tally: /veil tally)
         }
 
-        private sealed class Fooled { public EchoNpc By; public long Until, NotBefore; }
+        /// <summary>What one foe is taken in by: whom of the Veilblade it holds to be the one, its rage, its bewilderment.</summary>
+        private sealed class Mark
+        {
+            public GameLiving Of, Holder;                        // whose lot, and who drew it
+            public long Next, Quiet;
+            public int Gen;
+            public GameLiving AngryAt;
+            public int Rage;
+            public long RageUntil, StungAt;
+            public GameLiving By, Victim;                        // bewildered: by whom, and at whom it strikes
+            public long BewilderedUntil;
+            public bool Great;
+        }
 
         private static readonly ConditionalWeakTable<GameLiving, Veil> _veils = new();
-        private static readonly ConditionalWeakTable<GameNPC, Fooled> _fooled = new();
+        private static readonly ConditionalWeakTable<GameLiving, Mark> _marks = new();
 
         /// <summary>Every echo told in the console (test servers: an empty file "veil-log" beside the server).</summary>
         private static readonly bool Logged = System.IO.File.Exists("veil-log");
@@ -163,7 +176,11 @@ namespace DOL.GS
         public static void OnEvade(GameLiving l, GameLiving from)
         {
             if (IsOn(l))
+            {
+                if (from != null && _marks.TryGetValue(from, out Mark m) && m.Rage > 0 && m.AngryAt == l && Now < m.RageUntil)
+                    Sting(l, from, true);                        // (all that rage, and nothing there: its own)
                 Leave(l, from, new Point3D(l.X, l.Y, l.Z), "evade");
+            }
         }
 
         /// <summary>A blow of yours landed: the echoes strike with you; a side / back or chain style leaves one more.</summary>
@@ -178,11 +195,36 @@ namespace DOL.GS
             double share = MirrorFor(SpecOf(l)) * (ad.Style is { ID: AllOfUs } ? 2 : 1);
             foreach (EchoNpc e in Living(l))
                 if (e.IsWithinRadius(ad.Target, 350))
-                    Mirror(l, v, e, ad, blow, share);
+                {
+                    Near(ad.Target, $"#VEIL|cut|{ad.Target.ObjectID}|{e.ObjectID}");
+                    v.Mirrored += Hurt(l, ad.Target, Math.Max(1, (int) Math.Round(blow * share)), ad.DamageType);
+                }
             if (ad.Style != null && ad.Style.Spec == Specs.Piercing && ActionCombat.KindOf(ad.Style) is "position" or "chain")
                 Leave(l, ad.Target, null, ActionCombat.KindOf(ad.Style));
             if (l is GameBot bot)
                 BotTurn(bot, v, ad.Target);
+        }
+
+        /// <summary>You swung, and hit or didn't: your echoes swing with you, the same swing (WeaponAction).</summary>
+        public static void OnSwing(GameLiving l, AttackData ad)
+        {
+            if (!IsOn(l) || ad?.Target == null || !ad.IsMeleeAttack)
+                return;
+            byte result = ad.AttackResult switch
+            {
+                eAttackResult.Missed or eAttackResult.Fumbled or eAttackResult.Parried or eAttackResult.Blocked or eAttackResult.Evaded => 0,   // (it turned yours aside: theirs just miss)
+                eAttackResult.HitUnstyled => 0x0A,
+                eAttackResult.HitStyle => 0x0B,
+                _ => 0xFF
+            };
+            if (result == 0xFF)
+                return;
+            foreach (EchoNpc e in Living(l))
+            {
+                e.TurnTo(ad.Target);
+                foreach (GamePlayer p in e.GetPlayersInRadius(WorldMgr.VISIBILITY_DISTANCE))
+                    p.Out.SendCombatAnimation(e, ad.Target, (ushort) (l.ActiveWeapon?.Model ?? 0), 0, Math.Max(0, ad.AnimationId), 0, result, ad.Target.HealthPercent);
+            }
         }
 
         /// <summary>An echo of you by your foe (at: there; else round the foe, on the side you aren't).</summary>
@@ -208,8 +250,9 @@ namespace DOL.GS
                 return null;
             v.Made++;
             Log($"echo {e.ObjectID} of {l.Name} ({why}) have {Living(l).Count}");
-            if (foe is GameNPC n)
-                TryFool(n, l, e);
+            v.Gen++;
+            if (foe is GameNPC { Brain: not null } n)
+                n.Brain.NextThinkTick = Now;
             return e;
         }
 
@@ -217,9 +260,9 @@ namespace DOL.GS
         {
             var e = new EchoNpc
             {
-                Of = l, Until = until, Name = l.Name, GuildName = "", Model = l.Model, Size = l is GameNPC ln ? ln.Size : (byte) 50, Level = l.Level, Realm = l.Realm,
+                Of = l, Until = until, Name = l.Name, GuildName = l.GuildName ?? "", Model = l.Model, Size = l is GameNPC ln ? ln.Size : (byte) 50, Level = l.Level, Realm = l.Realm,
                 X = at.X, Y = at.Y, Z = at.Z, Heading = foe != null ? at.GetHeading(foe) : l.Heading, CurrentRegion = l.CurrentRegion,
-                Flags = GameNPC.eFlags.DONTSHOWNAME, LoadedFromScript = true, RespawnInterval = -1, MaxSpeedBase = 230,
+                LoadedFromScript = true, RespawnInterval = -1, MaxSpeedBase = 230,
             };
             e.SetOwnBrain(new BlankBrain());
             // your things in its hands and on its back
@@ -275,16 +318,7 @@ namespace DOL.GS
             Pips(e.Of);
         }
 
-        // ------------------------------------------------------------------ striking with you
-
-        private static void Mirror(GameLiving l, Veil v, EchoNpc e, AttackData own, int blow, double share)
-        {
-            e.TurnTo(own.Target);
-            foreach (GamePlayer p in e.GetPlayersInRadius(WorldMgr.VISIBILITY_DISTANCE))
-                p.Out.SendCombatAnimation(e, own.Target, (ushort) (l.ActiveWeapon?.Model ?? 0), 0, own.AnimationId, 0, 0x0A, own.Target.HealthPercent);
-            Near(own.Target, $"#VEIL|cut|{own.Target.ObjectID}|{e.ObjectID}");
-            v.Mirrored += Hurt(l, own.Target, Math.Max(1, (int) Math.Round(blow * share)), own.DamageType);
-        }
+        // ------------------------------------------------------------------ hurting
 
         /// <summary>Hurt a foe in its maker's name: no procs, no adds, no style.</summary>
         private static int Hurt(GameLiving l, GameLiving foe, int damage, eDamageType type)
@@ -301,7 +335,9 @@ namespace DOL.GS
             return damage;
         }
 
-        // ------------------------------------------------------------------ fooling
+        // ------------------------------------------------------------------ which of you is it?
+
+        private static bool Great(GameNPC n) => n is IGameEpicNpc || n is not GameBot && MonsterTiers.IsNamed(n.Name);
 
         private static sbyte ConOf(GameNPC n)
         {
@@ -309,50 +345,81 @@ namespace DOL.GS
             return t == MonsterTiers.None ? MonsterTiers.Yellow : t;
         }
 
-        private static bool Mindless(GameNPC n) => n is EchoNpc || n.Brain is not StandardMobBrain || n.Brain is IControlledBrain;
+        private static bool There(GameLiving l) => l is { IsAlive: true, ObjectState: GameObject.eObjectState.Active };
 
-        /// <summary>It may take the echo for you: only if it was after you, by its con, and not again too soon.</summary>
-        public static bool TryFool(GameNPC n, GameLiving l, EchoNpc e, bool sure = false, int ms = 0)
-        {
-            if (n == null || Mindless(n) || (n.TargetObject != l && !sure))
-                return false;
-            sbyte con = ConOf(n);
-            Fooled f = _fooled.GetOrCreateValue(n);
-            int time = ms > 0 ? Math.Min(ms, FooledMs(con) * 2) : FooledMs(con);
-            if (time <= 0 || (!sure && (Now < f.NotBefore || !Util.Chance(FooledChance(con, SpecOf(l))))))
-                return false;
-            f.By = e;
-            f.Until = Now + time;
-            f.NotBefore = Now + FooledAgainMs(SpecOf(l));
-            n.Brain.NextThinkTick = Now;
-            Log($"{n.Name} (con {con}) takes {e.ObjectID} for {l.Name}, {time} ms");
-            return true;
-        }
-
-        /// <summary>The brain's own choice of target, unless an echo has it fooled (StandardMobBrain.AttackMostWanted).</summary>
+        /// <summary>Whom a monster - or an enemy's bot - goes for, when its own mind says "wanted" (StandardMobBrain and BotBrain
+        /// AttackMostWanted): a Veilblade is any of its bodies.</summary>
         public static GameLiving Seen(GameNPC n, GameLiving wanted)
         {
-            if (n == null || !_fooled.TryGetValue(n, out Fooled f) || f.By == null)
+            if (n == null || wanted == null)
                 return wanted;
-            if (Now < f.Until && f.By.ObjectState == GameObject.eObjectState.Active && (wanted == f.By.Of || wanted == f.By))
-                return f.By;
-            f.By = null;
-            return wanted;
+            _marks.TryGetValue(n, out Mark m);
+            if (m != null && m.BewilderedUntil > Now && Bewildering(n, m) is GameLiving other)
+                return other;
+            if (wanted is EchoNpc { Of: not null } echo)
+                wanted = echo.Of;
+            if (!IsOn(wanted) || !_veils.TryGetValue(wanted, out Veil v))
+                return wanted;
+            m ??= _marks.GetOrCreateValue(n);
+            bool gone = m.Of != wanted || !There(m.Holder) || m.Holder is EchoNpc { Rushing: true };
+            if (!gone && Now < m.Next && (m.Gen == v.Gen || Now < m.Quiet))
+                return m.Holder;
+            List<EchoNpc> echoes = Living(wanted).Where(e => e.IsWithinRadius(n, DrawReach)).ToList();
+            m.Of = wanted;
+            m.Gen = v.Gen;
+            m.Next = Now + DrawMs;
+            m.Quiet = Now + DrawAgainMs;
+            int lot = Util.Random(0, echoes.Count);                  // (0: you)
+            m.Holder = lot == 0 ? wanted : echoes[lot - 1];
+            if (echoes.Count > 0)
+            {
+                v.Drawn++;
+                if (lot > 0)
+                    v.Away++;
+                Log($"{n.Name} takes {(lot == 0 ? "the Veilblade" : "echo " + m.Holder.ObjectID)} for {wanted.Name}, one of {echoes.Count + 1}");
+            }
+            return m.Holder;
         }
 
-        /// <summary>To strike an echo is to strike at your own mind (Ryan, 24 Dec: "attacking them should damage the attacker ...
-        /// with a spell effect that hurts their head"): a share of its maker's usual blow, and its head wrung.</summary>
-        public const double StingShare = 0.45;
-        public static int StingFor(double blow, int spec) => Math.Max(2, (int) Math.Round(blow * StingShare * (0.5 + 0.5 * Craft(spec))));
+        // ------------------------------------------------------------------ pain and rage
 
-        private static void Sting(GameLiving l, GameLiving by)
+        /// <summary>To strike an echo is to strike at your own mind (Ryan, 24 Dec: "attacking them should damage the attacker ...
+        /// with a spell effect that hurts their head"; 26 Dec: it "will damage, confuse, and enrage the mob for the next hit").</summary>
+        private static void Sting(GameLiving l, GameLiving by, bool spent)
         {
             if (by == null || !by.IsAlive || !l.IsAlive || by is EchoNpc || !GameServer.ServerRules.IsAllowedToAttack(l, by, true))
                 return;
+            Mark m = _marks.GetOrCreateValue(by);
+            if (Now - m.StungAt < 400)
+                return;                                              // (one blow that took several: felt once)
+            m.StungAt = Now;
+            int rage = m.AngryAt == l && Now < m.RageUntil ? m.Rage : 0;
             Veil v = _veils.GetOrCreateValue(l);
-            foreach (GamePlayer p in by.GetPlayersInRadius(WorldMgr.VISIBILITY_DISTANCE))
-                NewClient.Send(p, $"#STING|{by.ObjectID}");
-            v.Stung += Hurt(l, by, StingFor(Math.Max(v.Blow, 4 + l.Level * 3), SpecOf(l)), eDamageType.Spirit);
+            Near(by, $"#STING|{by.ObjectID}");
+            SetRage(m, by, l, spent ? 0 : Math.Min(RageMost, rage + 1));
+            v.Stung += Hurt(l, by, StingFor(Math.Max(v.Blow, Guess(l)), SpecOf(l), rage), eDamageType.Spirit);
+        }
+
+        private static double Guess(GameLiving l) => 4 + l.Level * 2.5;      // (your usual blow, until one has landed)
+
+        private static void SetRage(Mark m, GameLiving who, GameLiving at, int rage)
+        {
+            m.AngryAt = at;
+            m.Rage = rage;
+            m.RageUntil = Now + RageMs;
+            Near(who, $"#RAGE|{who.ObjectID}|{rage}|{RageMs}");
+        }
+
+        /// <summary>An enraged blow lands on the Veilblade it is angry at (GameLiving.TakeDamage): so much harder, and the rage is out.</summary>
+        public static double RageTaken(GameLiving l, GameObject source, int amount)
+        {
+            if (amount <= 0 || source is not GameLiving by || !_marks.TryGetValue(by, out Mark m) || m.Rage <= 0 || m.AngryAt != l || Now >= m.RageUntil)
+                return 1;
+            double f = RageFactor(m.Rage, amount, l.MaxHealth);
+            SetRage(m, by, l, 0);
+            if (_veils.TryGetValue(l, out Veil v))
+                v.Raged += (int) (amount * (f - 1));
+            return f;
         }
 
         public static void OnStruck(EchoNpc e, GameLiving by)
@@ -361,7 +428,37 @@ namespace DOL.GS
                 v.Wasted++;
             Log($"echo {e.ObjectID} struck by {by?.Name}");
             if (e.Of != null)
-                Sting(e.Of, by);
+                Sting(e.Of, by, false);
+        }
+
+        // ------------------------------------------------------------------ bewildered
+
+        /// <summary>The one it strikes at while it is: another foe of its bewilderer's nearby; a great one, or one alone, an echo.</summary>
+        private static GameLiving Bewildering(GameNPC n, Mark m)
+        {
+            if (There(m.Victim) && n.IsWithinRadius(m.Victim, VictimReach * 2))
+                return m.Victim;
+            m.Victim = null;
+            if (!There(m.By))
+                return null;
+            if (!m.Great && n is not GameBot)
+                m.Victim = n.GetNPCsInRadius(VictimReach).Where(o => o != n && There(o) && o is not (EchoNpc or GameBot) && o.Brain is StandardMobBrain and not IControlledBrain
+                        && (o.Flags & (GameNPC.eFlags.PEACE | GameNPC.eFlags.CANTTARGET)) == 0 && o.InCombat && GameServer.ServerRules.IsAllowedToAttack(m.By, o, true))
+                    .OrderBy(o => o.GetDistanceTo(n)).FirstOrDefault();
+            return m.Victim ??= Living(m.By).OrderBy(e => e.GetDistanceTo(n)).FirstOrDefault();
+        }
+
+        /// <summary>A bewildered monster may strike the one it takes for its foe (the server's rules).</summary>
+        public static bool Bewildered(GameLiving by, GameLiving at) =>
+            by != null && at != null && _marks.TryGetValue(by, out Mark m) && m.BewilderedUntil > Now - 1500 && m.Victim == at;
+
+        /// <summary>What a bewildered monster does to another is its bewilderer's doing: the experience and the spoils are.</summary>
+        public static GameObject Doer(GameObject source, GameLiving hurt)
+        {
+            if (source is not GameNPC n || n is GameBot || hurt is not GameNPC || !_marks.TryGetValue(n, out Mark m) || m.Victim != hurt || !There(m.By))
+                return source;
+            Log($"{n.Name} {n.ObjectID} strikes {hurt.Name} {hurt.ObjectID}, bewildered");
+            return m.By;
         }
 
         // ------------------------------------------------------------------ the four
@@ -387,8 +484,18 @@ namespace DOL.GS
             if (!l.MoveTo(l.CurrentRegionID, its.X, its.Y, its.Z, foe != null ? its.GetHeading(foe) : l.Heading))
                 return false;
             EchoNpc left = Make(l, mine, foe, until);
-            if (left != null && foe is GameNPC n)
-                TryFool(n, l, left);
+            if (left != null)
+                foreach (GameNPC n in left.GetNPCsInRadius(DrawReach))         // (whoever was after you is after it now)
+                    if (_marks.TryGetValue(n, out Mark m) && m.Of == l && m.Holder == l || n == foe)
+                    {
+                        m = _marks.GetOrCreateValue(n);
+                        m.Of = l;
+                        m.Holder = left;
+                        m.Next = Now + DrawMs;
+                        m.Gen = _veils.GetOrCreateValue(l).Gen;
+                        if (n.Brain != null)
+                            n.Brain.NextThinkTick = Now;
+                    }
             Log($"{l.Name} steps {(int) Math.Sqrt(Math.Pow(mine.X - its.X, 2) + Math.Pow(mine.Y - its.Y, 2))} units, behind {(foe != null && !foe.IsObjectInFront(l, 180))}");
             return true;
         }
@@ -401,7 +508,7 @@ namespace DOL.GS
         {
             if (ShatterTarget(l) is not GameLiving foe)
                 return 0;
-            double blow = Math.Max(_veils.GetOrCreateValue(l).Blow, 4 + l.Level * 3);   // (a guess until your first blow lands)
+            double blow = Math.Max(_veils.GetOrCreateValue(l).Blow, Guess(l));   // (a guess until your first blow lands)
             int burst = (int) (blow * ShatterFor(SpecOf(l)));
             Veil v = _veils.GetOrCreateValue(l);
             List<EchoNpc> have = Living(l);
@@ -438,24 +545,31 @@ namespace DOL.GS
             return have.Count;
         }
 
-        /// <summary>Bewilder: the foes about each echo turn on it, whatever they were after.</summary>
+        /// <summary>Bewilder: the foes about each echo strike at one another, whomever they were after; the great ones turn on the echoes.</summary>
         public static int Bewilder(GameLiving l)
         {
-            int fooled = 0;
-            int ms = BewilderMs + (int) (1500 * Craft(SpecOf(l)));
+            int spec = SpecOf(l);
             var done = new HashSet<GameNPC>();
             foreach (EchoNpc e in Living(l))
             {
                 Near(e, $"#VEIL|cry|{e.ObjectID}");
-                e.Until = Math.Max(e.Until, Now + ms);
-                foreach (GameNPC n in e.GetNPCsInRadius(400))
-                    if (done.Add(n) && !Mindless(n) && n.InCombat && GameServer.ServerRules.IsAllowedToAttack(l, n, true) && TryFool(n, l, e, true, ms))
-                    {
-                        Near(n, $"#VEIL|dazzle|{n.ObjectID}");
-                        fooled++;
-                    }
+                foreach (GameNPC n in e.GetNPCsInRadius(BewilderReach))
+                {
+                    if (n is EchoNpc || !n.InCombat || !There(n) || n.Brain == null || n is not GameBot && n.Brain is not StandardMobBrain || n is not GameBot && n.Brain is IControlledBrain
+                        || !GameServer.ServerRules.IsAllowedToAttack(l, n, true) || !done.Add(n))
+                        continue;
+                    Mark m = _marks.GetOrCreateValue(n);
+                    m.By = l;
+                    m.Victim = null;
+                    m.Great = Great(n) || ConOf(n) >= MonsterTiers.Purple;
+                    m.BewilderedUntil = Now + BewilderFor(ConOf(n), m.Great, spec);
+                    e.Until = Math.Max(e.Until, m.BewilderedUntil);
+                    n.Brain.NextThinkTick = Now;
+                    Near(n, $"#VEIL|dazzle|{n.ObjectID}");
+                    Log($"{n.Name} bewildered{(m.Great ? ", a great one" : "")}");
+                }
             }
-            return fooled;
+            return done.Count;
         }
 
         /// <summary>Feth Fiada: the mist takes you - every echo spent, unseen a while for each.</summary>
@@ -477,23 +591,23 @@ namespace DOL.GS
         {
             int spec = SpecOf(b), have = Living(b).Count;
             int after = b.attackComponent.AttackerTracker.Attackers.Count(a => a is GameNPC n && n.TargetObject == b);
-            if (have > 0 && spec >= 25 && b.HealthPercent < 25 && after > 0 && Now >= v.NextVanish)
+            if (have > 0 && spec >= VanishAt && b.HealthPercent < 25 && after > 0 && Now >= v.NextVanish)
             {
                 v.NextVanish = Now + 60000;
                 Vanish(b);
             }
-            else if (have > 0 && spec >= 20 && (after > 1 || after > 0 && b.HealthPercent < 55) && Now >= v.NextBewilder)
+            else if (have > 0 && spec >= BewilderAt && (after > 1 || after > 0 && b.HealthPercent < 55) && Now >= v.NextBewilder)
             {
                 v.NextBewilder = Now + 25000;
                 Bewilder(b);
             }
-            else if (have >= EchoesFor(spec) && spec >= 10 && foe.IsAlive && foe.HealthPercent > 15 && Now >= v.NextShatter)
+            else if (have >= Math.Max(1, EchoesFor(spec) - 1) && spec >= ShatterAt && foe.IsAlive && foe.HealthPercent > 15 && Now >= v.NextShatter)
             {
-                v.NextShatter = Now + 12000;
+                v.NextShatter = Now + 10000;
                 b.TargetObject = foe;
                 Shatter(b);
             }
-            else if (have > 0 && spec >= 5 && Now >= v.NextStep && foe.IsAlive && foe.IsObjectInFront(b, 180) && Living(b).Any(e => !foe.IsObjectInFront(e, 180)))
+            else if (have > 0 && spec >= StepAt && Now >= v.NextStep && foe.IsAlive && foe.IsObjectInFront(b, 180) && Living(b).Any(e => !foe.IsObjectInFront(e, 180)))
             {
                 v.NextStep = Now + 10000;                // (behind it: its back styles open)
                 b.TargetObject = foe;
@@ -502,7 +616,7 @@ namespace DOL.GS
         }
 
         public static string Tally(GameLiving l) => !_veils.TryGetValue(l, out Veil v) ? "no veil"
-            : $"echoes {v.Made}, blows wasted on them {v.Wasted}, your damage {v.Own}, theirs {v.Mirrored}, bursts {v.Burst}, stung {v.Stung}";
+            : $"echoes {v.Made}, blows wasted on them {v.Wasted}, your damage {v.Own}, theirs {v.Mirrored}, bursts {v.Burst}, stung {v.Stung}, lots drawn {v.Drawn} of them away from you {v.Away}, rage taken {v.Raged}";
 
         private static void Near(GameLiving at, string s)
         {
@@ -522,6 +636,8 @@ namespace DOL.GS
                 v.Lit = lit;
                 Near(l, lit);
             }
+            foreach (EchoNpc e in Living(l))                     // (and on theirs)
+                Near(e, $"#BLADE|{e.ObjectID}|{lit.Substring(lit.LastIndexOf('|') + 1)}");
             if (l is GamePlayer p)
                 NewClient.Send(p, $"#ECHOES|{Living(p).Count}|{EchoesFor(SpecOf(p))}");
         }

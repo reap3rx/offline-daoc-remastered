@@ -32,6 +32,11 @@ void fragment() {
 	c.r = textureLod(screen_tex, SCREEN_UV + (wound(uv, r, k, 0.88) - uv) * per, 0.0).r;
 	c.g = textureLod(screen_tex, SCREEN_UV + (wound(uv, r, k, 1.0) - uv) * per, 0.0).g;
 	c.b = textureLod(screen_tex, SCREEN_UV + (wound(uv, r, k, 1.12) - uv) * per, 0.0).b;
+	// (hair writes its depth before the picture is taken and its colour after: where it is the picture is a black hole. The card
+	// is clear there and the hair itself shows - the echoes' hair flashed black as they gathered, now that they are solid)
+	float hole = 1.0 - smoothstep(0.0, 0.006, min(c.r + c.g, min(c.g + c.b, c.r + c.b)));
+	float here = 1.0 - smoothstep(0.0, 0.006, dot(textureLod(screen_tex, SCREEN_UV, 0.0).rgb, vec3(1.0)));
+	hole = max(hole, here);
 	// a thread of light on the fold's edge, running outward as it opens, and its arms
 	float R = mix(0.12, 0.92, sqrt(t));
 	// (torn into three soft wisps that turn with the fold: a whole, sharp ring looked like a soap bubble)
@@ -40,5 +45,5 @@ void fragment() {
 	float arms = pow(0.5 + 0.5 * sin(atan(uv.y, uv.x) * 3.0 + r * 9.0 * sign(turn) - t * 10.0), 6.0) * smoothstep(1.0, 0.2, r) * k;
 	c += tint.rgb * (rim * 0.38 + arms * 0.45 + 0.35 * k * exp(-r * r * 9.0));
 	ALBEDO = c;
-	ALPHA = smoothstep(1.0, 0.72, r) * smoothstep(0.0, 0.03, k + rim * 0.2);
+	ALPHA = smoothstep(1.0, 0.72, r) * smoothstep(0.0, 0.03, k + rim * 0.2) * (1.0 - hole);
 }

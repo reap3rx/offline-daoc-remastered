@@ -26,7 +26,7 @@ namespace DOL.GS.Spells
     {
         public MistStepSpellHandler(GameLiving caster, Spell spell, SpellLine line) : base(caster, spell, line) { }
         protected override int EchoesNeeded => 0;
-        public override string ShortDescription => "Change places with an echo - the one behind your foe first. With none, a short step through the mist.";
+        public override string ShortDescription => "Change places with an echo - the one behind your foe first. It takes on whoever was after you. With none, a short step through the mist.";
 
         public override void OnDirectEffect(GameLiving target)
         {
@@ -58,7 +58,7 @@ namespace DOL.GS.Spells
     public class EchoBewilderSpellHandler : EchoSpellHandler
     {
         public EchoBewilderSpellHandler(GameLiving caster, Spell spell, SpellLine line) : base(caster, spell, line) { }
-        public override string ShortDescription => "Every echo cries out: the foes around it turn on it for a few seconds. Bosses aren't fooled.";
+        public override string ShortDescription => "Every echo cries out: the foes around them strike at each other for a few seconds, whoever they were after. Bosses turn on the echoes instead.";
         public override void OnDirectEffect(GameLiving target) => Echoes.Bewilder(Caster);
     }
 
